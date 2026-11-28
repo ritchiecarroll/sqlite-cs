@@ -39,6 +39,12 @@ and queries them back (one aggregate over every row, then 10,000 lookups through
 Every converted run printed exactly what the native build printed: the output was compared by SHA-256 before any run
 was timed. Peak memory was 23 MB for Go on windows/amd64 and 269 MB for the converted program on win-x64.
 
+Native AOT measurements are a work in progress and are not reported yet. Publishing a program this large with Native
+AOT currently takes hours and a lot of memory; go2cs's
+[known issues](https://go2cs.net/KnownIssues.html#a-native-aot-publish-of-a-program-that-references-the-packages-is-slow-and-large)
+page explains why.
+<!-- 2026-11-28 (owner): AOT runs stopped as impractical; the page reports none. -->
+
 ## Where the time goes
 
 These are the largest differences we measured on win-x64, and each is a target for future work in go2cs.
