@@ -11,6 +11,11 @@
 > another maintained package. This repository is not affiliated with or endorsed by the SQLite project or by the
 > authors of modernc.org/sqlite.
 
+Its sibling, [go-sqlite3-cs](https://github.com/ritchiecarroll/go-sqlite3-cs), converts github.com/mattn/go-sqlite3,
+which calls SQLite's own C code through cgo. modernc.org/sqlite is the other way to reach SQLite from Go: SQLite's C
+code transpiled to Go. So here SQLite itself runs as converted C#, and converting it needs no C compiler. The two
+repositories share the in-memory demo and the design of the performance workload, so their results compare directly.
+
 ## Status
 
 The status below is measured, and it changes as the work moves. It is stated as it is today, failures included.
