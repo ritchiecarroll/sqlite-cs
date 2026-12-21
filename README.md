@@ -6,9 +6,10 @@
 
 > [!IMPORTANT]
 > **This is a work in progress, and a proof of what go2cs can do, i.e., produce operational .NET code transpiled from
-> Go source. The code in this repository is _not_ intended to replace any existing SQLite libraries for .NET.** To use
-> SQLite in .NET, use the official [Microsoft.Data.Sqlite](https://learn.microsoft.com/dotnet/standard/data/sqlite/) or
-> another maintained package. This repository is not affiliated with or endorsed by the SQLite project or by the
+> Go source, here a C library (SQLite) that was machine-translated to Go, carrying C's memory model through unsafe. The
+> code in this repository is _not_ intended to replace any existing SQLite libraries for .NET.** To use SQLite in .NET,
+> use the official [Microsoft.Data.Sqlite](https://learn.microsoft.com/dotnet/standard/data/sqlite/) or another
+> maintained package. This repository is not affiliated with or endorsed by the SQLite project or by the
 > authors of modernc.org/sqlite.
 
 Its sibling, [go-sqlite3-cs](https://github.com/ritchiecarroll/go-sqlite3-cs), converts github.com/mattn/go-sqlite3,
@@ -47,11 +48,11 @@ The converted C# is published in this repository in [csharp/](csharp/), one tree
 [csharp/MANIFEST.sha256](csharp/MANIFEST.sha256); check it from the repository root with
 `sha256sum -c csharp/MANIFEST.sha256`.
 
-Performance parity is not a goal of go2cs, nor of this proof (see the 
-[FAQ](https://go2cs.net/FAQ.html#is-converted-code-slower-than-go)). go2cs strives to bring Go code to .NET with visual
-and behavioral parity first; performance optimizations are currently secondary. Expect the converted SQLite code to
-run slower in .NET than the native Go build. Measured times, and where the time goes, are in
-[PERFORMANCE.md](PERFORMANCE.md).
+Performance parity is not a _current_ goal of go2cs, nor of this proof (see the
+[FAQ](https://go2cs.net/FAQ.html#is-converted-code-slower-than-go)). go2cs brings Go code to .NET with behavioral
+parity first, while keeping the converted code close to the Go it came from; performance passes come later. Expect
+the converted SQLite code to run slower in .NET than the native Go build. Measured times, and where the time goes,
+are in [PERFORMANCE.md](PERFORMANCE.md).
 
 ### How it got here
 
