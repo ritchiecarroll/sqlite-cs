@@ -10,10 +10,15 @@
 // importing type aliases at a namespace level.
 
 // <ImportedTypeAliases>
+using net = go.net_package;
+using syscall = go.syscall_package;
 // </ImportedTypeAliases>
 
 using go;
 using static go.golang.org.x.sys.windows_package;
+using System.ComponentModel;
+using System.Diagnostics;
+using System.Runtime.CompilerServices;
 
 // For encountered type alias declarations, e.g., `type Table = map[string]int`,
 // go2cs code converter will generate a `global using` statement for the alias in
@@ -123,21 +128,26 @@ using static go.golang.org.x.sys.windows_package;
 // or has none - golib, the BCL and hand-written conversions - and reports its own C# position.
 
 // <GoSourcePositionMaps>
-[assembly: GoPositionMap("golang.org/x/sys@v0.49.0/windows/dll_windows.go", "dll_windows.cs", "ABAqxgAMEpQACBqigoKUooLcuKiCgoKUyrKCgpSigtzKqIKCgpSqopKCgtzKqIKCgpSoggAMGIIAAhiiAA4q1oKUgoKCrIKCgpSUgqqC2IKCgrqigqiCzoKsggALINaCgoKCgoKUgoKYptiCgoK+ooIAAhiyggAMEAAAEqaCgqaCgoKmAAIUgoKCgoKCioKClKaSgpQ=", "", "", "57=Error/1/1/3;92=Error/1/1/3;121=Error/1/1/3")]
-[assembly: GoPositionMap("golang.org/x/sys@v0.49.0/windows/env_windows.go", "env_windows.cs", "AAwcgqaCpoKmgszigoKClIKChIKCpoKClAAJBoI=")]
-[assembly: GoPositionMap("golang.org/x/sys@v0.49.0/windows/exec_windows.go", "exec_windows.cs", "AAwugoKUgoKClLTGgpSCpoKCgoKUgoKUgrSCtIKClIKCtJSCgoKUgpSsooIAAhKCgoKCjIKmgoKCgoKCiJSUlIaUpoKIlK7CgpSCgpSCgoKUlIKClAAGGrKCgqaCqKKCgpSCgoKCgpSCzIKCgoKClJSCgpaCgoKUyIKCqIKCgoKogg==")]
+[assembly: GoPositionMap("golang.org/x/sys@v0.49.0/windows/dll_windows.go", "dll_windows.cs", "AA8qxgAKEpQABhqigoKUooLcuKiCgoKUqrKCgpSiguzKqIKCgpSqopKCguzKqIKCgpSoggAIGIIAAhiiAAoqpoKUgoKCrIKCgpSUgqqCqIKCgrqigqiCroKsggAJIKaCgoKCgoKUgoKYpqiCgoK+ooIAAhiyggAKEAAAEqaCgqaCgoKmAAIUgoKCgoKCioKClKaSgpQ=", "", "", "52=Error/1/1/3;85=Error/1/1/3;115=Error/1/1/3")]
+[assembly: GoPositionMap("golang.org/x/sys@v0.49.0/windows/env_windows.go", "env_windows.cs", "AAscgqaCpoKmgqyCgoKClIKChIKCpoKClKaC")]
+[assembly: GoPositionMap("golang.org/x/sys@v0.49.0/windows/exec_windows.go", "exec_windows.cs", "AAsugoKUgoKClLTGgpSCpoKCgoKUgoKUgrSCtIKClIKCtJSCgoKUgpSsgoIAAhKCgoKCjIKmgoKCgoKCiJSUlIaUpoKIlK6CgpSCgpSCgoKUlIKClAACGrKCgqaCqKKCgpSCgoKCgpSCzIKCgoKClJSCgpaCgoKUqIKCqIKCgoKogg==")]
 [assembly: GoPositionMap("golang.org/x/sys@v0.49.0/windows/race0.go", "race0.cs", "AAwepqam")]
-[assembly: GoPositionMap("golang.org/x/sys@v0.49.0/windows/security_windows.go", "security_windows.cs", "ABxAgoKClIKCgoKClIKUggAfWJKSkpKSkgA4pAGigoKClIKClILcsoKUgoKUgoKCgqaCgoKCgoKCgpSClILsooKCgpSC2IKogoKCgoKUqIKogqqCgpSogqiCqIKssoKCgoKmgoKCgoKCgpSClIIAgQGKAoKqgoKCgoKCgpSClIIAc4wCggALEoIACg6CAAZKgoKCrIKsgqyCyIKogoKCgoKClIKUgsyCgoKUqIKCgpSsgoKClKqCgoKCgoKUgpSCzIKCgoKClKiCgoKCgpTKgoKCgoKClIKUAAMQgoKCgoKClIKUvIKCgoKCgpSClNqCgoKUqLKChJQA2wHGBIKsgqyCrIIAG3rCgqiCqLKCqKKswoKCgpSogqzCgoKClKiCqMKCqIKowoKogqiCqIKqooKCgpSC2LKCgpSCgpTClMikpIKCgqa8gpSClIKUggABEJSEmIKClIKUgpSClIKUgpSCgoKUqLKCgpSCgpSCgsikpIKUgqaCgoKCpoqCgoKCysKCgoKUgurCgoKClILswoKCgpSClILswoKCgoKUgoKUgoKUguiygoKqwoKClIKCgpSCgoI=")]
-[assembly: GoPositionMap("golang.org/x/sys@v0.49.0/windows/setupapi_windows.go", "setupapi_windows.cs", "AJoB0gKChJSmgqaCgoKUggA9fIKmgoKClIIAS+QBgoKCAC90gqaCgoKUgqaCpoKCgpSCpoKmgoKClIKogoKUgqaClIKmgpSCpgASIIKElKaCpoKmgqaCgoKmpoKUgoKCgoKClLgADAaCgoqogoKClIKCgrgAe8ACgoKUpoKmgoKCgpQAcvQBsoKCgoKmrIKClMiCzLKCgqaCgoKCuIKUyILMgoKUyIKugqyCrILMgoKUyILMgoKUyIKsgsyCgoKCgoKCgpSClILagqyCzLKCgoKCpoKCgoKmzoKugsyygoKCgoKClIKUlIKCpL6ygoKCgoKClIKUuIKUgoKkgoKUgoKUgoKCgpSClMakpKSCgoKCgpSUgqSkAAoKgooACAiCiqaCgoKmyILMgsiCqKKCgpSCgsyCgpTIgsyCgoKCgoKUgpTagq6CrIKugsyylIKCgoK4goKmgqyCgoKmgoKCgriCgoKCgpSClL6CgpTIgq6CzIKCgpQAAhCCgoKUgoKCgIKkgoCCgoK2goKCgpSUgpSqgoKClA==")]
+[assembly: GoPositionMap("golang.org/x/sys@v0.49.0/windows/security_windows.go", "security_windows.cs", "ABlAgoKClIKCgoKClIKUggAfWJKSkpKSkgA4pAGCgoKClIKClIKssoKUgoKUgoKCgqaCgoKCgoKCgpSClILMgoKCgpSCqIKogoKCgoKUqIKogqqCgpSogqiCqIKssoKCgoKmgoKCgoKCgpSClIIAf4oCgqqCgoKCgoKClIKUggBxjAKCAAcSgu6CAARKgoKCrIKsgqyCqIKogoKCgoKClIKUgsyCgoKUqIKCgpSsgoKClKqCgoKCgoKUgpSCzIKCgoKClKiCgoKCgpSqgoKCgoKClIKUAAMQgoKCgoKClIKUvIKCgoKCgpSClLqCgoKUqLKChJQA2QHGBIKsgqyCrIIAGXrCgqiCqLKCqKKswoKCgpSogqzCgoKClKiCqMKCqIKowoKogqiCqIKqgoKCgpSCqLKCgpSCgpTClMikpIKCgqa8gpSClIKUggABEJSEmIKClIKUgpSClIKUgpSCgoKUqLKCgpSCgpSCgsikpIKUgqaCgoKCpoqCgoKCqoKCgoKUgqqCgoKClIKsgoKCgpSClIKsgoKCgoKUgoKUgoKUgqiygoKqgoKClIKCgpSCgoI=")]
+[assembly: GoPositionMap("golang.org/x/sys@v0.49.0/windows/setupapi_windows.go", "setupapi_windows.cs", "AJUB0gKChJSmgqaCgoKUggA5fIKmgoKClIIASeQBgoKCAC10gqaCgoKUgqaCpoKCgpSCpoKmgoKClIKogoKUgqaClIKmgpSCpgAOIIKElKaCpoKmgqaCgoKmpoKUgoKCgoKClLgACAaCgoqogoKClIKCgrgAd8ACgoKUpoKmgoKCgpQAcPQBsoKCgoKmrIKClKiCrLKCgqaCgoKCuIKUqIKsgoKUqIKugqyCrIKsgoKUqIKsgoKUqIKsgqyCgoKCgoKCgpSClIK6gqyCrLKCgoKCpoKCgoKmroKugqyygoKCgoKClIKUlIKCpL6ygoKCgoKClIKUuIKUgoKkgoKUgoKUgoKCgpSClMakpKSCgoKCgpSUgqSkAAoKgooACAiCiqaCgoKmqIKsgqiCqIKCgpSCgqyCgpSogqyCgoKCgoKUgpS6gq6CrIKugqyylIKCgoK4goKmgqyCgoKmgoKCgriCgoKCgpSClL6CgpSogq6CrIKCgpQAAhCCgoKUgoKCgIKkgoCCgoK2goKCgpSUgpSqgoKClA==")]
 [assembly: GoPositionMap("golang.org/x/sys@v0.49.0/windows/str.go", "str.cs", "AAgSgoKUgoKCgoKUgg==")]
-[assembly: GoPositionMap("golang.org/x/sys@v0.49.0/windows/syscall.go", "syscall.cs", "AA5KgoKUgoKsgoKClKqCgpSsooKUgqiCgqbugsaCxoLGgg==")]
-[assembly: GoPositionMap("golang.org/x/sys@v0.49.0/windows/syscall_windows.go", "syscall_windows.cs", "AEGaAYKCgpSsgqqCrJqCgoKUrKKClIKogoKUppqCrIIAAqYFgqoAARCCqpiygoKClKaUgoKCgqaigpSCgpSClLS0tIKUgoKUgoKClIKUtLS0tLSCgpSCpoKCgoKElJSmgoKUgoKClKaigoKClJSmooKUgoKU2oKClLS0tIKEgoKUgoKUpoLIoqKWgoLKgoKCgpSmooKClKaigoKUpqKCgpSmooKClKaigoKUgoKUpoKSgoKClKaC5oKIgqaigoKCpoKClJKCgpSCgqaygpSCgpSmgpSCgoLmsoKUgoKUpoKUgoKC5oKmgoKClIKClIKUlKaCpoKmgqaKgoKUADLoAaKClIKCgoKCAA0UooKUgoKCgoKCABAaooKCgpSClIKCloKClISEpgAUJKKC3MailIKCjAACEIKClIKmgoKCgoKmgoKCgoKCpMaCgpSmgoKmooKClKaigoKUpqKCgpSmsoKCgpSmsoKCgpSmgqaCpqKCgoKCgqamggALEoKigoKClIKCAAgOkqaiAAgCgoKUpqaCgoKUgoKUAAwUgqKCgoKUgoLugpQACA6SpoKCgpQACAKClKaCgoKUAAgCgpQADx6UlJSUlJSUlAAIEpSigoKqlMKCgoKCgpSCpqKCgpSmABU6goKCgqaigqaipoKmgqaGgoKUgqaUAAMSgoKClKaigoKClKaigoKUgoKCgpSCgpSCgvqCgoKUqIKClIKCgpSCgoKClIKowpSClJSCgoKCpoKClIKCtIKCuKSU6oKCgoKUgoKUqIKCgoKUyqKCgoKUyoLKooKCgpSC+oKCioKqwoKCqIKogqiCqIKmgoKCgoKCgpSClIKClIKUgoKCgoKmuKKmgoLGgsa0goKCgpaUzoKCgpSCgpQACBCGpoLOgoKCgpaClILIgoKmgsiCkpKCgpSCgpSklJSCgpSCgpSCgoKmsoKClIKClIKClIIABhCCqIKqgqqCqIKqgqqCqoKogoKCpoIACRimqKY=", "1189-1204:1;1240-1265:1;1758-1770:1")]
-[assembly: GoPositionMap("golang.org/x/sys@v0.49.0/windows/types_windows.go", "types_windows.cs", "ADFkAL8E/gqSkpQAECyCxqKCggAYMoSEhILGpISEgoIAHE6CgoKCgoKCgpaCANwG4A7+/gCHAtYEgoKCgpQA7QGaBII=")]
+[assembly: GoPositionMap("golang.org/x/sys@v0.49.0/windows/syscall.go", "syscall.cs", "AA1KgoKUgoKsgoKClKqCgpSsooKUgqiCgqbOgqaCpoKmgg==")]
+[assembly: GoPositionMap("golang.org/x/sys@v0.49.0/windows/syscall_windows.go", "syscall_windows.cs", "AD6aAYKCgpSsgqqCrJqCgoKUrKKClIKogoKUppqCrIIAAqYFgqoAARCCqpiygoKClKaUgoKCgqaigpSCgpSClLS0tIKUgoKUgoKClIKUtLS0tLSCgpSCpoKCgoKElJSmgoKUgoKClKaigoKClJSmooKUgoKU2oKClLS0tIKEgoKUgoKUpoLIoqKWgoLKgoKCgpSmooKClKaigoKUpqKCgpSmooKClKaigoKUgoKUpoKSgoKClKaC5oKIgqaigoKCpoKClJKCgpSCgqaCgpSCgpSmgpSCgoKmgoKUgoKUpoKUgoKCpoKmgoKClIKClIKUlKaCpoKmgqaKgoKUADDoAaKClIKCgoKCAAkUooKUgoKCgoKCAAwaooKCgpSClIKCloKClISEpgAQJKKC3KailIKCjAACEIKClIKmgoKCgoKmgoKCgoKCpKaCgpSmgoKmooKClKaigoKUpqKCgpSmsoKCgpSmsoKCgpSmgqaCpqKCgoKCgqamggALEoKCgoKClIKC7oKmogAIAoKClKamgoKClIKClAAMFIKCgoKClIKC7oKU7oKmgoKClAAIAoKUpoKCgpQACAKClAANHpSUlJSUlJSUAAYSlKKCgqqUwoKCgoKClIKmooKClKYAFTqCgoKCpqKCpqKmgqaCpoaCgpSCppQAAxKCgoKUpqKCgoKUpoKCgpSCgoKClIKClIKCyoKCgpSogoKUgoKClIKCgoKUgqiClIKUlIKCgoKmgoKUgoK0goK4pJSqgoKCgpSCgpSogoKCgpSqooKCgpSqgqqCgoKClIKqgoKKgqrCgoKogqiCqIKogqaCgoKCgoKClIKUgoKUgpSCgoKCgqa4oqaCgqaCppSCgoKClpSugoKClIKClAAGEIamgq6CgoKCloKUgqiCgqaCqIKCkoKClKKClKSUlIKClIKClIKCgqaygoKUgoKUgoKUggAEEIKogqqCqoKogqqCqoKqgqiCgoKmggAHGKaopg==", "1189-1204:1;1240-1265:1;1758-1770:1")]
+[assembly: GoPositionMap("golang.org/x/sys@v0.49.0/windows/types_windows.go", "types_windows.cs", "AC5kAL8E/gqSkpQADiyCpqKCggAWMoSEhIKmpISEgoIAHE6CgoKCgoKCgpaCANwG4A7+/gCFAtYEgoKCgpQA6QGaBII=")]
 [assembly: GoPositionMap("golang.org/x/sys@v0.49.0/windows/zknownfolderids_windows.go", "zknownfolderids_windows.cs", "AAgQgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoI=")]
-[assembly: GoPositionMap("golang.org/x/sys@v0.49.0/windows/zsyscall_windows.go", "zsyscall_windows.cs", "AA4ygpSkqqiCgoKCgoKCgoKCgoKCgoKCgoKCgoKChIKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKWosKCpqLigqai4oKmooKCpqKCgpTigpSmooKClOKClKaiwoKUpqIADgKClKaiooKUpqIADgKClKaiwoKUpqKCgpSmoqKClKai4oKUpqLCgpSmooKCgpSmouKClKaiwoKUpqLCgpSmooKClAAQAoKUprIAEAKCgpSmouKClKai4oKUpqKigpSmooKClKaigoKUpqKCgpSmosKClKai4oKUpqIACgKClKaiwoKmoqKClKaiwoKUpqKigqaigoKClKaiAAwCgpSmouKClKaigoKUgoKUAAgCgoKClKaigoKU4oKClKaiooKmooKClOKCgpSmosKClKaigoKUgoKUAAgCgoKClKaiAAoCgpSmoqKCpqKigqaiooKmosKClKaigoKUpqKigpSmooKClIKClMKClKaygoKClKaiooKmoqKCpqKigqaiAA4CgpSmogAOAoKUpqLigpSmogAWAoKUpqLigpSmoqKClKaiooKUprLCgoKUprKigoKUpqKCgpSigpSmosKClKaiwoKUpqKCgpSigpSmosKClKaiooKUpqLCgpSmooKClKaiAAwCgpSmooKClIKClIKClKaiwoKUpqIAFgKClKaiAAoCgpSmssKCgpSmsqKCgpSmosKClKaigoKUpqLigpSmoqKClKaigoKClKaiAAoCgpSmoqKClKaigoKUgoKUwoKUpqKCgpTCgpSmooKClMKClKaCwqaigoKUgoKUwoKUpqIACAKClKaiooKUpqKigpSmoqKClKaiooKUpqKigpSmosKClKaigoKUprKigoKUpqKigpSmoqKCprKigoKUprLCgoKUprLCgoKUpqLCgqaCoqaiooKUpqIACAKClKai4oKmsoKCgpSmsqKCgpSmouKClKaygoKUAAoCgoKUpqIACAKClKaiAAoCgpSmogAOAoKUpqIACgKClKaywoKClKaiwoKmooKCgpSmogAIAoKUpoKipqKigpSmoqKClKaigoKUpoKipqLCgpSmosKClKaiwoKUpqKigpSmoqKClKaiooKUpqKigpSmoqKClKaiooKUpqKigpSmoqKClKaiooKUpqKCgpTCgpSmooKClMKClKaigoKUwoKUprKigoKUpqKCgpSmooKClKaiooKUpqKCgpSmosKClKaigoKUpoKCpqKigpSmosKClKaywoKClKaywoKClKaywoKClKaywoKClKaiwoKUprKCgoKUprLCgoKUprLCgoKUprKCgpTCgoKUprLCgoKUpqLigpSmooKClAAQAoKUpqKigpSmosKClKaygoKClKaiwoKUpqKigpSmgqKmoqKClKaiAAgCgpSmooKClKaigoKUooKUpqKCgpSmgoKmssKCgpSmooKClKaigoKUprKCgoKUprKCgpSigoKUprLCgoKUprLCgoKUprKigoKUpqKCgpSmoqKClKaiooKUpqKigpSmsoKCgpSmooKClKaigoKUpqKCgpSmooKClKaigoKUprKCgpTCgoKUpqKigpSmooKClKaigoKUpqKCgqaigoKmoqKClKaiooKUpqKigpSmooKCpqLCgpSmosKClKaygoKClKaiooKUprKCgoKUpqKigpSmsqKCgpSmooKCpqKCgqaiAAgCgpSmoqKCprKCgoKUprLCgoKUpqKigpSmosKClKayooKClKaiooKUpqKigpSmouKClKaygoKClKayooKClKay4oKClKaigoKmooKClKayooKClKaygoKClKaywoKClKaigoKmsqKCgpSmosKClKaiooKUpqIACgKClKaiAAgCgpSmoqKClKaiooKUpqKCgpTCgpSmsoKCgpSmsoKCgpSmsqKCgpSmsoKCgpSmouKClKaiwoKUpqIACAKClKaC4qai4oKUprLCgoKUpoKiprKCgoKUprKigoKUpqLigpSmgqKmgqKmsqKCgpSmsqKCgpSmouKClKaigoKmsqKCgpSmouKClKaygoKClKaiAAoCgpSmogAMAoKUpqLCgpSmosKClKai4oKUprKigoKUpqLCgpSmooKCprKCgpSigoKUpqKCgpTCgpSmsoKCgpSmsqKCgpSmsoKCgpSmsqKCgpSmsoKCgpSmsoKCgpSmsoKCgpSmoqKClKaygoKClKaygoKClKaiooKUpqKigpSmosKClKaiwoKUprLCgoKUprKCgpSigoKUprKCgpSigoKUprKCgpSCgoKUprKCgpSCgoKUpqKigpSmoqKClKaiooKUpqKigpSmooKClKaigoKUprLCgoKUpqLCgpSmoqKClKai4oKUpqKCgpTigpSmooKClOKClKaiwoKUpqKCgpSmoqKClKaigoKUpqKCgpSmooKClKaygoKClKaigoKUpqKCgpSmoqKClKaiooKUpqKCgpSmooKClKaigoKUpqKCgpSmoqKClKaigoKUpqKCgoKUpqKigpSmooKClKaiwoKUpqKCgqaigoKUpqKigpSmooKClKaiooKUprKigoKUpqLigpSmooKClKaigoKUprKCgoKUpqLigpSmooKClKaigoKUgoKUpqKCgpSmooKClKaigoKUpqLCgpSmosKClKaigoKUprKCgoKUpqKCgpSCgqaigoKUpqKCgpSmoqKClKaiooKUpqKigpSmooKClKaiAAgCgpSmsoKCgpSmooKClKaigoKUpqKigpSmoqKClKaiooKUpqKigpSmooKClKaigoKmosKClKaygoKUgoKClKaygoKClKai4oKUpqKCgpTigpSmosKClKai4oKUpoIACgKmosKClKaiooKUpqLigpSmogAKAoKUpqLigpSmogAIAoKUpqIACAKClKaigoKUgoKUAAgCgpSmosKClKaiwoKUpqLCgpSmosKClKaiwoKUpqKigpSmoqKClKaiooKmoqKClKaiooKmogAIAoKUpqIACAKClKaigoKmguKmoqKClKaCwqaCwqaigoKmosKClKaiooKUpqIACAKClKaigoKUpoKipoKCpqLCgqaiwoKUpqLCgpSmosKClKaiooKUpqKigpSmoqKClKaigoKUpqKCgpSigpSmooKClIKmosKClKai4oKUpqKigpSmoqKClKaigoKUpqIACAKClKaiAAgCgpSmssKCgpSmogAIAoKUpqKCgpSmoqKClKaiooKUpqLCgpSmsuKCgpSmouKClKaiooKUpqLCgpSmouKClKaiAAoCgpSmogAIAoKUpqIACAKClKaiooKUpqLCgpSmsqKCgpSmosKClKaiwoKUpqLCgpSmoqKClKaiwoKUpqKigpSmssKCgpSmosKClKaiAAgCgpSmgqKmoqKClKaigoKUprKigoKUpqKCgqaigoKmoqKClKaigoKmooKCprKigoKUpqKCgqaigoKmooKCprKigoKUprLCgoKUpqLCgqaigoKUpqKCgpSigpSmoqKClKaiwoKUprKCgoKUprLCgoKUpqKCgoKUpqLCgpSmooKCgpSmogAIAoKUpqKCgpSmooKClKaiwoKUpoKipqIACAKClKaigoKUpqKigpSmsuKCgpSmooKClOKClKaiAAgCgpSmosKClKaigoKUpqLCgpSmogAKAoKUpqIADgKClKaiAAgCgpSmogAKAoKUprKigoKUpqKigpSmoqKClKaigoKUpqKigpSmsoKCgpSmsqKCgpSmosKClKaygoKClKayooKClKaygoKClIKCgpSmssKCgpSmosKClKaiwoKUpqKCgpSmooKCprKCgpTigoKUpqKCgpTCgpSmoqKClKaigoKUprKCgoKUpqLCgpSmgoKmoqKClA==")]
+[assembly: GoPositionMap("golang.org/x/sys@v0.49.0/windows/zsyscall_windows.go", "zsyscall_windows.cs", "AA4ygpSkqqiCgoKCgoKCgoKCgoKCgoKCgoKCgoKChIKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKWosKCpqLigqai4oKmooKCpqKCgpTigpSmooKClOKClKaiwoKUpqIADgKClKaiooKUpqIADgKClKaiwoKUpqKCgpSmoqKClKai4oKUpqLCgpSmooKCgpSmouKClKaiwoKUpqLCgpSmooKClAAQAoKUprIAEAKCgpSmouKClKai4oKUpqKigpSmooKClKaigoKUpqKCgpSmosKClKai4oKUpqIACgKClKaiwoKmoqKClKaiwoKUpqKigqaigoKClKaiAAwCgpSmouKClKaigoKUgoKUAAgCgoKClKaigoKU4oKClKaiooKmooKClOKCgpSmosKClKaigoKUgoKUAAgCgoKClKaiAAoCgpSmoqKCpqKigqaiooKmosKClKaigoKUpqKigpSmooKClIKClMKClKaygoKClKaiooKmoqKCpqKigqaiAA4CgpSmogAOAoKUpqLigpSmogAWAoKUpqLigpSmoqKClKaiooKUprLCgoKUprKigoKUpqKCgpSigpSmosKClKaiwoKUpqKCgpSigpSmosKClKaiooKUpqLCgpSmooKClKaiAAwCgpSmooKClIKClIKClKaiwoKUpqIAFgKClKaiAAoCgpSmssKCgpSmsqKCgpSmosKClKaigoKUpqLigpSmoqKClKaigoKClKaiAAoCgpSmoqKClKaigoKUgoKUwoKUpqKCgpTCgpSmooKClMKClKaCwqaigoKUgoKUwoKUpqIACAKClKaiooKUpqKigpSmoqKClKaiooKUpqKigpSmosKClKaigoKUprKigoKUpqKigpSmoqKCprKigoKUprLCgoKUprLCgoKUpqLCgqaCoqaiooKUpqIACAKClKai4oKmsoKCgpSmsqKCgpSmouKClKaygoKUAAoCgoKUpqIACAKClKaiAAoCgpSmogAOAoKUpqIACgKClKaywoKClKaiwoKmooKCgpSmogAIAoKUpoKipqKigpSmoqKClKaigoKUpoKipqLCgpSmosKClKaiwoKUpqKigpSmoqKClKaiooKUpqKigpSmoqKClKaiooKUpqKigpSmoqKClKaiooKUpqKCgpTCgpSmooKClMKClKaigoKUwoKUprKigoKUpqKCgpSmooKClKaiooKUpqKCgpSmosKClKaikoKUpoKCpqKygpSmosKClKaywoKClKaywoKClKaywoKClKaywoKClKaiwoKUprKSgoKUprLCgoKUprLCgoKUprKCgpTCgoKUprLCgoKUpqLigpSmooKClAAQAoKUpqKigpSmosKClKaygoKClKaiwoKUpqKigpSmgqKmoqKClKaiAAkCgpSmooKClKaigoKUooKUpqKCgpSmgoKmssKCgpSmooKClKaigoKUprKCgoKUprKCgpSigoKUprLCgoKUprLCgoKUprKigoKUpqKCgpSmoqKClKaiooKUpqKigpSmsoKCgpSmooKClKaigoKUpqKCgpSmooKClKaigoKUprKCgpTCgoKUpqKigpSmooKClKaigoKUpqKCgqaigoKmoqKClKaiooKUpqKigpSmooKCpqLCgpSmosKClKaygoKClKaiooKUprKCgoKUpqKigpSmsqKCgpSmooKCpqKCgqaiAAgCgpSmoqKCprKCgoKUprLCgoKUpqKigpSmosKClKayooKClKaiooKUpqKigpSmouKClKaygoKClKayooKClKay4oKClKaigoKmooKClKayooKClKaygoKClKaywoKClKaigoKmsqKCgpSmosKClKaiooKUpqIACgKClKaiAAgCgpSmoqKClKaiooKUpqKCgpTSgpSmsoKCgpSmsoKCgpSmsqKCgpSmsoKCgpSmouKClKaiwoKUpqIACAKClKaC4qai8oKUprLCgoKUpoKiprKCgoKUprKigoKUpqLigpSmgqKmgqKmsqKCgpSmsqKCgpSmouKClKaigoKmsqKCgpSmouKClKaygoKClKaiAAoCgpSmogAMAoKUpqLCgpSmosKClKai4oKUprKigoKUpqLCgpSmooKCprKCgpSigoKUpqKCgpTCgpSmsoKCgpSmsqKCgpSmsoKCgpSmsqKCgpSmsoKCgpSmsoKCgpSmsoKCgpSmorKClKaygoKClKaygoKClKaiooKUpqKigpSmosKClKaiwoKUprLCgoKUprKCgpSigoKUprKCgpSigoKUprKCgpSCgoKUprKCgpSCgoKUpqKygpSmoqKClKaiooKUpqKigpSmooKClKaigoKUprLCgoKUpqLCgpSmoqKClKai4oKUpqKCgpTygpSmooKClPKClKaiwoKUpqKCgpSmoqKClKaigoKUpqKCgpSmooKClKaygoKClKaigoKUpqKCgpSmoqKClKaiooKUpqKCgpSmooKClKaigoKUpqKCgpSmoqKClKaigoKUpqKCgoKUpqKigpSmooKClKaiwoKUpqKCgqaigoKUpqKigpSmopKClKaiooKUprKigoKUpqLigpSmooKClKaigoKUprKCgoKUpqLigpSmooKClKaigoKUgoKUpqKCgpSmooKClKaigoKUpqLCgpSmosKClKaigoKUprKCgoKUpqKCgpSCgqaigoKUpqKCgpSmoqKClKaiooKUpqKygpSmooKClKaiAAgCgpSmsoKCgpSmooKClKaigoKUpqKigpSmoqKClKaiooKUpqKigpSmooKClKaigoKmotKClKaygoKUgoKClKaygoKClKai4oKUpqKCgpTygpSmosKClKai8oKUpoIACgKmotKClKaiooKUpqLigpSmogAKAoKUpqLigpSmogAIAoKUpqIACAKClKaigoKUgoKUAAgCgpSmosKClKaiwoKUpqLCgpSmosKClKaiwoKUpqKigpSmoqKClKaiooKmoqKClKaiooKmogAIAoKUpqIACAKClKaigoKmguKmoqKClKaCwqaCwqaigoKmosKClKaiooKUpqIACAKClKaigoKUpoKipoKCpqLCgqaiwoKUpqLCgpSmosKClKaiooKUpqKigpSmoqKClKaigoKUpqKCgpSigpSmooKClIKmosKClKai4oKUpqKigpSmoqKClKaigoKUpqIACAKClKaiAAgCgpSmssKCgpSmogAIAoKUpqKCgpSmoqKClKaiooKUpqLCgpSmsuKCgpSmouKClKaiooKUpqLCgpSmouKClKaiAAoCgpSmogAIAoKUpqIACAKClKaiooKUpqLCgpSmsqKCgpSmosKClKaiwoKUpqLCgpSmoqKClKaiwoKUpqKigpSmssKCgpSmosKClKaiAAgCgpSmgqKmoqKClKaigoKUprKigoKUpqKCgqaigoKmoqKClKaigoKmooKCprKigoKUpqKCgqaigoKmooKCprKigoKUprLCgoKUpqLCgqaigoKUpqKCgpSigpSmoqKClKaiwoKUprKCgoKUprLCgoKUpqKCgoKUpqLCgpSmooKCgpSmogAIAoKUpqKCgpSmooKClKaiwoKUpoKipqIACAKClKaigoKUpqKigpSmsuKCgpSmooKClPKClKaiAAkCgpSmosKClKaigoKUpqLCgpSmogALAoKUpqIADwKClKaiAAkCgpSmogALAoKUprKigoKUpqKigpSmoqKClKaigoKUpqKigpSmsoKCgpSmsqKCgpSmosKClKaygoKClKayooKClKaygoKClIKCgpSmssKCgpSmosKClKaiwoKUpqKCgpSmooKCprKCgpTigoKUpqKCgpTCgpSmoqKClKaigoKUprKCgoKUpqLCgpSmgoKmoqKClA==")]
 // </GoSourcePositionMaps>
 
 namespace go.golang.org.x.sys;
+
+using static go.golang.org.x.sys.windows_package;
+using net = go.net_package;
+using syscall = go.syscall_package;
+using ꓸꓸꓸuintptr = variadic<uintptr>;
 
 [GoPackage("windows", ImportPath = "golang.org/x/sys/windows")]
 public static partial class windows_package
@@ -151,17 +161,16 @@ public static partial class windows_package
     // <TypeAccessibility>
     [GoLocalName("_FILE_END_OF_FILE_INFO")] internal partial struct Ftruncate__FILE_END_OF_FILE_INFO {}
     internal partial struct bufToUTF16_sl {}
-    internal partial struct canDoSearchSystem32Onceᴛ1 {}
-    internal partial struct connectExFuncᴛ1 {}
+    [GoBoxViews] internal partial struct canDoSearchSystem32Onceᴛ1 {}
+    [GoBoxViews] internal partial struct connectExFuncᴛ1 {}
     internal partial struct getBuf_sl {}
-    [GoValueClone("PathBuffer")] internal partial struct mountPointReparseBuffer {}
-    internal partial struct reparseDataBuffer {}
-    internal partial struct sendRecvMsgFuncᴛ1 {}
-    [GoValueClone("PathBuffer")] internal partial struct symbolicLinkReparseBuffer {}
+    [GoBoxViews] [GoValueClone("PathBuffer")] internal partial struct mountPointReparseBuffer {}
+    [GoBoxViews] internal partial struct reparseDataBuffer {}
+    [GoBoxViews] internal partial struct sendRecvMsgFuncᴛ1 {}
+    [GoBoxViews] [GoValueClone("PathBuffer")] internal partial struct symbolicLinkReparseBuffer {}
     internal partial struct sysLinger {}
     internal partial struct utf16ToBuf_sl {}
     [GoValueClone("FileName", "AlternateFileName")] internal partial struct win32finddata1 {}
-    public partial class Pointer {}
     [GoLocalName("ResourceIDOrString")] public partial interface ResourceIDOrStringᴅ {}
     public partial interface Sockaddr {}
     public partial struct ACCESS_ALLOWED_ACE {}
@@ -291,8 +300,8 @@ public static partial class windows_package
     public partial struct LIST_ENTRY {}
     public partial struct LUID {}
     public partial struct LUIDAndAttributes {}
-    public partial struct LazyDLL {}
-    public partial struct LazyProc {}
+    [GoBoxViews] public partial struct LazyDLL {}
+    [GoBoxViews] public partial struct LazyProc {}
     public partial struct Linger {}
     public partial struct MULTIPLE_TRUSTEE_OPERATION {}
     public partial struct MemoryBasicInformation {}
@@ -320,6 +329,7 @@ public static partial class windows_package
     public partial struct PROCESS_BASIC_INFORMATION {}
     public partial struct PSAPI_WORKING_SET_EX_BLOCK {}
     public partial struct PSAPI_WORKING_SET_EX_INFORMATION {}
+    public partial struct Pointer {}
     public partial struct Proc {}
     public partial struct ProcThreadAttributeList {}
     public partial struct ProcThreadAttributeListContainer {}
@@ -340,9 +350,9 @@ public static partial class windows_package
     [GoValueClone("Pad")] public partial struct RawSockaddrAny {}
     [GoValueClone("AddressFamily", "BtAddr", "ServiceClassId", "Port")] public partial struct RawSockaddrBth {}
     public partial struct RawSockaddrInet {}
-    [GoValueClone("Addr", "Zero")] public partial struct RawSockaddrInet4 {}
-    [GoValueClone("Addr")] public partial struct RawSockaddrInet6 {}
-    [GoValueClone("Path")] public partial struct RawSockaddrUnix {}
+    [GoBoxViews] [GoValueClone("Addr", "Zero")] public partial struct RawSockaddrInet4 {}
+    [GoBoxViews] [GoValueClone("Addr")] public partial struct RawSockaddrInet6 {}
+    [GoBoxViews] [GoValueClone("Path")] public partial struct RawSockaddrUnix {}
     public partial struct Rect {}
     public partial struct RemoveDeviceParams {}
     public partial struct ResourceID {}
@@ -372,11 +382,11 @@ public static partial class windows_package
     public partial struct Servent {}
     public partial struct SidIdentifierAuthority {}
     public partial struct SmallRect {}
-    [GoValueClone("raw")] public partial struct SockaddrBth {}
+    [GoBoxViews] [GoValueClone("raw")] public partial struct SockaddrBth {}
     public partial struct SockaddrGen {}
-    [GoValueClone("Addr", "raw")] public partial struct SockaddrInet4 {}
-    [GoValueClone("Addr", "raw")] public partial struct SockaddrInet6 {}
-    [GoValueClone("raw")] public partial struct SockaddrUnix {}
+    [GoBoxViews] [GoValueClone("Addr", "raw")] public partial struct SockaddrInet4 {}
+    [GoBoxViews] [GoValueClone("Addr", "raw")] public partial struct SockaddrInet6 {}
+    [GoBoxViews] [GoValueClone("raw")] public partial struct SockaddrUnix {}
     public partial struct SocketAddress {}
     public partial struct StartupInfo {}
     public partial struct StartupInfoEx {}
@@ -418,6 +428,13 @@ public static partial class windows_package
     public partial struct WinTrustSignatureSettings {}
     // </TypeAccessibility>
 
+    // This package initializes from ᴛᴛinit (package_init.cs). A program's entry point runs
+    // it before main; with no Go main to do that (a library used from C#, a test host), this runs it.
+
+    // <PackageInitializers>
+    [GoInit] internal static void initᴛᴛpackage() => builtin.initLibrary(ᴛᴛinit);
+    // </PackageInitializers>
+
     // Go initializes an imported package before the importing package, for every import
     // form - not only the blank one. .NET would never load an assembly nothing has touched
     // yet, so each import that initializes anything is forced below: once per assembly, and
@@ -446,38 +463,260 @@ public static partial class windows_package
 // in Go's declaration order.
 
 // <MethodHolders>
-[GoMethodHost(typeof(windows_package.CONFIGRET)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class windowsᴛCONFIGRET;
-[GoMethodHost(typeof(windows_package.DLL)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class windowsᴛDLL;
-[GoMethodHost(typeof(windows_package.DLLError)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class windowsᴛDLLError;
-[GoMethodHost(typeof(windows_package.DevInfo)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class windowsᴛDevInfo;
-[GoMethodHost(typeof(windows_package.DevInfoListDetailData)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class windowsᴛDevInfoListDetailData;
-[GoMethodHost(typeof(windows_package.DevInstallParams)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class windowsᴛDevInstallParams;
-[GoMethodHost(typeof(windows_package.DrvInfoData)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class windowsᴛDrvInfoData;
-[GoMethodHost(typeof(windows_package.DrvInfoDetailData)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class windowsᴛDrvInfoDetailData;
-[GoMethodHost(typeof(windows_package.Filetime)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class windowsᴛFiletime;
-[GoMethodHost(typeof(windows_package.GUID)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class windowsᴛGUID;
-[GoMethodHost(typeof(windows_package.LazyDLL)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class windowsᴛLazyDLL;
-[GoMethodHost(typeof(windows_package.LazyProc)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class windowsᴛLazyProc;
-[GoMethodHost(typeof(windows_package.MibIpForwardTable2)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class windowsᴛMibIpForwardTable2;
-[GoMethodHost(typeof(windows_package.NTStatus)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class windowsᴛNTStatus;
-[GoMethodHost(typeof(windows_package.NTString)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class windowsᴛNTString;
-[GoMethodHost(typeof(windows_package.NTUnicodeString)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class windowsᴛNTUnicodeString;
-[GoMethodHost(typeof(windows_package.PSAPI_WORKING_SET_EX_BLOCK)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class windowsᴛPSAPI_WORKING_SET_EX_BLOCK;
-[GoMethodHost(typeof(windows_package.Proc)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class windowsᴛProc;
-[GoMethodHost(typeof(windows_package.ProcThreadAttributeListContainer)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class windowsᴛProcThreadAttributeListContainer;
-[GoMethodHost(typeof(windows_package.RawSockaddrAny)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class windowsᴛRawSockaddrAny;
-[GoMethodHost(typeof(windows_package.SECURITY_DESCRIPTOR)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class windowsᴛSECURITY_DESCRIPTOR;
-[GoMethodHost(typeof(windows_package.SID)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class windowsᴛSID;
-[GoMethodHost(typeof(windows_package.SockaddrBth)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class windowsᴛSockaddrBth;
-[GoMethodHost(typeof(windows_package.SockaddrInet4)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class windowsᴛSockaddrInet4;
-[GoMethodHost(typeof(windows_package.SockaddrInet6)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class windowsᴛSockaddrInet6;
-[GoMethodHost(typeof(windows_package.SockaddrUnix)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class windowsᴛSockaddrUnix;
-[GoMethodHost(typeof(windows_package.SocketAddress)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class windowsᴛSocketAddress;
-[GoMethodHost(typeof(windows_package.Timespec)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class windowsᴛTimespec;
-[GoMethodHost(typeof(windows_package.Timeval)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class windowsᴛTimeval;
-[GoMethodHost(typeof(windows_package.Token)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class windowsᴛToken;
-[GoMethodHost(typeof(windows_package.Tokengroups)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class windowsᴛTokengroups;
-[GoMethodHost(typeof(windows_package.Tokenmandatorylabel)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class windowsᴛTokenmandatorylabel;
-[GoMethodHost(typeof(windows_package.Tokenprivileges)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class windowsᴛTokenprivileges;
-[GoMethodHost(typeof(windows_package.WaitStatus)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class windowsᴛWaitStatus;
+[GoMethodHost(typeof(windows_package.CONFIGRET)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class windowsᴛCONFIGRET;
+[GoMethodHost(typeof(windows_package.DLL)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class windowsᴛDLL;
+[GoMethodHost(typeof(windows_package.DLLError)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class windowsᴛDLLError;
+[GoMethodHost(typeof(windows_package.DevInfo)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class windowsᴛDevInfo;
+[GoMethodHost(typeof(windows_package.DevInfoListDetailData)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class windowsᴛDevInfoListDetailData;
+[GoMethodHost(typeof(windows_package.DevInstallParams)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class windowsᴛDevInstallParams;
+[GoMethodHost(typeof(windows_package.DrvInfoData)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class windowsᴛDrvInfoData;
+[GoMethodHost(typeof(windows_package.DrvInfoDetailData)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class windowsᴛDrvInfoDetailData;
+[GoMethodHost(typeof(windows_package.Filetime)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class windowsᴛFiletime;
+[GoMethodHost(typeof(windows_package.GUID)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class windowsᴛGUID;
+[GoMethodHost(typeof(windows_package.LazyDLL)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class windowsᴛLazyDLL;
+[GoMethodHost(typeof(windows_package.LazyProc)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class windowsᴛLazyProc;
+[GoMethodHost(typeof(windows_package.MibIpForwardTable2)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class windowsᴛMibIpForwardTable2;
+[GoMethodHost(typeof(windows_package.NTStatus)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class windowsᴛNTStatus;
+[GoMethodHost(typeof(windows_package.NTString)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class windowsᴛNTString;
+[GoMethodHost(typeof(windows_package.NTUnicodeString)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class windowsᴛNTUnicodeString;
+[GoMethodHost(typeof(windows_package.PSAPI_WORKING_SET_EX_BLOCK)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class windowsᴛPSAPI_WORKING_SET_EX_BLOCK;
+[GoMethodHost(typeof(windows_package.Proc)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class windowsᴛProc;
+[GoMethodHost(typeof(windows_package.ProcThreadAttributeListContainer)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class windowsᴛProcThreadAttributeListContainer;
+[GoMethodHost(typeof(windows_package.RawSockaddrAny)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class windowsᴛRawSockaddrAny;
+[GoMethodHost(typeof(windows_package.SECURITY_DESCRIPTOR)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class windowsᴛSECURITY_DESCRIPTOR;
+[GoMethodHost(typeof(windows_package.SID)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class windowsᴛSID;
+[GoMethodHost(typeof(windows_package.SockaddrBth)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class windowsᴛSockaddrBth;
+[GoMethodHost(typeof(windows_package.SockaddrInet4)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class windowsᴛSockaddrInet4;
+[GoMethodHost(typeof(windows_package.SockaddrInet6)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class windowsᴛSockaddrInet6;
+[GoMethodHost(typeof(windows_package.SockaddrUnix)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class windowsᴛSockaddrUnix;
+[GoMethodHost(typeof(windows_package.SocketAddress)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class windowsᴛSocketAddress;
+[GoMethodHost(typeof(windows_package.Timespec)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class windowsᴛTimespec;
+[GoMethodHost(typeof(windows_package.Timeval)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class windowsᴛTimeval;
+[GoMethodHost(typeof(windows_package.Token)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class windowsᴛToken;
+[GoMethodHost(typeof(windows_package.Tokengroups)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class windowsᴛTokengroups;
+[GoMethodHost(typeof(windows_package.Tokenmandatorylabel)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class windowsᴛTokenmandatorylabel;
+[GoMethodHost(typeof(windows_package.Tokenprivileges)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class windowsᴛTokenprivileges;
+[GoMethodHost(typeof(windows_package.WaitStatus)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class windowsᴛWaitStatus;
 // </MethodHolders>
+
+// A Go method's body sits in its package class beside its type, named with a trailing U+2054 (`String⁔`),
+// which no Go identifier can spell. The Go-named extension method its holder declares is a one-line
+// forwarder to that body: every call, interface and method set reads the forwarder, and the runtime names
+// the body's frame as the Go method.
+// <MethodForwarders>
+partial class windowsᴛCONFIGRET {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static @string Error(this CONFIGRET ret) => windows_package.Error⁔(ret);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static Errno Win32Error(this CONFIGRET ret, Errno defaultError) => windows_package.Win32Error⁔(ret, defaultError);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static error Unwrap(this CONFIGRET ret) => windows_package.Unwrap⁔(ret);
+}
+partial class windowsᴛDLL {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static (ж<Proc> proc, error err) FindProc(this ж<DLL> Ꮡd, @string name) => windows_package.FindProc⁔(Ꮡd, name);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Proc> MustFindProc(this ж<DLL> Ꮡd, @string name) => windows_package.MustFindProc⁔(Ꮡd, name);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static (ж<Proc> proc, error err) FindProcByOrdinal(this ж<DLL> Ꮡd, uintptr ordinal) => windows_package.FindProcByOrdinal⁔(Ꮡd, ordinal);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Proc> MustFindProcByOrdinal(this ж<DLL> Ꮡd, uintptr ordinal) => windows_package.MustFindProcByOrdinal⁔(Ꮡd, ordinal);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static error /*err*/ Release(this ref DLL d) => windows_package.Release⁔(ref d);
+}
+partial class windowsᴛDLLError {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static @string Error(this ref DLLError e) => windows_package.Error⁔(ref e);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static error Unwrap(this ref DLLError e) => windows_package.Unwrap⁔(ref e);
+}
+partial class windowsᴛDevInfo {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static (ж<DevInfoListDetailData>, error) DeviceInfoListDetail(this DevInfo deviceInfoSet) => windows_package.DeviceInfoListDetail⁔(deviceInfoSet);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static (ж<DevInfoData>, error) CreateDeviceInfo(this DevInfo deviceInfoSet, @string deviceName, ж<GUID> ᏑclassGUID, @string deviceDescription, uintptr hwndParent, DICD creationFlags) => windows_package.CreateDeviceInfo⁔(deviceInfoSet, deviceName, ᏑclassGUID, deviceDescription, hwndParent, creationFlags);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static (ж<DevInfoData>, error) EnumDeviceInfo(this DevInfo deviceInfoSet, nint memberIndex) => windows_package.EnumDeviceInfo⁔(deviceInfoSet, memberIndex);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static error Close(this DevInfo deviceInfoSet) => windows_package.Close⁔(deviceInfoSet);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static error BuildDriverInfoList(this DevInfo deviceInfoSet, ж<DevInfoData> ᏑdeviceInfoData, SPDIT driverType) => windows_package.BuildDriverInfoList⁔(deviceInfoSet, ᏑdeviceInfoData, driverType);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static error CancelDriverInfoSearch(this DevInfo deviceInfoSet) => windows_package.CancelDriverInfoSearch⁔(deviceInfoSet);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static (ж<DrvInfoData>, error) EnumDriverInfo(this DevInfo deviceInfoSet, ж<DevInfoData> ᏑdeviceInfoData, SPDIT driverType, nint memberIndex) => windows_package.EnumDriverInfo⁔(deviceInfoSet, ᏑdeviceInfoData, driverType, memberIndex);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static (ж<DrvInfoData>, error) SelectedDriver(this DevInfo deviceInfoSet, ж<DevInfoData> ᏑdeviceInfoData) => windows_package.SelectedDriver⁔(deviceInfoSet, ᏑdeviceInfoData);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static error SetSelectedDriver(this DevInfo deviceInfoSet, ж<DevInfoData> ᏑdeviceInfoData, ж<DrvInfoData> ᏑdriverInfoData) => windows_package.SetSelectedDriver⁔(deviceInfoSet, ᏑdeviceInfoData, ᏑdriverInfoData);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static (ж<DrvInfoDetailData>, error) DriverInfoDetail(this DevInfo deviceInfoSet, ж<DevInfoData> ᏑdeviceInfoData, ж<DrvInfoData> ᏑdriverInfoData) => windows_package.DriverInfoDetail⁔(deviceInfoSet, ᏑdeviceInfoData, ᏑdriverInfoData);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static error DestroyDriverInfoList(this DevInfo deviceInfoSet, ж<DevInfoData> ᏑdeviceInfoData, SPDIT driverType) => windows_package.DestroyDriverInfoList⁔(deviceInfoSet, ᏑdeviceInfoData, driverType);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static error CallClassInstaller(this DevInfo deviceInfoSet, DI_FUNCTION installFunction, ж<DevInfoData> ᏑdeviceInfoData) => windows_package.CallClassInstaller⁔(deviceInfoSet, installFunction, ᏑdeviceInfoData);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static (Handle, error) OpenDevRegKey(this DevInfo deviceInfoSet, ж<DevInfoData> ᏑDeviceInfoData, DICS_FLAG Scope, uint32 HwProfile, DIREG KeyType, uint32 samDesired) => windows_package.OpenDevRegKey⁔(deviceInfoSet, ᏑDeviceInfoData, Scope, HwProfile, KeyType, samDesired);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static (any, error) DeviceRegistryProperty(this DevInfo deviceInfoSet, ж<DevInfoData> ᏑdeviceInfoData, SPDRP property) => windows_package.DeviceRegistryProperty⁔(deviceInfoSet, ᏑdeviceInfoData, property);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static error SetDeviceRegistryProperty(this DevInfo deviceInfoSet, ж<DevInfoData> ᏑdeviceInfoData, SPDRP property, slice<byte> propertyBuffers) => windows_package.SetDeviceRegistryProperty⁔(deviceInfoSet, ᏑdeviceInfoData, property, propertyBuffers);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static error SetDeviceRegistryPropertyString(this DevInfo deviceInfoSet, ж<DevInfoData> ᏑdeviceInfoData, SPDRP property, @string str) => windows_package.SetDeviceRegistryPropertyString⁔(deviceInfoSet, ᏑdeviceInfoData, property, str);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static (ж<DevInstallParams>, error) DeviceInstallParams(this DevInfo deviceInfoSet, ж<DevInfoData> ᏑdeviceInfoData) => windows_package.DeviceInstallParams⁔(deviceInfoSet, ᏑdeviceInfoData);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static (@string, error) DeviceInstanceID(this DevInfo deviceInfoSet, ж<DevInfoData> ᏑdeviceInfoData) => windows_package.DeviceInstanceID⁔(deviceInfoSet, ᏑdeviceInfoData);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static error ClassInstallParams(this DevInfo deviceInfoSet, ж<DevInfoData> ᏑdeviceInfoData, ж<ClassInstallHeader> ᏑclassInstallParams, uint32 classInstallParamsSize, ж<uint32> ᏑrequiredSize) => windows_package.ClassInstallParams⁔(deviceInfoSet, ᏑdeviceInfoData, ᏑclassInstallParams, classInstallParamsSize, ᏑrequiredSize);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static error SetDeviceInstallParams(this DevInfo deviceInfoSet, ж<DevInfoData> ᏑdeviceInfoData, ж<DevInstallParams> ᏑdeviceInstallParams) => windows_package.SetDeviceInstallParams⁔(deviceInfoSet, ᏑdeviceInfoData, ᏑdeviceInstallParams);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static error SetClassInstallParams(this DevInfo deviceInfoSet, ж<DevInfoData> ᏑdeviceInfoData, ж<ClassInstallHeader> ᏑclassInstallParams, uint32 classInstallParamsSize) => windows_package.SetClassInstallParams⁔(deviceInfoSet, ᏑdeviceInfoData, ᏑclassInstallParams, classInstallParamsSize);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static (ж<DevInfoData>, error) SelectedDevice(this DevInfo deviceInfoSet) => windows_package.SelectedDevice⁔(deviceInfoSet);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static error SetSelectedDevice(this DevInfo deviceInfoSet, ж<DevInfoData> ᏑdeviceInfoData) => windows_package.SetSelectedDevice⁔(deviceInfoSet, ᏑdeviceInfoData);
+}
+partial class windowsᴛDevInfoListDetailData {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static uint32 unsafeSizeOf(this ref DevInfoListDetailData _) => windows_package.unsafeSizeOf⁔(ref _);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static @string RemoteMachineName(this ref DevInfoListDetailData data) => windows_package.RemoteMachineName⁔(ref data);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static error SetRemoteMachineName(this ref DevInfoListDetailData data, @string remoteMachineName) => windows_package.SetRemoteMachineName⁔(ref data, remoteMachineName);
+}
+partial class windowsᴛDevInstallParams {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static @string DriverPath(this ref DevInstallParams @params) => windows_package.DriverPath⁔(ref @params);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static error SetDriverPath(this ref DevInstallParams @params, @string driverPath) => windows_package.SetDriverPath⁔(ref @params, driverPath);
+}
+partial class windowsᴛDrvInfoData {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static @string Description(this ref DrvInfoData data) => windows_package.Description⁔(ref data);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static error SetDescription(this ref DrvInfoData data, @string description) => windows_package.SetDescription⁔(ref data, description);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static @string MfgName(this ref DrvInfoData data) => windows_package.MfgName⁔(ref data);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static error SetMfgName(this ref DrvInfoData data, @string mfgName) => windows_package.SetMfgName⁔(ref data, mfgName);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static @string ProviderName(this ref DrvInfoData data) => windows_package.ProviderName⁔(ref data);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static error SetProviderName(this ref DrvInfoData data, @string providerName) => windows_package.SetProviderName⁔(ref data, providerName);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool IsNewer(this ref DrvInfoData data, Filetime driverDate, uint64 driverVersion) => windows_package.IsNewer⁔(ref data, driverDate, driverVersion);
+}
+partial class windowsᴛDrvInfoDetailData {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static uint32 unsafeSizeOf(this ref DrvInfoDetailData _) => windows_package.unsafeSizeOf⁔(ref _);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static @string SectionName(this ref DrvInfoDetailData data) => windows_package.SectionName⁔(ref data);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static @string InfFileName(this ref DrvInfoDetailData data) => windows_package.InfFileName⁔(ref data);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static @string DrvDescription(this ref DrvInfoDetailData data) => windows_package.DrvDescription⁔(ref data);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static @string HardwareID(this ref DrvInfoDetailData data) => windows_package.HardwareID⁔(ref data);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static slice<@string> CompatIDs(this ref DrvInfoDetailData data) => windows_package.CompatIDs⁔(ref data);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static slice<uint16> getBuf(this ref DrvInfoDetailData data) => windows_package.getBuf⁔(ref data);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool IsCompatible(this ref DrvInfoDetailData data, @string hwid) => windows_package.IsCompatible⁔(ref data, hwid);
+}
+partial class windowsᴛFiletime {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static int64 Nanoseconds(this ref Filetime ft) => windows_package.Nanoseconds⁔(ref ft);
+}
+partial class windowsᴛGUID {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static @string String(this GUID guidʗp) => windows_package.String⁔(guidʗp);
+}
+partial class windowsᴛLazyDLL {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static error Load(this ж<LazyDLL> Ꮡd) => windows_package.Load⁔(Ꮡd);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static void mustLoad(this ж<LazyDLL> Ꮡd) => windows_package.mustLoad⁔(Ꮡd);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static uintptr Handle(this ж<LazyDLL> Ꮡd) => windows_package.Handle⁔(Ꮡd);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<LazyProc> NewProc(this ж<LazyDLL> Ꮡd, @string name) => windows_package.NewProc⁔(Ꮡd, name);
+}
+partial class windowsᴛLazyProc {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static error Find(this ж<LazyProc> Ꮡp) => windows_package.Find⁔(Ꮡp);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static void mustFind(this ж<LazyProc> Ꮡp) => windows_package.mustFind⁔(Ꮡp);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static uintptr Addr(this ж<LazyProc> Ꮡp) => windows_package.Addr⁔(Ꮡp);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static (uintptr r1, uintptr r2, error lastErr) Call(this ж<LazyProc> Ꮡp, params ꓸꓸꓸuintptr aʗp) => windows_package.Call⁔(Ꮡp, aʗp);
+}
+partial class windowsᴛMibIpForwardTable2 {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static slice<MibIpForwardRow2> Rows(this ref MibIpForwardTable2 t) => windows_package.Rows⁔(ref t);
+}
+partial class windowsᴛNTStatus {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static syscall.Errno Errno(this NTStatus s) => windows_package.Errno⁔(s);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static @string Error(this NTStatus s) => windows_package.Error⁔(s);
+}
+partial class windowsᴛNTString {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static slice<byte> Slice(this ref NTString s) => windows_package.Slice⁔(ref s);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static @string String(this ref NTString s) => windows_package.String⁔(ref s);
+}
+partial class windowsᴛNTUnicodeString {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static slice<uint16> Slice(this ref NTUnicodeString s) => windows_package.Slice⁔(ref s);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static @string String(this ref NTUnicodeString s) => windows_package.String⁔(ref s);
+}
+partial class windowsᴛPSAPI_WORKING_SET_EX_BLOCK {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool Valid(this PSAPI_WORKING_SET_EX_BLOCK b) => windows_package.Valid⁔(b);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static uint64 ShareCount(this PSAPI_WORKING_SET_EX_BLOCK b) => windows_package.ShareCount⁔(b);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static uint64 Win32Protection(this PSAPI_WORKING_SET_EX_BLOCK b) => windows_package.Win32Protection⁔(b);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool Shared(this PSAPI_WORKING_SET_EX_BLOCK b) => windows_package.Shared⁔(b);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static uint64 Node(this PSAPI_WORKING_SET_EX_BLOCK b) => windows_package.Node⁔(b);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool Locked(this PSAPI_WORKING_SET_EX_BLOCK b) => windows_package.Locked⁔(b);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool LargePage(this PSAPI_WORKING_SET_EX_BLOCK b) => windows_package.LargePage⁔(b);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool Bad(this PSAPI_WORKING_SET_EX_BLOCK b) => windows_package.Bad⁔(b);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static uint64 intField(this PSAPI_WORKING_SET_EX_BLOCK b, nint start, nint length) => windows_package.intField⁔(b, start, length);
+}
+partial class windowsᴛProc {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static uintptr Addr(this ref Proc p) => windows_package.Addr⁔(ref p);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static (uintptr r1, uintptr r2, error lastErr) Call(this ref Proc p, params ꓸꓸꓸuintptr aʗp) => windows_package.Call⁔(ref p, aʗp);
+}
+partial class windowsᴛProcThreadAttributeListContainer {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static error Update(this ref ProcThreadAttributeListContainer al, uintptr attribute, unsafe_package.Pointer value, uintptr size) => windows_package.Update⁔(ref al, attribute, value, size);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static void Delete(this ref ProcThreadAttributeListContainer al) => windows_package.Delete⁔(ref al);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<ProcThreadAttributeList> List(this ref ProcThreadAttributeListContainer al) => windows_package.List⁔(ref al);
+}
+partial class windowsᴛRawSockaddrAny {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static (Sockaddr, error) Sockaddr(this ж<RawSockaddrAny> Ꮡrsa) => windows_package.Sockaddr⁔(Ꮡrsa);
+}
+partial class windowsᴛSECURITY_DESCRIPTOR {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static (SECURITY_DESCRIPTOR_CONTROL control, uint32 revision, error err) Control(this ж<SECURITY_DESCRIPTOR> Ꮡsd) => windows_package.Control⁔(Ꮡsd);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static error SetControl(this ж<SECURITY_DESCRIPTOR> Ꮡsd, SECURITY_DESCRIPTOR_CONTROL controlBitsOfInterest, SECURITY_DESCRIPTOR_CONTROL controlBitsToSet) => windows_package.SetControl⁔(Ꮡsd, controlBitsOfInterest, controlBitsToSet);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static (uint8 control, error err) RMControl(this ж<SECURITY_DESCRIPTOR> Ꮡsd) => windows_package.RMControl⁔(Ꮡsd);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static void SetRMControl(this ж<SECURITY_DESCRIPTOR> Ꮡsd, uint8 rmControlʗp) => windows_package.SetRMControl⁔(Ꮡsd, rmControlʗp);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static (ж<ACL> dacl, bool defaulted, error err) DACL(this ж<SECURITY_DESCRIPTOR> Ꮡsd) => windows_package.DACL⁔(Ꮡsd);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static error SetDACL(this ж<SECURITY_DESCRIPTOR> ᏑabsoluteSD, ж<ACL> Ꮡdacl, bool present, bool defaulted) => windows_package.SetDACL⁔(ᏑabsoluteSD, Ꮡdacl, present, defaulted);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static (ж<ACL> sacl, bool defaulted, error err) SACL(this ж<SECURITY_DESCRIPTOR> Ꮡsd) => windows_package.SACL⁔(Ꮡsd);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static error SetSACL(this ж<SECURITY_DESCRIPTOR> ᏑabsoluteSD, ж<ACL> Ꮡsacl, bool present, bool defaulted) => windows_package.SetSACL⁔(ᏑabsoluteSD, Ꮡsacl, present, defaulted);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static (ж<SID> owner, bool defaulted, error err) Owner(this ж<SECURITY_DESCRIPTOR> Ꮡsd) => windows_package.Owner⁔(Ꮡsd);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static error SetOwner(this ж<SECURITY_DESCRIPTOR> ᏑabsoluteSD, ж<SID> Ꮡowner, bool defaulted) => windows_package.SetOwner⁔(ᏑabsoluteSD, Ꮡowner, defaulted);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static (ж<SID> group, bool defaulted, error err) Group(this ж<SECURITY_DESCRIPTOR> Ꮡsd) => windows_package.Group⁔(Ꮡsd);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static error SetGroup(this ж<SECURITY_DESCRIPTOR> ᏑabsoluteSD, ж<SID> Ꮡgroup, bool defaulted) => windows_package.SetGroup⁔(ᏑabsoluteSD, Ꮡgroup, defaulted);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static uint32 Length(this ж<SECURITY_DESCRIPTOR> Ꮡsd) => windows_package.Length⁔(Ꮡsd);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool IsValid(this ж<SECURITY_DESCRIPTOR> Ꮡsd) => windows_package.IsValid⁔(Ꮡsd);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static @string String(this ж<SECURITY_DESCRIPTOR> Ꮡsd) => windows_package.String⁔(Ꮡsd);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static (ж<SECURITY_DESCRIPTOR> absoluteSD, error err) ToAbsolute(this ж<SECURITY_DESCRIPTOR> ᏑselfRelativeSD) => windows_package.ToAbsolute⁔(ᏑselfRelativeSD);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static (ж<SECURITY_DESCRIPTOR> selfRelativeSD, error err) ToSelfRelative(this ж<SECURITY_DESCRIPTOR> ᏑabsoluteSD) => windows_package.ToSelfRelative⁔(ᏑabsoluteSD);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static ж<SECURITY_DESCRIPTOR> copySelfRelativeSecurityDescriptor(this ж<SECURITY_DESCRIPTOR> ᏑselfRelativeSD) => windows_package.copySelfRelativeSecurityDescriptor⁔(ᏑselfRelativeSD);
+}
+partial class windowsᴛSID {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static @string String(this ж<SID> Ꮡsid) => windows_package.String⁔(Ꮡsid);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static nint Len(this ж<SID> Ꮡsid) => windows_package.Len⁔(Ꮡsid);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static (ж<SID>, error) Copy(this ж<SID> Ꮡsid) => windows_package.Copy⁔(Ꮡsid);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static SidIdentifierAuthority IdentifierAuthority(this ж<SID> Ꮡsid) => windows_package.IdentifierAuthority⁔(Ꮡsid);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static uint8 SubAuthorityCount(this ж<SID> Ꮡsid) => windows_package.SubAuthorityCount⁔(Ꮡsid);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static uint32 SubAuthority(this ж<SID> Ꮡsid, uint32 idx) => windows_package.SubAuthority⁔(Ꮡsid, idx);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool IsValid(this ж<SID> Ꮡsid) => windows_package.IsValid⁔(Ꮡsid);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool ΔEquals(this ж<SID> Ꮡsid, ж<SID> Ꮡsid2) => windows_package.ΔEquals⁔(Ꮡsid, Ꮡsid2);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool IsWellKnown(this ж<SID> Ꮡsid, WELL_KNOWN_SID_TYPE sidType) => windows_package.IsWellKnown⁔(Ꮡsid, sidType);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static (@string account, @string domain, uint32 accType, error err) LookupAccount(this ж<SID> Ꮡsid, @string system) => windows_package.LookupAccount⁔(Ꮡsid, system);
+}
+partial class windowsᴛSockaddrBth {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static (unsafe_package.Pointer, int32, error) sockaddr(this ж<SockaddrBth> Ꮡsa) => windows_package.sockaddr⁔(Ꮡsa);
+}
+partial class windowsᴛSockaddrInet4 {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static (unsafe_package.Pointer, int32, error) sockaddr(this ж<SockaddrInet4> Ꮡsa) => windows_package.sockaddr⁔(Ꮡsa);
+}
+partial class windowsᴛSockaddrInet6 {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static (unsafe_package.Pointer, int32, error) sockaddr(this ж<SockaddrInet6> Ꮡsa) => windows_package.sockaddr⁔(Ꮡsa);
+}
+partial class windowsᴛSockaddrUnix {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static (unsafe_package.Pointer, int32, error) sockaddr(this ж<SockaddrUnix> Ꮡsa) => windows_package.sockaddr⁔(Ꮡsa);
+}
+partial class windowsᴛSocketAddress {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static net.IP IP(this ref SocketAddress addr) => windows_package.IP⁔(ref addr);
+}
+partial class windowsᴛTimespec {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static (int64 sec, int64 nsec) Unix(this ref Timespec ts) => windows_package.Unix⁔(ref ts);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static int64 Nano(this ref Timespec ts) => windows_package.Nano⁔(ref ts);
+}
+partial class windowsᴛTimeval {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static (int64 sec, int64 nsec) Unix(this ref Timeval tv) => windows_package.Unix⁔(ref tv);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static int64 Nano(this ref Timeval tv) => windows_package.Nano⁔(ref tv);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static int64 Nanoseconds(this ref Timeval tv) => windows_package.Nanoseconds⁔(ref tv);
+}
+partial class windowsᴛToken {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static (slice<@string> env, error err) Environ(this Token token, bool inheritExisting) => windows_package.Environ⁔(token, inheritExisting);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static error Close(this Token t) => windows_package.Close⁔(t);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static (unsafe_package.Pointer, error) getInfo(this Token t, uint32 @class, nint initSize) => windows_package.getInfo⁔(t, @class, initSize);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static (ж<Tokenuser>, error) GetTokenUser(this Token t) => windows_package.GetTokenUser⁔(t);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static (ж<Tokengroups>, error) GetTokenGroups(this Token t) => windows_package.GetTokenGroups⁔(t);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static (ж<Tokenprimarygroup>, error) GetTokenPrimaryGroup(this Token t) => windows_package.GetTokenPrimaryGroup⁔(t);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static (@string, error) GetUserProfileDirectory(this Token t) => windows_package.GetUserProfileDirectory⁔(t);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool IsElevated(this Token token) => windows_package.IsElevated⁔(token);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static (Token, error) GetLinkedToken(this Token token) => windows_package.GetLinkedToken⁔(token);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static (bool, error) IsMember(this Token t, ж<SID> Ꮡsid) => windows_package.IsMember⁔(t, Ꮡsid);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static (bool isRestricted, error err) IsRestricted(this Token t) => windows_package.IsRestricted⁔(t);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static (@string, error) KnownFolderPath(this Token t, ж<KNOWNFOLDERID> ᏑfolderID, uint32 flags) => windows_package.KnownFolderPath⁔(t, ᏑfolderID, flags);
+}
+partial class windowsᴛTokengroups {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static slice<SIDAndAttributes> AllGroups(this ref Tokengroups g) => windows_package.AllGroups⁔(ref g);
+}
+partial class windowsᴛTokenmandatorylabel {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static uint32 Size(this ref Tokenmandatorylabel tml) => windows_package.Size⁔(ref tml);
+}
+partial class windowsᴛTokenprivileges {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static slice<LUIDAndAttributes> AllPrivileges(this ref Tokenprivileges p) => windows_package.AllPrivileges⁔(ref p);
+}
+partial class windowsᴛWaitStatus {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool Exited(this WaitStatus w) => windows_package.Exited⁔(w);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static nint ExitStatus(this WaitStatus w) => windows_package.ExitStatus⁔(w);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static Signal Signal(this WaitStatus w) => windows_package.Signal⁔(w);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool CoreDump(this WaitStatus w) => windows_package.CoreDump⁔(w);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool Stopped(this WaitStatus w) => windows_package.Stopped⁔(w);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool Continued(this WaitStatus w) => windows_package.Continued⁔(w);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static Signal StopSignal(this WaitStatus w) => windows_package.StopSignal⁔(w);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static bool Signaled(this WaitStatus w) => windows_package.Signaled⁔(w);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static nint TrapCause(this WaitStatus w) => windows_package.TrapCause⁔(w);
+}
+// </MethodForwarders>

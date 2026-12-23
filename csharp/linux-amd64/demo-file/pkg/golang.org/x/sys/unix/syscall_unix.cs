@@ -9,7 +9,6 @@ using sort = sort_package;
 using sync = sync_package;
 using syscall = syscall_package;
 using @unsafe = unsafe_package;
-using static unix_package;
 
 partial class unix_package {
 
@@ -47,7 +46,7 @@ internal static error errnoErr(syscall.Errno e) {
 }
 
 public static @string ErrnoName(syscall.Errno e) {
-    nint i = sort.Search(len(errorList), (nint iΔ1) => errorList[iΔ1].num >= e);
+    nint i = sort.Search(len(errorList), [GoFunc("ErrnoName.func1")] (nint iΔ1) => errorList[iΔ1].num >= e);
     if (i < len(errorList) && errorList[i].num == e) {
         return errorList[i].name;
     }
@@ -55,7 +54,7 @@ public static @string ErrnoName(syscall.Errno e) {
 }
 
 public static @string SignalName(syscall.Signal s) {
-    nint i = sort.Search(len(signalList), (nint iΔ1) => signalList[iΔ1].num >= s);
+    nint i = sort.Search(len(signalList), [GoFunc("SignalName.func1")] (nint iΔ1) => signalList[iΔ1].num >= s);
     if (i < len(signalList) && signalList[i].num == s) {
         return signalList[i].name;
     }
@@ -63,7 +62,7 @@ public static @string SignalName(syscall.Signal s) {
 }
 
 public static syscall.Signal SignalNum(@string s) {
-    ᏑsignalNameMapOnce.Do(() => {
+    ᏑsignalNameMapOnce.Do([GoFunc("SignalNum.func1")] () => {
         signalNameMap = new map<@string, syscall.Signal>(len(signalList));
         foreach (var (_, signal) in range(signalList.ΔRangeSnapshot())) {
             signalNameMap[signal.name] = signal.num;
@@ -87,67 +86,48 @@ partial struct mmapper {
     internal Func<uintptr, uintptr, error> munmap;
 }
 
-} partial class unixᴛmmapper {
+internal static (slice<byte> data, error err) Mmap⁔(/*this*/ ж<mmapper> Ꮡm, nint fd, int64 offset, nint length, nint prot, nint flags) { slice<byte> data = default; error err = default; GoFrame ᒐ = default; try {
+    ref var m = ref Ꮡm.DerefOrNull();
 
-internal static (slice<byte> data, error err) Mmap(this ж<mmapper> Ꮡm, nint fd, int64 offset, nint length, nint prot, nint flags) {
-    slice<byte> data = default;
-    error err = default;
-    GoFrame ᒐ = default;
-    try {
-        ref var m = ref Ꮡm.DerefOrNull();
-
-        if (length <= 0) {
-            (data, err) = (default, EINVAL); goto ᒐdone;
-        }
-
-        var (addr, errno) = m.mmap(0, (uintptr)length, prot, flags, fd, offset);
-        if (errno != nil) {
-            (data, err) = (default, errno); goto ᒐdone;
-        }
-
-        var b = @unsafe.Slice(@unsafe.Pointer.To<byte>((@unsafe.Pointer)addr), length);
-
-        var p = Ꮡ(b, cap(b) - 1);
-        Ꮡm.of(mmapper.ᏑMutex).Lock();
-        defer(Ꮡm.of(mmapper.ᏑMutex).Unlock, ref ᒐ);
-        m.active[p] = b;
-        (data, err) = (b, default);
+    if (length <= 0) {
+        (data, err) = (default, EINVAL); goto ᒐdone;
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-    ᒐdone: return (data, err);
-}
 
-internal static error /*err*/ Munmap(this ж<mmapper> Ꮡm, slice<byte> data) {
-    error err = default;
-    GoFrame ᒐ = default;
-    try {
-        ref var m = ref Ꮡm.DerefOrNull();
-
-        if (len(data) == 0 || len(data) != cap(data)) {
-            err = EINVAL; goto ᒐdone;
-        }
-
-        var p = Ꮡ(data, cap(data) - 1);
-        Ꮡm.of(mmapper.ᏑMutex).Lock();
-        defer(Ꮡm.of(mmapper.ᏑMutex).Unlock, ref ᒐ);
-        var b = m.active[p];
-        if (b == nil || Ꮡelem(b, 0) != Ꮡelem(data, 0)) {
-            err = EINVAL; goto ᒐdone;
-        }
-
-        var errno = m.munmap((uintptr)Ꮡ(b, 0), (uintptr)len(b)); if (errno != nil) {
-            err = errno; goto ᒐdone;
-        }
-        delete(m.active, p);
-        err = default;
+    var (addr, errno) = m.mmap(0, (uintptr)length, prot, flags, fd, offset);
+    if (errno != nil) {
+        (data, err) = (default, errno); goto ᒐdone;
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-    ᒐdone: return err;
-}
 
-} partial class unix_package {
+    var b = @unsafe.Slice(@unsafe.Pointer.To<byte>((@unsafe.Pointer)addr), length);
+
+    var p = Ꮡ(b, cap(b) - 1);
+    Ꮡm.of(mmapper.ᏑMutex).Lock();
+    defer(Ꮡm.of(mmapper.ᏑMutex).Unlock, ref ᒐ);
+    m.active[p] = b;
+    (data, err) = (b, default);
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } ᒐdone: return (data, err); }
+
+internal static error /*err*/ Munmap⁔(/*this*/ ж<mmapper> Ꮡm, slice<byte> data) { error err = default; GoFrame ᒐ = default; try {
+    ref var m = ref Ꮡm.DerefOrNull();
+
+    if (len(data) == 0 || len(data) != cap(data)) {
+        err = EINVAL; goto ᒐdone;
+    }
+
+    var p = Ꮡ(data, cap(data) - 1);
+    Ꮡm.of(mmapper.ᏑMutex).Lock();
+    defer(Ꮡm.of(mmapper.ᏑMutex).Unlock, ref ᒐ);
+    var b = m.active[p];
+    if (b == nil || Ꮡelem(b, 0) != Ꮡelem(data, 0)) {
+        err = EINVAL; goto ᒐdone;
+    }
+
+    var errno = m.munmap((uintptr)Ꮡ(b, 0), (uintptr)len(b)); if (errno != nil) {
+        err = errno; goto ᒐdone;
+    }
+    delete(m.active, p);
+    err = default;
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } ᒐdone: return err; }
 
 public static (slice<byte> data, error err) Mmap(nint fd, int64 offset, nint length, nint prot, nint flags) {
     return mapper.of(mremapMmapper.Ꮡmmapper).Mmap(fd, offset, length, prot, flags);
@@ -157,14 +137,14 @@ public static error /*err*/ Munmap(slice<byte> b) {
     return mapper.of(mremapMmapper.Ꮡmmapper).Munmap(b);
 }
 
-public static (@unsafe.Pointer ret, error err) MmapPtr(nint fd, int64 offset, @unsafe.Pointer addr, uintptr length, nint prot, nint flags) {
+public static partial (@unsafe.Pointer ret, error err) MmapPtr(nint fd, int64 offset, @unsafe.Pointer addr, uintptr length, nint prot, nint flags) {
     error err = default;
 
     (var xaddr, err) = mapper.mmap((uintptr)addr, length, prot, flags, fd, offset);
     return ((@unsafe.Pointer)xaddr, err);
 }
 
-public static error /*err*/ MunmapPtr(@unsafe.Pointer addr, uintptr length) {
+public static partial error /*err*/ MunmapPtr(@unsafe.Pointer addr, uintptr length) {
     return mapper.munmap((uintptr)addr, length);
 }
 
@@ -253,7 +233,7 @@ partial struct SockaddrUnix {
     internal RawSockaddrUnix raw;
 }
 
-public static error /*err*/ Bind(nint fd, Sockaddr sa) {
+public static partial error /*err*/ Bind(nint fd, Sockaddr sa) {
     error err = default;
 
     (var ptr, var n, err) = sa.sockaddr();
@@ -263,7 +243,7 @@ public static error /*err*/ Bind(nint fd, Sockaddr sa) {
     return bind(fd, ptr, n);
 }
 
-public static error /*err*/ Connect(nint fd, Sockaddr sa) {
+public static partial error /*err*/ Connect(nint fd, Sockaddr sa) {
     error err = default;
 
     (var ptr, var n, err) = sa.sockaddr();
@@ -304,7 +284,7 @@ public static (nint value, error err) GetsockoptInt(nint fd, nint level, nint op
     return ((nint)n, err);
 }
 
-public static (array<byte> value, error err) GetsockoptInet4Addr(nint fd, nint level, nint opt) {
+public static (/*[4]*/ array<byte> value, error err) GetsockoptInet4Addr(nint fd, nint level, nint opt) {
     ref var value = ref heap(new array<byte>(4), out var Ꮡvalue);
     error err = default;
 
@@ -436,7 +416,7 @@ public static error /*err*/ Sendmsg(nint fd, slice<byte> p, slice<byte> oob, Soc
     return err;
 }
 
-public static (nint n, error err) SendmsgN(nint fd, slice<byte> p, slice<byte> oob, Sockaddr to, nint flags) {
+public static partial (nint n, error err) SendmsgN(nint fd, slice<byte> p, slice<byte> oob, Sockaddr to, nint flags) {
     error err = default;
 
     array<Iovec> iov = new(1);
@@ -482,7 +462,7 @@ public static error /*err*/ Send(nint s, slice<byte> buf, nint flags) {
     return sendto(s, buf, flags, nil, 0);
 }
 
-public static error /*err*/ Sendto(nint fd, slice<byte> p, nint flags, Sockaddr to) {
+public static partial error /*err*/ Sendto(nint fd, slice<byte> p, nint flags, Sockaddr to) {
     error err = default;
 
     @unsafe.Pointer ptr = default;
@@ -560,7 +540,7 @@ public static (nint fd, error err) Socket(nint domain, nint typ, nint proto) {
     return (fd, err);
 }
 
-public static (array<nint> fd, error err) Socketpair(nint domain, nint typ, nint proto) {
+public static (/*[2]*/ array<nint> fd, error err) Socketpair(nint domain, nint typ, nint proto) {
     array<nint> fd = new(2);
     error err = default;
 

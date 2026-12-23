@@ -40,11 +40,8 @@ using stat = go.modernc.org.libc.sys.stat_package;
 using types = go.modernc.org.libc.sys.types_package;
 using time = go.modernc.org.libc.time_package;
 using unistd = go.modernc.org.libc.unistd_package;
-using MethodImplAttribute = global::System.Runtime.CompilerServices.MethodImplAttribute;
-using MethodImplOptions = global::System.Runtime.CompilerServices.MethodImplOptions;
-using FieldOffsetAttribute = global::System.Runtime.InteropServices.FieldOffsetAttribute;
-using LayoutKind = global::System.Runtime.InteropServices.LayoutKind;
-using StructLayoutAttribute = global::System.Runtime.InteropServices.StructLayoutAttribute;
+using System.Runtime.CompilerServices;
+using System.Runtime.InteropServices;
 using fs = go.io.fs_package;
 using github.com.ncruces.go_strftime;
 using go.arrays;
@@ -59,8 +56,7 @@ using go.unicode;
 using golang.org.x.sys;
 using io = io_package;
 using path;
-using ꓸꓸꓸany = Span<any>;
-using static libc_package;
+using ꓸꓸꓸany = variadic<any>;
 
 partial class libc_package {
 
@@ -90,7 +86,7 @@ internal static ref uintptr wenviron => ref ((StaticBox<uintptr>)Ꮡwenviron).Va
 internal static readonly ж<slice<uintptr>> ᏑwinEnviron = new StaticBox<slice<uintptr>>([0]);
 internal static ref slice<uintptr> winEnviron => ref ((StaticBox<slice<uintptr>>)ᏑwinEnviron).ValueSlot;
 
-[GoInit] internal static void initΔ1() {
+internal static void initΔ1() {
     foreach (var i in range(len(X_iob))) {
         iobMap[(uintptr)ᏑX_iob.at<stdioꓸFILE>(i)] = (int32)i;
     }
@@ -112,175 +108,340 @@ internal static any winGetObject(uintptr stream) {
     return getObject(stream);
 }
 
-internal static ж<windows.LazyDLL> modkernel32 = windows.NewLazySystemDLL("kernel32.dll");
-internal static ж<windows.LazyProc> procAreFileApisANSI = modkernel32.NewProc("AreFileApisANSI");
-internal static ж<windows.LazyProc> procCopyFileW = modkernel32.NewProc("CopyFileW");
-internal static ж<windows.LazyProc> procCreateEventA = modkernel32.NewProc("CreateEventA");
-internal static ж<windows.LazyProc> procCreateEventW = modkernel32.NewProc("CreateEventW");
-internal static ж<windows.LazyProc> procCreateFileA = modkernel32.NewProc("CreateFileA");
-internal static ж<windows.LazyProc> procCreateFileMappingW = modkernel32.NewProc("CreateFileMappingW");
-internal static ж<windows.LazyProc> procCreateFileW = modkernel32.NewProc("CreateFileW");
-internal static ж<windows.LazyProc> procCreateHardLinkW = modkernel32.NewProc("CreateHardLinkW");
-internal static ж<windows.LazyProc> procCreatePipe = modkernel32.NewProc("CreatePipe");
-internal static ж<windows.LazyProc> procCreateProcessA = modkernel32.NewProc("CreateProcessA");
-internal static ж<windows.LazyProc> procCreateProcessW = modkernel32.NewProc("CreateProcessW");
-internal static ж<windows.LazyProc> procCreateThread = modkernel32.NewProc("CreateThread");
-internal static ж<windows.LazyProc> procDeleteCriticalSection = modkernel32.NewProc("DeleteCriticalSection");
-internal static ж<windows.LazyProc> procDeviceIoControl = modkernel32.NewProc("DeviceIoControl");
-internal static ж<windows.LazyProc> procDuplicateHandle = modkernel32.NewProc("DuplicateHandle");
-internal static ж<windows.LazyProc> procOutputDebugStringW = modkernel32.NewProc("OutputDebugStringW");
-internal static ж<windows.LazyProc> procEnterCriticalSection = modkernel32.NewProc("EnterCriticalSection");
-internal static ж<windows.LazyProc> procFindClose = modkernel32.NewProc("FindClose");
-internal static ж<windows.LazyProc> procFindFirstFileExW = modkernel32.NewProc("FindFirstFileExW");
-internal static ж<windows.LazyProc> procFindFirstFileW = modkernel32.NewProc("FindFirstFileW");
-internal static ж<windows.LazyProc> procFindNextFileW = modkernel32.NewProc("FindNextFileW");
-internal static ж<windows.LazyProc> procFormatMessageW = modkernel32.NewProc("FormatMessageW");
-internal static ж<windows.LazyProc> procGetACP = modkernel32.NewProc("GetACP");
-internal static ж<windows.LazyProc> procGetCommState = modkernel32.NewProc("GetCommState");
-internal static ж<windows.LazyProc> procGetComputerNameExW = modkernel32.NewProc("GetComputerNameExW");
-internal static ж<windows.LazyProc> procGetConsoleCP = modkernel32.NewProc("GetConsoleCP");
-internal static ж<windows.LazyProc> procGetConsoleScreenBufferInfo = modkernel32.NewProc("GetConsoleScreenBufferInfo");
-internal static ж<windows.LazyProc> procGetCurrentProcess = modkernel32.NewProc("GetCurrentProcess");
-internal static ж<windows.LazyProc> procGetCurrentProcessId = modkernel32.NewProc("GetCurrentProcessId");
-internal static ж<windows.LazyProc> procGetCurrentThread = modkernel32.NewProc("GetCurrentThread");
-internal static ж<windows.LazyProc> procGetCurrentThreadId = modkernel32.NewProc("GetCurrentThreadId");
-internal static ж<windows.LazyProc> procGetDriveTypeW = modkernel32.NewProc("GetDriveTypeW");
-internal static ж<windows.LazyProc> procGetEnvironmentVariableA = modkernel32.NewProc("GetEnvironmentVariableA");
-internal static ж<windows.LazyProc> procGetEnvironmentVariableW = modkernel32.NewProc("GetEnvironmentVariableW");
-internal static ж<windows.LazyProc> procGetExitCodeProcess = modkernel32.NewProc("GetExitCodeProcess");
-internal static ж<windows.LazyProc> procGetExitCodeThread = modkernel32.NewProc("GetExitCodeThread");
-internal static ж<windows.LazyProc> procGetFileAttributesA = modkernel32.NewProc("GetFileAttributesA");
-internal static ж<windows.LazyProc> procGetFileAttributesExA = modkernel32.NewProc("GetFileAttributesExA");
-internal static ж<windows.LazyProc> procGetFileAttributesExW = modkernel32.NewProc("GetFileAttributesExW");
-internal static ж<windows.LazyProc> procGetFileInformationByHandle = modkernel32.NewProc("GetFileInformationByHandle");
-internal static ж<windows.LazyProc> procGetFileSize = modkernel32.NewProc("GetFileSize");
-internal static ж<windows.LazyProc> procGetFileSizeEx = modkernel32.NewProc("GetFileSizeEx");
-internal static ж<windows.LazyProc> procGetFullPathNameW = modkernel32.NewProc("GetFullPathNameW");
-internal static ж<windows.LazyProc> procGetLastError = modkernel32.NewProc("GetLastError");
-internal static ж<windows.LazyProc> procGetLogicalDriveStringsA = modkernel32.NewProc("GetLogicalDriveStringsA");
-internal static ж<windows.LazyProc> procGetModuleFileNameW = modkernel32.NewProc("GetModuleFileNameW");
-internal static ж<windows.LazyProc> procGetModuleHandleA = modkernel32.NewProc("GetModuleHandleA");
-internal static ж<windows.LazyProc> procGetModuleHandleW = modkernel32.NewProc("GetModuleHandleW");
-internal static ж<windows.LazyProc> procGetNativeSystemInfo = modkernel32.NewProc("GetNativeSystemInfo");
-internal static ж<windows.LazyProc> procGetPrivateProfileStringA = modkernel32.NewProc("GetPrivateProfileStringA");
-internal static ж<windows.LazyProc> procGetProcAddress = modkernel32.NewProc("GetProcAddress");
-internal static ж<windows.LazyProc> procGetProcessHeap = modkernel32.NewProc("GetProcessHeap");
-internal static ж<windows.LazyProc> procGetSystemInfo = modkernel32.NewProc("GetSystemInfo");
-internal static ж<windows.LazyProc> procGetSystemTime = modkernel32.NewProc("GetSystemTime");
-internal static ж<windows.LazyProc> procGetSystemTimeAsFileTime = modkernel32.NewProc("GetSystemTimeAsFileTime");
-internal static ж<windows.LazyProc> procGetTempFileNameW = modkernel32.NewProc("GetTempFileNameW");
-internal static ж<windows.LazyProc> procGetTickCount = modkernel32.NewProc("GetTickCount");
-internal static ж<windows.LazyProc> procGetTickCount64 = modkernel32.NewProc("GetTickCount64");
-internal static ж<windows.LazyProc> procGetVersionExA = modkernel32.NewProc("GetVersionExA");
-internal static ж<windows.LazyProc> procGetVersionExW = modkernel32.NewProc("GetVersionExW");
-internal static ж<windows.LazyProc> procGetVolumeInformationA = modkernel32.NewProc("GetVolumeInformationA");
-internal static ж<windows.LazyProc> procGetVolumeInformationW = modkernel32.NewProc("GetVolumeInformationW");
-internal static ж<windows.LazyProc> procHeapAlloc = modkernel32.NewProc("HeapAlloc");
-internal static ж<windows.LazyProc> procHeapFree = modkernel32.NewProc("HeapFree");
-internal static ж<windows.LazyProc> procInitializeCriticalSection = modkernel32.NewProc("InitializeCriticalSection");
-internal static ж<windows.LazyProc> procLeaveCriticalSection = modkernel32.NewProc("LeaveCriticalSection");
-internal static ж<windows.LazyProc> procLockFile = modkernel32.NewProc("LockFile");
-internal static ж<windows.LazyProc> procLockFileEx = modkernel32.NewProc("LockFileEx");
-internal static ж<windows.LazyProc> procLstrlenW = modkernel32.NewProc("lstrlenW");
-internal static ж<windows.LazyProc> procMapViewOfFile = modkernel32.NewProc("MapViewOfFile");
-internal static ж<windows.LazyProc> procMoveFileW = modkernel32.NewProc("MoveFileW");
-internal static ж<windows.LazyProc> procMultiByteToWideChar = modkernel32.NewProc("MultiByteToWideChar");
-internal static ж<windows.LazyProc> procOpenEventA = modkernel32.NewProc("OpenEventA");
-internal static ж<windows.LazyProc> procOpenProcessToken = modkernel32.NewProc("OpenProcessToken");
-internal static ж<windows.LazyProc> procPeekConsoleInputW = modkernel32.NewProc("PeekConsoleInputW");
-internal static ж<windows.LazyProc> procPeekNamedPipe = modkernel32.NewProc("PeekNamedPipe");
-internal static ж<windows.LazyProc> procQueryPerformanceCounter = modkernel32.NewProc("QueryPerformanceCounter");
-internal static ж<windows.LazyProc> procQueryPerformanceFrequency = modkernel32.NewProc("QueryPerformanceFrequency");
-internal static ж<windows.LazyProc> procReadConsoleW = modkernel32.NewProc("ReadConsoleW");
-internal static ж<windows.LazyProc> procReadFile = modkernel32.NewProc("ReadFile");
-internal static ж<windows.LazyProc> procResetEvent = modkernel32.NewProc("ResetEvent");
-internal static ж<windows.LazyProc> procSearchPathW = modkernel32.NewProc("SearchPathW");
-internal static ж<windows.LazyProc> procSetConsoleCtrlHandler = modkernel32.NewProc("SetConsoleCtrlHandler");
-internal static ж<windows.LazyProc> procSetConsoleMode = modkernel32.NewProc("SetConsoleMode");
-internal static ж<windows.LazyProc> procSetConsoleTextAttribute = modkernel32.NewProc("SetConsoleTextAttribute");
-internal static ж<windows.LazyProc> procSetEvent = modkernel32.NewProc("SetEvent");
-internal static ж<windows.LazyProc> procSetFilePointer = modkernel32.NewProc("SetFilePointer");
-internal static ж<windows.LazyProc> procSetFilePointerEx = modkernel32.NewProc("SetFilePointerEx");
-internal static ж<windows.LazyProc> procSetFileTime = modkernel32.NewProc("SetFileTime");
-internal static ж<windows.LazyProc> procSleepEx = modkernel32.NewProc("SleepEx");
-internal static ж<windows.LazyProc> procSystemTimeToFileTime = modkernel32.NewProc("SystemTimeToFileTime");
-internal static ж<windows.LazyProc> procTerminateThread = modkernel32.NewProc("TerminateThread");
-internal static ж<windows.LazyProc> procTryEnterCriticalSection = modkernel32.NewProc("TryEnterCriticalSection");
-internal static ж<windows.LazyProc> procUnlockFile = modkernel32.NewProc("UnlockFile");
-internal static ж<windows.LazyProc> procUnlockFileEx = modkernel32.NewProc("UnlockFileEx");
-internal static ж<windows.LazyProc> procWaitForSingleObjectEx = modkernel32.NewProc("WaitForSingleObjectEx");
-internal static ж<windows.LazyProc> procWideCharToMultiByte = modkernel32.NewProc("WideCharToMultiByte");
-internal static ж<windows.LazyProc> procWriteConsoleA = modkernel32.NewProc("WriteConsoleA");
-internal static ж<windows.LazyProc> procWriteConsoleW = modkernel32.NewProc("WriteConsoleW");
-internal static ж<windows.LazyProc> procWriteFile = modkernel32.NewProc("WriteFile");
-internal static ж<windows.LazyDLL> modadvapi = windows.NewLazySystemDLL("advapi32.dll");
-internal static ж<windows.LazyProc> procAccessCheck = modadvapi.NewProc("AccessCheck");
-internal static ж<windows.LazyProc> procAddAce = modadvapi.NewProc("AddAce");
-internal static ж<windows.LazyProc> procEqualSid = modadvapi.NewProc("EqualSid");
-internal static ж<windows.LazyProc> procGetAce = modadvapi.NewProc("GetAce");
-internal static ж<windows.LazyProc> procGetAclInformation = modadvapi.NewProc("GetAclInformation");
-internal static ж<windows.LazyProc> procGetFileSecurityA = modadvapi.NewProc("GetFileSecurityA");
-internal static ж<windows.LazyProc> procGetFileSecurityW = modadvapi.NewProc("GetFileSecurityW");
-internal static ж<windows.LazyProc> procGetLengthSid = modadvapi.NewProc("GetLengthSid");
-internal static ж<windows.LazyProc> procGetNamedSecurityInfoW = modadvapi.NewProc("GetNamedSecurityInfoW");
-internal static ж<windows.LazyProc> procGetSecurityDescriptorDacl = modadvapi.NewProc("GetSecurityDescriptorDacl");
-internal static ж<windows.LazyProc> procGetSecurityDescriptorOwner = modadvapi.NewProc("GetSecurityDescriptorOwner");
-internal static ж<windows.LazyProc> procGetSidIdentifierAuthority = modadvapi.NewProc("GetSidIdentifierAuthority");
-internal static ж<windows.LazyProc> procGetSidLengthRequired = modadvapi.NewProc("GetSidLengthRequired");
-internal static ж<windows.LazyProc> procGetSidSubAuthority = modadvapi.NewProc("GetSidSubAuthority");
-internal static ж<windows.LazyProc> procGetTokenInformation = modadvapi.NewProc("GetTokenInformation");
-internal static ж<windows.LazyProc> procImpersonateSelf = modadvapi.NewProc("ImpersonateSelf");
-internal static ж<windows.LazyProc> procInitializeAcl = modadvapi.NewProc("InitializeAcl");
-internal static ж<windows.LazyProc> procInitializeSid = modadvapi.NewProc("InitializeSid");
-internal static ж<windows.LazyProc> procOpenThreadToken = modadvapi.NewProc("OpenThreadToken");
-internal static ж<windows.LazyProc> procRevertToSelf = modadvapi.NewProc("RevertToSelf");
-internal static ж<windows.LazyDLL> modws2_32 = windows.NewLazySystemDLL("ws2_32.dll");
-internal static ж<windows.LazyProc> procWSAStartup = modws2_32.NewProc("WSAStartup");
-internal static ж<windows.LazyDLL> moduser32 = windows.NewLazySystemDLL("user32.dll");
-internal static ж<windows.LazyProc> procCharLowerW = moduser32.NewProc("CharLowerW");
-internal static ж<windows.LazyProc> procCreateWindowExW = moduser32.NewProc("CreateWindowExW");
-internal static ж<windows.LazyProc> procMsgWaitForMultipleObjectsEx = moduser32.NewProc("MsgWaitForMultipleObjectsEx");
-internal static ж<windows.LazyProc> procPeekMessageW = moduser32.NewProc("PeekMessageW");
-internal static ж<windows.LazyProc> procRegisterClassW = moduser32.NewProc("RegisterClassW");
-internal static ж<windows.LazyProc> procUnregisterClassW = moduser32.NewProc("UnregisterClassW");
-internal static ж<windows.LazyProc> procWaitForInputIdle = moduser32.NewProc("WaitForInputIdle");
-internal static ж<windows.LazyDLL> netapi = windows.NewLazySystemDLL("netapi32.dll");
-internal static ж<windows.LazyProc> procNetGetDCName = netapi.NewProc("NetGetDCName");
-internal static ж<windows.LazyProc> procNetUserGetInfo = netapi.NewProc("NetUserGetInfo");
-internal static ж<windows.LazyDLL> userenvapi = windows.NewLazySystemDLL("userenv.dll");
-internal static ж<windows.LazyProc> procGetProfilesDirectoryW = userenvapi.NewProc("GetProfilesDirectoryW");
-internal static ж<windows.LazyDLL> modcrt = windows.NewLazySystemDLL("msvcrt.dll");
-internal static ж<windows.LazyProc> procAccess = modcrt.NewProc("_access");
-internal static ж<windows.LazyProc> procChmod = modcrt.NewProc("_chmod");
-internal static ж<windows.LazyProc> procCtime64 = modcrt.NewProc("ctime64");
-internal static ж<windows.LazyProc> procGmtime = modcrt.NewProc("gmtime");
-internal static ж<windows.LazyProc> procGmtime32 = modcrt.NewProc("_gmtime32");
-internal static ж<windows.LazyProc> procGmtime64 = modcrt.NewProc("_gmtime64");
-internal static ж<windows.LazyProc> procStati64 = modcrt.NewProc("_stati64");
-internal static ж<windows.LazyProc> procStrftime = modcrt.NewProc("strftime");
-internal static ж<windows.LazyProc> procStrnicmp = modcrt.NewProc("_strnicmp");
-internal static ж<windows.LazyProc> procStrtod = modcrt.NewProc("strtod");
-internal static ж<windows.LazyProc> procTime64 = modcrt.NewProc("time64");
-internal static ж<windows.LazyProc> procWcsncpy = modcrt.NewProc("wcsncpy");
-internal static ж<windows.LazyProc> procWcsrchr = modcrt.NewProc("wcsrchr");
-internal static ж<windows.LazyDLL> moducrt = windows.NewLazySystemDLL("ucrtbase.dll");
-internal static ж<windows.LazyProc> procFindfirst32 = moducrt.NewProc("_findfirst32");
-internal static ж<windows.LazyProc> procFindnext32 = moducrt.NewProc("_findnext32");
-internal static ж<windows.LazyProc> procStat32i64 = moducrt.NewProc("_stat32i64");
-internal static ж<windows.LazyProc> procStat64i32 = moducrt.NewProc("_stat64i32");
-internal static ж<windows.LazyProc> procWchmod = moducrt.NewProc("_wchmod");
-internal static ж<windows.LazyProc> procWfindfirst32 = moducrt.NewProc("_wfindfirst32");
-internal static ж<windows.LazyProc> procWfindfirst64i32 = moducrt.NewProc("_wfindfirst64i32");
-internal static ж<windows.LazyProc> procWfindnext32 = moducrt.NewProc("_wfindnext32");
-internal static ж<windows.LazyProc> procWfindnext64i32 = moducrt.NewProc("_wfindnext64i32");
-internal static ж<windows.LazyProc> procWfullpath = moducrt.NewProc("_wfullpath");
-internal static ж<windows.LazyProc> procWmkdir = moducrt.NewProc("_wmkdir");
-internal static ж<windows.LazyProc> procWstat32 = moducrt.NewProc("_wstat32");
-internal static ж<windows.LazyProc> procWstat64i32 = moducrt.NewProc("_wstat64i32");
+internal static ж<windows.LazyDLL> modkernel32;
+internal static void initᴛmodkernel32() { modkernel32 = windows.NewLazySystemDLL("kernel32.dll"); }
+internal static ж<windows.LazyProc> procAreFileApisANSI;
+internal static void initᴛprocAreFileApisANSI() { procAreFileApisANSI = modkernel32.NewProc("AreFileApisANSI"); }
+internal static ж<windows.LazyProc> procCopyFileW;
+internal static void initᴛprocCopyFileW() { procCopyFileW = modkernel32.NewProc("CopyFileW"); }
+internal static ж<windows.LazyProc> procCreateEventA;
+internal static void initᴛprocCreateEventA() { procCreateEventA = modkernel32.NewProc("CreateEventA"); }
+internal static ж<windows.LazyProc> procCreateEventW;
+internal static void initᴛprocCreateEventW() { procCreateEventW = modkernel32.NewProc("CreateEventW"); }
+internal static ж<windows.LazyProc> procCreateFileA;
+internal static void initᴛprocCreateFileA() { procCreateFileA = modkernel32.NewProc("CreateFileA"); }
+internal static ж<windows.LazyProc> procCreateFileMappingW;
+internal static void initᴛprocCreateFileMappingW() { procCreateFileMappingW = modkernel32.NewProc("CreateFileMappingW"); }
+internal static ж<windows.LazyProc> procCreateFileW;
+internal static void initᴛprocCreateFileW() { procCreateFileW = modkernel32.NewProc("CreateFileW"); }
+internal static ж<windows.LazyProc> procCreateHardLinkW;
+internal static void initᴛprocCreateHardLinkW() { procCreateHardLinkW = modkernel32.NewProc("CreateHardLinkW"); }
+internal static ж<windows.LazyProc> procCreatePipe;
+internal static void initᴛprocCreatePipe() { procCreatePipe = modkernel32.NewProc("CreatePipe"); }
+internal static ж<windows.LazyProc> procCreateProcessA;
+internal static void initᴛprocCreateProcessA() { procCreateProcessA = modkernel32.NewProc("CreateProcessA"); }
+internal static ж<windows.LazyProc> procCreateProcessW;
+internal static void initᴛprocCreateProcessW() { procCreateProcessW = modkernel32.NewProc("CreateProcessW"); }
+internal static ж<windows.LazyProc> procCreateThread;
+internal static void initᴛprocCreateThread() { procCreateThread = modkernel32.NewProc("CreateThread"); }
+internal static ж<windows.LazyProc> procDeleteCriticalSection;
+internal static void initᴛprocDeleteCriticalSection() { procDeleteCriticalSection = modkernel32.NewProc("DeleteCriticalSection"); }
+internal static ж<windows.LazyProc> procDeviceIoControl;
+internal static void initᴛprocDeviceIoControl() { procDeviceIoControl = modkernel32.NewProc("DeviceIoControl"); }
+internal static ж<windows.LazyProc> procDuplicateHandle;
+internal static void initᴛprocDuplicateHandle() { procDuplicateHandle = modkernel32.NewProc("DuplicateHandle"); }
+internal static ж<windows.LazyProc> procOutputDebugStringW;
+internal static void initᴛprocOutputDebugStringW() { procOutputDebugStringW = modkernel32.NewProc("OutputDebugStringW"); }
+internal static ж<windows.LazyProc> procEnterCriticalSection;
+internal static void initᴛprocEnterCriticalSection() { procEnterCriticalSection = modkernel32.NewProc("EnterCriticalSection"); }
+internal static ж<windows.LazyProc> procFindClose;
+internal static void initᴛprocFindClose() { procFindClose = modkernel32.NewProc("FindClose"); }
+internal static ж<windows.LazyProc> procFindFirstFileExW;
+internal static void initᴛprocFindFirstFileExW() { procFindFirstFileExW = modkernel32.NewProc("FindFirstFileExW"); }
+internal static ж<windows.LazyProc> procFindFirstFileW;
+internal static void initᴛprocFindFirstFileW() { procFindFirstFileW = modkernel32.NewProc("FindFirstFileW"); }
+internal static ж<windows.LazyProc> procFindNextFileW;
+internal static void initᴛprocFindNextFileW() { procFindNextFileW = modkernel32.NewProc("FindNextFileW"); }
+internal static ж<windows.LazyProc> procFormatMessageW;
+internal static void initᴛprocFormatMessageW() { procFormatMessageW = modkernel32.NewProc("FormatMessageW"); }
+internal static ж<windows.LazyProc> procGetACP;
+internal static void initᴛprocGetACP() { procGetACP = modkernel32.NewProc("GetACP"); }
+internal static ж<windows.LazyProc> procGetCommState;
+internal static void initᴛprocGetCommState() { procGetCommState = modkernel32.NewProc("GetCommState"); }
+internal static ж<windows.LazyProc> procGetComputerNameExW;
+internal static void initᴛprocGetComputerNameExW() { procGetComputerNameExW = modkernel32.NewProc("GetComputerNameExW"); }
+internal static ж<windows.LazyProc> procGetConsoleCP;
+internal static void initᴛprocGetConsoleCP() { procGetConsoleCP = modkernel32.NewProc("GetConsoleCP"); }
+internal static ж<windows.LazyProc> procGetConsoleScreenBufferInfo;
+internal static void initᴛprocGetConsoleScreenBufferInfo() { procGetConsoleScreenBufferInfo = modkernel32.NewProc("GetConsoleScreenBufferInfo"); }
+internal static ж<windows.LazyProc> procGetCurrentProcess;
+internal static void initᴛprocGetCurrentProcess() { procGetCurrentProcess = modkernel32.NewProc("GetCurrentProcess"); }
+internal static ж<windows.LazyProc> procGetCurrentProcessId;
+internal static void initᴛprocGetCurrentProcessId() { procGetCurrentProcessId = modkernel32.NewProc("GetCurrentProcessId"); }
+internal static ж<windows.LazyProc> procGetCurrentThread;
+internal static void initᴛprocGetCurrentThread() { procGetCurrentThread = modkernel32.NewProc("GetCurrentThread"); }
+internal static ж<windows.LazyProc> procGetCurrentThreadId;
+internal static void initᴛprocGetCurrentThreadId() { procGetCurrentThreadId = modkernel32.NewProc("GetCurrentThreadId"); }
+internal static ж<windows.LazyProc> procGetDriveTypeW;
+internal static void initᴛprocGetDriveTypeW() { procGetDriveTypeW = modkernel32.NewProc("GetDriveTypeW"); }
+internal static ж<windows.LazyProc> procGetEnvironmentVariableA;
+internal static void initᴛprocGetEnvironmentVariableA() { procGetEnvironmentVariableA = modkernel32.NewProc("GetEnvironmentVariableA"); }
+internal static ж<windows.LazyProc> procGetEnvironmentVariableW;
+internal static void initᴛprocGetEnvironmentVariableW() { procGetEnvironmentVariableW = modkernel32.NewProc("GetEnvironmentVariableW"); }
+internal static ж<windows.LazyProc> procGetExitCodeProcess;
+internal static void initᴛprocGetExitCodeProcess() { procGetExitCodeProcess = modkernel32.NewProc("GetExitCodeProcess"); }
+internal static ж<windows.LazyProc> procGetExitCodeThread;
+internal static void initᴛprocGetExitCodeThread() { procGetExitCodeThread = modkernel32.NewProc("GetExitCodeThread"); }
+internal static ж<windows.LazyProc> procGetFileAttributesA;
+internal static void initᴛprocGetFileAttributesA() { procGetFileAttributesA = modkernel32.NewProc("GetFileAttributesA"); }
+internal static ж<windows.LazyProc> procGetFileAttributesExA;
+internal static void initᴛprocGetFileAttributesExA() { procGetFileAttributesExA = modkernel32.NewProc("GetFileAttributesExA"); }
+internal static ж<windows.LazyProc> procGetFileAttributesExW;
+internal static void initᴛprocGetFileAttributesExW() { procGetFileAttributesExW = modkernel32.NewProc("GetFileAttributesExW"); }
+internal static ж<windows.LazyProc> procGetFileInformationByHandle;
+internal static void initᴛprocGetFileInformationByHandle() { procGetFileInformationByHandle = modkernel32.NewProc("GetFileInformationByHandle"); }
+internal static ж<windows.LazyProc> procGetFileSize;
+internal static void initᴛprocGetFileSize() { procGetFileSize = modkernel32.NewProc("GetFileSize"); }
+internal static ж<windows.LazyProc> procGetFileSizeEx;
+internal static void initᴛprocGetFileSizeEx() { procGetFileSizeEx = modkernel32.NewProc("GetFileSizeEx"); }
+internal static ж<windows.LazyProc> procGetFullPathNameW;
+internal static void initᴛprocGetFullPathNameW() { procGetFullPathNameW = modkernel32.NewProc("GetFullPathNameW"); }
+internal static ж<windows.LazyProc> procGetLastError;
+internal static void initᴛprocGetLastError() { procGetLastError = modkernel32.NewProc("GetLastError"); }
+internal static ж<windows.LazyProc> procGetLogicalDriveStringsA;
+internal static void initᴛprocGetLogicalDriveStringsA() { procGetLogicalDriveStringsA = modkernel32.NewProc("GetLogicalDriveStringsA"); }
+internal static ж<windows.LazyProc> procGetModuleFileNameW;
+internal static void initᴛprocGetModuleFileNameW() { procGetModuleFileNameW = modkernel32.NewProc("GetModuleFileNameW"); }
+internal static ж<windows.LazyProc> procGetModuleHandleA;
+internal static void initᴛprocGetModuleHandleA() { procGetModuleHandleA = modkernel32.NewProc("GetModuleHandleA"); }
+internal static ж<windows.LazyProc> procGetModuleHandleW;
+internal static void initᴛprocGetModuleHandleW() { procGetModuleHandleW = modkernel32.NewProc("GetModuleHandleW"); }
+internal static ж<windows.LazyProc> procGetNativeSystemInfo;
+internal static void initᴛprocGetNativeSystemInfo() { procGetNativeSystemInfo = modkernel32.NewProc("GetNativeSystemInfo"); }
+internal static ж<windows.LazyProc> procGetPrivateProfileStringA;
+internal static void initᴛprocGetPrivateProfileStringA() { procGetPrivateProfileStringA = modkernel32.NewProc("GetPrivateProfileStringA"); }
+internal static ж<windows.LazyProc> procGetProcAddress;
+internal static void initᴛprocGetProcAddress() { procGetProcAddress = modkernel32.NewProc("GetProcAddress"); }
+internal static ж<windows.LazyProc> procGetProcessHeap;
+internal static void initᴛprocGetProcessHeap() { procGetProcessHeap = modkernel32.NewProc("GetProcessHeap"); }
+internal static ж<windows.LazyProc> procGetSystemInfo;
+internal static void initᴛprocGetSystemInfo() { procGetSystemInfo = modkernel32.NewProc("GetSystemInfo"); }
+internal static ж<windows.LazyProc> procGetSystemTime;
+internal static void initᴛprocGetSystemTime() { procGetSystemTime = modkernel32.NewProc("GetSystemTime"); }
+internal static ж<windows.LazyProc> procGetSystemTimeAsFileTime;
+internal static void initᴛprocGetSystemTimeAsFileTime() { procGetSystemTimeAsFileTime = modkernel32.NewProc("GetSystemTimeAsFileTime"); }
+internal static ж<windows.LazyProc> procGetTempFileNameW;
+internal static void initᴛprocGetTempFileNameW() { procGetTempFileNameW = modkernel32.NewProc("GetTempFileNameW"); }
+internal static ж<windows.LazyProc> procGetTickCount;
+internal static void initᴛprocGetTickCount() { procGetTickCount = modkernel32.NewProc("GetTickCount"); }
+internal static ж<windows.LazyProc> procGetTickCount64;
+internal static void initᴛprocGetTickCount64() { procGetTickCount64 = modkernel32.NewProc("GetTickCount64"); }
+internal static ж<windows.LazyProc> procGetVersionExA;
+internal static void initᴛprocGetVersionExA() { procGetVersionExA = modkernel32.NewProc("GetVersionExA"); }
+internal static ж<windows.LazyProc> procGetVersionExW;
+internal static void initᴛprocGetVersionExW() { procGetVersionExW = modkernel32.NewProc("GetVersionExW"); }
+internal static ж<windows.LazyProc> procGetVolumeInformationA;
+internal static void initᴛprocGetVolumeInformationA() { procGetVolumeInformationA = modkernel32.NewProc("GetVolumeInformationA"); }
+internal static ж<windows.LazyProc> procGetVolumeInformationW;
+internal static void initᴛprocGetVolumeInformationW() { procGetVolumeInformationW = modkernel32.NewProc("GetVolumeInformationW"); }
+internal static ж<windows.LazyProc> procHeapAlloc;
+internal static void initᴛprocHeapAlloc() { procHeapAlloc = modkernel32.NewProc("HeapAlloc"); }
+internal static ж<windows.LazyProc> procHeapFree;
+internal static void initᴛprocHeapFree() { procHeapFree = modkernel32.NewProc("HeapFree"); }
+internal static ж<windows.LazyProc> procInitializeCriticalSection;
+internal static void initᴛprocInitializeCriticalSection() { procInitializeCriticalSection = modkernel32.NewProc("InitializeCriticalSection"); }
+internal static ж<windows.LazyProc> procLeaveCriticalSection;
+internal static void initᴛprocLeaveCriticalSection() { procLeaveCriticalSection = modkernel32.NewProc("LeaveCriticalSection"); }
+internal static ж<windows.LazyProc> procLockFile;
+internal static void initᴛprocLockFile() { procLockFile = modkernel32.NewProc("LockFile"); }
+internal static ж<windows.LazyProc> procLockFileEx;
+internal static void initᴛprocLockFileEx() { procLockFileEx = modkernel32.NewProc("LockFileEx"); }
+internal static ж<windows.LazyProc> procLstrlenW;
+internal static void initᴛprocLstrlenW() { procLstrlenW = modkernel32.NewProc("lstrlenW"); }
+internal static ж<windows.LazyProc> procMapViewOfFile;
+internal static void initᴛprocMapViewOfFile() { procMapViewOfFile = modkernel32.NewProc("MapViewOfFile"); }
+internal static ж<windows.LazyProc> procMoveFileW;
+internal static void initᴛprocMoveFileW() { procMoveFileW = modkernel32.NewProc("MoveFileW"); }
+internal static ж<windows.LazyProc> procMultiByteToWideChar;
+internal static void initᴛprocMultiByteToWideChar() { procMultiByteToWideChar = modkernel32.NewProc("MultiByteToWideChar"); }
+internal static ж<windows.LazyProc> procOpenEventA;
+internal static void initᴛprocOpenEventA() { procOpenEventA = modkernel32.NewProc("OpenEventA"); }
+internal static ж<windows.LazyProc> procOpenProcessToken;
+internal static void initᴛprocOpenProcessToken() { procOpenProcessToken = modkernel32.NewProc("OpenProcessToken"); }
+internal static ж<windows.LazyProc> procPeekConsoleInputW;
+internal static void initᴛprocPeekConsoleInputW() { procPeekConsoleInputW = modkernel32.NewProc("PeekConsoleInputW"); }
+internal static ж<windows.LazyProc> procPeekNamedPipe;
+internal static void initᴛprocPeekNamedPipe() { procPeekNamedPipe = modkernel32.NewProc("PeekNamedPipe"); }
+internal static ж<windows.LazyProc> procQueryPerformanceCounter;
+internal static void initᴛprocQueryPerformanceCounter() { procQueryPerformanceCounter = modkernel32.NewProc("QueryPerformanceCounter"); }
+internal static ж<windows.LazyProc> procQueryPerformanceFrequency;
+internal static void initᴛprocQueryPerformanceFrequency() { procQueryPerformanceFrequency = modkernel32.NewProc("QueryPerformanceFrequency"); }
+internal static ж<windows.LazyProc> procReadConsoleW;
+internal static void initᴛprocReadConsoleW() { procReadConsoleW = modkernel32.NewProc("ReadConsoleW"); }
+internal static ж<windows.LazyProc> procReadFile;
+internal static void initᴛprocReadFile() { procReadFile = modkernel32.NewProc("ReadFile"); }
+internal static ж<windows.LazyProc> procResetEvent;
+internal static void initᴛprocResetEvent() { procResetEvent = modkernel32.NewProc("ResetEvent"); }
+internal static ж<windows.LazyProc> procSearchPathW;
+internal static void initᴛprocSearchPathW() { procSearchPathW = modkernel32.NewProc("SearchPathW"); }
+internal static ж<windows.LazyProc> procSetConsoleCtrlHandler;
+internal static void initᴛprocSetConsoleCtrlHandler() { procSetConsoleCtrlHandler = modkernel32.NewProc("SetConsoleCtrlHandler"); }
+internal static ж<windows.LazyProc> procSetConsoleMode;
+internal static void initᴛprocSetConsoleMode() { procSetConsoleMode = modkernel32.NewProc("SetConsoleMode"); }
+internal static ж<windows.LazyProc> procSetConsoleTextAttribute;
+internal static void initᴛprocSetConsoleTextAttribute() { procSetConsoleTextAttribute = modkernel32.NewProc("SetConsoleTextAttribute"); }
+internal static ж<windows.LazyProc> procSetEvent;
+internal static void initᴛprocSetEvent() { procSetEvent = modkernel32.NewProc("SetEvent"); }
+internal static ж<windows.LazyProc> procSetFilePointer;
+internal static void initᴛprocSetFilePointer() { procSetFilePointer = modkernel32.NewProc("SetFilePointer"); }
+internal static ж<windows.LazyProc> procSetFilePointerEx;
+internal static void initᴛprocSetFilePointerEx() { procSetFilePointerEx = modkernel32.NewProc("SetFilePointerEx"); }
+internal static ж<windows.LazyProc> procSetFileTime;
+internal static void initᴛprocSetFileTime() { procSetFileTime = modkernel32.NewProc("SetFileTime"); }
+internal static ж<windows.LazyProc> procSleepEx;
+internal static void initᴛprocSleepEx() { procSleepEx = modkernel32.NewProc("SleepEx"); }
+internal static ж<windows.LazyProc> procSystemTimeToFileTime;
+internal static void initᴛprocSystemTimeToFileTime() { procSystemTimeToFileTime = modkernel32.NewProc("SystemTimeToFileTime"); }
+internal static ж<windows.LazyProc> procTerminateThread;
+internal static void initᴛprocTerminateThread() { procTerminateThread = modkernel32.NewProc("TerminateThread"); }
+internal static ж<windows.LazyProc> procTryEnterCriticalSection;
+internal static void initᴛprocTryEnterCriticalSection() { procTryEnterCriticalSection = modkernel32.NewProc("TryEnterCriticalSection"); }
+internal static ж<windows.LazyProc> procUnlockFile;
+internal static void initᴛprocUnlockFile() { procUnlockFile = modkernel32.NewProc("UnlockFile"); }
+internal static ж<windows.LazyProc> procUnlockFileEx;
+internal static void initᴛprocUnlockFileEx() { procUnlockFileEx = modkernel32.NewProc("UnlockFileEx"); }
+internal static ж<windows.LazyProc> procWaitForSingleObjectEx;
+internal static void initᴛprocWaitForSingleObjectEx() { procWaitForSingleObjectEx = modkernel32.NewProc("WaitForSingleObjectEx"); }
+internal static ж<windows.LazyProc> procWideCharToMultiByte;
+internal static void initᴛprocWideCharToMultiByte() { procWideCharToMultiByte = modkernel32.NewProc("WideCharToMultiByte"); }
+internal static ж<windows.LazyProc> procWriteConsoleA;
+internal static void initᴛprocWriteConsoleA() { procWriteConsoleA = modkernel32.NewProc("WriteConsoleA"); }
+internal static ж<windows.LazyProc> procWriteConsoleW;
+internal static void initᴛprocWriteConsoleW() { procWriteConsoleW = modkernel32.NewProc("WriteConsoleW"); }
+internal static ж<windows.LazyProc> procWriteFile;
+internal static void initᴛprocWriteFile() { procWriteFile = modkernel32.NewProc("WriteFile"); }
+internal static ж<windows.LazyDLL> modadvapi;
+internal static void initᴛmodadvapi() { modadvapi = windows.NewLazySystemDLL("advapi32.dll"); }
+internal static ж<windows.LazyProc> procAccessCheck;
+internal static void initᴛprocAccessCheck() { procAccessCheck = modadvapi.NewProc("AccessCheck"); }
+internal static ж<windows.LazyProc> procAddAce;
+internal static void initᴛprocAddAce() { procAddAce = modadvapi.NewProc("AddAce"); }
+internal static ж<windows.LazyProc> procEqualSid;
+internal static void initᴛprocEqualSid() { procEqualSid = modadvapi.NewProc("EqualSid"); }
+internal static ж<windows.LazyProc> procGetAce;
+internal static void initᴛprocGetAce() { procGetAce = modadvapi.NewProc("GetAce"); }
+internal static ж<windows.LazyProc> procGetAclInformation;
+internal static void initᴛprocGetAclInformation() { procGetAclInformation = modadvapi.NewProc("GetAclInformation"); }
+internal static ж<windows.LazyProc> procGetFileSecurityA;
+internal static void initᴛprocGetFileSecurityA() { procGetFileSecurityA = modadvapi.NewProc("GetFileSecurityA"); }
+internal static ж<windows.LazyProc> procGetFileSecurityW;
+internal static void initᴛprocGetFileSecurityW() { procGetFileSecurityW = modadvapi.NewProc("GetFileSecurityW"); }
+internal static ж<windows.LazyProc> procGetLengthSid;
+internal static void initᴛprocGetLengthSid() { procGetLengthSid = modadvapi.NewProc("GetLengthSid"); }
+internal static ж<windows.LazyProc> procGetNamedSecurityInfoW;
+internal static void initᴛprocGetNamedSecurityInfoW() { procGetNamedSecurityInfoW = modadvapi.NewProc("GetNamedSecurityInfoW"); }
+internal static ж<windows.LazyProc> procGetSecurityDescriptorDacl;
+internal static void initᴛprocGetSecurityDescriptorDacl() { procGetSecurityDescriptorDacl = modadvapi.NewProc("GetSecurityDescriptorDacl"); }
+internal static ж<windows.LazyProc> procGetSecurityDescriptorOwner;
+internal static void initᴛprocGetSecurityDescriptorOwner() { procGetSecurityDescriptorOwner = modadvapi.NewProc("GetSecurityDescriptorOwner"); }
+internal static ж<windows.LazyProc> procGetSidIdentifierAuthority;
+internal static void initᴛprocGetSidIdentifierAuthority() { procGetSidIdentifierAuthority = modadvapi.NewProc("GetSidIdentifierAuthority"); }
+internal static ж<windows.LazyProc> procGetSidLengthRequired;
+internal static void initᴛprocGetSidLengthRequired() { procGetSidLengthRequired = modadvapi.NewProc("GetSidLengthRequired"); }
+internal static ж<windows.LazyProc> procGetSidSubAuthority;
+internal static void initᴛprocGetSidSubAuthority() { procGetSidSubAuthority = modadvapi.NewProc("GetSidSubAuthority"); }
+internal static ж<windows.LazyProc> procGetTokenInformation;
+internal static void initᴛprocGetTokenInformation() { procGetTokenInformation = modadvapi.NewProc("GetTokenInformation"); }
+internal static ж<windows.LazyProc> procImpersonateSelf;
+internal static void initᴛprocImpersonateSelf() { procImpersonateSelf = modadvapi.NewProc("ImpersonateSelf"); }
+internal static ж<windows.LazyProc> procInitializeAcl;
+internal static void initᴛprocInitializeAcl() { procInitializeAcl = modadvapi.NewProc("InitializeAcl"); }
+internal static ж<windows.LazyProc> procInitializeSid;
+internal static void initᴛprocInitializeSid() { procInitializeSid = modadvapi.NewProc("InitializeSid"); }
+internal static ж<windows.LazyProc> procOpenThreadToken;
+internal static void initᴛprocOpenThreadToken() { procOpenThreadToken = modadvapi.NewProc("OpenThreadToken"); }
+internal static ж<windows.LazyProc> procRevertToSelf;
+internal static void initᴛprocRevertToSelf() { procRevertToSelf = modadvapi.NewProc("RevertToSelf"); }
+internal static ж<windows.LazyDLL> modws2_32;
+internal static void initᴛmodws2_32() { modws2_32 = windows.NewLazySystemDLL("ws2_32.dll"); }
+internal static ж<windows.LazyProc> procWSAStartup;
+internal static void initᴛprocWSAStartup() { procWSAStartup = modws2_32.NewProc("WSAStartup"); }
+internal static ж<windows.LazyDLL> moduser32;
+internal static void initᴛmoduser32() { moduser32 = windows.NewLazySystemDLL("user32.dll"); }
+internal static ж<windows.LazyProc> procCharLowerW;
+internal static void initᴛprocCharLowerW() { procCharLowerW = moduser32.NewProc("CharLowerW"); }
+internal static ж<windows.LazyProc> procCreateWindowExW;
+internal static void initᴛprocCreateWindowExW() { procCreateWindowExW = moduser32.NewProc("CreateWindowExW"); }
+internal static ж<windows.LazyProc> procMsgWaitForMultipleObjectsEx;
+internal static void initᴛprocMsgWaitForMultipleObjectsEx() { procMsgWaitForMultipleObjectsEx = moduser32.NewProc("MsgWaitForMultipleObjectsEx"); }
+internal static ж<windows.LazyProc> procPeekMessageW;
+internal static void initᴛprocPeekMessageW() { procPeekMessageW = moduser32.NewProc("PeekMessageW"); }
+internal static ж<windows.LazyProc> procRegisterClassW;
+internal static void initᴛprocRegisterClassW() { procRegisterClassW = moduser32.NewProc("RegisterClassW"); }
+internal static ж<windows.LazyProc> procUnregisterClassW;
+internal static void initᴛprocUnregisterClassW() { procUnregisterClassW = moduser32.NewProc("UnregisterClassW"); }
+internal static ж<windows.LazyProc> procWaitForInputIdle;
+internal static void initᴛprocWaitForInputIdle() { procWaitForInputIdle = moduser32.NewProc("WaitForInputIdle"); }
+internal static ж<windows.LazyDLL> netapi;
+internal static void initᴛnetapi() { netapi = windows.NewLazySystemDLL("netapi32.dll"); }
+internal static ж<windows.LazyProc> procNetGetDCName;
+internal static void initᴛprocNetGetDCName() { procNetGetDCName = netapi.NewProc("NetGetDCName"); }
+internal static ж<windows.LazyProc> procNetUserGetInfo;
+internal static void initᴛprocNetUserGetInfo() { procNetUserGetInfo = netapi.NewProc("NetUserGetInfo"); }
+internal static ж<windows.LazyDLL> userenvapi;
+internal static void initᴛuserenvapi() { userenvapi = windows.NewLazySystemDLL("userenv.dll"); }
+internal static ж<windows.LazyProc> procGetProfilesDirectoryW;
+internal static void initᴛprocGetProfilesDirectoryW() { procGetProfilesDirectoryW = userenvapi.NewProc("GetProfilesDirectoryW"); }
+internal static ж<windows.LazyDLL> modcrt;
+internal static void initᴛmodcrt() { modcrt = windows.NewLazySystemDLL("msvcrt.dll"); }
+internal static ж<windows.LazyProc> procAccess;
+internal static void initᴛprocAccess() { procAccess = modcrt.NewProc("_access"); }
+internal static ж<windows.LazyProc> procChmod;
+internal static void initᴛprocChmod() { procChmod = modcrt.NewProc("_chmod"); }
+internal static ж<windows.LazyProc> procCtime64;
+internal static void initᴛprocCtime64() { procCtime64 = modcrt.NewProc("ctime64"); }
+internal static ж<windows.LazyProc> procGmtime;
+internal static void initᴛprocGmtime() { procGmtime = modcrt.NewProc("gmtime"); }
+internal static ж<windows.LazyProc> procGmtime32;
+internal static void initᴛprocGmtime32() { procGmtime32 = modcrt.NewProc("_gmtime32"); }
+internal static ж<windows.LazyProc> procGmtime64;
+internal static void initᴛprocGmtime64() { procGmtime64 = modcrt.NewProc("_gmtime64"); }
+internal static ж<windows.LazyProc> procStati64;
+internal static void initᴛprocStati64() { procStati64 = modcrt.NewProc("_stati64"); }
+internal static ж<windows.LazyProc> procStrftime;
+internal static void initᴛprocStrftime() { procStrftime = modcrt.NewProc("strftime"); }
+internal static ж<windows.LazyProc> procStrnicmp;
+internal static void initᴛprocStrnicmp() { procStrnicmp = modcrt.NewProc("_strnicmp"); }
+internal static ж<windows.LazyProc> procStrtod;
+internal static void initᴛprocStrtod() { procStrtod = modcrt.NewProc("strtod"); }
+internal static ж<windows.LazyProc> procTime64;
+internal static void initᴛprocTime64() { procTime64 = modcrt.NewProc("time64"); }
+internal static ж<windows.LazyProc> procWcsncpy;
+internal static void initᴛprocWcsncpy() { procWcsncpy = modcrt.NewProc("wcsncpy"); }
+internal static ж<windows.LazyProc> procWcsrchr;
+internal static void initᴛprocWcsrchr() { procWcsrchr = modcrt.NewProc("wcsrchr"); }
+internal static ж<windows.LazyDLL> moducrt;
+internal static void initᴛmoducrt() { moducrt = windows.NewLazySystemDLL("ucrtbase.dll"); }
+internal static ж<windows.LazyProc> procFindfirst32;
+internal static void initᴛprocFindfirst32() { procFindfirst32 = moducrt.NewProc("_findfirst32"); }
+internal static ж<windows.LazyProc> procFindnext32;
+internal static void initᴛprocFindnext32() { procFindnext32 = moducrt.NewProc("_findnext32"); }
+internal static ж<windows.LazyProc> procStat32i64;
+internal static void initᴛprocStat32i64() { procStat32i64 = moducrt.NewProc("_stat32i64"); }
+internal static ж<windows.LazyProc> procStat64i32;
+internal static void initᴛprocStat64i32() { procStat64i32 = moducrt.NewProc("_stat64i32"); }
+internal static ж<windows.LazyProc> procWchmod;
+internal static void initᴛprocWchmod() { procWchmod = moducrt.NewProc("_wchmod"); }
+internal static ж<windows.LazyProc> procWfindfirst32;
+internal static void initᴛprocWfindfirst32() { procWfindfirst32 = moducrt.NewProc("_wfindfirst32"); }
+internal static ж<windows.LazyProc> procWfindfirst64i32;
+internal static void initᴛprocWfindfirst64i32() { procWfindfirst64i32 = moducrt.NewProc("_wfindfirst64i32"); }
+internal static ж<windows.LazyProc> procWfindnext32;
+internal static void initᴛprocWfindnext32() { procWfindnext32 = moducrt.NewProc("_wfindnext32"); }
+internal static ж<windows.LazyProc> procWfindnext64i32;
+internal static void initᴛprocWfindnext64i32() { procWfindnext64i32 = moducrt.NewProc("_wfindnext64i32"); }
+internal static ж<windows.LazyProc> procWfullpath;
+internal static void initᴛprocWfullpath() { procWfullpath = moducrt.NewProc("_wfullpath"); }
+internal static ж<windows.LazyProc> procWmkdir;
+internal static void initᴛprocWmkdir() { procWmkdir = moducrt.NewProc("_wmkdir"); }
+internal static ж<windows.LazyProc> procWstat32;
+internal static void initᴛprocWstat32() { procWstat32 = moducrt.NewProc("_wstat32"); }
+internal static ж<windows.LazyProc> procWstat64i32;
+internal static void initᴛprocWstat64i32() { procWstat64i32 = moducrt.NewProc("_wstat64i32"); }
 
 internal static uintptr threadCallback;
 
-[GoInit] internal static void initΔ2() {
+internal static void initΔ2() {
     isWindows = true;
     threadCallback = windows.NewCallback(ThreadProc);
 }
@@ -302,64 +463,45 @@ partial struct @file {
     /*embed*/ public golang.org.x.sys.windows_package.Handle Handle;
 }
 
-internal static uintptr addFile(windows.Handle hdl, int32 fd) {
-    GoFrame ᒐ = default;
-    try {
-        ref var f = ref heap(new @file(), out var Ꮡf);
+internal static uintptr addFile(windows.Handle hdl, int32 fd) { GoFrame ᒐ = default; try {
+    ref var f = ref heap(new @file(), out var Ꮡf);
 
-        f = new @file(_fd: fd, Handle: hdl, unget: -1);
-        Ꮡw_fdLock.Lock();
-        defer(Ꮡw_fdLock.Unlock, ref ᒐ);
-        w_fd_to_file[fd] = Ꮡf;
-        f.t = addObject(Ꮡf);
-        return f.t;
-    }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); return default; }
-    finally { ᒐ.Run(); }
-}
+    f = new @file(_fd: fd, Handle: hdl, unget: -1);
+    Ꮡw_fdLock.Lock();
+    defer(Ꮡw_fdLock.Unlock, ref ᒐ);
+    w_fd_to_file[fd] = Ꮡf;
+    f.t = addObject(Ꮡf);
+    return f.t;
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); return default; } finally { ᒐ.Run(); } }
 
-internal static void remFile(ref @file f) {
-    GoFrame ᒐ = default;
-    try {
-        removeObject(f.t);
-        Ꮡw_fdLock.Lock();
-        defer(Ꮡw_fdLock.Unlock, ref ᒐ);
-        delete(w_fd_to_file, f._fd);
-    }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-}
+internal static void remFile(ref @file f) { GoFrame ᒐ = default; try {
+    removeObject(f.t);
+    Ꮡw_fdLock.Lock();
+    defer(Ꮡw_fdLock.Unlock, ref ᒐ);
+    delete(w_fd_to_file, f._fd);
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } }
 
-internal static (ж<@file>, bool) fdToFile(int32 fd) {
-    GoFrame ᒐ = default;
-    try {
-        Ꮡw_fdLock.Lock();
-        defer(Ꮡw_fdLock.Unlock, ref ᒐ);
-        var (f, ok) = w_fd_to_file[fd, ꟷ];
-        return (f, ok);
-    }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); return default; }
-    finally { ᒐ.Run(); }
-}
+internal static (ж<@file>, bool) fdToFile(int32 fd) { GoFrame ᒐ = default; try {
+    Ꮡw_fdLock.Lock();
+    defer(Ꮡw_fdLock.Unlock, ref ᒐ);
+    var (f, ok) = w_fd_to_file[fd, ꟷ];
+    return (f, ok);
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); return default; } finally { ᒐ.Run(); } }
 
 internal static (uintptr, int32) wrapFdHandle(windows.Handle hdl) {
     var newFd = atomic.AddInt32(Ꮡw_nextFd, 1);
     return (addFile(hdl, newFd), newFd);
 }
 
-} partial class libcᴛfile {
-
-internal static bool err(this ref @file f) {
+internal static bool err⁔(/*this*/ ref @file f) {
     return f.hadErr;
 }
 
-internal static void setErr(this ref @file f) {
+internal static void setErr⁔(/*this*/ ref @file f) {
     f.hadErr = true;
 }
 
-} partial class libcᴛTLS {
-
-public static void SetLastError(this ж<TLS> Ꮡtls, uint32 _dwErrCode) {
+internal static void SetLastError⁔(/*this*/ ж<TLS> Ꮡtls, uint32 _dwErrCode) {
     ref var tls = ref Ꮡtls.DerefOrNull();
 
     if (Ꮡtls != nil) {
@@ -367,7 +509,7 @@ public static void SetLastError(this ж<TLS> Ꮡtls, uint32 _dwErrCode) {
     }
 }
 
-public static uint32 /*r*/ GetLastError(this ж<TLS> Ꮡtls) {
+internal static uint32 /*r*/ GetLastError⁔(/*this*/ ж<TLS> Ꮡtls) {
     ref var tls = ref Ꮡtls.DerefOrNull();
 
     if (Ꮡtls == nil) {
@@ -376,8 +518,6 @@ public static uint32 /*r*/ GetLastError(this ж<TLS> Ꮡtls) {
 
     return tls.lastError;
 }
-
-} partial class libc_package {
 
 internal static uintptr newFile(ref TLS t, int32 fd) {
     if (fd == unistd.STDIN_FILENO) {
@@ -406,9 +546,7 @@ internal static uintptr newFile(ref TLS t, int32 fd) {
     return 0;
 }
 
-} partial class libcᴛfile {
-
-internal static int32 close(this ж<@file> Ꮡf, ж<TLS> t) {
+internal static int32 close⁔(/*this*/ ж<@file> Ꮡf, ж<TLS> t) {
     ref var f = ref Ꮡf.DerefOrNull();
 
     remFile(ref (Ꮡf).DerefOrNull());
@@ -418,8 +556,6 @@ internal static int32 close(this ж<@file> Ꮡf, ж<TLS> t) {
     }
     return 0;
 }
-
-} partial class libc_package {
 
 internal static (nint, error) fwrite(int32 fd, slice<byte> b) {
     if (fd == unistd.STDOUT_FILENO) {
@@ -447,7 +583,8 @@ public static partial int32 Xfprintf(ж<TLS> t, uintptr stream, uintptr format, 
         return -1;
     }
 
-    var (n, _) = fwrite(f._fd, printf(format, args));
+    var evalᴛ1 = printf(format, args);
+    var (n, _) = fwrite(f._fd, evalᴛ1);
     return (int32)n;
 }
 
@@ -560,7 +697,8 @@ public static partial int32 Xopen64(ж<TLS> t, uintptr pathname, int32 flags, ui
     ref var cmode = ref heap(cmodeʗp, out var Ꮡcmode);
 
     if (__ccgo_strace) {
-        trc("t=%v pathname=%v flags=%v cmode=%v, (%v:)", t.OrTypedNil(), pathname, flags, cmode, origin(2));
+        var evalᴛ1 = origin(2);
+        trc("t=%v pathname=%v flags=%v cmode=%v, (%v:)", t.OrTypedNil(), pathname, flags, cmode, evalᴛ1);
     }
 
     typesꓸMode_t mode = default;
@@ -1083,10 +1221,12 @@ public static partial void Xperror(ж<TLS> tls, uintptr msg) {
         trc("tls=%v msg=%v, (%v:)", tls.OrTypedNil(), msg, origin(2));
     }
     if (msg != 0 && ~@unsafe.Pointer.To<int8>((@unsafe.Pointer)msg) != 0) {
-        fmt.Fprintf(new os.FileжWriter(os.Stderr), "%s: "u8, GoString(msg));
+        var evalᴛ1 = GoString(msg);
+        fmt.Fprintf(new os.FileжWriter(os.Stderr), "%s: "u8, evalᴛ1);
     }
     var errstr = Xstrerror(tls, ~@unsafe.Pointer.To<int32>((@unsafe.Pointer)X__errno_location(tls)));
-    fmt.Fprintf(new os.FileжWriter(os.Stderr), "%s\n"u8, GoString(errstr));
+    var evalᴛ2 = GoString(errstr);
+    fmt.Fprintf(new os.FileжWriter(os.Stderr), "%s\n"u8, evalᴛ2);
 }
 
 public static partial int32 Xpclose(ж<TLS> t, uintptr stream) {
@@ -1158,9 +1298,9 @@ public static partial uintptr Xsetlocale(ж<TLS> t, int32 category, uintptr loca
         }}
 
     }
-    ᏑsetlocaleOnce.Do(() => {
+    ᏑsetlocaleOnce.Do([GoFunc("Xsetlocale.func1")] () => {
         setlocaleBuf = Xmalloc(t, 2);
-        @unsafe.Pointer.StoreArray<byte>((@unsafe.Pointer)setlocaleBuf, 2, new byte[]{(byte)'C', 0}.array());
+        @unsafe.Pointer.StoreArray<byte>((@unsafe.Pointer)setlocaleBuf, 2, array<byte>([(byte)'C', 0]));
     });
     return setlocaleBuf;
 }
@@ -1340,14 +1480,18 @@ public static partial int32 Xfseek(ж<TLS> t, uintptr stream, @long offset, int3
     f.unget = -1;
     var n = Xlseek(t, f._fd, (typesꓸOff_t)offset, whence); if (n < 0) {
         if (dmesgs) {
-            dmesg("%v: fd %v, off %#x, whence %v: %v", origin(1), f._fd, offset, whenceStr(whence), n);
+            var evalᴛ1 = origin(1);
+            var evalᴛ2 = whenceStr(whence);
+            dmesg("%v: fd %v, off %#x, whence %v: %v", evalᴛ1, f._fd, offset, evalᴛ2, n);
         }
         f.setErr();
         return -1;
     }
 
     if (dmesgs) {
-        dmesg("%v: fd %v, off %#x, whence %v: ok", origin(1), f._fd, offset, whenceStr(whence));
+        var evalᴛ3 = origin(1);
+        var evalᴛ4 = whenceStr(whence);
+        dmesg("%v: fd %v, off %#x, whence %v: ok", evalᴛ3, f._fd, offset, evalᴛ4);
     }
     return 0;
 }
@@ -1980,16 +2124,12 @@ partial struct ThreadAdapter {
     internal Func<ж<TLS>, uintptr, uint32> threadFunc;
 }
 
-} partial class libcᴛThreadAdapter {
-
-internal static uintptr run(this ref ThreadAdapter ta) {
+internal static partial uintptr run⁔(/*this*/ ref ThreadAdapter ta) {
     var r = ta.threadFunc(ta.tls, ta.param);
     ta.tls.Close();
     removeObject(ta.token);
     return (uintptr)r;
 }
-
-} partial class libc_package {
 
 public static uintptr ThreadProc(uintptr p) {
     var (adp, ok) = winGetObject(p)._<ж<ThreadAdapter>>(ᐧ);
@@ -2146,29 +2286,22 @@ public static partial uint32 XGetFullPathNameW(ж<TLS> t, uintptr lpFileName, ui
     return n;
 }
 
-public static uintptr /*r*/ XCharLowerW(ж<TLS> tls, uintptr _lpsz) {
-    uintptr r = default;
-    GoFrame ᒐ = default;
-    try {
-        if (__ccgo_strace) {
-            trc("lpsz=%+v", _lpsz);
-            defer([MethodImpl(MethodImplOptions.NoInlining)] () => {
-                trc(@"XCharLowerW->%+v", r);
-            }, ref ᒐ);
-        }
-        var (r0, r1, err) = procCharLowerW.Call(_lpsz);
-        if (!AreEqual(err, windows.NOERROR)) {
-            if (__ccgo_strace) {
-                trc(@"r0=%v r1=%v err=%v", r0, r1, err);
-            }
-            tls.SetLastError((uint32)(err._<windowsꓸErrno>()));
-        }
-        r = r0;
+public static uintptr /*r*/ XCharLowerW(ж<TLS> tls, uintptr _lpsz) { uintptr r = default; GoFrame ᒐ = default; try {
+    if (__ccgo_strace) {
+        trc("lpsz=%+v", _lpsz);
+        defer([MethodImpl(MethodImplOptions.NoInlining), GoFunc("XCharLowerW.func1")] () => {
+            trc(@"XCharLowerW->%+v", r);
+        }, ref ᒐ);
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-    return r;
-}
+    var (r0, r1, err) = procCharLowerW.Call(_lpsz);
+    if (!AreEqual(err, windows.NOERROR)) {
+        if (__ccgo_strace) {
+            trc(@"r0=%v r1=%v err=%v", r0, r1, err);
+        }
+        tls.SetLastError((uint32)(err._<windowsꓸErrno>()));
+    }
+    r = r0;
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } return r; }
 
 public static partial int32 XCreateDirectoryW(ж<TLS> t, uintptr lpPathName, uintptr lpSecurityAttributes) {
     if (__ccgo_strace) {
@@ -3492,125 +3625,90 @@ public static partial uintptr Xwcschr(ж<TLS> t, uintptr str, wchar_t c) {
     }
 }
 
-public static int32 /*r*/ XSetFileTime(ж<TLS> t, uintptr _hFile, uintptr _lpCreationTime, uintptr _lpLastAccessTime, uintptr _lpLastWriteTime) {
-    int32 r = default;
-    GoFrame ᒐ = default;
-    try {
-        if (__ccgo_strace) {
-            trc("hFile=%+v lpCreationTime=%+v lpLastAccessTime=%+v lpLastWriteTime=%+v", _hFile, _lpCreationTime, _lpLastAccessTime, _lpLastWriteTime);
-            defer([MethodImpl(MethodImplOptions.NoInlining)] () => {
-                trc(@"XSetFileTime->%+v", r);
-            }, ref ᒐ);
-        }
-        var (r0, r1, err) = procSetFileTime.Call(_hFile, _lpCreationTime, _lpLastAccessTime, _lpLastWriteTime);
-        if (!AreEqual(err, windows.NOERROR)) {
-            if (__ccgo_strace) {
-                trc(@"r0=%v r1=%v err=%v", r0, r1, err);
-            }
-            t.SetLastError((uint32)(err._<windowsꓸErrno>()));
-        }
-        r = (int32)r0;
+public static int32 /*r*/ XSetFileTime(ж<TLS> t, uintptr _hFile, uintptr _lpCreationTime, uintptr _lpLastAccessTime, uintptr _lpLastWriteTime) { int32 r = default; GoFrame ᒐ = default; try {
+    if (__ccgo_strace) {
+        trc("hFile=%+v lpCreationTime=%+v lpLastAccessTime=%+v lpLastWriteTime=%+v", _hFile, _lpCreationTime, _lpLastAccessTime, _lpLastWriteTime);
+        defer([MethodImpl(MethodImplOptions.NoInlining), GoFunc("XSetFileTime.func1")] () => {
+            trc(@"XSetFileTime->%+v", r);
+        }, ref ᒐ);
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-    return r;
-}
+    var (r0, r1, err) = procSetFileTime.Call(_hFile, _lpCreationTime, _lpLastAccessTime, _lpLastWriteTime);
+    if (!AreEqual(err, windows.NOERROR)) {
+        if (__ccgo_strace) {
+            trc(@"r0=%v r1=%v err=%v", r0, r1, err);
+        }
+        t.SetLastError((uint32)(err._<windowsꓸErrno>()));
+    }
+    r = (int32)r0;
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } return r; }
 
-public static uint32 /*r*/ XGetNamedSecurityInfoW(ж<TLS> tls, uintptr _pObjectName, int32 _ObjectType, uint32 _SecurityInfo, uintptr _ppsidOwner, uintptr _ppsidGroup, uintptr _ppDacl, uintptr _ppSacl, uintptr _ppSecurityDescriptor) {
-    uint32 r = default;
-    GoFrame ᒐ = default;
-    try {
-        if (__ccgo_strace) {
-            trc("pObjectName=%+v ObjectType=%+v SecurityInfo=%+v ppsidOwner=%+v ppsidGroup=%+v ppDacl=%+v ppSacl=%+v ppSecurityDescriptor=%+v", _pObjectName, _ObjectType, _SecurityInfo, _ppsidOwner, _ppsidGroup, _ppDacl, _ppSacl, _ppSecurityDescriptor);
-            defer([MethodImpl(MethodImplOptions.NoInlining)] () => {
-                trc(@"XGetNamedSecurityInfoW->%+v", r);
-            }, ref ᒐ);
-        }
-        var (r0, r1, err) = procGetNamedSecurityInfoW.Call(_pObjectName, (uintptr)_ObjectType, (uintptr)_SecurityInfo, _ppsidOwner, _ppsidGroup, _ppDacl, _ppSacl, _ppSecurityDescriptor);
-        if (!AreEqual(err, windows.NOERROR)) {
-            if (__ccgo_strace) {
-                trc(@"r0=%v r1=%v err=%v", r0, r1, err);
-            }
-            tls.SetLastError((uint32)(err._<windowsꓸErrno>()));
-        }
-        r = (uint32)r0;
+public static uint32 /*r*/ XGetNamedSecurityInfoW(ж<TLS> tls, uintptr _pObjectName, int32 _ObjectType, uint32 _SecurityInfo, uintptr _ppsidOwner, uintptr _ppsidGroup, uintptr _ppDacl, uintptr _ppSacl, uintptr _ppSecurityDescriptor) { uint32 r = default; GoFrame ᒐ = default; try {
+    if (__ccgo_strace) {
+        trc("pObjectName=%+v ObjectType=%+v SecurityInfo=%+v ppsidOwner=%+v ppsidGroup=%+v ppDacl=%+v ppSacl=%+v ppSecurityDescriptor=%+v", _pObjectName, _ObjectType, _SecurityInfo, _ppsidOwner, _ppsidGroup, _ppDacl, _ppSacl, _ppSecurityDescriptor);
+        defer([MethodImpl(MethodImplOptions.NoInlining), GoFunc("XGetNamedSecurityInfoW.func1")] () => {
+            trc(@"XGetNamedSecurityInfoW->%+v", r);
+        }, ref ᒐ);
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-    return r;
-}
+    var (r0, r1, err) = procGetNamedSecurityInfoW.Call(_pObjectName, (uintptr)_ObjectType, (uintptr)_SecurityInfo, _ppsidOwner, _ppsidGroup, _ppDacl, _ppSacl, _ppSecurityDescriptor);
+    if (!AreEqual(err, windows.NOERROR)) {
+        if (__ccgo_strace) {
+            trc(@"r0=%v r1=%v err=%v", r0, r1, err);
+        }
+        tls.SetLastError((uint32)(err._<windowsꓸErrno>()));
+    }
+    r = (uint32)r0;
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } return r; }
 
-public static int32 /*r*/ XOpenProcessToken(ж<TLS> tls, uintptr _ProcessHandle, uint32 _DesiredAccess, uintptr _TokenHandle) {
-    int32 r = default;
-    GoFrame ᒐ = default;
-    try {
-        if (__ccgo_strace) {
-            trc("ProcessHandle=%+v DesiredAccess=%+v TokenHandle=%+v", _ProcessHandle, _DesiredAccess, _TokenHandle);
-            defer([MethodImpl(MethodImplOptions.NoInlining)] () => {
-                trc(@"XOpenProcessToken->%+v", r);
-            }, ref ᒐ);
-        }
-        var (r0, r1, err) = procOpenProcessToken.Call(_ProcessHandle, (uintptr)_DesiredAccess, _TokenHandle);
-        if (!AreEqual(err, windows.NOERROR)) {
-            if (__ccgo_strace) {
-                trc(@"r0=%v r1=%v err=%v", r0, r1, err);
-            }
-            tls.SetLastError((uint32)(err._<windowsꓸErrno>()));
-        }
-        r = (int32)r0;
+public static int32 /*r*/ XOpenProcessToken(ж<TLS> tls, uintptr _ProcessHandle, uint32 _DesiredAccess, uintptr _TokenHandle) { int32 r = default; GoFrame ᒐ = default; try {
+    if (__ccgo_strace) {
+        trc("ProcessHandle=%+v DesiredAccess=%+v TokenHandle=%+v", _ProcessHandle, _DesiredAccess, _TokenHandle);
+        defer([MethodImpl(MethodImplOptions.NoInlining), GoFunc("XOpenProcessToken.func1")] () => {
+            trc(@"XOpenProcessToken->%+v", r);
+        }, ref ᒐ);
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-    return r;
-}
+    var (r0, r1, err) = procOpenProcessToken.Call(_ProcessHandle, (uintptr)_DesiredAccess, _TokenHandle);
+    if (!AreEqual(err, windows.NOERROR)) {
+        if (__ccgo_strace) {
+            trc(@"r0=%v r1=%v err=%v", r0, r1, err);
+        }
+        tls.SetLastError((uint32)(err._<windowsꓸErrno>()));
+    }
+    r = (int32)r0;
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } return r; }
 
-public static int32 /*r*/ XGetTokenInformation(ж<TLS> tls, uintptr _TokenHandle, int32 _TokenInformationClass, uintptr _TokenInformation, uint32 _TokenInformationLength, uintptr _ReturnLength) {
-    int32 r = default;
-    GoFrame ᒐ = default;
-    try {
-        if (__ccgo_strace) {
-            trc("TokenHandle=%+v TokenInformationClass=%+v TokenInformation=%+v TokenInformationLength=%+v ReturnLength=%+v", _TokenHandle, _TokenInformationClass, _TokenInformation, _TokenInformationLength, _ReturnLength);
-            defer([MethodImpl(MethodImplOptions.NoInlining)] () => {
-                trc(@"XGetTokenInformation->%+v", r);
-            }, ref ᒐ);
-        }
-        var (r0, r1, err) = procGetTokenInformation.Call(_TokenHandle, (uintptr)_TokenInformationClass, _TokenInformation, (uintptr)_TokenInformationLength, _ReturnLength);
-        if (!AreEqual(err, windows.NOERROR)) {
-            if (__ccgo_strace) {
-                trc(@"r0=%v r1=%v err=%v", r0, r1, err);
-            }
-            tls.SetLastError((uint32)(err._<windowsꓸErrno>()));
-        }
-        r = (int32)r0;
+public static int32 /*r*/ XGetTokenInformation(ж<TLS> tls, uintptr _TokenHandle, int32 _TokenInformationClass, uintptr _TokenInformation, uint32 _TokenInformationLength, uintptr _ReturnLength) { int32 r = default; GoFrame ᒐ = default; try {
+    if (__ccgo_strace) {
+        trc("TokenHandle=%+v TokenInformationClass=%+v TokenInformation=%+v TokenInformationLength=%+v ReturnLength=%+v", _TokenHandle, _TokenInformationClass, _TokenInformation, _TokenInformationLength, _ReturnLength);
+        defer([MethodImpl(MethodImplOptions.NoInlining), GoFunc("XGetTokenInformation.func1")] () => {
+            trc(@"XGetTokenInformation->%+v", r);
+        }, ref ᒐ);
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-    return r;
-}
+    var (r0, r1, err) = procGetTokenInformation.Call(_TokenHandle, (uintptr)_TokenInformationClass, _TokenInformation, (uintptr)_TokenInformationLength, _ReturnLength);
+    if (!AreEqual(err, windows.NOERROR)) {
+        if (__ccgo_strace) {
+            trc(@"r0=%v r1=%v err=%v", r0, r1, err);
+        }
+        tls.SetLastError((uint32)(err._<windowsꓸErrno>()));
+    }
+    r = (int32)r0;
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } return r; }
 
-public static int32 /*r*/ XEqualSid(ж<TLS> tls, uintptr _pSid1, uintptr _pSid2) {
-    int32 r = default;
-    GoFrame ᒐ = default;
-    try {
-        if (__ccgo_strace) {
-            trc("pSid1=%+v pSid2=%+v", _pSid1, _pSid2);
-            defer([MethodImpl(MethodImplOptions.NoInlining)] () => {
-                trc(@"XEqualSid->%+v", r);
-            }, ref ᒐ);
-        }
-        var (r0, r1, err) = procEqualSid.Call(_pSid1, _pSid2);
-        if (!AreEqual(err, windows.NOERROR)) {
-            if (__ccgo_strace) {
-                trc(@"r0=%v r1=%v err=%v", r0, r1, err);
-            }
-            tls.SetLastError((uint32)(err._<windowsꓸErrno>()));
-        }
-        r = (int32)r0;
+public static int32 /*r*/ XEqualSid(ж<TLS> tls, uintptr _pSid1, uintptr _pSid2) { int32 r = default; GoFrame ᒐ = default; try {
+    if (__ccgo_strace) {
+        trc("pSid1=%+v pSid2=%+v", _pSid1, _pSid2);
+        defer([MethodImpl(MethodImplOptions.NoInlining), GoFunc("XEqualSid.func1")] () => {
+            trc(@"XEqualSid->%+v", r);
+        }, ref ᒐ);
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-    return r;
-}
+    var (r0, r1, err) = procEqualSid.Call(_pSid1, _pSid2);
+    if (!AreEqual(err, windows.NOERROR)) {
+        if (__ccgo_strace) {
+            trc(@"r0=%v r1=%v err=%v", r0, r1, err);
+        }
+        tls.SetLastError((uint32)(err._<windowsꓸErrno>()));
+    }
+    r = (int32)r0;
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } return r; }
 
 public static partial int32 XWSAStartup(ж<TLS> t, uint16 wVersionRequired, uintptr lpWSAData) {
     if (__ccgo_strace) {
@@ -4523,20 +4621,15 @@ public static partial void X__builtin_sub_overflow(ж<TLS> t) {
 }
 
 internal static slice<uint16> goWideBytes(uintptr p, nint n) {
-    var wᴷ = new stackAppend<uint16>(moves: true);
-
     var b = GoBytes(p, 2 * n);
     slice<uint16> w = default;
     for (nint i = 0; i < len(b); i += 2) {
-        w = append(wᴷ, w, ~Ꮡ(b, i).Reinterpret<byte, uint16>());
+        w = append(w, ~Ꮡ(b, i).Reinterpret<byte, uint16>());
     }
-    w = move2heap(wᴷ, w);
     return w;
 }
 
 internal static @string goWideString(uintptr p) {
-    var wᴷ = new stackAppend<uint16>();
-
     if (p == 0) {
         return "";
     }
@@ -4545,7 +4638,7 @@ internal static @string goWideString(uintptr p) {
     nint i = 0;
     for (;;) {
         var wc = ~raw.at<byte>(i).Reinterpret<byte, uint16>();
-        w = append(wᴷ, w, wc);
+        w = append(w, wc);
         if (wc == 0) {
             break;
         }
@@ -4560,8 +4653,6 @@ internal static partial @string goWideStringN(uintptr p, nint n) {
 }
 
 internal static @string goWideStringNZ(uintptr p) {
-    var wᴷ = new stackAppend<uint16>();
-
     if (p == 0) {
         return "";
     }
@@ -4575,7 +4666,7 @@ internal static @string goWideStringNZ(uintptr p) {
             break;
         }
 
-        w = append(wᴷ, w, wc);
+        w = append(w, wc);
         i = i + 2;
     }
     var s = utf16.Decode(w);
@@ -4596,53 +4687,39 @@ public static partial int32 XAddAccessDeniedAce(ж<TLS> t, uintptr pAcl, uint32 
     throw panic(todo(""));
 }
 
-public static uint32 /*r*/ XAddAce(ж<TLS> tls, uintptr _pAcl, uint32 _dwAceRevision, uint32 _dwStartingAceIndex, uintptr _pAceList, uint32 _nAceListLength) {
-    uint32 r = default;
-    GoFrame ᒐ = default;
-    try {
-        if (__ccgo_strace) {
-            trc("pAcl=%+v dwAceRevision=%+v dwStartingAceIndex=%+v pAceList=%+v nAceListLength=%+v", _pAcl, _dwAceRevision, _dwStartingAceIndex, _pAceList, _nAceListLength);
-            defer([MethodImpl(MethodImplOptions.NoInlining)] () => {
-                trc(@"XAddAce->%+v", r);
-            }, ref ᒐ);
-        }
-        var (r0, r1, err) = procAddAce.Call(_pAcl, (uintptr)_dwAceRevision, (uintptr)_dwStartingAceIndex, _pAceList, (uintptr)_nAceListLength);
-        if (!AreEqual(err, windows.NOERROR)) {
-            if (__ccgo_strace) {
-                trc(@"r0=%v r1=%v err=%v", r0, r1, err);
-            }
-            tls.SetLastError((uint32)(err._<windowsꓸErrno>()));
-        }
-        r = (uint32)r0;
+public static uint32 /*r*/ XAddAce(ж<TLS> tls, uintptr _pAcl, uint32 _dwAceRevision, uint32 _dwStartingAceIndex, uintptr _pAceList, uint32 _nAceListLength) { uint32 r = default; GoFrame ᒐ = default; try {
+    if (__ccgo_strace) {
+        trc("pAcl=%+v dwAceRevision=%+v dwStartingAceIndex=%+v pAceList=%+v nAceListLength=%+v", _pAcl, _dwAceRevision, _dwStartingAceIndex, _pAceList, _nAceListLength);
+        defer([MethodImpl(MethodImplOptions.NoInlining), GoFunc("XAddAce.func1")] () => {
+            trc(@"XAddAce->%+v", r);
+        }, ref ᒐ);
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-    return r;
-}
+    var (r0, r1, err) = procAddAce.Call(_pAcl, (uintptr)_dwAceRevision, (uintptr)_dwStartingAceIndex, _pAceList, (uintptr)_nAceListLength);
+    if (!AreEqual(err, windows.NOERROR)) {
+        if (__ccgo_strace) {
+            trc(@"r0=%v r1=%v err=%v", r0, r1, err);
+        }
+        tls.SetLastError((uint32)(err._<windowsꓸErrno>()));
+    }
+    r = (uint32)r0;
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } return r; }
 
-public static int32 /*r*/ XGetAce(ж<TLS> tls, uintptr _pAcl, uint32 _dwAceIndex, uintptr _pAce) {
-    int32 r = default;
-    GoFrame ᒐ = default;
-    try {
-        if (__ccgo_strace) {
-            trc("pAcl=%+v dwAceIndex=%+v pAce=%+v", _pAcl, _dwAceIndex, _pAce);
-            defer([MethodImpl(MethodImplOptions.NoInlining)] () => {
-                trc(@"XGetAce->%+v", r);
-            }, ref ᒐ);
-        }
-        var (r0, r1, err) = procGetAce.Call(_pAcl, (uintptr)_dwAceIndex, _pAce);
-        if (!AreEqual(err, windows.NOERROR)) {
-            if (__ccgo_strace) {
-                trc(@"r0=%v r1=%v err=%v", r0, r1, err);
-            }
-            tls.SetLastError((uint32)(err._<windowsꓸErrno>()));
-        }
-        r = (int32)r0;
+public static int32 /*r*/ XGetAce(ж<TLS> tls, uintptr _pAcl, uint32 _dwAceIndex, uintptr _pAce) { int32 r = default; GoFrame ᒐ = default; try {
+    if (__ccgo_strace) {
+        trc("pAcl=%+v dwAceIndex=%+v pAce=%+v", _pAcl, _dwAceIndex, _pAce);
+        defer([MethodImpl(MethodImplOptions.NoInlining), GoFunc("XGetAce.func1")] () => {
+            trc(@"XGetAce->%+v", r);
+        }, ref ᒐ);
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-    return r;
-}
+    var (r0, r1, err) = procGetAce.Call(_pAcl, (uintptr)_dwAceIndex, _pAce);
+    if (!AreEqual(err, windows.NOERROR)) {
+        if (__ccgo_strace) {
+            trc(@"r0=%v r1=%v err=%v", r0, r1, err);
+        }
+        tls.SetLastError((uint32)(err._<windowsꓸErrno>()));
+    }
+    r = (int32)r0;
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } return r; }
 
 public static partial int32 XGetAclInformation(ж<TLS> t, uintptr pAcl, uintptr pAclInformation, uint32 nAclInformationLength, int32 dwAclInformationClass) {
     if (__ccgo_strace) {
@@ -4676,29 +4753,22 @@ public static partial int32 XGetFileSecurityA(ж<TLS> t, uintptr lpFileName, uin
     return (int32)r0;
 }
 
-public static uint32 /*r*/ XGetLengthSid(ж<TLS> tls, uintptr _pSid) {
-    uint32 r = default;
-    GoFrame ᒐ = default;
-    try {
-        if (__ccgo_strace) {
-            trc("pSid=%+v", _pSid);
-            defer([MethodImpl(MethodImplOptions.NoInlining)] () => {
-                trc(@"XGetLengthSid->%+v", r);
-            }, ref ᒐ);
-        }
-        var (r0, r1, err) = procGetLengthSid.Call(_pSid);
-        if (!AreEqual(err, windows.NOERROR)) {
-            if (__ccgo_strace) {
-                trc(@"r0=%v r1=%v err=%v", r0, r1, err);
-            }
-            tls.SetLastError((uint32)(err._<windowsꓸErrno>()));
-        }
-        r = (uint32)r0;
+public static uint32 /*r*/ XGetLengthSid(ж<TLS> tls, uintptr _pSid) { uint32 r = default; GoFrame ᒐ = default; try {
+    if (__ccgo_strace) {
+        trc("pSid=%+v", _pSid);
+        defer([MethodImpl(MethodImplOptions.NoInlining), GoFunc("XGetLengthSid.func1")] () => {
+            trc(@"XGetLengthSid->%+v", r);
+        }, ref ᒐ);
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-    return r;
-}
+    var (r0, r1, err) = procGetLengthSid.Call(_pSid);
+    if (!AreEqual(err, windows.NOERROR)) {
+        if (__ccgo_strace) {
+            trc(@"r0=%v r1=%v err=%v", r0, r1, err);
+        }
+        tls.SetLastError((uint32)(err._<windowsꓸErrno>()));
+    }
+    r = (uint32)r0;
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } return r; }
 
 public static partial int32 XGetSecurityDescriptorDacl(ж<TLS> t, uintptr pSecurityDescriptor, uintptr lpbDaclPresent, uintptr pDacl, uintptr lpbDaclDefaulted) {
     if (__ccgo_strace) {
@@ -4738,29 +4808,22 @@ public static partial uintptr XGetSidSubAuthority(ж<TLS> t, uintptr pSid, uint3
     return r0;
 }
 
-public static int32 /*r*/ XInitializeAcl(ж<TLS> tls, uintptr _pAcl, uint32 _nAclLength, uint32 _dwAclRevision) {
-    int32 r = default;
-    GoFrame ᒐ = default;
-    try {
-        if (__ccgo_strace) {
-            trc("pAcl=%+v nAclLength=%+v dwAclRevision=%+v", _pAcl, _nAclLength, _dwAclRevision);
-            defer([MethodImpl(MethodImplOptions.NoInlining)] () => {
-                trc(@"XInitializeAcl->%+v", r);
-            }, ref ᒐ);
-        }
-        var (r0, r1, err) = procInitializeAcl.Call(_pAcl, (uintptr)_nAclLength, (uintptr)_dwAclRevision);
-        if (!AreEqual(err, windows.NOERROR)) {
-            if (__ccgo_strace) {
-                trc(@"r0=%v r1=%v err=%v", r0, r1, err);
-            }
-            tls.SetLastError((uint32)(err._<windowsꓸErrno>()));
-        }
-        r = (int32)r0;
+public static int32 /*r*/ XInitializeAcl(ж<TLS> tls, uintptr _pAcl, uint32 _nAclLength, uint32 _dwAclRevision) { int32 r = default; GoFrame ᒐ = default; try {
+    if (__ccgo_strace) {
+        trc("pAcl=%+v nAclLength=%+v dwAclRevision=%+v", _pAcl, _nAclLength, _dwAclRevision);
+        defer([MethodImpl(MethodImplOptions.NoInlining), GoFunc("XInitializeAcl.func1")] () => {
+            trc(@"XInitializeAcl->%+v", r);
+        }, ref ᒐ);
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-    return r;
-}
+    var (r0, r1, err) = procInitializeAcl.Call(_pAcl, (uintptr)_nAclLength, (uintptr)_dwAclRevision);
+    if (!AreEqual(err, windows.NOERROR)) {
+        if (__ccgo_strace) {
+            trc(@"r0=%v r1=%v err=%v", r0, r1, err);
+        }
+        tls.SetLastError((uint32)(err._<windowsꓸErrno>()));
+    }
+    r = (int32)r0;
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } return r; }
 
 public static partial int32 XInitializeSid(ж<TLS> t, uintptr Sid, uintptr pIdentifierAuthority, uint8 nSubAuthorityCount) {
     if (__ccgo_strace) {
@@ -5119,55 +5182,50 @@ public static partial int32 Xsscanf(ж<TLS> t, uintptr str, uintptr format, uint
     return r;
 }
 
-internal static float64 _toint4 = Float64FromInt32(1) / Float64FromFloat64(2.220446049250313e-16D);
+internal static float64 _toint4;
+internal static void initᴛ_toint4() { _toint4 = Float64FromInt32(1) / Float64FromFloat64(2.220446049250313e-16D); }
 
 [global::go.golib.GoInlineLayout(Size = 8, Align = 8), StructLayout(LayoutKind.Explicit, Size = 8)] internal partial struct Xrint__ᴛ1 /*dyn*/ {
     [FieldOffset(0)] [GoAlignmentCarrier(typeof(array<Tuint64_t>))] public readonly long Fi;
     [FieldOffset(0)] public float64 Ff;
 }
 
-public static partial float64 Xrint(ж<TLS> tls, float64 x) {
-    GoFrame ᒐ = default;
-    try {
-        if (__ccgo_strace) {
-            trc("tls=%v x=%v, (%v:)", tls.OrTypedNil(), x, origin(2));
-        }
-        var bp = tls.Alloc(16);
-        defer(tls.Free, (nint)16, ref ᒐ);
-        int32 e = default;
-        int32 s = default;
-        Tdouble_t y = default;
-        float64 v1 = default;
-        Xrint__ᴛ1 _ᴛ1 = new();
-        _ = e;
-        _ = s;
-        _ = y;
-        _ = v1;
-        (@unsafe.Pointer.To<Xrint__ᴛ1>((@unsafe.Pointer)bp)).Value = new Xrint__ᴛ1();
-        (@unsafe.Pointer.To<float64>((@unsafe.Pointer)bp)).Value = x;
-        e = Int32FromUint64((Tuint64_t)(~@unsafe.Pointer.To<Tuint64_t>((@unsafe.Pointer)bp) >> (int)((int32)52) & (uint64)0x7ff));
-        s = Int32FromUint64(~@unsafe.Pointer.To<Tuint64_t>((@unsafe.Pointer)bp) >> (int)((int32)63));
-        if (e >= Int32FromInt32(0x3ff) + Int32FromInt32(52)) {
-            return x;
-        }
-        if (s != 0) {
-            y = x - _toint4 + _toint4;
-        } else {
-            y = x + _toint4 - _toint4;
-        }
-        if (y == Float64FromInt32(0)) {
-            if (s != 0) {
-                v1 = -Float64FromFloat64(0D);
-            } else {
-                v1 = Float64FromInt32(0);
-            }
-            return v1;
-        }
-        return y;
+public static partial float64 Xrint(ж<TLS> tls, float64 x) { GoFrame ᒐ = default; try {
+    if (__ccgo_strace) {
+        trc("tls=%v x=%v, (%v:)", tls.OrTypedNil(), x, origin(2));
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); return default; }
-    finally { ᒐ.Run(); }
-}
+    var bp = tls.Alloc(16);
+    defer(tls.Free, (nint)16, ref ᒐ);
+    int32 e = default, s = default;
+    Tdouble_t y = default;
+    float64 v1 = default;
+    Xrint__ᴛ1 _ᴛ1 = new();
+    _ = e;
+    _ = s;
+    _ = y;
+    _ = v1;
+    (@unsafe.Pointer.To<Xrint__ᴛ1>((@unsafe.Pointer)bp)).Value = new Xrint__ᴛ1();
+    (@unsafe.Pointer.To<float64>((@unsafe.Pointer)bp)).Value = x;
+    e = Int32FromUint64((Tuint64_t)(~@unsafe.Pointer.To<Tuint64_t>((@unsafe.Pointer)bp) >> (int)((int32)52) & (uint64)0x7ff));
+    s = Int32FromUint64(~@unsafe.Pointer.To<Tuint64_t>((@unsafe.Pointer)bp) >> (int)((int32)63));
+    if (e >= Int32FromInt32(0x3ff) + Int32FromInt32(52)) {
+        return x;
+    }
+    if (s != 0) {
+        y = x - _toint4 + _toint4;
+    } else {
+        y = x + _toint4 - _toint4;
+    }
+    if (y == Float64FromInt32(0)) {
+        if (s != 0) {
+            v1 = -Float64FromFloat64(0D);
+        } else {
+            v1 = Float64FromInt32(0);
+        }
+        return v1;
+    }
+    return y;
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); return default; } finally { ᒐ.Run(); } }
 
 public static partial uintptr Xfdopen(ж<TLS> t, int32 fd, uintptr mode) {
     if (__ccgo_strace) {
@@ -5213,9 +5271,9 @@ public static partial void X_ftime64(ж<TLS> t, uintptr timeptr) {
         trc("t=%v timeptr=%v, (%v:)", t.OrTypedNil(), timeptr, origin(2));
     }
     var tm = gotime.Now();
-    (@unsafe.Pointer.To<__timeb64>((@unsafe.Pointer)timeptr)).Value.time = (typesꓸX__time64_t)tm.Unix();
+    (@unsafe.Pointer.To<__timeb64>((@unsafe.Pointer)timeptr)).time = (typesꓸX__time64_t)tm.Unix();
 
-    (@unsafe.Pointer.To<__timeb64>((@unsafe.Pointer)timeptr)).Value.millitm = (uint32)((int64)tm.Nanosecond() / 1000000);
+    (@unsafe.Pointer.To<__timeb64>((@unsafe.Pointer)timeptr)).millitm = (uint32)((int64)tm.Nanosecond() / 1000000);
 }
 
 public static partial int32 X__ccgo_getMutexType(ж<TLS> tls, uintptr m) {
@@ -5341,7 +5399,8 @@ public static partial int32 X_wputenv(ж<TLS> t, uintptr envstring) {
         nint x = strings.IndexByte(s2, (byte)'=');
         if (x >= 0 && s2.slice(0, x) == k) {
             Xfree(t, v);
-            winEnviron[i] = allocW(t, s0);
+            var evalᴛ1 = allocW(t, s0);
+            winEnviron[i] = evalᴛ1;
             return 0;
         }
     }
@@ -5356,7 +5415,8 @@ public static partial int32 X_wputenv(ж<TLS> t, uintptr envstring) {
 internal static void bootWinEnviron(ж<TLS> t) {
     winEnviron = winEnviron[..0];
     foreach (var (_, s) in range(os.Environ())) {
-        winEnviron = append(winEnviron, allocW(t, s));
+        var evalᴛ1 = allocW(t, s);
+        winEnviron = append(winEnviron, evalᴛ1);
     }
     winEnviron = append(winEnviron, (uintptr)0);
     wenviron = (uintptr)@unsafe.Pointer.FromBox(Ꮡ(winEnviron, 0));
@@ -5481,14 +5541,18 @@ public static partial int64 X_lseeki64(ж<TLS> t, int32 fd, int64 offset, int32 
     var (n, err) = windows.Seek(f.Handle, offset, (nint)whence);
     if (err != nil) {
         if (dmesgs) {
-            dmesg("%v: fd %v, off %#x, whence %v: %v", origin(1), f._fd, offset, whenceStr(whence), n);
+            var evalᴛ1 = origin(1);
+            var evalᴛ2 = whenceStr(whence);
+            dmesg("%v: fd %v, off %#x, whence %v: %v", evalᴛ1, f._fd, offset, evalᴛ2, n);
         }
         t.setErrno(err);
         return -1;
     }
 
     if (dmesgs) {
-        dmesg("%v: fd %v, off %#x, whence %v: ok", origin(1), f._fd, offset, whenceStr(whence));
+        var evalᴛ3 = origin(1);
+        var evalᴛ4 = whenceStr(whence);
+        dmesg("%v: fd %v, off %#x, whence %v: ok", evalᴛ3, f._fd, offset, evalᴛ4);
     }
     return n;
 }
@@ -5563,22 +5627,15 @@ public static uint8 AtomicLoadNUint8(uintptr ptr, int32 memorder) {
 internal static readonly ж<timeꓸTm> Ꮡ_tm = new StaticBox<timeꓸTm>(default(timeꓸTm));
 internal static ref timeꓸTm _tm => ref ((StaticBox<timeꓸTm>)Ꮡ_tm).ValueSlot;
 
-public static partial uintptr /*r*/ Xgmtime(ж<TLS> tls, uintptr t) {
-    uintptr r = default;
-    GoFrame ᒐ = default;
-    try {
-        if (__ccgo_strace) {
-            trc("tls=%v t=%v, (%v:)", tls.OrTypedNil(), t, origin(2));
-            defer([MethodImpl(MethodImplOptions.NoInlining)] () => {
-                trc("-> %v", r);
-            }, ref ᒐ);
-        }
-        r = Xgmtime_r(tls, t, (uintptr)Ꮡ_tm);
+public static partial uintptr /*r*/ Xgmtime(ж<TLS> tls, uintptr t) { uintptr r = default; GoFrame ᒐ = default; try {
+    if (__ccgo_strace) {
+        trc("tls=%v t=%v, (%v:)", tls.OrTypedNil(), t, origin(2));
+        defer([MethodImpl(MethodImplOptions.NoInlining), GoFunc("Xgmtime.func1")] () => {
+            trc("-> %v", r);
+        }, ref ᒐ);
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-    return r;
-}
+    r = Xgmtime_r(tls, t, (uintptr)Ꮡ_tm);
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } return r; }
 
 [GoLazy] partial class lazyᴛ_days_in_month { internal static array<int8> _days_in_month = new array<int8>(12){
     [0] = (int8)31,
@@ -5595,44 +5652,26 @@ public static partial uintptr /*r*/ Xgmtime(ж<TLS> tls, uintptr t) {
     [11] = (int8)29
 }; }
 
-internal static array<int8> x___utc = new int8[]{(int8)'U', (int8)'T', (int8)'C'}.array(4);
+internal static array<int8> x___utc = array<int8>(4, [(int8)'U', (int8)'T', (int8)'C']);
 
-public static partial uintptr /*r*/ Xgmtime_r(ж<TLS> tls, uintptr t, uintptr tm) {
-    uintptr r = default;
-    GoFrame ᒐ = default;
-    try {
-        if (__ccgo_strace) {
-            trc("tls=%v t=%v tm=%v, (%v:)", tls.OrTypedNil(), t, tm, origin(2));
-            defer([MethodImpl(MethodImplOptions.NoInlining)] () => {
-                trc("-> %v", r);
-            }, ref ᒐ);
-        }
-        if (x___secs_to_tm(ref (tls).DerefOrNull(), (int64)(~@unsafe.Pointer.To<timeꓸTime_t>((@unsafe.Pointer)t)), tm) < 0) {
-            (@unsafe.Pointer.To<int32>((@unsafe.Pointer)X__errno_location(tls))).Value = (int32)errno.EOVERFLOW;
-            r = (uintptr)0; goto ᒐdone;
-        }
-        (@unsafe.Pointer.To<timeꓸTm>((@unsafe.Pointer)tm)).Value.Ftm_isdst = 0;
-        r = tm;
+public static partial uintptr /*r*/ Xgmtime_r(ж<TLS> tls, uintptr t, uintptr tm) { uintptr r = default; GoFrame ᒐ = default; try {
+    if (__ccgo_strace) {
+        trc("tls=%v t=%v tm=%v, (%v:)", tls.OrTypedNil(), t, tm, origin(2));
+        defer([MethodImpl(MethodImplOptions.NoInlining), GoFunc("Xgmtime_r.func1")] () => {
+            trc("-> %v", r);
+        }, ref ᒐ);
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-    ᒐdone: return r;
-}
+    if (x___secs_to_tm(ref (tls).DerefOrNull(), (int64)(~@unsafe.Pointer.To<timeꓸTime_t>((@unsafe.Pointer)t)), tm) < 0) {
+        (@unsafe.Pointer.To<int32>((@unsafe.Pointer)X__errno_location(tls))).Value = (int32)errno.EOVERFLOW;
+        r = (uintptr)0; goto ᒐdone;
+    }
+    (@unsafe.Pointer.To<timeꓸTm>((@unsafe.Pointer)tm)).Value.Ftm_isdst = 0;
+    r = tm;
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } ᒐdone: return r; }
 
 internal static int32 /*r*/ x___secs_to_tm(ref TLS tls, int64 t, uintptr tm) {
-    int32 c_cycles = default;
-    int32 leap = default;
-    int32 months = default;
-    int32 q_cycles = default;
-    int32 qc_cycles = default;
-    int32 remdays = default;
-    int32 remsecs = default;
-    int32 remyears = default;
-    int32 wday = default;
-    int32 yday = default;
-    int64 days = default;
-    int64 secs = default;
-    int64 years = default;
+    int32 c_cycles = default, leap = default, months = default, q_cycles = default, qc_cycles = default, remdays = default, remsecs = default, remyears = default, wday = default, yday = default;
+    int64 days = default, secs = default, years = default;
     _ = c_cycles;
     _ = days;
     _ = leap;
@@ -5715,47 +5754,40 @@ _1:
     return 0;
 }
 
-public static partial size_t /*r*/ Xstrftime(ж<TLS> tls, uintptr s, size_t n, uintptr f, uintptr tm) {
-    size_t r = default;
-    GoFrame ᒐ = default;
-    try {
-        if (__ccgo_strace) {
-            trc("tls=%v s=%v n=%v f=%v tm=%v, (%v:)", tls.OrTypedNil(), s, n, f, tm, origin(2));
-            defer([MethodImpl(MethodImplOptions.NoInlining)] () => {
-                trc("-> %v", r);
-            }, ref ᒐ);
-        }
-        var tt = gotime.Date(
-            (nint)((@unsafe.Pointer.To<timeꓸTm>((@unsafe.Pointer)tm)).Value.Ftm_year + 1900),
-            (gotime.Month)(nint)((@unsafe.Pointer.To<timeꓸTm>((@unsafe.Pointer)tm)).Value.Ftm_mon + 1),
-            (nint)(@unsafe.Pointer.To<timeꓸTm>((@unsafe.Pointer)tm)).Value.Ftm_mday,
-            (nint)(@unsafe.Pointer.To<timeꓸTm>((@unsafe.Pointer)tm)).Value.Ftm_hour,
-            (nint)(@unsafe.Pointer.To<timeꓸTm>((@unsafe.Pointer)tm)).Value.Ftm_min,
-            (nint)(@unsafe.Pointer.To<timeꓸTm>((@unsafe.Pointer)tm)).Value.Ftm_sec,
-            0,
-            gotime.UTC);
-        @string fmt = GoString(f);
-        @string result = default;
-        if (fmt != ""u8) {
-            result = strftime.Format(fmt, tt);
-        }
-        r = (size_t)len(result);
-        switch (ᐧ) {
-        case {} when r > n: {
-            r = 0;
-            break;
-        }
-        default: {
-            copy(@unsafe.Pointer.View<byte>((@unsafe.Pointer)s, 0, (nint)(r), (nint)(r), 1125899906842623), result);
-            (@unsafe.Pointer.To<byte>((@unsafe.Pointer)(s + (uintptr)r))).Value = 0;
-            break;
-        }}
-
+public static partial size_t /*r*/ Xstrftime(ж<TLS> tls, uintptr s, size_t n, uintptr f, uintptr tm) { size_t r = default; GoFrame ᒐ = default; try {
+    if (__ccgo_strace) {
+        trc("tls=%v s=%v n=%v f=%v tm=%v, (%v:)", tls.OrTypedNil(), s, n, f, tm, origin(2));
+        defer([MethodImpl(MethodImplOptions.NoInlining), GoFunc("Xstrftime.func1")] () => {
+            trc("-> %v", r);
+        }, ref ᒐ);
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-    return r;
-}
+    var tt = gotime.Date(
+        (nint)((@unsafe.Pointer.To<timeꓸTm>((@unsafe.Pointer)tm)).Value.Ftm_year + 1900),
+        (gotime.Month)(nint)((@unsafe.Pointer.To<timeꓸTm>((@unsafe.Pointer)tm)).Value.Ftm_mon + 1),
+        (nint)(@unsafe.Pointer.To<timeꓸTm>((@unsafe.Pointer)tm)).Value.Ftm_mday,
+        (nint)(@unsafe.Pointer.To<timeꓸTm>((@unsafe.Pointer)tm)).Value.Ftm_hour,
+        (nint)(@unsafe.Pointer.To<timeꓸTm>((@unsafe.Pointer)tm)).Value.Ftm_min,
+        (nint)(@unsafe.Pointer.To<timeꓸTm>((@unsafe.Pointer)tm)).Value.Ftm_sec,
+        0,
+        gotime.UTC);
+    @string fmt = GoString(f);
+    @string result = default;
+    if (fmt != ""u8) {
+        result = strftime.Format(fmt, tt);
+    }
+    r = (size_t)len(result);
+    switch (ᐧ) {
+    case {} when r > n: {
+        r = 0;
+        break;
+    }
+    default: {
+        copy(@unsafe.Pointer.View<byte>((@unsafe.Pointer)s, 0, (nint)(r), (nint)(r), 1125899906842623), result);
+        (@unsafe.Pointer.To<byte>((@unsafe.Pointer)(s + (uintptr)r))).Value = 0;
+        break;
+    }}
+
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } return r; }
 
 public static partial float64 X__mingw_strtod(ж<TLS> t, uintptr s, uintptr p) {
     return Xstrtod(t, s, p);
@@ -5793,68 +5825,47 @@ public static uintptr Xwcsrchr(ж<TLS> t, uintptr str, typesꓸWchar_t c) {
     return r0;
 }
 
-public static uintptr /*r*/ X_ctime64(ж<TLS> tls, uintptr __Time) {
-    uintptr r = default;
-    GoFrame ᒐ = default;
-    try {
-        if (__ccgo_strace) {
-            trc("_Time=%+v", __Time);
-            defer([MethodImpl(MethodImplOptions.NoInlining)] () => {
-                trc(@"X_ctime64->%+v", r);
-            }, ref ᒐ);
-        }
-        var (r0, _, err) = procCtime64.Call(__Time);
-        if (!AreEqual(err, windows.NOERROR)) {
-            tls.setErrno((int32)(err._<windowsꓸErrno>()));
-        }
-        r = (uintptr)r0;
+public static uintptr /*r*/ X_ctime64(ж<TLS> tls, uintptr __Time) { uintptr r = default; GoFrame ᒐ = default; try {
+    if (__ccgo_strace) {
+        trc("_Time=%+v", __Time);
+        defer([MethodImpl(MethodImplOptions.NoInlining), GoFunc("X_ctime64.func1")] () => {
+            trc(@"X_ctime64->%+v", r);
+        }, ref ᒐ);
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-    return r;
-}
+    var (r0, _, err) = procCtime64.Call(__Time);
+    if (!AreEqual(err, windows.NOERROR)) {
+        tls.setErrno((int32)(err._<windowsꓸErrno>()));
+    }
+    r = (uintptr)r0;
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } return r; }
 
-public static int64 /*r*/ X_time64(ж<TLS> tls, uintptr __Time) {
-    int64 r = default;
-    GoFrame ᒐ = default;
-    try {
-        if (__ccgo_strace) {
-            trc("_Time=%+v", __Time);
-            defer([MethodImpl(MethodImplOptions.NoInlining)] () => {
-                trc(@"X_time64->%+v", r);
-            }, ref ᒐ);
-        }
-        var (r0, _, err) = procTime64.Call(__Time);
-        if (!AreEqual(err, windows.NOERROR)) {
-            tls.setErrno((int32)(err._<windowsꓸErrno>()));
-        }
-        r = (int64)r0;
+public static int64 /*r*/ X_time64(ж<TLS> tls, uintptr __Time) { int64 r = default; GoFrame ᒐ = default; try {
+    if (__ccgo_strace) {
+        trc("_Time=%+v", __Time);
+        defer([MethodImpl(MethodImplOptions.NoInlining), GoFunc("X_time64.func1")] () => {
+            trc(@"X_time64->%+v", r);
+        }, ref ᒐ);
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-    return r;
-}
+    var (r0, _, err) = procTime64.Call(__Time);
+    if (!AreEqual(err, windows.NOERROR)) {
+        tls.setErrno((int32)(err._<windowsꓸErrno>()));
+    }
+    r = (int64)r0;
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } return r; }
 
-public static int32 /*r*/ X_strnicmp(ж<TLS> tls, uintptr __Str1, uintptr __Str2, typesꓸSize_t __MaxCount) {
-    int32 r = default;
-    GoFrame ᒐ = default;
-    try {
-        if (__ccgo_strace) {
-            trc("_Str1=%+v _Str2=%+v _MaxCount=%+v", __Str1, __Str2, __MaxCount);
-            defer([MethodImpl(MethodImplOptions.NoInlining)] () => {
-                trc(@"X_strnicmp->%+v", r);
-            }, ref ᒐ);
-        }
-        var (r0, _, err) = procStrnicmp.Call(__Str1, __Str2, (uintptr)__MaxCount);
-        if (!AreEqual(err, windows.NOERROR)) {
-            tls.setErrno((int32)(err._<windowsꓸErrno>()));
-        }
-        r = (int32)r0;
+public static int32 /*r*/ X_strnicmp(ж<TLS> tls, uintptr __Str1, uintptr __Str2, typesꓸSize_t __MaxCount) { int32 r = default; GoFrame ᒐ = default; try {
+    if (__ccgo_strace) {
+        trc("_Str1=%+v _Str2=%+v _MaxCount=%+v", __Str1, __Str2, __MaxCount);
+        defer([MethodImpl(MethodImplOptions.NoInlining), GoFunc("X_strnicmp.func1")] () => {
+            trc(@"X_strnicmp->%+v", r);
+        }, ref ᒐ);
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-    return r;
-}
+    var (r0, _, err) = procStrnicmp.Call(__Str1, __Str2, (uintptr)__MaxCount);
+    if (!AreEqual(err, windows.NOERROR)) {
+        tls.setErrno((int32)(err._<windowsꓸErrno>()));
+    }
+    r = (int32)r0;
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } return r; }
 
 public static int32 X__builtin_ctz(ж<TLS> t, uint32 n) {
     return (int32)mbits.TrailingZeros32(n);
@@ -6028,8 +6039,7 @@ internal static uint64 strtoi64(ж<TLS> t, uintptr nptr, uintptr endptr, int32 @
     }
 
     uint64 v = default;
-    bool overflow = default;
-    bool any = default;
+    bool overflow = default, any = default;
     for (; ; p++) {
         var c = ~@unsafe.Pointer.To<byte>((@unsafe.Pointer)p);
         int32 d = default;

@@ -7,16 +7,16 @@ namespace go.modernc.org;
 using math = math_package;
 using big = go.math.big_package;
 using go.math;
-using ꓸꓸꓸbyte = Span<byte>;
-using ꓸꓸꓸint16 = Span<int16>;
-using ꓸꓸꓸint32 = Span<int32>;
-using ꓸꓸꓸint64 = Span<int64>;
-using ꓸꓸꓸint8 = Span<int8>;
-using ꓸꓸꓸnint = Span<nint>;
-using ꓸꓸꓸnuint = Span<nuint>;
-using ꓸꓸꓸuint16 = Span<uint16>;
-using ꓸꓸꓸuint32 = Span<uint32>;
-using ꓸꓸꓸuint64 = Span<uint64>;
+using ꓸꓸꓸbyte = variadic<byte>;
+using ꓸꓸꓸint16 = variadic<int16>;
+using ꓸꓸꓸint32 = variadic<int32>;
+using ꓸꓸꓸint64 = variadic<int64>;
+using ꓸꓸꓸint8 = variadic<int8>;
+using ꓸꓸꓸnint = variadic<nint>;
+using ꓸꓸꓸnuint = variadic<nuint>;
+using ꓸꓸꓸuint16 = variadic<uint16>;
+using ꓸꓸꓸuint32 = variadic<uint32>;
+using ꓸꓸꓸuint64 = variadic<uint64>;
 
 partial class mathutil_package {
 
@@ -68,8 +68,7 @@ public static uint32 /*x*/ ISqrt(uint32 n) {
         return math.MaxUint16;
     }
 
-    uint32 px = default;
-    uint32 nx = default;
+    uint32 px = default, nx = default;
     for (x = n; ; (px, x) = (x, nx)) {
         nx = (x + n / x) / 2;
         if (nx == x || nx == px) {
@@ -90,8 +89,7 @@ public static uint64 /*x*/ SqrtUint64(uint64 n) {
         return math.MaxUint32;
     }
 
-    uint64 px = default;
-    uint64 nx = default;
+    uint64 px = default, nx = default;
     for (x = n; ; (px, x) = (x, nx)) {
         nx = (x + n / x) / 2;
         if (nx == x || nx == px) {
@@ -312,13 +310,13 @@ public static ж<big.Int> /*r*/ ModPowBigInt(ж<big.Int> Ꮡb, ж<big.Int> Ꮡe,
 internal static readonly ж<big.Int> Ꮡuint64ToBigIntDelta = new StaticBox<big.Int>(default(big.Int));
 internal static ref big.Int uint64ToBigIntDelta => ref ((StaticBox<big.Int>)Ꮡuint64ToBigIntDelta).ValueSlot;
 
-[GoInit] internal static void initΔ1() {
+internal static void initΔ1() {
     Ꮡuint64ToBigIntDelta.SetBit(Ꮡuint64ToBigIntDelta, 63, 1);
 }
 
 internal static nint uintptrBits;
 
-[GoInit] internal static void initΔ2() {
+internal static void initΔ2() {
     var x = (uint64)math.MaxUint64;
     uintptrBits = BitLenUintptr((uintptr)x);
 }
@@ -1331,8 +1329,6 @@ public static int64 ClampInt64(int64 v, int64 lo, int64 hi) {
 }
 
 public static slice<nint> ToBase(ж<big.Int> n, nint b) {
-    var rᴷ = new stackAppend<nint>(moves: true);
-
     ref var nn = ref heap(new big.Int(), out var Ꮡnn);
     Ꮡnn.Set(n);
     if (b < 2) {
@@ -1355,9 +1351,8 @@ public static slice<nint> ToBase(ж<big.Int> n, nint b) {
     var rem = big.NewInt(0);
     while (nn.Sign() != 0) {
         Ꮡnn.QuoRem(Ꮡnn, bb, rem);
-        r = append(rᴷ, r, k * (nint)rem.Int64());
+        r = append(r, k * (nint)rem.Int64());
     }
-    r = move2heap(rᴷ, r);
     return r;
 }
 

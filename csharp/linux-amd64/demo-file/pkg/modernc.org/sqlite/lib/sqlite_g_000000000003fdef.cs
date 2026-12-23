@@ -1,4 +1,4 @@
-global using Titimerval = go.modernc.org.libc_package.Titimervalᴛ1;
+global using Titimerval = go.modernc.org.libc.uuid.uuid_package.Itimervalᴛ1;
 global using TunixFileId = go.modernc.org.sqlite.lib.sqlite3_package.TunixFileIdᴛ1;
 
 namespace go.modernc.org.sqlite.lib;
@@ -18,7 +18,8 @@ partial struct _aFlagOpᴛ1 /*dyn*/ {
     public int32 Fop;
     public Tu64 Fmask;
 }
-internal static array<_aFlagOpᴛ1> _aFlagOp = new array<_aFlagOpᴛ1>(21){
+internal static array<_aFlagOpᴛ1> _aFlagOp;
+internal static void initᴛ_aFlagOp() { _aFlagOp = new array<_aFlagOpᴛ1>(21){
     [0] = new(
         Fop: (int32)SQLITE_DBCONFIG_ENABLE_FKEY,
         Fmask: (uint64)SQLITE_ForeignKeys
@@ -103,6 +104,6 @@ internal static array<_aFlagOpᴛ1> _aFlagOp = new array<_aFlagOpᴛ1>(21){
         Fop: (int32)SQLITE_DBCONFIG_ENABLE_COMMENTS,
         Fmask: libc.Uint64FromInt32(libc.Int32FromInt32(0x00040)).Lsh((int64)(libc.Int32FromInt32(32)))
     )
-};
+}; }
 
 } // end sqlite3_package

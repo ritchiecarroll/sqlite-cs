@@ -14,6 +14,9 @@
 
 using go;
 using static go.github.com.ncruces.go_strftime.strftime_package;
+using System.ComponentModel;
+using System.Diagnostics;
+using System.Runtime.CompilerServices;
 
 // For encountered type alias declarations, e.g., `type Table = map[string]int`,
 // go2cs code converter will generate a `global using` statement for the alias in
@@ -51,12 +54,14 @@ using static go.github.com.ncruces.go_strftime.strftime_package;
 // or has none - golib, the BCL and hand-written conversions - and reports its own C# position.
 
 // <GoSourcePositionMaps>
-[assembly: GoPositionMap("github.com/ncruces/go-strftime@v1.1.0/parser.go", "parser.cs", "AA8Ugs6SgoKCgpSCgoKUtoKCgpSCgoKClIK2goKClIK2gpSUtoKCgpS4gpSmgoKCpgAICoIACxCCpoKC")]
+[assembly: GoPositionMap("github.com/ncruces/go-strftime@v1.1.0/parser.go", "parser.cs", "AAwUgs6CgoKCgpSCgoKUtoKCgpSCgoKClIK2goKClIK2gpSUtoKCgpS4gpSmgoKCpsqCAAcQgqaCgg==")]
 [assembly: GoPositionMap("github.com/ncruces/go-strftime@v1.1.0/specifiers.go", "specifiers.cs", "7IKUpqSkgpSkpKSkgpSkgoKUlKSClKSClKSClKSClKSkpKSkpIKClJSClKaClKSClKSkgpSkgpSkgpSkgpSkgpSmpKTKgpSmpKSClKSkpIKUpIKUpIKUpIKUpIKUpIKUpKSkpKSClKSkpIKUpKSkpqSkpKSkpKSmpKTKgoKUgpQ=")]
-[assembly: GoPositionMap("github.com/ncruces/go-strftime@v1.1.0/strftime.go", "strftime.cs", "AAgWgoKqgpSCgqaSlIKkgqSCpIKkgqSCpIKkgqSCpIKkgqSCpIKkgqSCpIKkgqSCpIKClIKkgqSCpIKCpIKCpIKCpIKkgqSCgqSAgpSkpIKUlKaCgqaCgpSCpoIAAhyCgoKUAAIcgvaCgpSCgpSCgpSkpKSktqaCgoKmlKaClLS0tJTIgpQAAhKCgoKUlIKCgpSCgpSCpoKCgpSCgpSmgpSClKaigoKCgpSUpoKmgoKCgpSmgoKCgoKUpoKCgoKClKaCpoKClIKU", "21-24:1;26-144:2;188-208:1;210-234:2;255-266:1;268-278:2")]
+[assembly: GoPositionMap("github.com/ncruces/go-strftime@v1.1.0/strftime.go", "strftime.cs", "AAgWgoKqgpSCgqaSlKKkoqSipKKkkqSSpJKkgqSCpJKkkqSSpJKkkqSSpJKkgqSCpIKClIKkgqSCpIKCpIKCpIKCpJKkkqSCgqSAgpSkpIKklKaCgqaCgpSCpoIAAhyCgoKUAAIcgvaCgpSCgpSCgpSkpKSktqaCgoKmlKaClLS0tJTIgpQAAhKCgoKUlIKCgpSCgpSCpoKCgpSCgpSmgpSClKaigoKCgpSUpoKmgoKCgpSmgoKCgoKUpoKCgoKClKaCpoKClIKU", "21-24:1;26-144:2;188-208:1;210-234:2;255-266:1;268-278:2")]
 // </GoSourcePositionMaps>
 
 namespace go.github.com.ncruces.go_strftime;
+
+using static go.github.com.ncruces.go_strftime.strftime_package;
 
 [GoPackage("strftime", ImportPath = "github.com/ncruces/go-strftime")]
 public static partial class strftime_package
@@ -95,7 +100,25 @@ public static partial class strftime_package
 // in Go's declaration order.
 
 // <MethodHolders>
-[GoMethodHost(typeof(strftime_package.formatError)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class strftimeᴛformatError;
-[GoMethodHost(typeof(strftime_package.literalErr)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class strftimeᴛliteralErr;
-[GoMethodHost(typeof(strftime_package.parser)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class strftimeᴛparser;
+[GoMethodHost(typeof(strftime_package.formatError)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class strftimeᴛformatError;
+[GoMethodHost(typeof(strftime_package.literalErr)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class strftimeᴛliteralErr;
+[GoMethodHost(typeof(strftime_package.parser)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class strftimeᴛparser;
 // </MethodHolders>
+
+// A Go method's body sits in its package class beside its type, named with a trailing U+2054 (`String⁔`),
+// which no Go identifier can spell. The Go-named extension method its holder declares is a one-line
+// forwarder to that body: every call, interface and method set reads the forwarder, and the runtime names
+// the body's frame as the Go method.
+// <MethodForwarders>
+partial class strftimeᴛformatError {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static @string Error(this formatError e) => strftime_package.Error⁔(e);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static void setDirective(this ref formatError e, @string str, nint i, nint j) => strftime_package.setDirective⁔(ref e, str, i, j);
+}
+partial class strftimeᴛliteralErr {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static @string Error(this literalErr e) => strftime_package.Error⁔(e);
+}
+partial class strftimeᴛparser {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static error parse(this ref parser p, @string fmt) => strftime_package.parse⁔(ref p, fmt);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static error literals(this ref parser p, @string literal) => strftime_package.literals⁔(ref p, literal);
+}
+// </MethodForwarders>

@@ -22,10 +22,18 @@ global using sqlite3ꓸTsqlite3_int64 = long;
 global using sqlite3ꓸTsqlite3_uint64 = ulong;
 global using sqlite3ꓸTsqlite_int64 = long;
 global using typesꓸSize_t = ulong;
+using context = go.context_package;
+using driver = go.database.sql.driver_package;
+using reflect = go.reflect_package;
+using time = go.time_package;
+using vtab = go.modernc.org.sqlite.vtab_package;
 // </ImportedTypeAliases>
 
 using go;
 using static go.modernc.org.sqlite_package;
+using System.ComponentModel;
+using System.Diagnostics;
+using System.Runtime.CompilerServices;
 
 // For encountered type alias declarations, e.g., `type Table = map[string]int`,
 // go2cs code converter will generate a `global using` statement for the alias in
@@ -124,36 +132,44 @@ using static go.modernc.org.sqlite_package;
 // or has none - golib, the BCL and hand-written conversions - and reports its own C# position.
 
 // <GoSourcePositionMaps>
-[assembly: GoPositionMap("modernc.org/sqlite@v1.62.0/authorizer.go", "authorizer.cs", "AEOKAqq0goKCgoKClKaCgoKAgoKCgqTGgoKCpoKCgoKCpoKClJQ=", "177-182:1", "", "122=Invoke/1/5/2,Invoke/2/5/3,Invoke/3/5/4,Invoke/4/5/5")]
-[assembly: GoPositionMap("modernc.org/sqlite@v1.62.0/backup.go", "backup.cs", "ABY6goKCgoKUvIKCgoKUAAMaggACEIIAAhCClIKUgg==")]
-[assembly: GoPositionMap("modernc.org/sqlite@v1.62.0/busy.go", "busy.cs", "ABUwggADEqKCgqqCgoLOgoKCgpKClIKUgoK4goKCgpSCgoKmgrSCgqQ=")]
-[assembly: GoPositionMap("modernc.org/sqlite@v1.62.0/conn.go", "conn.cs", "ACySAaKqgoKCgoKCpoIAAxSigpSCgpSOgoCSvpSCtoKCgq6CgoKUggABEoKCroKCpoKCpgAHHKKCppSCgpSogoK6goKUgrgAAhCCgoKUgoKmpoKClNr8goiClKyygoKCpoKmgoKsgoKsooKCgqaCAAIagoKsooKsooKsgoKsgqyCggACMvKCgpSUgoKClISUgoK4goKUgoKCgpQABxDsgoKsgqyCgqyigqSCzKQABRaigoKCAAQQgoKCrIKCgoKCgqKCuIKCloKsgpSCpoKUAAsY4oKCqIKCpoKCgoKmgoKCpqaClILGgsaCgpSCxoLGgsakgsaCxoLGgsaC+oLWlIKmAA8WgoKCgpQABBKCgqaChoKCgriCgpSCgqaCpqiEgoKCpqaCgoKCuILKgoKMggACEIKmgrjMgoKmrIKCgqaCgqasgoKmrIKCpqyCgqasgoKsgoKsgoKmAAIY8qSCgqaCpoKmhqSCpILGAAkQ0pSUAAAQgoKU7IKCpgACFsK0goKUgpSCuIKCpoKmgoK4goiCgoKUlKbWgoKmpoKCuIKCAAMcwoKClIKCgpSC7oIABBiCgoKCgpSClIKChqaCpKTuwoKCpuaCAAMS0oKCppSUgoKCgoKCgqamgoKU7IKCpqyCgqaqgqaCgp6ClAAPGqKUggAKGAANHoKUpqIABxKClAACFsKCkqbm4oKCppKCuOjCgoKm5oK+woKk6oKCkKSClIKGlAAFEsKCpoKCkKSCgoKmpgAFFsKCkqbmtoKCpoKCggACFISWqoKCpq7igpSCgqaCgoKUgoKCpoKC6IKCgpSCgqaUgoKCpoKClKqCgoKUgoKUqoKCgpSCgpSmsoKCpoKCpoKClJSCgoKCgpSCpqyCrIKCgpSmgoKUgpSAgoK2qLKCgqaC2MKCkqbowoKCpujCgpKm6MKCkqYABhDCgoKmgoKmlKSkpKQ=", "115-124:1;194-199:1;398-402:1;502-505:1;543-552:1;844-847:1;919-929:1;1057-1059:1;1076-1078:1;1220-1222:1;1233-1237:1;1245-1247:1;1271-1271:1;1298-1298:1;1322-1324:1;1518-1520:1;1529-1531:1;1539-1541:1;1549-1551:1;1559-1561:1;1573-1575:1", "", "309=columnDeclType/1/1/2,Xsqlite3_column_database_name/1/1/3,GoString/1/3/3,Xsqlite3_column_table_name/1/1/4,GoString/2/3/4,Xsqlite3_column_origin_name/1/1/5,GoString/3/3/5;873=VaList/1/1/1;1026=cFuncPointer/1/1/7;1037=cFuncPointer/1/4/7,cFuncPointer/2/4/8,cFuncPointer/3/4/9,cFuncPointer/4/4/10;1060=cFuncPointer/1/1/6", "", "293:21,294:13,428:21,429:13,717:21,718:13,793:21,794:13,922:25,923:17,945:25,946:17,1081:25,1082:17,1105:21,1106:13,1124:25,1125:17,1159:21,1160:13,1188:21,1189:13,1214:25,1215:17,1406:25,1407:17,1424:25,1425:17,1441:25,1442:17,1459:25,1460:17,1477:25,1478:17,1494:25,1495:17")]
-[assembly: GoPositionMap("modernc.org/sqlite@v1.62.0/connector.go", "connector.cs", "AA6cAYyCpgAIIIKCpqy6goKm")]
+[assembly: GoPositionMap("modernc.org/sqlite@v1.62.0/authorizer.go", "authorizer.cs", "AEKKAqqUgoKCgoKClKaCgoKAkoKCgqSmgoKCpoKCgoKCpoKClJQ=", "177-182:1", "", "118=Invoke/1/5/2,Invoke/2/5/3,Invoke/3/5/4,Invoke/4/5/5")]
+[assembly: GoPositionMap("modernc.org/sqlite@v1.62.0/backup.go", "backup.cs", "ABM6goKCgoKUvIKCgoKUAAMaggACEIIAAhCClIKUgg==")]
+[assembly: GoPositionMap("modernc.org/sqlite@v1.62.0/busy.go", "busy.cs", "ABQwggABEqKCgqqCgpKugoKCgoKClIKUgoK4goKCgpSCgoKmgrSCgqQ=")]
+[assembly: GoPositionMap("modernc.org/sqlite@v1.62.0/conn.go", "conn.cs", "ACuSAYKagoKCgoKCpoIAAxSigpSCgpSOgoCSvpSCtoKCgq6CgoKUggABEoKCroKCpoKCpgACHKKCppSCgpSogoK6goKUgrgAAhCCgoKUgoKmpoKClLrcgoiClKyygoKCpoKmgoKsgoKsooKCgqaCAAIagoKsooKsooKsgoKsgqyCggACMrKCgpSUgoKClISUgoK4goKUgoKCgpQABxCsgoKsgqyCgqyigqSCzKQABRaigoKCAAQQgoKCrIKCgoKCgqKCuIKCloKsgpSCpoKUAAcYooKCqIKCpoKCgoKmgoKCxraClILGgsaCgpSCxoLGgsakgsaCxoLGgsaC+oLWpIKmAAkWgoKCgpQAAhKCgqaChoKCgriCgpSCgqaCpqiEgoKCpqaCgoKCuIKqgoKMggACEIKmgrisgoKmrIKCgqaCgqasgoKmrIKCpqyCgqasgoKsgoKsgoKmAAIYspSCgqaCpoKmhqSCpILGAAUQopSUAAAQgoKUrIKSpgACFqKUgoKUgpSCuIKCpoKmgoK4goiCgoKUlKamgoKmpoKCuIKCAAMcooKClIKCgpSCzoIAAhiCgoKCgpSClIKChqaCpKTOgoKCpqaCAAMSooKCppSUgoKCgoKCgqamgoKUrIKCpqyCgqaqgqaCgp6ClAALGqKUggALGAARHoKUpqIACBKClAACFoKCkqamooKCppKCuKiCgoKmpoK+ooKk6oKCkKSClIKGlAACEqKCpoKCkKSCgoKmpgACFoKCkqamtoKCpoKCggACFISWqoKCpq6igpSCgqaCgoKUgoKCpoKCqIKCgpSCgqaUgoKCpoKClKqCgoKUgoKUqoKCgpSCgpSmsoKCpoKCpoKClJSCgoKCgpSCpqyCrIKCgpSmgoKUgpSAgoK2qIKCgqaCmIKCkqaogoKCpqiCgpKmqIKCkqYAAhCigoKmgoKmlKSkpKQ=", "115-124:1;194-199:1;398-402:1;502-505:1;543-552:1;844-847:1;919-929:1;1057-1059:1;1076-1078:1;1220-1222:1;1233-1237:1;1245-1247:1;1271-1271:1;1298-1298:1;1322-1324:1;1518-1520:1;1529-1531:1;1539-1541:1;1549-1551:1;1559-1561:1;1573-1575:1", "", "292=columnDeclType/1/1/2,Xsqlite3_column_database_name/1/1/3,GoString/1/3/3,Xsqlite3_column_table_name/1/1/4,GoString/2/3/4,Xsqlite3_column_origin_name/1/1/5,GoString/3/3/5;812=VaList/1/1/1;940=cFuncPointer/1/1/7;952=cFuncPointer/1/4/7,cFuncPointer/2/4/8,cFuncPointer/3/4/9,cFuncPointer/4/4/10;979=cFuncPointer/1/1/6", "", "276:54,277:9,399:48,400:9,675:53,676:9,737:50,738:9,851:53,852:13,867:53,868:13,997:52,998:13,1013:48,1014:9,1024:55,1025:13,1053:58,1054:9,1077:55,1078:9,1096:53,1097:13,1273:52,1274:13,1283:55,1284:13,1292:62,1293:13,1302:59,1303:13,1312:60,1313:13,1323:58,1324:13")]
+[assembly: GoPositionMap("modernc.org/sqlite@v1.62.0/connector.go", "connector.cs", "AA2cAYyCpgAGIIKCpqyagoKm")]
 [assembly: GoPositionMap("modernc.org/sqlite@v1.62.0/convert.go", "convert.cs", "ABIqmoSUlIKUgqSClIKkgpSCxpSClIKkgpSCpIKUgqSClILGlIKkgqSClIKkgpSCxpSClIKkgpSCpIKUgsiUlIKagtaCgIKC1oKAgoLWgoKUpIKmgqaCgpSCpoKmgoKUxKSmgoIAAhCUgoKUgqSCgoKClIKkgoKCgpSCpIKCgoKUgqSUgqSCyKaCgpSmgoKUgoKmgpSklIKUpKSkpKSmspSkpKSkpIKk")]
-[assembly: GoPositionMap("modernc.org/sqlite@v1.62.0/dbstatus.go", "dbstatus.cs", "ACOgAbT2gpSCgoKUgqY=")]
-[assembly: GoPositionMap("modernc.org/sqlite@v1.62.0/driver.go", "driver.cs", "ABmQAe4AA7QD8oKCpoKCpoKCgqaCgoKmgoKCroKClAAGFNKClKKquIKCpuiIgr66goKm6oqCAAMQuoKCpuqKgr64goKm6oiC", "299-301:1;359-361:1;385-387:1;414-416:1;441-443:1", "", "", "", "46:25,47:17,104:25,105:17,126:25,127:17,148:25,149:17,170:25,171:17")]
-[assembly: GoPositionMap("modernc.org/sqlite@v1.62.0/error.go", "error.cs", "ABIklrg=")]
-[assembly: GoPositionMap("modernc.org/sqlite@v1.62.0/fcntl.go", "fcntl.cs", "ABM0tMKClIKC1sKClIKC1sKCgpSUgqY=")]
+[assembly: GoPositionMap("modernc.org/sqlite@v1.62.0/dbstatus.go", "dbstatus.cs", "ACKgAZSmgpSCgoKUgqY=")]
+[assembly: GoPositionMap("modernc.org/sqlite@v1.62.0/driver.go", "driver.cs", "ABmQAe4AAbQDsoKCpoKCpoKCgqaCgoKmgoKCroKClAACFKKClIKaiIKCpqiIgr6KgoKmqoqCAAMQioKCpqqKgr6IgoKmqoiC", "299-301:1;359-361:1;385-387:1;414-416:1;441-443:1", "", "", "", "40:54,41:13,85:66,86:13,100:72,101:13,115:85,116:13,130:71,131:13")]
+[assembly: GoPositionMap("modernc.org/sqlite@v1.62.0/error.go", "error.cs", "AA8klpg=")]
+[assembly: GoPositionMap("modernc.org/sqlite@v1.62.0/fcntl.go", "fcntl.cs", "ABI0lKKClIKCpqKClIKCpqKCgpSUgqY=")]
 [assembly: GoPositionMap("modernc.org/sqlite@v1.62.0/fdatasync.go", "fdatasync.cs", "AAoYAAI8goKClIKCpqqC")]
 [assembly: GoPositionMap("modernc.org/sqlite@v1.62.0/fdatasync_stub.go", "fdatasync_stub.cs", "AAgWgg==")]
-[assembly: GoPositionMap("modernc.org/sqlite@v1.62.0/mutex.go", "mutex.cs", "ABk0goKmgsaCpg==")]
+[assembly: GoPositionMap("modernc.org/sqlite@v1.62.0/mutex.go", "mutex.cs", "ABY0goKmgqaCpg==")]
 [assembly: GoPositionMap("modernc.org/sqlite@v1.62.0/nodmesg.go", "nodmesg.cs", "AAwY")]
 [assembly: GoPositionMap("modernc.org/sqlite@v1.62.0/norlimit.go", "norlimit.cs", "AAgU")]
 [assembly: GoPositionMap("modernc.org/sqlite@v1.62.0/ofd.go", "ofd.cs", "AAoaAAISAAJugoKClKSkpAAEEoI=")]
 [assembly: GoPositionMap("modernc.org/sqlite@v1.62.0/ofd_stub.go", "ofd_stub.cs", "AAgYgg==")]
-[assembly: GoPositionMap("modernc.org/sqlite@v1.62.0/pagecache.go", "pagecache.cs", "ABYwAAIQACj+AoKuooKCggAFTKKCpoKcgoKUgpSUggACEKKCgpSCuIKkgoKClJSCgoKClJSmgoKUqIKipN6CggADFoKCgoKCgoKCgoKCgoI=", "303-344:1;304-311:1.1", "", "137=VaList/1/1/2", "", "109:29,110:21")]
-[assembly: GoPositionMap("modernc.org/sqlite@v1.62.0/pagecache_trampolines.go", "pagecache_trampolines.cs", "ACGYAYIACBIABBaigoLaooKCgoLcooKCgqIACBSCgoKCgoKCpoKmgoIACCSCAAIQAAEkgoKIlIKClMqqgoKClKiCgoKUAAImooKClJSCkoKCgqaIgoKUgoKUlIqCgpSMgpSClIKCgpSCgoKCAAUUgoKClIKCgoKUgoKCgoKUgpSCgoKCrqKCgpSCgoKClIKCkoKCgpSCgoKiroKCgpSCgoKCgoKmroKCgpSCgoKUgoKCrIKCgpQ=")]
-[assembly: GoPositionMap("modernc.org/sqlite@v1.62.0/pre_update_hook.go", "pre_update_hook.cs", "ABUeAAgMAAgMAAgUhIKCgoKClIKClAAICoKCgoKCgpSCgoIACAqCgoKCgoKUgoKCzIKCgoKCgoKCggAOHIKogqbCgoKClJSCgoKUgoKm2rKClKqygpTqgoKClMaCgoKUlIKUtLSClIKCgpS0tLTGgoKClIKUAAgSpoKCgpSCpqaCgoKUgqY=", "", "", "251=GoString/1/2/4,GoString/2/2/5")]
-[assembly: GoPositionMap("modernc.org/sqlite@v1.62.0/result.go", "result.cs", "AA8YsoKCpoKmyqKCpqiigqY=")]
-[assembly: GoPositionMap("modernc.org/sqlite@v1.62.0/rows.go", "rows.cs", "ACJ2AAgCgoKClJSCgoK4goKmgoKCgoKUgqYACAyigoKUkoSClKa+ggACFrKCpoKCgriClJKmgoKCppSCgqaCAAEQqKSCtIIAAxKElsb4goKmtIKCpqSCgpQAAxiCgoKUgqbmgoKmtLS2pKTMwoKmkoKUAAIQggACHoKCgqaUpKSkpKQABBCCAAIUgqyCgoKmlKSkpNakgqS2pKSk7oKClA==", "67-72:1;101-111:1;270-273:1", "", "", "", "51:21,52:13")]
-[assembly: GoPositionMap("modernc.org/sqlite@v1.62.0/sqlite.go", "sqlite.cs", "ACM8goKEhIKCgoKCgoKCgoIABRKCgq4ADCa6goKagoKUgoaUmIKClJK6goKClPymgoKCgoK4goKUprKCgqaCgqamAAIggoKClIKClIKClISUuIKmAAIWgoKClIKClIKUgoKUrIKClIKUAAIigoKClIKClIKClAACErKClIKUqIKkpKiCgoKmrqKCggACKoKCgsqCgoK4goKCuIKCgriCgoIAARCCuIKCgriCgoK4gIKCgpSkgIIADQyktoCCgoKUtoCCgoKUtoCCgoKmtoCCgoKmAAMSgoK+goK4goKakpKClIKmlIKCgoK4goK4goK4goK8goK4poKCgoIAGIQCiKiIgtjagpSClIKokoKmgoKClNwAHGKIqIiCAAMSuoKCpuqKgpSCvIqClIIAAxi6goKmAAgG6IKUgpSCqJKCpqSCptyCgoKClIKUgoKClKaU/oKmgoKCgoKCgqamgqKCgpSCgqIACCAABBKCgoKUlIKqooKUgoIAAhyCgoKClKSCgoKClKbGtLS0goKCgpSmgoKUxtimopS0tLS0tIKCgpSCtIKCgpSCgpSClMSmAAsiAAkQAAkQAAkQABlKgoKCgoKCgqaCpoKCxoKCgoKCgpSEgoKCpoKCgpSCgoKUgoKmgoKCgqoAABamooKCgpSCgoKUgoKmgoK0qoKCgoKUgoKCpqKCgqaCgoKCgrSkooKCpoKCgoKCtKSigoKmgoKCgoKUgoLGpKKCgqaCgoKCgpSCgqaUgoKCoqSCgoKUgpiClKSkpgAEKrKCgoKmgpTugoKUpMQ=", "113-127:1;130-139:2;480-490:1;788-790:1;839-841:1;922-930:1;1381-1389:1", "", "", "", "575:25,576:17,609:25,610:17")]
-[assembly: GoPositionMap("modernc.org/sqlite@v1.62.0/stmt.go", "stmt.cs", "ABkuopKClJiCgoKCqoKEgqyCgoK4zKKCgpSUgoKUroLIooKClMbigoKCgIKkxsiGgpSElIbMgoK0goKUgoKCloKAyoKCqJTKgoKUgoKmgpTEpNyClIKUqKKCpoKksoKCpoKCgqaCkMiCgqaUyoKClIKCpoKUxKbWgpSGpoK2AAUYggACEIKm4oKCgoCCpMbIhoKClIKCtoSUhs6ChIKClIKCuoKEgoKCqJaSgoKUggACFpKCgpSCqIKCgsqigoKUpoK20oKApIKCpoKCuIKCppSClJKUgqSCkpSCyqaCgpSSlJTmgpSGpoKClLbYwoKSpujCgpKmAAgsgoKCpg==", "109-125:1;130-178:2;143-143:2.1;201-248:3;214-214:3.1;302-325:1;402-456:2;404-404:2.1;480-482:1;490-492:1", "", "", "", "120:21,121:13,149:41,150:33,230:41,231:33,325:21,326:13,417:33,418:25,509:25,510:17,527:25,528:17")]
+[assembly: GoPositionMap("modernc.org/sqlite@v1.62.0/pagecache.go", "pagecache.cs", "ABYwAAIQACj+AoKugoKCggACTIKCpoKcgoKUgpSUggACEIKCgpSCuIKkgoKClJSCgoKClJSmgoKUqIKClK6CggADFoKCgoKCgoKCgoKCgoI=", "303-344:1;304-311:1.1", "", "128=VaList/1/1/2", "", "100:59,101:13")]
+[assembly: GoPositionMap("modernc.org/sqlite@v1.62.0/pagecache_trampolines.go", "pagecache_trampolines.cs", "ACCYAYIACBIABBaCgoKqgoKCgoKsgoKCgoIABRSCgoKCgoKCpoKmgoIABiSCAAIQAAEkgoKIlIKClMqqgoKClKiCgoKUAAImgoKClJSCkoKCgqaIgoKUgoKUlIqCgpSMgpSClIKCgpSCgoKCAAIUgoKClIKCgoKUgoKCgoKUgpSCgoKCroKCgpSCgoKClIKCkoKCgpSCgoKCnoKCgpSCgoKCgoKmroKCgpSCgoKUgoKCrIKCgpQ=")]
+[assembly: GoPositionMap("modernc.org/sqlite@v1.62.0/pre_update_hook.go", "pre_update_hook.cs", "ABYeAAkMAAkMAAUUhIKCgoKClIKClNqCgoKCgoKUgoKC2oKCgoKCgpSCgoK8goKCgoKCgoKCAAwcgqiCpqKCgoKUlIKCgpSCgqaqsoKUqrKClMqCgoKUpoKCgpSUgpS0tIKUgoKClLS0tKaCgoKUgpQACBKmgoKClIKmpoKCgpSCpg==", "", "", "231=GoString/1/2/4,GoString/2/2/5")]
+[assembly: GoPositionMap("modernc.org/sqlite@v1.62.0/result.go", "result.cs", "AA0YsoKCpoKmqqKCpqiigqY=")]
+[assembly: GoPositionMap("modernc.org/sqlite@v1.62.0/rows.go", "rows.cs", "ACF2woKCgpSUgoKCuIKCpoKCgoKClKKmrKKCgpSShIKUpr6CAAIWsoKmgoKCuIKUkqaCgoKmlIKCpoIAARCopKK0ogADEoS25viCgqa0goKmpIKClAADGIKCgpSCpuaCgqa0tLakpMzCgqaSgpQAAhCCAAIegoKCppSkpKSkpAAEEIIAAhSCrIKCgqaUpKSk1qSCpLakpKTOgoKU", "67-72:1;101-111:1;270-273:1", "", "", "", "46:43,47:9")]
+[assembly: GoPositionMap("modernc.org/sqlite@v1.62.0/sqlite.go", "sqlite.cs", "ACI8goKEhIKCgoKCgoKCgoIABRKCgq4ADCa6goKagoKUgpaUmIKClJK6goKClPymgoKCgoK4goKUprKCgqaCgqamAAIggoKClIKClIKClISUuIKmAAIWgoKClIKClIKUgoKUrIKClIKUAAIigoKClIKClIKClAACErKClIKUqIKkpKiCgoKmrqKCggACKoKCgsqCgoK4goKCuIKCgriCgoIAARCCuIKCgriCgoK4gIKCgpSkgIIADQyktoCCgoKUtoCCgoKUtoCCgoKmtoCCgoKmAAMSgoK+goK4goKakpKClIKmlIKCgoK4goK4goK4goK8goK4poKCgoIAGIQCiKiIgriqgpSClIKokoKmgoKClNwAF2KIqIiCAAMSioKCpqqKgpSCvIqClIIAAxiKgoKmpriClIKUgqiSgqakgqbcgoKCgpSClIKCgpSmlK6CpoKCgoKCgoKmpoKCgoKUgoKCAAcgAAQSgoKClJSCqqKClIKCAAIcgoKCgpSkgoKCgpSmxrS0tIKCgoKUpoKClMbYpoKUtLS0tLSCgoKUgrSCgoKUgoKUgpTEpgAKIgAKEAAKEAAKEAAWSoKCgoKCgoKmgqaCgqaCgoKCgoKUhIKCgqaCgoKUgoKClIKCpoKCgoKqAAAWpoKCgoKUgoKClIKCpoKClJqCgoKClIKCgqaCgoKmgoKCgoKUlIKCgqaCgoKCgpSUgoKCpoKCgoKClIKCppSCgoKmgoKCgoKUgoKmlIKCgoKUgoKClIKYgpSkpKYABCqygoKCpoKU7oKClKTE", "113-127:1;130-139:2;480-490:1;788-790:1;839-841:1;922-930:1;1381-1389:1", "", "", "", "562:62,563:13,589:75,590:13")]
+[assembly: GoPositionMap("modernc.org/sqlite@v1.62.0/stmt.go", "stmt.cs", "ABguopKClJiCgoKCqoKEgqyCgoK4rKKCgpSUgoKUroKoooKClKaigoKCgIKkxsiGgpSElIbMgoKUgoKUgoKCloKAyoKCqJTKgoKUgoKmgpTEpKyClIKUqKKCpoKkkoKCpoKCgqaCkMiCgqaUyoKClIKCpoKUxKamgpSGpoK2AAEYggACEIKmooKCgoCCpMbIhoKClIKCtoSUhs6ChIKClIKCuoKEgoKCqJaSgoKUggACFpKCgpSCqIKCgsqigoKUpoK2koKApIKCpoKCuIKCppSClJKUgqSCkpSCyqaCgpSSlJSmgpSGpoKClLaYgoKSpqiCgpKmAAIsgoKCpg==", "109-125:1;130-178:2;143-143:2.1;201-248:3;214-214:3.1;302-325:1;402-456:2;404-404:2.1;480-482:1;490-492:1", "", "124=Invoke/1/1/48;197=Invoke/1/1/47;381=Invoke/1/1/54", "", "109:48,110:9,136:66,137:25,212:66,213:25,296:49,297:9,384:59,385:17,464:59,465:13,474:60,475:13")]
 [assembly: GoPositionMap("modernc.org/sqlite@v1.62.0/strictpragma.go", "strictpragma.cs", "AA0eAAU4gqiCAAIihICCtoKCpoKotLS0tqqCgqSktLS0tMasgoKClIKClJSqgoKCpqqCgoKm")]
-[assembly: GoPositionMap("modernc.org/sqlite@v1.62.0/tx.go", "tx.cs", "ABYuopSCgqaCpgAEFLKCggACEoamAAIQggACFOKCgqaSgriCgqaCgoKCgsqC", "88-92:1;102-106:2", "", "", "", "75:21,76:13,89:25,90:17")]
-[assembly: GoPositionMap("modernc.org/sqlite@v1.62.0/vtab.go", "vtab.cs", "ABsmggAJEAAJLgAIEAAIEgAEFgAWUoIABCjSgoK4gpSClIKUggAIKKKCgoKmgpSCgpSCpqbGgoKCgoKUgoKUgpSCgoKCmIKCgoKCgpSUgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKUqIKClJaClPbCgoKUgoKCgpSCgpSClNyCgoKClIKigoKUgoKU2JSCgoKUgoKCgpSCgpSUgoKCgqqCgoKClIKigoKUgoKU2JSCgoKUgoKCgpSCgpSUgoKCgqyCgoKCgqaCloKCgoKCgoKClLS0tLS0tLS0tLS0tLS0tLS0AAcQqIKCgoKCgoLKqIKUgqaEgqqCgoKCgoKChJSCuoKClIKGgoKCpoKUgpSClIKUqoKCgoKCgoKClIKogoKCgoKCgoKUgqqCgoKCgqaCgqaCgoKUgoKUloKUgoKCgqqCgoKCgoKCgpSCqKKCgoKCpoKClIKCgoKEgoKCppTYgoKCgoKClIKUqIKCgoKCgpSoooKCgoKClIKEgoKCgpSUlICGgoKCgqaCpNiCgoKCgoKClIKCgpSCpqKCgtaCgoKClKaCgpSCgpSqgoKUgoKClIKClK6CgoKCgoKUgpTogoKCgoKUgoKCgqYACAiigoKCgpSKgqiCgoKClIKClKyClISCgoKCloKUgpSEgoKUgoKUgpSogoKClICCgqSClAAJCIKCgoKClIKCgqbmgoKCgoKUgoKCpuaCgoKCgpSCgoKm5oKCgoKClIKCgqbmgoKCgoKUgoKCpuaCgoKCgpSCgoKm5oKCgoKClIKCgqY=", "143-145:1;307-317:1;317-319:2;319-321:3;355-365:1;365-367:2;367-369:3", "", "", "", "108:25,109:17")]
+[assembly: GoPositionMap("modernc.org/sqlite@v1.62.0/tx.go", "tx.cs", "ABUuopSCgqaCpgACFLKCggACEoamAAIQggACFLKCgqaSgriCgqaCgoKCgsqC", "88-92:1;102-106:2", "", "", "", "69:46,70:9,83:50,84:13")]
+[assembly: GoPositionMap("modernc.org/sqlite@v1.62.0/vtab.go", "vtab.cs", "ABomggALEAAKLgAJEAAJEgADFgAWUoIAAiiigoK4gpSClIKUggACKKKCgoKmgpSCgpSCpqamgoKCgoKUgoKUgpSCgoKCmIKCgoKCgpSUgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKUqIKClJaClKaigoKUgoKCgpSCgpSClKyCgoKClIKCgoKUgoKUqJSCgoKUgoKCgpSCgpSUgoKCgqqCgoKClIKCgoKUgoKUqJSCgoKUgoKCgpSCgpSUgoKCgqyCgoKCgqaCloKCgoKCgoKClLS0tLS0tLS0tLS0tLS0tLS0AAcQqIKCgoKCgoLKqIKUgqaEgqqCgoKCgoKChJSCuoKClIKGgoKCpoKUgpSClIKUqoKCgoKCgoKClIKogoKCgoKCgoKUgqqCgoKCgqaCgqaCgoKUgoKUloKUgoKCgqqCgoKCgoKCgpSCqIKCgoKCpoKClIKCgoKEgoKCtpSogoKCgoKClIKUqIKCgoKCgpSogoKCgoKClIKEgoKCgpSUlICGgoKCgqaCpKiCgoKCgoKClIKCgpSCpoKCgqaCgoKClKaCgpSCgpSqgoKUgoKClIKClK6CgoKCgoKUgpTogoKCgoKUgoKCgqYACAiCgoKCgpSKgqiCgoKClIKClKyClISCgoKCloKUgpSEgoKUgoKUgpSogoKClICCgqSClOiCgoKCgpSCgoKm5oKCgoKClIKCgqbmgoKCgoKUgoKCpuaCgoKCgpSCgoKm5oKCgoKClIKCgqbmgoKCgoKUgoKCpuaCgoKCgpSCgoKm", "143-145:1;307-317:1;317-319:2;319-321:3;355-365:1;365-367:2;367-369:3", "", "", "", "106:64,107:13")]
 // </GoSourcePositionMaps>
 
 namespace go.modernc.org;
+
+using static go.modernc.org.sqlite_package;
+using context = go.context_package;
+using driver = go.database.sql.driver_package;
+using reflect = go.reflect_package;
+using time = go.time_package;
+using vtab = go.modernc.org.sqlite.vtab_package;
+using ꓸꓸꓸany = variadic<any>;
 
 [GoPackage("sqlite", ImportPath = "modernc.org/sqlite")]
 public static partial class sqlite_package
@@ -178,40 +194,40 @@ public static partial class sqlite_package
     internal partial struct argFinder {}
     internal partial struct cBinding {}
     internal partial struct collation {}
-    internal partial struct conn {}
+    [GoBoxViews] internal partial struct conn {}
     internal partial struct connector {}
     internal partial struct goCursor {}
     internal partial struct goModule {}
     internal partial struct goTable {}
     internal partial struct idGen {}
     internal partial struct moduleKey {}
-    internal partial struct mutex {}
-    internal partial struct nativeModulesᴛ1 {}
-    internal partial struct pcacheBinding {}
-    internal partial struct pcacheBindingsᴛ1 {}
+    [GoBoxViews] internal partial struct mutex {}
+    [GoBoxViews] internal partial struct nativeModulesᴛ1 {}
+    [GoBoxViews] internal partial struct pcacheBinding {}
+    [GoBoxViews] internal partial struct pcacheBindingsᴛ1 {}
     internal partial struct pcacheEntry {}
     internal partial struct pcacheIDGen {}
-    internal partial struct pcacheStateᴛ1 {}
+    [GoBoxViews] internal partial struct pcacheStateᴛ1 {}
     internal partial struct result {}
     internal partial struct rows {}
     internal partial struct stmt {}
     internal partial struct tx {}
-    internal partial struct udfCall {}
+    [GoBoxViews] internal partial struct udfCall {}
     internal partial struct userDefinedFunction {}
-    internal partial struct vtabCursorsᴛ1 {}
-    internal partial struct vtabModulesᴛ1 {}
-    internal partial struct vtabTablesᴛ1 {}
+    [GoBoxViews] internal partial struct vtabCursorsᴛ1 {}
+    [GoBoxViews] internal partial struct vtabModulesᴛ1 {}
+    [GoBoxViews] internal partial struct vtabTablesᴛ1 {}
     internal partial struct xAggregateContextEntry {}
-    internal partial struct xAggregateContextᴛ1 {}
-    internal partial struct xAggregateFactoriesᴛ1 {}
+    [GoBoxViews] internal partial struct xAggregateContextᴛ1 {}
+    [GoBoxViews] internal partial struct xAggregateFactoriesᴛ1 {}
     internal partial struct xAggregateFactoryEntry {}
-    internal partial struct xAuthorizersᴛ1 {}
-    internal partial struct xCollationsᴛ1 {}
-    internal partial struct xCommitHandlersᴛ1 {}
+    [GoBoxViews] internal partial struct xAuthorizersᴛ1 {}
+    [GoBoxViews] internal partial struct xCollationsᴛ1 {}
+    [GoBoxViews] internal partial struct xCommitHandlersᴛ1 {}
     internal partial struct xFuncEntry {}
-    internal partial struct xFuncsᴛ1 {}
-    internal partial struct xPreUpdateHandlersᴛ1 {}
-    internal partial struct xRollbackHandlersᴛ1 {}
+    [GoBoxViews] internal partial struct xFuncsᴛ1 {}
+    [GoBoxViews] internal partial struct xPreUpdateHandlersᴛ1 {}
+    [GoBoxViews] internal partial struct xRollbackHandlersᴛ1 {}
     public partial interface AggregateFunction {}
     public partial interface AuthorizerRegisterer {}
     public partial interface Cache {}
@@ -226,13 +242,20 @@ public static partial class sqlite_package
     public partial struct Backup {}
     public partial struct ColumnInfo {}
     public partial struct DBStatusOp {}
-    public partial struct Driver {}
+    [GoBoxViews] public partial struct Driver {}
     public partial struct Error {}
     public partial struct FetchMode {}
     public partial struct FunctionContext {}
     public partial struct FunctionImpl {}
     public partial struct SQLitePreUpdateData {}
     // </TypeAccessibility>
+
+    // This package initializes from ᴛᴛinit (package_init.cs). A program's entry point runs
+    // it before main; with no Go main to do that (a library used from C#, a test host), this runs it.
+
+    // <PackageInitializers>
+    [GoInit] internal static void initᴛᴛpackage() => builtin.initLibrary(ᴛᴛinit);
+    // </PackageInitializers>
 
     // Go initializes an imported package before the importing package, for every import
     // form - not only the blank one. .NET would never load an assembly nothing has touched
@@ -272,18 +295,189 @@ public static partial class sqlite_package
 // in Go's declaration order.
 
 // <MethodHolders>
-[GoMethodHost(typeof(sqlite_package.Backup)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class sqliteᴛBackup;
-[GoMethodHost(typeof(sqlite_package.Driver)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class sqliteᴛDriver;
-[GoMethodHost(typeof(sqlite_package.Error)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class sqliteᴛError;
-[GoMethodHost(typeof(sqlite_package.SQLitePreUpdateData)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class sqliteᴛSQLitePreUpdateData;
-[GoMethodHost(typeof(sqlite_package.argFinder)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class sqliteᴛargFinder;
-[GoMethodHost(typeof(sqlite_package.conn)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class sqliteᴛconn;
-[GoMethodHost(typeof(sqlite_package.connector)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class sqliteᴛconnector;
-[GoMethodHost(typeof(sqlite_package.idGen)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class sqliteᴛidGen;
-[GoMethodHost(typeof(sqlite_package.mutex)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class sqliteᴛmutex;
-[GoMethodHost(typeof(sqlite_package.pcacheIDGen)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class sqliteᴛpcacheIDGen;
-[GoMethodHost(typeof(sqlite_package.result)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class sqliteᴛresult;
-[GoMethodHost(typeof(sqlite_package.rows)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class sqliteᴛrows;
-[GoMethodHost(typeof(sqlite_package.stmt)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class sqliteᴛstmt;
-[GoMethodHost(typeof(sqlite_package.tx)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class sqliteᴛtx;
+[GoMethodHost(typeof(sqlite_package.Backup)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class sqliteᴛBackup;
+[GoMethodHost(typeof(sqlite_package.Driver)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class sqliteᴛDriver;
+[GoMethodHost(typeof(sqlite_package.Error)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class sqliteᴛError;
+[GoMethodHost(typeof(sqlite_package.SQLitePreUpdateData)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class sqliteᴛSQLitePreUpdateData;
+[GoMethodHost(typeof(sqlite_package.argFinder)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class sqliteᴛargFinder;
+[GoMethodHost(typeof(sqlite_package.conn)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class sqliteᴛconn;
+[GoMethodHost(typeof(sqlite_package.connector)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class sqliteᴛconnector;
+[GoMethodHost(typeof(sqlite_package.idGen)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class sqliteᴛidGen;
+[GoMethodHost(typeof(sqlite_package.mutex)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class sqliteᴛmutex;
+[GoMethodHost(typeof(sqlite_package.pcacheIDGen)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class sqliteᴛpcacheIDGen;
+[GoMethodHost(typeof(sqlite_package.result)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class sqliteᴛresult;
+[GoMethodHost(typeof(sqlite_package.rows)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class sqliteᴛrows;
+[GoMethodHost(typeof(sqlite_package.stmt)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class sqliteᴛstmt;
+[GoMethodHost(typeof(sqlite_package.tx)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class sqliteᴛtx;
 // </MethodHolders>
+
+// A Go method's body sits in its package class beside its type, named with a trailing U+2054 (`String⁔`),
+// which no Go identifier can spell. The Go-named extension method its holder declares is a one-line
+// forwarder to that body: every call, interface and method set reads the forwarder, and the runtime names
+// the body's frame as the Go method.
+// <MethodForwarders>
+partial class sqliteᴛBackup {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static (bool, error) Step(this ref Backup b, int32 n) => sqlite_package.Step⁔(ref b, n);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static error Finish(this ref Backup b) => sqlite_package.Finish⁔(ref b);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static nint Remaining(this ref Backup b) => sqlite_package.Remaining⁔(ref b);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static nint PageCount(this ref Backup b) => sqlite_package.PageCount⁔(ref b);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static (driver.Conn, error) Commit(this ref Backup b) => sqlite_package.Commit⁔(ref b);
+}
+partial class sqliteᴛDriver {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static (driver.Conn conn, error err) Open(this ж<Driver> Ꮡd, @string name) => sqlite_package.Open⁔(Ꮡd, name);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static void RegisterConnectionHook(this ж<Driver> Ꮡd, ConnectionHookFn fn) => sqlite_package.RegisterConnectionHook⁔(Ꮡd, fn);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static error /*err*/ RegisterFunction(this ж<Driver> Ꮡd, @string zFuncName, ж<FunctionImpl> Ꮡimpl) => sqlite_package.RegisterFunction⁔(Ꮡd, zFuncName, Ꮡimpl);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static void MustRegisterFunction(this ж<Driver> Ꮡd, @string zFuncName, ж<FunctionImpl> Ꮡimpl) => sqlite_package.MustRegisterFunction⁔(Ꮡd, zFuncName, Ꮡimpl);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static error /*err*/ RegisterScalarFunction(this ж<Driver> Ꮡd, @string zFuncName, int32 nArg, Func<ж<FunctionContext>, slice<driverꓸValue>, (driverꓸValue, error)> xFunc) => sqlite_package.RegisterScalarFunction⁔(Ꮡd, zFuncName, nArg, xFunc);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static void MustRegisterScalarFunction(this ж<Driver> Ꮡd, @string zFuncName, int32 nArg, Func<ж<FunctionContext>, slice<driverꓸValue>, (driverꓸValue, error)> xFunc) => sqlite_package.MustRegisterScalarFunction⁔(Ꮡd, zFuncName, nArg, xFunc);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static error /*err*/ RegisterDeterministicScalarFunction(this ж<Driver> Ꮡd, @string zFuncName, int32 nArg, Func<ж<FunctionContext>, slice<driverꓸValue>, (driverꓸValue, error)> xFunc) => sqlite_package.RegisterDeterministicScalarFunction⁔(Ꮡd, zFuncName, nArg, xFunc);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static void MustRegisterDeterministicScalarFunction(this ж<Driver> Ꮡd, @string zFuncName, int32 nArg, Func<ж<FunctionContext>, slice<driverꓸValue>, (driverꓸValue, error)> xFunc) => sqlite_package.MustRegisterDeterministicScalarFunction⁔(Ꮡd, zFuncName, nArg, xFunc);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static error /*err*/ RegisterCollationUtf8(this ж<Driver> Ꮡd, @string zName, Func<@string, @string, nint> impl) => sqlite_package.RegisterCollationUtf8⁔(Ꮡd, zName, impl);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static void MustRegisterCollationUtf8(this ж<Driver> Ꮡd, @string zName, Func<@string, @string, nint> impl) => sqlite_package.MustRegisterCollationUtf8⁔(Ꮡd, zName, impl);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static error registerCollation(this ж<Driver> Ꮡd, @string zName, Func<@string, @string, nint> impl, int32 enc) => sqlite_package.registerCollation⁔(Ꮡd, zName, impl, enc);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static error registerFunction(this ж<Driver> Ꮡd, @string zFuncName, ж<FunctionImpl> Ꮡimpl) => sqlite_package.registerFunction⁔(Ꮡd, zFuncName, Ꮡimpl);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static error /*err*/ RegisterModule(this ж<Driver> Ꮡd, @string name, vtab.Module m) => sqlite_package.RegisterModule⁔(Ꮡd, name, m);
+}
+partial class sqliteᴛError {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static @string Error(this ref Error e) => sqlite_package.Error⁔(ref e);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static nint Code(this ref Error e) => sqlite_package.Code⁔(ref e);
+}
+partial class sqliteᴛSQLitePreUpdateData {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static nint Depth(this ref SQLitePreUpdateData d) => sqlite_package.Depth⁔(ref d);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static nint Count(this ref SQLitePreUpdateData d) => sqlite_package.Count⁔(ref d);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static error row(this ж<SQLitePreUpdateData> Ꮡd, slice<any> dest, bool @new) => sqlite_package.row⁔(Ꮡd, dest, @new);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static error Old(this ж<SQLitePreUpdateData> Ꮡd, params ꓸꓸꓸany destʗp) => sqlite_package.Old⁔(Ꮡd, destʗp);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static error New(this ж<SQLitePreUpdateData> Ꮡd, params ꓸꓸꓸany destʗp) => sqlite_package.New⁔(Ꮡd, destʗp);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static (any, error) value(this ref SQLitePreUpdateData d, uintptr ppValue, nint i, bool @new) => sqlite_package.value⁔(ref d, ppValue, i, @new);
+}
+partial class sqliteᴛargFinder {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static (driver.NamedValue, bool) find(this ref argFinder f, @string name, nint i) => sqlite_package.find⁔(ref f, name, i);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static (nint, bool) nameIndex(this ref argFinder f, @string name) => sqlite_package.nameIndex⁔(ref f, name);
+}
+partial class sqliteᴛconn {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static error RegisterAuthorizer(this ref conn c, AuthorizerFn fn) => sqlite_package.RegisterAuthorizer⁔(ref c, fn);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static void ensureBusyHandler(this ж<conn> Ꮡc) => sqlite_package.ensureBusyHandler⁔(Ꮡc);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static (any, bool, nint) parseTime(this ж<conn> Ꮡc, @string s, nint hintIdx) => sqlite_package.parseTime⁔(Ꮡc, s, hintIdx);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static (any, bool) parseTimeString(this ref conn c, @string s0, nint x) => sqlite_package.parseTimeString⁔(ref c, s0, x);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static time.Time applyTimezone(this ref conn c, time.Time t) => sqlite_package.applyTimezone⁔(ref c, t);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static @string formatTime(this ref conn c, time.Time t) => sqlite_package.formatTime⁔(ref c, t);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static (slice<byte> v, error err) columnBlob(this ref conn c, uintptr pstmt, nint iCol) => sqlite_package.columnBlob⁔(ref c, pstmt, iCol);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static (nint, error err) columnBytes(this ref conn c, uintptr pstmt, nint iCol) => sqlite_package.columnBytes⁔(ref c, pstmt, iCol);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static (@string v, error err) columnText(this ref conn c, uintptr pstmt, nint iCol) => sqlite_package.columnText⁔(ref c, pstmt, iCol);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static (float64 v, error err) columnDouble(this ref conn c, uintptr pstmt, nint iCol) => sqlite_package.columnDouble⁔(ref c, pstmt, iCol);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static (int64 v, error err) columnInt64(this ref conn c, uintptr pstmt, nint iCol) => sqlite_package.columnInt64⁔(ref c, pstmt, iCol);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static (nint, error err) columnType(this ref conn c, uintptr pstmt, nint iCol) => sqlite_package.columnType⁔(ref c, pstmt, iCol);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static @string columnDeclType(this ref conn c, uintptr pstmt, nint iCol) => sqlite_package.columnDeclType⁔(ref c, pstmt, iCol);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static (@string, error) columnName(this ref conn c, uintptr pstmt, nint n) => sqlite_package.columnName⁔(ref c, pstmt, n);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static (slice<ColumnInfo>, error err) ColumnInfo(this ж<conn> Ꮡc, @string query) => sqlite_package.ColumnInfo⁔(Ꮡc, query);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static (nint, error err) columnCount(this ref conn c, uintptr pstmt) => sqlite_package.columnCount⁔(ref c, pstmt);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static (int64 v, error) lastInsertRowID(this ref conn c) => sqlite_package.lastInsertRowID⁔(ref c);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static (nint, error) changes(this ref conn c) => sqlite_package.changes⁔(ref c);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static (nint, error) step(this ж<conn> Ꮡc, uintptr pstmt) => sqlite_package.step⁔(Ꮡc, pstmt);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static error retry(this ж<conn> Ꮡc, uintptr pstmt) => sqlite_package.retry⁔(Ꮡc, pstmt);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static (slice<cBinding> allocs, error err) bind(this ж<conn> Ꮡc, uintptr pstmt, nint n, slice<driver.NamedValue> args) => sqlite_package.bind⁔(Ꮡc, pstmt, n, args);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static (uintptr, error) bindNull(this ref conn c, uintptr pstmt, nint idx1) => sqlite_package.bindNull⁔(ref c, pstmt, idx1);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static (uintptr, error) bindText(this ref conn c, uintptr pstmt, nint idx1, @string value) => sqlite_package.bindText⁔(ref c, pstmt, idx1, value);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static error /*err*/ bindInt(this ref conn c, uintptr pstmt, nint idx1, nint value) => sqlite_package.bindInt⁔(ref c, pstmt, idx1, value);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static error /*err*/ bindDouble(this ref conn c, uintptr pstmt, nint idx1, float64 value) => sqlite_package.bindDouble⁔(ref c, pstmt, idx1, value);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static error /*err*/ bindInt64(this ref conn c, uintptr pstmt, nint idx1, int64 value) => sqlite_package.bindInt64⁔(ref c, pstmt, idx1, value);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static (@string, error) bindParameterName(this ref conn c, uintptr pstmt, nint i) => sqlite_package.bindParameterName⁔(ref c, pstmt, i);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static (nint, error err) bindParameterCount(this ref conn c, uintptr pstmt) => sqlite_package.bindParameterCount⁔(ref c, pstmt);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static error finalize(this ref conn c, uintptr pstmt) => sqlite_package.finalize⁔(ref c, pstmt);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static (uintptr pstmt, error err) prepareV2(this ж<conn> Ꮡc, ж<uintptr> ᏑzSQL) => sqlite_package.prepareV2⁔(Ꮡc, ᏑzSQL);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static error /*err*/ interrupt(this ж<conn> Ꮡc, uintptr pdb) => sqlite_package.interrupt⁔(Ꮡc, pdb);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static error extendedResultCodes(this ref conn c, bool on) => sqlite_package.extendedResultCodes⁔(ref c, on);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static (uintptr, error) openV2(this ж<conn> Ꮡc, @string name, @string vfsName, int32 flags) => sqlite_package.openV2⁔(Ꮡc, name, vfsName, flags);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static (uintptr, error) malloc(this ref conn c, nint n) => sqlite_package.malloc⁔(ref c, n);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static void free(this ref conn c, uintptr p) => sqlite_package.free⁔(ref c, p);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static void freeAllocs(this ref conn c, slice<cBinding> allocs) => sqlite_package.freeAllocs⁔(ref c, allocs);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static int32 dbConfigBool(this ж<conn> Ꮡc, int32 op, bool onoff) => sqlite_package.dbConfigBool⁔(Ꮡc, op, onoff);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static error errstr(this ref conn c, int32 rc) => sqlite_package.errstr⁔(ref c, rc);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static (driver.Tx dt, error err) Begin(this ж<conn> Ꮡc) => sqlite_package.Begin⁔(Ꮡc);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static (driver.Tx t, error err) begin(this ж<conn> Ꮡc, context.Context ctx, driver.TxOptions opts) => sqlite_package.begin⁔(Ꮡc, ctx, opts);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static error /*err*/ Close(this ж<conn> Ꮡc) => sqlite_package.Close⁔(Ꮡc);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static error closeV2(this ref conn c, uintptr db) => sqlite_package.closeV2⁔(ref c, db);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static error ResetSession(this ref conn c, context.Context ctx) => sqlite_package.ResetSession⁔(ref c, ctx);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static bool IsValid(this ref conn c) => sqlite_package.IsValid⁔(ref c);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static bool usable(this ref conn c) => sqlite_package.usable⁔(ref c);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static error createFunctionInternal(this ref conn c, ж<userDefinedFunction> Ꮡfun) => sqlite_package.createFunctionInternal⁔(ref c, Ꮡfun);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static error createCollationInternal(this ref conn c, ж<collation> Ꮡcoll) => sqlite_package.createCollationInternal⁔(ref c, Ꮡcoll);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static (driver.Result dr, error err) Exec(this ж<conn> Ꮡc, @string query, slice<driverꓸValue> args) => sqlite_package.Exec⁔(Ꮡc, query, args);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static (driver.Result r, error err) exec(this ж<conn> Ꮡc, context.Context ctx, @string query, slice<driver.NamedValue> args) => sqlite_package.exec⁔(Ꮡc, ctx, query, args);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static (driver.Stmt ds, error err) Prepare(this ж<conn> Ꮡc, @string query) => sqlite_package.Prepare⁔(Ꮡc, query);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static (driver.Stmt s, error err) prepare(this ж<conn> Ꮡc, context.Context ctx, @string query) => sqlite_package.prepare⁔(Ꮡc, ctx, query);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static (ж<stmt>, error) newStmtContext(this ж<conn> Ꮡc, context.Context ctx, @string query) => sqlite_package.newStmtContext⁔(Ꮡc, ctx, query);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static error withWaitCtx(this ж<conn> Ꮡc, context.Context ctx, Func<error> f) => sqlite_package.withWaitCtx⁔(Ꮡc, ctx, f);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static (driver.Rows dr, error err) Query(this ж<conn> Ꮡc, @string query, slice<driverꓸValue> args) => sqlite_package.Query⁔(Ꮡc, query, args);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static (driver.Rows r, error err) query(this ж<conn> Ꮡc, context.Context ctx, @string query, slice<driver.NamedValue> args) => sqlite_package.query⁔(Ꮡc, ctx, query, args);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static (slice<byte> v, error err) Serialize(this ж<conn> Ꮡc) => sqlite_package.Serialize⁔(Ꮡc);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static error /*err*/ Deserialize(this ref conn c, slice<byte> buf) => sqlite_package.Deserialize⁔(ref c, buf);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static (ж<Backup>, error) NewBackup(this ж<conn> Ꮡc, @string dstUri) => sqlite_package.NewBackup⁔(Ꮡc, dstUri);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static (ж<Backup>, error) NewRestore(this ж<conn> Ꮡc, @string srcUri) => sqlite_package.NewRestore⁔(Ꮡc, srcUri);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static (ж<Backup>, error finalErr) backup(this ж<conn> Ꮡc, ж<conn> ᏑremoteConn, bool restore) => sqlite_package.backup⁔(Ꮡc, ᏑremoteConn, restore);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static nint limit(this ref conn c, nint id, nint newVal) => sqlite_package.limit⁔(ref c, id, newVal);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static (uintptr, error) bindBlob(this ref conn c, uintptr pstmt, nint idx1, slice<byte> value) => sqlite_package.bindBlob⁔(ref c, pstmt, idx1, value);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static error /*err*/ Ping(this ж<conn> Ꮡc, context.Context ctx) => sqlite_package.Ping⁔(Ꮡc, ctx);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static (driver.Tx dt, error err) BeginTx(this ж<conn> Ꮡc, context.Context ctx, driver.TxOptions opts) => sqlite_package.BeginTx⁔(Ꮡc, ctx, opts);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static (driver.Stmt ds, error err) PrepareContext(this ж<conn> Ꮡc, context.Context ctx, @string query) => sqlite_package.PrepareContext⁔(Ꮡc, ctx, query);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static (driver.Result dr, error err) ExecContext(this ж<conn> Ꮡc, context.Context ctx, @string query, slice<driver.NamedValue> args) => sqlite_package.ExecContext⁔(Ꮡc, ctx, query, args);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static (driver.Rows dr, error err) QueryContext(this ж<conn> Ꮡc, context.Context ctx, @string query, slice<driver.NamedValue> args) => sqlite_package.QueryContext⁔(Ꮡc, ctx, query, args);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static (bool, error) IsReadOnly(this ж<conn> Ꮡc, @string schema) => sqlite_package.IsReadOnly⁔(Ꮡc, schema);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static (nint current, nint high, error err) Status(this ж<conn> Ꮡc, DBStatusOp op, bool reset) => sqlite_package.Status⁔(Ꮡc, op, reset);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static (nint, error) FileControlPersistWAL(this ж<conn> Ꮡc, @string dbName, nint mode) => sqlite_package.FileControlPersistWAL⁔(Ꮡc, dbName, mode);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static (uint32, error) FileControlDataVersion(this ж<conn> Ꮡc, @string dbName) => sqlite_package.FileControlDataVersion⁔(Ꮡc, dbName);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static error fileControl(this ж<conn> Ꮡc, @string dbName, nint op, uintptr pArg) => sqlite_package.fileControl⁔(Ꮡc, dbName, op, pArg);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static void RegisterPreUpdateHook(this ref conn c, PreUpdateHookFn callback) => sqlite_package.RegisterPreUpdateHook⁔(ref c, callback);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static void RegisterCommitHook(this ref conn c, CommitHookFn callback) => sqlite_package.RegisterCommitHook⁔(ref c, callback);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static void RegisterRollbackHook(this ref conn c, RollbackHookFn callback) => sqlite_package.RegisterRollbackHook⁔(ref c, callback);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static error reset(this ref conn c, uintptr pstmt) => sqlite_package.reset⁔(ref c, pstmt);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static error clearBindings(this ref conn c, uintptr pstmt, slice<cBinding> allocs) => sqlite_package.clearBindings⁔(ref c, pstmt, allocs);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static error registerModules(this ж<conn> Ꮡc, ж<Driver> Ꮡd) => sqlite_package.registerModules⁔(Ꮡc, Ꮡd);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static error registerSingleModule(this ж<conn> Ꮡc, ж<Driver> Ꮡowner, @string name, vtab.Module m) => sqlite_package.registerSingleModule⁔(Ꮡc, Ꮡowner, name, m);
+}
+partial class sqliteᴛconnector {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static (driver.Conn, error) Connect(this ref connector c, context.Context ctx) => sqlite_package.Connect⁔(ref c, ctx);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static driver.Driver Driver(this ref connector c) => sqlite_package.Driver⁔(ref c);
+}
+partial class sqliteᴛidGen {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static uintptr next(this ref idGen gen) => sqlite_package.next⁔(ref gen);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static void reclaim(this ref idGen gen, uintptr id) => sqlite_package.reclaim⁔(ref gen, id);
+}
+partial class sqliteᴛmutex {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static bool wake(this ж<mutex> Ꮡm) => sqlite_package.wake⁔(Ꮡm);
+}
+partial class sqliteᴛpcacheIDGen {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static uintptr next(this ref pcacheIDGen g) => sqlite_package.next⁔(ref g);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static void reclaim(this ref pcacheIDGen g, uintptr id) => sqlite_package.reclaim⁔(ref g, id);
+}
+partial class sqliteᴛresult {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static (int64, error) LastInsertId(this ж<result> Ꮡr) => sqlite_package.LastInsertId⁔(Ꮡr);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static (int64, error) RowsAffected(this ж<result> Ꮡr) => sqlite_package.RowsAffected⁔(Ꮡr);
+}
+partial class sqliteᴛrows {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static error /*err*/ Close(this ж<rows> Ꮡr) => sqlite_package.Close⁔(Ꮡr);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static slice<@string> /*c*/ Columns(this ref rows r) => sqlite_package.Columns⁔(ref r);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static error /*err*/ Next(this ж<rows> Ꮡr, slice<driverꓸValue> dest) => sqlite_package.Next⁔(Ꮡr, dest);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static (nint rc, error err) step(this ж<rows> Ꮡr) => sqlite_package.step⁔(Ꮡr);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static @string ColumnTypeDatabaseTypeName(this ref rows r, nint index) => sqlite_package.ColumnTypeDatabaseTypeName⁔(ref r, index);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static (int64 length, bool ok) ColumnTypeLength(this ref rows r, nint index) => sqlite_package.ColumnTypeLength⁔(ref r, index);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static (bool nullable, bool ok) ColumnTypeNullable(this ref rows r, nint index) => sqlite_package.ColumnTypeNullable⁔(ref r, index);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static (int64 precision, int64 scale, bool ok) ColumnTypePrecisionScale(this ref rows r, nint index) => sqlite_package.ColumnTypePrecisionScale⁔(ref r, index);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static reflect.Type ColumnTypeScanType(this ref rows r, nint index) => sqlite_package.ColumnTypeScanType⁔(ref r, index);
+}
+partial class sqliteᴛstmt {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static error /*err*/ Close(this ref stmt s) => sqlite_package.Close⁔(ref s);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static (driver.Result, error) Exec(this ж<stmt> Ꮡs, slice<driverꓸValue> args) => sqlite_package.Exec⁔(Ꮡs, args);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static (driver.Result r, error err) exec(this ж<stmt> Ꮡs, context.Context ctx, slice<driver.NamedValue> args) => sqlite_package.exec⁔(Ꮡs, ctx, args);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static nint /*n*/ NumInput(this ref stmt s) => sqlite_package.NumInput⁔(ref s);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static (driver.Rows, error) Query(this ж<stmt> Ꮡs, slice<driverꓸValue> args) => sqlite_package.Query⁔(Ꮡs, args);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static (driver.Rows r, error err) query(this ж<stmt> Ꮡs, context.Context ctx, slice<driver.NamedValue> args) => sqlite_package.query⁔(Ꮡs, ctx, args);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static (driver.Result dr, error err) ExecContext(this ж<stmt> Ꮡs, context.Context ctx, slice<driver.NamedValue> args) => sqlite_package.ExecContext⁔(Ꮡs, ctx, args);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static (driver.Rows dr, error err) QueryContext(this ж<stmt> Ꮡs, context.Context ctx, slice<driver.NamedValue> args) => sqlite_package.QueryContext⁔(Ꮡs, ctx, args);
+}
+partial class sqliteᴛtx {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static error /*err*/ Commit(this ж<tx> Ꮡt) => sqlite_package.Commit⁔(Ꮡt);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static error /*err*/ Rollback(this ж<tx> Ꮡt) => sqlite_package.Rollback⁔(Ꮡt);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static error /*err*/ exec(this ж<tx> Ꮡt, context.Context ctx, @string sql) => sqlite_package.exec⁔(Ꮡt, ctx, sql);
+}
+// </MethodForwarders>

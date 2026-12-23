@@ -90,8 +90,6 @@ break_out:;
 internal static (uintptr, nint nvalues, bool match) scanfConversion(io.ByteScanner r, uintptr format, ж<uintptr> args) {
     nint nvalues = default;
     bool match = default;
-    var bᴷ = new stackAppend<byte>();
-    var re0ᴷ = new stackAppend<byte>();
 
     format++;
 
@@ -173,8 +171,7 @@ break_flags:;
         case (byte)'d': {
             format++;
             skipReaderWhiteSpace(r);
-            uint64 digit = default;
-            uint64 n = default;
+            uint64 digit = default, n = default;
             var allowSign = true;
             var neg = false;
 dec:
@@ -287,8 +284,7 @@ break_dec:;
         case (byte)'x' or (byte)'X': {
             format++;
             skipReaderWhiteSpace(r);
-            uint64 digit = default;
-            uint64 n = default;
+            uint64 digit = default, n = default;
             var allowPrefix = true;
             slice<byte> b = default;
 hex:
@@ -310,7 +306,7 @@ hex:
                         continue;
                     }
 
-                    b = append(bᴷ, b, cΔ13);
+                    b = append(b, cΔ13);
                 }
 
                 switch (ᐧ) {
@@ -507,7 +503,7 @@ bracket:
                     goto break_bracket;
                 }
 
-                re0 = append(re0ᴷ, re0, cΔ16);
+                re0 = append(re0, cΔ16);
 continue_bracket:;
             }
 break_bracket:;
@@ -589,8 +585,7 @@ break_bracket:;
                 }
             }
 
-            uint64 digit = default;
-            uint64 n = default;
+            uint64 digit = default, n = default;
 ptr:
             for (; width != 0; width--) {
                 var (cΔ21, errΔ9) = r.ReadByte();
@@ -689,169 +684,160 @@ internal static uintptr skipWhiteSpace(uintptr s) {
     }
 }
 
-internal static slice<byte> /*seq*/ fpLiteral(io.ByteScanner rd) {
-    slice<byte> seq = default;
-    GoFrame ᒐ = default;
-    try {
-        const rune endOfText = 0x110000;
-        nint pos = default;
-        nint width = default;
-        nint length = default;
+internal static slice<byte> /*seq*/ fpLiteral(io.ByteScanner rd) { slice<byte> seq = default; GoFrame ᒐ = default; try {
+    const rune endOfText = 0x110000;
+    nint pos = default, width = default, length = default;
 
-        defer(() => {
-            if (len(seq) > length) {
-                rd.UnreadByte();
-                seq = seq.slice(0, len(seq) - 1);
-            }
-        }, ref ᒐ);
+    defer([GoFunc("fpLiteral.func1")] () => {
+        if (len(seq) > length) {
+            rd.UnreadByte();
+            seq = seq.slice(0, len(seq) - 1);
+        }
+    }, ref ᒐ);
 
-        rune r = default;
-        (rune, nint) step(nint posΔ1) {
-            var (b, err) = rd.ReadByte();
-            if (err != nil) {
-                return (endOfText, 0);
-            }
+    rune r = default;
+    [GoFunc("fpLiteral.func2")] (rune, nint) step(nint posΔ1) {
+        var (b, err) = rd.ReadByte();
+        if (err != nil) {
+            return (endOfText, 0);
+        }
 
-            seq = append(seq, b);
-            return ((rune)b, 1);
-        }
-        var stepʗ1 = step;
-        void move() {
-            pos += width;
-            if (r != endOfText) {
-                (r, width) = stepʗ1(pos + width);
-            }
-        }
-        var moveʗ1 = move;
-        bool accept(rune x) {
-            if (r == x) {
-                moveʗ1();
-                return true;
-            }
-            return false;
-        }
-        var moveʗ2 = move;
-        bool accept2(rune x) {
-            if (r <= x) {
-                moveʗ2();
-                return true;
-            }
-            return false;
-        }
-        r = endOfText;
-        width = 0;
-        (r, width) = step(pos);
-        if (accept('.')) {
-            goto l7;
-        }
-        if (accept('+')) {
-            goto l30;
-        }
-        if (accept('-')) {
-            goto l30;
-        }
-        if (r < '0') {
-            goto l4out;
-        }
-        if (accept2('9')) {
-            goto l35;
-        }
-l4out:
-        goto ᒐdone;
-l7:
-        if (r < '0') {
-            goto l7out;
-        }
-        if (accept2('9')) {
-            goto l10;
-        }
-l7out:
-        goto ᒐdone;
-l10:
-        length = pos;
-        if (accept('E')) {
-            goto l18;
-        }
-        if (accept('e')) {
-            goto l18;
-        }
-        if (r < '0') {
-            goto l15out;
-        }
-        if (accept2('9')) {
-            goto l10;
-        }
-l15out:
-        goto ᒐdone;
-l18:
-        if (accept('+')) {
-            goto l23;
-        }
-        if (accept('-')) {
-            goto l23;
-        }
-        if (r < '0') {
-            goto l20out;
-        }
-        if (accept2('9')) {
-            goto l26;
-        }
-l20out:
-        goto ᒐdone;
-l23:
-        if (r < '0') {
-            goto l23out;
-        }
-        if (accept2('9')) {
-            goto l26;
-        }
-l23out:
-        goto ᒐdone;
-l26:
-        length = pos;
-        if (r < '0') {
-            goto l27out;
-        }
-        if (accept2('9')) {
-            goto l26;
-        }
-l27out:
-        goto ᒐdone;
-l30:
-        if (accept('.')) {
-            goto l7;
-        }
-        if (r < '0') {
-            goto l32out;
-        }
-        if (accept2('9')) {
-            goto l35;
-        }
-l32out:
-        goto ᒐdone;
-l35:
-        length = pos;
-        if (accept('.')) {
-            goto l7;
-        }
-        if (accept('E')) {
-            goto l18;
-        }
-        if (accept('e')) {
-            goto l18;
-        }
-        if (r < '0') {
-            goto l42out;
-        }
-        if (accept2('9')) {
-            goto l35;
-        }
-l42out:
-        goto ᒐdone;
+        seq = append(seq, b);
+        return ((rune)b, 1);
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-    ᒐdone: return seq;
-}
+    var stepʗ1 = step;
+    [GoFunc("fpLiteral.func3")] void move() {
+        pos += width;
+        if (r != endOfText) {
+            (r, width) = stepʗ1(pos + width);
+        }
+    }
+    var moveʗ1 = move;
+    [GoFunc("fpLiteral.func4")] bool accept(rune x) {
+        if (r == x) {
+            moveʗ1();
+            return true;
+        }
+        return false;
+    }
+    var moveʗ2 = move;
+    [GoFunc("fpLiteral.func5")] bool accept2(rune x) {
+        if (r <= x) {
+            moveʗ2();
+            return true;
+        }
+        return false;
+    }
+    r = endOfText;
+    width = 0;
+    (r, width) = step(pos);
+    if (accept('.')) {
+        goto l7;
+    }
+    if (accept('+')) {
+        goto l30;
+    }
+    if (accept('-')) {
+        goto l30;
+    }
+    if (r < '0') {
+        goto l4out;
+    }
+    if (accept2('9')) {
+        goto l35;
+    }
+l4out:
+    goto ᒐdone;
+l7:
+    if (r < '0') {
+        goto l7out;
+    }
+    if (accept2('9')) {
+        goto l10;
+    }
+l7out:
+    goto ᒐdone;
+l10:
+    length = pos;
+    if (accept('E')) {
+        goto l18;
+    }
+    if (accept('e')) {
+        goto l18;
+    }
+    if (r < '0') {
+        goto l15out;
+    }
+    if (accept2('9')) {
+        goto l10;
+    }
+l15out:
+    goto ᒐdone;
+l18:
+    if (accept('+')) {
+        goto l23;
+    }
+    if (accept('-')) {
+        goto l23;
+    }
+    if (r < '0') {
+        goto l20out;
+    }
+    if (accept2('9')) {
+        goto l26;
+    }
+l20out:
+    goto ᒐdone;
+l23:
+    if (r < '0') {
+        goto l23out;
+    }
+    if (accept2('9')) {
+        goto l26;
+    }
+l23out:
+    goto ᒐdone;
+l26:
+    length = pos;
+    if (r < '0') {
+        goto l27out;
+    }
+    if (accept2('9')) {
+        goto l26;
+    }
+l27out:
+    goto ᒐdone;
+l30:
+    if (accept('.')) {
+        goto l7;
+    }
+    if (r < '0') {
+        goto l32out;
+    }
+    if (accept2('9')) {
+        goto l35;
+    }
+l32out:
+    goto ᒐdone;
+l35:
+    length = pos;
+    if (accept('.')) {
+        goto l7;
+    }
+    if (accept('E')) {
+        goto l18;
+    }
+    if (accept('e')) {
+        goto l18;
+    }
+    if (r < '0') {
+        goto l42out;
+    }
+    if (accept2('9')) {
+        goto l35;
+    }
+l42out:
+    goto ᒐdone;
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } ᒐdone: return seq; }
 
 } // end libc_package

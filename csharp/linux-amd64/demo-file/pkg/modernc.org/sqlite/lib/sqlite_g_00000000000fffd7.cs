@@ -11,15 +11,7 @@ public static UntypedInt SIG_ATOMIC_MAX => 2147483647;
 public static UntypedInt SIG_ATOMIC_MIN => -2147483648;
 
 internal static Tu64 /*r*/ _sqlite3Multiply128(ref libc.TLS tls, Tu64 a, Tu64 b, @unsafe.Pointer pLo) {
-    Tu64 a0 = default;
-    Tu64 a0b0 = default;
-    Tu64 a0b1 = default;
-    Tu64 a1 = default;
-    Tu64 a1b0 = default;
-    Tu64 a1b1 = default;
-    Tu64 b0 = default;
-    Tu64 b1 = default;
-    Tu64 t = default;
+    Tu64 a0 = default, a0b0 = default, a0b1 = default, a1 = default, a1b0 = default, a1b1 = default, b0 = default, b1 = default, t = default;
     _ = a0;
     _ = a0b0;
     _ = a0b1;

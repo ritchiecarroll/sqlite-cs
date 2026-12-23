@@ -9,7 +9,7 @@ using go.modernc.org;
 
 partial class sqlite3_package {
 
-public static void X__ccgo_sqlite3_log(ж<libc.TLS> t, int32 iErrCode, uintptr zFormat, uintptr va) {
+public static partial void X__ccgo_sqlite3_log(ж<libc.TLS> t, int32 iErrCode, uintptr zFormat, uintptr va) {
     libc.X__ccgo_sqlite3_log(t, iErrCode, zFormat, va);
 }
 

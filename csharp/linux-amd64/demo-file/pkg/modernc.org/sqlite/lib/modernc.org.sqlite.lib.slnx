@@ -6,6 +6,7 @@
   </Configurations>
   <Folder Name="/pkg/">
     <Project Path="../../../github.com/dustin/go-humanize/github.com.dustin.go-humanize.csproj" />
+    <Project Path="../../../github.com/google/uuid/github.com.google.uuid.csproj" />
     <Project Path="../../../github.com/remyoudompheng/bigfft/github.com.remyoudompheng.bigfft.csproj" />
     <Project Path="../../../golang.org/x/sys/unix/golang.org.x.sys.unix.csproj" />
     <Project Path="../../libc/modernc.org.libc.csproj" />

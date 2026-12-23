@@ -24,8 +24,7 @@ using go.modernc.org.libc;
 using go.modernc.org.libc.sys;
 using go.sync;
 using path;
-using ꓸꓸꓸany = Span<any>;
-using static libc_package;
+using ꓸꓸꓸany = variadic<any>;
 
 partial class libc_package {
 
@@ -55,7 +54,7 @@ internal static ref int32 tlsBalance => ref ((StaticBox<int32>)ᏑtlsBalance).Va
 internal static Func<nint, @string> _ᴛ1ʗ = origin;
 internal static Funcꓸꓸꓸ<@string, any, @string> _ᴛ2ʗ = trc;
 
-[GoInit] internal static void init() {
+internal static void init() {
     var n = stackHeaderSize; if (n % 16 != 0) {
         throw panic(fmt.Errorf("internal error: stackHeaderSize %v == %v (mod 16)"u8, n, n % 16));
     }
@@ -75,7 +74,7 @@ internal static partial @string origin(nint skip) {
 }
 
 internal static partial @string trc(@string s, params ꓸꓸꓸany argsʗp) {
-    var args = argsʗp.sslice();
+    var args = argsʗp.slice();
 
     switch (ᐧ) {
     case {} when s == ""u8: {
@@ -94,7 +93,7 @@ internal static partial @string trc(@string s, params ꓸꓸꓸany argsʗp) {
 }
 
 internal static partial @string todo(@string s, params ꓸꓸꓸany argsʗp) {
-    var args = argsʗp.sslice();
+    var args = argsʗp.slice();
 
     switch (ᐧ) {
     case {} when s == ""u8: {
@@ -124,14 +123,12 @@ public static partial void Cover() {
 }
 
 public static error CoverReport(io.Writer w) {
-    var aᴷ = new stackAppend<@string>();
-
     slice<@string> a = default;
     var pcs = new slice<uintptr>(1);
     foreach (var (pc, _) in Covered) {
         pcs[0] = pc;
         var (frame, _) = runtime.CallersFrames(pcs).Next();
-        a = append(aᴷ, a, fmt.Sprintf("%s:%07d:%s"u8, filepath.Base(frame.File), frame.Line, frame.Func.Name()));
+        a = append(a, fmt.Sprintf("%s:%07d:%s"u8, filepath.Base(frame.File), frame.Line, frame.Func.Name()));
     }
     sort.Strings(a);
     var (_, err) = fmt.Fprintf(w, "%s\n"u8, strings.Join(a, "\n"));
@@ -143,11 +140,9 @@ public static void CoverC(@string s) {
 }
 
 public static error CoverCReport(io.Writer w) {
-    var aᴷ = new stackAppend<@string>();
-
     slice<@string> a = default;
     foreach (var (k, _) in CoveredC) {
-        a = append(aᴷ, a, k);
+        a = append(a, k);
     }
     sort.Strings(a);
     var (_, err) = fmt.Fprintf(w, "%s\n"u8, strings.Join(a, "\n"));
@@ -164,95 +159,78 @@ internal static uintptr addObject(any o) {
     return t;
 }
 
-internal static any getObject(uintptr t) {
-    GoFrame ᒐ = default;
-    try {
-        ᏑobjectMu.Lock();
-        defer(ᏑobjectMu.Unlock, ref ᒐ);
-        var o = objects[t];
-        if (o == nil) {
-            throw panic(todo("", t));
-        }
-
-        return o;
+internal static any getObject(uintptr t) { GoFrame ᒐ = default; try {
+    ᏑobjectMu.Lock();
+    defer(ᏑobjectMu.Unlock, ref ᒐ);
+    var o = objects[t];
+    if (o == nil) {
+        throw panic(todo("", t));
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); return default; }
-    finally { ᒐ.Run(); }
-}
 
-internal static void removeObject(uintptr t) {
-    GoFrame ᒐ = default;
-    try {
-        ᏑobjectMu.Lock();
-        defer(ᏑobjectMu.Unlock, ref ᒐ);
-        var (_, ok) = objects[t, ꟷ]; if (!ok) {
-            throw panic(todo(""));
-        }
+    return o;
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); return default; } finally { ᒐ.Run(); } }
 
-        delete(objects, t);
+internal static void removeObject(uintptr t) { GoFrame ᒐ = default; try {
+    ᏑobjectMu.Lock();
+    defer(ᏑobjectMu.Unlock, ref ᒐ);
+    var (_, ok) = objects[t, ꟷ]; if (!ok) {
+        throw panic(todo(""));
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-}
 
-} partial class libcᴛTLS {
+    delete(objects, t);
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } }
 
-internal static void setErrno(this ж<TLS> Ꮡt, any err) {
-    GoFrame ᒐ = default;
-    try {
-        ref var t = ref Ꮡt.DerefOrNull();
+internal static void setErrno⁔(/*this*/ ж<TLS> Ꮡt, any err) { GoFrame ᒐ = default; try {
+    ref var t = ref Ꮡt.DerefOrNull();
 
-        if (Ꮡt == nil) {
-            throw panic("nil TLS");
+    if (Ꮡt == nil) {
+        throw panic("nil TLS");
+    }
+
+    if (memgrind) {
+        if (atomic.SwapInt32(Ꮡt.ᏑreentryGuard, 1) != 0) {
+            throw panic(todo("concurrent use of TLS instance %p", Ꮡt.OrTypedNil()));
         }
 
-        if (memgrind) {
-            if (atomic.SwapInt32(Ꮡt.ᏑreentryGuard, 1) != 0) {
+        defer([GoFunc("(*TLS).setErrno.func1")] () => {
+            if (atomic.SwapInt32(Ꮡt.ᏑreentryGuard, 0) != 1) {
                 throw panic(todo("concurrent use of TLS instance %p", Ꮡt.OrTypedNil()));
             }
-
-            defer(() => {
-                if (atomic.SwapInt32(Ꮡt.ᏑreentryGuard, 0) != 1) {
-                    throw panic(todo("concurrent use of TLS instance %p", Ꮡt.OrTypedNil()));
-                }
-            }, ref ᒐ);
-        }
-again:
-        switch (err.type()) {
-        case nint x: {
-            (@unsafe.Pointer.To<int32>((@unsafe.Pointer)t.errnop)).Value = (int32)x;
-            break;
-        }
-        case int32 x: {
-            (@unsafe.Pointer.To<int32>((@unsafe.Pointer)t.errnop)).Value = x;
-            break;
-        }
-        case ж<osꓸPathError> x: {
-            err = x.Err;
-            goto again;
-            break;
-        }
-        case syscallErrno x: {
-            (@unsafe.Pointer.To<int32>((@unsafe.Pointer)t.errnop)).Value = (int32)x;
-            break;
-        }
-        case ж<os.SyscallError> x: {
-            err = x.Err;
-            goto again;
-            break;
-        }
-        default: {
-            var x = err;
-            throw panic(todo("%T", x));
-            break;
-        }}
-        break_again:;
+        }, ref ᒐ);
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-}
+again:
+    switch (err.type()) {
+    case nint x: {
+        (@unsafe.Pointer.To<int32>((@unsafe.Pointer)t.errnop)).Value = (int32)x;
+        break;
+    }
+    case int32 x: {
+        (@unsafe.Pointer.To<int32>((@unsafe.Pointer)t.errnop)).Value = x;
+        break;
+    }
+    case ж<osꓸPathError> x: {
+        err = x.Err;
+        goto again;
+        break;
+    }
+    case syscallErrno x: {
+        (@unsafe.Pointer.To<int32>((@unsafe.Pointer)t.errnop)).Value = (int32)x;
+        break;
+    }
+    case ж<os.SyscallError> x: {
+        err = x.Err;
+        goto again;
+        break;
+    }
+    default: {
+        var x = err;
+        throw panic(todo("%T", x));
+        break;
+    }}
+    break_again:;
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } }
 
-public static void Close(this ж<TLS> Ꮡt) {
+internal static void Close⁔(/*this*/ ж<TLS> Ꮡt) {
     ref var t = ref Ꮡt.DerefOrNull();
 
     foreach (var (_, p) in range(t.allocas)) {
@@ -266,11 +244,11 @@ public static void Close(this ж<TLS> Ꮡt) {
     if (t.stack.page != 0) {
         (@unsafe.Pointer.To<stackHeader>((@unsafe.Pointer)t.stack.page)).Value = t.stack;
         var p = t.stack.page;
-        for (var q = t.stack.prev; q != 0; q = (@unsafe.Pointer.To<stackHeader>((@unsafe.Pointer)q)).Value.prev) {
+        for (var q = t.stack.prev; q != 0; q = (@unsafe.Pointer.To<stackHeader>((@unsafe.Pointer)q)).prev) {
             p = q;
         }
         while (p != 0) {
-            var next = (@unsafe.Pointer.To<stackHeader>((@unsafe.Pointer)p)).Value.next;
+            var next = (@unsafe.Pointer.To<stackHeader>((@unsafe.Pointer)p)).next;
             if (memgrind) {
                 if (atomic.AddInt32(Ꮡt.ᏑstackHeaderBalance, -1) < 0) {
                     throw panic(todo("negative stack header balance"));
@@ -291,165 +269,147 @@ public static void Close(this ж<TLS> Ꮡt) {
     t = new TLS();
 }
 
-public static uintptr /*r*/ Alloc(this ж<TLS> Ꮡt, nint n) {
-    uintptr r = default;
-    GoFrame ᒐ = default;
-    try {
-        ref var t = ref Ꮡt.DerefOrNull();
+internal static uintptr /*r*/ Alloc⁔(/*this*/ ж<TLS> Ꮡt, nint n) { uintptr r = default; GoFrame ᒐ = default; try {
+    ref var t = ref Ꮡt.DerefOrNull();
 
-        t.sp++;
-        if (memgrind) {
-            if (atomic.SwapInt32(Ꮡt.ᏑreentryGuard, 1) != 0) {
+    t.sp++;
+    if (memgrind) {
+        if (atomic.SwapInt32(Ꮡt.ᏑreentryGuard, 1) != 0) {
+            throw panic(todo("concurrent use of TLS instance %p", Ꮡt.OrTypedNil()));
+        }
+
+        defer([GoFunc("(*TLS).Alloc.func1")] () => {
+            if (atomic.SwapInt32(Ꮡt.ᏑreentryGuard, 0) != 1) {
                 throw panic(todo("concurrent use of TLS instance %p", Ꮡt.OrTypedNil()));
             }
-
-            defer(() => {
-                if (atomic.SwapInt32(Ꮡt.ᏑreentryGuard, 0) != 1) {
-                    throw panic(todo("concurrent use of TLS instance %p", Ꮡt.OrTypedNil()));
-                }
-            }, ref ᒐ);
-        }
-        n += 15;
-        n &= ~(nint)(15);
-        if (t.stack.free >= n) {
+        }, ref ᒐ);
+    }
+    n += 15;
+    n &= ~(nint)(15);
+    if (t.stack.free >= n) {
+        r = t.stack.sp;
+        t.stack.free -= n;
+        t.stack.sp += (uintptr)n;
+        goto ᒐdone;
+    }
+    var nstack = t.stack.next; if (nstack != 0) {
+        if ((@unsafe.Pointer.To<stackHeader>((@unsafe.Pointer)nstack)).free >= n) {
+            (@unsafe.Pointer.To<stackHeader>((@unsafe.Pointer)t.stack.page)).Value = t.stack;
+            t.stack = ~@unsafe.Pointer.To<stackHeader>((@unsafe.Pointer)nstack);
             r = t.stack.sp;
             t.stack.free -= n;
             t.stack.sp += (uintptr)n;
             goto ᒐdone;
         }
-        var nstack = t.stack.next; if (nstack != 0) {
-            if ((@unsafe.Pointer.To<stackHeader>((@unsafe.Pointer)nstack)).Value.free >= n) {
-                (@unsafe.Pointer.To<stackHeader>((@unsafe.Pointer)t.stack.page)).Value = t.stack;
-                t.stack = ~@unsafe.Pointer.To<stackHeader>((@unsafe.Pointer)nstack);
-                r = t.stack.sp;
-                t.stack.free -= n;
-                t.stack.sp += (uintptr)n;
-                goto ᒐdone;
-            }
-            var nstackΔ1 = ~@unsafe.Pointer.To<stackHeader>((@unsafe.Pointer)t.stack.next);
-            for (; ; nstackΔ1 = ~@unsafe.Pointer.To<stackHeader>((@unsafe.Pointer)nstackΔ1.next)) {
-                if (memgrind) {
-                    if (atomic.AddInt32(Ꮡt.ᏑstackHeaderBalance, -1) < 0) {
-                        throw panic(todo("negative stack header balance"));
-                    }
-                }
-                Xfree(Ꮡt, nstackΔ1.page);
-                if (nstackΔ1.next == 0) {
-                    break;
+        var nstackΔ1 = ~@unsafe.Pointer.To<stackHeader>((@unsafe.Pointer)t.stack.next);
+        for (; ; nstackΔ1 = ~@unsafe.Pointer.To<stackHeader>((@unsafe.Pointer)nstackΔ1.next)) {
+            if (memgrind) {
+                if (atomic.AddInt32(Ꮡt.ᏑstackHeaderBalance, -1) < 0) {
+                    throw panic(todo("negative stack header balance"));
                 }
             }
-            t.stack.next = 0;
+            Xfree(Ꮡt, nstackΔ1.page);
+            if (nstackΔ1.next == 0) {
+                break;
+            }
         }
-
-        if (t.stack.page != 0) {
-            (@unsafe.Pointer.To<stackHeader>((@unsafe.Pointer)t.stack.page)).Value = t.stack;
-        }
-
-        nint rq = n + (nint)stackHeaderSize;
-        if (rq % (nint)stackSegmentSize != 0) {
-            rq -= rq % (nint)stackSegmentSize;
-            rq += (nint)stackSegmentSize;
-        }
-        t.stack.free = rq - (nint)stackHeaderSize;
-        t.stack.prev = t.stack.page;
-
-        rq += 15;
-        rq &= ~(nint)(15);
-        t.stack.page = Xmalloc(Ꮡt, (typesꓸSize_t)rq);
-        if (t.stack.page == 0) {
-            throw panic("OOM");
-        }
-
-        if (memgrind) {
-            atomic.AddInt32(Ꮡt.ᏑstackHeaderBalance, 1);
-        }
-        t.stack.sp = t.stack.page + stackHeaderSize;
-
-        r = t.stack.sp;
-        t.stack.free -= n;
-        t.stack.sp += (uintptr)n;
-        if (t.stack.prev != 0) {
-            (@unsafe.Pointer.To<stackHeader>((@unsafe.Pointer)t.stack.prev)).Value.next = t.stack.page;
-        }
+        t.stack.next = 0;
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-    ᒐdone: return r;
-}
 
-} partial class libc_package {
+    if (t.stack.page != 0) {
+        (@unsafe.Pointer.To<stackHeader>((@unsafe.Pointer)t.stack.page)).Value = t.stack;
+    }
+
+    nint rq = n + (nint)stackHeaderSize;
+    if (rq % (nint)stackSegmentSize != 0) {
+        rq -= rq % (nint)stackSegmentSize;
+        rq += (nint)stackSegmentSize;
+    }
+    t.stack.free = rq - (nint)stackHeaderSize;
+    t.stack.prev = t.stack.page;
+
+    rq += 15;
+    rq &= ~(nint)(15);
+    t.stack.page = Xmalloc(Ꮡt, (typesꓸSize_t)rq);
+    if (t.stack.page == 0) {
+        throw panic("OOM");
+    }
+
+    if (memgrind) {
+        atomic.AddInt32(Ꮡt.ᏑstackHeaderBalance, 1);
+    }
+    t.stack.sp = t.stack.page + stackHeaderSize;
+
+    r = t.stack.sp;
+    t.stack.free -= n;
+    t.stack.sp += (uintptr)n;
+    if (t.stack.prev != 0) {
+        (@unsafe.Pointer.To<stackHeader>((@unsafe.Pointer)t.stack.prev)).next = t.stack.page;
+    }
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } ᒐdone: return r; }
 
 internal static UntypedInt stackFrameKeepalive => 2;
 
-} partial class libcᴛTLS {
+internal static void Free⁔(/*this*/ ж<TLS> Ꮡt, nint n) { GoFrame ᒐ = default; try {
+    ref var t = ref Ꮡt.DerefOrNull();
 
-public static void Free(this ж<TLS> Ꮡt, nint n) {
-    GoFrame ᒐ = default;
-    try {
-        ref var t = ref Ꮡt.DerefOrNull();
+    t.sp--;
+    if (memgrind) {
+        if (atomic.SwapInt32(Ꮡt.ᏑreentryGuard, 1) != 0) {
+            throw panic(todo("concurrent use of TLS instance %p", Ꮡt.OrTypedNil()));
+        }
 
-        t.sp--;
-        if (memgrind) {
-            if (atomic.SwapInt32(Ꮡt.ᏑreentryGuard, 1) != 0) {
+        defer([GoFunc("(*TLS).Free.func1")] () => {
+            if (atomic.SwapInt32(Ꮡt.ᏑreentryGuard, 0) != 1) {
                 throw panic(todo("concurrent use of TLS instance %p", Ꮡt.OrTypedNil()));
             }
-
-            defer(() => {
-                if (atomic.SwapInt32(Ꮡt.ᏑreentryGuard, 0) != 1) {
-                    throw panic(todo("concurrent use of TLS instance %p", Ꮡt.OrTypedNil()));
-                }
-            }, ref ᒐ);
-        }
-        n += 15;
-        n &= ~(nint)(15);
-        t.stack.free += n;
-        t.stack.sp -= (uintptr)n;
-        if (t.stack.sp != t.stack.page + stackHeaderSize) {
-            return;
-        }
-
-        var nstack = t.stack;
-
-        if (t.stack.prev == 0) {
-            for (; ; nstack = ~@unsafe.Pointer.To<stackHeader>((@unsafe.Pointer)nstack.next)) {
-                if (memgrind) {
-                    if (atomic.AddInt32(Ꮡt.ᏑstackHeaderBalance, -1) < 0) {
-                        throw panic(todo("negative stack header balance"));
-                    }
-                }
-                Xfree(Ꮡt, nstack.page);
-                if (nstack.next == 0) {
-                    break;
-                }
-            }
-            t.stack = new stackHeader();
-            return;
-        }
-
-        for (nint i = 0; i < stackFrameKeepalive; i++) {
-            if (nstack.next == 0) {
-                (@unsafe.Pointer.To<stackHeader>((@unsafe.Pointer)t.stack.page)).Value = t.stack;
-                t.stack = ~@unsafe.Pointer.To<stackHeader>((@unsafe.Pointer)t.stack.prev);
-                return;
-            }
-            nstack = ~@unsafe.Pointer.To<stackHeader>((@unsafe.Pointer)nstack.next);
-        }
-
-        if (memgrind) {
-            if (atomic.AddInt32(Ꮡt.ᏑstackHeaderBalance, -1) < 0) {
-                throw panic(todo("negative stack header balance"));
-            }
-        }
-        Xfree(Ꮡt, nstack.page);
-        (@unsafe.Pointer.To<stackHeader>((@unsafe.Pointer)nstack.prev)).Value.next = 0;
-        (@unsafe.Pointer.To<stackHeader>((@unsafe.Pointer)t.stack.page)).Value = t.stack;
-        t.stack = ~@unsafe.Pointer.To<stackHeader>((@unsafe.Pointer)t.stack.prev);
+        }, ref ᒐ);
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-}
+    n += 15;
+    n &= ~(nint)(15);
+    t.stack.free += n;
+    t.stack.sp -= (uintptr)n;
+    if (t.stack.sp != t.stack.page + stackHeaderSize) {
+        return;
+    }
 
-} partial class libc_package {
+    var nstack = t.stack;
+
+    if (t.stack.prev == 0) {
+        for (; ; nstack = ~@unsafe.Pointer.To<stackHeader>((@unsafe.Pointer)nstack.next)) {
+            if (memgrind) {
+                if (atomic.AddInt32(Ꮡt.ᏑstackHeaderBalance, -1) < 0) {
+                    throw panic(todo("negative stack header balance"));
+                }
+            }
+            Xfree(Ꮡt, nstack.page);
+            if (nstack.next == 0) {
+                break;
+            }
+        }
+        t.stack = new stackHeader();
+        return;
+    }
+
+    for (nint i = 0; i < stackFrameKeepalive; i++) {
+        if (nstack.next == 0) {
+            (@unsafe.Pointer.To<stackHeader>((@unsafe.Pointer)t.stack.page)).Value = t.stack;
+            t.stack = ~@unsafe.Pointer.To<stackHeader>((@unsafe.Pointer)t.stack.prev);
+            return;
+        }
+        nstack = ~@unsafe.Pointer.To<stackHeader>((@unsafe.Pointer)nstack.next);
+    }
+
+    if (memgrind) {
+        if (atomic.AddInt32(Ꮡt.ᏑstackHeaderBalance, -1) < 0) {
+            throw panic(todo("negative stack header balance"));
+        }
+    }
+    Xfree(Ꮡt, nstack.page);
+    (@unsafe.Pointer.To<stackHeader>((@unsafe.Pointer)nstack.prev)).next = 0;
+    (@unsafe.Pointer.To<stackHeader>((@unsafe.Pointer)t.stack.page)).Value = t.stack;
+    t.stack = ~@unsafe.Pointer.To<stackHeader>((@unsafe.Pointer)t.stack.prev);
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } }
 
 partial struct stackHeader {
     internal nint free;
@@ -544,7 +504,7 @@ public static partial uintptr /*va_list*/ NewVaListN(nint n) {
 }
 
 public static partial uintptr /*va_list*/ NewVaList(params ꓸꓸꓸany argsʗp) {
-    var args = argsʗp.sslice();
+    var args = argsʗp.slice();
 
     return VaList(NewVaListN(len(args)), args.ꓸꓸꓸ);
 }
@@ -804,122 +764,114 @@ break_out:;
     }
 }
 
-internal static (float64 n, int32 errno) strToFloatt64(ref TLS t, uintptr s, nint bits) {
-    float64 n = default;
-    int32 errno = default;
-    GoFrame ᒐ = default;
-    try {
-        ref var b = ref heap<slice<byte>>(out var Ꮡb);
-        bool neg = default;
+internal static (float64 n, int32 errno) strToFloatt64(ref TLS t, uintptr s, nint bits) { float64 n = default; int32 errno = default; GoFrame ᒐ = default; try {
+    ref var b = ref heap<slice<byte>>(out var Ꮡb);
+    bool neg = default;
 
-        defer(() => {
-            error err = default;
-            (n, err) = strconv.ParseFloat((@string)Ꮡb.ValueSlot, bits); if (err != nil) {
-                throw panic(todo(""));
-            }
+    defer([GoFunc("strToFloatt64.func1")] () => {
+        error err = default;
+        (n, err) = strconv.ParseFloat((@string)Ꮡb.ValueSlot, bits); if (err != nil) {
+            throw panic(todo(""));
+        }
 
-            if (neg) {
-                n = -n;
-            }
-        }, ref ᒐ);
+        if (neg) {
+            n = -n;
+        }
+    }, ref ᒐ);
 
-        byte c = default;
+    byte c = default;
 @out:
-        for (;;) {
-            c = ~@unsafe.Pointer.To<byte>((@unsafe.Pointer)s);
-            switch (c) {
-            case (byte)' ' or (byte)'\t' or (byte)'\n' or (byte)'\r' or (byte)'\v' or (byte)'\f': {
-                s++;
-                break;
-            }
-            case (byte)'+': {
-                s++;
-                goto break_out;
-                break;
-            }
-            case (byte)'-': {
-                s++;
-                neg = true;
-                goto break_out;
-                break;
-            }
-            default: {
-                goto break_out;
-                break;
-            }}
+    for (;;) {
+        c = ~@unsafe.Pointer.To<byte>((@unsafe.Pointer)s);
+        switch (c) {
+        case (byte)' ' or (byte)'\t' or (byte)'\n' or (byte)'\r' or (byte)'\v' or (byte)'\f': {
+            s++;
+            break;
+        }
+        case (byte)'+': {
+            s++;
+            goto break_out;
+            break;
+        }
+        case (byte)'-': {
+            s++;
+            neg = true;
+            goto break_out;
+            break;
+        }
+        default: {
+            goto break_out;
+            break;
+        }}
 
 continue_out:;
-        }
-break_out:;
-        for (;;) {
-            c = ~@unsafe.Pointer.To<byte>((@unsafe.Pointer)s);
-            switch (ᐧ) {
-            case {} when c >= (byte)'0' && c <= (byte)'9': {
-                b = append(b, c);
-                break;
-            }
-            case {} when c is (byte)'.': {
-                b = append(b, c);
-                s++;
-                for (;;) {
-                    c = ~@unsafe.Pointer.To<byte>((@unsafe.Pointer)s);
-                    switch (ᐧ) {
-                    case {} when c >= (byte)'0' && c <= (byte)'9': {
-                        b = append(b, c);
-                        break;
-                    }
-                    case {} when c == (byte)'e' || c == (byte)'E': {
-                        b = append(b, c);
-                        s++;
-                        for (;;) {
-                            c = ~@unsafe.Pointer.To<byte>((@unsafe.Pointer)s);
-                            switch (ᐧ) {
-                            case {} when c == (byte)'+' || c == (byte)'-': {
-                                b = append(b, c);
-                                s++;
-                                for (;;) {
-                                    c = ~@unsafe.Pointer.To<byte>((@unsafe.Pointer)s);
-                                    switch (ᐧ) {
-                                    case {} when c >= (byte)'0' && c <= (byte)'9': {
-                                        b = append(b, c);
-                                        break;
-                                    }
-                                    default: {
-                                        goto ᒐdone;
-                                    }}
-
-                                    s++;
-                                }
-                                break;
-                            }
-                            default: {
-                                throw panic(todo("%q %q", b, (@string)c));
-                                break;
-                            }}
-
-                        }
-                        break;
-                    }
-                    default: {
-                        goto ᒐdone;
-                    }}
-
-                    s++;
-                }
-                break;
-            }
-            default: {
-                throw panic(todo("%q %q", b, (@string)c));
-                break;
-            }}
-
-            s++;
-        }
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-    ᒐdone: return (n, errno);
-}
+break_out:;
+    for (;;) {
+        c = ~@unsafe.Pointer.To<byte>((@unsafe.Pointer)s);
+        switch (ᐧ) {
+        case {} when c >= (byte)'0' && c <= (byte)'9': {
+            b = append(b, c);
+            break;
+        }
+        case {} when c is (byte)'.': {
+            b = append(b, c);
+            s++;
+            for (;;) {
+                c = ~@unsafe.Pointer.To<byte>((@unsafe.Pointer)s);
+                switch (ᐧ) {
+                case {} when c >= (byte)'0' && c <= (byte)'9': {
+                    b = append(b, c);
+                    break;
+                }
+                case {} when c == (byte)'e' || c == (byte)'E': {
+                    b = append(b, c);
+                    s++;
+                    for (;;) {
+                        c = ~@unsafe.Pointer.To<byte>((@unsafe.Pointer)s);
+                        switch (ᐧ) {
+                        case {} when c == (byte)'+' || c == (byte)'-': {
+                            b = append(b, c);
+                            s++;
+                            for (;;) {
+                                c = ~@unsafe.Pointer.To<byte>((@unsafe.Pointer)s);
+                                switch (ᐧ) {
+                                case {} when c >= (byte)'0' && c <= (byte)'9': {
+                                    b = append(b, c);
+                                    break;
+                                }
+                                default: {
+                                    goto ᒐdone;
+                                }}
+
+                                s++;
+                            }
+                            break;
+                        }
+                        default: {
+                            throw panic(todo("%q %q", b, (@string)c));
+                            break;
+                        }}
+
+                    }
+                    break;
+                }
+                default: {
+                    goto ᒐdone;
+                }}
+
+                s++;
+            }
+            break;
+        }
+        default: {
+            throw panic(todo("%q %q", b, (@string)c));
+            break;
+        }}
+
+        s++;
+    }
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } ᒐdone: return (n, errno); }
 
 internal static (@string name, nint off, bool ok) parseZone(@string s) {
     nint off = default;

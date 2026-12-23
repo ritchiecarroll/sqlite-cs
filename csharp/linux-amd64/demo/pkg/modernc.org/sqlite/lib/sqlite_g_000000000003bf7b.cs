@@ -9,16 +9,9 @@ partial class sqlite3_package {
 internal static int32 /*r*/ _rtreeStepToLeaf(ж<libc.TLS> tls, uintptr pCur) {
     int32 eInt = default;
     ref var eWithin = ref heap(new int32(), out var ᏑeWithin);
-    int32 ii = default;
-    int32 nCell = default;
-    int32 nConstraint = default;
+    int32 ii = default, nCell = default, nConstraint = default;
     ref var rc = ref heap(new int32(), out var Ꮡrc);
-    uintptr p = default;
-    uintptr pCellData = default;
-    uintptr pConstraint = default;
-    uintptr pNode = default;
-    uintptr pRtree = default;
-    uintptr v1 = default;
+    uintptr p = default, pCellData = default, pConstraint = default, pNode = default, pRtree = default, v1 = default;
     ref var rScore = ref heap(new Tsqlite3_rtree_dbl(), out var ᏑrScore);
     TRtreeSearchPoint x = default;
     _ = eInt;
@@ -53,7 +46,10 @@ internal static int32 /*r*/ _rtreeStepToLeaf(ж<libc.TLS> tls, uintptr pCur) {
         if (nCell > (int32)RTREE_MAXCELLS) {
             return libc.Int32FromInt32(SQLITE_CORRUPT) | libc.Int32FromInt32(1).Lsh((int64)(libc.Int32FromInt32(8)));
         }
-        pCellData = (@unsafe.Pointer.To<TRtreeNode>((@unsafe.Pointer)pNode)).Value.FzData + (uintptr)(libc.Int32FromInt32(4) + libc.Int32FromUint8((@unsafe.Pointer.To<TRtree>((@unsafe.Pointer)pRtree)).Value.FnBytesPerCell) * libc.Int32FromUint8((@unsafe.Pointer.To<TRtreeSearchPoint>((@unsafe.Pointer)p)).Value.FiCell));
+        var evalᴛ1 = libc.Int32FromInt32(4);
+        var evalᴛ2 = libc.Int32FromUint8((@unsafe.Pointer.To<TRtree>((@unsafe.Pointer)pRtree)).Value.FnBytesPerCell);
+        var evalᴛ3 = libc.Int32FromUint8((@unsafe.Pointer.To<TRtreeSearchPoint>((@unsafe.Pointer)p)).Value.FiCell);
+        pCellData = (@unsafe.Pointer.To<TRtreeNode>((@unsafe.Pointer)pNode)).Value.FzData + (uintptr)(evalᴛ1 + evalᴛ2 * evalᴛ3);
         while (libc.Int32FromUint8((@unsafe.Pointer.To<TRtreeSearchPoint>((@unsafe.Pointer)p)).Value.FiCell) < nCell) {
             rScore = (float64)(-libc.Int32FromInt32(1));
             eWithin = (int32)FULLY_WITHIN;

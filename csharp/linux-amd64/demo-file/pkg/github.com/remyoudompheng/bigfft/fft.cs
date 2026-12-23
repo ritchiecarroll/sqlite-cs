@@ -3,7 +3,6 @@ namespace go.github.com.remyoudompheng;
 using big = math.big_package;
 using @unsafe = unsafe_package;
 using math;
-using static bigfft_package;
 
 partial class bigfft_package {
 
@@ -11,15 +10,11 @@ internal const nint _W = /* int(unsafe.Sizeof(big.Word(0)) * 8) */ 64;
 
 partial struct nat /*[]global::go.math.big_package.Word*/;
 
-} partial class bigfftᴛnat {
-
-internal static @string String(this nat n) {
+internal static @string String⁔(/*this*/ nat n) {
     var v = @new<big.Int>();
     v.SetBits(n);
     return v.String();
 }
-
-} partial class bigfft_package {
 
 internal static nint fftThreshold = 1800;
 
@@ -39,8 +34,7 @@ internal static ж<big.Int> mulFFT(ж<big.Int> Ꮡx, ж<big.Int> Ꮡy) {
     ref var x = ref Ꮡx.DerefOrNull();
     ref var y = ref Ꮡy.DerefOrNull();
 
-    nat xb = x.Bits();
-    nat yb = y.Bits();
+    nat xb = x.Bits(), yb = y.Bits();
     var zb = fftmul(xb, yb);
     var z = @new<big.Int>();
     z.SetBits(zb);
@@ -58,11 +52,11 @@ internal static nat fftmul(nat x, nat y) {
     return rp.Int();
 }
 
-[GoLazy] partial class lazyᴛfftSizeThreshold { internal static array<int64> fftSizeThreshold = new int64[]{0, 0, 0,
+[GoLazy] partial class lazyᴛfftSizeThreshold { internal static array<int64> fftSizeThreshold = array<int64>([0, 0, 0,
     (int64)4 << 10, (int64)8 << 10, (int64)16 << 10,
     (int64)32 << 10, (int64)64 << 10, (int64)1 << 18, (int64)1 << 20, (int64)3 << 20,
     (int64)8 << 20, (int64)30 << 20, (int64)100 << 20, (int64)300 << 20, (int64)600 << 20
-}.array(); }
+]); }
 
 internal static (nuint k, nint m) fftSize(nat x, nat y) {
     nuint k = default;
@@ -113,9 +107,7 @@ internal static poly polyFromNat(nat x, nuint k, nint m) {
     return p;
 }
 
-} partial class bigfftᴛpoly {
-
-internal static nat Int(this ref poly p) {
+internal static nat Int⁔(/*this*/ ref poly p) {
     nint length = len(p.a) * p.m + 1;
     nint na = len(p.a); if (na > 0) {
         length += len(p.a[na - 1]);
@@ -137,8 +129,6 @@ internal static nat Int(this ref poly p) {
     return n;
 }
 
-} partial class bigfft_package {
-
 internal static nat trim(nat n) {
     foreach (var i in range(len(n))) {
         if (n[len(n) - 1 - i] != 0) {
@@ -148,9 +138,7 @@ internal static nat trim(nat n) {
     return default;
 }
 
-} partial class bigfftᴛpoly {
-
-internal static poly Mul(this ref poly p, ж<poly> Ꮡq) {
+internal static poly Mul⁔(/*this*/ ref poly p, ж<poly> Ꮡq) {
     ref var q = ref Ꮡq.DerefOrNull();
 
     nint n = valueSize(p.k, p.m, 2);
@@ -164,17 +152,13 @@ internal static poly Mul(this ref poly p, ж<poly> Ꮡq) {
     return r;
 }
 
-} partial class bigfft_package {
-
 partial struct polValues {
     internal nuint k;
     internal nint n;
     internal slice<fermat> values;
 }
 
-} partial class bigfftᴛpoly {
-
-internal static polValues Transform(this ref poly p, nint n) {
+internal static polValues Transform⁔(/*this*/ ref poly p, nint n) {
     nuint k = p.k;
     var inputbits = new slice<big.Word>((n + 1).Lsh(k));
     var input = new slice<fermat>(((nint)1).Lsh(k));
@@ -191,9 +175,7 @@ internal static polValues Transform(this ref poly p, nint n) {
     return new polValues(k, n, values);
 }
 
-} partial class bigfftᴛpolValues {
-
-internal static poly InvTransform(this ref polValues v) {
+internal static poly InvTransform⁔(/*this*/ ref polValues v) {
     nuint k = v.k;
     nint n = v.n;
 
@@ -213,9 +195,7 @@ internal static poly InvTransform(this ref polValues v) {
     return new poly(k: k, m: 0, a: a);
 }
 
-} partial class bigfftᴛpoly {
-
-internal static polValues NTransform(this ref poly p, nint n) {
+internal static polValues NTransform⁔(/*this*/ ref poly p, nint n) {
     nuint k = p.k;
     if (len(p.a) >= ((nint)1).Lsh(k)) {
         throw panic("Transform: len(p.a) >= 1<<k");
@@ -244,9 +224,7 @@ internal static polValues NTransform(this ref poly p, nint n) {
     return new polValues(k, n, values);
 }
 
-} partial class bigfftᴛpolValues {
-
-internal static poly InvNTransform(this ref polValues v) {
+internal static poly InvNTransform⁔(/*this*/ ref polValues v) {
     nuint k = v.k;
     nint n = v.n;
     nint θshift = (n * _W).Rsh(k);
@@ -268,8 +246,6 @@ internal static poly InvNTransform(this ref polValues v) {
     return new poly(k: k, m: 0, a: a);
 }
 
-} partial class bigfft_package {
-
 internal static void fourier(slice<fermat> dst, slice<fermat> src, bool backward, nint n, nuint k) {
     ref var rec = ref heap<Action<slice<fermat>, slice<fermat>, nuint>>(out var Ꮡrec);
     var tmp = new fermat(n + 1);
@@ -277,7 +253,7 @@ internal static void fourier(slice<fermat> dst, slice<fermat> src, bool backward
 
     var tmpʗ1 = tmp;
     var tmp2ʗ1 = tmp2;
-    rec = (slice<fermat> dstΔ1, slice<fermat> srcΔ1, nuint size) => {
+    rec = [GoFunc("fourier.func1")] (slice<fermat> dstΔ1, slice<fermat> srcΔ1, nuint size) => {
         nuint idxShift = k - size;
         nint ω2shift = (4 * n * _W).Rsh(size);
         if (backward) {
@@ -312,9 +288,7 @@ internal static void fourier(slice<fermat> dst, slice<fermat> src, bool backward
     rec(dst, src, k);
 }
 
-} partial class bigfftᴛpolValues {
-
-internal static polValues /*r*/ Mul(this ref polValues p, ж<polValues> Ꮡq) {
+internal static polValues /*r*/ Mul⁔(/*this*/ ref polValues p, ж<polValues> Ꮡq) {
     polValues r = default;
     ref var q = ref Ꮡq.DerefOrNull();
 
@@ -331,4 +305,4 @@ internal static polValues /*r*/ Mul(this ref polValues p, ж<polValues> Ꮡq) {
     return r;
 }
 
-} // end bigfftᴛpolValues
+} // end bigfft_package

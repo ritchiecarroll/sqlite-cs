@@ -12,13 +12,10 @@ using syscall = syscall_package;
 using time = time_package;
 using utf16 = unicode.utf16_package;
 using @unsafe = unsafe_package;
-using FieldOffsetAttribute = global::System.Runtime.InteropServices.FieldOffsetAttribute;
-using LayoutKind = global::System.Runtime.InteropServices.LayoutKind;
-using StructLayoutAttribute = global::System.Runtime.InteropServices.StructLayoutAttribute;
+using System.Runtime.InteropServices;
 using go.arrays;
 using go.golib;
 using unicode;
-using static windows_package;
 
 partial class windows_package {
 
@@ -432,59 +429,45 @@ public static error /*err*/ Pipe(slice<Handle> p) {
     return default;
 }
 
-public static error /*err*/ Utimes(@string path, slice<Timeval> tv) {
-    error err = default;
-    GoFrame ᒐ = default;
-    try {
-        if (len(tv) != 2) {
-            err = syscall.EINVAL; goto ᒐdone;
-        }
-        var (pathp, e) = UTF16PtrFromString(path);
-        if (e != nil) {
-            err = e; goto ᒐdone;
-        }
-        (var h, e) = CreateFile(pathp,
-            FILE_WRITE_ATTRIBUTES, FILE_SHARE_WRITE, nil,
-            OPEN_EXISTING, FILE_FLAG_BACKUP_SEMANTICS, 0);
-        if (e != nil) {
-            err = e; goto ᒐdone;
-        }
-        defer(CloseHandle, h, ref ᒐ);
-        ref var a = ref heap<Filetime>(NsecToFiletime(tv[0].Nanoseconds()), out var Ꮡa);
-        ref var w = ref heap<Filetime>(NsecToFiletime(tv[1].Nanoseconds()), out var Ꮡw);
-        err = SetFileTime(h, nil, Ꮡa, Ꮡw);
+public static error /*err*/ Utimes(@string path, slice<Timeval> tv) { error err = default; GoFrame ᒐ = default; try {
+    if (len(tv) != 2) {
+        err = syscall.EINVAL; goto ᒐdone;
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-    ᒐdone: return err;
-}
+    var (pathp, e) = UTF16PtrFromString(path);
+    if (e != nil) {
+        err = e; goto ᒐdone;
+    }
+    (var h, e) = CreateFile(pathp,
+        FILE_WRITE_ATTRIBUTES, FILE_SHARE_WRITE, nil,
+        OPEN_EXISTING, FILE_FLAG_BACKUP_SEMANTICS, 0);
+    if (e != nil) {
+        err = e; goto ᒐdone;
+    }
+    defer(CloseHandle, h, ref ᒐ);
+    ref var a = ref heap<Filetime>(NsecToFiletime(tv[0].Nanoseconds()), out var Ꮡa);
+    ref var w = ref heap<Filetime>(NsecToFiletime(tv[1].Nanoseconds()), out var Ꮡw);
+    err = SetFileTime(h, nil, Ꮡa, Ꮡw);
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } ᒐdone: return err; }
 
-public static error /*err*/ UtimesNano(@string path, slice<Timespec> ts) {
-    error err = default;
-    GoFrame ᒐ = default;
-    try {
-        if (len(ts) != 2) {
-            err = syscall.EINVAL; goto ᒐdone;
-        }
-        var (pathp, e) = UTF16PtrFromString(path);
-        if (e != nil) {
-            err = e; goto ᒐdone;
-        }
-        (var h, e) = CreateFile(pathp,
-            FILE_WRITE_ATTRIBUTES, FILE_SHARE_WRITE, nil,
-            OPEN_EXISTING, FILE_FLAG_BACKUP_SEMANTICS, 0);
-        if (e != nil) {
-            err = e; goto ᒐdone;
-        }
-        defer(CloseHandle, h, ref ᒐ);
-        ref var a = ref heap<Filetime>(NsecToFiletime(TimespecToNsec(ts[0])), out var Ꮡa);
-        ref var w = ref heap<Filetime>(NsecToFiletime(TimespecToNsec(ts[1])), out var Ꮡw);
-        err = SetFileTime(h, nil, Ꮡa, Ꮡw);
+public static error /*err*/ UtimesNano(@string path, slice<Timespec> ts) { error err = default; GoFrame ᒐ = default; try {
+    if (len(ts) != 2) {
+        err = syscall.EINVAL; goto ᒐdone;
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-    ᒐdone: return err;
-}
+    var (pathp, e) = UTF16PtrFromString(path);
+    if (e != nil) {
+        err = e; goto ᒐdone;
+    }
+    (var h, e) = CreateFile(pathp,
+        FILE_WRITE_ATTRIBUTES, FILE_SHARE_WRITE, nil,
+        OPEN_EXISTING, FILE_FLAG_BACKUP_SEMANTICS, 0);
+    if (e != nil) {
+        err = e; goto ᒐdone;
+    }
+    defer(CloseHandle, h, ref ᒐ);
+    ref var a = ref heap<Filetime>(NsecToFiletime(TimespecToNsec(ts[0])), out var Ꮡa);
+    ref var w = ref heap<Filetime>(NsecToFiletime(TimespecToNsec(ts[1])), out var Ꮡw);
+    err = SetFileTime(h, nil, Ꮡa, Ꮡw);
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } ᒐdone: return err; }
 
 public static error /*err*/ Fsync(Handle fd) {
     return FlushFileBuffers(fd);
@@ -573,9 +556,7 @@ partial struct SockaddrInet4 {
     internal RawSockaddrInet4 raw;
 }
 
-} partial class windowsᴛSockaddrInet4 {
-
-internal static (@unsafe.Pointer, int32, error) sockaddr(this ж<SockaddrInet4> Ꮡsa) {
+internal static (@unsafe.Pointer, int32, error) sockaddr⁔(/*this*/ ж<SockaddrInet4> Ꮡsa) {
     ref var sa = ref Ꮡsa.DerefOrNull();
 
     if (sa.Port < 0 || sa.Port > 0xFFFF) {
@@ -589,8 +570,6 @@ internal static (@unsafe.Pointer, int32, error) sockaddr(this ж<SockaddrInet4> 
     return (@unsafe.Pointer.FromPinnedBox(Ꮡsa.Ꮡraw), (int32)/* unsafe.Sizeof(sa.raw) */ (uintptr)16, default);
 }
 
-} partial class windows_package {
-
 partial struct SockaddrInet6 {
     public nint Port;
     public uint32 ZoneId;
@@ -598,9 +577,7 @@ partial struct SockaddrInet6 {
     internal RawSockaddrInet6 raw;
 }
 
-} partial class windowsᴛSockaddrInet6 {
-
-internal static (@unsafe.Pointer, int32, error) sockaddr(this ж<SockaddrInet6> Ꮡsa) {
+internal static (@unsafe.Pointer, int32, error) sockaddr⁔(/*this*/ ж<SockaddrInet6> Ꮡsa) {
     ref var sa = ref Ꮡsa.DerefOrNull();
 
     if (sa.Port < 0 || sa.Port > 0xFFFF) {
@@ -615,8 +592,6 @@ internal static (@unsafe.Pointer, int32, error) sockaddr(this ж<SockaddrInet6> 
     return (@unsafe.Pointer.FromPinnedBox(Ꮡsa.Ꮡraw), (int32)/* unsafe.Sizeof(sa.raw) */ (uintptr)28, default);
 }
 
-} partial class windows_package {
-
 partial struct RawSockaddrUnix {
     public uint16 Family;
     public array<int8> Path = new(UNIX_PATH_MAX);
@@ -627,9 +602,7 @@ partial struct SockaddrUnix {
     internal RawSockaddrUnix raw;
 }
 
-} partial class windowsᴛSockaddrUnix {
-
-internal static (@unsafe.Pointer, int32, error) sockaddr(this ж<SockaddrUnix> Ꮡsa) {
+internal static (@unsafe.Pointer, int32, error) sockaddr⁔(/*this*/ ж<SockaddrUnix> Ꮡsa) {
     ref var sa = ref Ꮡsa.DerefOrNull();
 
     @string name = sa.Name;
@@ -656,8 +629,6 @@ internal static (@unsafe.Pointer, int32, error) sockaddr(this ж<SockaddrUnix> �
     return (@unsafe.Pointer.FromPinnedBox(Ꮡsa.Ꮡraw), sl, default);
 }
 
-} partial class windows_package {
-
 partial struct RawSockaddrBth {
     public array<byte> AddressFamily = new(2);
     public array<byte> BtAddr = new(8);
@@ -672,14 +643,12 @@ partial struct SockaddrBth {
     internal RawSockaddrBth raw;
 }
 
-} partial class windowsᴛSockaddrBth {
-
-internal static (@unsafe.Pointer, int32, error) sockaddr(this ж<SockaddrBth> Ꮡsa) {
+internal static (@unsafe.Pointer, int32, error) sockaddr⁔(/*this*/ ж<SockaddrBth> Ꮡsa) {
     ref var sa = ref Ꮡsa.DerefOrNull();
 
     ref var family = ref heap<nint>(AF_BTH, out var Ꮡfamily);
     sa.raw.AssignFrom(new RawSockaddrBth(
-        AddressFamily: (~@unsafe.Pointer.To<array<byte>>(@unsafe.Pointer.FromPinnedBox(Ꮡfamily))).Clone(),
+        AddressFamily: (~@unsafe.Pointer.ToArray<byte>(@unsafe.Pointer.FromPinnedBox(Ꮡfamily), 2)).Clone(),
         BtAddr: @unsafe.ArrayPointer<byte>.Load(@unsafe.ArrayPointer<byte>.Of(Ꮡsa.ᏑBtAddr, 8)),
         Port: @unsafe.ArrayPointer<byte>.Load(@unsafe.ArrayPointer<byte>.Of(Ꮡsa.ᏑPort, 4)),
         ServiceClassId: @unsafe.ArrayPointer<byte>.Load(@unsafe.ArrayPointer<byte>.Of(Ꮡsa.ᏑServiceClassId, 16))
@@ -687,9 +656,7 @@ internal static (@unsafe.Pointer, int32, error) sockaddr(this ж<SockaddrBth> �
     return (@unsafe.Pointer.FromPinnedBox(Ꮡsa.Ꮡraw), (int32)/* unsafe.Sizeof(sa.raw) */ (uintptr)30, default);
 }
 
-} partial class windowsᴛRawSockaddrAny {
-
-public static (Sockaddr, error) Sockaddr(this ж<RawSockaddrAny> Ꮡrsa) {
+internal static (Sockaddr, error) Sockaddr⁔(/*this*/ ж<RawSockaddrAny> Ꮡrsa) {
     ref var rsa = ref Ꮡrsa.DerefOrNull();
 
     switch (rsa.Addr.Family) {
@@ -728,8 +695,6 @@ public static (Sockaddr, error) Sockaddr(this ж<RawSockaddrAny> Ꮡrsa) {
     return (default, syscall.EAFNOSUPPORT);
 }
 
-} partial class windows_package {
-
 public static (Handle fd, error err) Socket(nint domain, nint typ, nint proto) {
     if (domain == AF_INET6 && SocketDisableIPv6) {
         return (InvalidHandle, syscall.EAFNOSUPPORT);
@@ -742,7 +707,7 @@ public static error /*err*/ SetsockoptInt(Handle fd, nint level, nint opt, nint 
     return Setsockopt(fd, (int32)level, (int32)opt, Ꮡv.Reinterpret<int32, byte>(), (int32)/* unsafe.Sizeof(v) */ (uintptr)4);
 }
 
-public static error /*err*/ Bind(Handle fd, Sockaddr sa) {
+public static partial error /*err*/ Bind(Handle fd, Sockaddr sa) {
     error err = default;
 
     (var ptr, var n, err) = sa.sockaddr();
@@ -752,7 +717,7 @@ public static error /*err*/ Bind(Handle fd, Sockaddr sa) {
     return bind(fd, ptr, n);
 }
 
-public static error /*err*/ Connect(Handle fd, Sockaddr sa) {
+public static partial error /*err*/ Connect(Handle fd, Sockaddr sa) {
     error err = default;
 
     (var ptr, var n, err) = sa.sockaddr();
@@ -762,7 +727,7 @@ public static error /*err*/ Connect(Handle fd, Sockaddr sa) {
     return connect(fd, ptr, n);
 }
 
-public static error /*err*/ GetBestInterfaceEx(Sockaddr sa, ж<uint32> pdwBestIfIndex) {
+public static partial error /*err*/ GetBestInterfaceEx(Sockaddr sa, ж<uint32> pdwBestIfIndex) {
     error err = default;
 
     (var ptr, _, err) = sa.sockaddr();
@@ -804,7 +769,7 @@ public static error /*err*/ Shutdown(Handle fd, nint how) {
     return shutdown(fd, (int32)how);
 }
 
-public static error /*err*/ WSASendto(Handle s, ж<WSABuf> bufs, uint32 bufcnt, ж<uint32> sent, uint32 flags, Sockaddr to, ж<Overlapped> overlapped, ж<byte> croutine) {
+public static partial error /*err*/ WSASendto(Handle s, ж<WSABuf> bufs, uint32 bufcnt, ж<uint32> sent, uint32 flags, Sockaddr to, ж<Overlapped> overlapped, ж<byte> croutine) {
     error err = default;
 
     @unsafe.Pointer rsa = default;
@@ -832,27 +797,22 @@ internal static readonly ж<connectExFuncᴛ1> ᏑconnectExFunc = new StaticBox<
 internal static ref connectExFuncᴛ1 connectExFunc => ref ((StaticBox<connectExFuncᴛ1>)ᏑconnectExFunc).ValueSlot;
 
 public static error LoadConnectEx() {
-    ᏑconnectExFunc.of(connectExFuncᴛ1.Ꮡonce).Do(() => {
-        GoFrame ᒐ = default;
-        try {
-            Handle s = default;
-            (s, connectExFunc.err) = Socket(AF_INET, SOCK_STREAM, IPPROTO_TCP);
-            if (connectExFunc.err != nil) {
-                return;
-            }
-            defer(CloseHandle, s, ref ᒐ);
-            ref var n = ref heap(new uint32(), out var Ꮡn);
-            connectExFunc.err = WSAIoctl(s,
-                SIO_GET_EXTENSION_FUNCTION_POINTER,
-                ᏑWSAID_CONNECTEX.Reinterpret<GUID, byte>(),
-                (uint32)/* unsafe.Sizeof(WSAID_CONNECTEX) */ (uintptr)16,
-                ᏑconnectExFunc.of(connectExFuncᴛ1.Ꮡaddr).Reinterpret<uintptr, byte>(),
-                (uint32)/* unsafe.Sizeof(connectExFunc.addr) */ (uintptr)8,
-                Ꮡn, nil, 0);
+    ᏑconnectExFunc.of(connectExFuncᴛ1.Ꮡonce).Do([GoFunc("LoadConnectEx.func1")] () => { GoFrame ᒐ = default; try {
+        Handle s = default;
+        (s, connectExFunc.err) = Socket(AF_INET, SOCK_STREAM, IPPROTO_TCP);
+        if (connectExFunc.err != nil) {
+            return;
         }
-        catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-        finally { ᒐ.Run(); }
-    });
+        defer(CloseHandle, s, ref ᒐ);
+        ref var n = ref heap(new uint32(), out var Ꮡn);
+        connectExFunc.err = WSAIoctl(s,
+            SIO_GET_EXTENSION_FUNCTION_POINTER,
+            ᏑWSAID_CONNECTEX.Reinterpret<GUID, byte>(),
+            (uint32)/* unsafe.Sizeof(WSAID_CONNECTEX) */ (uintptr)16,
+            ᏑconnectExFunc.of(connectExFuncᴛ1.Ꮡaddr).Reinterpret<uintptr, byte>(),
+            (uint32)/* unsafe.Sizeof(connectExFunc.addr) */ (uintptr)8,
+            Ꮡn, nil, 0);
+    } catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } });
     return connectExFunc.err;
 }
 
@@ -878,7 +838,7 @@ internal static error /*err*/ connectEx(Handle s, @unsafe.Pointer name, int32 na
     return err;
 }
 
-public static error ConnectEx(Handle fd, Sockaddr sa, ж<byte> sendBuf, uint32 sendDataLen, ж<uint32> bytesSent, ж<Overlapped> overlapped) {
+public static partial error ConnectEx(Handle fd, Sockaddr sa, ж<byte> sendBuf, uint32 sendDataLen, ж<uint32> bytesSent, ж<Overlapped> overlapped) {
     var err = LoadConnectEx();
     if (err != nil) {
         return errorspkg.New("failed to find ConnectEx: "u8 + err.Error());
@@ -901,37 +861,32 @@ internal static readonly ж<sendRecvMsgFuncᴛ1> ᏑsendRecvMsgFunc = new Static
 internal static ref sendRecvMsgFuncᴛ1 sendRecvMsgFunc => ref ((StaticBox<sendRecvMsgFuncᴛ1>)ᏑsendRecvMsgFunc).ValueSlot;
 
 internal static error loadWSASendRecvMsg() {
-    ᏑsendRecvMsgFunc.of(sendRecvMsgFuncᴛ1.Ꮡonce).Do(() => {
-        GoFrame ᒐ = default;
-        try {
-            Handle s = default;
-            (s, sendRecvMsgFunc.err) = Socket(AF_INET, SOCK_DGRAM, IPPROTO_UDP);
-            if (sendRecvMsgFunc.err != nil) {
-                return;
-            }
-            defer(CloseHandle, s, ref ᒐ);
-            ref var n = ref heap(new uint32(), out var Ꮡn);
-            sendRecvMsgFunc.err = WSAIoctl(s,
-                SIO_GET_EXTENSION_FUNCTION_POINTER,
-                ᏑWSAID_WSARECVMSG.Reinterpret<GUID, byte>(),
-                (uint32)/* unsafe.Sizeof(WSAID_WSARECVMSG) */ (uintptr)16,
-                ᏑsendRecvMsgFunc.of(sendRecvMsgFuncᴛ1.ᏑrecvAddr).Reinterpret<uintptr, byte>(),
-                (uint32)/* unsafe.Sizeof(sendRecvMsgFunc.recvAddr) */ (uintptr)8,
-                Ꮡn, nil, 0);
-            if (sendRecvMsgFunc.err != nil) {
-                return;
-            }
-            sendRecvMsgFunc.err = WSAIoctl(s,
-                SIO_GET_EXTENSION_FUNCTION_POINTER,
-                ᏑWSAID_WSASENDMSG.Reinterpret<GUID, byte>(),
-                (uint32)/* unsafe.Sizeof(WSAID_WSASENDMSG) */ (uintptr)16,
-                ᏑsendRecvMsgFunc.of(sendRecvMsgFuncᴛ1.ᏑsendAddr).Reinterpret<uintptr, byte>(),
-                (uint32)/* unsafe.Sizeof(sendRecvMsgFunc.sendAddr) */ (uintptr)8,
-                Ꮡn, nil, 0);
+    ᏑsendRecvMsgFunc.of(sendRecvMsgFuncᴛ1.Ꮡonce).Do([GoFunc("loadWSASendRecvMsg.func1")] () => { GoFrame ᒐ = default; try {
+        Handle s = default;
+        (s, sendRecvMsgFunc.err) = Socket(AF_INET, SOCK_DGRAM, IPPROTO_UDP);
+        if (sendRecvMsgFunc.err != nil) {
+            return;
         }
-        catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-        finally { ᒐ.Run(); }
-    });
+        defer(CloseHandle, s, ref ᒐ);
+        ref var n = ref heap(new uint32(), out var Ꮡn);
+        sendRecvMsgFunc.err = WSAIoctl(s,
+            SIO_GET_EXTENSION_FUNCTION_POINTER,
+            ᏑWSAID_WSARECVMSG.Reinterpret<GUID, byte>(),
+            (uint32)/* unsafe.Sizeof(WSAID_WSARECVMSG) */ (uintptr)16,
+            ᏑsendRecvMsgFunc.of(sendRecvMsgFuncᴛ1.ᏑrecvAddr).Reinterpret<uintptr, byte>(),
+            (uint32)/* unsafe.Sizeof(sendRecvMsgFunc.recvAddr) */ (uintptr)8,
+            Ꮡn, nil, 0);
+        if (sendRecvMsgFunc.err != nil) {
+            return;
+        }
+        sendRecvMsgFunc.err = WSAIoctl(s,
+            SIO_GET_EXTENSION_FUNCTION_POINTER,
+            ᏑWSAID_WSASENDMSG.Reinterpret<GUID, byte>(),
+            (uint32)/* unsafe.Sizeof(WSAID_WSASENDMSG) */ (uintptr)16,
+            ᏑsendRecvMsgFunc.of(sendRecvMsgFuncᴛ1.ᏑsendAddr).Reinterpret<uintptr, byte>(),
+            (uint32)/* unsafe.Sizeof(sendRecvMsgFunc.sendAddr) */ (uintptr)8,
+            Ꮡn, nil, 0);
+    } catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } });
     return sendRecvMsgFunc.err;
 }
 
@@ -986,27 +941,23 @@ partial struct WaitStatus {
     public uint32 ExitCode;
 }
 
-} partial class windowsᴛWaitStatus {
+internal static bool Exited⁔(/*this*/ WaitStatus w) { return true; }
 
-public static bool Exited(this WaitStatus w) { return true; }
+internal static nint ExitStatus⁔(/*this*/ WaitStatus w) { return (nint)w.ExitCode; }
 
-public static nint ExitStatus(this WaitStatus w) { return (nint)w.ExitCode; }
+internal static Signal Signal⁔(/*this*/ WaitStatus w) { return -1; }
 
-public static Signal Signal(this WaitStatus w) { return -1; }
+internal static bool CoreDump⁔(/*this*/ WaitStatus w) { return false; }
 
-public static bool CoreDump(this WaitStatus w) { return false; }
+internal static bool Stopped⁔(/*this*/ WaitStatus w) { return false; }
 
-public static bool Stopped(this WaitStatus w) { return false; }
+internal static bool Continued⁔(/*this*/ WaitStatus w) { return false; }
 
-public static bool Continued(this WaitStatus w) { return false; }
+internal static Signal StopSignal⁔(/*this*/ WaitStatus w) { return -1; }
 
-public static Signal StopSignal(this WaitStatus w) { return -1; }
+internal static bool Signaled⁔(/*this*/ WaitStatus w) { return false; }
 
-public static bool Signaled(this WaitStatus w) { return false; }
-
-public static nint TrapCause(this WaitStatus w) { return -1; }
-
-} partial class windows_package {
+internal static nint TrapCause⁔(/*this*/ WaitStatus w) { return -1; }
 
 partial struct Timespec {
     public int64 Sec;
@@ -1041,7 +992,7 @@ public static (nint n, Sockaddr from, error err) Recvfrom(Handle fd, slice<byte>
     return (n, from, err);
 }
 
-public static error /*err*/ Sendto(Handle fd, slice<byte> p, nint flags, Sockaddr to) {
+public static partial error /*err*/ Sendto(Handle fd, slice<byte> p, nint flags, Sockaddr to) {
     error err = default;
 
     (var ptr, var l, err) = to.sockaddr();
@@ -1135,32 +1086,27 @@ public static error /*err*/ FindNextFile(Handle handle, ж<Win32finddata> data) 
     return err;
 }
 
-internal static (ж<ProcessEntry32>, error) getProcessEntry(nint pid) {
-    GoFrame ᒐ = default;
-    try {
-        var (snapshot, err) = CreateToolhelp32Snapshot(TH32CS_SNAPPROCESS, 0);
+internal static (ж<ProcessEntry32>, error) getProcessEntry(nint pid) { GoFrame ᒐ = default; try {
+    var (snapshot, err) = CreateToolhelp32Snapshot(TH32CS_SNAPPROCESS, 0);
+    if (err != nil) {
+        return (default, err);
+    }
+    defer(CloseHandle, snapshot, ref ᒐ);
+    ref var procEntry = ref heap(new ProcessEntry32(), out var ᏑprocEntry);
+    procEntry.Size = (uint32)/* unsafe.Sizeof(procEntry) */ (uintptr)568;
+    err = Process32First(snapshot, ᏑprocEntry); if (err != nil) {
+        return (default, err);
+    }
+    for (;;) {
+        if (procEntry.ProcessID == (uint32)pid) {
+            return (ᏑprocEntry, default);
+        }
+        err = Process32Next(snapshot, ᏑprocEntry);
         if (err != nil) {
             return (default, err);
         }
-        defer(CloseHandle, snapshot, ref ᒐ);
-        ref var procEntry = ref heap(new ProcessEntry32(), out var ᏑprocEntry);
-        procEntry.Size = (uint32)/* unsafe.Sizeof(procEntry) */ (uintptr)568;
-        err = Process32First(snapshot, ᏑprocEntry); if (err != nil) {
-            return (default, err);
-        }
-        for (;;) {
-            if (procEntry.ProcessID == (uint32)pid) {
-                return (ᏑprocEntry, default);
-            }
-            err = Process32Next(snapshot, ᏑprocEntry);
-            if (err != nil) {
-                return (default, err);
-            }
-        }
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); return default; }
-    finally { ᒐ.Run(); }
-}
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); return default; } finally { ᒐ.Run(); } }
 
 public static nint /*ppid*/ Getppid() {
     var (pe, err) = getProcessEntry(Getpid());
@@ -1189,52 +1135,44 @@ public static error LoadCreateSymbolicLink() {
     return procCreateSymbolicLinkW.Find();
 }
 
-public static (nint n, error err) Readlink(@string path, slice<byte> buf) {
-    nint n = default;
-    error err = default;
-    GoFrame ᒐ = default;
-    try {
-        (var fd, err) = CreateFile(StringToUTF16Ptr(path), GENERIC_READ, 0, nil, OPEN_EXISTING,
-            (uint32)((uint32)FILE_FLAG_OPEN_REPARSE_POINT | (uint32)FILE_FLAG_BACKUP_SEMANTICS), 0);
-        if (err != nil) {
-            (n, err) = (-1, err); goto ᒐdone;
-        }
-        defer(CloseHandle, fd, ref ᒐ);
-
-        var rdbbuf = new slice<byte>(MAXIMUM_REPARSE_DATA_BUFFER_SIZE);
-        ref var bytesReturned = ref heap(new uint32(), out var ᏑbytesReturned);
-        err = DeviceIoControl(fd, FSCTL_GET_REPARSE_POINT, nil, 0, Ꮡ(rdbbuf, 0), (uint32)len(rdbbuf), ᏑbytesReturned, nil);
-        if (err != nil) {
-            (n, err) = (-1, err); goto ᒐdone;
-        }
-
-        var rdb = Ꮡ(rdbbuf, 0).Reinterpret<byte, reparseDataBuffer>();
-        @string s = default;
-        switch (rdb.ReparseTag) {
-        case var ᴛ when ᴛ == IO_REPARSE_TAG_SYMLINK: {
-            var data = rdb.ᏑreparseBuffer.Reinterpret<byte, symbolicLinkReparseBuffer>();
-            var p = array<uint16>.AliasPointer(data.at(symbolicLinkReparseBuffer.ᏑPathBuffer, 0), 65535);
-            s = UTF16ToString(p.slice(data.PrintNameOffset / 2, (uint16)(data.PrintNameLength - data.PrintNameOffset) / 2));
-            break;
-        }
-        case var ᴛ when ᴛ == IO_REPARSE_TAG_MOUNT_POINT: {
-            var data = rdb.ᏑreparseBuffer.Reinterpret<byte, mountPointReparseBuffer>();
-            var p = array<uint16>.AliasPointer(data.at(mountPointReparseBuffer.ᏑPathBuffer, 0), 65535);
-            s = UTF16ToString(p.slice(data.PrintNameOffset / 2, (uint16)(data.PrintNameLength - data.PrintNameOffset) / 2));
-            break;
-        }
-        default: {
-            (n, err) = (-1, syscall.ENOENT); goto ᒐdone;
-        }}
-
-        n = copy(buf, slice<byte>(s));
-
-        (n, err) = (n, default);
+public static (nint n, error err) Readlink(@string path, slice<byte> buf) { nint n = default; error err = default; GoFrame ᒐ = default; try {
+    (var fd, err) = CreateFile(StringToUTF16Ptr(path), GENERIC_READ, 0, nil, OPEN_EXISTING,
+        (uint32)((uint32)FILE_FLAG_OPEN_REPARSE_POINT | (uint32)FILE_FLAG_BACKUP_SEMANTICS), 0);
+    if (err != nil) {
+        (n, err) = (-1, err); goto ᒐdone;
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-    ᒐdone: return (n, err);
-}
+    defer(CloseHandle, fd, ref ᒐ);
+
+    var rdbbuf = new slice<byte>(MAXIMUM_REPARSE_DATA_BUFFER_SIZE);
+    ref var bytesReturned = ref heap(new uint32(), out var ᏑbytesReturned);
+    err = DeviceIoControl(fd, FSCTL_GET_REPARSE_POINT, nil, 0, Ꮡ(rdbbuf, 0), (uint32)len(rdbbuf), ᏑbytesReturned, nil);
+    if (err != nil) {
+        (n, err) = (-1, err); goto ᒐdone;
+    }
+
+    var rdb = Ꮡ(rdbbuf, 0).Reinterpret<byte, reparseDataBuffer>();
+    @string s = default;
+    switch (rdb.ReparseTag) {
+    case var ᴛ when ᴛ == IO_REPARSE_TAG_SYMLINK: {
+        var data = rdb.ᏑreparseBuffer.Reinterpret<byte, symbolicLinkReparseBuffer>();
+        var p = array<uint16>.AliasPointer(data.at(symbolicLinkReparseBuffer.ᏑPathBuffer, 0), 65535);
+        s = UTF16ToString(p.slice(data.PrintNameOffset / 2, (uint16)(data.PrintNameLength - data.PrintNameOffset) / 2));
+        break;
+    }
+    case var ᴛ when ᴛ == IO_REPARSE_TAG_MOUNT_POINT: {
+        var data = rdb.ᏑreparseBuffer.Reinterpret<byte, mountPointReparseBuffer>();
+        var p = array<uint16>.AliasPointer(data.at(mountPointReparseBuffer.ᏑPathBuffer, 0), 65535);
+        s = UTF16ToString(p.slice(data.PrintNameOffset / 2, (uint16)(data.PrintNameLength - data.PrintNameOffset) / 2));
+        break;
+    }
+    default: {
+        (n, err) = (-1, syscall.ENOENT); goto ᒐdone;
+    }}
+
+    n = copy(buf, slice<byte>(s));
+
+    (n, err) = (n, default);
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } ᒐdone: return (n, err); }
 
 public static (GUID, error) GUIDFromString(@string str) {
     ref var guid = ref heap<GUID>(new GUID(), out var Ꮡguid);
@@ -1258,9 +1196,7 @@ public static (GUID, error) GenerateGUID() {
     return (guid, default);
 }
 
-} partial class windowsᴛGUID {
-
-public static @string String(this GUID guidʗp) {
+internal static @string String⁔(/*this*/ GUID guidʗp) {
     ref var guid = ref heap(guidʗp, out var Ꮡguid);
 
     ref var str = ref heap(new array<uint16>(100), out var Ꮡstr);
@@ -1271,30 +1207,19 @@ public static @string String(this GUID guidʗp) {
     return (@string)utf16.Decode(str.slice(0, chars - 1));
 }
 
-} partial class windows_package {
-
 public static (@string, error) KnownFolderPath(ж<KNOWNFOLDERID> folderID, uint32 flags) {
     return ((Token)0).KnownFolderPath(folderID, flags);
 }
 
-} partial class windowsᴛToken {
-
-public static (@string, error) KnownFolderPath(this Token t, ж<KNOWNFOLDERID> folderID, uint32 flags) {
-    GoFrame ᒐ = default;
-    try {
-        ref var p = ref heap<ж<uint16>>(out var Ꮡp);
-        var err = shGetKnownFolderPath(folderID, flags, t, Ꮡp);
-        if (err != nil) {
-            return ("", err);
-        }
-        defer(CoTaskMemFree, @unsafe.Pointer.FromPinnedBox(p), ref ᒐ);
-        return (UTF16PtrToString(p), default);
+internal static (@string, error) KnownFolderPath⁔(/*this*/ Token t, ж<KNOWNFOLDERID> folderID, uint32 flags) { GoFrame ᒐ = default; try {
+    ref var p = ref heap<ж<uint16>>(out var Ꮡp);
+    var err = shGetKnownFolderPath(folderID, flags, t, Ꮡp);
+    if (err != nil) {
+        return ("", err);
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); return default; }
-    finally { ᒐ.Run(); }
-}
-
-} partial class windows_package {
+    defer(CoTaskMemFree, @unsafe.Pointer.FromPinnedBox(p), ref ᒐ);
+    return (UTF16PtrToString(p), default);
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); return default; } finally { ᒐ.Run(); } }
 
 public static ж<OsVersionInfoEx> RtlGetVersion() {
     var info = Ꮡ(new OsVersionInfoEx());
@@ -1371,19 +1296,13 @@ public static error GetStartupInfo(ж<StartupInfo> startupInfo) {
     return default;
 }
 
-} partial class windowsᴛNTStatus {
-
-public static syscall.Errno Errno(this NTStatus s) {
+internal static syscall.Errno Errno⁔(/*this*/ NTStatus s) {
     return rtlNtStatusToDosErrorNoTeb(s);
 }
 
-} partial class windows_package {
-
 internal static uint32 langID(uint16 pri, uint16 sub) { return (uint32)sub << 10 | (uint32)pri; }
 
-} partial class windowsᴛNTStatus {
-
-public static @string Error(this NTStatus s) {
+internal static @string Error⁔(/*this*/ NTStatus s) {
     var b = new slice<uint16>(300);
     var (n, err) = FormatMessage((uint32)((UntypedInt)(FORMAT_MESSAGE_FROM_SYSTEM | FORMAT_MESSAGE_FROM_HMODULE) | (uint32)FORMAT_MESSAGE_ARGUMENT_ARRAY), modntdll.Handle(), (uint32)s, langID(LANG_ENGLISH, SUBLANG_ENGLISH_US), b, nil);
     if (err != nil) {
@@ -1393,8 +1312,6 @@ public static @string Error(this NTStatus s) {
     }
     return (@string)utf16.Decode(b.slice(0, (nint)(n)));
 }
-
-} partial class windows_package {
 
 public static (ж<NTUnicodeString>, error) NewNTUnicodeString(@string s) {
     var (s16, err) = UTF16FromString(s);
@@ -1412,17 +1329,13 @@ public static (ж<NTUnicodeString>, error) NewNTUnicodeString(@string s) {
     )), default);
 }
 
-} partial class windowsᴛNTUnicodeString {
-
-public static slice<uint16> Slice(this ref NTUnicodeString s) {
+internal static slice<uint16> Slice⁔(/*this*/ ref NTUnicodeString s) {
     return @unsafe.Slice(s.Buffer, (uint16)(s.MaximumLength / 2)).slice(0, s.Length / 2);
 }
 
-public static @string String(this ref NTUnicodeString s) {
+internal static @string String⁔(/*this*/ ref NTUnicodeString s) {
     return UTF16ToString(s.Slice());
 }
-
-} partial class windows_package {
 
 public static (ж<NTString>, error) NewNTString(@string s) {
     ref var nts = ref heap(new NTString(), out var Ꮡnts);
@@ -1437,29 +1350,26 @@ public static (ж<NTString>, error) NewNTString(@string s) {
     return (Ꮡnts, default);
 }
 
-} partial class windowsᴛNTString {
-
-public static slice<byte> Slice(this ref NTString s) {
+internal static slice<byte> Slice⁔(/*this*/ ref NTString s) {
     var Δslice = @unsafe.Slice(s.Buffer, s.MaximumLength);
     return Δslice.slice(0, s.Length);
 }
 
-public static @string String(this ref NTString s) {
+internal static @string String⁔(/*this*/ ref NTString s) {
     return ByteSliceToString(s.Slice());
 }
 
-} partial class windows_package {
-
 public static (Handle, error) FindResource(Handle module, ResourceIDOrString name, ResourceIDOrString resType) {
-    uintptr namePtr = default;
-    uintptr resTypePtr = default;
+    uintptr namePtr = default, resTypePtr = default;
     ref var name16 = ref heap<ж<uint16>>(out var Ꮡname16);
     ref var resType16 = ref heap<ж<uint16>>(out var ᏑresType16);
     ref var err = ref heap<error>(out var Ꮡerr);
-    (uintptr, error) resolvePtr(any i, ж<ж<uint16>> keep) {
+    [GoFunc("FindResource.func1")] (uintptr, error) resolvePtr(any i, ж<ж<uint16>> keep) {
         switch (i.type()) {
         case @string v: {
-            (keep.ValueSlot, Ꮡerr.ValueSlot) = UTF16PtrFromString(v);
+            var keepᴛ1 = keep;
+            (ж<uint16> keepᴛ2, Ꮡerr.ValueSlot) = UTF16PtrFromString(v);
+            global::go.golib.HeaderStore.StoreSlot(keepᴛ1, keepᴛ2);
             if (Ꮡerr.ValueSlot != nil) {
                 return ((uintptr)(0), Ꮡerr.ValueSlot);
             }
@@ -1506,51 +1416,47 @@ public static (slice<byte> data, error err) LoadResourceData(Handle module, Hand
 
 partial struct PSAPI_WORKING_SET_EX_BLOCK /*num:uint64*/;
 
-} partial class windowsᴛPSAPI_WORKING_SET_EX_BLOCK {
-
-public static bool Valid(this PSAPI_WORKING_SET_EX_BLOCK b) {
+internal static bool Valid⁔(/*this*/ PSAPI_WORKING_SET_EX_BLOCK b) {
     return ((PSAPI_WORKING_SET_EX_BLOCK)(b & 1)) == 1;
 }
 
-public static uint64 ShareCount(this PSAPI_WORKING_SET_EX_BLOCK b) {
+internal static uint64 ShareCount⁔(/*this*/ PSAPI_WORKING_SET_EX_BLOCK b) {
     return b.intField(1, 3);
 }
 
-public static uint64 Win32Protection(this PSAPI_WORKING_SET_EX_BLOCK b) {
+internal static uint64 Win32Protection⁔(/*this*/ PSAPI_WORKING_SET_EX_BLOCK b) {
     return b.intField(4, 11);
 }
 
-public static bool Shared(this PSAPI_WORKING_SET_EX_BLOCK b) {
+internal static bool Shared⁔(/*this*/ PSAPI_WORKING_SET_EX_BLOCK b) {
     return ((PSAPI_WORKING_SET_EX_BLOCK)(b & ((PSAPI_WORKING_SET_EX_BLOCK)((uint64)1 << 15)))) == 1;
 }
 
-public static uint64 Node(this PSAPI_WORKING_SET_EX_BLOCK b) {
+internal static uint64 Node⁔(/*this*/ PSAPI_WORKING_SET_EX_BLOCK b) {
     return b.intField(16, 6);
 }
 
-public static bool Locked(this PSAPI_WORKING_SET_EX_BLOCK b) {
+internal static bool Locked⁔(/*this*/ PSAPI_WORKING_SET_EX_BLOCK b) {
     return ((PSAPI_WORKING_SET_EX_BLOCK)(b & ((PSAPI_WORKING_SET_EX_BLOCK)((uint64)1 << 22)))) == 1;
 }
 
-public static bool LargePage(this PSAPI_WORKING_SET_EX_BLOCK b) {
+internal static bool LargePage⁔(/*this*/ PSAPI_WORKING_SET_EX_BLOCK b) {
     return ((PSAPI_WORKING_SET_EX_BLOCK)(b & ((PSAPI_WORKING_SET_EX_BLOCK)((uint64)1 << 23)))) == 1;
 }
 
-public static bool Bad(this PSAPI_WORKING_SET_EX_BLOCK b) {
+internal static bool Bad⁔(/*this*/ PSAPI_WORKING_SET_EX_BLOCK b) {
     return ((PSAPI_WORKING_SET_EX_BLOCK)(b & ((PSAPI_WORKING_SET_EX_BLOCK)((uint64)1 << 31)))) == 1;
 }
 
-internal static uint64 intField(this PSAPI_WORKING_SET_EX_BLOCK b, nint start, nint length) {
+internal static uint64 intField⁔(/*this*/ PSAPI_WORKING_SET_EX_BLOCK b, nint start, nint length) {
     PSAPI_WORKING_SET_EX_BLOCK mask = default;
     for (nint pos = start; pos < start + length; pos++) {
-        mask |= (PSAPI_WORKING_SET_EX_BLOCK)(((PSAPI_WORKING_SET_EX_BLOCK)((uint64)1 << (int)(pos))));
+        mask |= (PSAPI_WORKING_SET_EX_BLOCK)(((PSAPI_WORKING_SET_EX_BLOCK)(((uint64)1).Lsh((int64)(pos)))));
     }
 
     var masked = (PSAPI_WORKING_SET_EX_BLOCK)(b & mask);
     return (uint64)(masked >> (int64)(start));
 }
-
-} partial class windows_package {
 
 partial struct PSAPI_WORKING_SET_EX_INFORMATION {
     public Pointer VirtualAddress;

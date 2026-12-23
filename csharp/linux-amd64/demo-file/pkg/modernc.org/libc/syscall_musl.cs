@@ -14,10 +14,10 @@ partial class libc_package {
 internal static @long ___syscall_cp(ж<TLS> tls, @long n, @long a, @long b, @long c, @long d, @long e, @long f) {
     switch (n) {
     case var ᴛ when ᴛ == SYS_nanosleep: {
-        return sleepSyscall(tls, n, new @long[]{a, b, c, d, e, f}.array(), 0, 1, 0);
+        return sleepSyscall(tls, n, array<@long>([a, b, c, d, e, f]), 0, 1, 0);
     }
     case var ᴛ when ᴛ == SYS_clock_nanosleep || ᴛ == sysClockNanosleepTime64: {
-        return sleepSyscall(tls, n, new @long[]{a, b, c, d, e, f}.array(), 2, 3, b);
+        return sleepSyscall(tls, n, array<@long>([a, b, c, d, e, f]), 2, 3, b);
     }}
 
     var (r1, _, err) = (unix.Syscall6((uintptr)n, (uintptr)a, (uintptr)b, (uintptr)c, (uintptr)d, (uintptr)e, (uintptr)f));
@@ -30,40 +30,35 @@ internal static @long ___syscall_cp(ж<TLS> tls, @long n, @long a, @long b, @lon
 
 internal static UntypedInt sleepScratchSize => 16;
 
-internal static @long sleepSyscall(ж<TLS> tls, @long n, /*[6]*/ array<@long> args, nint iReq, nint iRem, @long flags) {
-    GoFrame ᒐ = default;
-    try {
-        args = args.Clone();
+internal static @long sleepSyscall(ж<TLS> tls, @long n, /*[6]*/ array<@long> args, nint iReq, nint iRem, @long flags) { GoFrame ᒐ = default; try {
+    args = args.Clone();
 
-        if (args[iRem] == 0 && (@long)(flags & (int64)TIMER_ABSTIME) == 0 && tls != nil) {
-            var p = tls.Alloc(sleepScratchSize);
-            defer(tls.Free, (nint)(sleepScratchSize), ref ᒐ);
+    if (args[iRem] == 0 && (@long)(flags & (int64)TIMER_ABSTIME) == 0 && tls != nil) {
+        var p = tls.Alloc(sleepScratchSize);
+        defer(tls.Free, (nint)(sleepScratchSize), ref ᒐ);
 
-            args[iRem] = (@long)p;
-        }
-        for (;;) {
-            var (r1, _, err) = unix.Syscall6((uintptr)n, (uintptr)args[0], (uintptr)args[1], (uintptr)args[2], (uintptr)args[3], (uintptr)args[4], (uintptr)args[5]);
-            switch (ᐧ) {
-            case {} when err == 0: {
-                return (@long)r1;
-            }
-            case {} when err != unix.EINTR: {
-                return (@long)(((syscall.Errno)0 - err));
-            }
-            case {} when (@long)(flags & (int64)TIMER_ABSTIME) != 0: {
-                continue;
-                break;
-            }
-            case {} when args[iRem] is 0: {
-                return (@long)(((syscall.Errno)0 - err));
-            }}
-
-            args[iReq] = args[iRem];
-        }
+        args[iRem] = (@long)p;
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); return default; }
-    finally { ᒐ.Run(); }
-}
+    for (;;) {
+        var (r1, _, err) = unix.Syscall6((uintptr)n, (uintptr)args[0], (uintptr)args[1], (uintptr)args[2], (uintptr)args[3], (uintptr)args[4], (uintptr)args[5]);
+        switch (ᐧ) {
+        case {} when err == 0: {
+            return (@long)r1;
+        }
+        case {} when err != unix.EINTR: {
+            return (@long)(((syscall.Errno)0 - err));
+        }
+        case {} when (@long)(flags & (int64)TIMER_ABSTIME) != 0: {
+            continue;
+            break;
+        }
+        case {} when args[iRem] is 0: {
+            return (@long)(((syscall.Errno)0 - err));
+        }}
+
+        args[iReq] = args[iRem];
+    }
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); return default; } finally { ᒐ.Run(); } }
 
 public static @long X__syscall0(ж<TLS> tls, @long n) {
     switch (n) {

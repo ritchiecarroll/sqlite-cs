@@ -9,10 +9,7 @@ using go.modernc.org;
 partial class sqlite3_package {
 
 internal static int32 /*r*/ _walHandleException(ж<libc.TLS> tls, uintptr pWal) {
-    int32 ii = default;
-    int32 v1 = default;
-    int32 v2 = default;
-    int32 v3 = default;
+    int32 ii = default, v1 = default, v2 = default, v3 = default;
     Tu32 mUnlock = default;
     _ = ii;
     _ = mUnlock;
@@ -26,19 +23,23 @@ internal static int32 /*r*/ _walHandleException(ж<libc.TLS> tls, uintptr pWal) 
         if ((int32)(@unsafe.Pointer.To<TWal>((@unsafe.Pointer)pWal)).Value.FreadLock < 0) {
             v1 = 0;
         } else {
-            v1 = _S.Lsh((int64)(libc.Int32FromInt32(3) + (int32)(@unsafe.Pointer.To<TWal>((@unsafe.Pointer)pWal)).Value.FreadLock));
+            var evalᴛ1 = libc.Int32FromInt32(3);
+            v1 = _S.Lsh((int64)(evalᴛ1 + (int32)(@unsafe.Pointer.To<TWal>((@unsafe.Pointer)pWal)).Value.FreadLock));
         }
         if ((@unsafe.Pointer.To<TWal>((@unsafe.Pointer)pWal)).Value.FwriteLock != 0) {
-            v2 = _E.Lsh((int64)(libc.Int32FromInt32(WAL_WRITE_LOCK)));
+            var evalᴛ2 = libc.Int32FromInt32(WAL_WRITE_LOCK);
+            v2 = _E.Lsh((int64)(evalᴛ2));
         } else {
             v2 = 0;
         }
         if ((@unsafe.Pointer.To<TWal>((@unsafe.Pointer)pWal)).Value.FckptLock != 0) {
-            v3 = _E.Lsh((int64)(libc.Int32FromInt32(WAL_CKPT_LOCK)));
+            var evalᴛ3 = libc.Int32FromInt32(WAL_CKPT_LOCK);
+            v3 = _E.Lsh((int64)(evalᴛ3));
         } else {
             v3 = 0;
         }
-        mUnlock = (Tu32)((@unsafe.Pointer.To<TWal>((@unsafe.Pointer)pWal)).Value.FlockMask & libc.Uint32FromInt32(~(v1 | v2 | v3)));
+        var evalᴛ4 = libc.Uint32FromInt32(~(v1 | v2 | v3));
+        mUnlock = (Tu32)((@unsafe.Pointer.To<TWal>((@unsafe.Pointer)pWal)).Value.FlockMask & evalᴛ4);
         ii = 0;
         for (;;) {
             if (!(ii < (int32)SQLITE_SHM_NLOCK)) {

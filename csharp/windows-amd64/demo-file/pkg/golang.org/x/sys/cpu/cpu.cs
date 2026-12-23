@@ -237,7 +237,7 @@ public static ref RISCV64ᴛ1 RISCV64 => ref ((StaticBox<RISCV64ᴛ1>)ᏑRISCV64
 
 internal static Action doDerived;
 
-[GoInit] internal static void init() {
+internal static void init() {
     archInit();
     initOptions();
     processOptions();

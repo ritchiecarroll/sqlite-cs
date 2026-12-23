@@ -2,7 +2,6 @@ namespace go.github.com.ncruces.go_strftime;
 
 using utf8 = unicode.utf8_package;
 using unicode;
-using static strftime_package;
 
 partial class strftime_package {
 
@@ -11,16 +10,13 @@ partial struct parser {
     internal Func<byte, error> literal;
 }
 
-} partial class strftimeᴛparser {
-
-internal static error parse(this ref parser p, @string fmt) {
+internal static error parse⁔(/*this*/ ref parser p, @string fmt) {
     const nint initial = iota;
     const nint percent = 1;
     const nint flagged = 2;
     const nint modified = 3;
 
-    byte flag = default;
-    byte modifier = default;
+    byte flag = default, modifier = default;
     error err = default;
     nint state = initial;
     nint start = 0;
@@ -86,7 +82,7 @@ internal static error parse(this ref parser p, @string fmt) {
     return default;
 }
 
-internal static error literals(this ref parser p, @string literal) {
+internal static error literals⁔(/*this*/ ref parser p, @string literal) {
     foreach (var (_, b) in range(slice<byte>(literal))) {
         var err = p.literal(b); if (err != nil) {
             return err;
@@ -95,32 +91,24 @@ internal static error literals(this ref parser p, @string literal) {
     return default;
 }
 
-} partial class strftime_package {
-
 partial struct literalErr /*@string*/;
 
-} partial class strftimeᴛliteralErr {
-
-internal static @string Error(this literalErr e) {
+internal static @string Error⁔(/*this*/ literalErr e) {
     return "strftime: unsupported literal: "u8 + ((@string)e);
 }
-
-} partial class strftime_package {
 
 partial struct formatError {
     internal @string message;
     internal @string directive;
 }
 
-} partial class strftimeᴛformatError {
-
-internal static @string Error(this formatError e) {
+internal static @string Error⁔(/*this*/ formatError e) {
     return "strftime: unsupported directive: "u8 + e.directive + " "u8 + e.message;
 }
 
-internal static void setDirective(this ref formatError e, @string str, nint i, nint j) {
+internal static void setDirective⁔(/*this*/ ref formatError e, @string str, nint i, nint j) {
     var (_, n) = utf8.DecodeRuneInString(str.slice(j));
     e.directive = str.slice(i, j + n);
 }
 
-} // end strftimeᴛformatError
+} // end strftime_package

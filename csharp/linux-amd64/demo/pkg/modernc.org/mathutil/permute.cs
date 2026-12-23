@@ -13,8 +13,7 @@ public static void PermutationFirst(sort.Interface data) {
 }
 
 public static bool PermutationNext(sort.Interface data) {
-    nint k = default;
-    nint l = default;
+    nint k = default, l = default;
     for (k = data.Len() - 2; ; k--) {
         if (k < 0) {
             return false;

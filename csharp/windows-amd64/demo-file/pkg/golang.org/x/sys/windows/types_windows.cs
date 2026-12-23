@@ -9,12 +9,9 @@ namespace go.golang.org.x.sys;
 using net = net_package;
 using syscall = syscall_package;
 using @unsafe = unsafe_package;
-using FieldOffsetAttribute = global::System.Runtime.InteropServices.FieldOffsetAttribute;
-using LayoutKind = global::System.Runtime.InteropServices.LayoutKind;
-using StructLayoutAttribute = global::System.Runtime.InteropServices.StructLayoutAttribute;
+using System.Runtime.InteropServices;
 using go.arrays;
 using go.golib;
-using static windows_package;
 
 partial class windows_package {
 
@@ -637,20 +634,16 @@ public static ref slice<byte> OID_SGC_NETSCAPE => ref ((StaticBox<slice<byte>>)�
 )); }
 public static ref GUID WINTRUST_ACTION_GENERIC_VERIFY_V2 => ref ((StaticBox<GUID>)ᏑWINTRUST_ACTION_GENERIC_VERIFY_V2).ValueSlot;
 
-partial class Pointer /*ж<EmptyStruct>*/;
+partial struct Pointer /*ж<EmptyStruct>*/;
 
 partial struct Timeval {
     public int32 Sec;
     public int32 Usec;
 }
 
-} partial class windowsᴛTimeval {
-
-public static int64 Nanoseconds(this ref Timeval tv) {
+internal static int64 Nanoseconds⁔(/*this*/ ref Timeval tv) {
     return ((int64)tv.Sec * 1000000 + (int64)tv.Usec) * 1000;
 }
-
-} partial class windows_package {
 
 public static Timeval /*tv*/ NsecToTimeval(int64 nsec) {
     Timeval tv = default;
@@ -680,16 +673,12 @@ partial struct Filetime {
     public uint32 HighDateTime;
 }
 
-} partial class windowsᴛFiletime {
-
-public static int64 Nanoseconds(this ref Filetime ft) {
+internal static int64 Nanoseconds⁔(/*this*/ ref Filetime ft) {
     var nsec = ((int64)ft.HighDateTime << 32) + (int64)ft.LowDateTime;
     nsec -= 116444736000000000L;
     nsec *= 100;
     return nsec;
 }
-
-} partial class windows_package {
 
 public static Filetime /*ft*/ NsecToFiletime(int64 nsec) {
     Filetime ft = default;
@@ -1877,18 +1866,14 @@ partial struct SocketAddress {
     public int32 SockaddrLength;
 }
 
-} partial class windowsᴛSocketAddress {
-
-public static net.IP IP(this ref SocketAddress addr) {
+internal static net.IP IP⁔(/*this*/ ref SocketAddress addr) {
     if ((uintptr)addr.SockaddrLength >= /* unsafe.Sizeof(RawSockaddrInet4{}) */ (uintptr)16 && addr.Sockaddr.Addr.Family == AF_INET) {
-        return (addr.Sockaddr.Reinterpret<syscall.RawSockaddrAny, RawSockaddrInet4>()).Value.Addr[..];
+        return (addr.Sockaddr.Reinterpret<syscall.RawSockaddrAny, RawSockaddrInet4>()).Addr[..];
     } else if ((uintptr)addr.SockaddrLength >= /* unsafe.Sizeof(RawSockaddrInet6{}) */ (uintptr)28 && addr.Sockaddr.Addr.Family == AF_INET6) {
-        return (addr.Sockaddr.Reinterpret<syscall.RawSockaddrAny, RawSockaddrInet6>()).Value.Addr[..];
+        return (addr.Sockaddr.Reinterpret<syscall.RawSockaddrAny, RawSockaddrInet6>()).Addr[..];
     }
     return default;
 }
-
-} partial class windows_package {
 
 partial struct IpAdapterUnicastAddress {
     public uint32 Length;
@@ -2121,13 +2106,9 @@ partial struct MibIpForwardTable2 {
     public array<MibIpForwardRow2> Table = new(1, () => new());
 }
 
-} partial class windowsᴛMibIpForwardTable2 {
-
-public static slice<MibIpForwardRow2> Rows(this ref MibIpForwardTable2 t) {
+internal static slice<MibIpForwardRow2> Rows⁔(/*this*/ ref MibIpForwardTable2 t) {
     return @unsafe.Slice(Ꮡ(t.Table, 0), t.NumEntries);
 }
-
-} partial class windows_package {
 
 partial struct MibUnicastIpAddressRow {
     public RawSockaddrInet6 Address;

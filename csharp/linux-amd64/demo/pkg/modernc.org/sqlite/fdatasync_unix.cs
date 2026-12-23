@@ -10,17 +10,12 @@ using go.modernc.org;
 
 partial class sqlite_package {
 
-internal static int32 fdatasync(int32 onoff) {
-    GoFrame ᒐ = default;
-    try {
-        var tls = Δlibc.NewTLS();
-        var tlsʗ1 = tls;
-        defer(tlsʗ1.Close, ref ᒐ);
+internal static int32 fdatasync(int32 onoff) { GoFrame ᒐ = default; try {
+    var tls = Δlibc.NewTLS();
+    var tlsʗ1 = tls;
+    defer(tlsʗ1.Close, ref ᒐ);
 
-        return sqlite3.Xmodernc_fdatasync(tls, onoff);
-    }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); return default; }
-    finally { ᒐ.Run(); }
-}
+    return sqlite3.Xmodernc_fdatasync(tls, onoff);
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); return default; } finally { ᒐ.Run(); } }
 
 } // end sqlite_package

@@ -4,7 +4,7 @@ using sql = database.sql_package;
 using fmt = fmt_package;
 using os = os_package;
 using filepath = path.filepath_package;
-// blank import: modernc.org.sqlite_package (side effects only; no using emitted — a `using _` alias hijacks C# discards)
+// import _ "modernc.org/sqlite" (init forced in ImportInitializers)
 using database;
 using fs = io.fs_package;
 using io;
@@ -100,38 +100,33 @@ internal static void reopen(@string path, @string mode) {
     }
 }
 
-internal static void main() {
-    GoFrame ᒐ = default;
-    try {
-        var (dir, err) = os.MkdirTemp("", "sqlitecs-demo-file-");
-        if (err != nil) {
-            fail("tempdir", err);
-        }
-        defer(os.RemoveAll, dir, ref ᒐ);
-
-        ref var version = ref heap(new @string(), out var Ꮡversion);
-        var db = open(":memory:");
-        var errΔ1 = db.QueryRow("select sqlite_version()").Scan(Ꮡversion); if (errΔ1 != nil) {
-            fail("version", errΔ1);
-        }
-        db.Close();
-        fmt.Println("sqlite", version);
-
-        foreach (var (_, mode) in range(slice<@string>(["delete", "wal"]))) {
-            @string path = filepath.Join(dir, "demo-" + mode + ".db");
-            create(path, mode);
-            reopen(path, mode);
-            foreach (var (_, suffix) in range(slice<@string>(["", "-wal", "-shm"]))) {
-                var errΔ2 = os.Remove(path + suffix); if (errΔ2 != nil && !os.IsNotExist(errΔ2)) {
-                    fail("remove", errΔ2);
-                }
-            }
-            var (_, errΔ3) = os.Stat(path);
-            fmt.Printf("[%s] removed: %t\n"u8, mode, os.IsNotExist(errΔ3));
-        }
+internal static void main() { GoFrame ᒐ = default; try {
+    var (dir, err) = os.MkdirTemp("", "sqlitecs-demo-file-");
+    if (err != nil) {
+        fail("tempdir", err);
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-}
+    defer(os.RemoveAll, dir, ref ᒐ);
+
+    ref var version = ref heap(new @string(), out var Ꮡversion);
+    var db = open(":memory:");
+    var errΔ1 = db.QueryRow("select sqlite_version()").Scan(Ꮡversion); if (errΔ1 != nil) {
+        fail("version", errΔ1);
+    }
+    db.Close();
+    fmt.Println("sqlite", version);
+
+    foreach (var (_, mode) in range(slice<@string>(["delete", "wal"]))) {
+        @string path = filepath.Join(dir, "demo-" + mode + ".db");
+        create(path, mode);
+        reopen(path, mode);
+        foreach (var (_, suffix) in range(slice<@string>(["", "-wal", "-shm"]))) {
+            var errΔ2 = os.Remove(path + suffix); if (errΔ2 != nil && !os.IsNotExist(errΔ2)) {
+                fail("remove", errΔ2);
+            }
+        }
+        var (_, errΔ3) = os.Stat(path);
+        fmt.Printf("[%s] removed: %t\n"u8, mode, os.IsNotExist(errΔ3));
+    }
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } }
 
 } // end main_package

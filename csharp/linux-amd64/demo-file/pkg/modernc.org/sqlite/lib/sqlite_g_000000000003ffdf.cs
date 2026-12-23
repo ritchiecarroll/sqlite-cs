@@ -61,17 +61,9 @@ internal static TRtreeDValue /*r*/ _cellArea(ref libc.TLS tls, uintptr pRtree, @
 }
 
 internal static TRtreeDValue /*r*/ _cellOverlap(ref libc.TLS tls, uintptr pRtree, @unsafe.Pointer p, @unsafe.Pointer aCell, int32 nCell) {
-    int32 ii = default;
-    int32 jj = default;
-    TRtreeDValue o = default;
-    TRtreeDValue overlap = default;
-    TRtreeDValue x1 = default;
-    TRtreeDValue x2 = default;
-    float64 v3 = default;
-    float64 v4 = default;
-    float64 v5 = default;
-    float64 v6 = default;
-    float64 v7 = default;
+    int32 ii = default, jj = default;
+    TRtreeDValue o = default, overlap = default, x1 = default, x2 = default;
+    float64 v3 = default, v4 = default, v5 = default, v6 = default, v7 = default;
     _ = ii;
     _ = jj;
     _ = o;
@@ -176,7 +168,8 @@ internal static int32 /*r1*/ _exprProbability(ж<libc.TLS> tls, uintptr p) {
     if (r > (float64)1D) {
         return -(int32)1;
     }
-    return (int32)(float64)(r * libc.Float64FromFloat64(1.34217728e+08D));
+    var evalᴛ1 = libc.Float64FromFloat64(1.34217728e+08D);
+    return (int32)(float64)(r * evalᴛ1);
 }
 
 } // end sqlite3_package

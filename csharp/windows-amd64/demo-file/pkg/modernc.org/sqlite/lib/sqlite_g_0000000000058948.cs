@@ -17,112 +17,95 @@ internal partial struct _codeReturningTrigger__ᴛ3 /*dyn*/ {
     [FieldOffset(0)] public uintptr FpReturning;
 }
 
-internal static void _codeReturningTrigger(ж<libc.TLS> tls, uintptr pParse, uintptr pTrigger, uintptr pTab, int32 regIn) {
-    GoFrame ᒐ = default;
-    try {
-        var bp = tls.Alloc(272);
-        defer(tls.Free, (nint)272, ref ᒐ);
-        uintptr db = default;
-        uintptr pCol = default;
-        uintptr pFrom = default;
-        uintptr pNew = default;
-        uintptr pReturning = default;
-        uintptr v = default;
-        uintptr v2 = default;
-        int32 i = default;
-        int32 nCol = default;
-        int32 reg = default;
-        int32 v1 = default;
-        TNameContext _ᴛ1 = new();
-        TSelect _ᴛ2 = default;
-        _codeReturningTrigger__ᴛ3 _ᴛ3 = new();
-        _ = db;
-        _ = i;
-        _ = nCol;
-        _ = pCol;
-        _ = pFrom;
-        _ = pNew;
-        _ = pReturning;
-        _ = reg;
-        _ = v;
-        _ = v1;
-        _ = v2;
-        v = (@unsafe.Pointer.To<TParse>((@unsafe.Pointer)pParse)).Value.FpVdbe;
-        db = (@unsafe.Pointer.To<TParse>((@unsafe.Pointer)pParse)).Value.Fdb;
-        if (!((int32)((Tbft)((uint16)(~@unsafe.Pointer.To<uint16>((@unsafe.Pointer)(pParse + 40)) & 0x8) >> 3)) != 0)) {
-            return;
-        }
-        pReturning = (@unsafe.Pointer.To<TParse>((@unsafe.Pointer)pParse).of(TParse.ᏑFu1).Reinterpret<TParseᴛ1_Fu1, _codeReturningTrigger_type>()).Value.FpReturning;
-        if (pTrigger != pReturning + 16) {
-            return;
-        }
-        libc.Xmemset(tls, bp, 0, (uint64)120);
-        libc.Xmemset(tls, bp + 120, 0, (uint64)88);
-        pFrom = bp + 120;
-        (@unsafe.Pointer.To<TSelect>(__ccgo_ptr(bp))).Value.FpEList = _sqlite3ExprListDup(tls, db, (@unsafe.Pointer.To<TReturning>((@unsafe.Pointer)pReturning)).Value.FpReturnEL, 0);
-        (@unsafe.Pointer.To<TSelect>(__ccgo_ptr(bp))).Value.FpSrc = pFrom;
-        (@unsafe.Pointer.To<TSrcList>((@unsafe.Pointer)pFrom)).Value.FnSrc = (int32)1;
-        (@unsafe.Pointer.To<TSrcItem>((@unsafe.Pointer)(pFrom + 8))).Value.FpSTab = pTab;
-        (@unsafe.Pointer.To<TSrcItem>((@unsafe.Pointer)(pFrom + 8))).Value.FzName = (@unsafe.Pointer.To<TTable>((@unsafe.Pointer)pTab)).Value.FzName;
-        (@unsafe.Pointer.To<TSrcItem>((@unsafe.Pointer)(pFrom + 8))).Value.FiCursor = -(int32)1;
-        _sqlite3SelectPrep(tls, pParse, bp, (uintptr)0);
-        if ((@unsafe.Pointer.To<TParse>((@unsafe.Pointer)pParse)).Value.FnErr == 0) {
-            _sqlite3GenerateColumnNames(tls, pParse, __ccgo_ptr(bp));
-        }
-        _sqlite3ExprListDelete(tls, (@unsafe.Pointer)db, (@unsafe.Pointer.To<TSelect>(__ccgo_ptr(bp))).Value.FpEList);
-        pNew = _sqlite3ExpandReturning(tls, pParse, (@unsafe.Pointer.To<TReturning>((@unsafe.Pointer)pReturning)).Value.FpReturnEL, pTab);
-        if ((@unsafe.Pointer.To<TParse>((@unsafe.Pointer)pParse)).Value.FnErr == 0) {
-            libc.Xmemset(tls, bp + 208, 0, (uint64)56);
-            if ((@unsafe.Pointer.To<TReturning>((@unsafe.Pointer)pReturning)).Value.FnRetCol == 0) {
-                (@unsafe.Pointer.To<TReturning>((@unsafe.Pointer)pReturning)).Value.FnRetCol = (@unsafe.Pointer.To<TExprList>((@unsafe.Pointer)pNew)).Value.FnExpr;
-                v2 = pParse + 56;
-                v1 = ~@unsafe.Pointer.To<int32>((@unsafe.Pointer)v2);
-                (@unsafe.Pointer.To<int32>((@unsafe.Pointer)v2)).Value = ~@unsafe.Pointer.To<int32>((@unsafe.Pointer)v2) + 1;
-                (@unsafe.Pointer.To<TReturning>((@unsafe.Pointer)pReturning)).Value.FiRetCur = v1;
-            }
-            (@unsafe.Pointer.To<TNameContext>(__ccgo_ptr(bp + 208))).Value.FpParse = pParse;
-            (@unsafe.Pointer.To<int32>(@unsafe.Add(@unsafe.Pointer.FromPinnedBox(@unsafe.Pointer.To<TNameContext>(__ccgo_ptr(bp + 208)).of(TNameContext.ᏑFuNC)), 0))).Value = regIn;
-            (@unsafe.Pointer.To<TNameContext>(__ccgo_ptr(bp + 208))).Value.FncFlags = (int32)NC_UBaseReg;
-            (@unsafe.Pointer.To<TParse>((@unsafe.Pointer)pParse)).Value.FeTriggerOp = (@unsafe.Pointer.To<TTrigger>((@unsafe.Pointer)pTrigger)).Value.Fop;
-            (@unsafe.Pointer.To<TParse>((@unsafe.Pointer)pParse)).Value.FpTriggerTab = pTab;
-            if (_sqlite3ResolveExprListNames(tls, bp + 208, pNew) == SQLITE_OK && !((@unsafe.Pointer.To<Tsqlite3>((@unsafe.Pointer)db)).Value.FmallocFailed != 0)) {
-                nCol = (@unsafe.Pointer.To<TExprList>((@unsafe.Pointer)pNew)).Value.FnExpr;
-                reg = (@unsafe.Pointer.To<TParse>((@unsafe.Pointer)pParse)).Value.FnMem + (int32)1;
-                _sqlite3ProcessReturningSubqueries(tls, pNew, pTab);
-                (@unsafe.Pointer.To<int32>(__ccgo_ptr(pParse + 60))).Value += nCol + (int32)2;
-                (@unsafe.Pointer.To<TReturning>((@unsafe.Pointer)pReturning)).Value.FiRetReg = reg;
-                i = 0;
-                for (;;) {
-                    if (!(i < nCol)) {
-                        break;
-                    }
-                    pCol = (@unsafe.Pointer.To<TExprList_item>((@unsafe.Pointer)(pNew + 8 + (uintptr)i * 32))).Value.FpExpr;
-                    _sqlite3ExprCodeFactorable(tls, pParse, pCol, reg + i);
-                    if ((int32)_sqlite3ExprAffinity(tls, pCol) == (int32)SQLITE_AFF_REAL) {
-                        _sqlite3VdbeAddOp1(tls, v, (int32)OP_RealAffinity, reg + i);
-                    }
-                    goto _3;
-_3:;
-                    i = i + 1;
-                }
-                _sqlite3VdbeAddOp3(tls, v, (int32)OP_MakeRecord, reg, i, reg + i);
-                _sqlite3VdbeAddOp2(tls, v, (int32)OP_NewRowid, (@unsafe.Pointer.To<TReturning>((@unsafe.Pointer)pReturning)).Value.FiRetCur, reg + i + (int32)1);
-                _sqlite3VdbeAddOp3(tls, v, (int32)OP_Insert, (@unsafe.Pointer.To<TReturning>((@unsafe.Pointer)pReturning)).Value.FiRetCur, reg + i, reg + i + (int32)1);
-            }
-        }
-        _sqlite3ExprListDelete(tls, (@unsafe.Pointer)db, pNew);
-        (@unsafe.Pointer.To<TParse>((@unsafe.Pointer)pParse)).Value.FeTriggerOp = (uint8)0;
-        (@unsafe.Pointer.To<TParse>((@unsafe.Pointer)pParse)).Value.FpTriggerTab = (uintptr)0;
+internal static void _codeReturningTrigger(ж<libc.TLS> tls, uintptr pParse, uintptr pTrigger, uintptr pTab, int32 regIn) { GoFrame ᒐ = default; try {
+    var bp = tls.Alloc(272);
+    defer(tls.Free, (nint)272, ref ᒐ);
+    uintptr db = default, pCol = default, pFrom = default, pNew = default, pReturning = default, v = default, v2 = default;
+    int32 i = default, nCol = default, reg = default, v1 = default;
+    TNameContext _ᴛ1 = new();
+    TSelect _ᴛ2 = default;
+    _codeReturningTrigger__ᴛ3 _ᴛ3 = new();
+    _ = db;
+    _ = i;
+    _ = nCol;
+    _ = pCol;
+    _ = pFrom;
+    _ = pNew;
+    _ = pReturning;
+    _ = reg;
+    _ = v;
+    _ = v1;
+    _ = v2;
+    v = (@unsafe.Pointer.To<TParse>((@unsafe.Pointer)pParse)).Value.FpVdbe;
+    db = (@unsafe.Pointer.To<TParse>((@unsafe.Pointer)pParse)).Value.Fdb;
+    if (!((int32)((Tbft)((uint16)(~@unsafe.Pointer.To<uint16>((@unsafe.Pointer)(pParse + 40)) & 0x8) >> 3)) != 0)) {
+        return;
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-}
+    pReturning = (@unsafe.Pointer.To<TParse>((@unsafe.Pointer)pParse).of(TParse.ᏑFu1).Reinterpret<TParseᴛ1_Fu1, _codeReturningTrigger_type>()).Value.FpReturning;
+    if (pTrigger != pReturning + 16) {
+        return;
+    }
+    libc.Xmemset(tls, bp, 0, (uint64)120);
+    libc.Xmemset(tls, bp + 120, 0, (uint64)88);
+    pFrom = bp + 120;
+    (@unsafe.Pointer.To<TSelect>(__ccgo_ptr(bp))).Value.FpEList = _sqlite3ExprListDup(tls, db, (@unsafe.Pointer.To<TReturning>((@unsafe.Pointer)pReturning)).Value.FpReturnEL, 0);
+    (@unsafe.Pointer.To<TSelect>(__ccgo_ptr(bp))).Value.FpSrc = pFrom;
+    (@unsafe.Pointer.To<TSrcList>((@unsafe.Pointer)pFrom)).Value.FnSrc = (int32)1;
+    (@unsafe.Pointer.To<TSrcItem>((@unsafe.Pointer)(pFrom + 8))).Value.FpSTab = pTab;
+    (@unsafe.Pointer.To<TSrcItem>((@unsafe.Pointer)(pFrom + 8))).Value.FzName = (@unsafe.Pointer.To<TTable>((@unsafe.Pointer)pTab)).Value.FzName;
+    (@unsafe.Pointer.To<TSrcItem>((@unsafe.Pointer)(pFrom + 8))).Value.FiCursor = -(int32)1;
+    _sqlite3SelectPrep(tls, pParse, bp, (uintptr)0);
+    if ((@unsafe.Pointer.To<TParse>((@unsafe.Pointer)pParse)).Value.FnErr == 0) {
+        _sqlite3GenerateColumnNames(tls, pParse, __ccgo_ptr(bp));
+    }
+    _sqlite3ExprListDelete(tls, (@unsafe.Pointer)db, (@unsafe.Pointer.To<TSelect>(__ccgo_ptr(bp))).Value.FpEList);
+    pNew = _sqlite3ExpandReturning(tls, pParse, (@unsafe.Pointer.To<TReturning>((@unsafe.Pointer)pReturning)).Value.FpReturnEL, pTab);
+    if ((@unsafe.Pointer.To<TParse>((@unsafe.Pointer)pParse)).Value.FnErr == 0) {
+        libc.Xmemset(tls, bp + 208, 0, (uint64)56);
+        if ((@unsafe.Pointer.To<TReturning>((@unsafe.Pointer)pReturning)).Value.FnRetCol == 0) {
+            (@unsafe.Pointer.To<TReturning>((@unsafe.Pointer)pReturning)).Value.FnRetCol = (@unsafe.Pointer.To<TExprList>((@unsafe.Pointer)pNew)).Value.FnExpr;
+            v2 = pParse + 56;
+            v1 = ~@unsafe.Pointer.To<int32>((@unsafe.Pointer)v2);
+            (@unsafe.Pointer.To<int32>((@unsafe.Pointer)v2)).Value = ~@unsafe.Pointer.To<int32>((@unsafe.Pointer)v2) + 1;
+            (@unsafe.Pointer.To<TReturning>((@unsafe.Pointer)pReturning)).Value.FiRetCur = v1;
+        }
+        (@unsafe.Pointer.To<TNameContext>(__ccgo_ptr(bp + 208))).Value.FpParse = pParse;
+        (@unsafe.Pointer.To<int32>(@unsafe.Add(@unsafe.Pointer.FromPinnedBox(@unsafe.Pointer.To<TNameContext>(__ccgo_ptr(bp + 208)).of(TNameContext.ᏑFuNC)), 0))).Value = regIn;
+        (@unsafe.Pointer.To<TNameContext>(__ccgo_ptr(bp + 208))).Value.FncFlags = (int32)NC_UBaseReg;
+        (@unsafe.Pointer.To<TParse>((@unsafe.Pointer)pParse)).Value.FeTriggerOp = (@unsafe.Pointer.To<TTrigger>((@unsafe.Pointer)pTrigger)).Value.Fop;
+        (@unsafe.Pointer.To<TParse>((@unsafe.Pointer)pParse)).Value.FpTriggerTab = pTab;
+        if (_sqlite3ResolveExprListNames(tls, bp + 208, pNew) == SQLITE_OK && !((@unsafe.Pointer.To<Tsqlite3>((@unsafe.Pointer)db)).Value.FmallocFailed != 0)) {
+            nCol = (@unsafe.Pointer.To<TExprList>((@unsafe.Pointer)pNew)).Value.FnExpr;
+            reg = (@unsafe.Pointer.To<TParse>((@unsafe.Pointer)pParse)).Value.FnMem + (int32)1;
+            _sqlite3ProcessReturningSubqueries(tls, pNew, pTab);
+            (@unsafe.Pointer.To<int32>(__ccgo_ptr(pParse + 60))).Value += nCol + (int32)2;
+            (@unsafe.Pointer.To<TReturning>((@unsafe.Pointer)pReturning)).Value.FiRetReg = reg;
+            i = 0;
+            for (;;) {
+                if (!(i < nCol)) {
+                    break;
+                }
+                pCol = (@unsafe.Pointer.To<TExprList_item>((@unsafe.Pointer)(pNew + 8 + (uintptr)i * 32))).Value.FpExpr;
+                _sqlite3ExprCodeFactorable(tls, pParse, pCol, reg + i);
+                if ((int32)_sqlite3ExprAffinity(tls, pCol) == (int32)SQLITE_AFF_REAL) {
+                    _sqlite3VdbeAddOp1(tls, v, (int32)OP_RealAffinity, reg + i);
+                }
+                goto _3;
+_3:;
+                i = i + 1;
+            }
+            _sqlite3VdbeAddOp3(tls, v, (int32)OP_MakeRecord, reg, i, reg + i);
+            _sqlite3VdbeAddOp2(tls, v, (int32)OP_NewRowid, (@unsafe.Pointer.To<TReturning>((@unsafe.Pointer)pReturning)).Value.FiRetCur, reg + i + (int32)1);
+            _sqlite3VdbeAddOp3(tls, v, (int32)OP_Insert, (@unsafe.Pointer.To<TReturning>((@unsafe.Pointer)pReturning)).Value.FiRetCur, reg + i, reg + i + (int32)1);
+        }
+    }
+    _sqlite3ExprListDelete(tls, (@unsafe.Pointer)db, pNew);
+    (@unsafe.Pointer.To<TParse>((@unsafe.Pointer)pParse)).Value.FeTriggerOp = (uint8)0;
+    (@unsafe.Pointer.To<TParse>((@unsafe.Pointer)pParse)).Value.FpTriggerTab = (uintptr)0;
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } }
 
 internal static int32 /*r*/ _isDate(ж<libc.TLS> tls, uintptr context, int32 argc, uintptr argv, uintptr p) {
-    int32 eType = default;
-    int32 i = default;
-    int32 n = default;
-    int32 v1 = default;
+    int32 eType = default, i = default, n = default, v1 = default;
     uintptr z = default;
     _ = eType;
     _ = i;
@@ -171,13 +154,10 @@ _2:;
 }
 
 internal static void _jsonGroupInverse(ж<libc.TLS> tls, uintptr ctx, int32 argc, uintptr argv) {
-    int8 c = default;
-    int8 v2 = default;
+    int8 c = default, v2 = default;
     uint32 i = default;
-    int32 inStr = default;
-    int32 nNest = default;
-    uintptr pStr = default;
-    uintptr z = default;
+    int32 inStr = default, nNest = default;
+    uintptr pStr = default, z = default;
     bool v3 = default;
     _ = c;
     _ = i;
@@ -235,8 +215,7 @@ _1:;
 }
 
 internal static uintptr /*r*/ _sqlite3DbStrNDup(ж<libc.TLS> tls, uintptr db, uintptr z, Tu64 n) {
-    uintptr zNew = default;
-    uintptr v1 = default;
+    uintptr zNew = default, v1 = default;
     _ = zNew;
     _ = v1;
     if (z != 0) {
@@ -252,50 +231,44 @@ internal static uintptr /*r*/ _sqlite3DbStrNDup(ж<libc.TLS> tls, uintptr db, ui
     return zNew;
 }
 
-internal static void _sqlite3NestedParse(ж<libc.TLS> tls, uintptr pParse, uintptr zFormat, uintptr va) {
-    GoFrame ᒐ = default;
-    try {
-        var bp = tls.Alloc(160);
-        defer(tls.Free, (nint)160, ref ᒐ);
-        Tva_list ap = default;
-        uintptr db = default;
-        uintptr zSql = default;
-        Tu32 savedDbFlags = default;
-        array<int8> _ᴛ1 = new(152);
-        _ = ap;
-        _ = db;
-        _ = savedDbFlags;
-        _ = zSql;
-        db = (@unsafe.Pointer.To<TParse>((@unsafe.Pointer)pParse)).Value.Fdb;
-        savedDbFlags = (@unsafe.Pointer.To<Tsqlite3>((@unsafe.Pointer)db)).Value.FmDbFlags;
-        if ((@unsafe.Pointer.To<TParse>((@unsafe.Pointer)pParse)).Value.FnErr != 0) {
-            return;
-        }
-        if ((@unsafe.Pointer.To<TParse>((@unsafe.Pointer)pParse)).Value.FeParseMode != 0) {
-            return;
-        }
-        ap = va;
-        zSql = _sqlite3VMPrintf(tls, db, zFormat, ap);
-        _ = ap;
-        if (zSql == (uintptr)0) {
-            if (!((@unsafe.Pointer.To<Tsqlite3>((@unsafe.Pointer)db)).Value.FmallocFailed != 0)) {
-                (@unsafe.Pointer.To<TParse>((@unsafe.Pointer)pParse)).Value.Frc = (int32)SQLITE_TOOBIG;
-            }
-            (@unsafe.Pointer.To<TParse>((@unsafe.Pointer)pParse)).Value.FnErr = (@unsafe.Pointer.To<TParse>((@unsafe.Pointer)pParse)).Value.FnErr + 1;
-            return;
-        }
-        (@unsafe.Pointer.To<TParse>((@unsafe.Pointer)pParse)).Value.Fnested = (Tu8)((@unsafe.Pointer.To<TParse>((@unsafe.Pointer)pParse)).Value.Fnested + 1);
-        libc.Xmemcpy(tls, bp, pParse + (uintptr)(uint64)(libc.UintptrFromInt32(0) + 288), libc.Uint64FromInt64(440) - (uint64)(libc.UintptrFromInt32(0) + 288));
-        libc.Xmemset(tls, pParse + (uintptr)(uint64)(libc.UintptrFromInt32(0) + 288), 0, libc.Uint64FromInt64(440) - (uint64)(libc.UintptrFromInt32(0) + 288));
-        (@unsafe.Pointer.To<Tu32>(__ccgo_ptr(db + 44))).Value |= (uint32)DBFLAG_PreferBuiltin;
-        _sqlite3RunParser(tls, pParse, zSql);
-        (@unsafe.Pointer.To<Tsqlite3>((@unsafe.Pointer)db)).Value.FmDbFlags = savedDbFlags;
-        _sqlite3DbFree__ccgo_gp(tls, (@unsafe.Pointer)db, zSql);
-        libc.Xmemcpy(tls, pParse + (uintptr)(uint64)(libc.UintptrFromInt32(0) + 288), bp, libc.Uint64FromInt64(440) - (uint64)(libc.UintptrFromInt32(0) + 288));
-        (@unsafe.Pointer.To<TParse>((@unsafe.Pointer)pParse)).Value.Fnested = (Tu8)((@unsafe.Pointer.To<TParse>((@unsafe.Pointer)pParse)).Value.Fnested - 1);
+internal static void _sqlite3NestedParse(ж<libc.TLS> tls, uintptr pParse, uintptr zFormat, uintptr va) { GoFrame ᒐ = default; try {
+    var bp = tls.Alloc(160);
+    defer(tls.Free, (nint)160, ref ᒐ);
+    Tva_list ap = default;
+    uintptr db = default, zSql = default;
+    Tu32 savedDbFlags = default;
+    array<int8> _ᴛ1 = new(152);
+    _ = ap;
+    _ = db;
+    _ = savedDbFlags;
+    _ = zSql;
+    db = (@unsafe.Pointer.To<TParse>((@unsafe.Pointer)pParse)).Value.Fdb;
+    savedDbFlags = (@unsafe.Pointer.To<Tsqlite3>((@unsafe.Pointer)db)).Value.FmDbFlags;
+    if ((@unsafe.Pointer.To<TParse>((@unsafe.Pointer)pParse)).Value.FnErr != 0) {
+        return;
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-}
+    if ((@unsafe.Pointer.To<TParse>((@unsafe.Pointer)pParse)).Value.FeParseMode != 0) {
+        return;
+    }
+    ap = va;
+    zSql = _sqlite3VMPrintf(tls, db, zFormat, ap);
+    _ = ap;
+    if (zSql == (uintptr)0) {
+        if (!((@unsafe.Pointer.To<Tsqlite3>((@unsafe.Pointer)db)).Value.FmallocFailed != 0)) {
+            (@unsafe.Pointer.To<TParse>((@unsafe.Pointer)pParse)).Value.Frc = (int32)SQLITE_TOOBIG;
+        }
+        (@unsafe.Pointer.To<TParse>((@unsafe.Pointer)pParse)).Value.FnErr = (@unsafe.Pointer.To<TParse>((@unsafe.Pointer)pParse)).Value.FnErr + 1;
+        return;
+    }
+    (@unsafe.Pointer.To<TParse>((@unsafe.Pointer)pParse)).Value.Fnested = (Tu8)((@unsafe.Pointer.To<TParse>((@unsafe.Pointer)pParse)).Value.Fnested + 1);
+    libc.Xmemcpy(tls, bp, pParse + (uintptr)(uint64)(libc.UintptrFromInt32(0) + 288), libc.Uint64FromInt64(440) - (uint64)(libc.UintptrFromInt32(0) + 288));
+    libc.Xmemset(tls, pParse + (uintptr)(uint64)(libc.UintptrFromInt32(0) + 288), 0, libc.Uint64FromInt64(440) - (uint64)(libc.UintptrFromInt32(0) + 288));
+    (@unsafe.Pointer.To<Tu32>(__ccgo_ptr(db + 44))).Value |= (uint32)DBFLAG_PreferBuiltin;
+    _sqlite3RunParser(tls, pParse, zSql);
+    (@unsafe.Pointer.To<Tsqlite3>((@unsafe.Pointer)db)).Value.FmDbFlags = savedDbFlags;
+    _sqlite3DbFree__ccgo_gp(tls, (@unsafe.Pointer)db, zSql);
+    libc.Xmemcpy(tls, pParse + (uintptr)(uint64)(libc.UintptrFromInt32(0) + 288), bp, libc.Uint64FromInt64(440) - (uint64)(libc.UintptrFromInt32(0) + 288));
+    (@unsafe.Pointer.To<TParse>((@unsafe.Pointer)pParse)).Value.Fnested = (Tu8)((@unsafe.Pointer.To<TParse>((@unsafe.Pointer)pParse)).Value.Fnested - 1);
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } }
 
 } // end sqlite3_package

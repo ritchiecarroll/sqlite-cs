@@ -5,7 +5,6 @@
 namespace go.modernc.org;
 
 using sqlite3 = go.modernc.org.sqlite.lib.sqlite3_package;
-using static sqlite_package;
 
 partial class sqlite_package {
 
@@ -14,13 +13,9 @@ partial struct Error {
     internal nint code;
 }
 
-} partial class sqliteᴛError {
+internal static @string Error⁔(/*this*/ ref Error e) { return e.msg; }
 
-public static @string Error(this ref Error e) { return e.msg; }
-
-public static nint Code(this ref Error e) { return e.code; }
-
-} partial class sqlite_package {
+internal static nint Code⁔(/*this*/ ref Error e) { return e.code; }
 
 [GoLazy] partial class lazyᴛErrorCodeString { public static readonly ж<map<nint, @string>> ᏑErrorCodeString = new StaticBox<map<nint, @string>>(new map<nint, @string>{
     [sqlite3.SQLITE_ABORT] = "Callback routine requested an abort (SQLITE_ABORT)",

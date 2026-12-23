@@ -55,10 +55,10 @@ using static go.github.com.dustin.go_humanize.humanize_package;
 [assembly: GoPositionMap("github.com/dustin/go-humanize@v1.1.0/comma.go", "comma.cs", "AAsehIKogpaCgqaCgoKUgpSCgoKCgoKCgpS4goKUroKClIKUgqaCgoKmlIKCgoKClIKClJSCgpQAAhKCgoKmgoKAgqSqgoKCgoKmgoKCgpSCgoKClLS0lIKsgoKsgoI=")]
 [assembly: GoPositionMap("github.com/dustin/go-humanize@v1.1.0/commaf.go", "commaf.cs", "AAkcooKClKaCgoKmlIKCgoKClIKClJSCgpQ=")]
 [assembly: GoPositionMap("github.com/dustin/go-humanize@v1.1.0/ftoa.go", "ftoa.cs", "AAcQgoKUgoKCgpSClJSmgoKClIKClJSogqqC")]
-[assembly: GoPositionMap("github.com/dustin/go-humanize@v1.1.0/number.go", "number.cs", "AAciAAsaAAxIqoKUgpSCqIKCgoKUgpiCloKCgrgAABKCgpSCAAISgoKUggACEoKCzIKCgoKClIKolpaCgoK6gqiEgqaqgg==")]
+[assembly: GoPositionMap("github.com/dustin/go-humanize@v1.1.0/number.go", "number.cs", "AAciAAsaAAxIioKUgpSCqIKCgoKUgpiCloKCgrgAABKCgpSCAAISgoKUggACEoKCzIKCgoKClIKolpaCgoK6gqiEgqaqgg==")]
 [assembly: GoPositionMap("github.com/dustin/go-humanize@v1.1.0/ordinals.go", "ordinals.cs", "AAYQgoKUgsaCxoLG")]
-[assembly: GoPositionMap("github.com/dustin/go-humanize@v1.1.0/si.go", "si.cs", "AAkUABgwnIKCgoKUgqbMuoKCgpSClMqCgoKUgpSUAAIUgoKUgoIAARCCgoKmmIKCppSCAAIWgoIAAhCCgqaegoKClIKUgg==")]
-[assembly: GoPositionMap("github.com/dustin/go-humanize@v1.1.0/times.go", "times.cs", "ABAuggAIMAATNoIAAhKigpSCgqaogpSCgoKCgpS0tJSmgoiU", "94-96:1")]
+[assembly: GoPositionMap("github.com/dustin/go-humanize@v1.1.0/si.go", "si.cs", "AAkUABgwvIKCgoKUgqasuoKCgpSClMqCgoKUgpSUAAIUgoKUgoIAARCCgoKmmIKCppSCAAIWgoIAAhCCgqaegoKClIKUgg==")]
+[assembly: GoPositionMap("github.com/dustin/go-humanize@v1.1.0/times.go", "times.cs", "ABAuggAIMAATNoIAAhKCgpSCgqaogpSCgoKCgpS0tJSmgoiU", "94-96:1")]
 // </GoSourcePositionMaps>
 
 namespace go.github.com.dustin.go_humanize;
@@ -75,6 +75,13 @@ public static partial class humanize_package
     // <TypeAccessibility>
     public partial struct RelTimeMagnitude {}
     // </TypeAccessibility>
+
+    // This package initializes from ᴛᴛinit (package_init.cs). A program's entry point runs
+    // it before main; with no Go main to do that (a library used from C#, a test host), this runs it.
+
+    // <PackageInitializers>
+    [GoInit] internal static void initᴛᴛpackage() => builtin.initLibrary(ᴛᴛinit);
+    // </PackageInitializers>
 
     // Go initializes an imported package before the importing package, for every import
     // form - not only the blank one. .NET would never load an assembly nothing has touched

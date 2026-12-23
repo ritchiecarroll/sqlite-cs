@@ -130,12 +130,12 @@ public static partial int32 Xisalnum(ж<TLS> tls, int32 c) {
     if (__ccgo_strace) {
         trc("tls=%v c=%v, (%v:)", tls.OrTypedNil(), c, origin(2));
     }
-    return Bool32(func(int32 () => {
+    return Bool32(func([GoFunc("Xisalnum.func1")] int32 () => {
         if (0 != 0) {
             return Xisalpha(tls, c);
         }
         return Bool32(((uint32)c | (uint32)32) - (uint32)'a' < (uint32)26);
-    })() != 0 || func(int32 () => {
+    })() != 0 || func([GoFunc("Xisalnum.func2")] int32 () => {
         if (0 != 0) {
             return Xisdigit(tls, c);
         }
@@ -217,7 +217,7 @@ public static partial int32 Xisxdigit(ж<TLS> tls, int32 c) {
     if (__ccgo_strace) {
         trc("tls=%v c=%v, (%v:)", tls.OrTypedNil(), c, origin(2));
     }
-    return Bool32(func(int32 () => {
+    return Bool32(func([GoFunc("Xisxdigit.func1")] int32 () => {
         if (0 != 0) {
             return Xisdigit(tls, c);
         }
@@ -773,10 +773,10 @@ internal static int32 a_ctz_32(ref TLS tls, uint32_t x) {
     return (int32)_sdebruijn32[((uint32_t)(x & ((uint32_t)0 - x)) * ((uint32_t)0x076be629) >> 27)];
 }
 
-[GoLazy] partial class lazyᴛ_sdebruijn32 { internal static array<int8> _sdebruijn32 = new int8[]{
+[GoLazy] partial class lazyᴛ_sdebruijn32 { internal static array<int8> _sdebruijn32 = array<int8>([
     (int8)0, (int8)1, (int8)23, (int8)2, (int8)29, (int8)24, (int8)19, (int8)3, (int8)30, (int8)27, (int8)25, (int8)11, (int8)20, (int8)8, (int8)4, (int8)13,
     (int8)31, (int8)22, (int8)28, (int8)18, (int8)26, (int8)10, (int8)7, (int8)12, (int8)21, (int8)17, (int8)9, (int8)6, (int8)16, (int8)5, (int8)15, (int8)14
-}.array(); }
+]); }
 
 partial struct __timerᴛ1 /*dyn*/ {
     internal int32 timerid;
@@ -794,7 +794,8 @@ public static partial size_t Xwcrtomb(ж<TLS> tls, uintptr sʗp, wchar_t wc, uin
     ref var s = ref heap(sʗp, out var Ꮡs);
 
     if (__ccgo_strace) {
-        trc("tls=%v s=%v wc=%v st=%v, (%v:)", tls.OrTypedNil(), s, wc, st, origin(2));
+        var evalᴛ1 = origin(2);
+        trc("tls=%v s=%v wc=%v st=%v, (%v:)", tls.OrTypedNil(), s, wc, st, evalᴛ1);
     }
     if (!(s != 0)) {
         return (uint64)1;
@@ -802,7 +803,7 @@ public static partial size_t Xwcrtomb(ж<TLS> tls, uintptr sʗp, wchar_t wc, uin
     if ((uint32)wc < (uint32)0x80) {
         (@unsafe.Pointer.To<int8>((@unsafe.Pointer)s)).Value = (int8)wc;
         return (uint64)1;
-    } else if (func(int32 () => {
+    } else if (func([GoFunc("Xwcrtomb.func1")] int32 () => {
         if (!!((int32)(~@unsafe.Pointer.To<uintptr>((@unsafe.Pointer)(@unsafe.Pointer.To<__pthread>((@unsafe.Pointer)__pthread_self(ref (tls).DerefOrNull()))).Value.locale)) != 0)) {
             return 4;
         }
@@ -834,100 +835,91 @@ public static partial size_t Xwcrtomb(ж<TLS> tls, uintptr sʗp, wchar_t wc, uin
     return Uint64FromInt32(-1);
 }
 
-public static partial size_t Xwcsrtombs(ж<TLS> tls, uintptr sʗp, uintptr ws, size_t n, uintptr st) {
-    GoFrame ᒐ = default;
-    try {
-        ref var s = ref heap(sʗp, out var Ꮡs);
+public static partial size_t Xwcsrtombs(ж<TLS> tls, uintptr sʗp, uintptr ws, size_t n, uintptr st) { GoFrame ᒐ = default; try {
+    ref var s = ref heap(sʗp, out var Ꮡs);
 
-        if (__ccgo_strace) {
-            trc("tls=%v s=%v ws=%v n=%v st=%v, (%v:)", tls.OrTypedNil(), s, ws, n, st, origin(2));
-        }
-        var bp = tls.Alloc(4);
-        defer(tls.Free, (nint)4, ref ᒐ);
+    if (__ccgo_strace) {
+        var evalᴛ1 = origin(2);
+        trc("tls=%v s=%v ws=%v n=%v st=%v, (%v:)", tls.OrTypedNil(), s, ws, n, st, evalᴛ1);
+    }
+    var bp = tls.Alloc(4);
+    defer(tls.Free, (nint)4, ref ᒐ);
 
-        uintptr ws2 = default;
+    uintptr ws2 = default;
 
-        size_t N = n;
-        size_t l = default;
-        if (!(s != 0)) {
-            n = (uint64)0;
-            ws2 = ~@unsafe.Pointer.To<uintptr>((@unsafe.Pointer)ws);
-            for (; ~@unsafe.Pointer.To<wchar_t>((@unsafe.Pointer)ws2) != 0; ws2 += 2) {
-                if ((uint32)(~@unsafe.Pointer.To<wchar_t>((@unsafe.Pointer)ws2)) >= 0x80) {
-                    l = Xwcrtomb(tls, bp, ~@unsafe.Pointer.To<wchar_t>((@unsafe.Pointer)ws2), (uintptr)0);
-                    if (!(l + (uint64)1 != 0)) {
-                        return Uint64FromInt32(-1);
-                    }
-                    n = n + l;
-                } else {
-                    n++;
-                }
-            }
-            return n;
-        }
-        while (n >= (uint64)4) {
-            if ((uint32)(~@unsafe.Pointer.To<wchar_t>((@unsafe.Pointer)(~@unsafe.Pointer.To<uintptr>((@unsafe.Pointer)ws)))) - 1 >= 0x7f) {
-                if (!((int32)(~@unsafe.Pointer.To<wchar_t>((@unsafe.Pointer)(~@unsafe.Pointer.To<uintptr>((@unsafe.Pointer)ws)))) != 0)) {
-                    (@unsafe.Pointer.To<int8>((@unsafe.Pointer)s)).Value = (int8)0;
-                    (@unsafe.Pointer.To<uintptr>((@unsafe.Pointer)ws)).Value = (uintptr)0;
-                    return N - n;
-                }
-                l = Xwcrtomb(tls, s, ~@unsafe.Pointer.To<wchar_t>((@unsafe.Pointer)(~@unsafe.Pointer.To<uintptr>((@unsafe.Pointer)ws))), (uintptr)0);
+    size_t N = n;
+    size_t l = default;
+    if (!(s != 0)) {
+        n = (uint64)0;
+        ws2 = ~@unsafe.Pointer.To<uintptr>((@unsafe.Pointer)ws);
+        for (; ~@unsafe.Pointer.To<wchar_t>((@unsafe.Pointer)ws2) != 0; ws2 += 2) {
+            if ((uint32)(~@unsafe.Pointer.To<wchar_t>((@unsafe.Pointer)ws2)) >= 0x80) {
+                l = Xwcrtomb(tls, bp, ~@unsafe.Pointer.To<wchar_t>((@unsafe.Pointer)ws2), (uintptr)0);
                 if (!(l + (uint64)1 != 0)) {
                     return Uint64FromInt32(-1);
                 }
-                s += (uintptr)l;
-                n = n - l;
+                n = n + l;
             } else {
-                (@unsafe.Pointer.To<int8>((@unsafe.Pointer)PostIncUintptr(Ꮡs, 1))).Value = (int8)(~@unsafe.Pointer.To<wchar_t>((@unsafe.Pointer)(~@unsafe.Pointer.To<uintptr>((@unsafe.Pointer)ws))));
-                n--;
+                n++;
             }
-            (@unsafe.Pointer.To<uintptr>((@unsafe.Pointer)ws)).Value += 2;
         }
-        while (n != 0) {
-            if ((uint32)(~@unsafe.Pointer.To<wchar_t>((@unsafe.Pointer)(~@unsafe.Pointer.To<uintptr>((@unsafe.Pointer)ws)))) - 1 >= 0x7f) {
-                if (!((int32)(~@unsafe.Pointer.To<wchar_t>((@unsafe.Pointer)(~@unsafe.Pointer.To<uintptr>((@unsafe.Pointer)ws)))) != 0)) {
-                    (@unsafe.Pointer.To<int8>((@unsafe.Pointer)s)).Value = (int8)0;
-                    (@unsafe.Pointer.To<uintptr>((@unsafe.Pointer)ws)).Value = (uintptr)0;
-                    return N - n;
-                }
-                l = Xwcrtomb(tls, bp, ~@unsafe.Pointer.To<wchar_t>((@unsafe.Pointer)(~@unsafe.Pointer.To<uintptr>((@unsafe.Pointer)ws))), (uintptr)0);
-                if (!(l + (uint64)1 != 0)) {
-                    return Uint64FromInt32(-1);
-                }
-                if (l > n) {
-                    return N - n;
-                }
-                Xwcrtomb(tls, s, ~@unsafe.Pointer.To<wchar_t>((@unsafe.Pointer)(~@unsafe.Pointer.To<uintptr>((@unsafe.Pointer)ws))), (uintptr)0);
-                s += (uintptr)l;
-                n = n - l;
-            } else {
-                (@unsafe.Pointer.To<int8>((@unsafe.Pointer)PostIncUintptr(Ꮡs, 1))).Value = (int8)(~@unsafe.Pointer.To<wchar_t>((@unsafe.Pointer)(~@unsafe.Pointer.To<uintptr>((@unsafe.Pointer)ws))));
-                n--;
+        return n;
+    }
+    while (n >= (uint64)4) {
+        if ((uint32)(~@unsafe.Pointer.To<wchar_t>((@unsafe.Pointer)(~@unsafe.Pointer.To<uintptr>((@unsafe.Pointer)ws)))) - 1 >= 0x7f) {
+            if (!((int32)(~@unsafe.Pointer.To<wchar_t>((@unsafe.Pointer)(~@unsafe.Pointer.To<uintptr>((@unsafe.Pointer)ws)))) != 0)) {
+                (@unsafe.Pointer.To<int8>((@unsafe.Pointer)s)).Value = (int8)0;
+                (@unsafe.Pointer.To<uintptr>((@unsafe.Pointer)ws)).Value = (uintptr)0;
+                return N - n;
             }
-            (@unsafe.Pointer.To<uintptr>((@unsafe.Pointer)ws)).Value += 2;
+            l = Xwcrtomb(tls, s, ~@unsafe.Pointer.To<wchar_t>((@unsafe.Pointer)(~@unsafe.Pointer.To<uintptr>((@unsafe.Pointer)ws))), (uintptr)0);
+            if (!(l + (uint64)1 != 0)) {
+                return Uint64FromInt32(-1);
+            }
+            s += (uintptr)l;
+            n = n - l;
+        } else {
+            (@unsafe.Pointer.To<int8>((@unsafe.Pointer)PostIncUintptr(Ꮡs, 1))).Value = (int8)(~@unsafe.Pointer.To<wchar_t>((@unsafe.Pointer)(~@unsafe.Pointer.To<uintptr>((@unsafe.Pointer)ws))));
+            n--;
         }
-        return N;
+        (@unsafe.Pointer.To<uintptr>((@unsafe.Pointer)ws)).Value += 2;
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); return default; }
-    finally { ᒐ.Run(); }
-}
-
-public static partial size_t Xwcstombs(ж<TLS> tls, uintptr s, uintptr ws, size_t n) {
-    GoFrame ᒐ = default;
-    try {
-        if (__ccgo_strace) {
-            trc("tls=%v s=%v ws=%v n=%v, (%v:)", tls.OrTypedNil(), s, ws, n, origin(2));
+    while (n != 0) {
+        if ((uint32)(~@unsafe.Pointer.To<wchar_t>((@unsafe.Pointer)(~@unsafe.Pointer.To<uintptr>((@unsafe.Pointer)ws)))) - 1 >= 0x7f) {
+            if (!((int32)(~@unsafe.Pointer.To<wchar_t>((@unsafe.Pointer)(~@unsafe.Pointer.To<uintptr>((@unsafe.Pointer)ws)))) != 0)) {
+                (@unsafe.Pointer.To<int8>((@unsafe.Pointer)s)).Value = (int8)0;
+                (@unsafe.Pointer.To<uintptr>((@unsafe.Pointer)ws)).Value = (uintptr)0;
+                return N - n;
+            }
+            l = Xwcrtomb(tls, bp, ~@unsafe.Pointer.To<wchar_t>((@unsafe.Pointer)(~@unsafe.Pointer.To<uintptr>((@unsafe.Pointer)ws))), (uintptr)0);
+            if (!(l + (uint64)1 != 0)) {
+                return Uint64FromInt32(-1);
+            }
+            if (l > n) {
+                return N - n;
+            }
+            Xwcrtomb(tls, s, ~@unsafe.Pointer.To<wchar_t>((@unsafe.Pointer)(~@unsafe.Pointer.To<uintptr>((@unsafe.Pointer)ws))), (uintptr)0);
+            s += (uintptr)l;
+            n = n - l;
+        } else {
+            (@unsafe.Pointer.To<int8>((@unsafe.Pointer)PostIncUintptr(Ꮡs, 1))).Value = (int8)(~@unsafe.Pointer.To<wchar_t>((@unsafe.Pointer)(~@unsafe.Pointer.To<uintptr>((@unsafe.Pointer)ws))));
+            n--;
         }
-        var bp = tls.Alloc(8);
-        defer(tls.Free, (nint)8, ref ᒐ);
-        (@unsafe.Pointer.To<uintptr>((@unsafe.Pointer)bp)).Value = ws;
-
-        return Xwcsrtombs(tls, s, bp, n, (uintptr)0);
+        (@unsafe.Pointer.To<uintptr>((@unsafe.Pointer)ws)).Value += 2;
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); return default; }
-    finally { ᒐ.Run(); }
-}
+    return N;
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); return default; } finally { ᒐ.Run(); } }
+
+public static partial size_t Xwcstombs(ж<TLS> tls, uintptr s, uintptr ws, size_t n) { GoFrame ᒐ = default; try {
+    if (__ccgo_strace) {
+        trc("tls=%v s=%v ws=%v n=%v, (%v:)", tls.OrTypedNil(), s, ws, n, origin(2));
+    }
+    var bp = tls.Alloc(8);
+    defer(tls.Free, (nint)8, ref ᒐ);
+    (@unsafe.Pointer.To<uintptr>((@unsafe.Pointer)bp)).Value = ws;
+
+    return Xwcsrtombs(tls, s, bp, n, (uintptr)0);
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); return default; } finally { ᒐ.Run(); } }
 
 public static partial uintptr X__strchrnul(ж<TLS> tls, uintptr s, int32 c) {
     if (__ccgo_strace) {

@@ -7,8 +7,7 @@ using driver = database.sql.driver_package;
 using errors = errors_package;
 using database;
 using database.sql;
-using ꓸꓸꓸint32 = Span<int32>;
-using static vtab_package;
+using ꓸꓸꓸint32 = variadic<int32>;
 
 partial class vtab_package {
 
@@ -18,32 +17,28 @@ partial struct Context {
     internal Funcꓸꓸꓸ<int32, int32, error> config;
 }
 
-} partial class vtabᴛContext {
-
-public static error Declare(this Context c, @string schema) {
+internal static partial error Declare⁔(/*this*/ Context c, @string schema) {
     if (c.declare == nil) {
         return errors.New("vtab: declare not available in this context");
     }
     return c.declare(schema);
 }
 
-public static error EnableConstraintSupport(this Context c) {
+internal static partial error EnableConstraintSupport⁔(/*this*/ Context c) {
     if (c.constraintSupport == nil) {
         return errors.New("vtab: constraint support not available in this context");
     }
     return c.constraintSupport();
 }
 
-public static error Config(this Context c, int32 op, params ꓸꓸꓸint32 argsʗp) {
-    var args = argsʗp.sslice();
+internal static partial error Config⁔(/*this*/ Context c, int32 op, params ꓸꓸꓸint32 argsʗp) {
+    var args = argsʗp;
 
     if (c.config == nil) {
         return errors.New("vtab: config not available in this context");
     }
     return c.config(op, args.ꓸꓸꓸ);
 }
-
-} partial class vtab_package {
 
 public static Context NewContext(Func<@string, error> declare) { return new Context(declare: declare); }
 
@@ -154,7 +149,7 @@ internal static Func<@string, Module, error> registerHook;
 
 public static void SetRegisterFunc(Func<@string, Module, error> fn) { registerHook = fn; }
 
-public static error RegisterModule(ж<sql.DB> Ꮡdb, @string name, Module m) {
+public static partial error RegisterModule(ж<sql.DB> Ꮡdb, @string name, Module m) {
     ref var db = ref Ꮡdb.DerefOrNull();
 
     if (name == ""u8) {

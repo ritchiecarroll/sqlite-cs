@@ -20,7 +20,6 @@ using database.sql;
 using go.modernc.org;
 using go.modernc.org.libc.sys;
 using go.sync;
-using static sqlite_package;
 
 partial class sqlite_package {
 
@@ -42,90 +41,82 @@ partial struct conn {
     internal bool errorRcMode;
 }
 
-internal static (ж<conn>, error) newConn(@string dsn) {
-    GoFrame ᒐ = default;
-    try {
-        @string query = default;
-        @string vfsName = default;
+internal static (ж<conn>, error) newConn(@string dsn) { GoFrame ᒐ = default; try {
+    @string query = default, vfsName = default;
 
-        nint pos = strings.IndexRune(dsn, '?');
-        if (pos >= 1) {
-            query = dsn.slice(pos + 1);
-            error errΔ1 = default;
-            (vfsName, errΔ1) = getVFSName(query);
-            if (errΔ1 != nil) {
-                return (default, errΔ1);
-            }
-
-            if (!strings.HasPrefix(dsn, "file:")) {
-                dsn = dsn.slice(0, pos);
-            }
+    nint pos = strings.IndexRune(dsn, '?');
+    if (pos >= 1) {
+        query = dsn.slice(pos + 1);
+        error errΔ1 = default;
+        (vfsName, errΔ1) = getVFSName(query);
+        if (errΔ1 != nil) {
+            return (default, errΔ1);
         }
 
-        ref var errorRcMode = ref heap<bool>(out var ᏑerrorRcMode);
-        ref var err = ref heap<error>(out var Ꮡerr);
-        (errorRcMode, err) = getErrorRcMode(query);
-        if (err != nil) {
-            return (default, err);
+        if (!strings.HasPrefix(dsn, "file:")) {
+            dsn = dsn.slice(0, pos);
         }
-        (var defensiveMode, err) = getDefensiveMode(query);
-        if (err != nil) {
-            return (default, err);
-        }
-        var c = Ꮡ(new conn(tls: Δlibc.NewTLS(), errorRcMode: errorRcMode));
-        uintptr db = default;
-        {
-            var cʗ1 = c;
-            var gateErr = withOpenGate(() => {
-                (db, Ꮡerr.ValueSlot) = cʗ1.openV2(
-                    dsn,
-                    vfsName,
-                    (int32)((UntypedInt)((UntypedInt)(sqlite3.SQLITE_OPEN_READWRITE | sqlite3.SQLITE_OPEN_CREATE) | sqlite3.SQLITE_OPEN_FULLMUTEX) | (int32)sqlite3.SQLITE_OPEN_URI));
-                return Ꮡerr.ValueSlot;
-            }); if (gateErr != nil) {
-                c.tls.Close();
-                return (default, gateErr);
-            }
-        }
-
-        c.db = db;
-        err = c.extendedResultCodes(true); if (err != nil) {
-            c.Close();
-            return (default, err);
-        }
-
-        var (zMain, mainErr) = Δlibc.CString("main");
-        if (mainErr != nil) {
-            c.Close();
-            return (default, mainErr);
-        }
-        defer(Δlibc.Xfree, c.tls, zMain, ref ᒐ);
-        c.inMemory = Δlibc.GoString(sqlite3.Xsqlite3_db_filename(c.tls, c.db, zMain)) == ""u8;
-
-        err = applyDefensiveConfig(c, defensiveMode); if (err != nil) {
-            c.Close();
-            return (default, err);
-        }
-
-        err = applyDQSConfig(c, query); if (err != nil) {
-            c.Close();
-            return (default, err);
-        }
-
-        err = applyQueryParams(c, query, defensiveMode); if (err != nil) {
-            c.Close();
-            return (default, err);
-        }
-
-        return (c, default);
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); return default; }
-    finally { ᒐ.Run(); }
-}
 
-} partial class sqliteᴛconn {
+    ref var errorRcMode = ref heap<bool>(out var ᏑerrorRcMode);
+    ref var err = ref heap<error>(out var Ꮡerr);
+    (errorRcMode, err) = getErrorRcMode(query);
+    if (err != nil) {
+        return (default, err);
+    }
+    (var defensiveMode, err) = getDefensiveMode(query);
+    if (err != nil) {
+        return (default, err);
+    }
+    var c = Ꮡ(new conn(tls: Δlibc.NewTLS(), errorRcMode: errorRcMode));
+    uintptr db = default;
+    {
+        var cʗ1 = c;
+        var gateErr = withOpenGate([GoFunc("newConn.func1")] () => {
+            (db, Ꮡerr.ValueSlot) = cʗ1.openV2(
+                dsn,
+                vfsName,
+                (int32)((UntypedInt)((UntypedInt)(sqlite3.SQLITE_OPEN_READWRITE | sqlite3.SQLITE_OPEN_CREATE) | sqlite3.SQLITE_OPEN_FULLMUTEX) | (int32)sqlite3.SQLITE_OPEN_URI));
+            return Ꮡerr.ValueSlot;
+        }); if (gateErr != nil) {
+            c.tls.Close();
+            return (default, gateErr);
+        }
+    }
 
-internal static (any, bool, nint) parseTime(this ж<conn> Ꮡc, @string s, nint hintIdx) {
+    c.db = db;
+    err = c.extendedResultCodes(true); if (err != nil) {
+        c.Close();
+        return (default, err);
+    }
+
+    var (zMain, mainErr) = Δlibc.CString("main");
+    if (mainErr != nil) {
+        c.Close();
+        return (default, mainErr);
+    }
+    defer(Δlibc.Xfree, c.tls, zMain, ref ᒐ);
+    c.inMemory = Δlibc.GoString(sqlite3.Xsqlite3_db_filename(c.tls, c.db, zMain)) == ""u8;
+
+    err = applyDefensiveConfig(c, defensiveMode); if (err != nil) {
+        c.Close();
+        return (default, err);
+    }
+
+    err = applyDQSConfig(c, query); if (err != nil) {
+        c.Close();
+        return (default, err);
+    }
+
+    err = applyQueryParams(c, query, defensiveMode); if (err != nil) {
+        c.Close();
+        return (default, err);
+    }
+
+    return (c, default);
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); return default; } finally { ᒐ.Run(); } }
+
+internal static (any, bool, nint) parseTime⁔(/*this*/ ж<conn> Ꮡc, @string s, nint hintIdx) {
     ref var c = ref Ꮡc.DerefOrNull();
 
     var (v, ok) = c.parseTimeString(s, strings.Index(s, "m=")); if (ok) {
@@ -134,7 +125,7 @@ internal static (any, bool, nint) parseTime(this ж<conn> Ꮡc, @string s, nint 
 
     var (ts, hadZ) = strings.CutSuffix(s, "Z");
 
-    (time.Time, error) tryFormat(@string f) {
+    [GoFunc("(*conn).parseTime.func1")] (time.Time, error) tryFormat(@string f) {
         if (Ꮡc.Value.loc != nil && !hadZ) {
             return time.ParseInLocation(f, ts, Ꮡc.Value.loc);
         }
@@ -159,7 +150,7 @@ internal static (any, bool, nint) parseTime(this ж<conn> Ꮡc, @string s, nint 
     return (s, false, -1);
 }
 
-internal static (any, bool) parseTimeString(this ref conn c, @string s0, nint x) {
+internal static (any, bool) parseTimeString⁔(/*this*/ ref conn c, @string s0, nint x) {
     @string s = s0;
     if (x > 0) {
         s = s.slice(0, x);
@@ -172,14 +163,12 @@ internal static (any, bool) parseTimeString(this ref conn c, @string s0, nint x)
     return (s0, false);
 }
 
-internal static time.Time applyTimezone(this ref conn c, time.Time t) {
+internal static time.Time applyTimezone⁔(/*this*/ ref conn c, time.Time t) {
     if (c.loc == nil) {
         return t;
     }
     return t.In(c.loc);
 }
-
-} partial class sqlite_package {
 
 internal static map<@string, @string> writeTimeFormats;
 internal static void initᴛwriteTimeFormats() { writeTimeFormats = new map<@string, @string>{
@@ -188,9 +177,7 @@ internal static void initᴛwriteTimeFormats() { writeTimeFormats = new map<@str
     ["string_no_monotonic"] = "2006-01-02 15:04:05.999999999 -0700 MST"
 }; }
 
-} partial class sqliteᴛconn {
-
-internal static @string formatTime(this ref conn c, time.Time t) {
+internal static @string formatTime⁔(/*this*/ ref conn c, time.Time t) {
     t = c.applyTimezone(t);
     if (c.writeTimeFormat == ""u8) {
         return t.String();
@@ -198,7 +185,7 @@ internal static @string formatTime(this ref conn c, time.Time t) {
     return t.Format(c.writeTimeFormat);
 }
 
-internal static (slice<byte> v, error err) columnBlob(this ref conn c, uintptr pstmt, nint iCol) {
+internal static (slice<byte> v, error err) columnBlob⁔(/*this*/ ref conn c, uintptr pstmt, nint iCol) {
     slice<byte> v = default;
     error err = default;
 
@@ -217,12 +204,12 @@ internal static (slice<byte> v, error err) columnBlob(this ref conn c, uintptr p
     return (v, default);
 }
 
-internal static (nint, error err) columnBytes(this ref conn c, uintptr pstmt, nint iCol) {
+internal static (nint, error err) columnBytes⁔(/*this*/ ref conn c, uintptr pstmt, nint iCol) {
     var v = sqlite3.Xsqlite3_column_bytes(c.tls, pstmt, (int32)iCol);
     return ((nint)v, default);
 }
 
-internal static (@string v, error err) columnText(this ref conn c, uintptr pstmt, nint iCol) {
+internal static (@string v, error err) columnText⁔(/*this*/ ref conn c, uintptr pstmt, nint iCol) {
     error err = default;
 
     var p = sqlite3.Xsqlite3_column_text(c.tls, pstmt, (int32)iCol);
@@ -240,102 +227,94 @@ internal static (@string v, error err) columnText(this ref conn c, uintptr pstmt
     return (@unsafe.String(@unsafe.SliceData(b), len), default);
 }
 
-internal static (float64 v, error err) columnDouble(this ref conn c, uintptr pstmt, nint iCol) {
+internal static (float64 v, error err) columnDouble⁔(/*this*/ ref conn c, uintptr pstmt, nint iCol) {
     float64 v = default;
 
     v = sqlite3.Xsqlite3_column_double(c.tls, pstmt, (int32)iCol);
     return (v, default);
 }
 
-internal static (int64 v, error err) columnInt64(this ref conn c, uintptr pstmt, nint iCol) {
+internal static (int64 v, error err) columnInt64⁔(/*this*/ ref conn c, uintptr pstmt, nint iCol) {
     int64 v = default;
 
     v = sqlite3.Xsqlite3_column_int64(c.tls, pstmt, (int32)iCol);
     return (v, default);
 }
 
-internal static (nint, error err) columnType(this ref conn c, uintptr pstmt, nint iCol) {
+internal static (nint, error err) columnType⁔(/*this*/ ref conn c, uintptr pstmt, nint iCol) {
     var v = sqlite3.Xsqlite3_column_type(c.tls, pstmt, (int32)iCol);
     return ((nint)v, default);
 }
 
-internal static @string columnDeclType(this ref conn c, uintptr pstmt, nint iCol) {
+internal static @string columnDeclType⁔(/*this*/ ref conn c, uintptr pstmt, nint iCol) {
     return Δlibc.GoString(sqlite3.Xsqlite3_column_decltype(c.tls, pstmt, (int32)iCol));
 }
 
-internal static (@string, error) columnName(this ref conn c, uintptr pstmt, nint n) {
+internal static (@string, error) columnName⁔(/*this*/ ref conn c, uintptr pstmt, nint n) {
     var p = sqlite3.Xsqlite3_column_name(c.tls, pstmt, (int32)n);
     return (Δlibc.GoString(p), default);
 }
 
-internal static (slice<ColumnInfo>, error err) ColumnInfo(this ж<conn> Ꮡc, @string query) {
-    slice<ColumnInfo> _ᴛ1 = default;
-    heap<error>(out var Ꮡerr);
-    GoFrame ᒐ = default;
-    try {
-        ref var c = ref Ꮡc.DerefOrNull();
-        ref var err = ref Ꮡerr.ValueSlot;
+internal static (slice<ColumnInfo>, error err) ColumnInfo⁔(/*this*/ ж<conn> Ꮡc, @string query) { slice<ColumnInfo> _ᴛ1 = default; heap<error>(out var Ꮡerr); GoFrame ᒐ = default; try {
+    ref var c = ref Ꮡc.DerefOrNull();
+    ref var err = ref Ꮡerr.ValueSlot;
 
-        (var p, err) = Δlibc.CString(query);
-        if (err != nil) {
-            (_ᴛ1, err) = (default, err); goto ᒐdone;
-        }
-        defer(Ꮡc.free, p, ref ᒐ);
-
-        ref var psql = ref heap<uintptr>(p, out var Ꮡpsql);
-        (var pstmt, err) = Ꮡc.prepareV2(Ꮡpsql);
-        if (err != nil) {
-            (_ᴛ1, err) = (default, err); goto ᒐdone;
-        }
-        if (pstmt == 0) {
-            (_ᴛ1, err) = (default, default); goto ᒐdone;
-        }
-        defer(() => {
-            var e = Ꮡc.Value.finalize(pstmt); if (Ꮡerr.ValueSlot == nil) {
-                Ꮡerr.ValueSlot = e;
-            }
-        }, ref ᒐ);
-
-        (var n, err) = c.columnCount(pstmt);
-        if (err != nil) {
-            (_ᴛ1, err) = (default, err); goto ᒐdone;
-        }
-        var info = new slice<ColumnInfo>(n);
-        foreach (var i in range(n)) {
-            var (name, errΔ1) = c.columnName(pstmt, i);
-            if (errΔ1 != nil) {
-                (_ᴛ1, err) = (default, errΔ1); goto ᒐdone;
-            }
-            info[i] = new ColumnInfo(
-                Name: name,
-                DeclType: c.columnDeclType(pstmt, i),
-                DatabaseName: Δlibc.GoString(sqlite3.Xsqlite3_column_database_name(c.tls, pstmt, (int32)i)),
-                TableName: Δlibc.GoString(sqlite3.Xsqlite3_column_table_name(c.tls, pstmt, (int32)i)),
-                OriginName: Δlibc.GoString(sqlite3.Xsqlite3_column_origin_name(c.tls, pstmt, (int32)i))
-            );
-        }
-        (_ᴛ1, err) = (info, default);
+    (var p, err) = Δlibc.CString(query);
+    if (err != nil) {
+        (_ᴛ1, err) = (default, err); goto ᒐdone;
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-    ᒐdone: return (_ᴛ1, Ꮡerr.ValueSlot);
-}
+    defer(Ꮡc.free, p, ref ᒐ);
 
-internal static (nint, error err) columnCount(this ref conn c, uintptr pstmt) {
+    ref var psql = ref heap<uintptr>(p, out var Ꮡpsql);
+    (var pstmt, err) = Ꮡc.prepareV2(Ꮡpsql);
+    if (err != nil) {
+        (_ᴛ1, err) = (default, err); goto ᒐdone;
+    }
+    if (pstmt == 0) {
+        (_ᴛ1, err) = (default, default); goto ᒐdone;
+    }
+    defer([GoFunc("(*conn).ColumnInfo.func1")] () => {
+        var e = Ꮡc.Value.finalize(pstmt); if (Ꮡerr.ValueSlot == nil) {
+            Ꮡerr.ValueSlot = e;
+        }
+    }, ref ᒐ);
+
+    (var n, err) = c.columnCount(pstmt);
+    if (err != nil) {
+        (_ᴛ1, err) = (default, err); goto ᒐdone;
+    }
+    var info = new slice<ColumnInfo>(n);
+    foreach (var i in range(n)) {
+        var (name, errΔ1) = c.columnName(pstmt, i);
+        if (errΔ1 != nil) {
+            (_ᴛ1, err) = (default, errΔ1); goto ᒐdone;
+        }
+        info[i] = new ColumnInfo(
+            Name: name,
+            DeclType: c.columnDeclType(pstmt, i),
+            DatabaseName: Δlibc.GoString(sqlite3.Xsqlite3_column_database_name(c.tls, pstmt, (int32)i)),
+            TableName: Δlibc.GoString(sqlite3.Xsqlite3_column_table_name(c.tls, pstmt, (int32)i)),
+            OriginName: Δlibc.GoString(sqlite3.Xsqlite3_column_origin_name(c.tls, pstmt, (int32)i))
+        );
+    }
+    (_ᴛ1, err) = (info, default);
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } ᒐdone: return (_ᴛ1, Ꮡerr.ValueSlot); }
+
+internal static (nint, error err) columnCount⁔(/*this*/ ref conn c, uintptr pstmt) {
     var v = sqlite3.Xsqlite3_column_count(c.tls, pstmt);
     return ((nint)v, default);
 }
 
-internal static (int64 v, error) lastInsertRowID(this ref conn c) {
+internal static (int64 v, error) lastInsertRowID⁔(/*this*/ ref conn c) {
     return (sqlite3.Xsqlite3_last_insert_rowid(c.tls, c.db), default);
 }
 
-internal static (nint, error) changes(this ref conn c) {
+internal static (nint, error) changes⁔(/*this*/ ref conn c) {
     var v = sqlite3.Xsqlite3_changes(c.tls, c.db);
     return ((nint)v, default);
 }
 
-internal static (nint, error) step(this ж<conn> Ꮡc, uintptr pstmt) {
+internal static (nint, error) step⁔(/*this*/ ж<conn> Ꮡc, uintptr pstmt) {
     ref var c = ref Ꮡc.DerefOrNull();
 
     for (;;) {
@@ -357,7 +336,7 @@ internal static (nint, error) step(this ж<conn> Ꮡc, uintptr pstmt) {
     }
 }
 
-internal static error retry(this ж<conn> Ꮡc, uintptr pstmt) {
+internal static error retry⁔(/*this*/ ж<conn> Ꮡc, uintptr pstmt) {
     ref var c = ref Ꮡc.DerefOrNull();
 
     var mu = mutexAlloc(c.tls);
@@ -382,7 +361,7 @@ internal static error retry(this ж<conn> Ꮡc, uintptr pstmt) {
         ctxWakeDone = new channel<EmptyStruct>(0);
         var ctxWakeDoneʗ1 = ctxWakeDone;
         var mʗ1 = m;
-        stop = context.AfterFunc(ctx, () => {
+        stop = context.AfterFunc(ctx, [GoFunc("(*conn).retry.func1")] () => {
             ctxWoke = mʗ1.wake();
             close(ctxWakeDoneʗ1);
         });
@@ -409,142 +388,132 @@ internal static error retry(this ж<conn> Ꮡc, uintptr pstmt) {
     return default;
 }
 
-} partial class sqlite_package {
-
 partial struct cBinding {
     internal uintptr p;
     internal int32 idx;
 }
 
-} partial class sqliteᴛconn {
+internal static (slice<cBinding> allocs, error err) bind⁔(/*this*/ ж<conn> Ꮡc, uintptr pstmt, nint n, slice<driver.NamedValue> args) { slice<cBinding> allocs = default; error err = default; GoFrame ᒐ = default; try {
+    ref var c = ref Ꮡc.DerefOrNull();
 
-internal static (slice<cBinding> allocs, error err) bind(this ж<conn> Ꮡc, uintptr pstmt, nint n, slice<driver.NamedValue> args) {
-    slice<cBinding> allocs = default;
-    error err = default;
-    GoFrame ᒐ = default;
-    try {
-        ref var c = ref Ꮡc.DerefOrNull();
+    defer([GoFunc("(*conn).bind.func1")] () => {
+        if (err == nil) {
+            return;
+        }
 
-        defer(() => {
-            if (err == nil) {
-                return;
+        Ꮡc.Value.clearBindings(pstmt, allocs);
+        Ꮡc.Value.freeAllocs(allocs);
+        allocs = default;
+    }, ref ᒐ);
+
+    var f = newArgFinder(args);
+    for (nint i = 1; i <= n; i++) {
+        var (name, errΔ1) = c.bindParameterName(pstmt, i);
+        if (errΔ1 != nil) {
+            (allocs, err) = (allocs, errΔ1); goto ᒐdone;
+        }
+
+        var (v, found) = f.find(name, i);
+        if (!found) {
+            if (name != ""u8) {
+                var evalᴛ1 = name[1..];
+                var evalᴛ2 = fmt.Errorf("missing named argument %q"u8, evalᴛ1);
+                (allocs, err) = (allocs, evalᴛ2); goto ᒐdone;
             }
 
-            Ꮡc.Value.clearBindings(pstmt, allocs);
-            Ꮡc.Value.freeAllocs(allocs);
-            allocs = default;
-        }, ref ᒐ);
+            var evalᴛ3 = fmt.Errorf("missing argument with index %d"u8, i);
+            (allocs, err) = (allocs, evalᴛ3); goto ᒐdone;
+        }
 
-        var f = newArgFinder(args);
-        for (nint i = 1; i <= n; i++) {
-            var (name, errΔ1) = c.bindParameterName(pstmt, i);
-            if (errΔ1 != nil) {
+        uintptr p = default;
+        switch (v.Value.type()) {
+        case int64 x: {
+            var errΔ2 = c.bindInt64(pstmt, i, x); if (errΔ2 != nil) {
+                (allocs, err) = (allocs, errΔ2); goto ᒐdone;
+            }
+            break;
+        }
+        case float64 x: {
+            var errΔ3 = c.bindDouble(pstmt, i, x); if (errΔ3 != nil) {
+                (allocs, err) = (allocs, errΔ3); goto ᒐdone;
+            }
+            break;
+        }
+        case bool x: {
+            nint vΔ1 = 0;
+            if (x) {
+                vΔ1 = 1;
+            }
+            var errΔ4 = c.bindInt(pstmt, i, vΔ1); if (errΔ4 != nil) {
+                (allocs, err) = (allocs, errΔ4); goto ᒐdone;
+            }
+            break;
+        }
+        case slice<byte> x: {
+            (p, errΔ1) = c.bindBlob(pstmt, i, x); if (errΔ1 != nil) {
                 (allocs, err) = (allocs, errΔ1); goto ᒐdone;
             }
-
-            var (v, found) = f.find(name, i);
-            if (!found) {
-                if (name != ""u8) {
-                    (allocs, err) = (allocs, fmt.Errorf("missing named argument %q"u8, name[1..])); goto ᒐdone;
-                }
-
-                (allocs, err) = (allocs, fmt.Errorf("missing argument with index %d"u8, i)); goto ᒐdone;
+            break;
+        }
+        case @string x: {
+            (p, errΔ1) = c.bindText(pstmt, i, x); if (errΔ1 != nil) {
+                (allocs, err) = (allocs, errΔ1); goto ᒐdone;
             }
-
-            uintptr p = default;
-            switch (v.Value.type()) {
-            case int64 x: {
-                var errΔ2 = c.bindInt64(pstmt, i, x); if (errΔ2 != nil) {
-                    (allocs, err) = (allocs, errΔ2); goto ᒐdone;
+            break;
+        }
+        case time.Time x: {
+            var exprᴛ1 = c.integerTimeFormat;
+            switch (ᐧ) {
+            case {} when exprᴛ1 == "unix"u8: {
+                var errΔ9 = c.bindInt64(pstmt, i, x.Unix()); if (errΔ9 != nil) {
+                    (allocs, err) = (allocs, errΔ9); goto ᒐdone;
                 }
                 break;
             }
-            case float64 x: {
-                var errΔ3 = c.bindDouble(pstmt, i, x); if (errΔ3 != nil) {
-                    (allocs, err) = (allocs, errΔ3); goto ᒐdone;
+            case {} when exprᴛ1 == "unix_milli"u8: {
+                var errΔ10 = c.bindInt64(pstmt, i, x.UnixMilli()); if (errΔ10 != nil) {
+                    (allocs, err) = (allocs, errΔ10); goto ᒐdone;
                 }
                 break;
             }
-            case bool x: {
-                nint vΔ1 = 0;
-                if (x) {
-                    vΔ1 = 1;
-                }
-                var errΔ4 = c.bindInt(pstmt, i, vΔ1); if (errΔ4 != nil) {
-                    (allocs, err) = (allocs, errΔ4); goto ᒐdone;
+            case {} when exprᴛ1 == "unix_micro"u8: {
+                var errΔ11 = c.bindInt64(pstmt, i, x.UnixMicro()); if (errΔ11 != nil) {
+                    (allocs, err) = (allocs, errΔ11); goto ᒐdone;
                 }
                 break;
             }
-            case slice<byte> x: {
-                (p, errΔ1) = c.bindBlob(pstmt, i, x); if (errΔ1 != nil) {
-                    (allocs, err) = (allocs, errΔ1); goto ᒐdone;
-                }
-                break;
-            }
-            case @string x: {
-                (p, errΔ1) = c.bindText(pstmt, i, x); if (errΔ1 != nil) {
-                    (allocs, err) = (allocs, errΔ1); goto ᒐdone;
-                }
-                break;
-            }
-            case time.Time x: {
-                var exprᴛ1 = c.integerTimeFormat;
-                switch (ᐧ) {
-                case {} when exprᴛ1 == "unix"u8: {
-                    var errΔ9 = c.bindInt64(pstmt, i, x.Unix()); if (errΔ9 != nil) {
-                        (allocs, err) = (allocs, errΔ9); goto ᒐdone;
-                    }
-                    break;
-                }
-                case {} when exprᴛ1 == "unix_milli"u8: {
-                    var errΔ10 = c.bindInt64(pstmt, i, x.UnixMilli()); if (errΔ10 != nil) {
-                        (allocs, err) = (allocs, errΔ10); goto ᒐdone;
-                    }
-                    break;
-                }
-                case {} when exprᴛ1 == "unix_micro"u8: {
-                    var errΔ11 = c.bindInt64(pstmt, i, x.UnixMicro()); if (errΔ11 != nil) {
-                        (allocs, err) = (allocs, errΔ11); goto ᒐdone;
-                    }
-                    break;
-                }
-                case {} when exprᴛ1 == "unix_nano"u8: {
-                    var errΔ12 = c.bindInt64(pstmt, i, x.UnixNano()); if (errΔ12 != nil) {
-                        (allocs, err) = (allocs, errΔ12); goto ᒐdone;
-                    }
-                    break;
-                }
-                default: {
-                    (p, errΔ1) = c.bindText(pstmt, i, c.formatTime(x)); if (errΔ1 != nil) {
-                        (allocs, err) = (allocs, errΔ1); goto ᒐdone;
-                    }
-                    break;
-                }}
-
-                break;
-            }
-            case null: {
-                (p, errΔ1) = c.bindNull(pstmt, i); if (errΔ1 != nil) {
-                    (allocs, err) = (allocs, errΔ1); goto ᒐdone;
+            case {} when exprᴛ1 == "unix_nano"u8: {
+                var errΔ12 = c.bindInt64(pstmt, i, x.UnixNano()); if (errΔ12 != nil) {
+                    (allocs, err) = (allocs, errΔ12); goto ᒐdone;
                 }
                 break;
             }
             default: {
-                var x = v.Value;
-                (allocs, err) = (allocs, fmt.Errorf("sqlite: invalid driver.Value type %T"u8, x)); goto ᒐdone;
+                (p, errΔ1) = c.bindText(pstmt, i, c.formatTime(x)); if (errΔ1 != nil) {
+                    (allocs, err) = (allocs, errΔ1); goto ᒐdone;
+                }
+                break;
             }}
-            if (p != 0) {
-                allocs = append(allocs, new cBinding(p, (int32)i));
-            }
-        }
-        (allocs, err) = (allocs, default);
-    }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-    ᒐdone: return (allocs, err);
-}
 
-} partial class sqlite_package {
+            break;
+        }
+        case null: {
+            (p, errΔ1) = c.bindNull(pstmt, i); if (errΔ1 != nil) {
+                (allocs, err) = (allocs, errΔ1); goto ᒐdone;
+            }
+            break;
+        }
+        default: {
+            var x = v.Value;
+            var evalᴛ4 = fmt.Errorf("sqlite: invalid driver.Value type %T"u8, x);
+            (allocs, err) = (allocs, evalᴛ4); goto ᒐdone;
+        }}
+        if (p != 0) {
+            allocs = append(allocs, new cBinding(p, (int32)i));
+        }
+    }
+    (allocs, err) = (allocs, default);
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } ᒐdone: return (allocs, err); }
 
 partial struct argFinder {
     internal slice<driver.NamedValue> args;
@@ -562,9 +531,7 @@ internal static argFinder newArgFinder(slice<driver.NamedValue> args) {
     return f;
 }
 
-} partial class sqliteᴛargFinder {
-
-internal static (driver.NamedValue, bool) find(this ref argFinder f, @string name, nint i) {
+internal static (driver.NamedValue, bool) find⁔(/*this*/ ref argFinder f, @string name, nint i) {
     if (!f.ordered) {
         return scanArgs(f.args, name, i);
     }
@@ -594,7 +561,7 @@ internal static (driver.NamedValue, bool) find(this ref argFinder f, @string nam
     return (f.args[j], true);
 }
 
-internal static (nint, bool) nameIndex(this ref argFinder f, @string name) {
+internal static (nint, bool) nameIndex⁔(/*this*/ ref argFinder f, @string name) {
     if (len(f.args) <= 32) {
         foreach (var jΔ1 in range(len(f.args))) {
             if (f.args[jΔ1].Name == name) {
@@ -616,8 +583,6 @@ internal static (nint, bool) nameIndex(this ref argFinder f, @string name) {
     return (j, ok);
 }
 
-} partial class sqlite_package {
-
 internal static (driver.NamedValue, bool) scanArgs(slice<driver.NamedValue> args, @string name, nint i) {
     foreach (var (_, v) in range(args)) {
         if (name != ""u8) {
@@ -637,9 +602,7 @@ internal static (driver.NamedValue, bool) scanArgs(slice<driver.NamedValue> args
     return (new driver.NamedValue(), false);
 }
 
-} partial class sqliteᴛconn {
-
-internal static (uintptr, error) bindNull(this ref conn c, uintptr pstmt, nint idx1) {
+internal static (uintptr, error) bindNull⁔(/*this*/ ref conn c, uintptr pstmt, nint idx1) {
     var rc = sqlite3.Xsqlite3_bind_null(c.tls, pstmt, (int32)idx1); if (rc != sqlite3.SQLITE_OK) {
         return (0, c.errstr(rc));
     }
@@ -647,7 +610,7 @@ internal static (uintptr, error) bindNull(this ref conn c, uintptr pstmt, nint i
     return (0, default);
 }
 
-internal static (uintptr, error) bindText(this ref conn c, uintptr pstmt, nint idx1, @string value) {
+internal static (uintptr, error) bindText⁔(/*this*/ ref conn c, uintptr pstmt, nint idx1, @string value) {
     var (p, err) = Δlibc.CString(value);
     if (err != nil) {
         return (0, err);
@@ -661,7 +624,7 @@ internal static (uintptr, error) bindText(this ref conn c, uintptr pstmt, nint i
     return (p, default);
 }
 
-internal static error /*err*/ bindInt(this ref conn c, uintptr pstmt, nint idx1, nint value) {
+internal static error /*err*/ bindInt⁔(/*this*/ ref conn c, uintptr pstmt, nint idx1, nint value) {
     var rc = sqlite3.Xsqlite3_bind_int(c.tls, pstmt, (int32)idx1, (int32)value); if (rc != sqlite3.SQLITE_OK) {
         return c.errstr(rc);
     }
@@ -669,7 +632,7 @@ internal static error /*err*/ bindInt(this ref conn c, uintptr pstmt, nint idx1,
     return default;
 }
 
-internal static error /*err*/ bindDouble(this ref conn c, uintptr pstmt, nint idx1, float64 value) {
+internal static error /*err*/ bindDouble⁔(/*this*/ ref conn c, uintptr pstmt, nint idx1, float64 value) {
     var rc = sqlite3.Xsqlite3_bind_double(c.tls, pstmt, (int32)idx1, value); if (rc != 0) {
         return c.errstr(rc);
     }
@@ -677,7 +640,7 @@ internal static error /*err*/ bindDouble(this ref conn c, uintptr pstmt, nint id
     return default;
 }
 
-internal static error /*err*/ bindInt64(this ref conn c, uintptr pstmt, nint idx1, int64 value) {
+internal static error /*err*/ bindInt64⁔(/*this*/ ref conn c, uintptr pstmt, nint idx1, int64 value) {
     var rc = sqlite3.Xsqlite3_bind_int64(c.tls, pstmt, (int32)idx1, value); if (rc != sqlite3.SQLITE_OK) {
         return c.errstr(rc);
     }
@@ -685,17 +648,17 @@ internal static error /*err*/ bindInt64(this ref conn c, uintptr pstmt, nint idx
     return default;
 }
 
-internal static (@string, error) bindParameterName(this ref conn c, uintptr pstmt, nint i) {
+internal static (@string, error) bindParameterName⁔(/*this*/ ref conn c, uintptr pstmt, nint i) {
     var p = sqlite3.Xsqlite3_bind_parameter_name(c.tls, pstmt, (int32)i);
     return (Δlibc.GoString(p), default);
 }
 
-internal static (nint, error err) bindParameterCount(this ref conn c, uintptr pstmt) {
+internal static (nint, error err) bindParameterCount⁔(/*this*/ ref conn c, uintptr pstmt) {
     var r = sqlite3.Xsqlite3_bind_parameter_count(c.tls, pstmt);
     return ((nint)r, default);
 }
 
-internal static error finalize(this ref conn c, uintptr pstmt) {
+internal static error finalize⁔(/*this*/ ref conn c, uintptr pstmt) {
     var rc = sqlite3.Xsqlite3_finalize(c.tls, pstmt); if (rc != sqlite3.SQLITE_OK) {
         return c.errstr(rc);
     }
@@ -703,139 +666,117 @@ internal static error finalize(this ref conn c, uintptr pstmt) {
     return default;
 }
 
-internal static (uintptr pstmt, error err) prepareV2(this ж<conn> Ꮡc, ж<uintptr> ᏑzSQL) {
-    uintptr pstmt = default;
-    error err = default;
-    GoFrame ᒐ = default;
-    try {
-        ref var c = ref Ꮡc.DerefOrNull();
-        ref var zSQL = ref ᏑzSQL.DerefOrNull();
+internal static (uintptr pstmt, error err) prepareV2⁔(/*this*/ ж<conn> Ꮡc, ж<uintptr> ᏑzSQL) { uintptr pstmt = default; error err = default; GoFrame ᒐ = default; try {
+    ref var c = ref Ꮡc.DerefOrNull();
+    ref var zSQL = ref ᏑzSQL.DerefOrNull();
 
-        uintptr ppstmt = default;
-        uintptr pptail = default;
+    uintptr ppstmt = default, pptail = default;
 
-        defer(() => {
-            Ꮡc.Value.free(ppstmt);
-            Ꮡc.Value.free(pptail);
-        }, ref ᒐ);
+    defer([GoFunc("(*conn).prepareV2.func1")] () => {
+        Ꮡc.Value.free(ppstmt);
+        Ꮡc.Value.free(pptail);
+    }, ref ᒐ);
 
-        (ppstmt, err) = c.malloc((nint)ptrSize); if (err != nil) {
-            (pstmt, err) = (0, err); goto ᒐdone;
-        }
-
-        (pptail, err) = c.malloc((nint)ptrSize); if (err != nil) {
-            (pstmt, err) = (0, err); goto ᒐdone;
-        }
-
-        for (;;) {
-            var rc = sqlite3.Xsqlite3_prepare_v2(c.tls, c.db, zSQL, -1, ppstmt, pptail);
-            switch (rc) {
-            case var ᴛ when ᴛ == sqlite3.SQLITE_OK: {
-                zSQL = ~@unsafe.Pointer.To<uintptr>((@unsafe.Pointer)pptail);
-                (pstmt, err) = (~@unsafe.Pointer.To<uintptr>((@unsafe.Pointer)ppstmt), default); goto ᒐdone;
-            }
-            case var ᴛ when ᴛ == sqliteLockedSharedcache: {
-                var errΔ2 = Ꮡc.retry(0); if (errΔ2 != nil) {
-                    (pstmt, err) = (0, errΔ2); goto ᒐdone;
-                }
-                break;
-            }
-            default: {
-                (pstmt, err) = (0, c.errstr(rc)); goto ᒐdone;
-            }}
-
-        }
+    (ppstmt, err) = c.malloc((nint)ptrSize); if (err != nil) {
+        (pstmt, err) = (0, err); goto ᒐdone;
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-    ᒐdone: return (pstmt, err);
-}
 
-internal static error /*err*/ interrupt(this ж<conn> Ꮡc, uintptr pdb) {
-    error err = default;
-    GoFrame ᒐ = default;
-    try {
-        ref var c = ref Ꮡc.DerefOrNull();
-
-        Ꮡc.of(conn.ᏑMutex).Lock();
-
-        defer(Ꮡc.of(conn.ᏑMutex).Unlock, ref ᒐ);
-
-        if (c.tls != nil) {
-            var tls = Δlibc.NewTLS();
-            sqlite3.Xsqlite3_interrupt(tls, pdb);
-            tls.Close();
-        }
-        err = default;
+    (pptail, err) = c.malloc((nint)ptrSize); if (err != nil) {
+        (pstmt, err) = (0, err); goto ᒐdone;
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-    return err;
-}
 
-internal static error extendedResultCodes(this ref conn c, bool on) {
-    var rc = sqlite3.Xsqlite3_extended_result_codes(c.tls, c.db, Δlibc.Bool32(on)); if (rc != sqlite3.SQLITE_OK) {
+    for (;;) {
+        var rc = sqlite3.Xsqlite3_prepare_v2(c.tls, c.db, zSQL, -1, ppstmt, pptail);
+        switch (rc) {
+        case var ᴛ when ᴛ == sqlite3.SQLITE_OK: {
+            zSQL = ~@unsafe.Pointer.To<uintptr>((@unsafe.Pointer)pptail);
+            (pstmt, err) = (~@unsafe.Pointer.To<uintptr>((@unsafe.Pointer)ppstmt), default); goto ᒐdone;
+        }
+        case var ᴛ when ᴛ == sqliteLockedSharedcache: {
+            var errΔ2 = Ꮡc.retry(0); if (errΔ2 != nil) {
+                (pstmt, err) = (0, errΔ2); goto ᒐdone;
+            }
+            break;
+        }
+        default: {
+            (pstmt, err) = (0, c.errstr(rc)); goto ᒐdone;
+        }}
+
+    }
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } ᒐdone: return (pstmt, err); }
+
+internal static error /*err*/ interrupt⁔(/*this*/ ж<conn> Ꮡc, uintptr pdb) { error err = default; GoFrame ᒐ = default; try {
+    ref var c = ref Ꮡc.DerefOrNull();
+
+    Ꮡc.of(conn.ᏑMutex).Lock();
+
+    defer(Ꮡc.of(conn.ᏑMutex).Unlock, ref ᒐ);
+
+    if (c.tls != nil) {
+        var tls = Δlibc.NewTLS();
+        sqlite3.Xsqlite3_interrupt(tls, pdb);
+        tls.Close();
+    }
+    err = default;
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } return err; }
+
+internal static error extendedResultCodes⁔(/*this*/ ref conn c, bool on) {
+    var evalᴛ1 = Δlibc.Bool32(on);
+    var rc = sqlite3.Xsqlite3_extended_result_codes(c.tls, c.db, evalᴛ1); if (rc != sqlite3.SQLITE_OK) {
         return c.errstr(rc);
     }
 
     return default;
 }
 
-internal static (uintptr, error) openV2(this ж<conn> Ꮡc, @string name, @string vfsName, int32 flags) {
-    GoFrame ᒐ = default;
-    try {
-        ref var c = ref Ꮡc.DerefOrNull();
+internal static (uintptr, error) openV2⁔(/*this*/ ж<conn> Ꮡc, @string name, @string vfsName, int32 flags) { GoFrame ᒐ = default; try {
+    ref var c = ref Ꮡc.DerefOrNull();
 
-        uintptr p = default;
-        uintptr s = default;
-        uintptr vfs = default;
+    uintptr p = default, s = default, vfs = default;
 
-        defer(() => {
-            if (p != 0) {
-                Ꮡc.Value.free(p);
-            }
-            if (s != 0) {
-                Ꮡc.Value.free(s);
-            }
-            if (vfs != 0) {
-                Ꮡc.Value.free(vfs);
-            }
-        }, ref ᒐ);
-
-        (p, var err) = c.malloc((nint)ptrSize);
-        if (err != nil) {
-            return (0, err);
+    defer([GoFunc("(*conn).openV2.func1")] () => {
+        if (p != 0) {
+            Ꮡc.Value.free(p);
         }
-
-        (s, err) = Δlibc.CString(name); if (err != nil) {
-            return (0, err);
+        if (s != 0) {
+            Ꮡc.Value.free(s);
         }
-
-        if (vfsName != ""u8) {
-            (vfs, err) = Δlibc.CString(vfsName); if (err != nil) {
-                return (0, err);
-            }
+        if (vfs != 0) {
+            Ꮡc.Value.free(vfs);
         }
+    }, ref ᒐ);
 
-        var rc = sqlite3.Xsqlite3_open_v2(c.tls, s, p, flags, vfs); if (rc != sqlite3.SQLITE_OK) {
-            var dbh = ~@unsafe.Pointer.To<uintptr>((@unsafe.Pointer)p);
-            error errΔ1 = default;
-            if (dbh != 0) {
-                errΔ1 = errstrForDB(c.tls, rc, dbh, c.errorRcMode);
-                sqlite3.Xsqlite3_close_v2(c.tls, dbh);
-            } else {
-                errΔ1 = c.errstr(rc);
-            }
-            return (0, errΔ1);
-        }
-
-        return (~@unsafe.Pointer.To<uintptr>((@unsafe.Pointer)p), default);
+    (p, var err) = c.malloc((nint)ptrSize);
+    if (err != nil) {
+        return (0, err);
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); return default; }
-    finally { ᒐ.Run(); }
-}
 
-internal static (uintptr, error) malloc(this ref conn c, nint n) {
+    (s, err) = Δlibc.CString(name); if (err != nil) {
+        return (0, err);
+    }
+
+    if (vfsName != ""u8) {
+        (vfs, err) = Δlibc.CString(vfsName); if (err != nil) {
+            return (0, err);
+        }
+    }
+
+    var rc = sqlite3.Xsqlite3_open_v2(c.tls, s, p, flags, vfs); if (rc != sqlite3.SQLITE_OK) {
+        var dbh = ~@unsafe.Pointer.To<uintptr>((@unsafe.Pointer)p);
+        error errΔ1 = default;
+        if (dbh != 0) {
+            errΔ1 = errstrForDB(c.tls, rc, dbh, c.errorRcMode);
+            sqlite3.Xsqlite3_close_v2(c.tls, dbh);
+        } else {
+            errΔ1 = c.errstr(rc);
+        }
+        return (0, errΔ1);
+    }
+
+    return (~@unsafe.Pointer.To<uintptr>((@unsafe.Pointer)p), default);
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); return default; } finally { ᒐ.Run(); } }
+
+internal static (uintptr, error) malloc⁔(/*this*/ ref conn c, nint n) {
     var p = Δlibc.Xmalloc(c.tls, (typesꓸSize_t)n); if (p != 0 || n == 0) {
         return (p, default);
     }
@@ -843,45 +784,39 @@ internal static (uintptr, error) malloc(this ref conn c, nint n) {
     return (0, fmt.Errorf("sqlite: cannot allocate %d bytes of memory"u8, n));
 }
 
-internal static void free(this ref conn c, uintptr p) {
+internal static void free⁔(/*this*/ ref conn c, uintptr p) {
     if (p != 0) {
         Δlibc.Xfree(c.tls, p);
     }
 }
 
-internal static void freeAllocs(this ref conn c, slice<cBinding> allocs) {
+internal static void freeAllocs⁔(/*this*/ ref conn c, slice<cBinding> allocs) {
     foreach (var (_, v) in range(allocs)) {
         c.free(v.p);
     }
 }
 
-internal static int32 dbConfigBool(this ж<conn> Ꮡc, int32 op, bool onoff) {
-    GoFrame ᒐ = default;
-    try {
-        ref var c = ref Ꮡc.DerefOrNull();
+internal static int32 dbConfigBool⁔(/*this*/ ж<conn> Ꮡc, int32 op, bool onoff) { GoFrame ᒐ = default; try {
+    ref var c = ref Ꮡc.DerefOrNull();
 
-        int32 v = default;
-        if (onoff) {
-            v = 1;
-        }
-        UntypedInt vaSlot = 8;
-        var bp = Δlibc.Xmalloc(c.tls, (typesꓸSize_t)(2 * vaSlot));
-        if (bp == 0) {
-            return sqlite3.SQLITE_NOMEM;
-        }
-        defer(Δlibc.Xfree, c.tls, bp, ref ᒐ);
-        return sqlite3.Xsqlite3_db_config(c.tls, c.db, op,
-            Δlibc.VaList(bp, v, (uintptr)0));
+    int32 v = default;
+    if (onoff) {
+        v = 1;
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); return default; }
-    finally { ᒐ.Run(); }
-}
+    UntypedInt vaSlot = 8;
+    var bp = Δlibc.Xmalloc(c.tls, (typesꓸSize_t)(2 * vaSlot));
+    if (bp == 0) {
+        return sqlite3.SQLITE_NOMEM;
+    }
+    defer(Δlibc.Xfree, c.tls, bp, ref ᒐ);
+    var evalᴛ1 = Δlibc.VaList(bp, v, (uintptr)0);
+    return sqlite3.Xsqlite3_db_config(c.tls, c.db, op,
+        evalᴛ1);
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); return default; } finally { ᒐ.Run(); } }
 
-internal static error errstr(this ref conn c, int32 rc) {
+internal static error errstr⁔(/*this*/ ref conn c, int32 rc) {
     return errstrForDB(c.tls, rc, c.db, c.errorRcMode);
 }
-
-} partial class sqlite_package {
 
 internal static error errstrForDB(ж<Δlibc.TLS> tls, int32 rc, uintptr db, bool errorRcMode) {
     var pStr = sqlite3.Xsqlite3_errstr(tls, rc);
@@ -911,70 +846,53 @@ internal static error errstrForDB(ж<Δlibc.TLS> tls, int32 rc, uintptr db, bool
 
 }
 
-} partial class sqliteᴛconn {
-
-internal static (driver.Tx dt, error err) Begin(this ж<conn> Ꮡc) {
-    driver.Tx dt = default;
-    error err = default;
-    GoFrame ᒐ = default;
-    try {
-        if (dmesgs) {
-            defer(() => {
-                dmesg("conn %p: (driver.Tx %p, err %v)", Ꮡc.OrTypedNil(), dt, err);
-            }, ref ᒐ);
-        }
-        (dt, err) = Ꮡc.begin(context.Background(), new driver.TxOptions());
+internal static (driver.Tx dt, error err) Begin⁔(/*this*/ ж<conn> Ꮡc) { driver.Tx dt = default; error err = default; GoFrame ᒐ = default; try {
+    if (dmesgs) {
+        defer([GoFunc("(*conn).Begin.func1")] () => {
+            dmesg("conn %p: (driver.Tx %p, err %v)", Ꮡc.OrTypedNil(), dt, err);
+        }, ref ᒐ);
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-    return (dt, err);
-}
+    (dt, err) = Ꮡc.begin(context.Background(), new driver.TxOptions());
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } return (dt, err); }
 
-internal static (driver.Tx t, error err) begin(this ж<conn> Ꮡc, context.Context ctx, driver.TxOptions opts) {
+internal static (driver.Tx t, error err) begin⁔(/*this*/ ж<conn> Ꮡc, context.Context ctx, driver.TxOptions opts) {
     var (ᴛ1, ᴛ2) = newTx(ctx, Ꮡc, opts);
     return (new txжTx(ᴛ1), ᴛ2);
 }
 
-internal static error /*err*/ Close(this ж<conn> Ꮡc) {
-    error err = default;
-    GoFrame ᒐ = default;
-    try {
-        ref var c = ref Ꮡc.DerefOrNull();
+internal static error /*err*/ Close⁔(/*this*/ ж<conn> Ꮡc) { error err = default; GoFrame ᒐ = default; try {
+    ref var c = ref Ꮡc.DerefOrNull();
 
-        if (dmesgs) {
-            defer(() => {
-                dmesg("conn %p: err %v", Ꮡc.OrTypedNil(), err);
-            }, ref ᒐ);
-        }
-        Ꮡc.of(conn.ᏑMutex).Lock();
-
-        defer(Ꮡc.of(conn.ᏑMutex).Unlock, ref ᒐ);
-
-        if (c.db != 0) {
-            unregisterAuthorizer(c.db);
-            unregisterHooks(c.db);
-            ᏑcancellationFlags.Delete(c.db);
-            ᏑbusyConns.Delete(c.db);
-            c.canceledRegistered = false;
-            var errΔ1 = c.closeV2(c.db); if (errΔ1 != nil) {
-                err = errΔ1; goto ᒐdone;
-            }
-
-            c.db = 0;
-        }
-
-        if (c.tls != nil) {
-            c.tls.Close();
-            c.tls = default;
-        }
-        err = default;
+    if (dmesgs) {
+        defer([GoFunc("(*conn).Close.func1")] () => {
+            dmesg("conn %p: err %v", Ꮡc.OrTypedNil(), err);
+        }, ref ᒐ);
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-    ᒐdone: return err;
-}
+    Ꮡc.of(conn.ᏑMutex).Lock();
 
-internal static error closeV2(this ref conn c, uintptr db) {
+    defer(Ꮡc.of(conn.ᏑMutex).Unlock, ref ᒐ);
+
+    if (c.db != 0) {
+        unregisterAuthorizer(c.db);
+        unregisterHooks(c.db);
+        ᏑcancellationFlags.Delete(c.db);
+        ᏑbusyConns.Delete(c.db);
+        c.canceledRegistered = false;
+        var errΔ1 = c.closeV2(c.db); if (errΔ1 != nil) {
+            err = errΔ1; goto ᒐdone;
+        }
+
+        c.db = 0;
+    }
+
+    if (c.tls != nil) {
+        c.tls.Close();
+        c.tls = default;
+    }
+    err = default;
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } ᒐdone: return err; }
+
+internal static error closeV2⁔(/*this*/ ref conn c, uintptr db) {
     var rc = sqlite3.Xsqlite3_close_v2(c.tls, db); if (rc != sqlite3.SQLITE_OK) {
         return c.errstr(rc);
     }
@@ -982,7 +900,7 @@ internal static error closeV2(this ref conn c, uintptr db) {
     return default;
 }
 
-internal static error ResetSession(this ref conn c, context.Context ctx) {
+internal static error ResetSession⁔(/*this*/ ref conn c, context.Context ctx) {
     if (!c.usable()) {
         return driver.ErrBadConn;
     }
@@ -990,11 +908,11 @@ internal static error ResetSession(this ref conn c, context.Context ctx) {
     return default;
 }
 
-internal static bool IsValid(this ref conn c) {
+internal static bool IsValid⁔(/*this*/ ref conn c) {
     return c.usable();
 }
 
-internal static bool usable(this ref conn c) {
+internal static bool usable⁔(/*this*/ ref conn c) {
     if (c.db == 0) {
         return false;
     }
@@ -1003,8 +921,6 @@ internal static bool usable(this ref conn c) {
     }
     return sqlite3.Xsqlite3_is_interrupted(c.tls, c.db) == 0;
 }
-
-} partial class sqlite_package {
 
 partial struct userDefinedFunction {
     internal uintptr zFuncName;
@@ -1015,14 +931,13 @@ partial struct userDefinedFunction {
     internal sync.Once freeOnce;
 }
 
-} partial class sqliteᴛconn {
-
-internal static error createFunctionInternal(this ref conn c, ж<userDefinedFunction> Ꮡfun) {
+internal static error createFunctionInternal⁔(/*this*/ ref conn c, ж<userDefinedFunction> Ꮡfun) {
     ref var fun = ref Ꮡfun.DerefOrNull();
 
     int32 rc = default;
 
     if (fun.scalar) {
+        var evalᴛ1 = cFuncPointer<Action<ж<Δlibc.TLS>, uintptr, int32, uintptr>>(funcTrampoline);
         rc = sqlite3.Xsqlite3_create_function(
             c.tls,
             c.db,
@@ -1030,10 +945,14 @@ internal static error createFunctionInternal(this ref conn c, ж<userDefinedFunc
             fun.nArg,
             fun.eTextRep,
             fun.pApp,
-            cFuncPointer<Action<ж<Δlibc.TLS>, uintptr, int32, uintptr>>(funcTrampoline),
+            evalᴛ1,
             0,
             0);
     } else {
+        var evalᴛ2 = cFuncPointer<Action<ж<Δlibc.TLS>, uintptr, int32, uintptr>>(stepTrampoline);
+        var evalᴛ3 = cFuncPointer<Action<ж<Δlibc.TLS>, uintptr>>(finalTrampoline);
+        var evalᴛ4 = cFuncPointer<Action<ж<Δlibc.TLS>, uintptr>>(valueTrampoline);
+        var evalᴛ5 = cFuncPointer<Action<ж<Δlibc.TLS>, uintptr, int32, uintptr>>(inverseTrampoline);
         rc = sqlite3.Xsqlite3_create_window_function(
             c.tls,
             c.db,
@@ -1041,10 +960,10 @@ internal static error createFunctionInternal(this ref conn c, ж<userDefinedFunc
             fun.nArg,
             fun.eTextRep,
             fun.pApp,
-            cFuncPointer<Action<ж<Δlibc.TLS>, uintptr, int32, uintptr>>(stepTrampoline),
-            cFuncPointer<Action<ж<Δlibc.TLS>, uintptr>>(finalTrampoline),
-            cFuncPointer<Action<ж<Δlibc.TLS>, uintptr>>(valueTrampoline),
-            cFuncPointer<Action<ж<Δlibc.TLS>, uintptr, int32, uintptr>>(inverseTrampoline),
+            evalᴛ2,
+            evalᴛ3,
+            evalᴛ4,
+            evalᴛ5,
             0);
     }
 
@@ -1054,16 +973,17 @@ internal static error createFunctionInternal(this ref conn c, ж<userDefinedFunc
     return default;
 }
 
-internal static error createCollationInternal(this ref conn c, ж<collation> Ꮡcoll) {
+internal static error createCollationInternal⁔(/*this*/ ref conn c, ж<collation> Ꮡcoll) {
     ref var coll = ref Ꮡcoll.DerefOrNull();
 
+    var evalᴛ1 = cFuncPointer<Func<ж<Δlibc.TLS>, uintptr, int32, uintptr, int32, uintptr, int32>>(collationTrampoline);
     var rc = sqlite3.Xsqlite3_create_collation_v2(
         c.tls,
         c.db,
         coll.zName,
         coll.enc,
         coll.pApp,
-        cFuncPointer<Func<ж<Δlibc.TLS>, uintptr, int32, uintptr, int32, uintptr, int32>>(collationTrampoline),
+        evalᴛ1,
         0);
     if (rc != sqlite3.SQLITE_OK) {
         return c.errstr(rc);
@@ -1071,158 +991,116 @@ internal static error createCollationInternal(this ref conn c, ж<collation> Ꮡ
     return default;
 }
 
-internal static (driver.Result dr, error err) Exec(this ж<conn> Ꮡc, @string query, slice<driverꓸValue> args) {
-    driver.Result dr = default;
-    error err = default;
-    GoFrame ᒐ = default;
-    try {
-        if (dmesgs) {
-            var argsʗ1 = args;
-            defer(() => {
-                dmesg("conn %p, query %q, args %v: (driver.Result %p, err %v)", Ꮡc.OrTypedNil(), query, argsʗ1, dr, err);
-            }, ref ᒐ);
-        }
-        (dr, err) = Ꮡc.exec(context.Background(), query, toNamedValues(args));
-    }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-    return (dr, err);
-}
-
-internal static (driver.Result r, error err) exec(this ж<conn> Ꮡc, context.Context ctx, @string query, slice<driver.NamedValue> args) {
-    driver.Result r = default;
-    heap<error>(out var Ꮡerr);
-    GoFrame ᒐ = default;
-    try {
-        ref var err = ref Ꮡerr.ValueSlot;
-
-        (var s, err) = Ꮡc.prepare(ctx, query);
-        if (err != nil) {
-            (r, err) = (default, err); goto ᒐdone;
-        }
-
-        var sʗ1 = s;
-        defer(() => {
-            var err2 = sʗ1.Close(); if (err2 != nil && Ꮡerr.ValueSlot == nil) {
-                Ꮡerr.ValueSlot = err2;
-            }
+internal static (driver.Result dr, error err) Exec⁔(/*this*/ ж<conn> Ꮡc, @string query, slice<driverꓸValue> args) { driver.Result dr = default; error err = default; GoFrame ᒐ = default; try {
+    if (dmesgs) {
+        var argsʗ1 = args;
+        defer([GoFunc("(*conn).Exec.func1")] () => {
+            dmesg("conn %p, query %q, args %v: (driver.Result %p, err %v)", Ꮡc.OrTypedNil(), query, argsʗ1, dr, err);
         }, ref ᒐ);
-
-        (r, err) = s._<ж<stmt>>().exec(ctx, args);
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-    ᒐdone: return (r, Ꮡerr.ValueSlot);
-}
+    (dr, err) = Ꮡc.exec(context.Background(), query, toNamedValues(args));
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } return (dr, err); }
 
-internal static (driver.Stmt ds, error err) Prepare(this ж<conn> Ꮡc, @string query) {
-    driver.Stmt ds = default;
-    error err = default;
-    GoFrame ᒐ = default;
-    try {
-        if (dmesgs) {
-            defer(() => {
-                dmesg("conn %p, query %q: (driver.Stmt %p, err %v)", Ꮡc.OrTypedNil(), query, ds, err);
-            }, ref ᒐ);
-        }
-        (ds, err) = Ꮡc.prepare(context.Background(), query);
+internal static (driver.Result r, error err) exec⁔(/*this*/ ж<conn> Ꮡc, context.Context ctx, @string query, slice<driver.NamedValue> args) { driver.Result r = default; heap<error>(out var Ꮡerr); GoFrame ᒐ = default; try {
+    ref var err = ref Ꮡerr.ValueSlot;
+
+    (var s, err) = Ꮡc.prepare(ctx, query);
+    if (err != nil) {
+        (r, err) = (default, err); goto ᒐdone;
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-    return (ds, err);
-}
 
-internal static (driver.Stmt s, error err) prepare(this ж<conn> Ꮡc, context.Context ctx, @string query) {
-    var (ᴛ1, ᴛ2) = Ꮡc.newStmtContext(ctx, query);
-    return (new stmtжStmt(ᴛ1), ᴛ2);
-}
-
-internal static (ж<stmt>, error) newStmtContext(this ж<conn> Ꮡc, context.Context ctx, @string query) {
-    GoFrame ᒐ = default;
-    try {
-        ref var c = ref Ꮡc.DerefOrNull();
-
-        if (ctx != nil) {
-            var selᴛ3 = ctx.Done();
-            switch (trySelect(ᐸꟷ(selᴛ3, ꓸꓸꓸ))) {
-            case 0 when selᴛ3.ꟷᐳ(out _): {
-                return (default, ctx.Err());
-            }
-            default: {
-                break;
-            }}
+    var sʗ1 = s;
+    defer([GoFunc("(*conn).exec.func1")] () => {
+        var err2 = sʗ1.Close(); if (err2 != nil && Ꮡerr.ValueSlot == nil) {
+            Ꮡerr.ValueSlot = err2;
         }
+    }, ref ᒐ);
 
-        var prevWaitCtx = c.waitCtx;
-        c.waitCtx = ctx;
-        var prevWaitCtxʗ1 = prevWaitCtx;
-        defer(() => {
-            Ꮡc.Value.waitCtx = prevWaitCtxʗ1;
+    (r, err) = s._<ж<stmt>>().exec(ctx, args);
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } ᒐdone: return (r, Ꮡerr.ValueSlot); }
+
+internal static (driver.Stmt ds, error err) Prepare⁔(/*this*/ ж<conn> Ꮡc, @string query) { driver.Stmt ds = default; error err = default; GoFrame ᒐ = default; try {
+    if (dmesgs) {
+        defer([GoFunc("(*conn).Prepare.func1")] () => {
+            dmesg("conn %p, query %q: (driver.Stmt %p, err %v)", Ꮡc.OrTypedNil(), query, ds, err);
         }, ref ᒐ);
+    }
+    (ds, err) = Ꮡc.prepare(context.Background(), query);
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } return (ds, err); }
 
-        if (ctx != nil && ctx.Done() != nil) {
-            Ꮡc.ensureBusyHandler();
-        }
-        var (s, err) = newStmt(Ꮡc, query);
-        if (err != nil && ctx != nil && ctx.Err() != nil) {
+internal static (driver.Stmt s, error err) prepare⁔(/*this*/ ж<conn> Ꮡc, context.Context ctx, @string query) {
+    var (ᴛ3, ᴛ4) = Ꮡc.newStmtContext(ctx, query);
+    return (new stmtжStmt(ᴛ3), ᴛ4);
+}
+
+internal static (ж<stmt>, error) newStmtContext⁔(/*this*/ ж<conn> Ꮡc, context.Context ctx, @string query) { GoFrame ᒐ = default; try {
+    ref var c = ref Ꮡc.DerefOrNull();
+
+    if (ctx != nil) {
+        var selᴛ3 = ctx.Done();
+        switch (builtin.trySelect(ᐸꟷ(selᴛ3, ꓸꓸꓸ))) {
+        case 0 when selᴛ3.ꟷᐳ(out _): {
             return (default, ctx.Err());
         }
-        return (s, err);
+        default: {
+            break;
+        }}
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); return default; }
-    finally { ᒐ.Run(); }
-}
 
-internal static error withWaitCtx(this ж<conn> Ꮡc, context.Context ctx, Func<error> f) {
-    GoFrame ᒐ = default;
-    try {
-        ref var c = ref Ꮡc.DerefOrNull();
+    var prevWaitCtx = c.waitCtx;
+    c.waitCtx = ctx;
+    var prevWaitCtxʗ1 = prevWaitCtx;
+    defer([GoFunc("(*conn).newStmtContext.func1")] () => {
+        Ꮡc.Value.waitCtx = prevWaitCtxʗ1;
+    }, ref ᒐ);
 
-        if (ctx == nil || ctx.Done() == nil) {
-            return f();
-        }
-
-        var prevWaitCtx = c.waitCtx;
-        c.waitCtx = ctx;
-        var prevWaitCtxʗ1 = prevWaitCtx;
-        defer(() => {
-            Ꮡc.Value.waitCtx = prevWaitCtxʗ1;
-        }, ref ᒐ);
-
+    if (ctx != nil && ctx.Done() != nil) {
         Ꮡc.ensureBusyHandler();
-        var err = f(); if (err != nil) {
-            if (ctx.Err() != nil) {
-                return ctx.Err();
-            }
+    }
+    var (s, err) = newStmt(Ꮡc, query);
+    if (err != nil && ctx != nil && ctx.Err() != nil) {
+        return (default, ctx.Err());
+    }
+    return (s, err);
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); return default; } finally { ᒐ.Run(); } }
 
-            return err;
+internal static error withWaitCtx⁔(/*this*/ ж<conn> Ꮡc, context.Context ctx, Func<error> f) { GoFrame ᒐ = default; try {
+    ref var c = ref Ꮡc.DerefOrNull();
+
+    if (ctx == nil || ctx.Done() == nil) {
+        return f();
+    }
+
+    var prevWaitCtx = c.waitCtx;
+    c.waitCtx = ctx;
+    var prevWaitCtxʗ1 = prevWaitCtx;
+    defer([GoFunc("(*conn).withWaitCtx.func1")] () => {
+        Ꮡc.Value.waitCtx = prevWaitCtxʗ1;
+    }, ref ᒐ);
+
+    Ꮡc.ensureBusyHandler();
+    var err = f(); if (err != nil) {
+        if (ctx.Err() != nil) {
+            return ctx.Err();
         }
 
-        return default;
+        return err;
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); return default; }
-    finally { ᒐ.Run(); }
-}
 
-internal static (driver.Rows dr, error err) Query(this ж<conn> Ꮡc, @string query, slice<driverꓸValue> args) {
-    driver.Rows dr = default;
-    error err = default;
-    GoFrame ᒐ = default;
-    try {
-        if (dmesgs) {
-            var argsʗ1 = args;
-            defer(() => {
-                dmesg("conn %p, query %q, args %v: (driver.Rows %p, err %v)", Ꮡc.OrTypedNil(), query, argsʗ1, dr, err);
-            }, ref ᒐ);
-        }
-        (dr, err) = Ꮡc.query(context.Background(), query, toNamedValues(args));
+    return default;
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); return default; } finally { ᒐ.Run(); } }
+
+internal static (driver.Rows dr, error err) Query⁔(/*this*/ ж<conn> Ꮡc, @string query, slice<driverꓸValue> args) { driver.Rows dr = default; error err = default; GoFrame ᒐ = default; try {
+    if (dmesgs) {
+        var argsʗ1 = args;
+        defer([GoFunc("(*conn).Query.func1")] () => {
+            dmesg("conn %p, query %q, args %v: (driver.Rows %p, err %v)", Ꮡc.OrTypedNil(), query, argsʗ1, dr, err);
+        }, ref ᒐ);
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-    return (dr, err);
-}
+    (dr, err) = Ꮡc.query(context.Background(), query, toNamedValues(args));
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } return (dr, err); }
 
-internal static (driver.Rows r, error err) query(this ж<conn> Ꮡc, context.Context ctx, @string query, slice<driver.NamedValue> args) {
+internal static partial (driver.Rows r, error err) query⁔(/*this*/ ж<conn> Ꮡc, context.Context ctx, @string query, slice<driver.NamedValue> args) {
     driver.Rows r = default;
     error err = default;
 
@@ -1251,42 +1129,34 @@ internal static (driver.Rows r, error err) query(this ж<conn> Ꮡc, context.Con
     return (r, default);
 }
 
-internal static (slice<byte> v, error err) Serialize(this ж<conn> Ꮡc) {
-    slice<byte> v = default;
-    error err = default;
-    GoFrame ᒐ = default;
-    try {
-        ref var c = ref Ꮡc.DerefOrNull();
+internal static (slice<byte> v, error err) Serialize⁔(/*this*/ ж<conn> Ꮡc) { slice<byte> v = default; error err = default; GoFrame ᒐ = default; try {
+    ref var c = ref Ꮡc.DerefOrNull();
 
-        var pLen = c.tls.Alloc(8);
-        defer(Ꮡc.Value.tls.Free, (nint)8, ref ᒐ);
+    var pLen = c.tls.Alloc(8);
+    defer(Ꮡc.Value.tls.Free, (nint)8, ref ᒐ);
 
-        var zSchema = sqlite3.Xsqlite3_db_name(c.tls, c.db, 0);
-        if (zSchema == 0) {
-            (v, err) = (default, fmt.Errorf("failed to get main db name"u8)); goto ᒐdone;
-        }
-
-        var pBuf = sqlite3.Xsqlite3_serialize(c.tls, c.db, zSchema, pLen, 0);
-        var bufLen = ~@unsafe.Pointer.To<sqlite3ꓸSqlite3_int64>((@unsafe.Pointer)pLen);
-        if (pBuf != 0) {
-            defer(sqlite3.Xsqlite3_free, Ꮡc.Value.tls, pBuf, ref ᒐ);
-        }
-        if (bufLen <= 0) {
-            (v, err) = (default, fmt.Errorf("invalid length returned: %d"u8, bufLen)); goto ᒐdone;
-        } else if (pBuf == 0 || bufLen == 0) {
-            (v, err) = (default, default); goto ᒐdone;
-        }
-
-        v = new slice<byte>((nint)(bufLen));
-        copy(v, @unsafe.Pointer.View<byte>((@unsafe.Pointer)pBuf, 0, (nint)(bufLen), (nint)(bufLen), 1125899906842623));
-        (v, err) = (v, default);
+    var zSchema = sqlite3.Xsqlite3_db_name(c.tls, c.db, 0);
+    if (zSchema == 0) {
+        (v, err) = (default, fmt.Errorf("failed to get main db name"u8)); goto ᒐdone;
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-    ᒐdone: return (v, err);
-}
 
-internal static error /*err*/ Deserialize(this ref conn c, slice<byte> buf) {
+    var pBuf = sqlite3.Xsqlite3_serialize(c.tls, c.db, zSchema, pLen, 0);
+    var bufLen = ~@unsafe.Pointer.To<sqlite3ꓸSqlite3_int64>((@unsafe.Pointer)pLen);
+    if (pBuf != 0) {
+        defer(sqlite3.Xsqlite3_free, Ꮡc.Value.tls, pBuf, ref ᒐ);
+    }
+    if (bufLen <= 0) {
+        (v, err) = (default, fmt.Errorf("invalid length returned: %d"u8, bufLen)); goto ᒐdone;
+    } else if (pBuf == 0 || bufLen == 0) {
+        (v, err) = (default, default); goto ᒐdone;
+    }
+
+    v = new slice<byte>((nint)(bufLen));
+    copy(v, @unsafe.Pointer.View<byte>((@unsafe.Pointer)pBuf, 0, (nint)(bufLen), (nint)(bufLen), 1125899906842623));
+    (v, err) = (v, default);
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } ᒐdone: return (v, err); }
+
+internal static error /*err*/ Deserialize⁔(/*this*/ ref conn c, slice<byte> buf) {
     nint bufLen = len(buf);
     if (bufLen == 0) {
         return fmt.Errorf("sqlite: empty buffer passed to Deserialize"u8);
@@ -1311,7 +1181,7 @@ internal static error /*err*/ Deserialize(this ref conn c, slice<byte> buf) {
     return default;
 }
 
-internal static (ж<Backup>, error) NewBackup(this ж<conn> Ꮡc, @string dstUri) {
+internal static (ж<Backup>, error) NewBackup⁔(/*this*/ ж<conn> Ꮡc, @string dstUri) {
     var (dstConn, err) = newConn(dstUri);
     if (err != nil) {
         return (default, err);
@@ -1323,7 +1193,7 @@ internal static (ж<Backup>, error) NewBackup(this ж<conn> Ꮡc, @string dstUri
     return (backup, err);
 }
 
-internal static (ж<Backup>, error) NewRestore(this ж<conn> Ꮡc, @string srcUri) {
+internal static (ж<Backup>, error) NewRestore⁔(/*this*/ ж<conn> Ꮡc, @string srcUri) {
     var (srcConn, err) = newConn(srcUri);
     if (err != nil) {
         return (default, err);
@@ -1335,7 +1205,7 @@ internal static (ж<Backup>, error) NewRestore(this ж<conn> Ꮡc, @string srcUr
     return (backup, err);
 }
 
-internal static (ж<Backup>, error finalErr) backup(this ж<conn> Ꮡc, ж<conn> ᏑremoteConn, bool restore) {
+internal static (ж<Backup>, error finalErr) backup⁔(/*this*/ ж<conn> Ꮡc, ж<conn> ᏑremoteConn, bool restore) {
     ref var c = ref Ꮡc.DerefOrNull();
     ref var remoteConn = ref ᏑremoteConn.DerefOrNull();
 
@@ -1369,11 +1239,11 @@ internal static (ж<Backup>, error finalErr) backup(this ж<conn> Ꮡc, ж<conn>
     return (Ꮡ(new Backup(srcConn: Ꮡc, dstConn: ᏑremoteConn, pBackup: pBackup)), default);
 }
 
-internal static nint limit(this ref conn c, nint id, nint newVal) {
+internal static nint limit⁔(/*this*/ ref conn c, nint id, nint newVal) {
     return (nint)sqlite3.Xsqlite3_limit(c.tls, c.db, (int32)id, (int32)newVal);
 }
 
-internal static (uintptr, error) bindBlob(this ref conn c, uintptr pstmt, nint idx1, slice<byte> value) {
+internal static (uintptr, error) bindBlob⁔(/*this*/ ref conn c, uintptr pstmt, nint idx1, slice<byte> value) {
     if (value == nil) {
         var rc = sqlite3.Xsqlite3_bind_null(c.tls, pstmt, (int32)idx1); if (rc != sqlite3.SQLITE_OK) {
             return (0, c.errstr(rc));
@@ -1398,128 +1268,84 @@ internal static (uintptr, error) bindBlob(this ref conn c, uintptr pstmt, nint i
     return (p, default);
 }
 
-internal static error /*err*/ Ping(this ж<conn> Ꮡc, context.Context ctx) {
-    error err = default;
-    GoFrame ᒐ = default;
-    try {
-        if (dmesgs) {
-            defer(() => {
-                dmesg("conn %p, ctx %p: err %v", Ꮡc.OrTypedNil(), ctx, err);
-            }, ref ᒐ);
-        }
-        (_, err) = Ꮡc.ExecContext(ctx, "select 1", default);
+internal static error /*err*/ Ping⁔(/*this*/ ж<conn> Ꮡc, context.Context ctx) { error err = default; GoFrame ᒐ = default; try {
+    if (dmesgs) {
+        defer([GoFunc("(*conn).Ping.func1")] () => {
+            dmesg("conn %p, ctx %p: err %v", Ꮡc.OrTypedNil(), ctx, err);
+        }, ref ᒐ);
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-    return err;
-}
+    (_, err) = Ꮡc.ExecContext(ctx, "select 1", default);
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } return err; }
 
-internal static (driver.Tx dt, error err) BeginTx(this ж<conn> Ꮡc, context.Context ctx, driver.TxOptions opts) {
-    driver.Tx dt = default;
-    error err = default;
-    GoFrame ᒐ = default;
-    try {
-        if (dmesgs) {
-            var optsʗ1 = opts;
-            defer(() => {
-                dmesg("conn %p, ctx %p, opts %+v: (driver.Tx %v, err %v)", Ꮡc.OrTypedNil(), ctx, optsʗ1, dt, err);
-            }, ref ᒐ);
-        }
-        (dt, err) = Ꮡc.begin(ctx, opts);
+internal static (driver.Tx dt, error err) BeginTx⁔(/*this*/ ж<conn> Ꮡc, context.Context ctx, driver.TxOptions opts) { driver.Tx dt = default; error err = default; GoFrame ᒐ = default; try {
+    if (dmesgs) {
+        var optsʗ1 = opts;
+        defer([GoFunc("(*conn).BeginTx.func1")] () => {
+            dmesg("conn %p, ctx %p, opts %+v: (driver.Tx %v, err %v)", Ꮡc.OrTypedNil(), ctx, optsʗ1, dt, err);
+        }, ref ᒐ);
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-    return (dt, err);
-}
+    (dt, err) = Ꮡc.begin(ctx, opts);
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } return (dt, err); }
 
-internal static (driver.Stmt ds, error err) PrepareContext(this ж<conn> Ꮡc, context.Context ctx, @string query) {
-    driver.Stmt ds = default;
-    error err = default;
-    GoFrame ᒐ = default;
-    try {
-        if (dmesgs) {
-            defer(() => {
-                dmesg("conn %p, ctx %p, query %q: (driver.Stmt %v, err %v)", Ꮡc.OrTypedNil(), ctx, query, ds, err);
-            }, ref ᒐ);
-        }
-        (ds, err) = Ꮡc.prepare(ctx, query);
+internal static (driver.Stmt ds, error err) PrepareContext⁔(/*this*/ ж<conn> Ꮡc, context.Context ctx, @string query) { driver.Stmt ds = default; error err = default; GoFrame ᒐ = default; try {
+    if (dmesgs) {
+        defer([GoFunc("(*conn).PrepareContext.func1")] () => {
+            dmesg("conn %p, ctx %p, query %q: (driver.Stmt %v, err %v)", Ꮡc.OrTypedNil(), ctx, query, ds, err);
+        }, ref ᒐ);
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-    return (ds, err);
-}
+    (ds, err) = Ꮡc.prepare(ctx, query);
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } return (ds, err); }
 
-internal static (driver.Result dr, error err) ExecContext(this ж<conn> Ꮡc, context.Context ctx, @string query, slice<driver.NamedValue> args) {
-    driver.Result dr = default;
-    error err = default;
-    GoFrame ᒐ = default;
-    try {
-        if (dmesgs) {
-            var argsʗ1 = args;
-            defer(() => {
-                dmesg("conn %p, ctx %p, query %q, args %v: (driver.Result %p, err %v)", Ꮡc.OrTypedNil(), ctx, query, argsʗ1, dr, err);
-            }, ref ᒐ);
-        }
-        (dr, err) = Ꮡc.exec(ctx, query, args);
+internal static (driver.Result dr, error err) ExecContext⁔(/*this*/ ж<conn> Ꮡc, context.Context ctx, @string query, slice<driver.NamedValue> args) { driver.Result dr = default; error err = default; GoFrame ᒐ = default; try {
+    if (dmesgs) {
+        var argsʗ1 = args;
+        defer([GoFunc("(*conn).ExecContext.func1")] () => {
+            dmesg("conn %p, ctx %p, query %q, args %v: (driver.Result %p, err %v)", Ꮡc.OrTypedNil(), ctx, query, argsʗ1, dr, err);
+        }, ref ᒐ);
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-    return (dr, err);
-}
+    (dr, err) = Ꮡc.exec(ctx, query, args);
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } return (dr, err); }
 
-internal static (driver.Rows dr, error err) QueryContext(this ж<conn> Ꮡc, context.Context ctx, @string query, slice<driver.NamedValue> args) {
-    driver.Rows dr = default;
-    error err = default;
-    GoFrame ᒐ = default;
-    try {
-        if (dmesgs) {
-            var argsʗ1 = args;
-            defer(() => {
-                dmesg("conn %p, ctx %p, query %q, args %v: (driver.Rows %p, err %v)", Ꮡc.OrTypedNil(), ctx, query, argsʗ1, dr, err);
-            }, ref ᒐ);
-        }
-        (dr, err) = Ꮡc.query(ctx, query, args);
+internal static (driver.Rows dr, error err) QueryContext⁔(/*this*/ ж<conn> Ꮡc, context.Context ctx, @string query, slice<driver.NamedValue> args) { driver.Rows dr = default; error err = default; GoFrame ᒐ = default; try {
+    if (dmesgs) {
+        var argsʗ1 = args;
+        defer([GoFunc("(*conn).QueryContext.func1")] () => {
+            dmesg("conn %p, ctx %p, query %q, args %v: (driver.Rows %p, err %v)", Ꮡc.OrTypedNil(), ctx, query, argsʗ1, dr, err);
+        }, ref ᒐ);
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-    return (dr, err);
-}
+    (dr, err) = Ꮡc.query(ctx, query, args);
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } return (dr, err); }
 
-internal static (bool, error) IsReadOnly(this ж<conn> Ꮡc, @string schema) {
-    GoFrame ᒐ = default;
-    try {
-        ref var c = ref Ꮡc.DerefOrNull();
+internal static (bool, error) IsReadOnly⁔(/*this*/ ж<conn> Ꮡc, @string schema) { GoFrame ᒐ = default; try {
+    ref var c = ref Ꮡc.DerefOrNull();
 
-        if (dmesgs) {
-            defer(() => {
-                dmesg("conn %p", Ꮡc.OrTypedNil());
-            }, ref ᒐ);
-        }
-        var (cs, err) = Δlibc.CString(schema);
-        if (err != nil) {
-            return (false, err);
-        }
-
-        defer(Δlibc.Xfree, Ꮡc.Value.tls, cs, ref ᒐ);
-
-        var r = sqlite3.Xsqlite3_db_readonly(c.tls, c.db, cs);
-        switch (r) {
-        case 1: {
-            return (true, default);
-        }
-        case 0: {
-            return (false, default);
-        }
-        case var ᴛ when ᴛ == -1: {
-            return (false, fmt.Errorf("not a name of a database on connection: '%s'"u8, schema));
-        }
-        default: {
-            return (false, fmt.Errorf("unexpected sqlite3_db_readonly(%q) return value: %v"u8, schema, r));
-        }}
-
+    if (dmesgs) {
+        defer([GoFunc("(*conn).IsReadOnly.func1")] () => {
+            dmesg("conn %p", Ꮡc.OrTypedNil());
+        }, ref ᒐ);
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); return default; }
-    finally { ᒐ.Run(); }
-}
+    var (cs, err) = Δlibc.CString(schema);
+    if (err != nil) {
+        return (false, err);
+    }
 
-} // end sqliteᴛconn
+    defer(Δlibc.Xfree, Ꮡc.Value.tls, cs, ref ᒐ);
+
+    var r = sqlite3.Xsqlite3_db_readonly(c.tls, c.db, cs);
+    switch (r) {
+    case 1: {
+        return (true, default);
+    }
+    case 0: {
+        return (false, default);
+    }
+    case var ᴛ when ᴛ == -1: {
+        return (false, fmt.Errorf("not a name of a database on connection: '%s'"u8, schema));
+    }
+    default: {
+        return (false, fmt.Errorf("unexpected sqlite3_db_readonly(%q) return value: %v"u8, schema, r));
+    }}
+
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); return default; } finally { ᒐ.Run(); } }
+
+} // end sqlite_package

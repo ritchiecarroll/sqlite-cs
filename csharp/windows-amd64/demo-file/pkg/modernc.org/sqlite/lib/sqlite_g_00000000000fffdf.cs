@@ -21,21 +21,32 @@ internal static float64 /*r*/ _geopolyArea(ref libc.TLS tls, uintptr p) {
         if (!(ii < (@unsafe.Pointer.To<TGeoPoly>((@unsafe.Pointer)p)).Value.FnVertex - (int32)1)) {
             break;
         }
-        rArea = rArea + (float64)((float64)((~@unsafe.Pointer.To<TGeoCoord>(__ccgo_ptr(p + 8 + (uintptr)(ii * (int32)2) * 4)) - ~@unsafe.Pointer.To<TGeoCoord>(__ccgo_ptr(p + 8 + (uintptr)((ii + (int32)1) * (int32)2) * 4))) * (~@unsafe.Pointer.To<TGeoCoord>(__ccgo_ptr(p + 8 + (uintptr)(ii * (int32)2 + (int32)1) * 4)) + ~@unsafe.Pointer.To<TGeoCoord>(__ccgo_ptr(p + 8 + (uintptr)((ii + (int32)1) * (int32)2 + (int32)1) * 4)))) * (float64)0.5D);
+        var evalᴛ1 = __ccgo_ptr(p + 8 + (uintptr)(ii * (int32)2) * 4);
+        var evalᴛ2 = __ccgo_ptr(p + 8 + (uintptr)((ii + (int32)1) * (int32)2) * 4);
+        var evalᴛ3 = __ccgo_ptr(p + 8 + (uintptr)(ii * (int32)2 + (int32)1) * 4);
+        var evalᴛ4 = __ccgo_ptr(p + 8 + (uintptr)((ii + (int32)1) * (int32)2 + (int32)1) * 4);
+        rArea = rArea + (float64)((float64)((~@unsafe.Pointer.To<TGeoCoord>(evalᴛ1) - ~@unsafe.Pointer.To<TGeoCoord>(evalᴛ2)) * (~@unsafe.Pointer.To<TGeoCoord>(evalᴛ3) + ~@unsafe.Pointer.To<TGeoCoord>(evalᴛ4))) * (float64)0.5D);
         goto _1;
 _1:;
         ii = ii + 1;
     }
-    rArea = rArea + (float64)((float64)((~@unsafe.Pointer.To<TGeoCoord>(__ccgo_ptr(p + 8 + (uintptr)(ii * (int32)2) * 4)) - ~@unsafe.Pointer.To<TGeoCoord>(__ccgo_ptr(p + 8 + (uintptr)(libc.Int32FromInt32(0) * libc.Int32FromInt32(2)) * 4))) * (~@unsafe.Pointer.To<TGeoCoord>(__ccgo_ptr(p + 8 + (uintptr)(ii * (int32)2 + (int32)1) * 4)) + ~@unsafe.Pointer.To<TGeoCoord>(__ccgo_ptr(p + 8 + (uintptr)(libc.Int32FromInt32(0) * libc.Int32FromInt32(2) + libc.Int32FromInt32(1)) * 4)))) * (float64)0.5D);
+    var evalᴛ5 = __ccgo_ptr(p + 8 + (uintptr)(ii * (int32)2) * 4);
+    var evalᴛ6 = libc.Int32FromInt32(0);
+    var evalᴛ7 = libc.Int32FromInt32(2);
+    var evalᴛ8 = __ccgo_ptr(p + 8 + (uintptr)(evalᴛ6 * evalᴛ7) * 4);
+    var evalᴛ9 = __ccgo_ptr(p + 8 + (uintptr)(ii * (int32)2 + (int32)1) * 4);
+    var evalᴛ10 = libc.Int32FromInt32(0);
+    var evalᴛ11 = libc.Int32FromInt32(2);
+    var evalᴛ12 = libc.Int32FromInt32(1);
+    var evalᴛ13 = __ccgo_ptr(p + 8 + (uintptr)(evalᴛ10 * evalᴛ11 + evalᴛ12) * 4);
+    rArea = rArea + (float64)((float64)((~@unsafe.Pointer.To<TGeoCoord>(evalᴛ5) - ~@unsafe.Pointer.To<TGeoCoord>(evalᴛ8)) * (~@unsafe.Pointer.To<TGeoCoord>(evalᴛ9) + ~@unsafe.Pointer.To<TGeoCoord>(evalᴛ13))) * (float64)0.5D);
     return rArea;
 }
 
 internal static float64 /*r1*/ _geopolySine(ref libc.TLS tls, float64 r) {
     float64 r1 = default;
 
-    float64 r2 = default;
-    float64 r3 = default;
-    float64 r5 = default;
+    float64 r2 = default, r3 = default, r5 = default;
     _ = r2;
     _ = r3;
     _ = r5;
@@ -95,26 +106,19 @@ internal static float64 /*r*/ _radToDeg(ж<libc.TLS> tls, float64 x) {
     return (float64)(x * (libc.Float64FromFloat64(180D) / libc.Float64FromFloat64(3.141592653589793D)));
 }
 
-internal static int32 /*r*/ _sqlite3OsCurrentTimeInt64(ж<libc.TLS> tls, uintptr pVfs, uintptr pTimeOut) {
-    int32 r = default;
-    GoFrame ᒐ = default;
-    try {
-        var bp = tls.Alloc(16);
-        defer(tls.Free, (nint)16, ref ᒐ);
-        int32 rc = default;
-        float64 _ᴛ1 = default;
-        _ = rc;
-        if ((@unsafe.Pointer.To<Tsqlite3_vfs>((@unsafe.Pointer)pVfs)).Value.FiVersion >= (int32)2 && (@unsafe.Pointer.To<Tsqlite3_vfs>((@unsafe.Pointer)pVfs)).Value.FxCurrentTimeInt64 != 0) {
-            rc = GoFuncCookie.Func<Func<ж<libc.TLS>, uintptr, uintptr, int32>>((@unsafe.Pointer.To<Tsqlite3_vfs>((@unsafe.Pointer)pVfs)).Value.FxCurrentTimeInt64)(tls, pVfs, pTimeOut);
-        } else {
-            rc = GoFuncCookie.Func<Func<ж<libc.TLS>, uintptr, uintptr, int32>>((@unsafe.Pointer.To<Tsqlite3_vfs>((@unsafe.Pointer)pVfs)).Value.FxCurrentTime)(tls, pVfs, bp);
-            (@unsafe.Pointer.To<Tsqlite3_int64>(__ccgo_ptr(pTimeOut))).Value = _sqlite3RealToI64(ref (tls).DerefOrNull(), (float64)(~@unsafe.Pointer.To<float64>(__ccgo_ptr(bp)) * (float64)8.64e+07D));
-        }
-        r = rc;
+internal static int32 /*r*/ _sqlite3OsCurrentTimeInt64(ж<libc.TLS> tls, uintptr pVfs, uintptr pTimeOut) { int32 r = default; GoFrame ᒐ = default; try {
+    var bp = tls.Alloc(16);
+    defer(tls.Free, (nint)16, ref ᒐ);
+    int32 rc = default;
+    float64 _ᴛ1 = default;
+    _ = rc;
+    if ((@unsafe.Pointer.To<Tsqlite3_vfs>((@unsafe.Pointer)pVfs)).Value.FiVersion >= (int32)2 && (@unsafe.Pointer.To<Tsqlite3_vfs>((@unsafe.Pointer)pVfs)).Value.FxCurrentTimeInt64 != 0) {
+        rc = GoFuncCookie.Func<Func<ж<libc.TLS>, uintptr, uintptr, int32>>((@unsafe.Pointer.To<Tsqlite3_vfs>((@unsafe.Pointer)pVfs)).Value.FxCurrentTimeInt64)(tls, pVfs, pTimeOut);
+    } else {
+        rc = GoFuncCookie.Func<Func<ж<libc.TLS>, uintptr, uintptr, int32>>((@unsafe.Pointer.To<Tsqlite3_vfs>((@unsafe.Pointer)pVfs)).Value.FxCurrentTime)(tls, pVfs, bp);
+        (@unsafe.Pointer.To<Tsqlite3_int64>(__ccgo_ptr(pTimeOut))).Value = _sqlite3RealToI64(ref (tls).DerefOrNull(), (float64)(~@unsafe.Pointer.To<float64>(__ccgo_ptr(bp)) * (float64)8.64e+07D));
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-    return r;
-}
+    r = rc;
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } return r; }
 
 } // end sqlite3_package

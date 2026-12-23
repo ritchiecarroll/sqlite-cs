@@ -7,10 +7,8 @@ using go.modernc.org;
 partial class sqlite3_package {
 
 public static int32 /*r*/ Xsqlite3_clear_bindings(ж<libc.TLS> tls, uintptr pStmt) {
-    int32 i = default;
-    int32 rc = default;
-    uintptr mutex = default;
-    uintptr p = default;
+    int32 i = default, rc = default;
+    uintptr mutex = default, p = default;
     _ = i;
     _ = mutex;
     _ = p;
@@ -75,8 +73,7 @@ public static int32 /*r*/ Xsqlite3_stmt_readonly(ж<libc.TLS> tls, uintptr pStmt
 }
 
 public static int32 /*r*/ Xsqlite3_transfer_bindings(ж<libc.TLS> tls, uintptr pFromStmt, uintptr pToStmt) {
-    uintptr pFrom = default;
-    uintptr pTo = default;
+    uintptr pFrom = default, pTo = default;
     _ = pFrom;
     _ = pTo;
     pFrom = pFromStmt;
@@ -169,9 +166,7 @@ internal static int32 /*r*/ _indexColumnNotNull(ref libc.TLS tls, uintptr pIdx, 
 }
 
 internal static uintptr /*r*/ _isSelfJoinView(ж<libc.TLS> tls, uintptr pTabList, uintptr pThis, int32 iFirst, int32 iEnd) {
-    uintptr pItem = default;
-    uintptr pS1 = default;
-    uintptr pSel = default;
+    uintptr pItem = default, pS1 = default, pSel = default;
     int32 v1 = default;
     _ = pItem;
     _ = pS1;
@@ -219,9 +214,12 @@ internal static void _pager_write_changecounter(ref libc.TLS tls, uintptr pPg) {
         return;
     }
     change_counter = _sqlite3Get4byte(ref tls, (@unsafe.Pointer)((@unsafe.Pointer.To<TPgHdr>((@unsafe.Pointer)pPg)).Value.FpPager + 136)) + (uint32)1;
-    _sqlite3Put4byte(ref tls, (@unsafe.Pointer)((@unsafe.Pointer.To<TPgHdr>((@unsafe.Pointer)pPg)).Value.FpData + libc.UintptrFromInt32(24)), change_counter);
-    _sqlite3Put4byte(ref tls, (@unsafe.Pointer)((@unsafe.Pointer.To<TPgHdr>((@unsafe.Pointer)pPg)).Value.FpData + libc.UintptrFromInt32(92)), change_counter);
-    _sqlite3Put4byte(ref tls, (@unsafe.Pointer)((@unsafe.Pointer.To<TPgHdr>((@unsafe.Pointer)pPg)).Value.FpData + libc.UintptrFromInt32(96)), (uint32)SQLITE_VERSION_NUMBER);
+    var evalᴛ1 = libc.UintptrFromInt32(24);
+    _sqlite3Put4byte(ref tls, (@unsafe.Pointer)((@unsafe.Pointer.To<TPgHdr>((@unsafe.Pointer)pPg)).Value.FpData + evalᴛ1), change_counter);
+    var evalᴛ2 = libc.UintptrFromInt32(92);
+    _sqlite3Put4byte(ref tls, (@unsafe.Pointer)((@unsafe.Pointer.To<TPgHdr>((@unsafe.Pointer)pPg)).Value.FpData + evalᴛ2), change_counter);
+    var evalᴛ3 = libc.UintptrFromInt32(96);
+    _sqlite3Put4byte(ref tls, (@unsafe.Pointer)((@unsafe.Pointer.To<TPgHdr>((@unsafe.Pointer)pPg)).Value.FpData + evalᴛ3), (uint32)SQLITE_VERSION_NUMBER);
 }
 
 internal static void _renameColumnElistNames(ж<libc.TLS> tls, @unsafe.Pointer pParse, @unsafe.Pointer pCtx, uintptr pEList, uintptr zOld) {
@@ -248,9 +246,7 @@ _1:;
 
 internal static void _renameWalkTrigger(ж<libc.TLS> tls, uintptr pWalker, uintptr pTrigger) {
     int32 i = default;
-    uintptr pSrc = default;
-    uintptr pStep = default;
-    uintptr pUpsert = default;
+    uintptr pSrc = default, pStep = default, pUpsert = default;
     _ = i;
     _ = pSrc;
     _ = pStep;
@@ -334,8 +330,7 @@ internal static void _sqlite3ExprCodeFactorable(ж<libc.TLS> tls, uintptr pParse
 }
 
 internal static void _sqlite3ExprListSetSpan(ж<libc.TLS> tls, uintptr pParse, uintptr pList, uintptr zStart, uintptr zEnd) {
-    uintptr db = default;
-    uintptr pItem = default;
+    uintptr db = default, pItem = default;
     _ = db;
     _ = pItem;
     db = (@unsafe.Pointer.To<TParse>((@unsafe.Pointer)pParse)).Value.Fdb;
@@ -385,8 +380,7 @@ internal static uintptr /*r*/ _sqlite3LocateTableItem(ж<libc.TLS> tls, uintptr 
 }
 
 internal static void _sqlite3MayAbort(ref libc.TLS tls, uintptr pParse) {
-    uintptr pToplevel = default;
-    uintptr v1 = default;
+    uintptr pToplevel = default, v1 = default;
     _ = pToplevel;
     _ = v1;
     if ((@unsafe.Pointer.To<TParse>((@unsafe.Pointer)pParse)).Value.FpToplevel != 0) {
@@ -425,27 +419,22 @@ _1:;
     return p;
 }
 
-internal static void _sqlite3SelectExpand(ж<libc.TLS> tls, uintptr pParse, uintptr pSelect) {
-    GoFrame ᒐ = default;
-    try {
-        var bp = tls.Alloc(48);
-        defer(tls.Free, (nint)48, ref ᒐ);
-        TWalker _ᴛ1 = new();
-        (@unsafe.Pointer.To<TWalker>(__ccgo_ptr(bp))).Value.FxExprCallback = __ccgo_fp(_sqlite3ExprWalkNoop);
-        (@unsafe.Pointer.To<TWalker>(__ccgo_ptr(bp))).Value.FpParse = pParse;
-        if ((int32)((Tbft)((uint16)(~@unsafe.Pointer.To<uint16>((@unsafe.Pointer)(pParse + 40)) & 0x4) >> 2)) != 0) {
-            (@unsafe.Pointer.To<TWalker>(__ccgo_ptr(bp))).Value.FxSelectCallback = __ccgo_fp(_convertCompoundSelectToSubquery);
-            (@unsafe.Pointer.To<TWalker>(__ccgo_ptr(bp))).Value.FxSelectCallback2 = (uintptr)0;
-            _sqlite3WalkSelect(tls, bp, pSelect);
-        }
-        (@unsafe.Pointer.To<TWalker>(__ccgo_ptr(bp))).Value.FxSelectCallback = __ccgo_fp(_selectExpander);
-        (@unsafe.Pointer.To<TWalker>(__ccgo_ptr(bp))).Value.FxSelectCallback2 = __ccgo_fp(_sqlite3SelectPopWith);
-        (@unsafe.Pointer.To<TWalker>(__ccgo_ptr(bp))).Value.FeCode = (uint16)0;
+internal static void _sqlite3SelectExpand(ж<libc.TLS> tls, uintptr pParse, uintptr pSelect) { GoFrame ᒐ = default; try {
+    var bp = tls.Alloc(48);
+    defer(tls.Free, (nint)48, ref ᒐ);
+    TWalker _ᴛ1 = new();
+    (@unsafe.Pointer.To<TWalker>(__ccgo_ptr(bp))).Value.FxExprCallback = __ccgo_fp(_sqlite3ExprWalkNoop);
+    (@unsafe.Pointer.To<TWalker>(__ccgo_ptr(bp))).Value.FpParse = pParse;
+    if ((int32)((Tbft)((uint16)(~@unsafe.Pointer.To<uint16>((@unsafe.Pointer)(pParse + 40)) & 0x4) >> 2)) != 0) {
+        (@unsafe.Pointer.To<TWalker>(__ccgo_ptr(bp))).Value.FxSelectCallback = __ccgo_fp(_convertCompoundSelectToSubquery);
+        (@unsafe.Pointer.To<TWalker>(__ccgo_ptr(bp))).Value.FxSelectCallback2 = (uintptr)0;
         _sqlite3WalkSelect(tls, bp, pSelect);
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-}
+    (@unsafe.Pointer.To<TWalker>(__ccgo_ptr(bp))).Value.FxSelectCallback = __ccgo_fp(_selectExpander);
+    (@unsafe.Pointer.To<TWalker>(__ccgo_ptr(bp))).Value.FxSelectCallback2 = __ccgo_fp(_sqlite3SelectPopWith);
+    (@unsafe.Pointer.To<TWalker>(__ccgo_ptr(bp))).Value.FeCode = (uint16)0;
+    _sqlite3WalkSelect(tls, bp, pSelect);
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } }
 
 internal static void _sqlite3SrcItemColumnUsed(ref libc.TLS tls, uintptr pItem, int32 iCol) {
     uintptr pResults = default;
@@ -457,10 +446,8 @@ internal static void _sqlite3SrcItemColumnUsed(ref libc.TLS tls, uintptr pItem, 
 }
 
 internal static void _sqlite3SrcListAssignCursors(ref libc.TLS tls, uintptr pParse, uintptr pList) {
-    int32 i = default;
-    int32 v2 = default;
-    uintptr pItem = default;
-    uintptr v3 = default;
+    int32 i = default, v2 = default;
+    uintptr pItem = default, v3 = default;
     _ = i;
     _ = pItem;
     _ = v2;
@@ -566,8 +553,7 @@ internal static void _sqlite3SrcListIndexedBy(ж<libc.TLS> tls, uintptr pParse, 
 }
 
 internal static uintptr /*r*/ _sqlite3SrcListLookup(ж<libc.TLS> tls, uintptr pParse, uintptr pSrc) {
-    uintptr pItem = default;
-    uintptr pTab = default;
+    uintptr pItem = default, pTab = default;
     _ = pItem;
     _ = pTab;
     pItem = pSrc + 8;
@@ -612,8 +598,7 @@ internal static void _sqlite3VdbeCountChanges(ref libc.TLS tls, uintptr v) {
 
 internal static int32 /*r*/ _sqlite3WalkSelectFrom(ж<libc.TLS> tls, uintptr pWalker, uintptr p) {
     int32 i = default;
-    uintptr pItem = default;
-    uintptr pSrc = default;
+    uintptr pItem = default, pSrc = default;
     _ = i;
     _ = pItem;
     _ = pSrc;
@@ -649,11 +634,8 @@ internal static int32 /*r*/ _sqlite3WhereUsesDeferredSeek(ref libc.TLS tls, uint
 }
 
 internal static void _srclistRenumberCursors(ref libc.TLS tls, uintptr pParse, uintptr aCsrMap, uintptr pSrc, int32 iExcept) {
-    int32 i = default;
-    int32 v2 = default;
-    uintptr p = default;
-    uintptr pItem = default;
-    uintptr v3 = default;
+    int32 i = default, v2 = default;
+    uintptr p = default, pItem = default, v3 = default;
     _ = i;
     _ = p;
     _ = pItem;
@@ -695,9 +677,7 @@ _1:;
 
 internal static void _substSelect(ж<libc.TLS> tls, @unsafe.Pointer pSubst, uintptr p, int32 doPrior) {
     int32 i = default;
-    uintptr pItem = default;
-    uintptr pSrc = default;
-    uintptr v1 = default;
+    uintptr pItem = default, pSrc = default, v1 = default;
     bool v2 = default;
     _ = i;
     _ = pItem;
@@ -746,14 +726,7 @@ _3:;
 }
 
 internal static int32 /*r*/ _whereLoopInsert(ж<libc.TLS> tls, @unsafe.Pointer pBuilder, uintptr pTemplate) {
-    uintptr db = default;
-    uintptr p = default;
-    uintptr pIndex = default;
-    uintptr pToDel = default;
-    uintptr pWInfo = default;
-    uintptr ppPrev = default;
-    uintptr ppTail = default;
-    uintptr v1 = default;
+    uintptr db = default, p = default, pIndex = default, pToDel = default, pWInfo = default, ppPrev = default, ppTail = default, v1 = default;
     int32 rc = default;
     _ = db;
     _ = p;

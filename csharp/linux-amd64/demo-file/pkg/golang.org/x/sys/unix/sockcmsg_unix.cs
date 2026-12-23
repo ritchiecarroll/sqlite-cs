@@ -5,8 +5,7 @@
 namespace go.golang.org.x.sys;
 
 using @unsafe = unsafe_package;
-using ꓸꓸꓸnint = Span<nint>;
-using static unix_package;
+using ꓸꓸꓸnint = variadic<nint>;
 
 partial class unix_package {
 
@@ -18,13 +17,9 @@ public static nint CmsgSpace(nint datalen) {
     return cmsgAlignOf(SizeofCmsghdr) + cmsgAlignOf(datalen);
 }
 
-} partial class unixᴛCmsghdr {
-
-internal static @unsafe.Pointer data(this ж<Cmsghdr> Ꮡh, uintptr offset) {
+internal static @unsafe.Pointer data⁔(/*this*/ ж<Cmsghdr> Ꮡh, uintptr offset) {
     return @unsafe.Add(@unsafe.Pointer.FromPinnedBox(Ꮡh), (uintptr)cmsgAlignOf(SizeofCmsghdr) + offset);
 }
-
-} partial class unix_package {
 
 partial struct SocketControlMessage {
     public Cmsghdr Header;

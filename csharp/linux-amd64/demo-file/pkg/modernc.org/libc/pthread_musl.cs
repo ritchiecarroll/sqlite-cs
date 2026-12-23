@@ -74,48 +74,38 @@ public static int32 Xpthread_setspecific(ж<TLS> Ꮡtls, Tpthread_key_t k, uintp
     return 0;
 }
 
-public static int32 Xpthread_key_create(ж<TLS> tls, uintptr k, uintptr dtor) {
-    GoFrame ᒐ = default;
-    try {
-        ᏑpthreadKeysMutex.Lock();
+public static int32 Xpthread_key_create(ж<TLS> tls, uintptr k, uintptr dtor) { GoFrame ᒐ = default; try {
+    ᏑpthreadKeysMutex.Lock();
 
-        defer(ᏑpthreadKeysMutex.Unlock, ref ᒐ);
+    defer(ᏑpthreadKeysMutex.Unlock, ref ᒐ);
 
-        Tpthread_key_t key = default;
-        var l = (Tpthread_key_t)len(pthreadKeysFree);
-        switch (ᐧ) {
-        case {} when l is 0: {
-            key = (Tpthread_key_t)len(pthreadKeyDestructors);
-            pthreadKeyDestructors = append(pthreadKeyDestructors, dtor);
-            break;
-        }
-        default: {
-            key = pthreadKeysFree[l - 1];
-            pthreadKeysFree = pthreadKeysFree.slice(0, (nint)(l - 1));
-            pthreadKeyDestructors[key] = dtor;
-            break;
-        }}
-
-        (@unsafe.Pointer.To<Tpthread_key_t>((@unsafe.Pointer)k)).Value = key;
-        return 0;
+    Tpthread_key_t key = default;
+    var l = (Tpthread_key_t)len(pthreadKeysFree);
+    switch (ᐧ) {
+    case {} when l is 0: {
+        key = (Tpthread_key_t)len(pthreadKeyDestructors);
+        pthreadKeyDestructors = append(pthreadKeyDestructors, dtor);
+        break;
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); return default; }
-    finally { ᒐ.Run(); }
-}
+    default: {
+        key = pthreadKeysFree[l - 1];
+        pthreadKeysFree = pthreadKeysFree.slice(0, (nint)(l - 1));
+        pthreadKeyDestructors[key] = dtor;
+        break;
+    }}
 
-public static int32 Xpthread_key_delete(ж<TLS> tls, Tpthread_key_t k) {
-    GoFrame ᒐ = default;
-    try {
-        ᏑpthreadKeysMutex.Lock();
+    (@unsafe.Pointer.To<Tpthread_key_t>((@unsafe.Pointer)k)).Value = key;
+    return 0;
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); return default; } finally { ᒐ.Run(); } }
 
-        defer(ᏑpthreadKeysMutex.Unlock, ref ᒐ);
+public static int32 Xpthread_key_delete(ж<TLS> tls, Tpthread_key_t k) { GoFrame ᒐ = default; try {
+    ᏑpthreadKeysMutex.Lock();
 
-        pthreadKeysFree = append(pthreadKeysFree, k);
-        return 0;
-    }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); return default; }
-    finally { ᒐ.Run(); }
-}
+    defer(ᏑpthreadKeysMutex.Unlock, ref ᒐ);
+
+    pthreadKeysFree = append(pthreadKeysFree, k);
+    return 0;
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); return default; } finally { ᒐ.Run(); } }
 
 public static partial int32 Xpthread_create(ж<TLS> tls, uintptr res, uintptr attrp, uintptr entry, uintptr arg) {
     pthreadAttr attr = default;
@@ -136,7 +126,7 @@ public static partial int32 Xpthread_create(ж<TLS> tls, uintptr res, uintptr at
     }
 
     var tls2ʗ1 = tls2;
-    goǃ(() => {
+    goǃ([GoFunc("Xpthread_create.func1")] () => {
         Xpthread_exit(tls2ʗ1, GoFuncCookie.Func<Func<ж<TLS>, uintptr, uintptr>>(entry)(tls2ʗ1, arg));
     });
 
@@ -212,15 +202,15 @@ public static void X_pthread_cleanup_push(ж<TLS> Ꮡtls, uintptr _, uintptr f, 
     tls.pthreadCleanupItems = append(tls.pthreadCleanupItems, new pthreadCleanupItem(f, x));
 }
 
-public static void Xpthread_cleanup_pop(ж<TLS> tls, int32 run) {
+public static partial void Xpthread_cleanup_pop(ж<TLS> tls, int32 run) {
     X_pthread_cleanup_pop(tls, 0, run);
 }
 
-internal static void __pthread_cleanup_pop(ж<TLS> tls, uintptr _, int32 run) {
+internal static partial void __pthread_cleanup_pop(ж<TLS> tls, uintptr _, int32 run) {
     X_pthread_cleanup_pop(tls, 0, run);
 }
 
-public static void X_pthread_cleanup_pop(ж<TLS> Ꮡtls, uintptr _, int32 run) {
+public static partial void X_pthread_cleanup_pop(ж<TLS> Ꮡtls, uintptr _, int32 run) {
     ref var tls = ref Ꮡtls.DerefOrNull();
 
     nint l = len(tls.pthreadCleanupItems);
@@ -259,12 +249,12 @@ public static int32 /*r*/ Xpthread_attr_setdetachstate(ж<TLS> tls, uintptr a, i
         return EINVAL;
     }
 
-    (@unsafe.Pointer.To<pthreadAttr>((@unsafe.Pointer)a)).Value.detachState = state;
+    (@unsafe.Pointer.To<pthreadAttr>((@unsafe.Pointer)a)).detachState = state;
     return 0;
 }
 
 public static int32 Xpthread_attr_getdetachstate(ж<TLS> tls, uintptr a, uintptr state) {
-    (@unsafe.Pointer.To<int32>((@unsafe.Pointer)state)).Value = (@unsafe.Pointer.To<pthreadAttr>((@unsafe.Pointer)a)).Value.detachState;
+    (@unsafe.Pointer.To<int32>((@unsafe.Pointer)state)).Value = (@unsafe.Pointer.To<pthreadAttr>((@unsafe.Pointer)a)).detachState;
     return 0;
 }
 
@@ -281,7 +271,7 @@ public static uintptr Xpthread_self(ж<TLS> Ꮡtls) {
 public static int32 Xpthread_mutex_init(ж<TLS> tls, uintptr m, uintptr a) {
     (@unsafe.Pointer.To<Tpthread_mutex_t>((@unsafe.Pointer)m)).Value = new Tpthread_mutex_t();
     if (a != 0) {
-        (@unsafe.Pointer.To<pthreadMutex>((@unsafe.Pointer)m)).Value.typ = (@unsafe.Pointer.To<Tpthread_mutexattr_t>((@unsafe.Pointer)a)).Value.F__attr;
+        (@unsafe.Pointer.To<pthreadMutex>((@unsafe.Pointer)m)).typ = (@unsafe.Pointer.To<Tpthread_mutexattr_t>((@unsafe.Pointer)a)).Value.F__attr;
     }
     return 0;
 }
@@ -294,7 +284,7 @@ public static int32 Xpthread_mutex_destroy(ж<TLS> tls, uintptr m) {
 public static int32 Xpthread_mutex_lock(ж<TLS> Ꮡtls, uintptr m) {
     ref var tls = ref Ꮡtls.DerefOrNull();
 
-    var typ = (@unsafe.Pointer.To<pthreadMutex>((@unsafe.Pointer)m)).Value.typ;
+    var typ = (@unsafe.Pointer.To<pthreadMutex>((@unsafe.Pointer)m)).typ;
     switch (typ) {
     case var ᴛ when ᴛ == PTHREAD_MUTEX_NORMAL: {
         (@unsafe.Pointer.To<pthreadMutex>((@unsafe.Pointer)m)).Lock();
@@ -353,7 +343,7 @@ public static int32 Xpthread_mutex_lock(ж<TLS> Ꮡtls, uintptr m) {
 public static int32 Xpthread_mutex_trylock(ж<TLS> Ꮡtls, uintptr m) {
     ref var tls = ref Ꮡtls.DerefOrNull();
 
-    var typ = (@unsafe.Pointer.To<pthreadMutex>((@unsafe.Pointer)m)).Value.typ;
+    var typ = (@unsafe.Pointer.To<pthreadMutex>((@unsafe.Pointer)m)).typ;
     switch (typ) {
     case var ᴛ when ᴛ == PTHREAD_MUTEX_NORMAL: {
         if ((@unsafe.Pointer.To<pthreadMutex>((@unsafe.Pointer)m)).TryLock()) {
@@ -394,7 +384,7 @@ public static int32 Xpthread_mutex_trylock(ж<TLS> Ꮡtls, uintptr m) {
 public static int32 Xpthread_mutex_unlock(ж<TLS> Ꮡtls, uintptr m) {
     ref var tls = ref Ꮡtls.DerefOrNull();
 
-    var typ = (@unsafe.Pointer.To<pthreadMutex>((@unsafe.Pointer)m)).Value.typ;
+    var typ = (@unsafe.Pointer.To<pthreadMutex>((@unsafe.Pointer)m)).typ;
     switch (typ) {
     case var ᴛ when ᴛ == PTHREAD_MUTEX_NORMAL: {
         (@unsafe.Pointer.To<pthreadMutex>((@unsafe.Pointer)m)).Unlock();
@@ -439,89 +429,77 @@ public static int32 Xpthread_cond_init(ж<TLS> tls, uintptr c, uintptr a) {
     return 0;
 }
 
-public static int32 /*r*/ Xpthread_cond_timedwait(ж<TLS> tls, uintptr c, uintptr m, uintptr ts) {
-    int32 r = default;
-    GoFrame ᒐ = default;
-    try {
-        /*<-*/channel<time.Time> to = /*<-*/channel<time.Time>.RecvOnly;
-        if (ts != 0) {
-            var nsec = (int64)(@unsafe.Pointer.To<Ttimespec>((@unsafe.Pointer)ts)).Value.Ftv_nsec;
-            if (nsec < 0 || nsec >= 1000000000) {
-                r = EINVAL; goto ᒐdone;
-            }
-
-            ref var now = ref heap(new unix.Timespec(), out var Ꮡnow);
-            var err = unix.ClockGettime((@unsafe.Pointer.To<Tpthread_cond_t>((@unsafe.Pointer)c)).Value.F__u.F__i[4], Ꮡnow); if (err != nil) {
-                r = EINVAL; goto ᒐdone;
-            }
-
-            var d = ((time.Duration)((int64)(@unsafe.Pointer.To<Ttimespec>((@unsafe.Pointer)ts)).Value.Ftv_sec - (int64)now.Sec)) * time.Second + ((time.Duration)(nsec - (int64)now.Nsec));
-            if (d <= 0) {
-                r = ETIMEDOUT; goto ᒐdone;
-            }
-
-            to = time.After(d);
+public static int32 /*r*/ Xpthread_cond_timedwait(ж<TLS> tls, uintptr c, uintptr m, uintptr ts) { int32 r = default; GoFrame ᒐ = default; try {
+    /*<-*/channel<time.Time> to = /*<-*/channel<time.Time>.RecvOnly;
+    if (ts != 0) {
+        var nsec = (int64)(@unsafe.Pointer.To<Ttimespec>((@unsafe.Pointer)ts)).Value.Ftv_nsec;
+        if (nsec < 0 || nsec >= 1000000000) {
+            r = EINVAL; goto ᒐdone;
         }
 
+        ref var now = ref heap(new unix.Timespec(), out var Ꮡnow);
+        var err = unix.ClockGettime((@unsafe.Pointer.To<Tpthread_cond_t>((@unsafe.Pointer)c)).Value.F__u.F__i[4], Ꮡnow); if (err != nil) {
+            r = EINVAL; goto ᒐdone;
+        }
+
+        var d = ((time.Duration)((int64)(@unsafe.Pointer.To<Ttimespec>((@unsafe.Pointer)ts)).Value.Ftv_sec - (int64)now.Sec)) * time.Second + ((time.Duration)(nsec - (int64)now.Nsec));
+        if (d <= 0) {
+            r = ETIMEDOUT; goto ᒐdone;
+        }
+
+        to = time.After(d);
+    }
+
+    Ꮡconds.of(pthreadConds.ᏑMutex).Lock();
+    ref var waiters = ref heap<slice<channel<EmptyStruct>>>(conds.conds[c], out var Ꮡwaiters);
+    var ch = new channel<EmptyStruct>(1);
+    waiters = append(waiters, ch);
+    conds.conds[c] = waiters;
+    Ꮡconds.of(pthreadConds.ᏑMutex).Unlock();
+
+    var chʗ1 = ch;
+    defer([GoFunc("Xpthread_cond_timedwait.func1")] () => { GoFrame ᒐ = default; try {
         Ꮡconds.of(pthreadConds.ᏑMutex).Lock();
-        ref var waiters = ref heap<slice<channel<EmptyStruct>>>(conds.conds[c], out var Ꮡwaiters);
-        var ch = new channel<EmptyStruct>(1);
-        waiters = append(waiters, ch);
-        conds.conds[c] = waiters;
-        Ꮡconds.of(pthreadConds.ᏑMutex).Unlock();
 
-        var chʗ1 = ch;
-        defer(() => {
-            GoFrame ᒐ = default;
-            try {
-                Ꮡconds.of(pthreadConds.ᏑMutex).Lock();
+        defer(Ꮡconds.of(pthreadConds.ᏑMutex).Unlock, ref ᒐ);
 
-                defer(Ꮡconds.of(pthreadConds.ᏑMutex).Unlock, ref ᒐ);
-
-                Ꮡwaiters.ValueSlot = conds.conds[c];
-                foreach (var (i, v) in range(Ꮡwaiters.ValueSlot)) {
-                    if (v == chʗ1) {
-                        conds.conds[c] = appendꓸꓸꓸ(Ꮡwaiters.ValueSlot.slice(0, i), Ꮡwaiters.ValueSlot.slice(i + 1));
-                        return;
-                    }
-                }
+        Ꮡwaiters.ValueSlot = conds.conds[c];
+        foreach (var (i, v) in range(Ꮡwaiters.ValueSlot)) {
+            if (v == chʗ1) {
+                conds.conds[c] = appendꓸꓸꓸ(Ꮡwaiters.ValueSlot.slice(0, i), Ꮡwaiters.ValueSlot.slice(i + 1));
+                return;
             }
-            catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-            finally { ᒐ.Run(); }
-        }, ref ᒐ);
+        }
+    } catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } }, ref ᒐ);
 
-        {
-            var typ = (@unsafe.Pointer.To<pthreadMutex>((@unsafe.Pointer)m)).Value.typ;
-            switch (typ) {
-            case var ᴛ when ᴛ == PTHREAD_MUTEX_NORMAL || ᴛ == PTHREAD_MUTEX_RECURSIVE || ᴛ == PTHREAD_MUTEX_ERRORCHECK: {
-                r = Xpthread_mutex_unlock(tls, m); if (r != 0) {
-                    goto ᒐdone;
-                }
-
-                var chᴛ1 = ch;
-                var toᴛ1 = to;
-                switch (select(ᐸꟷ(chᴛ1, ꓸꓸꓸ), ᐸꟷ(toᴛ1, ꓸꓸꓸ))) {
-                case 0 when chᴛ1.ꟷᐳ(out _): {
-                    break;
-                }
-                case 1 when toᴛ1.ꟷᐳ(out _): {
-                    r = ETIMEDOUT;
-                    break;
-                }}
-                Xpthread_mutex_lock(tls, m);
+    {
+        var typ = (@unsafe.Pointer.To<pthreadMutex>((@unsafe.Pointer)m)).typ;
+        switch (typ) {
+        case var ᴛ when ᴛ == PTHREAD_MUTEX_NORMAL || ᴛ == PTHREAD_MUTEX_RECURSIVE || ᴛ == PTHREAD_MUTEX_ERRORCHECK: {
+            r = Xpthread_mutex_unlock(tls, m); if (r != 0) {
                 goto ᒐdone;
             }
-            default: {
-                throw panic(todo("", typ));
+
+            var chᴛ1 = ch;
+            var toᴛ1 = to;
+            switch (select(ᐸꟷ(chᴛ1, ꓸꓸꓸ), ᐸꟷ(toᴛ1, ꓸꓸꓸ))) {
+            case 0 when chᴛ1.ꟷᐳ(out _): {
+                break;
+            }
+            case 1 when toᴛ1.ꟷᐳ(out _): {
+                r = ETIMEDOUT;
                 break;
             }}
+            Xpthread_mutex_lock(tls, m);
+            goto ᒐdone;
         }
-
+        default: {
+            throw panic(todo("", typ));
+            break;
+        }}
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-    ᒐdone: return r;
-}
+
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } ᒐdone: return r; }
 
 public static partial int32 Xpthread_cond_wait(ж<TLS> tls, uintptr c, uintptr m) {
     return Xpthread_cond_timedwait(tls, c, m, 0);
@@ -620,34 +598,24 @@ internal static map<uintptr, ж<barrierState>> barriers = new map<uintptr, ж<ba
 internal static readonly ж<sync.Mutex> ᏑbarriersMu = new StaticBox<sync.Mutex>(default(sync.Mutex));
 internal static ref sync.Mutex barriersMu => ref ((StaticBox<sync.Mutex>)ᏑbarriersMu).ValueSlot;
 
-public static int32 Xpthread_barrier_init(ж<TLS> tls, uintptr barrier, uintptr attr, uint32 count) {
-    GoFrame ᒐ = default;
-    try {
-        if (count == 0) {
-            return EINVAL;
-        }
-        ᏑbarriersMu.Lock();
-        defer(ᏑbarriersMu.Unlock, ref ᒐ);
-        var state = Ꮡ(new barrierState(tripCount: count));
-        state.cond = sync.NewCond(new sync.MutexжLocker(state.Ꮡmu));
-        barriers[barrier] = state;
-        return 0;
+public static int32 Xpthread_barrier_init(ж<TLS> tls, uintptr barrier, uintptr attr, uint32 count) { GoFrame ᒐ = default; try {
+    if (count == 0) {
+        return EINVAL;
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); return default; }
-    finally { ᒐ.Run(); }
-}
+    ᏑbarriersMu.Lock();
+    defer(ᏑbarriersMu.Unlock, ref ᒐ);
+    var state = Ꮡ(new barrierState(tripCount: count));
+    state.cond = sync.NewCond(new sync.MutexжLocker(state.Ꮡmu));
+    barriers[barrier] = state;
+    return 0;
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); return default; } finally { ᒐ.Run(); } }
 
-public static int32 Xpthread_barrier_destroy(ж<TLS> tls, uintptr barrier) {
-    GoFrame ᒐ = default;
-    try {
-        ᏑbarriersMu.Lock();
-        defer(ᏑbarriersMu.Unlock, ref ᒐ);
-        delete(barriers, barrier);
-        return 0;
-    }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); return default; }
-    finally { ᒐ.Run(); }
-}
+public static int32 Xpthread_barrier_destroy(ж<TLS> tls, uintptr barrier) { GoFrame ᒐ = default; try {
+    ᏑbarriersMu.Lock();
+    defer(ᏑbarriersMu.Unlock, ref ᒐ);
+    delete(barriers, barrier);
+    return 0;
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); return default; } finally { ᒐ.Run(); } }
 
 public static int32 Xpthread_barrier_wait(ж<TLS> tls, uintptr barrier) {
     ᏑbarriersMu.Lock();

@@ -20,12 +20,11 @@ using driver = database.sql.driver_package;
 using go.modernc.org;
 using go.modernc.org.libc.sys;
 using go.modernc.org.sqlite;
-using ꓸꓸꓸint32 = Span<int32>;
-using static sqlite_package;
+using ꓸꓸꓸint32 = variadic<int32>;
 
 partial class sqlite_package {
 
-[GoInit] internal static void initΔ1() {
+internal static void initΔ1() {
     vtab.SetRegisterFunc(registerModule);
 }
 
@@ -36,38 +35,42 @@ partial struct vtabModulesᴛ1 /*dyn*/ {
     internal idGen ids;
     internal map<moduleKey, uintptr> name2id;
 }
-internal static readonly ж<vtabModulesᴛ1> ᏑvtabModules = new StaticBox<vtabModulesᴛ1>(new vtabModulesᴛ1(
+internal static readonly ж<vtabModulesᴛ1> ᏑvtabModules = new StaticBox<vtabModulesᴛ1>(default(vtabModulesᴛ1));
+internal static ref vtabModulesᴛ1 vtabModules => ref ((StaticBox<vtabModulesᴛ1>)ᏑvtabModules).ValueSlot;
+internal static void initᴛvtabModules() { vtabModules = new vtabModulesᴛ1(
     m: new map<uintptr, ж<goModule>>(),
     name2id: new map<moduleKey, uintptr>()
-));
-internal static ref vtabModulesᴛ1 vtabModules => ref ((StaticBox<vtabModulesᴛ1>)ᏑvtabModules).ValueSlot;
+); }
 
 partial struct nativeModulesᴛ1 /*dyn*/ {
     internal sync.RWMutex mu;
     internal map<@string, uintptr> m;
 }
-internal static readonly ж<nativeModulesᴛ1> ᏑnativeModules = new StaticBox<nativeModulesᴛ1>(new nativeModulesᴛ1(
-    m: new map<@string, uintptr>()
-));
+internal static readonly ж<nativeModulesᴛ1> ᏑnativeModules = new StaticBox<nativeModulesᴛ1>(default(nativeModulesᴛ1));
 internal static ref nativeModulesᴛ1 nativeModules => ref ((StaticBox<nativeModulesᴛ1>)ᏑnativeModules).ValueSlot;
+internal static void initᴛnativeModules() { nativeModules = new nativeModulesᴛ1(
+    m: new map<@string, uintptr>()
+); }
 
 partial struct vtabTablesᴛ1 /*dyn*/ {
     internal sync.RWMutex mu;
     internal map<uintptr, ж<goTable>> m;
 }
-internal static readonly ж<vtabTablesᴛ1> ᏑvtabTables = new StaticBox<vtabTablesᴛ1>(new vtabTablesᴛ1(
-    m: new map<uintptr, ж<goTable>>()
-));
+internal static readonly ж<vtabTablesᴛ1> ᏑvtabTables = new StaticBox<vtabTablesᴛ1>(default(vtabTablesᴛ1));
 internal static ref vtabTablesᴛ1 vtabTables => ref ((StaticBox<vtabTablesᴛ1>)ᏑvtabTables).ValueSlot;
+internal static void initᴛvtabTables() { vtabTables = new vtabTablesᴛ1(
+    m: new map<uintptr, ж<goTable>>()
+); }
 
 partial struct vtabCursorsᴛ1 /*dyn*/ {
     internal sync.RWMutex mu;
     internal map<uintptr, ж<goCursor>> m;
 }
-internal static readonly ж<vtabCursorsᴛ1> ᏑvtabCursors = new StaticBox<vtabCursorsᴛ1>(new vtabCursorsᴛ1(
-    m: new map<uintptr, ж<goCursor>>()
-));
+internal static readonly ж<vtabCursorsᴛ1> ᏑvtabCursors = new StaticBox<vtabCursorsᴛ1>(default(vtabCursorsᴛ1));
 internal static ref vtabCursorsᴛ1 vtabCursors => ref ((StaticBox<vtabCursorsᴛ1>)ᏑvtabCursors).ValueSlot;
+internal static void initᴛvtabCursors() { vtabCursors = new vtabCursorsᴛ1(
+    m: new map<uintptr, ж<goCursor>>()
+); }
 
 internal static vtab.ModuleRegisterer _ᴛ19ʗ = new DriverжModuleRegisterer(((ж<Driver>)nil));
 
@@ -96,40 +99,29 @@ internal static error registerModule(@string name, vtab.Module m) {
     return defaultDriver().RegisterModule(name, m);
 }
 
-} partial class sqliteᴛDriver {
+internal static error /*err*/ RegisterModule⁔(/*this*/ ж<Driver> Ꮡd, @string name, vtab.Module m) { error err = default; GoFrame ᒐ = default; try {
+    ref var d = ref Ꮡd.DerefOrNull();
 
-public static error /*err*/ RegisterModule(this ж<Driver> Ꮡd, @string name, vtab.Module m) {
-    error err = default;
-    GoFrame ᒐ = default;
-    try {
-        ref var d = ref Ꮡd.DerefOrNull();
-
-        if (dmesgs) {
-            defer(() => {
-                dmesg("d %p, name %q, m %T: err %v", Ꮡd.OrTypedNil(), name, m, err);
-            }, ref ᒐ);
-        }
-
-        d.mu.Lock();
-        defer(Ꮡd.Ꮡmu.Unlock, ref ᒐ);
-
-        if (d.modules == nil) {
-            d.modules = new map<@string, vtab.Module>{};
-        }
-        var (_, exists) = d.modules[name, ꟷ]; if (exists) {
-            err = fmt.Errorf("sqlite: module %q already registered"u8, name); goto ᒐdone;
-        }
-        d.modules[name] = m;
-        err = default;
+    if (dmesgs) {
+        defer([GoFunc("(*Driver).RegisterModule.func1")] () => {
+            dmesg("d %p, name %q, m %T: err %v", Ꮡd.OrTypedNil(), name, m, err);
+        }, ref ᒐ);
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-    ᒐdone: return err;
-}
 
-} partial class sqliteᴛconn {
+    d.mu.Lock();
+    defer(Ꮡd.Ꮡmu.Unlock, ref ᒐ);
 
-internal static error registerModules(this ж<conn> Ꮡc, ж<Driver> Ꮡd) {
+    if (d.modules == nil) {
+        d.modules = new map<@string, vtab.Module>{};
+    }
+    var (_, exists) = d.modules[name, ꟷ]; if (exists) {
+        err = fmt.Errorf("sqlite: module %q already registered"u8, name); goto ᒐdone;
+    }
+    d.modules[name] = m;
+    err = default;
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } ᒐdone: return err; }
+
+internal static error registerModules⁔(/*this*/ ж<conn> Ꮡc, ж<Driver> Ꮡd) {
     ref var d = ref Ꮡd.DerefOrNull();
 
     var global = defaultDriver();
@@ -152,113 +144,101 @@ internal static error registerModules(this ж<conn> Ꮡc, ж<Driver> Ꮡd) {
     return default;
 }
 
-internal static error registerSingleModule(this ж<conn> Ꮡc, ж<Driver> owner, @string name, vtab.Module m) {
-    GoFrame ᒐ = default;
-    try {
-        ref var c = ref Ꮡc.DerefOrNull();
+internal static error registerSingleModule⁔(/*this*/ ж<conn> Ꮡc, ж<Driver> owner, @string name, vtab.Module m) { GoFrame ᒐ = default; try {
+    ref var c = ref Ꮡc.DerefOrNull();
 
-        var key = new moduleKey(owner, name);
-        ᏑvtabModules.of(vtabModulesᴛ1.Ꮡmu).Lock();
-        var (modID, ok) = vtabModules.name2id[key, ꟷ];
-        if (!ok) {
-            modID = ᏑvtabModules.of(vtabModulesᴛ1.Ꮡids).next();
-            vtabModules.name2id[key] = modID;
-        }
-        var gm = Ꮡ(new goModule(name: name, impl: m));
-        var (v, okΔ1) = m._<vtab.VolatileArgsOpter>(ᐧ); if (okΔ1) {
-            gm.@volatile = v.VolatileArgs();
-        }
-        vtabModules.m[modID] = gm;
-        ᏑvtabModules.of(vtabModulesᴛ1.Ꮡmu).Unlock();
-
-        ᏑnativeModules.of(nativeModulesᴛ1.Ꮡmu).Lock();
-        defer(ᏑnativeModules.of(nativeModulesᴛ1.Ꮡmu).Unlock, ref ᒐ);
-        uintptr modPtr = default;
-        var (existing, exists) = nativeModules.m[name, ꟷ]; if (exists) {
-            modPtr = existing;
-        } else {
-            modPtr = Δlibc.Xcalloc(c.tls, 1, (typesꓸSize_t)/* unsafe.Sizeof(sqlite3.Sqlite3_module{}) */ (uintptr)200);
-            if (modPtr == 0) {
-                if (!ok) {
-                    ᏑvtabModules.of(vtabModulesᴛ1.Ꮡmu).Lock();
-                    delete(vtabModules.name2id, key);
-                    delete(vtabModules.m, modID);
-                    ᏑvtabModules.of(vtabModulesᴛ1.Ꮡmu).Unlock();
-                }
-                return fmt.Errorf("sqlite: failed to allocate module %q"u8, name);
-            }
-            var mod = @unsafe.Pointer.To<sqlite3ꓸSqlite3_module>((@unsafe.Pointer)modPtr);
-            mod.Value.FiVersion = 2;
-            mod.Value.FxCreate = cFuncPointer<Func<ж<Δlibc.TLS>, uintptr, uintptr, int32, uintptr, uintptr, uintptr, int32>>(vtabCreateTrampoline);
-            mod.Value.FxConnect = cFuncPointer<Func<ж<Δlibc.TLS>, uintptr, uintptr, int32, uintptr, uintptr, uintptr, int32>>(vtabConnectTrampoline);
-            mod.Value.FxBestIndex = cFuncPointer<Func<ж<Δlibc.TLS>, uintptr, uintptr, int32>>(vtabBestIndexTrampoline);
-            mod.Value.FxDisconnect = cFuncPointer<Func<ж<Δlibc.TLS>, uintptr, int32>>(vtabDisconnectTrampoline);
-            mod.Value.FxDestroy = cFuncPointer<Func<ж<Δlibc.TLS>, uintptr, int32>>(vtabDestroyTrampoline);
-            mod.Value.FxOpen = cFuncPointer<Func<ж<Δlibc.TLS>, uintptr, uintptr, int32>>(vtabOpenTrampoline);
-            mod.Value.FxClose = cFuncPointer<Func<ж<Δlibc.TLS>, uintptr, int32>>(vtabCloseTrampoline);
-            mod.Value.FxFilter = cFuncPointer<Func<ж<Δlibc.TLS>, uintptr, int32, uintptr, int32, uintptr, int32>>(vtabFilterTrampoline);
-            mod.Value.FxNext = cFuncPointer<Func<ж<Δlibc.TLS>, uintptr, int32>>(vtabNextTrampoline);
-            mod.Value.FxEof = cFuncPointer<Func<ж<Δlibc.TLS>, uintptr, int32>>(vtabEofTrampoline);
-            mod.Value.FxColumn = cFuncPointer<Func<ж<Δlibc.TLS>, uintptr, uintptr, int32, int32>>(vtabColumnTrampoline);
-            mod.Value.FxRowid = cFuncPointer<Func<ж<Δlibc.TLS>, uintptr, uintptr, int32>>(vtabRowidTrampoline);
-            mod.Value.FxFindFunction = cFuncPointer<Func<ж<Δlibc.TLS>, uintptr, int32, uintptr, uintptr, uintptr, int32>>(vtabFindFunctionTrampoline);
-            mod.Value.FxRename = cFuncPointer<Func<ж<Δlibc.TLS>, uintptr, uintptr, int32>>(vtabRenameTrampoline);
-            mod.Value.FxUpdate = cFuncPointer<Func<ж<Δlibc.TLS>, uintptr, int32, uintptr, uintptr, int32>>(vtabUpdateTrampoline);
-            mod.Value.FxBegin = cFuncPointer<Func<ж<Δlibc.TLS>, uintptr, int32>>(vtabBeginTrampoline);
-            mod.Value.FxSync = cFuncPointer<Func<ж<Δlibc.TLS>, uintptr, int32>>(vtabSyncTrampoline);
-            mod.Value.FxCommit = cFuncPointer<Func<ж<Δlibc.TLS>, uintptr, int32>>(vtabCommitTrampoline);
-            mod.Value.FxRollback = cFuncPointer<Func<ж<Δlibc.TLS>, uintptr, int32>>(vtabRollbackTrampoline);
-            mod.Value.FxSavepoint = cFuncPointer<Func<ж<Δlibc.TLS>, uintptr, int32, int32>>(vtabSavepointTrampoline);
-            mod.Value.FxRelease = cFuncPointer<Func<ж<Δlibc.TLS>, uintptr, int32, int32>>(vtabReleaseTrampoline);
-            mod.Value.FxRollbackTo = cFuncPointer<Func<ж<Δlibc.TLS>, uintptr, int32, int32>>(vtabRollbackToTrampoline);
-
-            nativeModules.m[name] = modPtr;
-        }
-
-        var (zName, err) = Δlibc.CString(name);
-        if (err != nil) {
-            return err;
-        }
-        defer(Δlibc.Xfree, Ꮡc.Value.tls, zName, ref ᒐ);
-
-        var rc = sqlite3.Xsqlite3_create_module_v2(c.tls, c.db, zName, modPtr, modID, 0); if (rc != sqlite3.SQLITE_OK) {
-            return fmt.Errorf("create_module %q: %w"u8, name, c.errstr(rc));
-        }
-        return default;
+    var key = new moduleKey(owner, name);
+    ᏑvtabModules.of(vtabModulesᴛ1.Ꮡmu).Lock();
+    var (modID, ok) = vtabModules.name2id[key, ꟷ];
+    if (!ok) {
+        modID = ᏑvtabModules.of(vtabModulesᴛ1.Ꮡids).next();
+        vtabModules.name2id[key] = modID;
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); return default; }
-    finally { ᒐ.Run(); }
-}
-
-} partial class sqlite_package {
-
-internal static error vtabConfig(ж<Δlibc.TLS> tls, uintptr db, int32 op, params ꓸꓸꓸint32 argsʗp) {
-    GoFrame ᒐ = default;
-    try {
-        var args = argsʗp.sslice();
-
-        uintptr va = default;
-        if (len(args) > 1) {
-            return fmt.Errorf("vtab_config: too many args (%d)"u8, len(args));
-        }
-        if (len(args) == 1) {
-            const int32 vaSize = 8;
-            var p = sqlite3.Xsqlite3_malloc(tls, vaSize);
-            if (p == 0) {
-                return fmt.Errorf("vtab: out of memory"u8);
-            }
-            defer(sqlite3.Xsqlite3_free, tls, p, ref ᒐ);
-            Δlibc.VaList(p, args[0]);
-            va = p;
-        }
-        var rc = sqlite3.Xsqlite3_vtab_config(tls, db, op, va); if (rc != sqlite3.SQLITE_OK) {
-            return fmt.Errorf("vtab_config op=%d: rc=%d"u8, op, rc);
-        }
-        return default;
+    var gm = Ꮡ(new goModule(name: name, impl: m));
+    var (v, okΔ1) = m._<vtab.VolatileArgsOpter>(ᐧ); if (okΔ1) {
+        gm.@volatile = v.VolatileArgs();
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); return default; }
-    finally { ᒐ.Run(); }
-}
+    vtabModules.m[modID] = gm;
+    ᏑvtabModules.of(vtabModulesᴛ1.Ꮡmu).Unlock();
+
+    ᏑnativeModules.of(nativeModulesᴛ1.Ꮡmu).Lock();
+    defer(ᏑnativeModules.of(nativeModulesᴛ1.Ꮡmu).Unlock, ref ᒐ);
+    uintptr modPtr = default;
+    var (existing, exists) = nativeModules.m[name, ꟷ]; if (exists) {
+        modPtr = existing;
+    } else {
+        modPtr = Δlibc.Xcalloc(c.tls, 1, (typesꓸSize_t)/* unsafe.Sizeof(sqlite3.Sqlite3_module{}) */ (uintptr)200);
+        if (modPtr == 0) {
+            if (!ok) {
+                ᏑvtabModules.of(vtabModulesᴛ1.Ꮡmu).Lock();
+                delete(vtabModules.name2id, key);
+                delete(vtabModules.m, modID);
+                ᏑvtabModules.of(vtabModulesᴛ1.Ꮡmu).Unlock();
+            }
+            return fmt.Errorf("sqlite: failed to allocate module %q"u8, name);
+        }
+        var mod = @unsafe.Pointer.To<sqlite3ꓸSqlite3_module>((@unsafe.Pointer)modPtr);
+        mod.Value.FiVersion = 2;
+        mod.Value.FxCreate = cFuncPointer<Func<ж<Δlibc.TLS>, uintptr, uintptr, int32, uintptr, uintptr, uintptr, int32>>(vtabCreateTrampoline);
+        mod.Value.FxConnect = cFuncPointer<Func<ж<Δlibc.TLS>, uintptr, uintptr, int32, uintptr, uintptr, uintptr, int32>>(vtabConnectTrampoline);
+        mod.Value.FxBestIndex = cFuncPointer<Func<ж<Δlibc.TLS>, uintptr, uintptr, int32>>(vtabBestIndexTrampoline);
+        mod.Value.FxDisconnect = cFuncPointer<Func<ж<Δlibc.TLS>, uintptr, int32>>(vtabDisconnectTrampoline);
+        mod.Value.FxDestroy = cFuncPointer<Func<ж<Δlibc.TLS>, uintptr, int32>>(vtabDestroyTrampoline);
+        mod.Value.FxOpen = cFuncPointer<Func<ж<Δlibc.TLS>, uintptr, uintptr, int32>>(vtabOpenTrampoline);
+        mod.Value.FxClose = cFuncPointer<Func<ж<Δlibc.TLS>, uintptr, int32>>(vtabCloseTrampoline);
+        mod.Value.FxFilter = cFuncPointer<Func<ж<Δlibc.TLS>, uintptr, int32, uintptr, int32, uintptr, int32>>(vtabFilterTrampoline);
+        mod.Value.FxNext = cFuncPointer<Func<ж<Δlibc.TLS>, uintptr, int32>>(vtabNextTrampoline);
+        mod.Value.FxEof = cFuncPointer<Func<ж<Δlibc.TLS>, uintptr, int32>>(vtabEofTrampoline);
+        mod.Value.FxColumn = cFuncPointer<Func<ж<Δlibc.TLS>, uintptr, uintptr, int32, int32>>(vtabColumnTrampoline);
+        mod.Value.FxRowid = cFuncPointer<Func<ж<Δlibc.TLS>, uintptr, uintptr, int32>>(vtabRowidTrampoline);
+        mod.Value.FxFindFunction = cFuncPointer<Func<ж<Δlibc.TLS>, uintptr, int32, uintptr, uintptr, uintptr, int32>>(vtabFindFunctionTrampoline);
+        mod.Value.FxRename = cFuncPointer<Func<ж<Δlibc.TLS>, uintptr, uintptr, int32>>(vtabRenameTrampoline);
+        mod.Value.FxUpdate = cFuncPointer<Func<ж<Δlibc.TLS>, uintptr, int32, uintptr, uintptr, int32>>(vtabUpdateTrampoline);
+        mod.Value.FxBegin = cFuncPointer<Func<ж<Δlibc.TLS>, uintptr, int32>>(vtabBeginTrampoline);
+        mod.Value.FxSync = cFuncPointer<Func<ж<Δlibc.TLS>, uintptr, int32>>(vtabSyncTrampoline);
+        mod.Value.FxCommit = cFuncPointer<Func<ж<Δlibc.TLS>, uintptr, int32>>(vtabCommitTrampoline);
+        mod.Value.FxRollback = cFuncPointer<Func<ж<Δlibc.TLS>, uintptr, int32>>(vtabRollbackTrampoline);
+        mod.Value.FxSavepoint = cFuncPointer<Func<ж<Δlibc.TLS>, uintptr, int32, int32>>(vtabSavepointTrampoline);
+        mod.Value.FxRelease = cFuncPointer<Func<ж<Δlibc.TLS>, uintptr, int32, int32>>(vtabReleaseTrampoline);
+        mod.Value.FxRollbackTo = cFuncPointer<Func<ж<Δlibc.TLS>, uintptr, int32, int32>>(vtabRollbackToTrampoline);
+
+        nativeModules.m[name] = modPtr;
+    }
+
+    var (zName, err) = Δlibc.CString(name);
+    if (err != nil) {
+        return err;
+    }
+    defer(Δlibc.Xfree, Ꮡc.Value.tls, zName, ref ᒐ);
+
+    var rc = sqlite3.Xsqlite3_create_module_v2(c.tls, c.db, zName, modPtr, modID, 0); if (rc != sqlite3.SQLITE_OK) {
+        return fmt.Errorf("create_module %q: %w"u8, name, c.errstr(rc));
+    }
+    return default;
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); return default; } finally { ᒐ.Run(); } }
+
+internal static error vtabConfig(ж<Δlibc.TLS> tls, uintptr db, int32 op, params ꓸꓸꓸint32 argsʗp) { GoFrame ᒐ = default; try {
+    var args = argsʗp.sslice();
+
+    uintptr va = default;
+    if (len(args) > 1) {
+        return fmt.Errorf("vtab_config: too many args (%d)"u8, len(args));
+    }
+    if (len(args) == 1) {
+        const int32 vaSize = 8;
+        var p = sqlite3.Xsqlite3_malloc(tls, vaSize);
+        if (p == 0) {
+            return fmt.Errorf("vtab: out of memory"u8);
+        }
+        defer(sqlite3.Xsqlite3_free, tls, p, ref ᒐ);
+        Δlibc.VaList(p, args[0]);
+        va = p;
+    }
+    var rc = sqlite3.Xsqlite3_vtab_config(tls, db, op, va); if (rc != sqlite3.SQLITE_OK) {
+        return fmt.Errorf("vtab_config op=%d: rc=%d"u8, op, rc);
+    }
+    return default;
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); return default; } finally { ᒐ.Run(); } }
 
 internal static int32 vtabCreateTrampoline(ж<Δlibc.TLS> tls, uintptr db, uintptr pAux, int32 argc, uintptr argv, uintptr ppVtab, uintptr pzErr) {
     var gm = lookupGoModule(pAux);
@@ -267,23 +247,18 @@ internal static int32 vtabCreateTrampoline(ж<Δlibc.TLS> tls, uintptr db, uintp
         return sqlite3.SQLITE_ERROR;
     }
     var args = extractVtabArgs(ref (tls).DerefOrNull(), argc, argv);
-    var ctx = vtab.NewContextWithConfig(error (@string schema) => {
-        GoFrame ᒐ = default;
-        try {
-            var (zSchema, errΔ1) = Δlibc.CString(schema);
-            if (errΔ1 != nil) {
-                return errΔ1;
-            }
-            defer(Δlibc.Xfree, tls, zSchema, ref ᒐ);
-            var rc = sqlite3.Xsqlite3_declare_vtab(tls, db, zSchema); if (rc != sqlite3.SQLITE_OK) {
-                return fmt.Errorf("declare_vtab failed: rc=%d"u8, rc);
-            }
-            return default;
+    var ctx = vtab.NewContextWithConfig([GoFunc("vtabCreateTrampoline.func1")] error (@string schema) => { GoFrame ᒐ = default; try {
+        var (zSchema, errΔ1) = Δlibc.CString(schema);
+        if (errΔ1 != nil) {
+            return errΔ1;
         }
-        catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); return default; }
-        finally { ᒐ.Run(); }
-    }, () => vtabConfig(tls, db, sqlite3.SQLITE_VTAB_CONSTRAINT_SUPPORT, 1), (int32 op, params ꓸꓸꓸint32 argsΔ1ʗp) => {
-        var argsΔ1 = argsΔ1ʗp.sslice();
+        defer(Δlibc.Xfree, tls, zSchema, ref ᒐ);
+        var rc = sqlite3.Xsqlite3_declare_vtab(tls, db, zSchema); if (rc != sqlite3.SQLITE_OK) {
+            return fmt.Errorf("declare_vtab failed: rc=%d"u8, rc);
+        }
+        return default;
+    } catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); return default; } finally { ᒐ.Run(); } }, [GoFunc("vtabCreateTrampoline.func2")] () => vtabConfig(tls, db, sqlite3.SQLITE_VTAB_CONSTRAINT_SUPPORT, 1), [GoFunc("vtabCreateTrampoline.func3")] (int32 op, params ꓸꓸꓸint32 argsΔ1ʗp) => {
+        var argsΔ1 = argsΔ1ʗp;
         return vtabConfig(tls, db, op, argsΔ1.ꓸꓸꓸ);
     });
     var (tbl, err) = gm.impl.Create(ctx, args);
@@ -317,23 +292,18 @@ internal static int32 vtabConnectTrampoline(ж<Δlibc.TLS> tls, uintptr db, uint
         return sqlite3.SQLITE_ERROR;
     }
     var args = extractVtabArgs(ref (tls).DerefOrNull(), argc, argv);
-    var ctx = vtab.NewContextWithConfig(error (@string schema) => {
-        GoFrame ᒐ = default;
-        try {
-            var (zSchema, errΔ1) = Δlibc.CString(schema);
-            if (errΔ1 != nil) {
-                return errΔ1;
-            }
-            defer(Δlibc.Xfree, tls, zSchema, ref ᒐ);
-            var rc = sqlite3.Xsqlite3_declare_vtab(tls, db, zSchema); if (rc != sqlite3.SQLITE_OK) {
-                return fmt.Errorf("declare_vtab failed: rc=%d"u8, rc);
-            }
-            return default;
+    var ctx = vtab.NewContextWithConfig([GoFunc("vtabConnectTrampoline.func1")] error (@string schema) => { GoFrame ᒐ = default; try {
+        var (zSchema, errΔ1) = Δlibc.CString(schema);
+        if (errΔ1 != nil) {
+            return errΔ1;
         }
-        catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); return default; }
-        finally { ᒐ.Run(); }
-    }, () => vtabConfig(tls, db, sqlite3.SQLITE_VTAB_CONSTRAINT_SUPPORT, 1), (int32 op, params ꓸꓸꓸint32 argsΔ1ʗp) => {
-        var argsΔ1 = argsΔ1ʗp.sslice();
+        defer(Δlibc.Xfree, tls, zSchema, ref ᒐ);
+        var rc = sqlite3.Xsqlite3_declare_vtab(tls, db, zSchema); if (rc != sqlite3.SQLITE_OK) {
+            return fmt.Errorf("declare_vtab failed: rc=%d"u8, rc);
+        }
+        return default;
+    } catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); return default; } finally { ᒐ.Run(); } }, [GoFunc("vtabConnectTrampoline.func2")] () => vtabConfig(tls, db, sqlite3.SQLITE_VTAB_CONSTRAINT_SUPPORT, 1), [GoFunc("vtabConnectTrampoline.func3")] (int32 op, params ꓸꓸꓸint32 argsΔ1ʗp) => {
+        var argsΔ1 = argsΔ1ʗp;
         return vtabConfig(tls, db, op, argsΔ1.ꓸꓸꓸ);
     });
     var (tbl, err) = gm.impl.Connect(ctx, args);
@@ -529,7 +499,7 @@ internal static int32 vtabBestIndexTrampoline(ж<Δlibc.TLS> tls, uintptr pVtab,
     return sqlite3.SQLITE_OK;
 }
 
-internal static int32 vtabDisconnectTrampoline(ж<Δlibc.TLS> tls, uintptr pVtab) {
+internal static partial int32 vtabDisconnectTrampoline(ж<Δlibc.TLS> tls, uintptr pVtab) {
     ᏑvtabTables.of(vtabTablesᴛ1.Ꮡmu).RLock();
     var gt = vtabTables.m[pVtab];
     ᏑvtabTables.of(vtabTablesᴛ1.Ꮡmu).RUnlock();
@@ -543,7 +513,7 @@ internal static int32 vtabDisconnectTrampoline(ж<Δlibc.TLS> tls, uintptr pVtab
     return sqlite3.SQLITE_OK;
 }
 
-internal static int32 vtabDestroyTrampoline(ж<Δlibc.TLS> tls, uintptr pVtab) {
+internal static partial int32 vtabDestroyTrampoline(ж<Δlibc.TLS> tls, uintptr pVtab) {
     ᏑvtabTables.of(vtabTablesᴛ1.Ꮡmu).RLock();
     var gt = vtabTables.m[pVtab];
     ᏑvtabTables.of(vtabTablesᴛ1.Ꮡmu).RUnlock();
@@ -591,7 +561,7 @@ internal static int32 vtabOpenTrampoline(ж<Δlibc.TLS> tls, uintptr pVtab, uint
     return sqlite3.SQLITE_OK;
 }
 
-internal static int32 vtabCloseTrampoline(ж<Δlibc.TLS> tls, uintptr pCursor) {
+internal static partial int32 vtabCloseTrampoline(ж<Δlibc.TLS> tls, uintptr pCursor) {
     ᏑvtabCursors.of(vtabCursorsᴛ1.Ꮡmu).RLock();
     var gc = vtabCursors.m[pCursor];
     ᏑvtabCursors.of(vtabCursorsᴛ1.Ꮡmu).RUnlock();
@@ -605,40 +575,36 @@ internal static int32 vtabCloseTrampoline(ж<Δlibc.TLS> tls, uintptr pCursor) {
     return sqlite3.SQLITE_OK;
 }
 
-internal static int32 vtabFilterTrampoline(ж<Δlibc.TLS> tls, uintptr pCursor, int32 idxNum, uintptr idxStr, int32 argc, uintptr argv) {
-    GoFrame ᒐ = default;
-    try {
-        ᏑvtabCursors.of(vtabCursorsᴛ1.Ꮡmu).RLock();
-        var gc = vtabCursors.m[pCursor];
-        ᏑvtabCursors.of(vtabCursorsᴛ1.Ꮡmu).RUnlock();
-        if (gc == nil) {
-            return sqlite3.SQLITE_ERROR;
-        }
-
-        @string idxStrGo = default;
-        if (idxStr != 0) {
-            idxStrGo = Δlibc.GoString(idxStr);
-        }
-        var @volatile = gc.table != nil && gc.table.mod != nil && gc.table.mod.@volatile;
-        var call = functionArgs(tls, 0, argc, argv, @volatile);
-        defer(releaseUDFCall, call, ref ᒐ);
-        var err = gc.impl.Filter((nint)idxNum, idxStrGo, call.args);
-        if (err != nil) {
-            if (pCursor != 0) {
-                var cur = @unsafe.Pointer.To<sqlite3ꓸSqlite3_vtab_cursor>((@unsafe.Pointer)pCursor);
-                if ((~cur).FpVtab != 0) {
-                    setVtabZErrMsg(tls, (~cur).FpVtab, err.Error());
-                }
-            }
-            return sqlite3.SQLITE_ERROR;
-        }
-        return sqlite3.SQLITE_OK;
+internal static int32 vtabFilterTrampoline(ж<Δlibc.TLS> tls, uintptr pCursor, int32 idxNum, uintptr idxStr, int32 argc, uintptr argv) { GoFrame ᒐ = default; try {
+    ᏑvtabCursors.of(vtabCursorsᴛ1.Ꮡmu).RLock();
+    var gc = vtabCursors.m[pCursor];
+    ᏑvtabCursors.of(vtabCursorsᴛ1.Ꮡmu).RUnlock();
+    if (gc == nil) {
+        return sqlite3.SQLITE_ERROR;
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); return default; }
-    finally { ᒐ.Run(); }
-}
 
-internal static int32 vtabNextTrampoline(ж<Δlibc.TLS> tls, uintptr pCursor) {
+    @string idxStrGo = default;
+    if (idxStr != 0) {
+        idxStrGo = Δlibc.GoString(idxStr);
+    }
+    var @volatile = gc.table != nil && gc.table.mod != nil && gc.table.mod.@volatile;
+    var call = functionArgs(tls, 0, argc, argv, @volatile);
+    defer(releaseUDFCall, call, ref ᒐ);
+    var err = gc.impl.Filter((nint)idxNum, idxStrGo, call.args);
+    if (err != nil) {
+        if (pCursor != 0) {
+            var cur = @unsafe.Pointer.To<sqlite3ꓸSqlite3_vtab_cursor>((@unsafe.Pointer)pCursor);
+            if ((~cur).FpVtab != 0) {
+                var evalᴛ1 = err.Error();
+                setVtabZErrMsg(tls, (~cur).FpVtab, evalᴛ1);
+            }
+        }
+        return sqlite3.SQLITE_ERROR;
+    }
+    return sqlite3.SQLITE_OK;
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); return default; } finally { ᒐ.Run(); } }
+
+internal static partial int32 vtabNextTrampoline(ж<Δlibc.TLS> tls, uintptr pCursor) {
     _ = tls;
     ᏑvtabCursors.of(vtabCursorsᴛ1.Ꮡmu).RLock();
     var gc = vtabCursors.m[pCursor];
@@ -652,7 +618,7 @@ internal static int32 vtabNextTrampoline(ж<Δlibc.TLS> tls, uintptr pCursor) {
     return sqlite3.SQLITE_OK;
 }
 
-internal static int32 vtabEofTrampoline(ж<Δlibc.TLS> tls, uintptr pCursor) {
+internal static partial int32 vtabEofTrampoline(ж<Δlibc.TLS> tls, uintptr pCursor) {
     _ = tls;
     ᏑvtabCursors.of(vtabCursorsᴛ1.Ꮡmu).RLock();
     var gc = vtabCursors.m[pCursor];
@@ -663,48 +629,43 @@ internal static int32 vtabEofTrampoline(ж<Δlibc.TLS> tls, uintptr pCursor) {
     return 0;
 }
 
-internal static int32 vtabColumnTrampoline(ж<Δlibc.TLS> tls, uintptr pCursor, uintptr ctx, int32 iCol) {
-    GoFrame ᒐ = default;
-    try {
-        ᏑvtabCursors.of(vtabCursorsᴛ1.Ꮡmu).RLock();
-        var gc = vtabCursors.m[pCursor];
-        ᏑvtabCursors.of(vtabCursorsᴛ1.Ꮡmu).RUnlock();
-        if (gc == nil) {
-            sqlite3.Xsqlite3_result_null(tls, ctx);
-            return sqlite3.SQLITE_OK;
-        }
-        var (val, err) = gc.impl.Column((nint)iCol);
-        if (err != nil) {
-            var (z, cerr) = Δlibc.CString(err.Error());
-            if (cerr == nil) {
-                defer(Δlibc.Xfree, tls, z, ref ᒐ);
-                sqlite3.Xsqlite3_result_error(tls, ctx, z, -1);
-                sqlite3.Xsqlite3_result_error_code(tls, ctx, sqlite3.SQLITE_ERROR);
-            } else {
-                sqlite3.Xsqlite3_result_error_code(tls, ctx, sqlite3.SQLITE_ERROR);
-            }
-            return sqlite3.SQLITE_ERROR;
-        }
-        {
-            var errΔ1 = functionReturnValue(tls, ctx, val); if (errΔ1 != nil) {
-                if (errΔ1 != nil) {
-                    var (z, cerr) = Δlibc.CString(errΔ1.Error());
-                    if (cerr == nil) {
-                        defer(Δlibc.Xfree, tls, z, ref ᒐ);
-                        sqlite3.Xsqlite3_result_error(tls, ctx, z, -1);
-                    }
-                }
-                sqlite3.Xsqlite3_result_error_code(tls, ctx, sqlite3.SQLITE_ERROR);
-                return sqlite3.SQLITE_ERROR;
-            }
-        }
+internal static int32 vtabColumnTrampoline(ж<Δlibc.TLS> tls, uintptr pCursor, uintptr ctx, int32 iCol) { GoFrame ᒐ = default; try {
+    ᏑvtabCursors.of(vtabCursorsᴛ1.Ꮡmu).RLock();
+    var gc = vtabCursors.m[pCursor];
+    ᏑvtabCursors.of(vtabCursorsᴛ1.Ꮡmu).RUnlock();
+    if (gc == nil) {
+        sqlite3.Xsqlite3_result_null(tls, ctx);
         return sqlite3.SQLITE_OK;
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); return default; }
-    finally { ᒐ.Run(); }
-}
+    var (val, err) = gc.impl.Column((nint)iCol);
+    if (err != nil) {
+        var (z, cerr) = Δlibc.CString(err.Error());
+        if (cerr == nil) {
+            defer(Δlibc.Xfree, tls, z, ref ᒐ);
+            sqlite3.Xsqlite3_result_error(tls, ctx, z, -1);
+            sqlite3.Xsqlite3_result_error_code(tls, ctx, sqlite3.SQLITE_ERROR);
+        } else {
+            sqlite3.Xsqlite3_result_error_code(tls, ctx, sqlite3.SQLITE_ERROR);
+        }
+        return sqlite3.SQLITE_ERROR;
+    }
+    {
+        var errΔ1 = functionReturnValue(tls, ctx, val); if (errΔ1 != nil) {
+            if (errΔ1 != nil) {
+                var (z, cerr) = Δlibc.CString(errΔ1.Error());
+                if (cerr == nil) {
+                    defer(Δlibc.Xfree, tls, z, ref ᒐ);
+                    sqlite3.Xsqlite3_result_error(tls, ctx, z, -1);
+                }
+            }
+            sqlite3.Xsqlite3_result_error_code(tls, ctx, sqlite3.SQLITE_ERROR);
+            return sqlite3.SQLITE_ERROR;
+        }
+    }
+    return sqlite3.SQLITE_OK;
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); return default; } finally { ᒐ.Run(); } }
 
-internal static int32 vtabRowidTrampoline(ж<Δlibc.TLS> tls, uintptr pCursor, uintptr pRowid) {
+internal static partial int32 vtabRowidTrampoline(ж<Δlibc.TLS> tls, uintptr pCursor, uintptr pRowid) {
     _ = tls;
     ᏑvtabCursors.of(vtabCursorsᴛ1.Ꮡmu).RLock();
     var gc = vtabCursors.m[pCursor];
@@ -722,16 +683,11 @@ internal static int32 vtabRowidTrampoline(ж<Δlibc.TLS> tls, uintptr pCursor, u
     return sqlite3.SQLITE_OK;
 }
 
-internal static ж<goModule> lookupGoModule(uintptr id) {
-    GoFrame ᒐ = default;
-    try {
-        ᏑvtabModules.of(vtabModulesᴛ1.Ꮡmu).RLock();
-        defer(ᏑvtabModules.of(vtabModulesᴛ1.Ꮡmu).RUnlock, ref ᒐ);
-        return vtabModules.m[id];
-    }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); return default; }
-    finally { ᒐ.Run(); }
-}
+internal static ж<goModule> lookupGoModule(uintptr id) { GoFrame ᒐ = default; try {
+    ᏑvtabModules.of(vtabModulesᴛ1.Ꮡmu).RLock();
+    defer(ᏑvtabModules.of(vtabModulesᴛ1.Ꮡmu).RUnlock, ref ᒐ);
+    return vtabModules.m[id];
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); return default; } finally { ᒐ.Run(); } }
 
 internal static slice<@string> extractVtabArgs(ref Δlibc.TLS tls, int32 argc, uintptr argv) {
     var args = new slice<@string>(argc);
@@ -787,7 +743,7 @@ internal partial interface vtabRenameTrampoline_type /*dyn*/ {
     error Rename(@string _);
 }
 
-internal static int32 vtabRenameTrampoline(ж<Δlibc.TLS> tls, uintptr pVtab, uintptr zNew) {
+internal static partial int32 vtabRenameTrampoline(ж<Δlibc.TLS> tls, uintptr pVtab, uintptr zNew) {
     ᏑvtabTables.of(vtabTablesᴛ1.Ꮡmu).RLock();
     var gt = vtabTables.m[pVtab];
     ᏑvtabTables.of(vtabTablesᴛ1.Ꮡmu).RUnlock();
@@ -810,89 +766,84 @@ internal partial interface vtabUpdateTrampoline_type /*dyn*/ {
     error Delete(int64 oldRowid);
 }
 
-internal static int32 vtabUpdateTrampoline(ж<Δlibc.TLS> tls, uintptr pVtab, int32 argc, uintptr argv, uintptr pRowid) {
-    GoFrame ᒐ = default;
-    try {
-        ᏑvtabTables.of(vtabTablesᴛ1.Ꮡmu).RLock();
-        var gt = vtabTables.m[pVtab];
-        ᏑvtabTables.of(vtabTablesᴛ1.Ꮡmu).RUnlock();
-        if (gt == nil) {
+internal static int32 vtabUpdateTrampoline(ж<Δlibc.TLS> tls, uintptr pVtab, int32 argc, uintptr argv, uintptr pRowid) { GoFrame ᒐ = default; try {
+    ᏑvtabTables.of(vtabTablesᴛ1.Ꮡmu).RLock();
+    var gt = vtabTables.m[pVtab];
+    ᏑvtabTables.of(vtabTablesᴛ1.Ꮡmu).RUnlock();
+    if (gt == nil) {
+        return sqlite3.SQLITE_ERROR;
+    }
+    var (upd, ok) = gt.impl._<vtabUpdateTrampoline_type>(ᐧ);
+    if (!ok) {
+        return sqlite3.SQLITE_READONLY;
+    }
+
+    if (argc == 1) {
+        var valPtr = ~@unsafe.Pointer.To<uintptr>((@unsafe.Pointer)argv);
+        var oldRowidΔ1 = (int64)0;
+        if (sqlite3.Xsqlite3_value_type(tls, valPtr) != sqlite3.SQLITE_NULL) {
+            oldRowidΔ1 = (int64)sqlite3.Xsqlite3_value_int64(tls, valPtr);
+        }
+        var err = upd.Delete(oldRowidΔ1); if (err != nil) {
+            setVtabZErrMsg(tls, pVtab, err.Error());
             return sqlite3.SQLITE_ERROR;
-        }
-        var (upd, ok) = gt.impl._<vtabUpdateTrampoline_type>(ᐧ);
-        if (!ok) {
-            return sqlite3.SQLITE_READONLY;
-        }
-
-        if (argc == 1) {
-            var valPtr = ~@unsafe.Pointer.To<uintptr>((@unsafe.Pointer)argv);
-            var oldRowidΔ1 = (int64)0;
-            if (sqlite3.Xsqlite3_value_type(tls, valPtr) != sqlite3.SQLITE_NULL) {
-                oldRowidΔ1 = (int64)sqlite3.Xsqlite3_value_int64(tls, valPtr);
-            }
-            var err = upd.Delete(oldRowidΔ1); if (err != nil) {
-                setVtabZErrMsg(tls, pVtab, err.Error());
-                return sqlite3.SQLITE_ERROR;
-            }
-            return sqlite3.SQLITE_OK;
-        }
-
-        if (argc < 3) {
-            return sqlite3.SQLITE_MISUSE;
-        }
-        var nCols = argc - 2;
-        var colsPtr = argv + (uintptr)2 * sqliteValPtrSize;
-        var @volatile = gt.mod != nil && gt.mod.@volatile;
-        var call = functionArgs(tls, 0, nCols, colsPtr, @volatile);
-        defer(releaseUDFCall, call, ref ᒐ);
-        var cols = call.args;
-
-        var oldPtr = ~@unsafe.Pointer.To<uintptr>((@unsafe.Pointer)(argv + (uintptr)0 * sqliteValPtrSize));
-        var newPtr = ~@unsafe.Pointer.To<uintptr>((@unsafe.Pointer)(argv + (uintptr)1 * sqliteValPtrSize));
-
-        var oldIsNull = sqlite3.Xsqlite3_value_type(tls, oldPtr) == sqlite3.SQLITE_NULL;
-        var newIsNull = sqlite3.Xsqlite3_value_type(tls, newPtr) == sqlite3.SQLITE_NULL;
-
-        if (oldIsNull) {
-            ref var rid = ref heap(new int64(), out var Ꮡrid);
-            if (!newIsNull) {
-                rid = (int64)sqlite3.Xsqlite3_value_int64(tls, newPtr);
-            }
-            var err = upd.Insert(cols, Ꮡrid); if (err != nil) {
-                setVtabZErrMsg(tls, pVtab, err.Error());
-                return sqlite3.SQLITE_ERROR;
-            }
-            if (pRowid != 0) {
-                (@unsafe.Pointer.To<int64>((@unsafe.Pointer)pRowid)).Value = rid;
-            }
-            return sqlite3.SQLITE_OK;
-        }
-
-        var oldRowid = (int64)sqlite3.Xsqlite3_value_int64(tls, oldPtr);
-        ref var newRid = ref heap(new int64(), out var ᏑnewRid);
-        if (!newIsNull) {
-            newRid = (int64)sqlite3.Xsqlite3_value_int64(tls, newPtr);
-        }
-        {
-            var err = upd.Update(oldRowid, cols, ᏑnewRid); if (err != nil) {
-                setVtabZErrMsg(tls, pVtab, err.Error());
-                return sqlite3.SQLITE_ERROR;
-            }
-        }
-        if (pRowid != 0 && newRid != 0) {
-            (@unsafe.Pointer.To<int64>((@unsafe.Pointer)pRowid)).Value = newRid;
         }
         return sqlite3.SQLITE_OK;
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); return default; }
-    finally { ᒐ.Run(); }
-}
+
+    if (argc < 3) {
+        return sqlite3.SQLITE_MISUSE;
+    }
+    var nCols = argc - 2;
+    var colsPtr = argv + (uintptr)2 * sqliteValPtrSize;
+    var @volatile = gt.mod != nil && gt.mod.@volatile;
+    var call = functionArgs(tls, 0, nCols, colsPtr, @volatile);
+    defer(releaseUDFCall, call, ref ᒐ);
+    var cols = call.args;
+
+    var oldPtr = ~@unsafe.Pointer.To<uintptr>((@unsafe.Pointer)(argv + (uintptr)0 * sqliteValPtrSize));
+    var newPtr = ~@unsafe.Pointer.To<uintptr>((@unsafe.Pointer)(argv + (uintptr)1 * sqliteValPtrSize));
+
+    var oldIsNull = sqlite3.Xsqlite3_value_type(tls, oldPtr) == sqlite3.SQLITE_NULL;
+    var newIsNull = sqlite3.Xsqlite3_value_type(tls, newPtr) == sqlite3.SQLITE_NULL;
+
+    if (oldIsNull) {
+        ref var rid = ref heap(new int64(), out var Ꮡrid);
+        if (!newIsNull) {
+            rid = (int64)sqlite3.Xsqlite3_value_int64(tls, newPtr);
+        }
+        var err = upd.Insert(cols, Ꮡrid); if (err != nil) {
+            setVtabZErrMsg(tls, pVtab, err.Error());
+            return sqlite3.SQLITE_ERROR;
+        }
+        if (pRowid != 0) {
+            (@unsafe.Pointer.To<int64>((@unsafe.Pointer)pRowid)).Value = rid;
+        }
+        return sqlite3.SQLITE_OK;
+    }
+
+    var oldRowid = (int64)sqlite3.Xsqlite3_value_int64(tls, oldPtr);
+    ref var newRid = ref heap(new int64(), out var ᏑnewRid);
+    if (!newIsNull) {
+        newRid = (int64)sqlite3.Xsqlite3_value_int64(tls, newPtr);
+    }
+    {
+        var err = upd.Update(oldRowid, cols, ᏑnewRid); if (err != nil) {
+            setVtabZErrMsg(tls, pVtab, err.Error());
+            return sqlite3.SQLITE_ERROR;
+        }
+    }
+    if (pRowid != 0 && newRid != 0) {
+        (@unsafe.Pointer.To<int64>((@unsafe.Pointer)pRowid)).Value = newRid;
+    }
+    return sqlite3.SQLITE_OK;
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); return default; } finally { ᒐ.Run(); } }
 
 internal partial interface vtabBeginTrampoline_type /*dyn*/ {
     error Begin();
 }
 
-internal static int32 vtabBeginTrampoline(ж<Δlibc.TLS> tls, uintptr pVtab) {
+internal static partial int32 vtabBeginTrampoline(ж<Δlibc.TLS> tls, uintptr pVtab) {
     ᏑvtabTables.of(vtabTablesᴛ1.Ꮡmu).RLock();
     var gt = vtabTables.m[pVtab];
     ᏑvtabTables.of(vtabTablesᴛ1.Ꮡmu).RUnlock();
@@ -912,7 +863,7 @@ internal partial interface vtabSyncTrampoline_type /*dyn*/ {
     error Sync();
 }
 
-internal static int32 vtabSyncTrampoline(ж<Δlibc.TLS> tls, uintptr pVtab) {
+internal static partial int32 vtabSyncTrampoline(ж<Δlibc.TLS> tls, uintptr pVtab) {
     ᏑvtabTables.of(vtabTablesᴛ1.Ꮡmu).RLock();
     var gt = vtabTables.m[pVtab];
     ᏑvtabTables.of(vtabTablesᴛ1.Ꮡmu).RUnlock();
@@ -932,7 +883,7 @@ internal partial interface vtabCommitTrampoline_type /*dyn*/ {
     error Commit();
 }
 
-internal static int32 vtabCommitTrampoline(ж<Δlibc.TLS> tls, uintptr pVtab) {
+internal static partial int32 vtabCommitTrampoline(ж<Δlibc.TLS> tls, uintptr pVtab) {
     ᏑvtabTables.of(vtabTablesᴛ1.Ꮡmu).RLock();
     var gt = vtabTables.m[pVtab];
     ᏑvtabTables.of(vtabTablesᴛ1.Ꮡmu).RUnlock();
@@ -952,7 +903,7 @@ internal partial interface vtabRollbackTrampoline_type /*dyn*/ {
     error Rollback();
 }
 
-internal static int32 vtabRollbackTrampoline(ж<Δlibc.TLS> tls, uintptr pVtab) {
+internal static partial int32 vtabRollbackTrampoline(ж<Δlibc.TLS> tls, uintptr pVtab) {
     ᏑvtabTables.of(vtabTablesᴛ1.Ꮡmu).RLock();
     var gt = vtabTables.m[pVtab];
     ᏑvtabTables.of(vtabTablesᴛ1.Ꮡmu).RUnlock();
@@ -972,7 +923,7 @@ internal partial interface vtabSavepointTrampoline_type /*dyn*/ {
     error Savepoint(nint _);
 }
 
-internal static int32 vtabSavepointTrampoline(ж<Δlibc.TLS> tls, uintptr pVtab, int32 i) {
+internal static partial int32 vtabSavepointTrampoline(ж<Δlibc.TLS> tls, uintptr pVtab, int32 i) {
     ᏑvtabTables.of(vtabTablesᴛ1.Ꮡmu).RLock();
     var gt = vtabTables.m[pVtab];
     ᏑvtabTables.of(vtabTablesᴛ1.Ꮡmu).RUnlock();
@@ -992,7 +943,7 @@ internal partial interface vtabReleaseTrampoline_type /*dyn*/ {
     error Release(nint _);
 }
 
-internal static int32 vtabReleaseTrampoline(ж<Δlibc.TLS> tls, uintptr pVtab, int32 i) {
+internal static partial int32 vtabReleaseTrampoline(ж<Δlibc.TLS> tls, uintptr pVtab, int32 i) {
     ᏑvtabTables.of(vtabTablesᴛ1.Ꮡmu).RLock();
     var gt = vtabTables.m[pVtab];
     ᏑvtabTables.of(vtabTablesᴛ1.Ꮡmu).RUnlock();
@@ -1012,7 +963,7 @@ internal partial interface vtabRollbackToTrampoline_type /*dyn*/ {
     error RollbackTo(nint _);
 }
 
-internal static int32 vtabRollbackToTrampoline(ж<Δlibc.TLS> tls, uintptr pVtab, int32 i) {
+internal static partial int32 vtabRollbackToTrampoline(ж<Δlibc.TLS> tls, uintptr pVtab, int32 i) {
     ᏑvtabTables.of(vtabTablesᴛ1.Ꮡmu).RLock();
     var gt = vtabTables.m[pVtab];
     ᏑvtabTables.of(vtabTablesᴛ1.Ꮡmu).RUnlock();

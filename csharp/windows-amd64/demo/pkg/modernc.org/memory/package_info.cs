@@ -15,6 +15,9 @@ global using windowsꓸErrno = go.syscall_package.Errno;
 
 using go;
 using static go.modernc.org.memory_package;
+using System.ComponentModel;
+using System.Diagnostics;
+using System.Runtime.CompilerServices;
 
 // For encountered type alias declarations, e.g., `type Table = map[string]int`,
 // go2cs code converter will generate a `global using` statement for the alias in
@@ -44,6 +47,7 @@ using static go.modernc.org.memory_package;
 
 // The struct types whose fields this package reaches through a pointer, as Go spells it, `p.f`:
 // go2cs-gen emits a field property on the pointer for each of their fields.
+[assembly: GoFieldAccess(typeof(node))]
 [assembly: GoFieldAccess(typeof(page))]
 
 // Go source positions are recorded here, one `GoPositionMap` attribute per converted
@@ -55,11 +59,13 @@ using static go.modernc.org.memory_package;
 
 // <GoSourcePositionMaps>
 [assembly: GoPositionMap("modernc.org/memory@v1.12.1/decommit_windows.go", "decommit_windows.cs", "AAw4goKmroKCpoKCpg==")]
-[assembly: GoPositionMap("modernc.org/memory@v1.12.1/memory.go", "memory.cs", "ABmsAYKCugAdTJiCgoK6AAMegpSkpAAIEIKCgoKCgoKmpoKCgoKCggACEIKCgoKCgpSmgsyCggACEqiCgoKClIKUgoKmgoKCgqaCpoKClIKCgqaCgqaCgoKCgpSugoKCgqaCAAgSgoKUgoKCggACGoKClIKClIK6woKCpoKUgoKU6tKCgqaCpoKUgoKCpoKCgIKkgoKCpoKCgoKUgoLGtIIABRCCgoKm6OKCgqaCpoKUgqaClIKCgoKmpoKCuIKCgoKUpoKCgoKUguzCgoKmlKSmgoKmgqaClIIACAyygoKmgqbmgoKCpsiigoKmrKKCgqaCqoKCpgACFKKCgqYAAhqigoKUgqYAAhTSgoKmgoKCpoKCgqaCgoK4goKC/raigoKmqpaigoKmrKKCgqbM", "341-343:1;359-361:1;421-423:1;479-481:1;511-513:1;611-613:1", "", "", "", "237:25,238:17,262:25,263:17,337:25,338:17,400:25,401:17,439:25,440:17,528:25,529:17")]
-[assembly: GoPositionMap("modernc.org/memory@v1.12.1/mmap_windows.go", "mmap_windows.cs", "ABpEkoKCgpiCgoKClKaCgoKm")]
+[assembly: GoPositionMap("modernc.org/memory@v1.12.1/memory.go", "memory.cs", "ABesAYKCugAbTJiCgoK6gAADHoKUpKQABhCCgoKCgoKCpqaCgoKCgoIAAhCCgoKCgoKUpoLMgoIAAhKogoKCgpSClIKCpoKCgoKmgqaCgpSCgoKmgoKmgoKCgoKUroKCgoKmggAEEoKClIKCgoIAAhqCgpSCgpSCuoKCgqaClIKClKqigoKmgqaClIKCgqaCgoCCpIKCgqaCgoKClIKCxrSCAAUQgoKCpqiigoKmgqaClIKmgpSCgoKCpqaCgriCgoKClKaCgoKClIKsgoKCppSkpoKCpoKmgpSCvIKCgqaCpqaCgoKmqKKCgqasooKCpoKqgoKmAAIUooKCpgACGqKCgpSCpgACFKKCgqaCgoKmgoKCpoKCgriCgoKelqKCgqaqlqKCgqasooKCpqw=", "341-343:1;359-361:1;421-423:1;479-481:1;511-513:1;611-613:1", "", "", "", "224:66,225:13,242:64,243:13,309:66,310:13,364:67,365:13,395:57,396:13,475:57,476:13")]
+[assembly: GoPositionMap("modernc.org/memory@v1.12.1/mmap_windows.go", "mmap_windows.cs", "ABpEkoKSkpiCgoKClKaCgoKm")]
 // </GoSourcePositionMaps>
 
 namespace go.modernc.org;
+
+using static go.modernc.org.memory_package;
 
 [GoPackage("memory", ImportPath = "modernc.org/memory")]
 public static partial class memory_package
@@ -76,6 +82,13 @@ public static partial class memory_package
     internal partial struct rawmem {}
     [GoValueClone("cap", "lists", "pages")] public partial struct Allocator {}
     // </TypeAccessibility>
+
+    // This package initializes from ᴛᴛinit (package_init.cs). A program's entry point runs
+    // it before main; with no Go main to do that (a library used from C#, a test host), this runs it.
+
+    // <PackageInitializers>
+    [GoInit] internal static void initᴛᴛpackage() => builtin.initLibrary(ᴛᴛinit);
+    // </PackageInitializers>
 
     // Go initializes an imported package before the importing package, for every import
     // form - not only the blank one. .NET would never load an assembly nothing has touched
@@ -98,5 +111,38 @@ public static partial class memory_package
 // in Go's declaration order.
 
 // <MethodHolders>
-[GoMethodHost(typeof(memory_package.Allocator)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class memoryᴛAllocator;
+[GoMethodHost(typeof(memory_package.Allocator)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class memoryᴛAllocator;
 // </MethodHolders>
+
+// A Go method's body sits in its package class beside its type, named with a trailing U+2054 (`String⁔`),
+// which no Go identifier can spell. The Go-named extension method its holder declares is a one-line
+// forwarder to that body: every call, interface and method set reads the forwarder, and the runtime names
+// the body's frame as the Go method.
+// <MethodForwarders>
+partial class memoryᴛAllocator {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static nint maxFreedSize(this ref Allocator a) => memory_package.maxFreedSize⁔(ref a);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static void addLive(this ref Allocator a, nint n) => memory_package.addLive⁔(ref a, n);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static bool canRetain(this ref Allocator a, nint size) => memory_package.canRetain⁔(ref a, size);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static (uintptr, error) mmap(this ref Allocator a, nint size) => memory_package.mmap⁔(ref a, size);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static uintptr reg(this ref Allocator a, uintptr p, nint size) => memory_package.reg⁔(ref a, p, size);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static (uintptr, error) newPage(this ref Allocator a, nint size) => memory_package.newPage⁔(ref a, size);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static (uintptr, error) newSharedPage(this ref Allocator a, nuint log) => memory_package.newSharedPage⁔(ref a, log);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static error unmap(this ref Allocator a, uintptr p) => memory_package.unmap⁔(ref a, p);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static error release(this ref Allocator a, uintptr p) => memory_package.release⁔(ref a, p);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static void retain(this ref Allocator a, uintptr p, nint size) => memory_package.retain⁔(ref a, p, size);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static (uintptr r, error err) UintptrCalloc(this ж<Allocator> Ꮡa, nint size) => memory_package.UintptrCalloc⁔(Ꮡa, size);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static error /*err*/ UintptrFree(this ж<Allocator> Ꮡa, uintptr p) => memory_package.UintptrFree⁔(Ꮡa, p);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static (uintptr r, error err) UintptrMalloc(this ж<Allocator> Ꮡa, nint size) => memory_package.UintptrMalloc⁔(Ꮡa, size);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static (uintptr r, error err) UintptrRealloc(this ж<Allocator> Ꮡa, uintptr p, nint size) => memory_package.UintptrRealloc⁔(Ꮡa, p, size);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static (slice<byte> r, error err) Calloc(this ж<Allocator> Ꮡa, nint size) => memory_package.Calloc⁔(Ꮡa, size);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static error /*err*/ Close(this ref Allocator a) => memory_package.Close⁔(ref a);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static error /*err*/ Free(this ж<Allocator> Ꮡa, slice<byte> b) => memory_package.Free⁔(Ꮡa, b);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static (slice<byte> r, error err) Malloc(this ж<Allocator> Ꮡa, nint size) => memory_package.Malloc⁔(Ꮡa, size);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static (slice<byte> r, error err) Realloc(this ж<Allocator> Ꮡa, slice<byte> b, nint size) => memory_package.Realloc⁔(Ꮡa, b, size);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static error /*err*/ Trim(this ж<Allocator> Ꮡa) => memory_package.Trim⁔(Ꮡa);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static (unsafe_package.Pointer r, error err) UnsafeCalloc(this ж<Allocator> Ꮡa, nint size) => memory_package.UnsafeCalloc⁔(Ꮡa, size);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static error /*err*/ UnsafeFree(this ж<Allocator> Ꮡa, unsafe_package.Pointer p) => memory_package.UnsafeFree⁔(Ꮡa, p);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static (unsafe_package.Pointer r, error err) UnsafeMalloc(this ж<Allocator> Ꮡa, nint size) => memory_package.UnsafeMalloc⁔(Ꮡa, size);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static (unsafe_package.Pointer r, error err) UnsafeRealloc(this ж<Allocator> Ꮡa, unsafe_package.Pointer p, nint size) => memory_package.UnsafeRealloc⁔(Ꮡa, p, size);
+}
+// </MethodForwarders>

@@ -9,259 +9,242 @@ using go.modernc.org;
 
 partial class sqlite3_package {
 
-public static int32 /*r*/ Xsqlite3_backup_step(ж<libc.TLS> tls, uintptr p, int32 nPage) {
-    int32 r = default;
-    GoFrame ᒐ = default;
-    try {
-        var bp = tls.Alloc(32);
-        defer(tls.Free, (nint)32, ref ᒐ);
-        int32 bCloseTrans = default;
-        int32 destMode = default;
-        int32 ii = default;
-        int32 nDestTruncate = default;
-        ref var nDstPage = ref heap(new int32(), out var ᏑnDstPage);
-        int32 nSrcPage = default;
-        int32 pgszDest = default;
-        int32 pgszSrc = default;
-        int32 ratio = default;
-        int32 rc = default;
-        int32 v2 = default;
-        Ti64 iEnd = default;
-        Ti64 iOff = default;
-        Ti64 iSize = default;
-        TPgno iPg = default;
-        TPgno iSrcPg = default;
-        TPgno iSrcPg1 = default;
-        uintptr pDest = default;
-        uintptr pDestPager = default;
-        uintptr pFile = default;
-        uintptr pSrcPager = default;
-        uintptr zData = default;
-        uintptr v1 = default;
-        bool v3 = default;
-        int64 v6 = default;
-        uintptr _ᴛ1 = default;
-        uintptr _ᴛ2 = default;
-        uintptr _ᴛ3 = default;
-        _ = bCloseTrans;
-        _ = destMode;
-        _ = iEnd;
-        _ = iOff;
-        _ = iPg;
-        _ = iSize;
-        _ = iSrcPg;
-        _ = iSrcPg1;
-        _ = ii;
-        _ = nDestTruncate;
-        _ = nDstPage;
-        _ = nSrcPage;
-        _ = pDest;
-        _ = pDestPager;
-        _ = pFile;
-        _ = pSrcPager;
-        _ = pgszDest;
-        _ = pgszSrc;
-        _ = ratio;
-        _ = rc;
-        _ = zData;
-        _ = v1;
-        _ = v2;
-        _ = v3;
-        _ = v6;
-        destMode = 0;
-        pgszSrc = 0;
-        pgszDest = 0;
-        Xsqlite3_mutex_enter(tls, (@unsafe.Pointer.To<Tsqlite3>((@unsafe.Pointer)(@unsafe.Pointer.To<Tsqlite3_backup>((@unsafe.Pointer)p)).Value.FpSrcDb)).Value.Fmutex);
-        _sqlite3BtreeEnter(tls, (@unsafe.Pointer.To<Tsqlite3_backup>((@unsafe.Pointer)p)).Value.FpSrc);
-        if ((@unsafe.Pointer.To<Tsqlite3_backup>((@unsafe.Pointer)p)).Value.FpDestDb != 0) {
-            Xsqlite3_mutex_enter(tls, (@unsafe.Pointer.To<Tsqlite3>((@unsafe.Pointer)(@unsafe.Pointer.To<Tsqlite3_backup>((@unsafe.Pointer)p)).Value.FpDestDb)).Value.Fmutex);
-        }
-        rc = (@unsafe.Pointer.To<Tsqlite3_backup>((@unsafe.Pointer)p)).Value.Frc;
-        if (!(_isFatalError(ref (tls).DerefOrNull(), rc) != 0)) {
-            pSrcPager = _sqlite3BtreePager(ref (tls).DerefOrNull(), (@unsafe.Pointer.To<Tsqlite3_backup>((@unsafe.Pointer)p)).Value.FpSrc);
-            pDest = (uintptr)0;
-            pDestPager = (uintptr)0;
-            nSrcPage = -(int32)1;
-            bCloseTrans = 0;
-            if ((@unsafe.Pointer.To<Tsqlite3_backup>((@unsafe.Pointer)p)).Value.FpDestDb != 0 && libc.Int32FromUint8((@unsafe.Pointer.To<TBtShared>((@unsafe.Pointer)(@unsafe.Pointer.To<TBtree>((@unsafe.Pointer)(@unsafe.Pointer.To<Tsqlite3_backup>((@unsafe.Pointer)p)).Value.FpSrc)).Value.FpBt)).Value.FinTransaction) == (int32)TRANS_WRITE) {
-                rc = (int32)SQLITE_BUSY;
-            } else {
-                rc = SQLITE_OK;
-            }
-            if (rc == SQLITE_OK && SQLITE_TXN_NONE == _sqlite3BtreeTxnState(ref (tls).DerefOrNull(), (@unsafe.Pointer.To<Tsqlite3_backup>((@unsafe.Pointer)p)).Value.FpSrc)) {
-                rc = _sqlite3BtreeBeginTrans(tls, (@unsafe.Pointer.To<Tsqlite3_backup>((@unsafe.Pointer)p)).Value.FpSrc, 0, nil);
-                bCloseTrans = (int32)1;
-            }
-            v1 = (@unsafe.Pointer.To<Tsqlite3_backup>((@unsafe.Pointer)p)).Value.FpDest;
-            pDest = v1;
-            if (v1 == (uintptr)0) {
-                pDest = _findBtree(tls, (@unsafe.Pointer.To<Tsqlite3_backup>((@unsafe.Pointer)p)).Value.FpDestDb, (@unsafe.Pointer.To<Tsqlite3_backup>((@unsafe.Pointer)p)).Value.FpDestDb, (@unsafe.Pointer.To<Tsqlite3_backup>((@unsafe.Pointer)p)).Value.FzDestDb);
-            }
-            if (pDest == (uintptr)0) {
-                rc = (int32)SQLITE_ERROR;
-            } else {
-                pDestPager = _sqlite3BtreePager(ref (tls).DerefOrNull(), pDest);
-            }
-            if ((@unsafe.Pointer.To<Tsqlite3_backup>((@unsafe.Pointer)p)).Value.FbDestLocked == 0 && rc == SQLITE_OK && _setDestPgsz(tls, pDest, (@unsafe.Pointer.To<Tsqlite3_backup>((@unsafe.Pointer)p)).Value.FpSrc) == (int32)SQLITE_NOMEM) {
-                rc = (int32)SQLITE_NOMEM;
-            }
-            v3 = SQLITE_OK == rc && (@unsafe.Pointer.To<Tsqlite3_backup>((@unsafe.Pointer)p)).Value.FbDestLocked == 0; if (v3) {
-                v2 = _sqlite3BtreeBeginTrans(tls, pDest, (int32)2, (@unsafe.Pointer)(p + 24));
-                rc = v2;
-            }
-            if (v3 && SQLITE_OK == v2) {
-                (@unsafe.Pointer.To<Tsqlite3_backup>((@unsafe.Pointer)p)).Value.FbDestLocked = (int32)1;
-                (@unsafe.Pointer.To<Tsqlite3_backup>((@unsafe.Pointer)p)).Value.FpDest = pDest;
-            }
-            if (rc == SQLITE_OK) {
-                pgszSrc = _sqlite3BtreeGetPageSize(ref (tls).DerefOrNull(), (@unsafe.Pointer.To<Tsqlite3_backup>((@unsafe.Pointer)p)).Value.FpSrc);
-                pgszDest = _sqlite3BtreeGetPageSize(ref (tls).DerefOrNull(), (@unsafe.Pointer.To<Tsqlite3_backup>((@unsafe.Pointer)p)).Value.FpDest);
-                destMode = _sqlite3PagerGetJournalMode(ref (tls).DerefOrNull(), _sqlite3BtreePager(ref (tls).DerefOrNull(), (@unsafe.Pointer.To<Tsqlite3_backup>((@unsafe.Pointer)p)).Value.FpDest));
-                if ((destMode == (int32)PAGER_JOURNALMODE_WAL || _sqlite3PagerIsMemdb(ref (tls).DerefOrNull(), pDestPager) != 0) && pgszSrc != pgszDest) {
-                    rc = (int32)SQLITE_READONLY;
-                }
-            }
-            nSrcPage = libc.Int32FromUint32(_sqlite3BtreeLastPage(ref (tls).DerefOrNull(), (@unsafe.Pointer.To<Tsqlite3_backup>((@unsafe.Pointer)p)).Value.FpSrc));
-            ii = 0;
-            for (;;) {
-                if (!((nPage < 0 || ii < nPage) && (@unsafe.Pointer.To<Tsqlite3_backup>((@unsafe.Pointer)p)).Value.FiNext <= libc.Uint32FromInt32(nSrcPage) && !(rc != 0))) {
-                    break;
-                }
-                iSrcPg = (@unsafe.Pointer.To<Tsqlite3_backup>((@unsafe.Pointer)p)).Value.FiNext;
-                if (iSrcPg != libc.Uint32FromInt32(_sqlite3PendingByte) / (@unsafe.Pointer.To<TBtShared>((@unsafe.Pointer)(@unsafe.Pointer.To<TBtree>((@unsafe.Pointer)(@unsafe.Pointer.To<Tsqlite3_backup>((@unsafe.Pointer)p)).Value.FpSrc)).Value.FpBt)).Value.FpageSize + libc.Uint32FromInt32(1)) {
-                    rc = _sqlite3PagerGet(tls, pSrcPager, iSrcPg, bp, (int32)PAGER_GET_READONLY);
-                    if (rc == SQLITE_OK) {
-                        rc = _backupOnePage(tls, p, iSrcPg, _sqlite3PagerGetData(ref (tls).DerefOrNull(), ~@unsafe.Pointer.To<uintptr>(__ccgo_ptr(bp))), 0);
-                        _sqlite3PagerUnref(tls, ~@unsafe.Pointer.To<uintptr>(__ccgo_ptr(bp)));
-                    }
-                }
-                (@unsafe.Pointer.To<Tsqlite3_backup>((@unsafe.Pointer)p)).Value.FiNext = (@unsafe.Pointer.To<Tsqlite3_backup>((@unsafe.Pointer)p)).Value.FiNext + 1;
-                goto _4;
-_4:;
-                ii = ii + 1;
-            }
-            if (rc == SQLITE_OK) {
-                (@unsafe.Pointer.To<Tsqlite3_backup>((@unsafe.Pointer)p)).Value.FnPagecount = libc.Uint32FromInt32(nSrcPage);
-                (@unsafe.Pointer.To<Tsqlite3_backup>((@unsafe.Pointer)p)).Value.FnRemaining = libc.Uint32FromInt32(nSrcPage + (int32)1) - (@unsafe.Pointer.To<Tsqlite3_backup>((@unsafe.Pointer)p)).Value.FiNext;
-                if ((@unsafe.Pointer.To<Tsqlite3_backup>((@unsafe.Pointer)p)).Value.FiNext > libc.Uint32FromInt32(nSrcPage)) {
-                    rc = (int32)SQLITE_DONE;
-                } else {
-                    if (!((@unsafe.Pointer.To<Tsqlite3_backup>((@unsafe.Pointer)p)).Value.FisAttached != 0)) {
-                        _attachBackupObject(ref (tls).DerefOrNull(), p);
-                    }
-                }
-            }
-            if (rc == (int32)SQLITE_DONE) {
-                if (nSrcPage == 0) {
-                    rc = _sqlite3BtreeNewDb(tls, (@unsafe.Pointer.To<Tsqlite3_backup>((@unsafe.Pointer)p)).Value.FpDest);
-                    nSrcPage = (int32)1;
-                }
-                if (rc == SQLITE_OK || rc == (int32)SQLITE_DONE) {
-                    rc = _sqlite3BtreeUpdateMeta(tls, (@unsafe.Pointer.To<Tsqlite3_backup>((@unsafe.Pointer)p)).Value.FpDest, (int32)1, (@unsafe.Pointer.To<Tsqlite3_backup>((@unsafe.Pointer)p)).Value.FiDestSchema + (uint32)1);
-                }
-                if (rc == SQLITE_OK) {
-                    if ((@unsafe.Pointer.To<Tsqlite3_backup>((@unsafe.Pointer)p)).Value.FpDestDb != 0) {
-                        _sqlite3ResetAllSchemasOfConnection(tls, (@unsafe.Pointer.To<Tsqlite3_backup>((@unsafe.Pointer)p)).Value.FpDestDb);
-                    }
-                    if (destMode == (int32)PAGER_JOURNALMODE_WAL) {
-                        rc = _sqlite3BtreeSetVersion(tls, (@unsafe.Pointer.To<Tsqlite3_backup>((@unsafe.Pointer)p)).Value.FpDest, (int32)2);
-                    }
-                }
-                if (rc == SQLITE_OK) {
-                    if (pgszSrc < pgszDest) {
-                        ratio = quo(pgszDest, pgszSrc);
-                        nDestTruncate = quo((nSrcPage + ratio - (int32)1), ratio);
-                        if (nDestTruncate == libc.Int32FromUint32(libc.Uint32FromInt32(_sqlite3PendingByte) / (@unsafe.Pointer.To<TBtShared>((@unsafe.Pointer)(@unsafe.Pointer.To<TBtree>((@unsafe.Pointer)(@unsafe.Pointer.To<Tsqlite3_backup>((@unsafe.Pointer)p)).Value.FpDest)).Value.FpBt)).Value.FpageSize + libc.Uint32FromInt32(1))) {
-                            nDestTruncate = nDestTruncate - 1;
-                        }
-                    } else {
-                        nDestTruncate = nSrcPage * (quo(pgszSrc, pgszDest));
-                    }
-                    if (pgszSrc < pgszDest) {
-                        iSize = (int64)pgszSrc * (int64)nSrcPage;
-                        pFile = _sqlite3PagerFile(ref (tls).DerefOrNull(), pDestPager);
-                        _sqlite3PagerPagecount(ref (tls).DerefOrNull(), pDestPager, @unsafe.Pointer.FromPinnedBox(ᏑnDstPage));
-                        iPg = libc.Uint32FromInt32(nDestTruncate);
-                        for (;;) {
-                            if (!(rc == SQLITE_OK && iPg <= libc.Uint32FromInt32(nDstPage))) {
-                                break;
-                            }
-                            if (iPg != libc.Uint32FromInt32(_sqlite3PendingByte) / (@unsafe.Pointer.To<TBtShared>((@unsafe.Pointer)(@unsafe.Pointer.To<TBtree>((@unsafe.Pointer)(@unsafe.Pointer.To<Tsqlite3_backup>((@unsafe.Pointer)p)).Value.FpDest)).Value.FpBt)).Value.FpageSize + libc.Uint32FromInt32(1)) {
-                                rc = _sqlite3PagerGet(tls, pDestPager, iPg, bp + 8, 0);
-                                if (rc == SQLITE_OK) {
-                                    rc = _sqlite3PagerWrite(tls, ~@unsafe.Pointer.To<uintptr>(__ccgo_ptr(bp + 8)));
-                                    _sqlite3PagerUnref(tls, ~@unsafe.Pointer.To<uintptr>(__ccgo_ptr(bp + 8)));
-                                }
-                            }
-                            goto _5;
-_5:;
-                            iPg = iPg + 1;
-                        }
-                        if (rc == SQLITE_OK) {
-                            rc = _sqlite3PagerCommitPhaseOne(tls, pDestPager, (uintptr)0, (int32)1);
-                        }
-                        if ((int64)(_sqlite3PendingByte + pgszDest) < iSize) {
-                            v6 = (int64)(_sqlite3PendingByte + pgszDest);
-                        } else {
-                            v6 = iSize;
-                        }
-                        iEnd = v6;
-                        iOff = (int64)(_sqlite3PendingByte + pgszSrc);
-                        for (;;) {
-                            if (!(rc == SQLITE_OK && iOff < iEnd)) {
-                                break;
-                            }
-                            (@unsafe.Pointer.To<uintptr>(__ccgo_ptr(bp + 16))).Value = (uintptr)0;
-                            iSrcPg1 = libc.Uint32FromInt64(quo(iOff, (int64)pgszSrc) + libc.Int64FromInt32(1));
-                            rc = _sqlite3PagerGet(tls, pSrcPager, iSrcPg1, bp + 16, 0);
-                            if (rc == SQLITE_OK) {
-                                zData = _sqlite3PagerGetData(ref (tls).DerefOrNull(), ~@unsafe.Pointer.To<uintptr>(__ccgo_ptr(bp + 16)));
-                                rc = _sqlite3OsWrite(tls, pFile, zData, pgszSrc, iOff);
-                            }
-                            _sqlite3PagerUnref(tls, ~@unsafe.Pointer.To<uintptr>(__ccgo_ptr(bp + 16)));
-                            goto _7;
-_7:;
-                            iOff = iOff + (int64)pgszSrc;
-                        }
-                        if (rc == SQLITE_OK) {
-                            rc = _backupTruncateFile(tls, pFile, iSize);
-                        }
-                        if (rc == SQLITE_OK) {
-                            rc = _sqlite3PagerSync(tls, pDestPager, (uintptr)0);
-                        }
-                    } else {
-                        _sqlite3PagerTruncateImage(ref (tls).DerefOrNull(), pDestPager, libc.Uint32FromInt32(nDestTruncate));
-                        rc = _sqlite3PagerCommitPhaseOne(tls, pDestPager, (uintptr)0, 0);
-                    }
-                    v3 = SQLITE_OK == rc; if (v3) {
-                        v2 = _sqlite3BtreeCommitPhaseTwo(tls, (@unsafe.Pointer.To<Tsqlite3_backup>((@unsafe.Pointer)p)).Value.FpDest, 0);
-                        rc = v2;
-                    }
-                    if (v3 && SQLITE_OK == v2) {
-                        rc = (int32)SQLITE_DONE;
-                    }
-                }
-            }
-            if (bCloseTrans != 0) {
-                _sqlite3BtreeCommitPhaseOne(tls, (@unsafe.Pointer.To<Tsqlite3_backup>((@unsafe.Pointer)p)).Value.FpSrc, (uintptr)0);
-                _sqlite3BtreeCommitPhaseTwo(tls, (@unsafe.Pointer.To<Tsqlite3_backup>((@unsafe.Pointer)p)).Value.FpSrc, 0);
-            }
-            if (rc == (libc.Int32FromInt32(SQLITE_IOERR) | libc.Int32FromInt32(12).Lsh((int64)(libc.Int32FromInt32(8))))) {
-                rc = (int32)SQLITE_NOMEM;
-            }
-            (@unsafe.Pointer.To<Tsqlite3_backup>((@unsafe.Pointer)p)).Value.Frc = rc;
-        }
-        if ((@unsafe.Pointer.To<Tsqlite3_backup>((@unsafe.Pointer)p)).Value.FpDestDb != 0) {
-            Xsqlite3_mutex_leave(tls, (@unsafe.Pointer.To<Tsqlite3>((@unsafe.Pointer)(@unsafe.Pointer.To<Tsqlite3_backup>((@unsafe.Pointer)p)).Value.FpDestDb)).Value.Fmutex);
-        }
-        _sqlite3BtreeLeave(tls, (@unsafe.Pointer.To<Tsqlite3_backup>((@unsafe.Pointer)p)).Value.FpSrc);
-        Xsqlite3_mutex_leave(tls, (@unsafe.Pointer.To<Tsqlite3>((@unsafe.Pointer)(@unsafe.Pointer.To<Tsqlite3_backup>((@unsafe.Pointer)p)).Value.FpSrcDb)).Value.Fmutex);
-        r = rc;
+public static int32 /*r*/ Xsqlite3_backup_step(ж<libc.TLS> tls, uintptr p, int32 nPage) { int32 r = default; GoFrame ᒐ = default; try {
+    var bp = tls.Alloc(32);
+    defer(tls.Free, (nint)32, ref ᒐ);
+    int32 bCloseTrans = default, destMode = default, ii = default, nDestTruncate = default;
+    ref var nDstPage = ref heap(new int32(), out var ᏑnDstPage);
+    int32 nSrcPage = default, pgszDest = default, pgszSrc = default, ratio = default, rc = default, v2 = default;
+    Ti64 iEnd = default, iOff = default, iSize = default;
+    TPgno iPg = default, iSrcPg = default, iSrcPg1 = default;
+    uintptr pDest = default, pDestPager = default, pFile = default, pSrcPager = default, zData = default, v1 = default;
+    bool v3 = default;
+    int64 v6 = default;
+    uintptr _ᴛ1 = default;
+    uintptr _ᴛ2 = default;
+    uintptr _ᴛ3 = default;
+    _ = bCloseTrans;
+    _ = destMode;
+    _ = iEnd;
+    _ = iOff;
+    _ = iPg;
+    _ = iSize;
+    _ = iSrcPg;
+    _ = iSrcPg1;
+    _ = ii;
+    _ = nDestTruncate;
+    _ = nDstPage;
+    _ = nSrcPage;
+    _ = pDest;
+    _ = pDestPager;
+    _ = pFile;
+    _ = pSrcPager;
+    _ = pgszDest;
+    _ = pgszSrc;
+    _ = ratio;
+    _ = rc;
+    _ = zData;
+    _ = v1;
+    _ = v2;
+    _ = v3;
+    _ = v6;
+    destMode = 0;
+    pgszSrc = 0;
+    pgszDest = 0;
+    Xsqlite3_mutex_enter(tls, (@unsafe.Pointer.To<Tsqlite3>((@unsafe.Pointer)(@unsafe.Pointer.To<Tsqlite3_backup>((@unsafe.Pointer)p)).Value.FpSrcDb)).Value.Fmutex);
+    _sqlite3BtreeEnter(tls, (@unsafe.Pointer.To<Tsqlite3_backup>((@unsafe.Pointer)p)).Value.FpSrc);
+    if ((@unsafe.Pointer.To<Tsqlite3_backup>((@unsafe.Pointer)p)).Value.FpDestDb != 0) {
+        Xsqlite3_mutex_enter(tls, (@unsafe.Pointer.To<Tsqlite3>((@unsafe.Pointer)(@unsafe.Pointer.To<Tsqlite3_backup>((@unsafe.Pointer)p)).Value.FpDestDb)).Value.Fmutex);
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-    return r;
-}
+    rc = (@unsafe.Pointer.To<Tsqlite3_backup>((@unsafe.Pointer)p)).Value.Frc;
+    if (!(_isFatalError(ref (tls).DerefOrNull(), rc) != 0)) {
+        pSrcPager = _sqlite3BtreePager(ref (tls).DerefOrNull(), (@unsafe.Pointer.To<Tsqlite3_backup>((@unsafe.Pointer)p)).Value.FpSrc);
+        pDest = (uintptr)0;
+        pDestPager = (uintptr)0;
+        nSrcPage = -(int32)1;
+        bCloseTrans = 0;
+        if ((@unsafe.Pointer.To<Tsqlite3_backup>((@unsafe.Pointer)p)).Value.FpDestDb != 0 && libc.Int32FromUint8((@unsafe.Pointer.To<TBtShared>((@unsafe.Pointer)(@unsafe.Pointer.To<TBtree>((@unsafe.Pointer)(@unsafe.Pointer.To<Tsqlite3_backup>((@unsafe.Pointer)p)).Value.FpSrc)).Value.FpBt)).Value.FinTransaction) == (int32)TRANS_WRITE) {
+            rc = (int32)SQLITE_BUSY;
+        } else {
+            rc = SQLITE_OK;
+        }
+        if (rc == SQLITE_OK && SQLITE_TXN_NONE == _sqlite3BtreeTxnState(ref (tls).DerefOrNull(), (@unsafe.Pointer.To<Tsqlite3_backup>((@unsafe.Pointer)p)).Value.FpSrc)) {
+            rc = _sqlite3BtreeBeginTrans(tls, (@unsafe.Pointer.To<Tsqlite3_backup>((@unsafe.Pointer)p)).Value.FpSrc, 0, nil);
+            bCloseTrans = (int32)1;
+        }
+        v1 = (@unsafe.Pointer.To<Tsqlite3_backup>((@unsafe.Pointer)p)).Value.FpDest;
+        pDest = v1;
+        if (v1 == (uintptr)0) {
+            pDest = _findBtree(tls, (@unsafe.Pointer.To<Tsqlite3_backup>((@unsafe.Pointer)p)).Value.FpDestDb, (@unsafe.Pointer.To<Tsqlite3_backup>((@unsafe.Pointer)p)).Value.FpDestDb, (@unsafe.Pointer.To<Tsqlite3_backup>((@unsafe.Pointer)p)).Value.FzDestDb);
+        }
+        if (pDest == (uintptr)0) {
+            rc = (int32)SQLITE_ERROR;
+        } else {
+            pDestPager = _sqlite3BtreePager(ref (tls).DerefOrNull(), pDest);
+        }
+        if ((@unsafe.Pointer.To<Tsqlite3_backup>((@unsafe.Pointer)p)).Value.FbDestLocked == 0 && rc == SQLITE_OK && _setDestPgsz(tls, pDest, (@unsafe.Pointer.To<Tsqlite3_backup>((@unsafe.Pointer)p)).Value.FpSrc) == (int32)SQLITE_NOMEM) {
+            rc = (int32)SQLITE_NOMEM;
+        }
+        v3 = SQLITE_OK == rc && (@unsafe.Pointer.To<Tsqlite3_backup>((@unsafe.Pointer)p)).Value.FbDestLocked == 0; if (v3) {
+            v2 = _sqlite3BtreeBeginTrans(tls, pDest, (int32)2, (@unsafe.Pointer)(p + 24));
+            rc = v2;
+        }
+        if (v3 && SQLITE_OK == v2) {
+            (@unsafe.Pointer.To<Tsqlite3_backup>((@unsafe.Pointer)p)).Value.FbDestLocked = (int32)1;
+            (@unsafe.Pointer.To<Tsqlite3_backup>((@unsafe.Pointer)p)).Value.FpDest = pDest;
+        }
+        if (rc == SQLITE_OK) {
+            pgszSrc = _sqlite3BtreeGetPageSize(ref (tls).DerefOrNull(), (@unsafe.Pointer.To<Tsqlite3_backup>((@unsafe.Pointer)p)).Value.FpSrc);
+            pgszDest = _sqlite3BtreeGetPageSize(ref (tls).DerefOrNull(), (@unsafe.Pointer.To<Tsqlite3_backup>((@unsafe.Pointer)p)).Value.FpDest);
+            destMode = _sqlite3PagerGetJournalMode(ref (tls).DerefOrNull(), _sqlite3BtreePager(ref (tls).DerefOrNull(), (@unsafe.Pointer.To<Tsqlite3_backup>((@unsafe.Pointer)p)).Value.FpDest));
+            if ((destMode == (int32)PAGER_JOURNALMODE_WAL || _sqlite3PagerIsMemdb(ref (tls).DerefOrNull(), pDestPager) != 0) && pgszSrc != pgszDest) {
+                rc = (int32)SQLITE_READONLY;
+            }
+        }
+        nSrcPage = libc.Int32FromUint32(_sqlite3BtreeLastPage(ref (tls).DerefOrNull(), (@unsafe.Pointer.To<Tsqlite3_backup>((@unsafe.Pointer)p)).Value.FpSrc));
+        ii = 0;
+        for (;;) {
+            if (!((nPage < 0 || ii < nPage) && (@unsafe.Pointer.To<Tsqlite3_backup>((@unsafe.Pointer)p)).Value.FiNext <= libc.Uint32FromInt32(nSrcPage) && !(rc != 0))) {
+                break;
+            }
+            iSrcPg = (@unsafe.Pointer.To<Tsqlite3_backup>((@unsafe.Pointer)p)).Value.FiNext;
+            var evalᴛ1 = libc.Uint32FromInt32(_sqlite3PendingByte);
+            var evalᴛ2 = libc.Uint32FromInt32(1);
+            if (iSrcPg != evalᴛ1 / (@unsafe.Pointer.To<TBtShared>((@unsafe.Pointer)(@unsafe.Pointer.To<TBtree>((@unsafe.Pointer)(@unsafe.Pointer.To<Tsqlite3_backup>((@unsafe.Pointer)p)).Value.FpSrc)).Value.FpBt)).Value.FpageSize + evalᴛ2) {
+                rc = _sqlite3PagerGet(tls, pSrcPager, iSrcPg, bp, (int32)PAGER_GET_READONLY);
+                if (rc == SQLITE_OK) {
+                    rc = _backupOnePage(tls, p, iSrcPg, _sqlite3PagerGetData(ref (tls).DerefOrNull(), ~@unsafe.Pointer.To<uintptr>(__ccgo_ptr(bp))), 0);
+                    _sqlite3PagerUnref(tls, ~@unsafe.Pointer.To<uintptr>(__ccgo_ptr(bp)));
+                }
+            }
+            (@unsafe.Pointer.To<Tsqlite3_backup>((@unsafe.Pointer)p)).Value.FiNext = (@unsafe.Pointer.To<Tsqlite3_backup>((@unsafe.Pointer)p)).Value.FiNext + 1;
+            goto _4;
+_4:;
+            ii = ii + 1;
+        }
+        if (rc == SQLITE_OK) {
+            (@unsafe.Pointer.To<Tsqlite3_backup>((@unsafe.Pointer)p)).Value.FnPagecount = libc.Uint32FromInt32(nSrcPage);
+            (@unsafe.Pointer.To<Tsqlite3_backup>((@unsafe.Pointer)p)).Value.FnRemaining = libc.Uint32FromInt32(nSrcPage + (int32)1) - (@unsafe.Pointer.To<Tsqlite3_backup>((@unsafe.Pointer)p)).Value.FiNext;
+            var evalᴛ3 = libc.Uint32FromInt32(nSrcPage);
+            if ((@unsafe.Pointer.To<Tsqlite3_backup>((@unsafe.Pointer)p)).Value.FiNext > evalᴛ3) {
+                rc = (int32)SQLITE_DONE;
+            } else {
+                if (!((@unsafe.Pointer.To<Tsqlite3_backup>((@unsafe.Pointer)p)).Value.FisAttached != 0)) {
+                    _attachBackupObject(ref (tls).DerefOrNull(), p);
+                }
+            }
+        }
+        if (rc == (int32)SQLITE_DONE) {
+            if (nSrcPage == 0) {
+                rc = _sqlite3BtreeNewDb(tls, (@unsafe.Pointer.To<Tsqlite3_backup>((@unsafe.Pointer)p)).Value.FpDest);
+                nSrcPage = (int32)1;
+            }
+            if (rc == SQLITE_OK || rc == (int32)SQLITE_DONE) {
+                rc = _sqlite3BtreeUpdateMeta(tls, (@unsafe.Pointer.To<Tsqlite3_backup>((@unsafe.Pointer)p)).Value.FpDest, (int32)1, (@unsafe.Pointer.To<Tsqlite3_backup>((@unsafe.Pointer)p)).Value.FiDestSchema + (uint32)1);
+            }
+            if (rc == SQLITE_OK) {
+                if ((@unsafe.Pointer.To<Tsqlite3_backup>((@unsafe.Pointer)p)).Value.FpDestDb != 0) {
+                    _sqlite3ResetAllSchemasOfConnection(tls, (@unsafe.Pointer.To<Tsqlite3_backup>((@unsafe.Pointer)p)).Value.FpDestDb);
+                }
+                if (destMode == (int32)PAGER_JOURNALMODE_WAL) {
+                    rc = _sqlite3BtreeSetVersion(tls, (@unsafe.Pointer.To<Tsqlite3_backup>((@unsafe.Pointer)p)).Value.FpDest, (int32)2);
+                }
+            }
+            if (rc == SQLITE_OK) {
+                if (pgszSrc < pgszDest) {
+                    ratio = quo(pgszDest, pgszSrc);
+                    nDestTruncate = quo((nSrcPage + ratio - (int32)1), ratio);
+                    var evalᴛ4 = libc.Uint32FromInt32(_sqlite3PendingByte);
+                    var evalᴛ5 = libc.Uint32FromInt32(1);
+                    if (nDestTruncate == libc.Int32FromUint32(evalᴛ4 / (@unsafe.Pointer.To<TBtShared>((@unsafe.Pointer)(@unsafe.Pointer.To<TBtree>((@unsafe.Pointer)(@unsafe.Pointer.To<Tsqlite3_backup>((@unsafe.Pointer)p)).Value.FpDest)).Value.FpBt)).Value.FpageSize + evalᴛ5)) {
+                        nDestTruncate = nDestTruncate - 1;
+                    }
+                } else {
+                    nDestTruncate = nSrcPage * (quo(pgszSrc, pgszDest));
+                }
+                if (pgszSrc < pgszDest) {
+                    iSize = (int64)pgszSrc * (int64)nSrcPage;
+                    pFile = _sqlite3PagerFile(ref (tls).DerefOrNull(), pDestPager);
+                    _sqlite3PagerPagecount(ref (tls).DerefOrNull(), pDestPager, @unsafe.Pointer.FromPinnedBox(ᏑnDstPage));
+                    iPg = libc.Uint32FromInt32(nDestTruncate);
+                    for (;;) {
+                        if (!(rc == SQLITE_OK && iPg <= libc.Uint32FromInt32(nDstPage))) {
+                            break;
+                        }
+                        var evalᴛ6 = libc.Uint32FromInt32(_sqlite3PendingByte);
+                        var evalᴛ7 = libc.Uint32FromInt32(1);
+                        if (iPg != evalᴛ6 / (@unsafe.Pointer.To<TBtShared>((@unsafe.Pointer)(@unsafe.Pointer.To<TBtree>((@unsafe.Pointer)(@unsafe.Pointer.To<Tsqlite3_backup>((@unsafe.Pointer)p)).Value.FpDest)).Value.FpBt)).Value.FpageSize + evalᴛ7) {
+                            rc = _sqlite3PagerGet(tls, pDestPager, iPg, bp + 8, 0);
+                            if (rc == SQLITE_OK) {
+                                rc = _sqlite3PagerWrite(tls, ~@unsafe.Pointer.To<uintptr>(__ccgo_ptr(bp + 8)));
+                                _sqlite3PagerUnref(tls, ~@unsafe.Pointer.To<uintptr>(__ccgo_ptr(bp + 8)));
+                            }
+                        }
+                        goto _5;
+_5:;
+                        iPg = iPg + 1;
+                    }
+                    if (rc == SQLITE_OK) {
+                        rc = _sqlite3PagerCommitPhaseOne(tls, pDestPager, (uintptr)0, (int32)1);
+                    }
+                    if ((int64)(_sqlite3PendingByte + pgszDest) < iSize) {
+                        v6 = (int64)(_sqlite3PendingByte + pgszDest);
+                    } else {
+                        v6 = iSize;
+                    }
+                    iEnd = v6;
+                    iOff = (int64)(_sqlite3PendingByte + pgszSrc);
+                    for (;;) {
+                        if (!(rc == SQLITE_OK && iOff < iEnd)) {
+                            break;
+                        }
+                        (@unsafe.Pointer.To<uintptr>(__ccgo_ptr(bp + 16))).Value = (uintptr)0;
+                        iSrcPg1 = libc.Uint32FromInt64(quo(iOff, (int64)pgszSrc) + libc.Int64FromInt32(1));
+                        rc = _sqlite3PagerGet(tls, pSrcPager, iSrcPg1, bp + 16, 0);
+                        if (rc == SQLITE_OK) {
+                            zData = _sqlite3PagerGetData(ref (tls).DerefOrNull(), ~@unsafe.Pointer.To<uintptr>(__ccgo_ptr(bp + 16)));
+                            rc = _sqlite3OsWrite(tls, pFile, zData, pgszSrc, iOff);
+                        }
+                        _sqlite3PagerUnref(tls, ~@unsafe.Pointer.To<uintptr>(__ccgo_ptr(bp + 16)));
+                        goto _7;
+_7:;
+                        iOff = iOff + (int64)pgszSrc;
+                    }
+                    if (rc == SQLITE_OK) {
+                        rc = _backupTruncateFile(tls, pFile, iSize);
+                    }
+                    if (rc == SQLITE_OK) {
+                        rc = _sqlite3PagerSync(tls, pDestPager, (uintptr)0);
+                    }
+                } else {
+                    _sqlite3PagerTruncateImage(ref (tls).DerefOrNull(), pDestPager, libc.Uint32FromInt32(nDestTruncate));
+                    rc = _sqlite3PagerCommitPhaseOne(tls, pDestPager, (uintptr)0, 0);
+                }
+                v3 = SQLITE_OK == rc; if (v3) {
+                    v2 = _sqlite3BtreeCommitPhaseTwo(tls, (@unsafe.Pointer.To<Tsqlite3_backup>((@unsafe.Pointer)p)).Value.FpDest, 0);
+                    rc = v2;
+                }
+                if (v3 && SQLITE_OK == v2) {
+                    rc = (int32)SQLITE_DONE;
+                }
+            }
+        }
+        if (bCloseTrans != 0) {
+            _sqlite3BtreeCommitPhaseOne(tls, (@unsafe.Pointer.To<Tsqlite3_backup>((@unsafe.Pointer)p)).Value.FpSrc, (uintptr)0);
+            _sqlite3BtreeCommitPhaseTwo(tls, (@unsafe.Pointer.To<Tsqlite3_backup>((@unsafe.Pointer)p)).Value.FpSrc, 0);
+        }
+        if (rc == (libc.Int32FromInt32(SQLITE_IOERR) | libc.Int32FromInt32(12).Lsh((int64)(libc.Int32FromInt32(8))))) {
+            rc = (int32)SQLITE_NOMEM;
+        }
+        (@unsafe.Pointer.To<Tsqlite3_backup>((@unsafe.Pointer)p)).Value.Frc = rc;
+    }
+    if ((@unsafe.Pointer.To<Tsqlite3_backup>((@unsafe.Pointer)p)).Value.FpDestDb != 0) {
+        Xsqlite3_mutex_leave(tls, (@unsafe.Pointer.To<Tsqlite3>((@unsafe.Pointer)(@unsafe.Pointer.To<Tsqlite3_backup>((@unsafe.Pointer)p)).Value.FpDestDb)).Value.Fmutex);
+    }
+    _sqlite3BtreeLeave(tls, (@unsafe.Pointer.To<Tsqlite3_backup>((@unsafe.Pointer)p)).Value.FpSrc);
+    Xsqlite3_mutex_leave(tls, (@unsafe.Pointer.To<Tsqlite3>((@unsafe.Pointer)(@unsafe.Pointer.To<Tsqlite3_backup>((@unsafe.Pointer)p)).Value.FpSrcDb)).Value.Fmutex);
+    r = rc;
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } return r; }
 
 public static int32 /*r*/ Xsqlite3_bind_double(ж<libc.TLS> tls, uintptr pStmt, int32 i, float64 rValue) {
     uintptr p = default;
@@ -277,7 +260,7 @@ public static int32 /*r*/ Xsqlite3_bind_double(ж<libc.TLS> tls, uintptr pStmt, 
     return rc;
 }
 
-public static int32 /*r*/ Xsqlite3_bind_pointer(ж<libc.TLS> tls, uintptr pStmt, int32 i, uintptr pPtr, uintptr zPTtype, uintptr __ccgo_fp_xDestructor) {
+public static partial int32 /*r*/ Xsqlite3_bind_pointer(ж<libc.TLS> tls, uintptr pStmt, int32 i, uintptr pPtr, uintptr zPTtype, uintptr __ccgo_fp_xDestructor) {
     uintptr p = default;
     int32 rc = default;
     _ = p;
@@ -327,8 +310,7 @@ public static int32 /*r*/ Xsqlite3_bind_zeroblob64(ж<libc.TLS> tls, uintptr pSt
 }
 
 public static int32 /*r*/ Xsqlite3_cancel_auto_extension(ж<libc.TLS> tls, uintptr __ccgo_fp_xInit) {
-    int32 i = default;
-    int32 n = default;
+    int32 i = default, n = default;
     uintptr mutex = default;
     _ = i;
     _ = mutex;
@@ -356,16 +338,17 @@ _1:;
 }
 
 public static uintptr /*r*/ Xsqlite3_column_value(ж<libc.TLS> tls, uintptr pStmt, int32 i) {
-    uintptr pOut = default;
-    uintptr v1 = default;
+    uintptr pOut = default, v1 = default;
     _ = pOut;
     _ = v1;
     pOut = _columnMem(tls, pStmt, i);
     if ((libc.Int32FromUint16((@unsafe.Pointer.To<TMem>((@unsafe.Pointer)pOut)).Value.Fflags) & (int32)MEM_Static) != 0) {
         v1 = pOut + 20;
-        (@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v1)).Value = (Tu16)((int32)(~@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v1)) & ~libc.Int32FromInt32(MEM_Static));
+        var evalᴛ1 = libc.Int32FromInt32(MEM_Static);
+        (@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v1)).Value = (Tu16)((int32)(~@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v1)) & ~evalᴛ1);
         v1 = pOut + 20;
-        (@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v1)).Value = (Tu16)((int32)(~@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v1)) | libc.Int32FromInt32(MEM_Ephem));
+        var evalᴛ2 = libc.Int32FromInt32(MEM_Ephem);
+        (@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v1)).Value = (Tu16)((int32)(~@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v1)) | evalᴛ2);
     }
     _columnMallocFailure(tls, pStmt);
     return pOut;
@@ -373,16 +356,10 @@ public static uintptr /*r*/ Xsqlite3_column_value(ж<libc.TLS> tls, uintptr pStm
 
 public static int32 /*r*/ Xsqlite3_db_config(ж<libc.TLS> tls, uintptr db, int32 op, uintptr va) {
     ref var ap = ref heap(new Tva_list(), out var Ꮡap);
-    int32 cnt = default;
-    int32 nIn = default;
-    int32 onoff = default;
-    int32 rc = default;
-    int32 sz = default;
+    int32 cnt = default, nIn = default, onoff = default, rc = default, sz = default;
     uint32 i = default;
     Tu64 oldFlags = default;
-    uintptr pBuf = default;
-    uintptr pOut = default;
-    uintptr pRes = default;
+    uintptr pBuf = default, pOut = default, pRes = default;
     _ = ap;
     _ = cnt;
     _ = i;
@@ -464,9 +441,17 @@ _1:;
 public static int32 /*r*/ Xsqlite3_enable_load_extension(ж<libc.TLS> tls, uintptr db, int32 onoff) {
     Xsqlite3_mutex_enter(tls, (@unsafe.Pointer.To<Tsqlite3>((@unsafe.Pointer)db)).Value.Fmutex);
     if (onoff != 0) {
-        (@unsafe.Pointer.To<Tu64>(__ccgo_ptr(db + 48))).Value |= libc.Uint64FromInt32(libc.Int32FromInt32(SQLITE_LoadExtension) | libc.Int32FromInt32(SQLITE_LoadExtFunc));
+        var evalᴛ1 = __ccgo_ptr(db + 48);
+        var evalᴛ2 = libc.Int32FromInt32(SQLITE_LoadExtension);
+        var evalᴛ3 = libc.Int32FromInt32(SQLITE_LoadExtFunc);
+        var evalᴛ4 = libc.Uint64FromInt32(evalᴛ2 | evalᴛ3);
+        (@unsafe.Pointer.To<Tu64>(evalᴛ1)).Value |= evalᴛ4;
     } else {
-        (@unsafe.Pointer.To<Tu64>(__ccgo_ptr(db + 48))).Value &= ~libc.Uint64FromInt32(libc.Int32FromInt32(SQLITE_LoadExtension) | libc.Int32FromInt32(SQLITE_LoadExtFunc));
+        var evalᴛ5 = __ccgo_ptr(db + 48);
+        var evalᴛ6 = libc.Int32FromInt32(SQLITE_LoadExtension);
+        var evalᴛ7 = libc.Int32FromInt32(SQLITE_LoadExtFunc);
+        var evalᴛ8 = libc.Uint64FromInt32(evalᴛ6 | evalᴛ7);
+        (@unsafe.Pointer.To<Tu64>(evalᴛ5)).Value &= ~evalᴛ8;
     }
     Xsqlite3_mutex_leave(tls, (@unsafe.Pointer.To<Tsqlite3>((@unsafe.Pointer)db)).Value.Fmutex);
     return SQLITE_OK;
@@ -480,57 +465,46 @@ public static int32 /*r*/ Xsqlite3_result_zeroblob64(ж<libc.TLS> tls, uintptr p
         Xsqlite3_result_error_toobig(tls, pCtx);
         return (int32)SQLITE_TOOBIG;
     }
-    _sqlite3VdbeMemSetZeroBlob(tls, (@unsafe.Pointer.To<Tsqlite3_context>((@unsafe.Pointer)pCtx)).Value.FpOut, libc.Int32FromUint64(n));
+    var evalᴛ1 = libc.Int32FromUint64(n);
+    _sqlite3VdbeMemSetZeroBlob(tls, (@unsafe.Pointer.To<Tsqlite3_context>((@unsafe.Pointer)pCtx)).Value.FpOut, evalᴛ1);
     return SQLITE_OK;
 }
 
-public static int32 /*r*/ Xsqlite3_snapshot_get(ж<libc.TLS> tls, uintptr db, uintptr zDb, uintptr ppSnapshot) {
-    int32 r = default;
-    GoFrame ᒐ = default;
-    try {
-        var bp = tls.Alloc(16);
-        defer(tls.Free, (nint)16, ref ᒐ);
-        int32 iDb = default;
-        int32 rc = default;
-        uintptr pBt = default;
-        uintptr pPager = default;
-        Ti64 _ᴛ1 = default;
-        _ = iDb;
-        _ = pBt;
-        _ = pPager;
-        _ = rc;
-        rc = (int32)SQLITE_ERROR;
-        Xsqlite3_mutex_enter(tls, (@unsafe.Pointer.To<Tsqlite3>((@unsafe.Pointer)db)).Value.Fmutex);
-        if (libc.Int32FromUint8((@unsafe.Pointer.To<Tsqlite3>((@unsafe.Pointer)db)).Value.FautoCommit) == 0) {
-            iDb = _sqlite3FindDbName(tls, db, zDb);
-            if (iDb == 0 || iDb > (int32)1) {
-                pBt = (@unsafe.Pointer.To<TDb>(__ccgo_ptr((@unsafe.Pointer.To<Tsqlite3>((@unsafe.Pointer)db)).Value.FaDb + (uintptr)iDb * 32))).Value.FpBt;
-                if ((int32)SQLITE_TXN_WRITE != _sqlite3BtreeTxnState(ref (tls).DerefOrNull(), pBt)) {
-                    pPager = _sqlite3BtreePager(ref (tls).DerefOrNull(), pBt);
-                    (@unsafe.Pointer.To<Ti64>(__ccgo_ptr(bp))).Value = 0;
-                    _sqlite3PagerSnapshotOpen(ref (tls).DerefOrNull(), pPager, bp);
-                    rc = _sqlite3BtreeBeginTrans(tls, pBt, 0, nil);
-                    _sqlite3PagerSnapshotOpen(ref (tls).DerefOrNull(), pPager, (uintptr)0);
-                    if (rc == SQLITE_OK) {
-                        rc = _sqlite3PagerSnapshotGet(tls, _sqlite3BtreePager(ref (tls).DerefOrNull(), pBt), ppSnapshot);
-                    }
+public static int32 /*r*/ Xsqlite3_snapshot_get(ж<libc.TLS> tls, uintptr db, uintptr zDb, uintptr ppSnapshot) { int32 r = default; GoFrame ᒐ = default; try {
+    var bp = tls.Alloc(16);
+    defer(tls.Free, (nint)16, ref ᒐ);
+    int32 iDb = default, rc = default;
+    uintptr pBt = default, pPager = default;
+    Ti64 _ᴛ1 = default;
+    _ = iDb;
+    _ = pBt;
+    _ = pPager;
+    _ = rc;
+    rc = (int32)SQLITE_ERROR;
+    Xsqlite3_mutex_enter(tls, (@unsafe.Pointer.To<Tsqlite3>((@unsafe.Pointer)db)).Value.Fmutex);
+    if (libc.Int32FromUint8((@unsafe.Pointer.To<Tsqlite3>((@unsafe.Pointer)db)).Value.FautoCommit) == 0) {
+        iDb = _sqlite3FindDbName(tls, db, zDb);
+        if (iDb == 0 || iDb > (int32)1) {
+            pBt = (@unsafe.Pointer.To<TDb>(__ccgo_ptr((@unsafe.Pointer.To<Tsqlite3>((@unsafe.Pointer)db)).Value.FaDb + (uintptr)iDb * 32))).Value.FpBt;
+            if ((int32)SQLITE_TXN_WRITE != _sqlite3BtreeTxnState(ref (tls).DerefOrNull(), pBt)) {
+                pPager = _sqlite3BtreePager(ref (tls).DerefOrNull(), pBt);
+                (@unsafe.Pointer.To<Ti64>(__ccgo_ptr(bp))).Value = 0;
+                _sqlite3PagerSnapshotOpen(ref (tls).DerefOrNull(), pPager, bp);
+                rc = _sqlite3BtreeBeginTrans(tls, pBt, 0, nil);
+                _sqlite3PagerSnapshotOpen(ref (tls).DerefOrNull(), pPager, (uintptr)0);
+                if (rc == SQLITE_OK) {
+                    rc = _sqlite3PagerSnapshotGet(tls, _sqlite3BtreePager(ref (tls).DerefOrNull(), pBt), ppSnapshot);
                 }
             }
         }
-        Xsqlite3_mutex_leave(tls, (@unsafe.Pointer.To<Tsqlite3>((@unsafe.Pointer)db)).Value.Fmutex);
-        r = rc;
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-    return r;
-}
+    Xsqlite3_mutex_leave(tls, (@unsafe.Pointer.To<Tsqlite3>((@unsafe.Pointer)db)).Value.Fmutex);
+    r = rc;
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } return r; }
 
 public static int32 /*r*/ Xsqlite3_snapshot_open(ж<libc.TLS> tls, uintptr db, uintptr zDb, uintptr pSnapshot) {
-    int32 bUnlock = default;
-    int32 iDb = default;
-    int32 rc = default;
-    uintptr pBt = default;
-    uintptr pPager = default;
+    int32 bUnlock = default, iDb = default, rc = default;
+    uintptr pBt = default, pPager = default;
     _ = bUnlock;
     _ = iDb;
     _ = pBt;
@@ -573,40 +547,32 @@ public static int32 /*r*/ Xsqlite3_snapshot_open(ж<libc.TLS> tls, uintptr db, u
     return rc;
 }
 
-public static int32 /*r*/ Xsqlite3_stmt_status(ж<libc.TLS> tls, uintptr pStmt, int32 op, int32 resetFlag) {
-    int32 r = default;
-    GoFrame ᒐ = default;
-    try {
-        var bp = tls.Alloc(16);
-        defer(tls.Free, (nint)16, ref ᒐ);
-        uintptr db = default;
-        uintptr pVdbe = default;
-        Tu32 _ᴛ1 = default;
-        _ = db;
-        _ = pVdbe;
-        pVdbe = pStmt;
-        if (op == (int32)SQLITE_STMTSTATUS_MEMUSED) {
-            db = (@unsafe.Pointer.To<TVdbe>((@unsafe.Pointer)pVdbe)).Value.Fdb;
-            Xsqlite3_mutex_enter(tls, (@unsafe.Pointer.To<Tsqlite3>((@unsafe.Pointer)db)).Value.Fmutex);
-            (@unsafe.Pointer.To<Tu32>(__ccgo_ptr(bp))).Value = (uint32)0;
-            (@unsafe.Pointer.To<Tsqlite3>((@unsafe.Pointer)db)).Value.FpnBytesFreed = bp;
-            (@unsafe.Pointer.To<Tsqlite3>((@unsafe.Pointer)db)).Value.Flookaside.FpEnd = (@unsafe.Pointer.To<Tsqlite3>((@unsafe.Pointer)db)).Value.Flookaside.FpStart;
-            _sqlite3VdbeDelete(tls, pVdbe);
-            (@unsafe.Pointer.To<Tsqlite3>((@unsafe.Pointer)db)).Value.FpnBytesFreed = (uintptr)0;
-            (@unsafe.Pointer.To<Tsqlite3>((@unsafe.Pointer)db)).Value.Flookaside.FpEnd = (@unsafe.Pointer.To<Tsqlite3>((@unsafe.Pointer)db)).Value.Flookaside.FpTrueEnd;
-            Xsqlite3_mutex_leave(tls, (@unsafe.Pointer.To<Tsqlite3>((@unsafe.Pointer)db)).Value.Fmutex);
-        } else {
-            (@unsafe.Pointer.To<Tu32>(__ccgo_ptr(bp))).Value = (@unsafe.Pointer.To<Tu32>(__ccgo_ptr(pVdbe + 212 + (uintptr)op * 4))).Value;
-            if (resetFlag != 0) {
-                (@unsafe.Pointer.To<Tu32>(__ccgo_ptr(pVdbe + 212 + (uintptr)op * 4))).Value = (uint32)0;
-            }
+public static int32 /*r*/ Xsqlite3_stmt_status(ж<libc.TLS> tls, uintptr pStmt, int32 op, int32 resetFlag) { int32 r = default; GoFrame ᒐ = default; try {
+    var bp = tls.Alloc(16);
+    defer(tls.Free, (nint)16, ref ᒐ);
+    uintptr db = default, pVdbe = default;
+    Tu32 _ᴛ1 = default;
+    _ = db;
+    _ = pVdbe;
+    pVdbe = pStmt;
+    if (op == (int32)SQLITE_STMTSTATUS_MEMUSED) {
+        db = (@unsafe.Pointer.To<TVdbe>((@unsafe.Pointer)pVdbe)).Value.Fdb;
+        Xsqlite3_mutex_enter(tls, (@unsafe.Pointer.To<Tsqlite3>((@unsafe.Pointer)db)).Value.Fmutex);
+        (@unsafe.Pointer.To<Tu32>(__ccgo_ptr(bp))).Value = (uint32)0;
+        (@unsafe.Pointer.To<Tsqlite3>((@unsafe.Pointer)db)).Value.FpnBytesFreed = bp;
+        (@unsafe.Pointer.To<Tsqlite3>((@unsafe.Pointer)db)).Value.Flookaside.FpEnd = (@unsafe.Pointer.To<Tsqlite3>((@unsafe.Pointer)db)).Value.Flookaside.FpStart;
+        _sqlite3VdbeDelete(tls, pVdbe);
+        (@unsafe.Pointer.To<Tsqlite3>((@unsafe.Pointer)db)).Value.FpnBytesFreed = (uintptr)0;
+        (@unsafe.Pointer.To<Tsqlite3>((@unsafe.Pointer)db)).Value.Flookaside.FpEnd = (@unsafe.Pointer.To<Tsqlite3>((@unsafe.Pointer)db)).Value.Flookaside.FpTrueEnd;
+        Xsqlite3_mutex_leave(tls, (@unsafe.Pointer.To<Tsqlite3>((@unsafe.Pointer)db)).Value.Fmutex);
+    } else {
+        (@unsafe.Pointer.To<Tu32>(__ccgo_ptr(bp))).Value = (@unsafe.Pointer.To<Tu32>(__ccgo_ptr(pVdbe + 212 + (uintptr)op * 4))).Value;
+        if (resetFlag != 0) {
+            (@unsafe.Pointer.To<Tu32>(__ccgo_ptr(pVdbe + 212 + (uintptr)op * 4))).Value = (uint32)0;
         }
-        r = libc.Int32FromUint32(~@unsafe.Pointer.To<Tu32>(__ccgo_ptr(bp)));
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-    return r;
-}
+    r = libc.Int32FromUint32(~@unsafe.Pointer.To<Tu32>(__ccgo_ptr(bp)));
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } return r; }
 
 public static uintptr /*r*/ Xsqlite3_trace(ж<libc.TLS> tls, uintptr db, uintptr __ccgo_fp_xTrace, uintptr pArg) {
     uintptr pOld = default;
@@ -630,8 +596,7 @@ public static uintptr /*r*/ Xsqlite3_trace(ж<libc.TLS> tls, uintptr db, uintptr
 public static uintptr /*r*/ Xsqlite3_value_blob(ж<libc.TLS> tls, uintptr pVal) {
     uintptr r = default;
 
-    uintptr p = default;
-    uintptr v2 = default;
+    uintptr p = default, v2 = default;
     int32 v1 = default;
     _ = p;
     _ = v1;
@@ -647,7 +612,8 @@ public static uintptr /*r*/ Xsqlite3_value_blob(ж<libc.TLS> tls, uintptr pVal) 
             return (uintptr)0;
         }
         v2 = p + 20;
-        (@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v2)).Value = (Tu16)((int32)(~@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v2)) | libc.Int32FromInt32(MEM_Blob));
+        var evalᴛ1 = libc.Int32FromInt32(MEM_Blob);
+        (@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v2)).Value = (Tu16)((int32)(~@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v2)) | evalᴛ1);
         if ((@unsafe.Pointer.To<TMem>((@unsafe.Pointer)p)).Value.Fn != 0) {
             v2 = (@unsafe.Pointer.To<TMem>((@unsafe.Pointer)p)).Value.Fz;
         } else {
@@ -699,9 +665,7 @@ internal static int32 /*r*/ _addOp4IntSlow(ж<libc.TLS> tls, uintptr p, int32 op
 }
 
 internal static void _adjustOrderByCol(ref libc.TLS tls, uintptr pOrderBy, uintptr pEList) {
-    int32 i = default;
-    int32 j = default;
-    int32 t = default;
+    int32 i = default, j = default, t = default;
     _ = i;
     _ = j;
     _ = t;
@@ -740,9 +704,7 @@ _1:;
 }
 
 internal static int32 /*r*/ _agginfoPersistExprCb(ж<libc.TLS> tls, uintptr pWalker, uintptr pExpr) {
-    uintptr db = default;
-    uintptr pAggInfo = default;
-    uintptr pParse = default;
+    uintptr db = default, pAggInfo = default, pParse = default;
     int32 iAgg = default;
     _ = db;
     _ = iAgg;
@@ -773,8 +735,7 @@ internal static int32 /*r*/ _agginfoPersistExprCb(ж<libc.TLS> tls, uintptr pWal
 }
 
 internal static int32 /*r*/ _aggregateIdxEprRefToColCallback(ж<libc.TLS> tls, uintptr pWalker, uintptr pExpr) {
-    uintptr pAggInfo = default;
-    uintptr pCol = default;
+    uintptr pAggInfo = default, pCol = default;
     _ = pAggInfo;
     _ = pCol;
     _ = pWalker;
@@ -798,20 +759,20 @@ internal static int32 /*r*/ _aggregateIdxEprRefToColCallback(ж<libc.TLS> tls, u
     (@unsafe.Pointer.To<TExpr>((@unsafe.Pointer)pExpr)).Value.Fop = (uint8)TK_AGG_COLUMN;
     (@unsafe.Pointer.To<TExpr>((@unsafe.Pointer)pExpr)).Value.FiTable = (@unsafe.Pointer.To<TAggInfo_col>((@unsafe.Pointer)pCol)).Value.FiTable;
     (@unsafe.Pointer.To<TExpr>((@unsafe.Pointer)pExpr)).Value.FiColumn = (int16)(@unsafe.Pointer.To<TAggInfo_col>((@unsafe.Pointer)pCol)).Value.FiColumn;
-    (@unsafe.Pointer.To<Tu32>(__ccgo_ptr(pExpr + 4))).Value &= ~libc.Uint32FromInt32(libc.Int32FromInt32(EP_Skip) | libc.Int32FromInt32(EP_Collate) | libc.Int32FromInt32(EP_Unlikely));
+    var evalᴛ1 = __ccgo_ptr(pExpr + 4);
+    var evalᴛ2 = libc.Int32FromInt32(EP_Skip);
+    var evalᴛ3 = libc.Int32FromInt32(EP_Collate);
+    var evalᴛ4 = libc.Int32FromInt32(EP_Unlikely);
+    var evalᴛ5 = libc.Uint32FromInt32(evalᴛ2 | evalᴛ3 | evalᴛ4);
+    (@unsafe.Pointer.To<Tu32>(evalᴛ1)).Value &= ~evalᴛ5;
     return (int32)WRC_Prune;
 }
 
 internal static int32 /*r*/ _allocateSpace(ж<libc.TLS> tls, uintptr pPage, int32 nByte, @unsafe.Pointer pIdx) {
-    uintptr data = default;
-    uintptr pSpace = default;
-    uintptr pTmp = default;
-    int32 g2 = default;
-    int32 gap = default;
-    int32 hdr = default;
+    uintptr data = default, pSpace = default, pTmp = default;
+    int32 g2 = default, gap = default, hdr = default;
     ref var rc = ref heap(new int32(), out var Ꮡrc);
-    int32 top = default;
-    int32 v1 = default;
+    int32 top = default, v1 = default;
     _ = data;
     _ = g2;
     _ = gap;
@@ -890,24 +851,23 @@ internal static void _analyzeAggFuncArgs(ж<libc.TLS> tls, uintptr pAggInfo, uin
         if ((@unsafe.Pointer.To<TExpr>((@unsafe.Pointer)pExpr)).Value.FpLeft != 0) {
             _sqlite3ExprAnalyzeAggList(tls, pNC, ~@unsafe.Pointer.To<uintptr>((@unsafe.Pointer)((@unsafe.Pointer.To<TExpr>((@unsafe.Pointer)pExpr)).Value.FpLeft + 32)));
         }
-        if ((Tu32)((@unsafe.Pointer.To<TExpr>((@unsafe.Pointer)pExpr)).Value.Fflags & libc.Uint32FromInt32(libc.Int32FromInt32(EP_WinFunc))) != (uint32)0) {
+        var evalᴛ1 = libc.Int32FromInt32(EP_WinFunc);
+        var evalᴛ2 = libc.Uint32FromInt32(evalᴛ1);
+        if ((Tu32)((@unsafe.Pointer.To<TExpr>((@unsafe.Pointer)pExpr)).Value.Fflags & evalᴛ2) != (uint32)0) {
             _sqlite3ExprAnalyzeAggregates(tls, pNC, (@unsafe.Pointer.To<TWindow>((@unsafe.Pointer)(~@unsafe.Pointer.To<uintptr>((@unsafe.Pointer)(pExpr + 64))))).Value.FpFilter);
         }
         goto _1;
 _1:;
         i = i + 1;
     }
-    (@unsafe.Pointer.To<int32>(__ccgo_ptr(pNC + 40))).Value &= ~libc.Int32FromInt32(NC_InAggFunc);
+    var evalᴛ3 = __ccgo_ptr(pNC + 40);
+    var evalᴛ4 = libc.Int32FromInt32(NC_InAggFunc);
+    (@unsafe.Pointer.To<int32>(evalᴛ3)).Value &= ~evalᴛ4;
 }
 
 internal static void _autoIncrementEnd(ж<libc.TLS> tls, uintptr pParse) {
-    uintptr aOp = default;
-    uintptr db = default;
-    uintptr p = default;
-    uintptr pDb = default;
-    uintptr v = default;
-    int32 iRec = default;
-    int32 memId = default;
+    uintptr aOp = default, db = default, p = default, pDb = default, v = default;
+    int32 iRec = default, memId = default;
     _ = aOp;
     _ = db;
     _ = iRec;
@@ -945,106 +905,90 @@ _1:;
     }
 }
 
-internal static int32 /*r*/ _balance(ж<libc.TLS> tls, uintptr pCur) {
-    int32 r = default;
-    GoFrame ᒐ = default;
-    try {
-        var bp = tls.Alloc(16);
-        defer(tls.Free, (nint)16, ref ᒐ);
-        int32 iIdx = default;
-        int32 iPage = default;
-        int32 rc = default;
-        int32 v1 = default;
-        int32 v2 = default;
-        uintptr pFree = default;
-        uintptr pPage = default;
-        uintptr pParent = default;
-        uintptr pSpace = default;
-        bool v3 = default;
-        array<Tu8> _ᴛ1 = new(13);
-        _ = iIdx;
-        _ = iPage;
-        _ = pFree;
-        _ = pPage;
-        _ = pParent;
-        _ = pSpace;
-        _ = rc;
-        _ = v1;
-        _ = v2;
-        _ = v3;
-        rc = SQLITE_OK;
-        pFree = (uintptr)0;
-        for (var cond = true; cond; cond = rc == SQLITE_OK) {
-            pPage = (@unsafe.Pointer.To<TBtCursor>((@unsafe.Pointer)pCur)).Value.FpPage;
-            if ((@unsafe.Pointer.To<TMemPage>((@unsafe.Pointer)pPage)).Value.FnFree < 0 && _btreeComputeFreeSpace(tls, pPage) != 0) {
-                break;
-            }
-            if (libc.Int32FromUint8((@unsafe.Pointer.To<TMemPage>((@unsafe.Pointer)pPage)).Value.FnOverflow) == 0 && (@unsafe.Pointer.To<TMemPage>((@unsafe.Pointer)pPage)).Value.FnFree * (int32)3 <= libc.Int32FromUint32((@unsafe.Pointer.To<TBtShared>((@unsafe.Pointer)(@unsafe.Pointer.To<TBtCursor>((@unsafe.Pointer)pCur)).Value.FpBt)).Value.FusableSize) * (int32)2) {
-                break;
-            } else {
-                v1 = (int32)(@unsafe.Pointer.To<TBtCursor>((@unsafe.Pointer)pCur)).Value.FiPage;
-                iPage = v1;
-                if (v1 == 0) {
-                    v3 = (@unsafe.Pointer.To<TMemPage>((@unsafe.Pointer)pPage)).Value.FnOverflow != 0; if (v3) {
-                        v2 = _anotherValidCursor(tls, pCur);
-                        rc = v2;
-                    }
-                    if (v3 && v2 == SQLITE_OK) {
-                        rc = _balance_deeper(tls, pPage, pCur + 144 + 1 * 8);
-                        if (rc == SQLITE_OK) {
-                            (@unsafe.Pointer.To<TBtCursor>((@unsafe.Pointer)pCur)).Value.FiPage = (int8)1;
-                            (@unsafe.Pointer.To<TBtCursor>((@unsafe.Pointer)pCur)).Value.Fix = (uint16)0;
-                            (@unsafe.Pointer.To<Tu16>(__ccgo_ptr(pCur + 88))).Value = (uint16)0;
-                            (@unsafe.Pointer.To<uintptr>(__ccgo_ptr(pCur + 144))).Value = pPage;
-                            (@unsafe.Pointer.To<TBtCursor>((@unsafe.Pointer)pCur)).Value.FpPage = ~@unsafe.Pointer.To<uintptr>(__ccgo_ptr(pCur + 144 + 1 * 8));
-                        }
-                    } else {
-                        break;
+internal static int32 /*r*/ _balance(ж<libc.TLS> tls, uintptr pCur) { int32 r = default; GoFrame ᒐ = default; try {
+    var bp = tls.Alloc(16);
+    defer(tls.Free, (nint)16, ref ᒐ);
+    int32 iIdx = default, iPage = default, rc = default, v1 = default, v2 = default;
+    uintptr pFree = default, pPage = default, pParent = default, pSpace = default;
+    bool v3 = default;
+    array<Tu8> _ᴛ1 = new(13);
+    _ = iIdx;
+    _ = iPage;
+    _ = pFree;
+    _ = pPage;
+    _ = pParent;
+    _ = pSpace;
+    _ = rc;
+    _ = v1;
+    _ = v2;
+    _ = v3;
+    rc = SQLITE_OK;
+    pFree = (uintptr)0;
+    for (var cond = true; cond; cond = rc == SQLITE_OK) {
+        pPage = (@unsafe.Pointer.To<TBtCursor>((@unsafe.Pointer)pCur)).Value.FpPage;
+        if ((@unsafe.Pointer.To<TMemPage>((@unsafe.Pointer)pPage)).Value.FnFree < 0 && _btreeComputeFreeSpace(tls, pPage) != 0) {
+            break;
+        }
+        if (libc.Int32FromUint8((@unsafe.Pointer.To<TMemPage>((@unsafe.Pointer)pPage)).Value.FnOverflow) == 0 && (@unsafe.Pointer.To<TMemPage>((@unsafe.Pointer)pPage)).Value.FnFree * (int32)3 <= libc.Int32FromUint32((@unsafe.Pointer.To<TBtShared>((@unsafe.Pointer)(@unsafe.Pointer.To<TBtCursor>((@unsafe.Pointer)pCur)).Value.FpBt)).Value.FusableSize) * (int32)2) {
+            break;
+        } else {
+            v1 = (int32)(@unsafe.Pointer.To<TBtCursor>((@unsafe.Pointer)pCur)).Value.FiPage;
+            iPage = v1;
+            if (v1 == 0) {
+                v3 = (@unsafe.Pointer.To<TMemPage>((@unsafe.Pointer)pPage)).Value.FnOverflow != 0; if (v3) {
+                    v2 = _anotherValidCursor(tls, pCur);
+                    rc = v2;
+                }
+                if (v3 && v2 == SQLITE_OK) {
+                    rc = _balance_deeper(tls, pPage, pCur + 144 + 1 * 8);
+                    if (rc == SQLITE_OK) {
+                        (@unsafe.Pointer.To<TBtCursor>((@unsafe.Pointer)pCur)).Value.FiPage = (int8)1;
+                        (@unsafe.Pointer.To<TBtCursor>((@unsafe.Pointer)pCur)).Value.Fix = (uint16)0;
+                        (@unsafe.Pointer.To<Tu16>(__ccgo_ptr(pCur + 88))).Value = (uint16)0;
+                        (@unsafe.Pointer.To<uintptr>(__ccgo_ptr(pCur + 144))).Value = pPage;
+                        (@unsafe.Pointer.To<TBtCursor>((@unsafe.Pointer)pCur)).Value.FpPage = ~@unsafe.Pointer.To<uintptr>(__ccgo_ptr(pCur + 144 + 1 * 8));
                     }
                 } else {
-                    if (_sqlite3PagerPageRefcount(ref (tls).DerefOrNull(), (@unsafe.Pointer.To<TMemPage>((@unsafe.Pointer)pPage)).Value.FpDbPage) > (int32)1) {
-                        rc = _sqlite3CorruptError(tls, (int32)82352);
-                    } else {
-                        pParent = ~@unsafe.Pointer.To<uintptr>(__ccgo_ptr(pCur + 144 + (uintptr)(iPage - (int32)1) * 8));
-                        iIdx = libc.Int32FromUint16(~@unsafe.Pointer.To<Tu16>(__ccgo_ptr(pCur + 88 + (uintptr)(iPage - (int32)1) * 2)));
-                        rc = _sqlite3PagerWrite(tls, (@unsafe.Pointer.To<TMemPage>((@unsafe.Pointer)pParent)).Value.FpDbPage);
-                        if (rc == SQLITE_OK && (@unsafe.Pointer.To<TMemPage>((@unsafe.Pointer)pParent)).Value.FnFree < 0) {
-                            rc = _btreeComputeFreeSpace(tls, pParent);
-                        }
-                        if (rc == SQLITE_OK) {
-                            if ((@unsafe.Pointer.To<TMemPage>((@unsafe.Pointer)pPage)).Value.FintKeyLeaf != 0 && libc.Int32FromUint8((@unsafe.Pointer.To<TMemPage>((@unsafe.Pointer)pPage)).Value.FnOverflow) == (int32)1 && libc.Int32FromUint16(~@unsafe.Pointer.To<Tu16>(__ccgo_ptr(pPage + 28))) == libc.Int32FromUint16((@unsafe.Pointer.To<TMemPage>((@unsafe.Pointer)pPage)).Value.FnCell) && (@unsafe.Pointer.To<TMemPage>((@unsafe.Pointer)pParent)).Value.Fpgno != (uint32)1 && libc.Int32FromUint16((@unsafe.Pointer.To<TMemPage>((@unsafe.Pointer)pParent)).Value.FnCell) == iIdx) {
-                                rc = _balance_quick(tls, pParent, pPage, bp);
-                            } else {
-                                pSpace = _sqlite3PageMalloc(tls, libc.Int32FromUint32((@unsafe.Pointer.To<TBtShared>((@unsafe.Pointer)(@unsafe.Pointer.To<TBtCursor>((@unsafe.Pointer)pCur)).Value.FpBt)).Value.FpageSize));
-                                rc = _balance_nonroot(tls, pParent, iIdx, pSpace, libc.BoolInt32(iPage == (int32)1), libc.Int32FromUint8((@unsafe.Pointer.To<TBtCursor>((@unsafe.Pointer)pCur)).Value.Fhints) & (int32)BTREE_BULKLOAD);
-                                if (pFree != 0) {
-                                    _sqlite3PageFree(tls, pFree);
-                                }
-                                pFree = pSpace;
-                            }
-                        }
-                        (@unsafe.Pointer.To<TMemPage>((@unsafe.Pointer)pPage)).Value.FnOverflow = (uint8)0;
-                        _releasePage(tls, pPage);
-                        (@unsafe.Pointer.To<TBtCursor>((@unsafe.Pointer)pCur)).Value.FiPage = (Ti8)((@unsafe.Pointer.To<TBtCursor>((@unsafe.Pointer)pCur)).Value.FiPage - 1);
-                        (@unsafe.Pointer.To<TBtCursor>((@unsafe.Pointer)pCur)).Value.FpPage = ~@unsafe.Pointer.To<uintptr>(__ccgo_ptr(pCur + 144 + (uintptr)(@unsafe.Pointer.To<TBtCursor>((@unsafe.Pointer)pCur)).Value.FiPage * 8));
+                    break;
+                }
+            } else {
+                if (_sqlite3PagerPageRefcount(ref (tls).DerefOrNull(), (@unsafe.Pointer.To<TMemPage>((@unsafe.Pointer)pPage)).Value.FpDbPage) > (int32)1) {
+                    rc = _sqlite3CorruptError(tls, (int32)82352);
+                } else {
+                    pParent = ~@unsafe.Pointer.To<uintptr>(__ccgo_ptr(pCur + 144 + (uintptr)(iPage - (int32)1) * 8));
+                    iIdx = libc.Int32FromUint16(~@unsafe.Pointer.To<Tu16>(__ccgo_ptr(pCur + 88 + (uintptr)(iPage - (int32)1) * 2)));
+                    rc = _sqlite3PagerWrite(tls, (@unsafe.Pointer.To<TMemPage>((@unsafe.Pointer)pParent)).Value.FpDbPage);
+                    if (rc == SQLITE_OK && (@unsafe.Pointer.To<TMemPage>((@unsafe.Pointer)pParent)).Value.FnFree < 0) {
+                        rc = _btreeComputeFreeSpace(tls, pParent);
                     }
+                    if (rc == SQLITE_OK) {
+                        if ((@unsafe.Pointer.To<TMemPage>((@unsafe.Pointer)pPage)).Value.FintKeyLeaf != 0 && libc.Int32FromUint8((@unsafe.Pointer.To<TMemPage>((@unsafe.Pointer)pPage)).Value.FnOverflow) == (int32)1 && libc.Int32FromUint16(~@unsafe.Pointer.To<Tu16>(__ccgo_ptr(pPage + 28))) == libc.Int32FromUint16((@unsafe.Pointer.To<TMemPage>((@unsafe.Pointer)pPage)).Value.FnCell) && (@unsafe.Pointer.To<TMemPage>((@unsafe.Pointer)pParent)).Value.Fpgno != (uint32)1 && libc.Int32FromUint16((@unsafe.Pointer.To<TMemPage>((@unsafe.Pointer)pParent)).Value.FnCell) == iIdx) {
+                            rc = _balance_quick(tls, pParent, pPage, bp);
+                        } else {
+                            pSpace = _sqlite3PageMalloc(tls, libc.Int32FromUint32((@unsafe.Pointer.To<TBtShared>((@unsafe.Pointer)(@unsafe.Pointer.To<TBtCursor>((@unsafe.Pointer)pCur)).Value.FpBt)).Value.FpageSize));
+                            rc = _balance_nonroot(tls, pParent, iIdx, pSpace, libc.BoolInt32(iPage == (int32)1), libc.Int32FromUint8((@unsafe.Pointer.To<TBtCursor>((@unsafe.Pointer)pCur)).Value.Fhints) & (int32)BTREE_BULKLOAD);
+                            if (pFree != 0) {
+                                _sqlite3PageFree(tls, pFree);
+                            }
+                            pFree = pSpace;
+                        }
+                    }
+                    (@unsafe.Pointer.To<TMemPage>((@unsafe.Pointer)pPage)).Value.FnOverflow = (uint8)0;
+                    _releasePage(tls, pPage);
+                    (@unsafe.Pointer.To<TBtCursor>((@unsafe.Pointer)pCur)).Value.FiPage = (Ti8)((@unsafe.Pointer.To<TBtCursor>((@unsafe.Pointer)pCur)).Value.FiPage - 1);
+                    (@unsafe.Pointer.To<TBtCursor>((@unsafe.Pointer)pCur)).Value.FpPage = ~@unsafe.Pointer.To<uintptr>(__ccgo_ptr(pCur + 144 + (uintptr)(@unsafe.Pointer.To<TBtCursor>((@unsafe.Pointer)pCur)).Value.FiPage * 8));
                 }
             }
         }
-        if (pFree != 0) {
-            _sqlite3PageFree(tls, pFree);
-        }
-        r = rc;
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-    return r;
-}
+    if (pFree != 0) {
+        _sqlite3PageFree(tls, pFree);
+    }
+    r = rc;
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } return r; }
 
-internal static int32 /*r*/ _bindText(ж<libc.TLS> tls, uintptr pStmt, int32 i, uintptr zData, Ti64 nData, uintptr __ccgo_fp_xDel, Tu8 encoding) {
-    uintptr p = default;
-    uintptr pVar = default;
-    uintptr v1 = default;
+internal static partial int32 /*r*/ _bindText(ж<libc.TLS> tls, uintptr pStmt, int32 i, uintptr zData, Ti64 nData, uintptr __ccgo_fp_xDel, Tu8 encoding) {
+    uintptr p = default, pVar = default, v1 = default;
     int32 rc = default;
     _ = p;
     _ = pVar;
@@ -1061,7 +1005,8 @@ internal static int32 /*r*/ _bindText(ж<libc.TLS> tls, uintptr pStmt, int32 i, 
                 if (libc.Int32FromUint8(encoding) == (int32)SQLITE_UTF8_ZT) {
                     rc = _sqlite3VdbeMemSetText(tls, pVar, zData, nData, __ccgo_fp_xDel);
                     v1 = pVar + 20;
-                    (@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v1)).Value = (Tu16)((int32)(~@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v1)) | libc.Int32FromInt32(MEM_Term));
+                    var evalᴛ1 = libc.Int32FromInt32(MEM_Term);
+                    (@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v1)).Value = (Tu16)((int32)(~@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v1)) | evalᴛ1);
                 } else {
                     rc = _sqlite3VdbeMemSetStr(tls, pVar, zData, nData, encoding, __ccgo_fp_xDel);
                     if (libc.Int32FromUint8(encoding) == 0) {
@@ -1099,7 +1044,8 @@ internal static int32 /*r*/ _btreeOverwriteCell(ж<libc.TLS> tls, uintptr pCur, 
         return _sqlite3CorruptError(tls, (int32)82544);
     }
     if (libc.Int32FromUint16((@unsafe.Pointer.To<TBtCursor>((@unsafe.Pointer)pCur)).Value.Finfo.FnLocal) == nTotal) {
-        return _btreeOverwriteContent(tls, pPage, (@unsafe.Pointer.To<TBtCursor>((@unsafe.Pointer)pCur)).Value.Finfo.FpPayload, pX, 0, libc.Int32FromUint16((@unsafe.Pointer.To<TBtCursor>((@unsafe.Pointer)pCur)).Value.Finfo.FnLocal));
+        var evalᴛ1 = libc.Int32FromUint16((@unsafe.Pointer.To<TBtCursor>((@unsafe.Pointer)pCur)).Value.Finfo.FnLocal);
+        return _btreeOverwriteContent(tls, pPage, (@unsafe.Pointer.To<TBtCursor>((@unsafe.Pointer)pCur)).Value.Finfo.FpPayload, pX, 0, evalᴛ1);
     } else {
         return _btreeOverwriteOverflowCell(tls, pCur, pX);
     }
@@ -1107,15 +1053,15 @@ internal static int32 /*r*/ _btreeOverwriteCell(ж<libc.TLS> tls, uintptr pCur, 
 }
 
 internal static void _btreeParseCellAdjustSizeForOverflow(ref libc.TLS tls, uintptr pPage, uintptr pCell, uintptr pInfo) {
-    int32 maxLocal = default;
-    int32 minLocal = default;
-    int32 surplus = default;
+    int32 maxLocal = default, minLocal = default, surplus = default;
     _ = maxLocal;
     _ = minLocal;
     _ = surplus;
     minLocal = libc.Int32FromUint16((@unsafe.Pointer.To<TMemPage>((@unsafe.Pointer)pPage)).Value.FminLocal);
     maxLocal = libc.Int32FromUint16((@unsafe.Pointer.To<TMemPage>((@unsafe.Pointer)pPage)).Value.FmaxLocal);
-    surplus = libc.Int32FromUint32(libc.Uint32FromInt32(minLocal) + ((@unsafe.Pointer.To<TCellInfo>((@unsafe.Pointer)pInfo)).Value.FnPayload - libc.Uint32FromInt32(minLocal)) % ((@unsafe.Pointer.To<TBtShared>((@unsafe.Pointer)(@unsafe.Pointer.To<TMemPage>((@unsafe.Pointer)pPage)).Value.FpBt)).Value.FusableSize - (uint32)4));
+    var evalᴛ1 = libc.Uint32FromInt32(minLocal);
+    var evalᴛ2 = libc.Uint32FromInt32(minLocal);
+    surplus = libc.Int32FromUint32(evalᴛ1 + ((@unsafe.Pointer.To<TCellInfo>((@unsafe.Pointer)pInfo)).Value.FnPayload - evalᴛ2) % ((@unsafe.Pointer.To<TBtShared>((@unsafe.Pointer)(@unsafe.Pointer.To<TMemPage>((@unsafe.Pointer)pPage)).Value.FpBt)).Value.FusableSize - (uint32)4));
     if (surplus <= maxLocal) {
         (@unsafe.Pointer.To<TCellInfo>((@unsafe.Pointer)pInfo)).Value.FnLocal = libc.Uint16FromInt32(surplus);
     } else {
@@ -1124,119 +1070,134 @@ internal static void _btreeParseCellAdjustSizeForOverflow(ref libc.TLS tls, uint
     (@unsafe.Pointer.To<TCellInfo>((@unsafe.Pointer)pInfo)).Value.FnSize = libc.Uint16FromInt32(libc.Int32FromUint16(libc.Uint16FromInt64(((t__predefined_ptrdiff_t)((@unsafe.Pointer.To<TCellInfo>((@unsafe.Pointer)pInfo)).Value.FpPayload + (uintptr)(@unsafe.Pointer.To<TCellInfo>((@unsafe.Pointer)pInfo)).Value.FnLocal)) - (int64)pCell)) + (int32)4);
 }
 
-internal static void _btreeParseCellPtr(ж<libc.TLS> tls, uintptr pPage, uintptr pCell, uintptr pInfo) {
-    GoFrame ᒐ = default;
-    try {
-        var bp = tls.Alloc(16);
-        defer(tls.Free, (nint)16, ref ᒐ);
-        Tu64 nPayload = default;
-        uintptr pEnd = default;
-        uintptr pIter = default;
-        uintptr v1 = default;
-        Tu8 x = default;
-        Tu8 v2 = default;
-        Tu64 _ᴛ1 = default;
-        _ = nPayload;
-        _ = pEnd;
-        _ = pIter;
-        _ = x;
-        _ = v1;
-        _ = v2;
-        pIter = pCell;
-        nPayload = (uint64)(~@unsafe.Pointer.To<Tu8>(__ccgo_ptr(pIter)));
-        if (nPayload >= (uint64)0x80) {
-            pEnd = pIter + 8;
-            nPayload = (Tu64)(nPayload & (uint64)0x7f);
-            for (var cond = true; cond; cond = libc.Int32FromUint8(~@unsafe.Pointer.To<Tu8>(__ccgo_ptr(pIter))) >= (int32)0x80 && pIter < pEnd) {
-                pIter = pIter + 1;
-                v1 = pIter;
-                nPayload = (Tu64)(nPayload << (int)(libc.Int32FromInt32(7)) | libc.Uint64FromInt32(libc.Int32FromUint8(~@unsafe.Pointer.To<Tu8>(__ccgo_ptr(v1))) & libc.Int32FromInt32(0x7f)));
-            }
-            nPayload = (Tu64)(nPayload & (uint64)0xffffffffU);
+internal static void _btreeParseCellPtr(ж<libc.TLS> tls, uintptr pPage, uintptr pCell, uintptr pInfo) { GoFrame ᒐ = default; try {
+    var bp = tls.Alloc(16);
+    defer(tls.Free, (nint)16, ref ᒐ);
+    Tu64 nPayload = default;
+    uintptr pEnd = default, pIter = default, v1 = default;
+    Tu8 x = default, v2 = default;
+    Tu64 _ᴛ1 = default;
+    _ = nPayload;
+    _ = pEnd;
+    _ = pIter;
+    _ = x;
+    _ = v1;
+    _ = v2;
+    pIter = pCell;
+    nPayload = (uint64)(~@unsafe.Pointer.To<Tu8>(__ccgo_ptr(pIter)));
+    if (nPayload >= (uint64)0x80) {
+        pEnd = pIter + 8;
+        nPayload = (Tu64)(nPayload & (uint64)0x7f);
+        for (var cond = true; cond; cond = libc.Int32FromUint8(~@unsafe.Pointer.To<Tu8>(__ccgo_ptr(pIter))) >= (int32)0x80 && pIter < pEnd) {
+            pIter = pIter + 1;
+            v1 = pIter;
+            nPayload = (Tu64)(nPayload << (int)(libc.Int32FromInt32(7)) | libc.Uint64FromInt32(libc.Int32FromUint8(~@unsafe.Pointer.To<Tu8>(__ccgo_ptr(v1))) & libc.Int32FromInt32(0x7f)));
         }
+        nPayload = (Tu64)(nPayload & (uint64)0xffffffffU);
+    }
+    pIter = pIter + 1;
+    (@unsafe.Pointer.To<Tu64>(__ccgo_ptr(bp))).Value = (uint64)(~@unsafe.Pointer.To<Tu8>(__ccgo_ptr(pIter)));
+    if (~@unsafe.Pointer.To<Tu64>(__ccgo_ptr(bp)) >= (uint64)0x80) {
         pIter = pIter + 1;
-        (@unsafe.Pointer.To<Tu64>(__ccgo_ptr(bp))).Value = (uint64)(~@unsafe.Pointer.To<Tu8>(__ccgo_ptr(pIter)));
-        if (~@unsafe.Pointer.To<Tu64>(__ccgo_ptr(bp)) >= (uint64)0x80) {
+        v1 = pIter;
+        v2 = ~@unsafe.Pointer.To<Tu8>(__ccgo_ptr(v1));
+        x = v2;
+        var evalᴛ1 = __ccgo_ptr(bp);
+        var evalᴛ2 = __ccgo_ptr(bp);
+        var evalᴛ3 = libc.Int32FromInt32(7);
+        (@unsafe.Pointer.To<Tu64>(evalᴛ1)).Value = (Tu64)(~@unsafe.Pointer.To<Tu64>(evalᴛ2) << (int)(evalᴛ3) ^ (uint64)v2);
+        if (libc.Int32FromUint8(x) >= (int32)0x80) {
             pIter = pIter + 1;
             v1 = pIter;
             v2 = ~@unsafe.Pointer.To<Tu8>(__ccgo_ptr(v1));
             x = v2;
-            (@unsafe.Pointer.To<Tu64>(__ccgo_ptr(bp))).Value = (Tu64)(~@unsafe.Pointer.To<Tu64>(__ccgo_ptr(bp)) << (int)(libc.Int32FromInt32(7)) ^ (uint64)v2);
+            var evalᴛ4 = __ccgo_ptr(bp);
+            var evalᴛ5 = __ccgo_ptr(bp);
+            var evalᴛ6 = libc.Int32FromInt32(7);
+            (@unsafe.Pointer.To<Tu64>(evalᴛ4)).Value = (Tu64)(~@unsafe.Pointer.To<Tu64>(evalᴛ5) << (int)(evalᴛ6) ^ (uint64)v2);
             if (libc.Int32FromUint8(x) >= (int32)0x80) {
                 pIter = pIter + 1;
                 v1 = pIter;
                 v2 = ~@unsafe.Pointer.To<Tu8>(__ccgo_ptr(v1));
                 x = v2;
-                (@unsafe.Pointer.To<Tu64>(__ccgo_ptr(bp))).Value = (Tu64)(~@unsafe.Pointer.To<Tu64>(__ccgo_ptr(bp)) << (int)(libc.Int32FromInt32(7)) ^ (uint64)v2);
+                var evalᴛ7 = __ccgo_ptr(bp);
+                var evalᴛ8 = __ccgo_ptr(bp);
+                var evalᴛ9 = libc.Int32FromInt32(7);
+                (@unsafe.Pointer.To<Tu64>(evalᴛ7)).Value = (Tu64)((Tu64)(~@unsafe.Pointer.To<Tu64>(evalᴛ8) << (int)(evalᴛ9) ^ (uint64)0x10204000) ^ (uint64)v2);
                 if (libc.Int32FromUint8(x) >= (int32)0x80) {
                     pIter = pIter + 1;
                     v1 = pIter;
                     v2 = ~@unsafe.Pointer.To<Tu8>(__ccgo_ptr(v1));
                     x = v2;
-                    (@unsafe.Pointer.To<Tu64>(__ccgo_ptr(bp))).Value = (Tu64)((Tu64)(~@unsafe.Pointer.To<Tu64>(__ccgo_ptr(bp)) << (int)(libc.Int32FromInt32(7)) ^ (uint64)0x10204000) ^ (uint64)v2);
+                    var evalᴛ10 = __ccgo_ptr(bp);
+                    var evalᴛ11 = __ccgo_ptr(bp);
+                    var evalᴛ12 = libc.Int32FromInt32(7);
+                    (@unsafe.Pointer.To<Tu64>(evalᴛ10)).Value = (Tu64)((Tu64)(~@unsafe.Pointer.To<Tu64>(evalᴛ11) << (int)(evalᴛ12) ^ (uint64)0x4000) ^ (uint64)v2);
                     if (libc.Int32FromUint8(x) >= (int32)0x80) {
                         pIter = pIter + 1;
                         v1 = pIter;
                         v2 = ~@unsafe.Pointer.To<Tu8>(__ccgo_ptr(v1));
                         x = v2;
-                        (@unsafe.Pointer.To<Tu64>(__ccgo_ptr(bp))).Value = (Tu64)((Tu64)(~@unsafe.Pointer.To<Tu64>(__ccgo_ptr(bp)) << (int)(libc.Int32FromInt32(7)) ^ (uint64)0x4000) ^ (uint64)v2);
+                        var evalᴛ13 = __ccgo_ptr(bp);
+                        var evalᴛ14 = __ccgo_ptr(bp);
+                        var evalᴛ15 = libc.Int32FromInt32(7);
+                        (@unsafe.Pointer.To<Tu64>(evalᴛ13)).Value = (Tu64)((Tu64)(~@unsafe.Pointer.To<Tu64>(evalᴛ14) << (int)(evalᴛ15) ^ (uint64)0x4000) ^ (uint64)v2);
                         if (libc.Int32FromUint8(x) >= (int32)0x80) {
                             pIter = pIter + 1;
                             v1 = pIter;
                             v2 = ~@unsafe.Pointer.To<Tu8>(__ccgo_ptr(v1));
                             x = v2;
-                            (@unsafe.Pointer.To<Tu64>(__ccgo_ptr(bp))).Value = (Tu64)((Tu64)(~@unsafe.Pointer.To<Tu64>(__ccgo_ptr(bp)) << (int)(libc.Int32FromInt32(7)) ^ (uint64)0x4000) ^ (uint64)v2);
+                            var evalᴛ16 = __ccgo_ptr(bp);
+                            var evalᴛ17 = __ccgo_ptr(bp);
+                            var evalᴛ18 = libc.Int32FromInt32(7);
+                            (@unsafe.Pointer.To<Tu64>(evalᴛ16)).Value = (Tu64)((Tu64)(~@unsafe.Pointer.To<Tu64>(evalᴛ17) << (int)(evalᴛ18) ^ (uint64)0x4000) ^ (uint64)v2);
                             if (libc.Int32FromUint8(x) >= (int32)0x80) {
                                 pIter = pIter + 1;
                                 v1 = pIter;
                                 v2 = ~@unsafe.Pointer.To<Tu8>(__ccgo_ptr(v1));
                                 x = v2;
-                                (@unsafe.Pointer.To<Tu64>(__ccgo_ptr(bp))).Value = (Tu64)((Tu64)(~@unsafe.Pointer.To<Tu64>(__ccgo_ptr(bp)) << (int)(libc.Int32FromInt32(7)) ^ (uint64)0x4000) ^ (uint64)v2);
+                                var evalᴛ19 = __ccgo_ptr(bp);
+                                var evalᴛ20 = __ccgo_ptr(bp);
+                                var evalᴛ21 = libc.Int32FromInt32(7);
+                                (@unsafe.Pointer.To<Tu64>(evalᴛ19)).Value = (Tu64)((Tu64)(~@unsafe.Pointer.To<Tu64>(evalᴛ20) << (int)(evalᴛ21) ^ (uint64)0x4000) ^ (uint64)v2);
                                 if (libc.Int32FromUint8(x) >= (int32)0x80) {
                                     pIter = pIter + 1;
                                     v1 = pIter;
-                                    v2 = ~@unsafe.Pointer.To<Tu8>(__ccgo_ptr(v1));
-                                    x = v2;
-                                    (@unsafe.Pointer.To<Tu64>(__ccgo_ptr(bp))).Value = (Tu64)((Tu64)(~@unsafe.Pointer.To<Tu64>(__ccgo_ptr(bp)) << (int)(libc.Int32FromInt32(7)) ^ (uint64)0x4000) ^ (uint64)v2);
-                                    if (libc.Int32FromUint8(x) >= (int32)0x80) {
-                                        pIter = pIter + 1;
-                                        v1 = pIter;
-                                        (@unsafe.Pointer.To<Tu64>(__ccgo_ptr(bp))).Value = (Tu64)((Tu64)(~@unsafe.Pointer.To<Tu64>(__ccgo_ptr(bp)) << (int)(libc.Int32FromInt32(8)) ^ (uint64)0x8000) ^ (uint64)(~@unsafe.Pointer.To<Tu8>(__ccgo_ptr(v1))));
-                                    }
+                                    var evalᴛ22 = __ccgo_ptr(bp);
+                                    var evalᴛ23 = __ccgo_ptr(bp);
+                                    var evalᴛ24 = libc.Int32FromInt32(8);
+                                    var evalᴛ25 = __ccgo_ptr(v1);
+                                    (@unsafe.Pointer.To<Tu64>(evalᴛ22)).Value = (Tu64)((Tu64)(~@unsafe.Pointer.To<Tu64>(evalᴛ23) << (int)(evalᴛ24) ^ (uint64)0x8000) ^ (uint64)(~@unsafe.Pointer.To<Tu8>(evalᴛ25)));
                                 }
                             }
                         }
                     }
-                } else {
-                    (@unsafe.Pointer.To<Tu64>(__ccgo_ptr(bp))).Value = (Tu64)(~@unsafe.Pointer.To<Tu64>(__ccgo_ptr(bp)) ^ (uint64)0x204000);
                 }
             } else {
-                (@unsafe.Pointer.To<Tu64>(__ccgo_ptr(bp))).Value = (Tu64)(~@unsafe.Pointer.To<Tu64>(__ccgo_ptr(bp)) ^ (uint64)0x4000);
+                (@unsafe.Pointer.To<Tu64>(__ccgo_ptr(bp))).Value = (Tu64)(~@unsafe.Pointer.To<Tu64>(__ccgo_ptr(bp)) ^ (uint64)0x204000);
             }
-        }
-        pIter = pIter + 1;
-        (@unsafe.Pointer.To<TCellInfo>((@unsafe.Pointer)pInfo)).Value.FnKey = ~@unsafe.Pointer.To<Ti64>(__ccgo_ptr(bp));
-        (@unsafe.Pointer.To<TCellInfo>((@unsafe.Pointer)pInfo)).Value.FnPayload = (uint32)nPayload;
-        (@unsafe.Pointer.To<TCellInfo>((@unsafe.Pointer)pInfo)).Value.FpPayload = pIter;
-        if (nPayload <= (uint64)(@unsafe.Pointer.To<TMemPage>((@unsafe.Pointer)pPage)).Value.FmaxLocal) {
-            (@unsafe.Pointer.To<TCellInfo>((@unsafe.Pointer)pInfo)).Value.FnSize = libc.Uint16FromInt32(libc.Int32FromUint16((uint16)nPayload) + libc.Int32FromUint16(libc.Uint16FromInt64((int64)pIter - (int64)pCell)));
-            if (libc.Int32FromUint16((@unsafe.Pointer.To<TCellInfo>((@unsafe.Pointer)pInfo)).Value.FnSize) < (int32)4) {
-                (@unsafe.Pointer.To<TCellInfo>((@unsafe.Pointer)pInfo)).Value.FnSize = (uint16)4;
-            }
-            (@unsafe.Pointer.To<TCellInfo>((@unsafe.Pointer)pInfo)).Value.FnLocal = (uint16)nPayload;
         } else {
-            _btreeParseCellAdjustSizeForOverflow(ref (tls).DerefOrNull(), pPage, pCell, pInfo);
+            (@unsafe.Pointer.To<Tu64>(__ccgo_ptr(bp))).Value = (Tu64)(~@unsafe.Pointer.To<Tu64>(__ccgo_ptr(bp)) ^ (uint64)0x4000);
         }
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-}
+    pIter = pIter + 1;
+    (@unsafe.Pointer.To<TCellInfo>((@unsafe.Pointer)pInfo)).Value.FnKey = ~@unsafe.Pointer.To<Ti64>(__ccgo_ptr(bp));
+    (@unsafe.Pointer.To<TCellInfo>((@unsafe.Pointer)pInfo)).Value.FnPayload = (uint32)nPayload;
+    (@unsafe.Pointer.To<TCellInfo>((@unsafe.Pointer)pInfo)).Value.FpPayload = pIter;
+    if (nPayload <= (uint64)(@unsafe.Pointer.To<TMemPage>((@unsafe.Pointer)pPage)).Value.FmaxLocal) {
+        (@unsafe.Pointer.To<TCellInfo>((@unsafe.Pointer)pInfo)).Value.FnSize = libc.Uint16FromInt32(libc.Int32FromUint16((uint16)nPayload) + libc.Int32FromUint16(libc.Uint16FromInt64((int64)pIter - (int64)pCell)));
+        if (libc.Int32FromUint16((@unsafe.Pointer.To<TCellInfo>((@unsafe.Pointer)pInfo)).Value.FnSize) < (int32)4) {
+            (@unsafe.Pointer.To<TCellInfo>((@unsafe.Pointer)pInfo)).Value.FnSize = (uint16)4;
+        }
+        (@unsafe.Pointer.To<TCellInfo>((@unsafe.Pointer)pInfo)).Value.FnLocal = (uint16)nPayload;
+    } else {
+        _btreeParseCellAdjustSizeForOverflow(ref (tls).DerefOrNull(), pPage, pCell, pInfo);
+    }
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } }
 
 internal static void _btreeParseCellPtrIndex(ж<libc.TLS> tls, uintptr pPage, uintptr pCell, uintptr pInfo) {
     Tu32 nPayload = default;
-    uintptr pEnd = default;
-    uintptr pIter = default;
-    uintptr v1 = default;
+    uintptr pEnd = default, pIter = default, v1 = default;
     _ = nPayload;
     _ = pEnd;
     _ = pIter;
@@ -1270,9 +1231,7 @@ internal static void _btreeParseCellPtrIndex(ж<libc.TLS> tls, uintptr pPage, ui
 internal static Tu16 /*r*/ _cellSizePtr(ж<libc.TLS> tls, uintptr pPage, uintptr pCell) {
     int32 minLocal = default;
     Tu32 nSize = default;
-    uintptr pEnd = default;
-    uintptr pIter = default;
-    uintptr v1 = default;
+    uintptr pEnd = default, pIter = default, v1 = default;
     _ = minLocal;
     _ = nSize;
     _ = pEnd;
@@ -1306,9 +1265,7 @@ internal static Tu16 /*r*/ _cellSizePtr(ж<libc.TLS> tls, uintptr pPage, uintptr
 internal static Tu16 /*r*/ _cellSizePtrIdxLeaf(ж<libc.TLS> tls, uintptr pPage, uintptr pCell) {
     int32 minLocal = default;
     Tu32 nSize = default;
-    uintptr pEnd = default;
-    uintptr pIter = default;
-    uintptr v1 = default;
+    uintptr pEnd = default, pIter = default, v1 = default;
     _ = minLocal;
     _ = nSize;
     _ = pEnd;
@@ -1343,9 +1300,7 @@ internal static Tu16 /*r*/ _cellSizePtrIdxLeaf(ж<libc.TLS> tls, uintptr pPage, 
 }
 
 internal static Tu16 /*r*/ _cellSizePtrNoPayload(ж<libc.TLS> tls, uintptr pPage, uintptr pCell) {
-    uintptr pEnd = default;
-    uintptr pIter = default;
-    uintptr v1 = default;
+    uintptr pEnd = default, pIter = default, v1 = default;
     _ = pEnd;
     _ = pIter;
     _ = v1;
@@ -1365,23 +1320,8 @@ internal static Tu16 /*r*/ _cellSizePtrNoPayload(ж<libc.TLS> tls, uintptr pPage
 internal static Tu16 /*r*/ _cellSizePtrTableLeaf(ж<libc.TLS> tls, uintptr pPage, uintptr pCell) {
     int32 minLocal = default;
     Tu32 nSize = default;
-    uintptr pEnd = default;
-    uintptr pIter = default;
-    uintptr v1 = default;
-    uintptr v11 = default;
-    uintptr v13 = default;
-    uintptr v2 = default;
-    uintptr v3 = default;
-    uintptr v5 = default;
-    uintptr v7 = default;
-    uintptr v9 = default;
-    bool v10 = default;
-    bool v12 = default;
-    bool v14 = default;
-    bool v16 = default;
-    bool v4 = default;
-    bool v6 = default;
-    bool v8 = default;
+    uintptr pEnd = default, pIter = default, v1 = default, v11 = default, v13 = default, v2 = default, v3 = default, v5 = default, v7 = default, v9 = default;
+    bool v10 = default, v12 = default, v14 = default, v16 = default, v4 = default, v6 = default, v8 = default;
     _ = minLocal;
     _ = nSize;
     _ = pEnd;
@@ -1466,9 +1406,7 @@ internal static void _charFunc(ж<libc.TLS> tls, uintptr context, int32 argc, ui
     uint32 c = default;
     int32 i = default;
     Tsqlite3_int64 x = default;
-    uintptr z = default;
-    uintptr zOut = default;
-    uintptr v1 = default;
+    uintptr z = default, zOut = default, v1 = default;
     _ = c;
     _ = i;
     _ = x;
@@ -1546,34 +1484,23 @@ internal static int32 /*r*/ _checkConstraintExprNode(ж<libc.TLS> tls, uintptr p
         if ((int32)(@unsafe.Pointer.To<TExpr>((@unsafe.Pointer)pExpr)).Value.FiColumn >= 0) {
             if (~@unsafe.Pointer.To<int32>(__ccgo_ptr(~@unsafe.Pointer.To<uintptr>((@unsafe.Pointer)(pWalker + 40)) + (uintptr)(@unsafe.Pointer.To<TExpr>((@unsafe.Pointer)pExpr)).Value.FiColumn * 4)) >= 0) {
                 v1 = pWalker + 36;
-                (@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v1)).Value = (Tu16)((int32)(~@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v1)) | libc.Int32FromInt32(CKCNSTRNT_COLUMN));
+                var evalᴛ1 = libc.Int32FromInt32(CKCNSTRNT_COLUMN);
+                (@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v1)).Value = (Tu16)((int32)(~@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v1)) | evalᴛ1);
             }
         } else {
             v1 = pWalker + 36;
-            (@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v1)).Value = (Tu16)((int32)(~@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v1)) | libc.Int32FromInt32(CKCNSTRNT_ROWID));
+            var evalᴛ2 = libc.Int32FromInt32(CKCNSTRNT_ROWID);
+            (@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v1)).Value = (Tu16)((int32)(~@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v1)) | evalᴛ2);
         }
     }
     return WRC_Continue;
 }
 
 internal static void _codeINTerm(ж<libc.TLS> tls, uintptr pParse, uintptr pTerm, uintptr pLevel, int32 iEq, int32 bRev, int32 iTarget) {
-    uintptr aiMap = default;
-    uintptr db = default;
-    uintptr pIn = default;
-    uintptr pLoop = default;
-    uintptr pX = default;
-    uintptr pXMod = default;
-    uintptr v = default;
-    int32 eType = default;
-    int32 i = default;
-    int32 iCol = default;
-    int32 iMap = default;
-    int32 iOut = default;
+    uintptr aiMap = default, db = default, pIn = default, pLoop = default, pX = default, pXMod = default, v = default;
+    int32 eType = default, i = default, iCol = default, iMap = default, iOut = default;
     ref var iTab = ref heap(new int32(), out var ᏑiTab);
-    int32 nCol = default;
-    int32 nEq = default;
-    int32 v3 = default;
-    int32 v5 = default;
+    int32 nCol = default, nEq = default, v3 = default, v5 = default;
     _ = aiMap;
     _ = db;
     _ = eType;
@@ -1632,7 +1559,10 @@ _2:;
         db = (@unsafe.Pointer.To<TParse>((@unsafe.Pointer)pParse)).Value.Fdb;
         pXMod = _removeUnindexableInClauseTerms(tls, pParse, iEq, pLoop, pX);
         if (nEq > (int32)1) {
-            (@unsafe.Pointer.To<Tu32>(__ccgo_ptr(pLoop + 48))).Value &= libc.Uint32FromInt32(~libc.Int32FromInt32(WHERE_IN_SEEKSCAN));
+            var evalᴛ1 = __ccgo_ptr(pLoop + 48);
+            var evalᴛ2 = libc.Int32FromInt32(WHERE_IN_SEEKSCAN);
+            var evalᴛ3 = libc.Uint32FromInt32(~evalᴛ2);
+            (@unsafe.Pointer.To<Tu32>(evalᴛ1)).Value &= evalᴛ3;
         }
         if (!((@unsafe.Pointer.To<Tsqlite3>((@unsafe.Pointer)db)).Value.FmallocFailed != 0)) {
             nCol = (@unsafe.Pointer.To<TExprList>((@unsafe.Pointer)(@unsafe.Pointer.To<TSelect>((@unsafe.Pointer)(~@unsafe.Pointer.To<uintptr>((@unsafe.Pointer)(pX + 32))))).Value.FpEList)).Value.FnExpr;
@@ -1659,7 +1589,8 @@ _2:;
     }
     i = (@unsafe.Pointer.To<_sqlite3WhereCodeOneLoopStart_type>((@unsafe.Pointer)(pLevel + 80))).Value.FnIn;
     (@unsafe.Pointer.To<_sqlite3WhereCodeOneLoopStart_type>((@unsafe.Pointer)(pLevel + 80))).Value.FnIn += nEq;
-    (@unsafe.Pointer.To<_sqlite3WhereCodeOneLoopStart_type>((@unsafe.Pointer)(pLevel + 80))).Value.FaInLoop = _sqlite3WhereRealloc(tls, (@unsafe.Pointer.To<TWhereClause>((@unsafe.Pointer)(@unsafe.Pointer.To<TWhereTerm>((@unsafe.Pointer)pTerm)).Value.FpWC)).Value.FpWInfo, (@unsafe.Pointer.To<_sqlite3WhereCodeOneLoopStart_type>((@unsafe.Pointer)(pLevel + 80))).Value.FaInLoop, (uint64)((uint64)20 * libc.Uint64FromInt32((@unsafe.Pointer.To<_sqlite3WhereCodeOneLoopStart_type>((@unsafe.Pointer)(pLevel + 80))).Value.FnIn)));
+    var evalᴛ4 = libc.Uint64FromInt32((@unsafe.Pointer.To<_sqlite3WhereCodeOneLoopStart_type>((@unsafe.Pointer)(pLevel + 80))).Value.FnIn);
+    (@unsafe.Pointer.To<_sqlite3WhereCodeOneLoopStart_type>((@unsafe.Pointer)(pLevel + 80))).Value.FaInLoop = _sqlite3WhereRealloc(tls, (@unsafe.Pointer.To<TWhereClause>((@unsafe.Pointer)(@unsafe.Pointer.To<TWhereTerm>((@unsafe.Pointer)pTerm)).Value.FpWC)).Value.FpWInfo, (@unsafe.Pointer.To<_sqlite3WhereCodeOneLoopStart_type>((@unsafe.Pointer)(pLevel + 80))).Value.FaInLoop, (uint64)((uint64)20 * evalᴛ4));
     pIn = (@unsafe.Pointer.To<_sqlite3WhereCodeOneLoopStart_type>((@unsafe.Pointer)(pLevel + 80))).Value.FaInLoop;
     if (pIn != 0) {
         iMap = 0;
@@ -1718,10 +1649,8 @@ _4:;
 }
 
 internal static void _codeTableLocks(ж<libc.TLS> tls, uintptr pParse) {
-    int32 i = default;
-    int32 p1 = default;
-    uintptr p = default;
-    uintptr pVdbe = default;
+    int32 i = default, p1 = default;
+    uintptr p = default, pVdbe = default;
     _ = i;
     _ = p;
     _ = p1;
@@ -1763,8 +1692,7 @@ _1:;
 }
 
 internal static uintptr /*r*/ _columnMem(ж<libc.TLS> tls, uintptr pStmt, int32 i) {
-    uintptr pOut = default;
-    uintptr pVm = default;
+    uintptr pOut = default, pVm = default;
     _ = pOut;
     _ = pVm;
     pVm = pStmt;
@@ -1782,14 +1710,10 @@ internal static uintptr /*r*/ _columnMem(ж<libc.TLS> tls, uintptr pStmt, int32 
 }
 
 internal static void _computeLimitRegisters(ж<libc.TLS> tls, uintptr pParse, uintptr p, int32 iBreak) {
-    int32 iLimit = default;
-    int32 iOffset = default;
+    int32 iLimit = default, iOffset = default;
     ref var n = ref heap(new int32(), out var Ꮡn);
-    int32 v1 = default;
-    int32 v2 = default;
-    uintptr pLimit = default;
-    uintptr v = default;
-    uintptr v3 = default;
+    int32 v1 = default, v2 = default;
+    uintptr pLimit = default, v = default, v3 = default;
     _ = iLimit;
     _ = iOffset;
     _ = n;
@@ -1855,8 +1779,7 @@ internal static int32 /*r*/ _constraintCompatibleWithOuterJoin(ref libc.TLS tls,
 }
 
 internal static uintptr /*r*/ _contextMalloc(ж<libc.TLS> tls, uintptr context, Ti64 nByte) {
-    uintptr db = default;
-    uintptr z = default;
+    uintptr db = default, z = default;
     _ = db;
     _ = z;
     db = Xsqlite3_context_db_handle(tls, context);
@@ -1893,59 +1816,54 @@ _1:;
     return (int32)1;
 }
 
-internal static int32 /*r*/ _dbpageColumn(ж<libc.TLS> tls, uintptr pCursor, uintptr ctx, int32 i) {
-    int32 r = default;
-    GoFrame ᒐ = default;
-    try {
-        var bp = tls.Alloc(16);
-        defer(tls.Free, (nint)16, ref ᒐ);
-        uintptr db = default;
-        uintptr pCsr = default;
-        int32 rc = default;
-        uintptr _ᴛ1 = default;
-        _ = db;
-        _ = pCsr;
-        _ = rc;
-        pCsr = pCursor;
-        rc = SQLITE_OK;
-        switch (i) {
-        case 0: {
-            Xsqlite3_result_int64(tls, ctx, libc.Int64FromUint32((@unsafe.Pointer.To<TDbpageCursor>((@unsafe.Pointer)pCsr)).Value.Fpgno));
-            break;
-        }
-        case var ᴛ when ᴛ == (int32)1: {
-            (@unsafe.Pointer.To<uintptr>(__ccgo_ptr(bp))).Value = (uintptr)0;
-            if ((@unsafe.Pointer.To<TDbpageCursor>((@unsafe.Pointer)pCsr)).Value.Fpgno == libc.Uint32FromInt32(quo(_sqlite3PendingByte, (@unsafe.Pointer.To<TDbpageCursor>((@unsafe.Pointer)pCsr)).Value.FszPage) + libc.Int32FromInt32(1))) {
-                Xsqlite3_result_zeroblob(tls, ctx, (@unsafe.Pointer.To<TDbpageCursor>((@unsafe.Pointer)pCsr)).Value.FszPage);
-            } else {
-                rc = _sqlite3PagerGet(tls, (@unsafe.Pointer.To<TDbpageCursor>((@unsafe.Pointer)pCsr)).Value.FpPager, (@unsafe.Pointer.To<TDbpageCursor>((@unsafe.Pointer)pCsr)).Value.Fpgno, bp, 0);
-                if (rc == SQLITE_OK) {
-                    Xsqlite3_result_blob(tls, ctx, _sqlite3PagerGetData(ref (tls).DerefOrNull(), ~@unsafe.Pointer.To<uintptr>(__ccgo_ptr(bp))), (@unsafe.Pointer.To<TDbpageCursor>((@unsafe.Pointer)pCsr)).Value.FszPage, (uintptr)(-libc.Int32FromInt32(1)));
-                }
-                _sqlite3PagerUnref(tls, ~@unsafe.Pointer.To<uintptr>(__ccgo_ptr(bp)));
-            }
-            break;
-        }
-        default: {
-            db = Xsqlite3_context_db_handle(tls, ctx);
-            Xsqlite3_result_text(tls, ctx, (@unsafe.Pointer.To<TDb>(__ccgo_ptr((@unsafe.Pointer.To<Tsqlite3>((@unsafe.Pointer)db)).Value.FaDb + (uintptr)(@unsafe.Pointer.To<TDbpageCursor>((@unsafe.Pointer)pCsr)).Value.FiDb * 32))).Value.FzDbSName, -(int32)1, libc.UintptrFromInt32(0));
-            break;
-            break;
-        }}
-
-        r = rc;
+internal static int32 /*r*/ _dbpageColumn(ж<libc.TLS> tls, uintptr pCursor, uintptr ctx, int32 i) { int32 r = default; GoFrame ᒐ = default; try {
+    var bp = tls.Alloc(16);
+    defer(tls.Free, (nint)16, ref ᒐ);
+    uintptr db = default, pCsr = default;
+    int32 rc = default;
+    uintptr _ᴛ1 = default;
+    _ = db;
+    _ = pCsr;
+    _ = rc;
+    pCsr = pCursor;
+    rc = SQLITE_OK;
+    switch (i) {
+    case 0: {
+        Xsqlite3_result_int64(tls, ctx, libc.Int64FromUint32((@unsafe.Pointer.To<TDbpageCursor>((@unsafe.Pointer)pCsr)).Value.Fpgno));
+        break;
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-    return r;
-}
+    case var ᴛ when ᴛ == (int32)1: {
+        (@unsafe.Pointer.To<uintptr>(__ccgo_ptr(bp))).Value = (uintptr)0;
+        var evalᴛ1 = libc.Int32FromInt32(1);
+        var evalᴛ2 = libc.Uint32FromInt32(quo(_sqlite3PendingByte, (@unsafe.Pointer.To<TDbpageCursor>((@unsafe.Pointer)pCsr)).Value.FszPage) + evalᴛ1);
+        if ((@unsafe.Pointer.To<TDbpageCursor>((@unsafe.Pointer)pCsr)).Value.Fpgno == evalᴛ2) {
+            Xsqlite3_result_zeroblob(tls, ctx, (@unsafe.Pointer.To<TDbpageCursor>((@unsafe.Pointer)pCsr)).Value.FszPage);
+        } else {
+            rc = _sqlite3PagerGet(tls, (@unsafe.Pointer.To<TDbpageCursor>((@unsafe.Pointer)pCsr)).Value.FpPager, (@unsafe.Pointer.To<TDbpageCursor>((@unsafe.Pointer)pCsr)).Value.Fpgno, bp, 0);
+            if (rc == SQLITE_OK) {
+                var evalᴛ3 = __ccgo_ptr(bp);
+                var evalᴛ4 = _sqlite3PagerGetData(ref (tls).DerefOrNull(), ~@unsafe.Pointer.To<uintptr>(evalᴛ3));
+                var evalᴛ5 = libc.Int32FromInt32(1);
+                Xsqlite3_result_blob(tls, ctx, evalᴛ4, (@unsafe.Pointer.To<TDbpageCursor>((@unsafe.Pointer)pCsr)).Value.FszPage, (uintptr)(-evalᴛ5));
+            }
+            _sqlite3PagerUnref(tls, ~@unsafe.Pointer.To<uintptr>(__ccgo_ptr(bp)));
+        }
+        break;
+    }
+    default: {
+        db = Xsqlite3_context_db_handle(tls, ctx);
+        var evalᴛ6 = __ccgo_ptr((@unsafe.Pointer.To<Tsqlite3>((@unsafe.Pointer)db)).Value.FaDb + (uintptr)(@unsafe.Pointer.To<TDbpageCursor>((@unsafe.Pointer)pCsr)).Value.FiDb * 32);
+        var evalᴛ7 = libc.UintptrFromInt32(0);
+        Xsqlite3_result_text(tls, ctx, (@unsafe.Pointer.To<TDb>(evalᴛ6)).Value.FzDbSName, -(int32)1, evalᴛ7);
+        break;
+        break;
+    }}
+
+    r = rc;
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } return r; }
 
 internal static int32 /*r*/ _dbpageFilter(ж<libc.TLS> tls, uintptr pCursor, int32 idxNum, uintptr idxStr, int32 argc, uintptr argv) {
-    uintptr db = default;
-    uintptr pBt = default;
-    uintptr pCsr = default;
-    uintptr pTab = default;
-    uintptr zSchema = default;
+    uintptr db = default, pBt = default, pCsr = default, pTab = default, zSchema = default;
     Ti64 iPg = default;
     int32 rc = default;
     _ = db;
@@ -1997,9 +1915,7 @@ internal static int32 /*r*/ _dbpageFilter(ж<libc.TLS> tls, uintptr pCursor, int
 }
 
 internal static void _deleteTable(ж<libc.TLS> tls, @unsafe.Pointer db, uintptr pTable) {
-    uintptr pIndex = default;
-    uintptr pNext = default;
-    uintptr zName = default;
+    uintptr pIndex = default, pNext = default, zName = default;
     _ = pIndex;
     _ = pNext;
     _ = zName;
@@ -2043,10 +1959,12 @@ internal static void _disableTerm(ref libc.TLS tls, uintptr pLevel, uintptr pTer
     while ((libc.Int32FromUint16((@unsafe.Pointer.To<TWhereTerm>((@unsafe.Pointer)pTerm)).Value.FwtFlags) & (int32)TERM_CODED) == 0 && ((@unsafe.Pointer.To<TWhereLevel>((@unsafe.Pointer)pLevel)).Value.FiLeftJoin == 0 || (Tu32)((@unsafe.Pointer.To<TExpr>((@unsafe.Pointer)(@unsafe.Pointer.To<TWhereTerm>((@unsafe.Pointer)pTerm)).Value.FpExpr)).Value.Fflags & libc.Uint32FromInt32(libc.Int32FromInt32(EP_OuterON))) != (uint32)0) && (TBitmask)((@unsafe.Pointer.To<TWhereLevel>((@unsafe.Pointer)pLevel)).Value.FnotReady & (@unsafe.Pointer.To<TWhereTerm>((@unsafe.Pointer)pTerm)).Value.FprereqAll) == (uint64)0) {
         if (nLoop != 0 && (libc.Int32FromUint16((@unsafe.Pointer.To<TWhereTerm>((@unsafe.Pointer)pTerm)).Value.FwtFlags) & (int32)TERM_LIKE) != 0) {
             v1 = pTerm + 18;
-            (@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v1)).Value = (Tu16)((int32)(~@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v1)) | libc.Int32FromInt32(TERM_LIKECOND));
+            var evalᴛ1 = libc.Int32FromInt32(TERM_LIKECOND);
+            (@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v1)).Value = (Tu16)((int32)(~@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v1)) | evalᴛ1);
         } else {
             v1 = pTerm + 18;
-            (@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v1)).Value = (Tu16)((int32)(~@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v1)) | libc.Int32FromInt32(TERM_CODED));
+            var evalᴛ2 = libc.Int32FromInt32(TERM_CODED);
+            (@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v1)).Value = (Tu16)((int32)(~@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v1)) | evalᴛ2);
         }
         if ((@unsafe.Pointer.To<TWhereTerm>((@unsafe.Pointer)pTerm)).Value.FiParent < 0) {
             break;
@@ -2062,10 +1980,7 @@ internal static void _disableTerm(ref libc.TLS tls, uintptr pLevel, uintptr pTer
 
 internal static void _disconnectAllVtab(ж<libc.TLS> tls, uintptr db) {
     int32 i = default;
-    uintptr p = default;
-    uintptr pMod = default;
-    uintptr pSchema = default;
-    uintptr pTab = default;
+    uintptr p = default, pMod = default, pSchema = default, pTab = default;
     _ = i;
     _ = p;
     _ = pMod;
@@ -2141,8 +2056,7 @@ internal static int32 /*r*/ _dupedExprStructSize(ref libc.TLS tls, uintptr p, in
 
 internal static void _estimateIndexWidth(ref libc.TLS tls, uintptr pIdx) {
     uintptr aCol = default;
-    int32 i = default;
-    int32 v2 = default;
+    int32 i = default, v2 = default;
     uint32 wIndex = default;
     Ti16 x = default;
     _ = aCol;
@@ -2172,9 +2086,7 @@ _1:;
 }
 
 internal static int32 /*r*/ _exprCodeVector(ж<libc.TLS> tls, uintptr pParse, uintptr p, @unsafe.Pointer piFreeable) {
-    int32 i = default;
-    int32 iResult = default;
-    int32 nResult = default;
+    int32 i = default, iResult = default, nResult = default;
     _ = i;
     _ = iResult;
     _ = nResult;
@@ -2208,7 +2120,9 @@ internal static int32 /*r*/ _exprColumnFlagUnion(ж<libc.TLS> tls, uintptr pWalk
     _ = v1;
     if (libc.Int32FromUint8((@unsafe.Pointer.To<TExpr>((@unsafe.Pointer)pExpr)).Value.Fop) == (int32)TK_COLUMN && (int32)(@unsafe.Pointer.To<TExpr>((@unsafe.Pointer)pExpr)).Value.FiColumn >= 0) {
         v1 = pWalker + 36;
-        (@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v1)).Value = (Tu16)((int32)(~@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v1)) | libc.Int32FromUint16((@unsafe.Pointer.To<TColumn>(__ccgo_ptr((@unsafe.Pointer.To<TTable>((@unsafe.Pointer)(~@unsafe.Pointer.To<uintptr>((@unsafe.Pointer)(pWalker + 40))))).Value.FaCol + (uintptr)(@unsafe.Pointer.To<TExpr>((@unsafe.Pointer)pExpr)).Value.FiColumn * 16))).Value.FcolFlags));
+        var evalᴛ1 = __ccgo_ptr((@unsafe.Pointer.To<TTable>((@unsafe.Pointer)(~@unsafe.Pointer.To<uintptr>((@unsafe.Pointer)(pWalker + 40))))).Value.FaCol + (uintptr)(@unsafe.Pointer.To<TExpr>((@unsafe.Pointer)pExpr)).Value.FiColumn * 16);
+        var evalᴛ2 = libc.Int32FromUint16((@unsafe.Pointer.To<TColumn>(evalᴛ1)).Value.FcolFlags);
+        (@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v1)).Value = (Tu16)((int32)(~@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v1)) | evalᴛ2);
     }
     return WRC_Continue;
 }
@@ -2328,24 +2242,17 @@ internal static int32 /*r*/ _exprImpliesNotNull(ж<libc.TLS> tls, uintptr pParse
     return 0;
 }
 
-internal static int32 /*r*/ _exprIsConst(ж<libc.TLS> tls, uintptr pParse, uintptr p, int32 initFlag) {
-    int32 r = default;
-    GoFrame ᒐ = default;
-    try {
-        var bp = tls.Alloc(48);
-        defer(tls.Free, (nint)48, ref ᒐ);
-        TWalker _ᴛ1 = new();
-        (@unsafe.Pointer.To<TWalker>(__ccgo_ptr(bp))).Value.FeCode = libc.Uint16FromInt32(initFlag);
-        (@unsafe.Pointer.To<TWalker>(__ccgo_ptr(bp))).Value.FpParse = pParse;
-        (@unsafe.Pointer.To<TWalker>(__ccgo_ptr(bp))).Value.FxExprCallback = __ccgo_fp(_exprNodeIsConstant);
-        (@unsafe.Pointer.To<TWalker>(__ccgo_ptr(bp))).Value.FxSelectCallback = __ccgo_fp(_sqlite3SelectWalkFail);
-        _sqlite3WalkExpr(tls, bp, p);
-        r = libc.Int32FromUint16((@unsafe.Pointer.To<TWalker>(__ccgo_ptr(bp))).Value.FeCode);
-    }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-    return r;
-}
+internal static int32 /*r*/ _exprIsConst(ж<libc.TLS> tls, uintptr pParse, uintptr p, int32 initFlag) { int32 r = default; GoFrame ᒐ = default; try {
+    var bp = tls.Alloc(48);
+    defer(tls.Free, (nint)48, ref ᒐ);
+    TWalker _ᴛ1 = new();
+    (@unsafe.Pointer.To<TWalker>(__ccgo_ptr(bp))).Value.FeCode = libc.Uint16FromInt32(initFlag);
+    (@unsafe.Pointer.To<TWalker>(__ccgo_ptr(bp))).Value.FpParse = pParse;
+    (@unsafe.Pointer.To<TWalker>(__ccgo_ptr(bp))).Value.FxExprCallback = __ccgo_fp(_exprNodeIsConstant);
+    (@unsafe.Pointer.To<TWalker>(__ccgo_ptr(bp))).Value.FxSelectCallback = __ccgo_fp(_sqlite3SelectWalkFail);
+    _sqlite3WalkExpr(tls, bp, p);
+    r = libc.Int32FromUint16((@unsafe.Pointer.To<TWalker>(__ccgo_ptr(bp))).Value.FeCode);
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } return r; }
 
 internal static int32 /*r*/ _exprIsCoveredByIndex(ж<libc.TLS> tls, uintptr pExpr, uintptr pIdx, int32 iTabCur) {
     int32 i = default;
@@ -2366,13 +2273,10 @@ _1:;
 }
 
 internal static uintptr /*r*/ _exprListAppendList(ж<libc.TLS> tls, uintptr pParse, uintptr pList, uintptr pAppend, int32 bIntToNull) {
-    uintptr db = default;
-    uintptr pDup = default;
-    uintptr pSub = default;
+    uintptr db = default, pDup = default, pSub = default;
     int32 i = default;
     ref var iDummy = ref heap(new int32(), out var ᏑiDummy);
-    int32 nInit = default;
-    int32 v1 = default;
+    int32 nInit = default, v1 = default;
     _ = db;
     _ = i;
     _ = iDummy;
@@ -2402,7 +2306,12 @@ internal static uintptr /*r*/ _exprListAppendList(ж<libc.TLS> tls, uintptr pPar
                 pSub = _sqlite3ExprSkipCollateAndLikely(ref (tls).DerefOrNull(), pDup);
                 if (_sqlite3ExprIsInteger(tls, pSub, @unsafe.Pointer.FromPinnedBox(ᏑiDummy), (uintptr)0, 0) != 0) {
                     (@unsafe.Pointer.To<TExpr>((@unsafe.Pointer)pSub)).Value.Fop = (uint8)TK_NULL;
-                    (@unsafe.Pointer.To<Tu32>(__ccgo_ptr(pSub + 4))).Value &= libc.Uint32FromInt32(~(libc.Int32FromInt32(EP_IntValue) | libc.Int32FromInt32(EP_IsTrue) | libc.Int32FromInt32(EP_IsFalse)));
+                    var evalᴛ1 = __ccgo_ptr(pSub + 4);
+                    var evalᴛ2 = libc.Int32FromInt32(EP_IntValue);
+                    var evalᴛ3 = libc.Int32FromInt32(EP_IsTrue);
+                    var evalᴛ4 = libc.Int32FromInt32(EP_IsFalse);
+                    var evalᴛ5 = libc.Uint32FromInt32(~(evalᴛ2 | evalᴛ3 | evalᴛ4));
+                    (@unsafe.Pointer.To<Tu32>(evalᴛ1)).Value &= evalᴛ5;
                     (@unsafe.Pointer.To<uintptr>((@unsafe.Pointer)(pSub + 8))).Value = (uintptr)0;
                 }
             }
@@ -2456,9 +2365,7 @@ _1:;
 }
 
 internal static int32 /*r*/ _exprMightBeIndexed2(ж<libc.TLS> tls, uintptr pFrom, @unsafe.Pointer aiCurCol, uintptr pExpr, int32 j) {
-    int32 i = default;
-    int32 iCur = default;
-    int32 v1 = default;
+    int32 i = default, iCur = default, v1 = default;
     uintptr pIdx = default;
     _ = i;
     _ = iCur;
@@ -2507,10 +2414,8 @@ _2:;
 }
 
 internal static int32 /*r*/ _exprNodeCanReturnSubtype(ж<libc.TLS> tls, uintptr pWalker, uintptr pExpr) {
-    uintptr db = default;
-    uintptr pDef = default;
-    int32 n = default;
-    int32 v1 = default;
+    uintptr db = default, pDef = default;
+    int32 n = default, v1 = default;
     _ = db;
     _ = n;
     _ = pDef;
@@ -2546,17 +2451,24 @@ internal static int32 /*r*/ _exprNodeIsConstant(ж<libc.TLS> tls, uintptr pWalke
     var exprᴛ1 = libc.Int32FromUint8((@unsafe.Pointer.To<TExpr>((@unsafe.Pointer)pExpr)).Value.Fop);
     var matchᴛ1 = false;
     if (exprᴛ1 == (int32)TK_FUNCTION) { matchᴛ1 = true;
-        if ((Tu32)((@unsafe.Pointer.To<TExpr>((@unsafe.Pointer)pExpr)).Value.Fflags & libc.Uint32FromInt32(libc.Int32FromInt32(EP_WinFunc))) != (uint32)0) {
+        var evalᴛ1 = libc.Int32FromInt32(EP_WinFunc);
+        var evalᴛ2 = libc.Uint32FromInt32(evalᴛ1);
+        if ((Tu32)((@unsafe.Pointer.To<TExpr>((@unsafe.Pointer)pExpr)).Value.Fflags & evalᴛ2) != (uint32)0) {
             (@unsafe.Pointer.To<TWalker>((@unsafe.Pointer)pWalker)).Value.FeCode = (uint16)0;
             return (int32)WRC_Abort;
         } else {
             if (libc.Int32FromUint16((@unsafe.Pointer.To<TWalker>((@unsafe.Pointer)pWalker)).Value.FeCode) >= (int32)4 && libc.Int32FromUint16((@unsafe.Pointer.To<TWalker>((@unsafe.Pointer)pWalker)).Value.FeCode) <= (int32)5) {
                 if (libc.Int32FromUint16((@unsafe.Pointer.To<TWalker>((@unsafe.Pointer)pWalker)).Value.FeCode) == (int32)5) {
-                    (@unsafe.Pointer.To<Tu32>(__ccgo_ptr(pExpr + 4))).Value |= libc.Uint32FromInt32(libc.Int32FromInt32(EP_FromDDL));
+                    var evalᴛ3 = __ccgo_ptr(pExpr + 4);
+                    var evalᴛ4 = libc.Int32FromInt32(EP_FromDDL);
+                    var evalᴛ5 = libc.Uint32FromInt32(evalᴛ4);
+                    (@unsafe.Pointer.To<Tu32>(evalᴛ3)).Value |= evalᴛ5;
                 }
                 return WRC_Continue;
             } else {
-                if ((Tu32)((@unsafe.Pointer.To<TExpr>((@unsafe.Pointer)pExpr)).Value.Fflags & libc.Uint32FromInt32(libc.Int32FromInt32(EP_ConstFunc))) != (uint32)0) {
+                var evalᴛ6 = libc.Int32FromInt32(EP_ConstFunc);
+                var evalᴛ7 = libc.Uint32FromInt32(evalᴛ6);
+                if ((Tu32)((@unsafe.Pointer.To<TExpr>((@unsafe.Pointer)pExpr)).Value.Fflags & evalᴛ7) != (uint32)0) {
                     return WRC_Continue;
                 } else {
                     if ((@unsafe.Pointer.To<TWalker>((@unsafe.Pointer)pWalker)).Value.FpParse != 0) {
@@ -2634,10 +2546,7 @@ internal static int32 /*r*/ _exprNodeIsConstant(ж<libc.TLS> tls, uintptr pWalke
 }
 
 internal static int32 /*r*/ _exprNodeIsConstantFunction(ж<libc.TLS> tls, uintptr pWalker, uintptr pExpr) {
-    uintptr db = default;
-    uintptr pDef = default;
-    uintptr pList = default;
-    uintptr v1 = default;
+    uintptr db = default, pDef = default, pList = default, v1 = default;
     int32 n = default;
     bool v2 = default;
     _ = db;
@@ -2646,7 +2555,9 @@ internal static int32 /*r*/ _exprNodeIsConstantFunction(ж<libc.TLS> tls, uintpt
     _ = pList;
     _ = v1;
     _ = v2;
-    v2 = (Tu32)((@unsafe.Pointer.To<TExpr>((@unsafe.Pointer)pExpr)).Value.Fflags & libc.Uint32FromInt32(libc.Int32FromInt32(EP_TokenOnly))) != (uint32)0; if (!v2) {
+    var evalᴛ1 = libc.Int32FromInt32(EP_TokenOnly);
+    var evalᴛ2 = libc.Uint32FromInt32(evalᴛ1);
+    v2 = (Tu32)((@unsafe.Pointer.To<TExpr>((@unsafe.Pointer)pExpr)).Value.Fflags & evalᴛ2) != (uint32)0; if (!v2) {
         v1 = ~@unsafe.Pointer.To<uintptr>((@unsafe.Pointer)(pExpr + 32));
         pList = v1;
     }
@@ -2669,14 +2580,9 @@ internal static int32 /*r*/ _exprNodeIsConstantFunction(ж<libc.TLS> tls, uintpt
 }
 
 internal static int32 /*r*/ _exprNodePatternLengthEst(ж<libc.TLS> tls, uintptr pWalker, uintptr pExpr) {
-    Tu8 c = default;
-    Tu8 c1 = default;
-    Tu8 c2 = default;
-    Tu8 c3 = default;
-    Tu8 v1 = default;
+    Tu8 c = default, c1 = default, c2 = default, c3 = default, v1 = default;
     int32 sz = default;
-    uintptr z = default;
-    uintptr v2 = default;
+    uintptr z = default, v2 = default;
     _ = c;
     _ = c1;
     _ = c2;
@@ -2726,12 +2632,8 @@ internal static int32 /*r*/ _exprNodePatternLengthEst(ж<libc.TLS> tls, uintptr 
 }
 
 internal static int32 /*r*/ _exprRefToSrcList(ж<libc.TLS> tls, uintptr pWalker, uintptr pExpr) {
-    int32 i = default;
-    int32 nSrc = default;
-    int32 v1 = default;
-    uintptr p = default;
-    uintptr pSrc = default;
-    uintptr v3 = default;
+    int32 i = default, nSrc = default, v1 = default;
+    uintptr p = default, pSrc = default, v3 = default;
     _ = i;
     _ = nSrc;
     _ = p;
@@ -2754,7 +2656,8 @@ internal static int32 /*r*/ _exprRefToSrcList(ж<libc.TLS> tls, uintptr pWalker,
             }
             if ((@unsafe.Pointer.To<TExpr>((@unsafe.Pointer)pExpr)).Value.FiTable == (@unsafe.Pointer.To<TSrcItem>((@unsafe.Pointer)(pSrc + 8 + (uintptr)i * 80))).Value.FiCursor) {
                 v3 = pWalker + 36;
-                (@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v3)).Value = (Tu16)((int32)(~@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v3)) | libc.Int32FromInt32(1));
+                var evalᴛ1 = libc.Int32FromInt32(1);
+                (@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v3)).Value = (Tu16)((int32)(~@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v3)) | evalᴛ1);
                 return WRC_Continue;
             }
             goto _2;
@@ -2772,7 +2675,8 @@ _4:;
         }
         if ((int64)i >= (@unsafe.Pointer.To<TRefSrcList>((@unsafe.Pointer)p)).Value.FnExclude) {
             v3 = pWalker + 36;
-            (@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v3)).Value = (Tu16)((int32)(~@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v3)) | libc.Int32FromInt32(2));
+            var evalᴛ2 = libc.Int32FromInt32(2);
+            (@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v3)).Value = (Tu16)((int32)(~@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v3)) | evalᴛ2);
         }
     }
     return WRC_Continue;
@@ -2797,17 +2701,27 @@ internal static void _exprSetHeight(ref libc.TLS tls, uintptr p) {
     } else {
         if (~@unsafe.Pointer.To<uintptr>((@unsafe.Pointer)(p + 32)) != 0) {
             _heightOfExprList(ref tls, ~@unsafe.Pointer.To<uintptr>((@unsafe.Pointer)(p + 32)), @unsafe.Pointer.FromPinnedBox(ᏑnHeight));
-            (@unsafe.Pointer.To<Tu32>(__ccgo_ptr(p + 4))).Value |= (libc.Uint32FromInt32(libc.Int32FromInt32(EP_Collate) | libc.Int32FromInt32(EP_Subquery) | libc.Int32FromInt32(EP_HasFunc)) & _sqlite3ExprListFlags(ref tls, ~@unsafe.Pointer.To<uintptr>((@unsafe.Pointer)(p + 32))));
+            var evalᴛ1 = __ccgo_ptr(p + 4);
+            var evalᴛ2 = libc.Int32FromInt32(EP_Collate);
+            var evalᴛ3 = libc.Int32FromInt32(EP_Subquery);
+            var evalᴛ4 = libc.Int32FromInt32(EP_HasFunc);
+            var evalᴛ5 = libc.Uint32FromInt32(evalᴛ2 | evalᴛ3 | evalᴛ4);
+            var evalᴛ6 = _sqlite3ExprListFlags(ref tls, ~@unsafe.Pointer.To<uintptr>((@unsafe.Pointer)(p + 32)));
+            (@unsafe.Pointer.To<Tu32>(evalᴛ1)).Value |= (evalᴛ5 & evalᴛ6);
         }
     }
     (@unsafe.Pointer.To<TExpr>((@unsafe.Pointer)p)).Value.FnHeight = nHeight + (int32)1;
 }
 
 internal static int32 /*r*/ _exprStructSize(ref libc.TLS tls, uintptr p) {
-    if ((Tu32)((@unsafe.Pointer.To<TExpr>((@unsafe.Pointer)p)).Value.Fflags & libc.Uint32FromInt32(libc.Int32FromInt32(EP_TokenOnly))) != (uint32)0) {
+    var evalᴛ1 = libc.Int32FromInt32(EP_TokenOnly);
+    var evalᴛ2 = libc.Uint32FromInt32(evalᴛ1);
+    if ((Tu32)((@unsafe.Pointer.To<TExpr>((@unsafe.Pointer)p)).Value.Fflags & evalᴛ2) != (uint32)0) {
         return libc.Int32FromUint64((uint64)(libc.UintptrFromInt32(0) + 16));
     }
-    if ((Tu32)((@unsafe.Pointer.To<TExpr>((@unsafe.Pointer)p)).Value.Fflags & libc.Uint32FromInt32(libc.Int32FromInt32(EP_Reduced))) != (uint32)0) {
+    var evalᴛ3 = libc.Int32FromInt32(EP_Reduced);
+    var evalᴛ4 = libc.Uint32FromInt32(evalᴛ3);
+    if ((Tu32)((@unsafe.Pointer.To<TExpr>((@unsafe.Pointer)p)).Value.Fflags & evalᴛ4) != (uint32)0) {
         return libc.Int32FromUint64((uint64)(libc.UintptrFromInt32(0) + 44));
     }
     return (int32)72;
@@ -2821,14 +2735,16 @@ internal static void _extendFJMatch(ж<libc.TLS> tls, uintptr pParse, @unsafe.Po
         (@unsafe.Pointer.To<TExpr>((@unsafe.Pointer)pNew)).Value.FiTable = (@unsafe.Pointer.To<TSrcItem>((@unsafe.Pointer)pMatch)).Value.FiCursor;
         (@unsafe.Pointer.To<TExpr>((@unsafe.Pointer)pNew)).Value.FiColumn = iColumn;
         (@unsafe.Pointer.To<uintptr>((@unsafe.Pointer)(pNew + 64))).Value = (@unsafe.Pointer.To<TSrcItem>((@unsafe.Pointer)pMatch)).Value.FpSTab;
-        (@unsafe.Pointer.To<Tu32>(__ccgo_ptr(pNew + 4))).Value |= libc.Uint32FromInt32(libc.Int32FromInt32(EP_CanBeNull));
+        var evalᴛ1 = __ccgo_ptr(pNew + 4);
+        var evalᴛ2 = libc.Int32FromInt32(EP_CanBeNull);
+        var evalᴛ3 = libc.Uint32FromInt32(evalᴛ2);
+        (@unsafe.Pointer.To<Tu32>(evalᴛ1)).Value |= evalᴛ3;
         (@unsafe.Pointer.To<uintptr>(ppList)).Value = _sqlite3ExprListAppend(tls, pParse, ~@unsafe.Pointer.To<uintptr>(ppList), pNew);
     }
 }
 
 internal static uintptr /*r*/ _fetchPayload(ref libc.TLS tls, uintptr pCur, @unsafe.Pointer pAmt) {
-    int32 amt = default;
-    int32 v1 = default;
+    int32 amt = default, v1 = default;
     _ = amt;
     _ = v1;
     amt = libc.Int32FromUint16((@unsafe.Pointer.To<TBtCursor>((@unsafe.Pointer)pCur)).Value.Finfo.FnLocal);
@@ -2846,14 +2762,9 @@ internal static uintptr /*r*/ _fetchPayload(ref libc.TLS tls, uintptr pCur, @uns
 
 internal static void _filterPullDown(ж<libc.TLS> tls, uintptr pParse, uintptr pWInfo, int32 iLevel, int32 addrNxt, TBitmask notReady) {
     Tu16 nEq = default;
-    uintptr pLevel = default;
-    uintptr pLoop = default;
-    uintptr pTerm = default;
+    uintptr pLevel = default, pLoop = default, pTerm = default;
     ref var zStartAff = ref heap(new uintptr(), out var ᏑzStartAff);
-    int32 r1 = default;
-    int32 regRowid = default;
-    int32 saved_addrBrk = default;
-    int32 v1 = default;
+    int32 r1 = default, regRowid = default, saved_addrBrk = default, v1 = default;
     _ = nEq;
     _ = pLevel;
     _ = pLoop;
@@ -2893,7 +2804,8 @@ internal static void _filterPullDown(ж<libc.TLS> tls, uintptr pParse, uintptr p
             r1 = _codeAllEqualityTerms(tls, pParse, pLevel, 0, 0, @unsafe.Pointer.FromBox(ᏑzStartAff));
             _codeApplyAffinity(tls, pParse, r1, libc.Int32FromUint16(nEq), zStartAff);
             _sqlite3DbFree__ccgo_gp(tls, (@unsafe.Pointer)(@unsafe.Pointer.To<TParse>((@unsafe.Pointer)pParse)).Value.Fdb, zStartAff);
-            _sqlite3VdbeAddOp4Int(tls, (@unsafe.Pointer.To<TParse>((@unsafe.Pointer)pParse)).Value.FpVdbe, (int32)OP_Filter, (@unsafe.Pointer.To<TWhereLevel>((@unsafe.Pointer)pLevel)).Value.FregFilter, addrNxt, r1, libc.Int32FromUint16(nEq));
+            var evalᴛ1 = libc.Int32FromUint16(nEq);
+            _sqlite3VdbeAddOp4Int(tls, (@unsafe.Pointer.To<TParse>((@unsafe.Pointer)pParse)).Value.FpVdbe, (int32)OP_Filter, (@unsafe.Pointer.To<TWhereLevel>((@unsafe.Pointer)pLevel)).Value.FregFilter, addrNxt, r1, evalᴛ1);
         }
         (@unsafe.Pointer.To<TWhereLevel>((@unsafe.Pointer)pLevel)).Value.FregFilter = 0;
         (@unsafe.Pointer.To<TWhereLevel>((@unsafe.Pointer)pLevel)).Value.FaddrBrk = saved_addrBrk;
@@ -2901,18 +2813,8 @@ internal static void _filterPullDown(ж<libc.TLS> tls, uintptr pParse, uintptr p
 }
 
 internal static void _finalizeAggFunctions(ж<libc.TLS> tls, uintptr pParse, uintptr pAggInfo) {
-    int32 i = default;
-    int32 iBaseCol = default;
-    int32 iTop = default;
-    int32 j = default;
-    int32 nArg = default;
-    int32 nKey = default;
-    int32 regAgg = default;
-    int32 regSubtype = default;
-    int32 v4 = default;
-    uintptr pF = default;
-    uintptr pList = default;
-    uintptr v = default;
+    int32 i = default, iBaseCol = default, iTop = default, j = default, nArg = default, nKey = default, regAgg = default, regSubtype = default, v4 = default;
+    uintptr pF = default, pList = default, v = default;
     _ = i;
     _ = iBaseCol;
     _ = iTop;
@@ -2996,10 +2898,7 @@ _1:;
 }
 
 internal static int32 /*r*/ _findCompatibleInRhsSubrtn(ж<libc.TLS> tls, uintptr pParse, uintptr pExpr, uintptr pNewSig) {
-    uintptr pEnd = default;
-    uintptr pOp = default;
-    uintptr pSig = default;
-    uintptr v = default;
+    uintptr pEnd = default, pOp = default, pSig = default, v = default;
     _ = pEnd;
     _ = pOp;
     _ = pSig;
@@ -3033,7 +2932,10 @@ internal static int32 /*r*/ _findCompatibleInRhsSubrtn(ж<libc.TLS> tls, uintptr
         (@unsafe.Pointer.To<_sqlite3CodeRhsOfIN_type>((@unsafe.Pointer)(pExpr + 64))).Value.FiAddr = (@unsafe.Pointer.To<TSubrtnSig>((@unsafe.Pointer)pSig)).Value.FiAddr;
         (@unsafe.Pointer.To<_sqlite3CodeRhsOfIN_type>((@unsafe.Pointer)(pExpr + 64))).Value.FregReturn = (@unsafe.Pointer.To<TSubrtnSig>((@unsafe.Pointer)pSig)).Value.FregReturn;
         (@unsafe.Pointer.To<TExpr>((@unsafe.Pointer)pExpr)).Value.FiTable = (@unsafe.Pointer.To<TSubrtnSig>((@unsafe.Pointer)pSig)).Value.FiTable;
-        (@unsafe.Pointer.To<Tu32>(__ccgo_ptr(pExpr + 4))).Value |= libc.Uint32FromInt32(libc.Int32FromInt32(EP_Subrtn));
+        var evalᴛ1 = __ccgo_ptr(pExpr + 4);
+        var evalᴛ2 = libc.Int32FromInt32(EP_Subrtn);
+        var evalᴛ3 = libc.Uint32FromInt32(evalᴛ2);
+        (@unsafe.Pointer.To<Tu32>(evalᴛ1)).Value |= evalᴛ3;
         return (int32)1;
         goto _1;
 _1:;
@@ -3043,8 +2945,7 @@ _1:;
 }
 
 internal static void _findConstInWhere(ж<libc.TLS> tls, @unsafe.Pointer pConst, uintptr pExpr) {
-    uintptr pLeft = default;
-    uintptr pRight = default;
+    uintptr pLeft = default, pRight = default;
     _ = pLeft;
     _ = pRight;
     if (pExpr == (uintptr)0) {
@@ -3073,9 +2974,7 @@ internal static void _findConstInWhere(ж<libc.TLS> tls, @unsafe.Pointer pConst,
 
 internal static int32 /*r*/ _findIndexCol(ж<libc.TLS> tls, uintptr pParse, uintptr pList, int32 iBase, uintptr pIdx, int32 iCol) {
     int32 i = default;
-    uintptr p = default;
-    uintptr pColl = default;
-    uintptr zColl = default;
+    uintptr p = default, pColl = default, zColl = default;
     _ = i;
     _ = p;
     _ = pColl;
@@ -3101,10 +3000,8 @@ _1:;
 }
 
 internal static int32 /*r*/ _fkParentIsModified(ref libc.TLS tls, uintptr pTab, uintptr p, uintptr aChange, int32 bChngRowid) {
-    int32 i = default;
-    int32 iKey = default;
-    uintptr pCol = default;
-    uintptr zKey = default;
+    int32 i = default, iKey = default;
+    uintptr pCol = default, zKey = default;
     _ = i;
     _ = iKey;
     _ = pCol;
@@ -3144,15 +3041,11 @@ _1:;
 }
 
 internal static int32 /*r*/ _fts5ApiColumnSize(ж<libc.TLS> tls, uintptr pCtx, int32 iCol, uintptr pnToken) {
-    int32 i = default;
-    int32 i1 = default;
-    int32 i2 = default;
+    int32 i = default, i1 = default, i2 = default;
     ref var n = ref heap(new int32(), out var Ꮡn);
     int32 rc = default;
     Ti64 iRowid = default;
-    uintptr pConfig = default;
-    uintptr pCsr = default;
-    uintptr pTab = default;
+    uintptr pConfig = default, pCsr = default, pTab = default;
     ref var z = ref heap(new uintptr(), out var Ꮡz);
     _ = i;
     _ = i1;
@@ -3199,7 +3092,8 @@ _1:;
                         (@unsafe.Pointer.To<int32>(__ccgo_ptr((@unsafe.Pointer.To<TFts5Cursor>((@unsafe.Pointer)pCsr)).Value.FaColumnSize + (uintptr)i1 * 4))).Value = 0;
                         rc = _fts5TextFromStmt(tls, pConfig, (@unsafe.Pointer.To<TFts5Cursor>((@unsafe.Pointer)pCsr)).Value.FpStmt, i1, @unsafe.Pointer.FromBox(Ꮡz), @unsafe.Pointer.FromPinnedBox(Ꮡn));
                         if (rc == SQLITE_OK) {
-                            rc = _sqlite3Fts5Tokenize(tls, pConfig, (int32)FTS5_TOKENIZE_AUX, z, n, (@unsafe.Pointer.To<TFts5Cursor>((@unsafe.Pointer)pCsr)).Value.FaColumnSize + (uintptr)i1 * 4, __ccgo_fp(_fts5ColumnSizeCb));
+                            var evalᴛ1 = __ccgo_fp(_fts5ColumnSizeCb);
+                            rc = _sqlite3Fts5Tokenize(tls, pConfig, (int32)FTS5_TOKENIZE_AUX, z, n, (@unsafe.Pointer.To<TFts5Cursor>((@unsafe.Pointer)pCsr)).Value.FaColumnSize + (uintptr)i1 * 4, evalᴛ1);
                         }
                         _sqlite3Fts5ClearLocale(ref (tls).DerefOrNull(), pConfig);
                     }
@@ -3209,7 +3103,9 @@ _2:;
                 }
             }
         }
-        (@unsafe.Pointer.To<int32>(__ccgo_ptr(pCsr + 80))).Value &= ~libc.Int32FromInt32(FTS5CSR_REQUIRE_DOCSIZE);
+        var evalᴛ2 = __ccgo_ptr(pCsr + 80);
+        var evalᴛ3 = libc.Int32FromInt32(FTS5CSR_REQUIRE_DOCSIZE);
+        (@unsafe.Pointer.To<int32>(evalᴛ2)).Value &= ~evalᴛ3;
     }
     if (iCol < 0) {
         (@unsafe.Pointer.To<int32>(__ccgo_ptr(pnToken))).Value = 0;
@@ -3218,7 +3114,9 @@ _2:;
             if (!(i2 < (@unsafe.Pointer.To<TFts5Config>((@unsafe.Pointer)pConfig)).Value.FnCol)) {
                 break;
             }
-            (@unsafe.Pointer.To<int32>(__ccgo_ptr(pnToken))).Value += (@unsafe.Pointer.To<int32>(__ccgo_ptr((@unsafe.Pointer.To<TFts5Cursor>((@unsafe.Pointer)pCsr)).Value.FaColumnSize + (uintptr)i2 * 4))).Value;
+            var evalᴛ4 = __ccgo_ptr(pnToken);
+            var evalᴛ5 = __ccgo_ptr((@unsafe.Pointer.To<TFts5Cursor>((@unsafe.Pointer)pCsr)).Value.FaColumnSize + (uintptr)i2 * 4);
+            (@unsafe.Pointer.To<int32>(evalᴛ4)).Value += (@unsafe.Pointer.To<int32>(evalᴛ5)).Value;
             goto _3;
 _3:;
             i2 = i2 + 1;
@@ -3238,12 +3136,8 @@ internal static int32 /*r*/ _fts5ApiPhraseFirstColumn(ж<libc.TLS> tls, uintptr 
     int32 i1 = default;
     ref var n = ref heap(new int32(), out var Ꮡn);
     ref var n1 = ref heap(new int32(), out var Ꮡn1);
-    int32 rc = default;
-    int32 v1 = default;
-    uintptr pConfig = default;
-    uintptr pCsr = default;
-    uintptr pSorter = default;
-    uintptr v2 = default;
+    int32 rc = default, v1 = default;
+    uintptr pConfig = default, pCsr = default, pSorter = default, v2 = default;
     _ = i1;
     _ = n;
     _ = n1;
@@ -3297,7 +3191,9 @@ internal static int32 /*r*/ _fts5ApiPhraseFirstColumn(ж<libc.TLS> tls, uintptr 
                 (@unsafe.Pointer.To<int32>(__ccgo_ptr(piCol))).Value = -(int32)1;
             } else {
                 if (libc.Int32FromUint8(~@unsafe.Pointer.To<uint8>(__ccgo_ptr((@unsafe.Pointer.To<TFts5PhraseIter>((@unsafe.Pointer)pIter)).Value.Fa))) == (int32)0x01) {
-                    (@unsafe.Pointer.To<uintptr>(__ccgo_ptr(pIter))).Value += (uintptr)((int32)1 + _sqlite3Fts5GetVarint32(ref (tls).DerefOrNull(), (@unsafe.Pointer.To<TFts5PhraseIter>((@unsafe.Pointer)pIter)).Value.Fa + 1, (@unsafe.Pointer)piCol));
+                    var evalᴛ1 = __ccgo_ptr(pIter);
+                    var evalᴛ2 = _sqlite3Fts5GetVarint32(ref (tls).DerefOrNull(), (@unsafe.Pointer.To<TFts5PhraseIter>((@unsafe.Pointer)pIter)).Value.Fa + 1, (@unsafe.Pointer)piCol);
+                    (@unsafe.Pointer.To<uintptr>(evalᴛ1)).Value += (uintptr)((int32)1 + evalᴛ2);
                 } else {
                     (@unsafe.Pointer.To<int32>(__ccgo_ptr(piCol))).Value = 0;
                 }
@@ -3313,9 +3209,7 @@ internal static void _fts5AppendRowid(ж<libc.TLS> tls, uintptr p, Tu64 iDelta, 
 }
 
 internal static int32 /*r*/ _fts5BufferCompare(ж<libc.TLS> tls, @unsafe.Pointer pLeft, @unsafe.Pointer pRight) {
-    int32 nCmp = default;
-    int32 res = default;
-    int32 v1 = default;
+    int32 nCmp = default, res = default, v1 = default;
     _ = nCmp;
     _ = res;
     _ = v1;
@@ -3328,7 +3222,8 @@ internal static int32 /*r*/ _fts5BufferCompare(ж<libc.TLS> tls, @unsafe.Pointer
     if (nCmp <= 0) {
         v1 = 0;
     } else {
-        v1 = libc.Xmemcmp(tls, ~@unsafe.Pointer.To<uintptr>(pLeft), ~@unsafe.Pointer.To<uintptr>(pRight), libc.Uint64FromInt32(nCmp));
+        var evalᴛ1 = libc.Uint64FromInt32(nCmp);
+        v1 = libc.Xmemcmp(tls, ~@unsafe.Pointer.To<uintptr>(pLeft), ~@unsafe.Pointer.To<uintptr>(pRight), evalᴛ1);
     }
     res = v1;
     if (res == 0) {
@@ -3341,15 +3236,10 @@ internal static int32 /*r*/ _fts5BufferCompare(ж<libc.TLS> tls, @unsafe.Pointer
 
 internal static int32 /*r*/ _fts5CacheInstArray(ж<libc.TLS> tls, uintptr pCsr) {
     ref var a = ref heap(new uintptr(), out var Ꮡa);
-    uintptr aInst = default;
-    uintptr aIter = default;
-    int32 i = default;
-    int32 iBest = default;
+    uintptr aInst = default, aIter = default;
+    int32 i = default, iBest = default;
     ref var n = ref heap(new int32(), out var Ꮡn);
-    int32 nCol = default;
-    int32 nInst = default;
-    int32 nIter = default;
-    int32 nNewSize = default;
+    int32 nCol = default, nInst = default, nIter = default, nNewSize = default;
     ref var rc = ref heap(new int32(), out var Ꮡrc);
     int32 v3 = default;
     Tsqlite3_int64 nByte = default;
@@ -3415,7 +3305,8 @@ _2:;
                         v3 = (int32)32;
                     }
                     nNewSize = v3;
-                    aInst = Xsqlite3_realloc64(tls, (@unsafe.Pointer.To<TFts5Cursor>((@unsafe.Pointer)pCsr)).Value.FaInst, (uint64)(libc.Uint64FromInt32(nNewSize) * (uint64)4 * (uint64)3));
+                    var evalᴛ1 = libc.Uint64FromInt32(nNewSize);
+                    aInst = Xsqlite3_realloc64(tls, (@unsafe.Pointer.To<TFts5Cursor>((@unsafe.Pointer)pCsr)).Value.FaInst, (uint64)(evalᴛ1 * (uint64)4 * (uint64)3));
                     if (aInst != 0) {
                         (@unsafe.Pointer.To<TFts5Cursor>((@unsafe.Pointer)pCsr)).Value.FaInst = aInst;
                         (@unsafe.Pointer.To<TFts5Cursor>((@unsafe.Pointer)pCsr)).Value.FnInstAlloc = nNewSize;
@@ -3427,8 +3318,15 @@ _2:;
                 }
                 aInst = (@unsafe.Pointer.To<TFts5Cursor>((@unsafe.Pointer)pCsr)).Value.FaInst + (uintptr)((int32)3 * (nInst - (int32)1)) * 4;
                 (@unsafe.Pointer.To<int32>(__ccgo_ptr(aInst))).Value = iBest;
-                (@unsafe.Pointer.To<int32>(__ccgo_ptr(aInst + 1 * 4))).Value = (int32)((Ti64)((@unsafe.Pointer.To<TFts5PoslistReader>(__ccgo_ptr(aIter + (uintptr)iBest * 32))).Value.FiPos >> (int)(libc.Int32FromInt32(32)) & libc.Int64FromInt32(0x7FFFFFFF)));
-                (@unsafe.Pointer.To<int32>(__ccgo_ptr(aInst + 2 * 4))).Value = (int32)((Ti64)((@unsafe.Pointer.To<TFts5PoslistReader>(__ccgo_ptr(aIter + (uintptr)iBest * 32))).Value.FiPos & libc.Int64FromInt32(0x7FFFFFFF)));
+                var evalᴛ2 = __ccgo_ptr(aInst + 1 * 4);
+                var evalᴛ3 = __ccgo_ptr(aIter + (uintptr)iBest * 32);
+                var evalᴛ4 = libc.Int32FromInt32(32);
+                var evalᴛ5 = libc.Int64FromInt32(0x7FFFFFFF);
+                (@unsafe.Pointer.To<int32>(evalᴛ2)).Value = (int32)((Ti64)((@unsafe.Pointer.To<TFts5PoslistReader>(evalᴛ3)).Value.FiPos >> (int)(evalᴛ4) & evalᴛ5));
+                var evalᴛ6 = __ccgo_ptr(aInst + 2 * 4);
+                var evalᴛ7 = __ccgo_ptr(aIter + (uintptr)iBest * 32);
+                var evalᴛ8 = libc.Int64FromInt32(0x7FFFFFFF);
+                (@unsafe.Pointer.To<int32>(evalᴛ6)).Value = (int32)((Ti64)((@unsafe.Pointer.To<TFts5PoslistReader>(evalᴛ7)).Value.FiPos & evalᴛ8));
                 if (~@unsafe.Pointer.To<int32>(__ccgo_ptr(aInst + 1 * 4)) >= nCol) {
                     rc = libc.Int32FromInt32(SQLITE_CORRUPT) | libc.Int32FromInt32(1).Lsh((int64)(libc.Int32FromInt32(8)));
                     break;
@@ -3437,16 +3335,15 @@ _2:;
             }
         }
         (@unsafe.Pointer.To<TFts5Cursor>((@unsafe.Pointer)pCsr)).Value.FnInstCount = nInst;
-        (@unsafe.Pointer.To<int32>(__ccgo_ptr(pCsr + 80))).Value &= ~libc.Int32FromInt32(FTS5CSR_REQUIRE_INST);
+        var evalᴛ9 = __ccgo_ptr(pCsr + 80);
+        var evalᴛ10 = libc.Int32FromInt32(FTS5CSR_REQUIRE_INST);
+        (@unsafe.Pointer.To<int32>(evalᴛ9)).Value &= ~evalᴛ10;
     }
     return rc;
 }
 
 internal static int32 /*r*/ _fts5ConfigSetEnum(ж<libc.TLS> tls, @unsafe.Pointer aEnum, uintptr zEnum, uintptr peVal) {
-    int32 i = default;
-    int32 iVal = default;
-    int32 nEnum = default;
-    int32 v2 = default;
+    int32 i = default, iVal = default, nEnum = default, v2 = default;
     _ = i;
     _ = iVal;
     _ = nEnum;
@@ -3480,8 +3377,7 @@ _1:;
 internal static int32 /*r*/ _fts5DlidxLvlNext(ref libc.TLS tls, uintptr pLvl) {
     int32 iOff = default;
     ref var iVal = ref heap(new Tu64(), out var ᏑiVal);
-    uintptr pData = default;
-    uintptr v2 = default;
+    uintptr pData = default, v2 = default;
     _ = iOff;
     _ = iVal;
     _ = pData;
@@ -3489,8 +3385,13 @@ internal static int32 /*r*/ _fts5DlidxLvlNext(ref libc.TLS tls, uintptr pLvl) {
     pData = (@unsafe.Pointer.To<TFts5DlidxLvl>((@unsafe.Pointer)pLvl)).Value.FpData;
     if ((@unsafe.Pointer.To<TFts5DlidxLvl>((@unsafe.Pointer)pLvl)).Value.FiOff == 0) {
         (@unsafe.Pointer.To<TFts5DlidxLvl>((@unsafe.Pointer)pLvl)).Value.FiOff = (int32)1;
-        (@unsafe.Pointer.To<int32>(__ccgo_ptr(pLvl + 8))).Value += _sqlite3Fts5GetVarint32(ref tls, (@unsafe.Pointer.To<TFts5Data>((@unsafe.Pointer)pData)).Value.Fp + 1, (@unsafe.Pointer)(pLvl + 20));
-        (@unsafe.Pointer.To<int32>(__ccgo_ptr(pLvl + 8))).Value += libc.Int32FromUint8(_sqlite3Fts5GetVarint(ref tls, (@unsafe.Pointer)((@unsafe.Pointer.To<TFts5Data>((@unsafe.Pointer)pData)).Value.Fp + (uintptr)(@unsafe.Pointer.To<TFts5DlidxLvl>((@unsafe.Pointer)pLvl)).Value.FiOff), (@unsafe.Pointer)(pLvl + 24)));
+        var evalᴛ1 = __ccgo_ptr(pLvl + 8);
+        var evalᴛ2 = _sqlite3Fts5GetVarint32(ref tls, (@unsafe.Pointer.To<TFts5Data>((@unsafe.Pointer)pData)).Value.Fp + 1, (@unsafe.Pointer)(pLvl + 20));
+        (@unsafe.Pointer.To<int32>(evalᴛ1)).Value += evalᴛ2;
+        var evalᴛ3 = __ccgo_ptr(pLvl + 8);
+        var evalᴛ4 = _sqlite3Fts5GetVarint(ref tls, (@unsafe.Pointer)((@unsafe.Pointer.To<TFts5Data>((@unsafe.Pointer)pData)).Value.Fp + (uintptr)(@unsafe.Pointer.To<TFts5DlidxLvl>((@unsafe.Pointer)pLvl)).Value.FiOff), (@unsafe.Pointer)(pLvl + 24));
+        var evalᴛ5 = libc.Int32FromUint8(evalᴛ4);
+        (@unsafe.Pointer.To<int32>(evalᴛ3)).Value += evalᴛ5;
         (@unsafe.Pointer.To<TFts5DlidxLvl>((@unsafe.Pointer)pLvl)).Value.FiFirstOff = (@unsafe.Pointer.To<TFts5DlidxLvl>((@unsafe.Pointer)pLvl)).Value.FiOff;
     } else {
         iOff = (@unsafe.Pointer.To<TFts5DlidxLvl>((@unsafe.Pointer)pLvl)).Value.FiOff;
@@ -3519,13 +3420,9 @@ _1:;
 }
 
 internal static int32 /*r*/ _fts5DlidxLvlPrev(ref libc.TLS tls, uintptr pLvl) {
-    uintptr a = default;
-    uintptr v1 = default;
+    uintptr a = default, v1 = default;
     ref var delta = ref heap(new Tu64(), out var Ꮡdelta);
-    int32 iOff = default;
-    int32 ii = default;
-    int32 nZero = default;
-    int32 nn = default;
+    int32 iOff = default, ii = default, nZero = default, nn = default;
     _ = a;
     _ = delta;
     _ = iOff;
@@ -3593,16 +3490,8 @@ internal static void _fts5ExprAssignXNext(ref libc.TLS tls, uintptr pNode) {
 }
 
 internal static int32 /*r*/ _fts5ExprNearInitAll(ж<libc.TLS> tls, uintptr pExpr, uintptr pNode) {
-    int32 bHit = default;
-    int32 i = default;
-    int32 j = default;
-    int32 rc = default;
-    int32 v4 = default;
-    int32 v5 = default;
-    uintptr p = default;
-    uintptr pNear = default;
-    uintptr pPhrase = default;
-    uintptr pTerm = default;
+    int32 bHit = default, i = default, j = default, rc = default, v4 = default, v5 = default;
+    uintptr p = default, pNear = default, pPhrase = default, pTerm = default;
     _ = bHit;
     _ = i;
     _ = j;
@@ -3684,12 +3573,7 @@ internal static int32 /*r*/ _fts5ExprNearTest(ж<libc.TLS> tls, @unsafe.Pointer 
     ref var bMatch = ref heap(new int32(), out var ᏑbMatch);
     int32 i = default;
     ref var rc = ref heap(new int32(), out var Ꮡrc);
-    uintptr pIter = default;
-    uintptr pIter1 = default;
-    uintptr pNear = default;
-    uintptr pPhrase = default;
-    uintptr pPhrase1 = default;
-    uintptr pTerm = default;
+    uintptr pIter = default, pIter1 = default, pNear = default, pPhrase = default, pPhrase1 = default, pTerm = default;
     _ = bMatch;
     _ = i;
     _ = pIter;
@@ -3751,13 +3635,9 @@ _2:;
 }
 
 internal static int32 /*r*/ _fts5ExprNodeNext_STRING(ж<libc.TLS> tls, uintptr pExpr, uintptr pNode, int32 bFromValid, Ti64 iFrom) {
-    int32 bEof = default;
-    int32 rc = default;
-    Ti64 iRowid = default;
-    Ti64 ii = default;
-    uintptr p = default;
-    uintptr pIter = default;
-    uintptr pTerm = default;
+    int32 bEof = default, rc = default;
+    Ti64 iRowid = default, ii = default;
+    uintptr p = default, pIter = default, pTerm = default;
     _ = bEof;
     _ = iRowid;
     _ = ii;
@@ -3835,15 +3715,9 @@ internal static int32 /*r*/ _fts5ExprNodeNext_TERM(ж<libc.TLS> tls, uintptr pEx
 }
 
 internal static int32 /*r*/ _fts5ExprPopulatePoslistsCb(ж<libc.TLS> tls, uintptr pCtx, int32 tflags, uintptr pToken, int32 nToken, int32 iUnused1, int32 iUnused2) {
-    int32 i = default;
-    int32 iCol = default;
-    int32 iTokOff = default;
-    int32 nQuery = default;
-    int32 rc = default;
+    int32 i = default, iCol = default, iTokOff = default, nQuery = default, rc = default;
     Ti64 iRowid = default;
-    uintptr p = default;
-    uintptr pExpr = default;
-    uintptr pT = default;
+    uintptr p = default, pExpr = default, pT = default;
     _ = i;
     _ = iCol;
     _ = iRowid;
@@ -3905,14 +3779,10 @@ _1:;
 }
 
 internal static uintptr /*r*/ _fts5HashEntryMerge(ж<libc.TLS> tls, uintptr pLeft, uintptr pRight) {
-    int32 cmp = default;
-    int32 nMin = default;
-    int32 v1 = default;
-    uintptr p1 = default;
-    uintptr p2 = default;
+    int32 cmp = default, nMin = default, v1 = default;
+    uintptr p1 = default, p2 = default;
     ref var pRet = ref heap(new uintptr(), out var ᏑpRet);
-    uintptr zKey1 = default;
-    uintptr zKey2 = default;
+    uintptr zKey1 = default, zKey2 = default;
     @unsafe.Pointer ppOut = default;
     _ = cmp;
     _ = nMin;
@@ -3965,15 +3835,9 @@ internal static uintptr /*r*/ _fts5HashEntryMerge(ж<libc.TLS> tls, uintptr pLef
 }
 
 internal static int32 /*r*/ _fts5IndexFindDeleteMerge(ref libc.TLS tls, uintptr p, uintptr pStruct) {
-    int32 iRet = default;
-    int32 iSeg = default;
-    int32 ii = default;
-    int32 nBest = default;
-    int32 nPercent = default;
-    Ti64 nEntry = default;
-    Ti64 nTomb = default;
-    uintptr pConfig = default;
-    uintptr pLvl = default;
+    int32 iRet = default, iSeg = default, ii = default, nBest = default, nPercent = default;
+    Ti64 nEntry = default, nTomb = default;
+    uintptr pConfig = default, pLvl = default;
     _ = iRet;
     _ = iSeg;
     _ = ii;
@@ -4025,17 +3889,9 @@ _1:;
 }
 
 internal static uintptr /*r*/ _fts5IndexOptimizeStruct(ж<libc.TLS> tls, uintptr p, uintptr pStruct) {
-    int32 i = default;
-    int32 iLvl = default;
-    int32 iSeg = default;
-    int32 iSegOut = default;
-    int32 nMerge = default;
-    int32 nSeg = default;
-    int32 nThis = default;
-    int32 v2 = default;
+    int32 i = default, iLvl = default, iSeg = default, iSegOut = default, nMerge = default, nSeg = default, nThis = default, v2 = default;
     Tsqlite3_int64 nByte = default;
-    uintptr pLvl = default;
-    uintptr pNew = default;
+    uintptr pLvl = default, pNew = default;
     _ = i;
     _ = iLvl;
     _ = iSeg;
@@ -4071,7 +3927,8 @@ internal static uintptr /*r*/ _fts5IndexOptimizeStruct(ж<libc.TLS> tls, uintptr
 _1:;
         i = i + 1;
     }
-    nByte = libc.Int64FromUint64((uint64)nByte + libc.Uint64FromInt64((int64)(@unsafe.Pointer.To<TFts5Structure>((@unsafe.Pointer)pStruct)).Value.FnLevel + libc.Int64FromInt32(1)) * libc.Uint64FromInt64(16));
+    var evalᴛ1 = libc.Int64FromInt32(1);
+    nByte = libc.Int64FromUint64((uint64)nByte + libc.Uint64FromInt64((int64)(@unsafe.Pointer.To<TFts5Structure>((@unsafe.Pointer)pStruct)).Value.FnLevel + evalᴛ1) * libc.Uint64FromInt64(16));
     pNew = _sqlite3Fts5MallocZero(tls, (@unsafe.Pointer)(p + 60), nByte);
     if (pNew != 0) {
         nByte = libc.Int64FromUint64(libc.Uint64FromInt32(nSeg) * (uint64)56);
@@ -4122,12 +3979,9 @@ _3:;
 internal static void _fts5IndexTombstoneAdd(ж<libc.TLS> tls, uintptr p, uintptr pSeg, Tu64 iRowid) {
     ref var apHash = ref heap(new uintptr(), out var ᏑapHash);
     uintptr pPg = default;
-    int32 iPg = default;
-    int32 ii = default;
+    int32 iPg = default, ii = default;
     ref var nHash = ref heap(new int32(), out var ᏑnHash);
-    int32 szKey = default;
-    int32 v1 = default;
-    int32 v2 = default;
+    int32 szKey = default, v1 = default, v2 = default;
     Ti64 iTombstoneRowid = default;
     _ = apHash;
     _ = iPg;
@@ -4146,12 +4000,32 @@ internal static void _fts5IndexTombstoneAdd(ж<libc.TLS> tls, uintptr p, uintptr
     (@unsafe.Pointer.To<TFts5Index>((@unsafe.Pointer)p)).Value.FnContentlessDelete = (@unsafe.Pointer.To<TFts5Index>((@unsafe.Pointer)p)).Value.FnContentlessDelete + 1;
     if ((@unsafe.Pointer.To<TFts5StructureSegment>((@unsafe.Pointer)pSeg)).Value.FnPgTombstone > 0) {
         iPg = libc.Int32FromUint64(iRowid % libc.Uint64FromInt32((@unsafe.Pointer.To<TFts5StructureSegment>((@unsafe.Pointer)pSeg)).Value.FnPgTombstone));
-        pPg = _fts5DataRead(tls, p, ((int64)((@unsafe.Pointer.To<TFts5StructureSegment>((@unsafe.Pointer)pSeg)).Value.FiSegid + libc.Int32FromInt32(1).Lsh((int64)(libc.Int32FromInt32(16))))).Lsh((int64)(libc.Int32FromInt32(FTS5_DATA_PAGE_B) + libc.Int32FromInt32(FTS5_DATA_HEIGHT_B) + libc.Int32FromInt32(FTS5_DATA_DLI_B))) + ((int64)libc.Int32FromInt32(0)).Lsh((int64)(libc.Int32FromInt32(FTS5_DATA_PAGE_B) + libc.Int32FromInt32(FTS5_DATA_HEIGHT_B))) + ((int64)libc.Int32FromInt32(0)).Lsh((int64)(libc.Int32FromInt32(FTS5_DATA_PAGE_B))) + (int64)iPg);
+        var evalᴛ1 = libc.Int32FromInt32(1);
+        var evalᴛ2 = libc.Int32FromInt32(16);
+        var evalᴛ3 = libc.Int32FromInt32(FTS5_DATA_PAGE_B);
+        var evalᴛ4 = libc.Int32FromInt32(FTS5_DATA_HEIGHT_B);
+        var evalᴛ5 = libc.Int32FromInt32(FTS5_DATA_DLI_B);
+        var evalᴛ6 = libc.Int32FromInt32(0);
+        var evalᴛ7 = libc.Int32FromInt32(FTS5_DATA_PAGE_B);
+        var evalᴛ8 = libc.Int32FromInt32(FTS5_DATA_HEIGHT_B);
+        var evalᴛ9 = libc.Int32FromInt32(0);
+        var evalᴛ10 = libc.Int32FromInt32(FTS5_DATA_PAGE_B);
+        pPg = _fts5DataRead(tls, p, ((int64)((@unsafe.Pointer.To<TFts5StructureSegment>((@unsafe.Pointer)pSeg)).Value.FiSegid + evalᴛ1.Lsh((int64)(evalᴛ2)))).Lsh((int64)(evalᴛ3 + evalᴛ4 + evalᴛ5)) + ((int64)evalᴛ6).Lsh((int64)(evalᴛ7 + evalᴛ8)) + ((int64)evalᴛ9).Lsh((int64)(evalᴛ10)) + (int64)iPg);
         if (pPg == (uintptr)0) {
             return;
         }
         if (0 == _fts5IndexTombstoneAddToPage(ref (tls).DerefOrNull(), pPg, 0, (@unsafe.Pointer.To<TFts5StructureSegment>((@unsafe.Pointer)pSeg)).Value.FnPgTombstone, iRowid)) {
-            _fts5DataWrite(tls, p, ((int64)((@unsafe.Pointer.To<TFts5StructureSegment>((@unsafe.Pointer)pSeg)).Value.FiSegid + libc.Int32FromInt32(1).Lsh((int64)(libc.Int32FromInt32(16))))).Lsh((int64)(libc.Int32FromInt32(FTS5_DATA_PAGE_B) + libc.Int32FromInt32(FTS5_DATA_HEIGHT_B) + libc.Int32FromInt32(FTS5_DATA_DLI_B))) + ((int64)libc.Int32FromInt32(0)).Lsh((int64)(libc.Int32FromInt32(FTS5_DATA_PAGE_B) + libc.Int32FromInt32(FTS5_DATA_HEIGHT_B))) + ((int64)libc.Int32FromInt32(0)).Lsh((int64)(libc.Int32FromInt32(FTS5_DATA_PAGE_B))) + (int64)iPg, (@unsafe.Pointer.To<TFts5Data>((@unsafe.Pointer)pPg)).Value.Fp, (@unsafe.Pointer.To<TFts5Data>((@unsafe.Pointer)pPg)).Value.Fnn);
+            var evalᴛ11 = libc.Int32FromInt32(1);
+            var evalᴛ12 = libc.Int32FromInt32(16);
+            var evalᴛ13 = libc.Int32FromInt32(FTS5_DATA_PAGE_B);
+            var evalᴛ14 = libc.Int32FromInt32(FTS5_DATA_HEIGHT_B);
+            var evalᴛ15 = libc.Int32FromInt32(FTS5_DATA_DLI_B);
+            var evalᴛ16 = libc.Int32FromInt32(0);
+            var evalᴛ17 = libc.Int32FromInt32(FTS5_DATA_PAGE_B);
+            var evalᴛ18 = libc.Int32FromInt32(FTS5_DATA_HEIGHT_B);
+            var evalᴛ19 = libc.Int32FromInt32(0);
+            var evalᴛ20 = libc.Int32FromInt32(FTS5_DATA_PAGE_B);
+            _fts5DataWrite(tls, p, ((int64)((@unsafe.Pointer.To<TFts5StructureSegment>((@unsafe.Pointer)pSeg)).Value.FiSegid + evalᴛ11.Lsh((int64)(evalᴛ12)))).Lsh((int64)(evalᴛ13 + evalᴛ14 + evalᴛ15)) + ((int64)evalᴛ16).Lsh((int64)(evalᴛ17 + evalᴛ18)) + ((int64)evalᴛ19).Lsh((int64)(evalᴛ20)) + (int64)iPg, (@unsafe.Pointer.To<TFts5Data>((@unsafe.Pointer)pPg)).Value.Fp, (@unsafe.Pointer.To<TFts5Data>((@unsafe.Pointer)pPg)).Value.Fnn);
             _fts5DataRelease(tls, pPg);
             return;
         }
@@ -4173,14 +4047,27 @@ internal static void _fts5IndexTombstoneAdd(ж<libc.TLS> tls, uintptr p, uintptr
     _fts5IndexTombstoneRebuild(tls, p, pSeg, pPg, iPg, szKey, @unsafe.Pointer.FromPinnedBox(ᏑnHash), @unsafe.Pointer.FromBox(ᏑapHash));
     if (nHash != 0) {
         ii = 0;
-        _fts5IndexTombstoneAddToPage(ref (tls).DerefOrNull(), ~@unsafe.Pointer.To<uintptr>(__ccgo_ptr(apHash + (uintptr)(iRowid % libc.Uint64FromInt32(nHash)) * 8)), (int32)1, nHash, iRowid);
+        var evalᴛ21 = libc.Uint64FromInt32(nHash);
+        _fts5IndexTombstoneAddToPage(ref (tls).DerefOrNull(), ~@unsafe.Pointer.To<uintptr>(__ccgo_ptr(apHash + (uintptr)(iRowid % evalᴛ21) * 8)), (int32)1, nHash, iRowid);
         ii = 0;
         for (;;) {
             if (!(ii < nHash)) {
                 break;
             }
-            iTombstoneRowid = ((int64)((@unsafe.Pointer.To<TFts5StructureSegment>((@unsafe.Pointer)pSeg)).Value.FiSegid + libc.Int32FromInt32(1).Lsh((int64)(libc.Int32FromInt32(16))))).Lsh((int64)(libc.Int32FromInt32(FTS5_DATA_PAGE_B) + libc.Int32FromInt32(FTS5_DATA_HEIGHT_B) + libc.Int32FromInt32(FTS5_DATA_DLI_B))) + ((int64)libc.Int32FromInt32(0)).Lsh((int64)(libc.Int32FromInt32(FTS5_DATA_PAGE_B) + libc.Int32FromInt32(FTS5_DATA_HEIGHT_B))) + ((int64)libc.Int32FromInt32(0)).Lsh((int64)(libc.Int32FromInt32(FTS5_DATA_PAGE_B))) + (int64)ii;
-            _fts5DataWrite(tls, p, iTombstoneRowid, (@unsafe.Pointer.To<TFts5Data>((@unsafe.Pointer)(~@unsafe.Pointer.To<uintptr>(__ccgo_ptr(apHash + (uintptr)ii * 8))))).Value.Fp, (@unsafe.Pointer.To<TFts5Data>((@unsafe.Pointer)(~@unsafe.Pointer.To<uintptr>(__ccgo_ptr(apHash + (uintptr)ii * 8))))).Value.Fnn);
+            var evalᴛ22 = libc.Int32FromInt32(1);
+            var evalᴛ23 = libc.Int32FromInt32(16);
+            var evalᴛ24 = libc.Int32FromInt32(FTS5_DATA_PAGE_B);
+            var evalᴛ25 = libc.Int32FromInt32(FTS5_DATA_HEIGHT_B);
+            var evalᴛ26 = libc.Int32FromInt32(FTS5_DATA_DLI_B);
+            var evalᴛ27 = libc.Int32FromInt32(0);
+            var evalᴛ28 = libc.Int32FromInt32(FTS5_DATA_PAGE_B);
+            var evalᴛ29 = libc.Int32FromInt32(FTS5_DATA_HEIGHT_B);
+            var evalᴛ30 = libc.Int32FromInt32(0);
+            var evalᴛ31 = libc.Int32FromInt32(FTS5_DATA_PAGE_B);
+            iTombstoneRowid = ((int64)((@unsafe.Pointer.To<TFts5StructureSegment>((@unsafe.Pointer)pSeg)).Value.FiSegid + evalᴛ22.Lsh((int64)(evalᴛ23)))).Lsh((int64)(evalᴛ24 + evalᴛ25 + evalᴛ26)) + ((int64)evalᴛ27).Lsh((int64)(evalᴛ28 + evalᴛ29)) + ((int64)evalᴛ30).Lsh((int64)(evalᴛ31)) + (int64)ii;
+            var evalᴛ32 = __ccgo_ptr(apHash + (uintptr)ii * 8);
+            var evalᴛ33 = __ccgo_ptr(apHash + (uintptr)ii * 8);
+            _fts5DataWrite(tls, p, iTombstoneRowid, (@unsafe.Pointer.To<TFts5Data>((@unsafe.Pointer)(~@unsafe.Pointer.To<uintptr>(evalᴛ32)))).Value.Fp, (@unsafe.Pointer.To<TFts5Data>((@unsafe.Pointer)(~@unsafe.Pointer.To<uintptr>(evalᴛ33)))).Value.Fnn);
             goto _3;
 _3:;
             ii = ii + 1;
@@ -4193,16 +4080,9 @@ _3:;
 }
 
 internal static void _fts5IndexTombstoneRebuild(ж<libc.TLS> tls, uintptr p, uintptr pSeg, uintptr pData1, int32 iPg1, int32 szKey, @unsafe.Pointer pnOut, @unsafe.Pointer papOut) {
-    int32 MINSLOT = default;
-    int32 nSlotPerPage = default;
-    int32 res = default;
-    int32 v1 = default;
-    uintptr apOut = default;
-    uintptr pNew = default;
-    Ti64 ii = default;
-    Ti64 nOut = default;
-    Ti64 nSlot = default;
-    Ti64 szPage = default;
+    int32 MINSLOT = default, nSlotPerPage = default, res = default, v1 = default;
+    uintptr apOut = default, pNew = default;
+    Ti64 ii = default, nOut = default, nSlot = default, szPage = default;
     Tu32 nElem = default;
     int64 v2 = default;
     _ = MINSLOT;
@@ -4246,7 +4126,9 @@ internal static void _fts5IndexTombstoneRebuild(ж<libc.TLS> tls, uintptr p, uin
         }
     }
     if (nOut == 0) {
-        nOut = (int64)(@unsafe.Pointer.To<TFts5StructureSegment>((@unsafe.Pointer)pSeg)).Value.FnPgTombstone * libc.Int64FromInt32(2) + libc.Int64FromInt32(1);
+        var evalᴛ1 = libc.Int64FromInt32(2);
+        var evalᴛ2 = libc.Int64FromInt32(1);
+        nOut = (int64)(@unsafe.Pointer.To<TFts5StructureSegment>((@unsafe.Pointer)pSeg)).Value.FnPgTombstone * evalᴛ1 + evalᴛ2;
         nSlot = (int64)nSlotPerPage;
     }
     while ((int32)1 != 0) {
@@ -4291,18 +4173,8 @@ _3:;
 }
 
 internal static int32 /*r*/ _fts5IndexTombstoneRehash(ж<libc.TLS> tls, uintptr p, uintptr pSeg, uintptr pData1, int32 iPg1, int32 szKey, int32 nOut, uintptr apOut) {
-    uintptr aSlot = default;
-    uintptr aSlot1 = default;
-    uintptr pData = default;
-    uintptr pFree = default;
-    uintptr pPg = default;
-    uintptr v3 = default;
-    int32 iIn = default;
-    int32 ii = default;
-    int32 nSlotIn = default;
-    int32 res = default;
-    int32 szKeyIn = default;
-    int32 v4 = default;
+    uintptr aSlot = default, aSlot1 = default, pData = default, pFree = default, pPg = default, v3 = default;
+    int32 iIn = default, ii = default, nSlotIn = default, res = default, szKeyIn = default, v4 = default;
     Tu64 iVal = default;
     _ = aSlot;
     _ = aSlot1;
@@ -4339,7 +4211,17 @@ _1:;
         if (iPg1 == ii) {
             pData = pData1;
         } else {
-            v3 = _fts5DataRead(tls, p, ((int64)((@unsafe.Pointer.To<TFts5StructureSegment>((@unsafe.Pointer)pSeg)).Value.FiSegid + libc.Int32FromInt32(1).Lsh((int64)(libc.Int32FromInt32(16))))).Lsh((int64)(libc.Int32FromInt32(FTS5_DATA_PAGE_B) + libc.Int32FromInt32(FTS5_DATA_HEIGHT_B) + libc.Int32FromInt32(FTS5_DATA_DLI_B))) + ((int64)libc.Int32FromInt32(0)).Lsh((int64)(libc.Int32FromInt32(FTS5_DATA_PAGE_B) + libc.Int32FromInt32(FTS5_DATA_HEIGHT_B))) + ((int64)libc.Int32FromInt32(0)).Lsh((int64)(libc.Int32FromInt32(FTS5_DATA_PAGE_B))) + (int64)ii);
+            var evalᴛ1 = libc.Int32FromInt32(1);
+            var evalᴛ2 = libc.Int32FromInt32(16);
+            var evalᴛ3 = libc.Int32FromInt32(FTS5_DATA_PAGE_B);
+            var evalᴛ4 = libc.Int32FromInt32(FTS5_DATA_HEIGHT_B);
+            var evalᴛ5 = libc.Int32FromInt32(FTS5_DATA_DLI_B);
+            var evalᴛ6 = libc.Int32FromInt32(0);
+            var evalᴛ7 = libc.Int32FromInt32(FTS5_DATA_PAGE_B);
+            var evalᴛ8 = libc.Int32FromInt32(FTS5_DATA_HEIGHT_B);
+            var evalᴛ9 = libc.Int32FromInt32(0);
+            var evalᴛ10 = libc.Int32FromInt32(FTS5_DATA_PAGE_B);
+            v3 = _fts5DataRead(tls, p, ((int64)((@unsafe.Pointer.To<TFts5StructureSegment>((@unsafe.Pointer)pSeg)).Value.FiSegid + evalᴛ1.Lsh((int64)(evalᴛ2)))).Lsh((int64)(evalᴛ3 + evalᴛ4 + evalᴛ5)) + ((int64)evalᴛ6).Lsh((int64)(evalᴛ7 + evalᴛ8)) + ((int64)evalᴛ9).Lsh((int64)(evalᴛ10)) + (int64)ii);
             pData = v3;
             pFree = v3;
         }
@@ -4391,72 +4273,68 @@ _2:;
     return res;
 }
 
-internal static void _fts5IntegrityCheckPgidx(ж<libc.TLS> tls, uintptr p, Ti64 iRowid, uintptr pLeaf) {
-    GoFrame ᒐ = default;
-    try {
-        var bp = tls.Alloc(32);
-        defer(tls.Free, (nint)32, ref ᒐ);
-        Ti64 iOff = default;
-        Ti64 iTermOff = default;
-        int32 ii = default;
-        ref var nByte = ref heap(new int32(), out var ᏑnByte);
-        ref var nByte1 = ref heap(new int32(), out var ᏑnByte1);
-        ref var nIncr = ref heap(new int32(), out var ᏑnIncr);
-        ref var nKeep = ref heap(new int32(), out var ᏑnKeep);
-        int32 res = default;
-        TFts5Buffer _ᴛ1 = default;
-        TFts5Buffer _ᴛ2 = default;
-        _ = iOff;
-        _ = iTermOff;
-        _ = ii;
-        _ = nByte;
-        _ = nByte1;
-        _ = nIncr;
-        _ = nKeep;
-        _ = res;
-        iTermOff = 0;
-        (@unsafe.Pointer.To<TFts5Buffer>(__ccgo_ptr(bp))).Value = new TFts5Buffer();
-        (@unsafe.Pointer.To<TFts5Buffer>(__ccgo_ptr(bp + 16))).Value = new TFts5Buffer();
-        ii = (@unsafe.Pointer.To<TFts5Data>((@unsafe.Pointer)pLeaf)).Value.FszLeaf;
-        while (ii < (@unsafe.Pointer.To<TFts5Data>((@unsafe.Pointer)pLeaf)).Value.Fnn && (@unsafe.Pointer.To<TFts5Index>((@unsafe.Pointer)p)).Value.Frc == SQLITE_OK) {
-            ii = ii + _sqlite3Fts5GetVarint32(ref (tls).DerefOrNull(), (@unsafe.Pointer.To<TFts5Data>((@unsafe.Pointer)pLeaf)).Value.Fp + (uintptr)ii, @unsafe.Pointer.FromPinnedBox(ᏑnIncr));
-            iTermOff = iTermOff + (int64)nIncr;
-            iOff = iTermOff;
-            if (iOff >= (int64)(@unsafe.Pointer.To<TFts5Data>((@unsafe.Pointer)pLeaf)).Value.FszLeaf) {
-                _fts5IndexCorruptRowid(tls, p, iRowid);
-            } else {
-                if (iTermOff == (int64)nIncr) {
-                    iOff = iOff + (int64)_sqlite3Fts5GetVarint32(ref (tls).DerefOrNull(), (@unsafe.Pointer.To<TFts5Data>((@unsafe.Pointer)pLeaf)).Value.Fp + (uintptr)iOff, @unsafe.Pointer.FromPinnedBox(ᏑnByte));
-                    if (iOff + (int64)nByte > (int64)(@unsafe.Pointer.To<TFts5Data>((@unsafe.Pointer)pLeaf)).Value.FszLeaf) {
-                        _fts5IndexCorruptRowid(tls, p, iRowid);
-                    } else {
-                        _sqlite3Fts5BufferSet(tls, (@unsafe.Pointer)(p + 60), bp, nByte, (@unsafe.Pointer.To<TFts5Data>((@unsafe.Pointer)pLeaf)).Value.Fp + (uintptr)iOff);
-                    }
+internal static void _fts5IntegrityCheckPgidx(ж<libc.TLS> tls, uintptr p, Ti64 iRowid, uintptr pLeaf) { GoFrame ᒐ = default; try {
+    var bp = tls.Alloc(32);
+    defer(tls.Free, (nint)32, ref ᒐ);
+    Ti64 iOff = default, iTermOff = default;
+    int32 ii = default;
+    ref var nByte = ref heap(new int32(), out var ᏑnByte);
+    ref var nByte1 = ref heap(new int32(), out var ᏑnByte1);
+    ref var nIncr = ref heap(new int32(), out var ᏑnIncr);
+    ref var nKeep = ref heap(new int32(), out var ᏑnKeep);
+    int32 res = default;
+    TFts5Buffer _ᴛ1 = default;
+    TFts5Buffer _ᴛ2 = default;
+    _ = iOff;
+    _ = iTermOff;
+    _ = ii;
+    _ = nByte;
+    _ = nByte1;
+    _ = nIncr;
+    _ = nKeep;
+    _ = res;
+    iTermOff = 0;
+    (@unsafe.Pointer.To<TFts5Buffer>(__ccgo_ptr(bp))).Value = new TFts5Buffer();
+    (@unsafe.Pointer.To<TFts5Buffer>(__ccgo_ptr(bp + 16))).Value = new TFts5Buffer();
+    ii = (@unsafe.Pointer.To<TFts5Data>((@unsafe.Pointer)pLeaf)).Value.FszLeaf;
+    while (ii < (@unsafe.Pointer.To<TFts5Data>((@unsafe.Pointer)pLeaf)).Value.Fnn && (@unsafe.Pointer.To<TFts5Index>((@unsafe.Pointer)p)).Value.Frc == SQLITE_OK) {
+        ii = ii + _sqlite3Fts5GetVarint32(ref (tls).DerefOrNull(), (@unsafe.Pointer.To<TFts5Data>((@unsafe.Pointer)pLeaf)).Value.Fp + (uintptr)ii, @unsafe.Pointer.FromPinnedBox(ᏑnIncr));
+        iTermOff = iTermOff + (int64)nIncr;
+        iOff = iTermOff;
+        if (iOff >= (int64)(@unsafe.Pointer.To<TFts5Data>((@unsafe.Pointer)pLeaf)).Value.FszLeaf) {
+            _fts5IndexCorruptRowid(tls, p, iRowid);
+        } else {
+            if (iTermOff == (int64)nIncr) {
+                iOff = iOff + (int64)_sqlite3Fts5GetVarint32(ref (tls).DerefOrNull(), (@unsafe.Pointer.To<TFts5Data>((@unsafe.Pointer)pLeaf)).Value.Fp + (uintptr)iOff, @unsafe.Pointer.FromPinnedBox(ᏑnByte));
+                if (iOff + (int64)nByte > (int64)(@unsafe.Pointer.To<TFts5Data>((@unsafe.Pointer)pLeaf)).Value.FszLeaf) {
+                    _fts5IndexCorruptRowid(tls, p, iRowid);
                 } else {
-                    iOff = iOff + (int64)_sqlite3Fts5GetVarint32(ref (tls).DerefOrNull(), (@unsafe.Pointer.To<TFts5Data>((@unsafe.Pointer)pLeaf)).Value.Fp + (uintptr)iOff, @unsafe.Pointer.FromPinnedBox(ᏑnKeep));
-                    iOff = iOff + (int64)_sqlite3Fts5GetVarint32(ref (tls).DerefOrNull(), (@unsafe.Pointer.To<TFts5Data>((@unsafe.Pointer)pLeaf)).Value.Fp + (uintptr)iOff, @unsafe.Pointer.FromPinnedBox(ᏑnByte1));
-                    if (nKeep > (@unsafe.Pointer.To<TFts5Buffer>(__ccgo_ptr(bp))).Value.Fn || iOff + (int64)nByte1 > (int64)(@unsafe.Pointer.To<TFts5Data>((@unsafe.Pointer)pLeaf)).Value.FszLeaf) {
+                    _sqlite3Fts5BufferSet(tls, (@unsafe.Pointer)(p + 60), bp, nByte, (@unsafe.Pointer.To<TFts5Data>((@unsafe.Pointer)pLeaf)).Value.Fp + (uintptr)iOff);
+                }
+            } else {
+                iOff = iOff + (int64)_sqlite3Fts5GetVarint32(ref (tls).DerefOrNull(), (@unsafe.Pointer.To<TFts5Data>((@unsafe.Pointer)pLeaf)).Value.Fp + (uintptr)iOff, @unsafe.Pointer.FromPinnedBox(ᏑnKeep));
+                iOff = iOff + (int64)_sqlite3Fts5GetVarint32(ref (tls).DerefOrNull(), (@unsafe.Pointer.To<TFts5Data>((@unsafe.Pointer)pLeaf)).Value.Fp + (uintptr)iOff, @unsafe.Pointer.FromPinnedBox(ᏑnByte1));
+                if (nKeep > (@unsafe.Pointer.To<TFts5Buffer>(__ccgo_ptr(bp))).Value.Fn || iOff + (int64)nByte1 > (int64)(@unsafe.Pointer.To<TFts5Data>((@unsafe.Pointer)pLeaf)).Value.FszLeaf) {
+                    _fts5IndexCorruptRowid(tls, p, iRowid);
+                } else {
+                    (@unsafe.Pointer.To<TFts5Buffer>(__ccgo_ptr(bp))).Value.Fn = nKeep;
+                    _sqlite3Fts5BufferAppendBlob(tls, (@unsafe.Pointer)(p + 60), bp, libc.Uint32FromInt32(nByte1), (@unsafe.Pointer.To<TFts5Data>((@unsafe.Pointer)pLeaf)).Value.Fp + (uintptr)iOff);
+                }
+                if ((@unsafe.Pointer.To<TFts5Index>((@unsafe.Pointer)p)).Value.Frc == SQLITE_OK) {
+                    res = _fts5BufferCompare(tls, __ccgo_ptr(bp), __ccgo_ptr(bp + 16));
+                    if (res <= 0) {
                         _fts5IndexCorruptRowid(tls, p, iRowid);
-                    } else {
-                        (@unsafe.Pointer.To<TFts5Buffer>(__ccgo_ptr(bp))).Value.Fn = nKeep;
-                        _sqlite3Fts5BufferAppendBlob(tls, (@unsafe.Pointer)(p + 60), bp, libc.Uint32FromInt32(nByte1), (@unsafe.Pointer.To<TFts5Data>((@unsafe.Pointer)pLeaf)).Value.Fp + (uintptr)iOff);
-                    }
-                    if ((@unsafe.Pointer.To<TFts5Index>((@unsafe.Pointer)p)).Value.Frc == SQLITE_OK) {
-                        res = _fts5BufferCompare(tls, __ccgo_ptr(bp), __ccgo_ptr(bp + 16));
-                        if (res <= 0) {
-                            _fts5IndexCorruptRowid(tls, p, iRowid);
-                        }
                     }
                 }
             }
-            _sqlite3Fts5BufferSet(tls, (@unsafe.Pointer)(p + 60), bp + 16, (@unsafe.Pointer.To<TFts5Buffer>(__ccgo_ptr(bp))).Value.Fn, (@unsafe.Pointer.To<TFts5Buffer>(__ccgo_ptr(bp))).Value.Fp);
         }
-        _sqlite3Fts5BufferFree(tls, bp);
-        _sqlite3Fts5BufferFree(tls, bp + 16);
+        var evalᴛ1 = __ccgo_ptr(bp);
+        var evalᴛ2 = __ccgo_ptr(bp);
+        _sqlite3Fts5BufferSet(tls, (@unsafe.Pointer)(p + 60), bp + 16, (@unsafe.Pointer.To<TFts5Buffer>(evalᴛ1)).Value.Fn, (@unsafe.Pointer.To<TFts5Buffer>(evalᴛ2)).Value.Fp);
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-}
+    _sqlite3Fts5BufferFree(tls, bp);
+    _sqlite3Fts5BufferFree(tls, bp + 16);
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } }
 
 internal static int32 /*r*/ _fts5IsTokendataPrefix(ж<libc.TLS> tls, uintptr pBuf, uintptr pToken, int32 nToken) {
     return libc.BoolInt32((@unsafe.Pointer.To<TFts5Buffer>((@unsafe.Pointer)pBuf)).Value.Fn >= nToken && 0 == libc.Xmemcmp(tls, (@unsafe.Pointer.To<TFts5Buffer>((@unsafe.Pointer)pBuf)).Value.Fp, pToken, libc.Uint64FromInt32(nToken)) && ((@unsafe.Pointer.To<TFts5Buffer>((@unsafe.Pointer)pBuf)).Value.Fn == nToken || libc.Int32FromUint8(~@unsafe.Pointer.To<Tu8>(__ccgo_ptr((@unsafe.Pointer.To<TFts5Buffer>((@unsafe.Pointer)pBuf)).Value.Fp + (uintptr)nToken))) == 0x00));
@@ -4493,22 +4371,11 @@ internal static void _fts5IterSetOutputCb(ж<libc.TLS> tls, uintptr pRc, uintptr
 }
 
 internal static void _fts5IterSetOutputsTokendata(ж<libc.TLS> tls, uintptr pIter) {
-    uintptr aNew = default;
-    uintptr p = default;
-    uintptr p1 = default;
-    uintptr pReader = default;
-    uintptr pT = default;
-    int32 eDetail = default;
-    int32 iMin = default;
-    int32 ii = default;
-    int32 nByte = default;
-    int32 nHit = default;
-    int32 nReader = default;
-    int32 v3 = default;
+    uintptr aNew = default, p = default, p1 = default, pReader = default, pT = default;
+    int32 eDetail = default, iMin = default, ii = default, nByte = default, nHit = default, nReader = default, v3 = default;
     Ti64 iMinPos = default;
     ref var iPrev = ref heap(new Ti64(), out var ᏑiPrev);
-    Ti64 iRowid = default;
-    Ti64 nNew = default;
+    Ti64 iRowid = default, nNew = default;
     _ = aNew;
     _ = eDetail;
     _ = iMin;
@@ -4568,7 +4435,11 @@ _1:;
                 nByte = 0;
                 iPrev = 0;
                 if ((@unsafe.Pointer.To<TFts5TokenDataIter>((@unsafe.Pointer)pT)).Value.FaPoslistReader == (uintptr)0) {
-                    (@unsafe.Pointer.To<TFts5TokenDataIter>((@unsafe.Pointer)pT)).Value.FaPoslistReader = _sqlite3Fts5MallocZero(tls, (@unsafe.Pointer)((@unsafe.Pointer.To<TFts5Iter>((@unsafe.Pointer)pIter)).Value.FpIndex + 60), libc.Int64FromUint64(libc.Uint64FromInt64((@unsafe.Pointer.To<TFts5TokenDataIter>((@unsafe.Pointer)pT)).Value.FnIter) * (uint64)(libc.Uint64FromInt64(32) + libc.Uint64FromInt64(4))));
+                    var evalᴛ1 = libc.Uint64FromInt64((@unsafe.Pointer.To<TFts5TokenDataIter>((@unsafe.Pointer)pT)).Value.FnIter);
+                    var evalᴛ2 = libc.Uint64FromInt64(32);
+                    var evalᴛ3 = libc.Uint64FromInt64(4);
+                    var evalᴛ4 = libc.Int64FromUint64(evalᴛ1 * (uint64)(evalᴛ2 + evalᴛ3));
+                    (@unsafe.Pointer.To<TFts5TokenDataIter>((@unsafe.Pointer)pT)).Value.FaPoslistReader = _sqlite3Fts5MallocZero(tls, (@unsafe.Pointer)((@unsafe.Pointer.To<TFts5Iter>((@unsafe.Pointer)pIter)).Value.FpIndex + 60), evalᴛ4);
                     if ((@unsafe.Pointer.To<TFts5TokenDataIter>((@unsafe.Pointer)pT)).Value.FaPoslistReader == (uintptr)0) {
                         return;
                     }
@@ -4594,14 +4465,16 @@ _2:;
                 if (libc.Uint32FromInt32((@unsafe.Pointer.To<TFts5Buffer>((@unsafe.Pointer)(pIter + 40))).Value.Fn) + libc.Uint32FromInt32(nByte + nHit * libc.Int32FromInt32(10)) <= libc.Uint32FromInt32((@unsafe.Pointer.To<TFts5Buffer>((@unsafe.Pointer)(pIter + 40))).Value.FnSpace)) {
                     v3 = 0;
                 } else {
-                    v3 = _sqlite3Fts5BufferSize(tls, (@unsafe.Pointer)((@unsafe.Pointer.To<TFts5Iter>((@unsafe.Pointer)pIter)).Value.FpIndex + 60), (@unsafe.Pointer)(pIter + 40), libc.Uint32FromInt32(nByte + nHit * (int32)10 + (@unsafe.Pointer.To<TFts5Buffer>((@unsafe.Pointer)(pIter + 40))).Value.Fn));
+                    var evalᴛ5 = libc.Uint32FromInt32(nByte + nHit * (int32)10 + (@unsafe.Pointer.To<TFts5Buffer>((@unsafe.Pointer)(pIter + 40))).Value.Fn);
+                    v3 = _sqlite3Fts5BufferSize(tls, (@unsafe.Pointer)((@unsafe.Pointer.To<TFts5Iter>((@unsafe.Pointer)pIter)).Value.FpIndex + 60), (@unsafe.Pointer)(pIter + 40), evalᴛ5);
                 }
                 if (v3 != 0) {
                     return;
                 }
                 if (eDetail == FTS5_DETAIL_FULL && (@unsafe.Pointer.To<TFts5TokenDataIter>((@unsafe.Pointer)pT)).Value.FnMapAlloc < (@unsafe.Pointer.To<TFts5TokenDataIter>((@unsafe.Pointer)pT)).Value.FnMap + (int64)nByte) {
                     nNew = ((@unsafe.Pointer.To<TFts5TokenDataIter>((@unsafe.Pointer)pT)).Value.FnMapAlloc + (int64)nByte) * (int64)2;
-                    aNew = Xsqlite3_realloc64(tls, (@unsafe.Pointer.To<TFts5TokenDataIter>((@unsafe.Pointer)pT)).Value.FaMap, libc.Uint64FromInt64(nNew) * (uint64)24);
+                    var evalᴛ6 = libc.Uint64FromInt64(nNew);
+                    aNew = Xsqlite3_realloc64(tls, (@unsafe.Pointer.To<TFts5TokenDataIter>((@unsafe.Pointer)pT)).Value.FaMap, evalᴛ6 * (uint64)24);
                     if (aNew == (uintptr)0) {
                         (@unsafe.Pointer.To<TFts5Index>((@unsafe.Pointer)(@unsafe.Pointer.To<TFts5Iter>((@unsafe.Pointer)pIter)).Value.FpIndex)).Value.Frc = (int32)SQLITE_NOMEM;
                         return;
@@ -4649,14 +4522,8 @@ _5:;
 }
 
 internal static void _fts5IterSetOutputs_Col100(ж<libc.TLS> tls, uintptr pIter, uintptr pSeg) {
-    uintptr a = default;
-    uintptr aOut = default;
-    uintptr aiCol = default;
-    uintptr aiColEnd = default;
-    uintptr pEnd = default;
-    uintptr v1 = default;
-    int32 iPrev = default;
-    int32 iPrevOut = default;
+    uintptr a = default, aOut = default, aiCol = default, aiColEnd = default, pEnd = default, v1 = default;
+    int32 iPrev = default, iPrevOut = default;
     _ = a;
     _ = aOut;
     _ = aiCol;
@@ -4708,8 +4575,7 @@ internal static void _fts5LeafSeek(ж<libc.TLS> tls, uintptr p, int32 bGe, uintp
     ref var iOff = ref heap(new Tu32(), out var ᏑiOff);
     Tu32 iPgidx = default;
     ref var iTermOff = ref heap(new Tu32(), out var ᏑiTermOff);
-    Tu32 n = default;
-    Tu32 nCmp = default;
+    Tu32 n = default, nCmp = default;
     ref var nKeep = ref heap(new Tu32(), out var ᏑnKeep);
     Tu32 nMatch = default;
     ref var nNew = ref heap(new Tu32(), out var ᏑnNew);
@@ -4748,7 +4614,9 @@ internal static void _fts5LeafSeek(ж<libc.TLS> tls, uintptr p, int32 bGe, uintp
         nNew = (uint32)(~@unsafe.Pointer.To<Tu8>(__ccgo_ptr(a + (uintptr)v1)));
         if ((Tu32)(nNew & (uint32)0x80) != 0) {
             iOff = iOff - 1;
-            iOff = iOff + libc.Uint32FromInt32(_sqlite3Fts5GetVarint32(ref (tls).DerefOrNull(), a + (uintptr)iOff, @unsafe.Pointer.FromPinnedBox(ᏑnNew)));
+            var evalᴛ1 = _sqlite3Fts5GetVarint32(ref (tls).DerefOrNull(), a + (uintptr)iOff, @unsafe.Pointer.FromPinnedBox(ᏑnNew));
+            var evalᴛ2 = libc.Uint32FromInt32(evalᴛ1);
+            iOff = iOff + evalᴛ2;
         }
         if (nKeep < nMatch) {
             goto search_failed;
@@ -4758,7 +4626,8 @@ internal static void _fts5LeafSeek(ж<libc.TLS> tls, uintptr p, int32 bGe, uintp
             return;
         }
         if (nKeep == nMatch) {
-            if (nNew < libc.Uint32FromInt32(nTerm) - nMatch) {
+            var evalᴛ3 = libc.Uint32FromInt32(nTerm);
+            if (nNew < evalᴛ3 - nMatch) {
                 v2 = nNew;
             } else {
                 v2 = libc.Uint32FromInt32(nTerm) - nMatch;
@@ -4805,7 +4674,9 @@ _3:;
         nKeep = (uint32)(~@unsafe.Pointer.To<Tu8>(__ccgo_ptr(a + (uintptr)v1)));
         if ((Tu32)(nKeep & (uint32)0x80) != 0) {
             iOff = iOff - 1;
-            iOff = iOff + libc.Uint32FromInt32(_sqlite3Fts5GetVarint32(ref (tls).DerefOrNull(), a + (uintptr)iOff, @unsafe.Pointer.FromPinnedBox(ᏑnKeep)));
+            var evalᴛ4 = _sqlite3Fts5GetVarint32(ref (tls).DerefOrNull(), a + (uintptr)iOff, @unsafe.Pointer.FromPinnedBox(ᏑnKeep));
+            var evalᴛ5 = libc.Uint32FromInt32(evalᴛ4);
+            iOff = iOff + evalᴛ5;
         }
     }
     goto search_failed;
@@ -4832,7 +4703,9 @@ search_failed:;
                         nKeep = (uint32)0;
                         iTermOff = iOff;
                         n = libc.Uint32FromInt32((@unsafe.Pointer.To<TFts5Data>((@unsafe.Pointer)(@unsafe.Pointer.To<TFts5SegIter>((@unsafe.Pointer)pIter)).Value.FpLeaf)).Value.Fnn);
-                        iOff = iOff + libc.Uint32FromInt32(_sqlite3Fts5GetVarint32(ref (tls).DerefOrNull(), a + (uintptr)iOff, @unsafe.Pointer.FromPinnedBox(ᏑnNew)));
+                        var evalᴛ6 = _sqlite3Fts5GetVarint32(ref (tls).DerefOrNull(), a + (uintptr)iOff, @unsafe.Pointer.FromPinnedBox(ᏑnNew));
+                        var evalᴛ7 = libc.Uint32FromInt32(evalᴛ6);
+                        iOff = iOff + evalᴛ7;
                         break;
                     }
                 }
@@ -4854,7 +4727,8 @@ search_success:;
         (@unsafe.Pointer.To<TFts5SegIter>((@unsafe.Pointer)pIter)).Value.FiEndofDoclist = (@unsafe.Pointer.To<TFts5Data>((@unsafe.Pointer)(@unsafe.Pointer.To<TFts5SegIter>((@unsafe.Pointer)pIter)).Value.FpLeaf)).Value.Fnn + (int32)1;
     } else {
         iPgidx = iPgidx + libc.Uint32FromInt32(_sqlite3Fts5GetVarint32(ref (tls).DerefOrNull(), a + (uintptr)iPgidx, @unsafe.Pointer.FromPinnedBox(ᏑnExtra)));
-        (@unsafe.Pointer.To<TFts5SegIter>((@unsafe.Pointer)pIter)).Value.FiEndofDoclist = libc.Int32FromUint32(iTermOff + libc.Uint32FromInt32(nExtra));
+        var evalᴛ8 = libc.Uint32FromInt32(nExtra);
+        (@unsafe.Pointer.To<TFts5SegIter>((@unsafe.Pointer)pIter)).Value.FiEndofDoclist = libc.Int32FromUint32(iTermOff + evalᴛ8);
     }
     (@unsafe.Pointer.To<TFts5SegIter>((@unsafe.Pointer)pIter)).Value.FiPgidxOff = libc.Int32FromUint32(iPgidx);
     _fts5SegIterLoadRowid(tls, p, pIter);
@@ -4863,9 +4737,7 @@ search_success:;
 
 internal static int32 /*r*/ _fts5MultiIterAdvanceRowid(ref libc.TLS tls, uintptr pIter, int32 iChanged, @unsafe.Pointer ppFirst) {
     int32 i = default;
-    uintptr pNew = default;
-    uintptr pOther = default;
-    uintptr pRes = default;
+    uintptr pNew = default, pOther = default, pRes = default;
     int64 v1 = default;
     _ = i;
     _ = pNew;
@@ -4940,14 +4812,8 @@ _1:;
 }
 
 internal static int32 /*r*/ _fts5MultiIterDoCompare(ж<libc.TLS> tls, uintptr pIter, int32 iOut) {
-    int32 i1 = default;
-    int32 i2 = default;
-    int32 iRes = default;
-    int32 res = default;
-    int32 v1 = default;
-    uintptr p1 = default;
-    uintptr p2 = default;
-    uintptr pRes = default;
+    int32 i1 = default, i2 = default, iRes = default, res = default, v1 = default;
+    uintptr p1 = default, p2 = default, pRes = default;
     _ = i1;
     _ = i2;
     _ = iRes;
@@ -4998,11 +4864,8 @@ internal static int32 /*r*/ _fts5MultiIterDoCompare(ж<libc.TLS> tls, uintptr pI
 }
 
 internal static void _fts5MultiIterFinishSetup(ж<libc.TLS> tls, uintptr p, uintptr pIter) {
-    int32 iEq = default;
-    int32 iIter = default;
-    int32 v2 = default;
-    uintptr pSeg = default;
-    uintptr pSeg1 = default;
+    int32 iEq = default, iIter = default, v2 = default;
+    uintptr pSeg = default, pSeg1 = default;
     _ = iEq;
     _ = iIter;
     _ = pSeg;
@@ -5038,10 +4901,8 @@ _1:;
 }
 
 internal static int32 /*r*/ _fts5MultiIterIsDeleted(ж<libc.TLS> tls, uintptr pIter) {
-    int32 iFirst = default;
-    int32 iPg = default;
-    uintptr pArray = default;
-    uintptr pSeg = default;
+    int32 iFirst = default, iPg = default;
+    uintptr pArray = default, pSeg = default;
     _ = iFirst;
     _ = iPg;
     _ = pArray;
@@ -5052,19 +4913,29 @@ internal static int32 /*r*/ _fts5MultiIterIsDeleted(ж<libc.TLS> tls, uintptr pI
     if ((@unsafe.Pointer.To<TFts5SegIter>((@unsafe.Pointer)pSeg)).Value.FpLeaf != 0 && pArray != 0) {
         iPg = libc.Int32FromUint64(libc.Uint64FromInt64((@unsafe.Pointer.To<TFts5SegIter>((@unsafe.Pointer)pSeg)).Value.FiRowid) % libc.Uint64FromInt32((@unsafe.Pointer.To<TFts5TombstoneArray>((@unsafe.Pointer)pArray)).Value.FnTombstone));
         if (~@unsafe.Pointer.To<uintptr>((@unsafe.Pointer)(pArray + 8 + (uintptr)iPg * 8)) == (uintptr)0) {
-            (@unsafe.Pointer.To<uintptr>((@unsafe.Pointer)(pArray + 8 + (uintptr)iPg * 8))).Value = _fts5DataRead(tls, (@unsafe.Pointer.To<TFts5Iter>((@unsafe.Pointer)pIter)).Value.FpIndex, ((int64)((@unsafe.Pointer.To<TFts5StructureSegment>((@unsafe.Pointer)(@unsafe.Pointer.To<TFts5SegIter>((@unsafe.Pointer)pSeg)).Value.FpSeg)).Value.FiSegid + libc.Int32FromInt32(1).Lsh((int64)(libc.Int32FromInt32(16))))).Lsh((int64)(libc.Int32FromInt32(FTS5_DATA_PAGE_B) + libc.Int32FromInt32(FTS5_DATA_HEIGHT_B) + libc.Int32FromInt32(FTS5_DATA_DLI_B))) + ((int64)libc.Int32FromInt32(0)).Lsh((int64)(libc.Int32FromInt32(FTS5_DATA_PAGE_B) + libc.Int32FromInt32(FTS5_DATA_HEIGHT_B))) + ((int64)libc.Int32FromInt32(0)).Lsh((int64)(libc.Int32FromInt32(FTS5_DATA_PAGE_B))) + (int64)iPg);
+            var evalᴛ1 = libc.Int32FromInt32(1);
+            var evalᴛ2 = libc.Int32FromInt32(16);
+            var evalᴛ3 = libc.Int32FromInt32(FTS5_DATA_PAGE_B);
+            var evalᴛ4 = libc.Int32FromInt32(FTS5_DATA_HEIGHT_B);
+            var evalᴛ5 = libc.Int32FromInt32(FTS5_DATA_DLI_B);
+            var evalᴛ6 = libc.Int32FromInt32(0);
+            var evalᴛ7 = libc.Int32FromInt32(FTS5_DATA_PAGE_B);
+            var evalᴛ8 = libc.Int32FromInt32(FTS5_DATA_HEIGHT_B);
+            var evalᴛ9 = libc.Int32FromInt32(0);
+            var evalᴛ10 = libc.Int32FromInt32(FTS5_DATA_PAGE_B);
+            (@unsafe.Pointer.To<uintptr>((@unsafe.Pointer)(pArray + 8 + (uintptr)iPg * 8))).Value = _fts5DataRead(tls, (@unsafe.Pointer.To<TFts5Iter>((@unsafe.Pointer)pIter)).Value.FpIndex, ((int64)((@unsafe.Pointer.To<TFts5StructureSegment>((@unsafe.Pointer)(@unsafe.Pointer.To<TFts5SegIter>((@unsafe.Pointer)pSeg)).Value.FpSeg)).Value.FiSegid + evalᴛ1.Lsh((int64)(evalᴛ2)))).Lsh((int64)(evalᴛ3 + evalᴛ4 + evalᴛ5)) + ((int64)evalᴛ6).Lsh((int64)(evalᴛ7 + evalᴛ8)) + ((int64)evalᴛ9).Lsh((int64)(evalᴛ10)) + (int64)iPg);
             if (~@unsafe.Pointer.To<uintptr>((@unsafe.Pointer)(pArray + 8 + (uintptr)iPg * 8)) == (uintptr)0) {
                 return 0;
             }
         }
-        return _fts5IndexTombstoneQuery(ref (tls).DerefOrNull(), ~@unsafe.Pointer.To<uintptr>((@unsafe.Pointer)(pArray + 8 + (uintptr)iPg * 8)), (@unsafe.Pointer.To<TFts5TombstoneArray>((@unsafe.Pointer)pArray)).Value.FnTombstone, libc.Uint64FromInt64((@unsafe.Pointer.To<TFts5SegIter>((@unsafe.Pointer)pSeg)).Value.FiRowid));
+        var evalᴛ11 = libc.Uint64FromInt64((@unsafe.Pointer.To<TFts5SegIter>((@unsafe.Pointer)pSeg)).Value.FiRowid);
+        return _fts5IndexTombstoneQuery(ref (tls).DerefOrNull(), ~@unsafe.Pointer.To<uintptr>((@unsafe.Pointer)(pArray + 8 + (uintptr)iPg * 8)), (@unsafe.Pointer.To<TFts5TombstoneArray>((@unsafe.Pointer)pArray)).Value.FnTombstone, evalᴛ11);
     }
     return 0;
 }
 
 internal static void _fts5MultiIterNew2(ж<libc.TLS> tls, uintptr p, uintptr pData, int32 bDesc, @unsafe.Pointer ppOut) {
-    uintptr pIter = default;
-    uintptr pNew = default;
+    uintptr pIter = default, pNew = default;
     _ = pIter;
     _ = pNew;
     pNew = _fts5MultiIterAlloc(tls, p, (int32)2);
@@ -5093,83 +4964,68 @@ internal static void _fts5MultiIterNew2(ж<libc.TLS> tls, uintptr p, uintptr pDa
     _fts5DataRelease(tls, pData);
 }
 
-internal static void _fts5MultiIterNext(ж<libc.TLS> tls, uintptr p, uintptr pIter, int32 bFrom, Ti64 iFrom) {
-    GoFrame ᒐ = default;
-    try {
-        var bp = tls.Alloc(16);
-        defer(tls.Free, (nint)16, ref ᒐ);
-        int32 bUseFrom = default;
-        int32 iFirst = default;
-        ref var pSeg = ref heap(new uintptr(), out var ᏑpSeg);
-        int32 _ᴛ1 = default;
-        _ = bUseFrom;
-        _ = iFirst;
-        _ = pSeg;
-        bUseFrom = bFrom;
-        while ((@unsafe.Pointer.To<TFts5Index>((@unsafe.Pointer)p)).Value.Frc == SQLITE_OK) {
-            iFirst = libc.Int32FromUint16((@unsafe.Pointer.To<TFts5CResult>(__ccgo_ptr((@unsafe.Pointer.To<TFts5Iter>((@unsafe.Pointer)pIter)).Value.FaFirst + 1 * 4))).Value.FiFirst);
-            (@unsafe.Pointer.To<int32>(__ccgo_ptr(bp))).Value = 0;
-            pSeg = pIter + 104 + (uintptr)iFirst * 128;
-            if (bUseFrom != 0 && (@unsafe.Pointer.To<TFts5SegIter>((@unsafe.Pointer)pSeg)).Value.FpDlidx != 0) {
-                _fts5SegIterNextFrom(tls, p, pSeg, iFrom);
-            } else {
-                GoFuncCookie.Func<Action<ж<libc.TLS>, uintptr, uintptr, uintptr>>((@unsafe.Pointer.To<TFts5SegIter>((@unsafe.Pointer)pSeg)).Value.FxNext)(tls, p, pSeg, bp);
+internal static void _fts5MultiIterNext(ж<libc.TLS> tls, uintptr p, uintptr pIter, int32 bFrom, Ti64 iFrom) { GoFrame ᒐ = default; try {
+    var bp = tls.Alloc(16);
+    defer(tls.Free, (nint)16, ref ᒐ);
+    int32 bUseFrom = default, iFirst = default;
+    ref var pSeg = ref heap(new uintptr(), out var ᏑpSeg);
+    int32 _ᴛ1 = default;
+    _ = bUseFrom;
+    _ = iFirst;
+    _ = pSeg;
+    bUseFrom = bFrom;
+    while ((@unsafe.Pointer.To<TFts5Index>((@unsafe.Pointer)p)).Value.Frc == SQLITE_OK) {
+        iFirst = libc.Int32FromUint16((@unsafe.Pointer.To<TFts5CResult>(__ccgo_ptr((@unsafe.Pointer.To<TFts5Iter>((@unsafe.Pointer)pIter)).Value.FaFirst + 1 * 4))).Value.FiFirst);
+        (@unsafe.Pointer.To<int32>(__ccgo_ptr(bp))).Value = 0;
+        pSeg = pIter + 104 + (uintptr)iFirst * 128;
+        if (bUseFrom != 0 && (@unsafe.Pointer.To<TFts5SegIter>((@unsafe.Pointer)pSeg)).Value.FpDlidx != 0) {
+            _fts5SegIterNextFrom(tls, p, pSeg, iFrom);
+        } else {
+            GoFuncCookie.Func<Action<ж<libc.TLS>, uintptr, uintptr, uintptr>>((@unsafe.Pointer.To<TFts5SegIter>((@unsafe.Pointer)pSeg)).Value.FxNext)(tls, p, pSeg, bp);
+        }
+        if ((@unsafe.Pointer.To<TFts5SegIter>((@unsafe.Pointer)pSeg)).Value.FpLeaf == (uintptr)0 || ~@unsafe.Pointer.To<int32>(__ccgo_ptr(bp)) != 0 || _fts5MultiIterAdvanceRowid(ref (tls).DerefOrNull(), pIter, iFirst, @unsafe.Pointer.FromBox(ᏑpSeg)) != 0) {
+            _fts5MultiIterAdvanced(tls, p, pIter, iFirst, (int32)1);
+            _fts5MultiIterSetEof(ref (tls).DerefOrNull(), pIter);
+            pSeg = pIter + 104 + (uintptr)(@unsafe.Pointer.To<TFts5CResult>(__ccgo_ptr((@unsafe.Pointer.To<TFts5Iter>((@unsafe.Pointer)pIter)).Value.FaFirst + 1 * 4))).Value.FiFirst * 128;
+            if ((@unsafe.Pointer.To<TFts5SegIter>((@unsafe.Pointer)pSeg)).Value.FpLeaf == (uintptr)0) {
+                return;
             }
+        }
+        if ((libc.Int32FromUint8((@unsafe.Pointer.To<TFts5Iter>((@unsafe.Pointer)pIter)).Value.FbSkipEmpty) == 0 || (@unsafe.Pointer.To<TFts5SegIter>((@unsafe.Pointer)pSeg)).Value.FnPos != 0) && 0 == _fts5MultiIterIsDeleted(tls, pIter)) {
+            GoFuncCookie.Func<Action<ж<libc.TLS>, uintptr, uintptr>>((@unsafe.Pointer.To<TFts5Iter>((@unsafe.Pointer)pIter)).Value.FxSetOutputs)(tls, pIter, pSeg);
+            return;
+        }
+        bUseFrom = 0;
+    }
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } }
+
+internal static void _fts5MultiIterNext2(ж<libc.TLS> tls, uintptr p, uintptr pIter, @unsafe.Pointer pbNewTerm) { GoFrame ᒐ = default; try {
+    var bp = tls.Alloc(16);
+    defer(tls.Free, (nint)16, ref ᒐ);
+    int32 iFirst = default;
+    ref var pSeg = ref heap(new uintptr(), out var ᏑpSeg);
+    int32 _ᴛ1 = default;
+    _ = iFirst;
+    _ = pSeg;
+    if ((@unsafe.Pointer.To<TFts5Index>((@unsafe.Pointer)p)).Value.Frc == SQLITE_OK) {
+        (@unsafe.Pointer.To<int32>(pbNewTerm)).Value = 0;
+        for (var cond = true; cond; cond = (_fts5MultiIterIsEmpty(ref (tls).DerefOrNull(), p, pIter) != 0 || _fts5MultiIterIsDeleted(tls, pIter) != 0) && (@unsafe.Pointer.To<TFts5Index>((@unsafe.Pointer)p)).Value.Frc == SQLITE_OK) {
+            iFirst = libc.Int32FromUint16((@unsafe.Pointer.To<TFts5CResult>(__ccgo_ptr((@unsafe.Pointer.To<TFts5Iter>((@unsafe.Pointer)pIter)).Value.FaFirst + 1 * 4))).Value.FiFirst);
+            pSeg = pIter + 104 + (uintptr)iFirst * 128;
+            (@unsafe.Pointer.To<int32>(__ccgo_ptr(bp))).Value = 0;
+            GoFuncCookie.Func<Action<ж<libc.TLS>, uintptr, uintptr, uintptr>>((@unsafe.Pointer.To<TFts5SegIter>((@unsafe.Pointer)pSeg)).Value.FxNext)(tls, p, pSeg, bp);
             if ((@unsafe.Pointer.To<TFts5SegIter>((@unsafe.Pointer)pSeg)).Value.FpLeaf == (uintptr)0 || ~@unsafe.Pointer.To<int32>(__ccgo_ptr(bp)) != 0 || _fts5MultiIterAdvanceRowid(ref (tls).DerefOrNull(), pIter, iFirst, @unsafe.Pointer.FromBox(ᏑpSeg)) != 0) {
                 _fts5MultiIterAdvanced(tls, p, pIter, iFirst, (int32)1);
                 _fts5MultiIterSetEof(ref (tls).DerefOrNull(), pIter);
-                pSeg = pIter + 104 + (uintptr)(@unsafe.Pointer.To<TFts5CResult>(__ccgo_ptr((@unsafe.Pointer.To<TFts5Iter>((@unsafe.Pointer)pIter)).Value.FaFirst + 1 * 4))).Value.FiFirst * 128;
-                if ((@unsafe.Pointer.To<TFts5SegIter>((@unsafe.Pointer)pSeg)).Value.FpLeaf == (uintptr)0) {
-                    return;
-                }
-            }
-            if ((libc.Int32FromUint8((@unsafe.Pointer.To<TFts5Iter>((@unsafe.Pointer)pIter)).Value.FbSkipEmpty) == 0 || (@unsafe.Pointer.To<TFts5SegIter>((@unsafe.Pointer)pSeg)).Value.FnPos != 0) && 0 == _fts5MultiIterIsDeleted(tls, pIter)) {
-                GoFuncCookie.Func<Action<ж<libc.TLS>, uintptr, uintptr>>((@unsafe.Pointer.To<TFts5Iter>((@unsafe.Pointer)pIter)).Value.FxSetOutputs)(tls, pIter, pSeg);
-                return;
-            }
-            bUseFrom = 0;
-        }
-    }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-}
-
-internal static void _fts5MultiIterNext2(ж<libc.TLS> tls, uintptr p, uintptr pIter, @unsafe.Pointer pbNewTerm) {
-    GoFrame ᒐ = default;
-    try {
-        var bp = tls.Alloc(16);
-        defer(tls.Free, (nint)16, ref ᒐ);
-        int32 iFirst = default;
-        ref var pSeg = ref heap(new uintptr(), out var ᏑpSeg);
-        int32 _ᴛ1 = default;
-        _ = iFirst;
-        _ = pSeg;
-        if ((@unsafe.Pointer.To<TFts5Index>((@unsafe.Pointer)p)).Value.Frc == SQLITE_OK) {
-            (@unsafe.Pointer.To<int32>(pbNewTerm)).Value = 0;
-            for (var cond = true; cond; cond = (_fts5MultiIterIsEmpty(ref (tls).DerefOrNull(), p, pIter) != 0 || _fts5MultiIterIsDeleted(tls, pIter) != 0) && (@unsafe.Pointer.To<TFts5Index>((@unsafe.Pointer)p)).Value.Frc == SQLITE_OK) {
-                iFirst = libc.Int32FromUint16((@unsafe.Pointer.To<TFts5CResult>(__ccgo_ptr((@unsafe.Pointer.To<TFts5Iter>((@unsafe.Pointer)pIter)).Value.FaFirst + 1 * 4))).Value.FiFirst);
-                pSeg = pIter + 104 + (uintptr)iFirst * 128;
-                (@unsafe.Pointer.To<int32>(__ccgo_ptr(bp))).Value = 0;
-                GoFuncCookie.Func<Action<ж<libc.TLS>, uintptr, uintptr, uintptr>>((@unsafe.Pointer.To<TFts5SegIter>((@unsafe.Pointer)pSeg)).Value.FxNext)(tls, p, pSeg, bp);
-                if ((@unsafe.Pointer.To<TFts5SegIter>((@unsafe.Pointer)pSeg)).Value.FpLeaf == (uintptr)0 || ~@unsafe.Pointer.To<int32>(__ccgo_ptr(bp)) != 0 || _fts5MultiIterAdvanceRowid(ref (tls).DerefOrNull(), pIter, iFirst, @unsafe.Pointer.FromBox(ᏑpSeg)) != 0) {
-                    _fts5MultiIterAdvanced(tls, p, pIter, iFirst, (int32)1);
-                    _fts5MultiIterSetEof(ref (tls).DerefOrNull(), pIter);
-                    (@unsafe.Pointer.To<int32>(pbNewTerm)).Value = (int32)1;
-                }
+                (@unsafe.Pointer.To<int32>(pbNewTerm)).Value = (int32)1;
             }
         }
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-}
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } }
 
 internal static uintptr /*r*/ _fts5ParseColset(ж<libc.TLS> tls, uintptr pParse, uintptr p, int32 iCol) {
-    uintptr aiCol = default;
-    uintptr pNew = default;
-    int32 i = default;
-    int32 j = default;
-    int32 nCol = default;
-    int32 v1 = default;
+    uintptr aiCol = default, pNew = default;
+    int32 i = default, j = default, nCol = default, v1 = default;
     _ = aiCol;
     _ = i;
     _ = j;
@@ -5219,14 +5075,8 @@ _3:;
 }
 
 internal static uintptr /*r*/ _fts5ParsePhraseToAnd(ж<libc.TLS> tls, @unsafe.Pointer pParse, uintptr pNear) {
-    int32 ii = default;
-    int32 nByte = default;
-    int32 nTerm = default;
-    int32 v2 = default;
-    uintptr p = default;
-    uintptr pPhrase = default;
-    uintptr pRet = default;
-    uintptr pTo = default;
+    int32 ii = default, nByte = default, nTerm = default, v2 = default;
+    uintptr p = default, pPhrase = default, pRet = default, pTo = default;
     @unsafe.Pointer v3 = default;
     _ = ii;
     _ = nByte;
@@ -5299,7 +5149,11 @@ internal static void _fts5PoslistOffsetsCallback(ж<libc.TLS> tls, uintptr pUnus
             iVal = iVal + ((@unsafe.Pointer.To<TPoslistOffsetsCtx>((@unsafe.Pointer)pCtx)).Value.FiRead - (int32)2);
             (@unsafe.Pointer.To<TPoslistOffsetsCtx>((@unsafe.Pointer)pCtx)).Value.FiRead = iVal;
             if (_fts5IndexColsetTest(ref (tls).DerefOrNull(), (@unsafe.Pointer.To<TPoslistOffsetsCtx>((@unsafe.Pointer)pCtx)).Value.FpColset, iVal) != 0) {
-                (@unsafe.Pointer.To<int32>(__ccgo_ptr((@unsafe.Pointer.To<TPoslistOffsetsCtx>((@unsafe.Pointer)pCtx)).Value.FpBuf + 8))).Value += _sqlite3Fts5PutVarint(tls, (@unsafe.Pointer)((@unsafe.Pointer.To<TFts5Buffer>((@unsafe.Pointer)(@unsafe.Pointer.To<TPoslistOffsetsCtx>((@unsafe.Pointer)pCtx)).Value.FpBuf)).Value.Fp + (uintptr)(@unsafe.Pointer.To<TFts5Buffer>((@unsafe.Pointer)(@unsafe.Pointer.To<TPoslistOffsetsCtx>((@unsafe.Pointer)pCtx)).Value.FpBuf)).Value.Fn), libc.Uint64FromInt32(iVal + libc.Int32FromInt32(2) - (@unsafe.Pointer.To<TPoslistOffsetsCtx>((@unsafe.Pointer)pCtx)).Value.FiWrite));
+                var evalᴛ1 = __ccgo_ptr((@unsafe.Pointer.To<TPoslistOffsetsCtx>((@unsafe.Pointer)pCtx)).Value.FpBuf + 8);
+                var evalᴛ2 = libc.Int32FromInt32(2);
+                var evalᴛ3 = libc.Uint64FromInt32(iVal + evalᴛ2 - (@unsafe.Pointer.To<TPoslistOffsetsCtx>((@unsafe.Pointer)pCtx)).Value.FiWrite);
+                var evalᴛ4 = _sqlite3Fts5PutVarint(tls, (@unsafe.Pointer)((@unsafe.Pointer.To<TFts5Buffer>((@unsafe.Pointer)(@unsafe.Pointer.To<TPoslistOffsetsCtx>((@unsafe.Pointer)pCtx)).Value.FpBuf)).Value.Fp + (uintptr)(@unsafe.Pointer.To<TFts5Buffer>((@unsafe.Pointer)(@unsafe.Pointer.To<TPoslistOffsetsCtx>((@unsafe.Pointer)pCtx)).Value.FpBuf)).Value.Fn), evalᴛ3);
+                (@unsafe.Pointer.To<int32>(evalᴛ1)).Value += evalᴛ4;
                 (@unsafe.Pointer.To<TPoslistOffsetsCtx>((@unsafe.Pointer)pCtx)).Value.FiWrite = iVal;
             }
         }
@@ -5307,8 +5161,7 @@ internal static void _fts5PoslistOffsetsCallback(ж<libc.TLS> tls, uintptr pUnus
 }
 
 internal static void _fts5SegIterAllocTombstone(ж<libc.TLS> tls, uintptr p, uintptr pIter) {
-    Ti64 nByte = default;
-    Ti64 nTomb = default;
+    Ti64 nByte = default, nTomb = default;
     uintptr pNew = default;
     _ = nByte;
     _ = nTomb;
@@ -5327,8 +5180,7 @@ internal static void _fts5SegIterAllocTombstone(ж<libc.TLS> tls, uintptr p, uin
 
 internal static void _fts5SegIterGotoPage(ж<libc.TLS> tls, uintptr p, uintptr pIter, int32 iLeafPgno) {
     uintptr a = default;
-    int32 iOff = default;
-    int32 n = default;
+    int32 iOff = default, n = default;
     _ = a;
     _ = iOff;
     _ = n;
@@ -5462,15 +5314,16 @@ internal static void _fts5SegIterLoadTerm(ж<libc.TLS> tls, uintptr p, uintptr p
     if ((@unsafe.Pointer.To<TFts5SegIter>((@unsafe.Pointer)pIter)).Value.FiPgidxOff >= (@unsafe.Pointer.To<TFts5Data>((@unsafe.Pointer)(@unsafe.Pointer.To<TFts5SegIter>((@unsafe.Pointer)pIter)).Value.FpLeaf)).Value.Fnn) {
         (@unsafe.Pointer.To<TFts5SegIter>((@unsafe.Pointer)pIter)).Value.FiEndofDoclist = (@unsafe.Pointer.To<TFts5Data>((@unsafe.Pointer)(@unsafe.Pointer.To<TFts5SegIter>((@unsafe.Pointer)pIter)).Value.FpLeaf)).Value.Fnn + (int32)1;
     } else {
-        (@unsafe.Pointer.To<int32>(__ccgo_ptr(pIter + 64))).Value += _sqlite3Fts5GetVarint32(ref (tls).DerefOrNull(), a + (uintptr)(@unsafe.Pointer.To<TFts5SegIter>((@unsafe.Pointer)pIter)).Value.FiPgidxOff, @unsafe.Pointer.FromPinnedBox(ᏑnExtra));
+        var evalᴛ1 = __ccgo_ptr(pIter + 64);
+        var evalᴛ2 = _sqlite3Fts5GetVarint32(ref (tls).DerefOrNull(), a + (uintptr)(@unsafe.Pointer.To<TFts5SegIter>((@unsafe.Pointer)pIter)).Value.FiPgidxOff, @unsafe.Pointer.FromPinnedBox(ᏑnExtra));
+        (@unsafe.Pointer.To<int32>(evalᴛ1)).Value += evalᴛ2;
         (@unsafe.Pointer.To<int32>(__ccgo_ptr(pIter + 68))).Value += nExtra;
     }
     _fts5SegIterLoadRowid(tls, p, pIter);
 }
 
 internal static void _fts5SegIterNext(ж<libc.TLS> tls, uintptr p, uintptr pIter, uintptr pbNewTerm) {
-    uintptr a = default;
-    uintptr pLeaf = default;
+    uintptr a = default, pLeaf = default;
     ref var pList = ref heap(new uintptr(), out var ᏑpList);
     ref var zTerm = ref heap(new uintptr(), out var ᏑzTerm);
     uintptr v1 = default;
@@ -5508,11 +5361,15 @@ internal static void _fts5SegIterNext(ж<libc.TLS> tls, uintptr p, uintptr pIter
     if (iOff < n) {
         if (iOff >= (@unsafe.Pointer.To<TFts5SegIter>((@unsafe.Pointer)pIter)).Value.FiEndofDoclist) {
             bNewTerm = (int32)1;
-            if (iOff != _fts5LeafFirstTermOff(ref (tls).DerefOrNull(), pLeaf)) {
-                iOff = iOff + _sqlite3Fts5GetVarint32(ref (tls).DerefOrNull(), a + (uintptr)iOff, @unsafe.Pointer.FromPinnedBox(ᏑnKeep));
+            var evalᴛ1 = _fts5LeafFirstTermOff(ref (tls).DerefOrNull(), pLeaf);
+            if (iOff != evalᴛ1) {
+                var evalᴛ2 = _sqlite3Fts5GetVarint32(ref (tls).DerefOrNull(), a + (uintptr)iOff, @unsafe.Pointer.FromPinnedBox(ᏑnKeep));
+                iOff = iOff + evalᴛ2;
             }
         } else {
-            iOff = iOff + libc.Int32FromUint8(_sqlite3Fts5GetVarint(ref (tls).DerefOrNull(), (@unsafe.Pointer)(a + (uintptr)iOff), @unsafe.Pointer.FromPinnedBox(ᏑiDelta)));
+            var evalᴛ3 = _sqlite3Fts5GetVarint(ref (tls).DerefOrNull(), (@unsafe.Pointer)(a + (uintptr)iOff), @unsafe.Pointer.FromPinnedBox(ᏑiDelta));
+            var evalᴛ4 = libc.Int32FromUint8(evalᴛ3);
+            iOff = iOff + evalᴛ4;
             v1 = pIter + 112;
             (@unsafe.Pointer.To<Ti64>((@unsafe.Pointer)v1)).Value = (Ti64)((uint64)(~@unsafe.Pointer.To<Ti64>((@unsafe.Pointer)v1)) + iDelta);
         }
@@ -5550,14 +5407,18 @@ internal static void _fts5SegIterNext(ж<libc.TLS> tls, uintptr p, uintptr pIter
                 v2 = libc.Int32FromUint16(_fts5GetU16(ref (tls).DerefOrNull(), (@unsafe.Pointer.To<TFts5Data>((@unsafe.Pointer)pLeaf)).Value.Fp));
                 iOff = v2;
                 if (v2 != 0 && iOff < (@unsafe.Pointer.To<TFts5Data>((@unsafe.Pointer)pLeaf)).Value.FszLeaf) {
-                    iOff = iOff + libc.Int32FromUint8(_sqlite3Fts5GetVarint(ref (tls).DerefOrNull(), (@unsafe.Pointer)((@unsafe.Pointer.To<TFts5Data>((@unsafe.Pointer)pLeaf)).Value.Fp + (uintptr)iOff), (@unsafe.Pointer)(pIter + 112)));
+                    var evalᴛ5 = _sqlite3Fts5GetVarint(ref (tls).DerefOrNull(), (@unsafe.Pointer)((@unsafe.Pointer.To<TFts5Data>((@unsafe.Pointer)pLeaf)).Value.Fp + (uintptr)iOff), (@unsafe.Pointer)(pIter + 112));
+                    var evalᴛ6 = libc.Int32FromUint8(evalᴛ5);
+                    iOff = iOff + evalᴛ6;
                     (@unsafe.Pointer.To<TFts5SegIter>((@unsafe.Pointer)pIter)).Value.FiLeafOffset = (int64)iOff;
                     if ((@unsafe.Pointer.To<TFts5Data>((@unsafe.Pointer)pLeaf)).Value.Fnn > (@unsafe.Pointer.To<TFts5Data>((@unsafe.Pointer)pLeaf)).Value.FszLeaf) {
-                        (@unsafe.Pointer.To<TFts5SegIter>((@unsafe.Pointer)pIter)).Value.FiPgidxOff = (@unsafe.Pointer.To<TFts5Data>((@unsafe.Pointer)pLeaf)).Value.FszLeaf + _sqlite3Fts5GetVarint32(ref (tls).DerefOrNull(), (@unsafe.Pointer.To<TFts5Data>((@unsafe.Pointer)pLeaf)).Value.Fp + (uintptr)(@unsafe.Pointer.To<TFts5Data>((@unsafe.Pointer)pLeaf)).Value.FszLeaf, (@unsafe.Pointer)(pIter + 68));
+                        var evalᴛ7 = _sqlite3Fts5GetVarint32(ref (tls).DerefOrNull(), (@unsafe.Pointer.To<TFts5Data>((@unsafe.Pointer)pLeaf)).Value.Fp + (uintptr)(@unsafe.Pointer.To<TFts5Data>((@unsafe.Pointer)pLeaf)).Value.FszLeaf, (@unsafe.Pointer)(pIter + 68));
+                        (@unsafe.Pointer.To<TFts5SegIter>((@unsafe.Pointer)pIter)).Value.FiPgidxOff = (@unsafe.Pointer.To<TFts5Data>((@unsafe.Pointer)pLeaf)).Value.FszLeaf + evalᴛ7;
                     }
                 } else {
                     if ((@unsafe.Pointer.To<TFts5Data>((@unsafe.Pointer)pLeaf)).Value.Fnn > (@unsafe.Pointer.To<TFts5Data>((@unsafe.Pointer)pLeaf)).Value.FszLeaf) {
-                        (@unsafe.Pointer.To<TFts5SegIter>((@unsafe.Pointer)pIter)).Value.FiPgidxOff = (@unsafe.Pointer.To<TFts5Data>((@unsafe.Pointer)pLeaf)).Value.FszLeaf + _sqlite3Fts5GetVarint32(ref (tls).DerefOrNull(), (@unsafe.Pointer.To<TFts5Data>((@unsafe.Pointer)pLeaf)).Value.Fp + (uintptr)(@unsafe.Pointer.To<TFts5Data>((@unsafe.Pointer)pLeaf)).Value.FszLeaf, @unsafe.Pointer.FromPinnedBox(ᏑiOff));
+                        var evalᴛ8 = _sqlite3Fts5GetVarint32(ref (tls).DerefOrNull(), (@unsafe.Pointer.To<TFts5Data>((@unsafe.Pointer)pLeaf)).Value.Fp + (uintptr)(@unsafe.Pointer.To<TFts5Data>((@unsafe.Pointer)pLeaf)).Value.FszLeaf, @unsafe.Pointer.FromPinnedBox(ᏑiOff));
+                        (@unsafe.Pointer.To<TFts5SegIter>((@unsafe.Pointer)pIter)).Value.FiPgidxOff = (@unsafe.Pointer.To<TFts5Data>((@unsafe.Pointer)pLeaf)).Value.FszLeaf + evalᴛ8;
                         (@unsafe.Pointer.To<TFts5SegIter>((@unsafe.Pointer)pIter)).Value.FiLeafOffset = (int64)iOff;
                         (@unsafe.Pointer.To<TFts5SegIter>((@unsafe.Pointer)pIter)).Value.FiEndofDoclist = iOff;
                         bNewTerm = (int32)1;
@@ -5589,9 +5450,12 @@ internal static void _fts5SegIterNext(ж<libc.TLS> tls, uintptr p, uintptr pIter
             nSz = libc.Int32FromUint8(~@unsafe.Pointer.To<Tu8>(__ccgo_ptr((@unsafe.Pointer.To<TFts5Data>((@unsafe.Pointer)(@unsafe.Pointer.To<TFts5SegIter>((@unsafe.Pointer)pIter)).Value.FpLeaf)).Value.Fp + (uintptr)v3)));
             if ((nSz & (int32)0x80) != 0) {
                 (@unsafe.Pointer.To<TFts5SegIter>((@unsafe.Pointer)pIter)).Value.FiLeafOffset = (@unsafe.Pointer.To<TFts5SegIter>((@unsafe.Pointer)pIter)).Value.FiLeafOffset - 1;
-                (@unsafe.Pointer.To<Ti64>(__ccgo_ptr(pIter + 32))).Value += (int64)_sqlite3Fts5GetVarint32(ref (tls).DerefOrNull(), (@unsafe.Pointer.To<TFts5Data>((@unsafe.Pointer)(@unsafe.Pointer.To<TFts5SegIter>((@unsafe.Pointer)pIter)).Value.FpLeaf)).Value.Fp + (uintptr)(@unsafe.Pointer.To<TFts5SegIter>((@unsafe.Pointer)pIter)).Value.FiLeafOffset, @unsafe.Pointer.FromPinnedBox(ᏑnSz));
+                var evalᴛ9 = __ccgo_ptr(pIter + 32);
+                var evalᴛ10 = _sqlite3Fts5GetVarint32(ref (tls).DerefOrNull(), (@unsafe.Pointer.To<TFts5Data>((@unsafe.Pointer)(@unsafe.Pointer.To<TFts5SegIter>((@unsafe.Pointer)pIter)).Value.FpLeaf)).Value.Fp + (uintptr)(@unsafe.Pointer.To<TFts5SegIter>((@unsafe.Pointer)pIter)).Value.FiLeafOffset, @unsafe.Pointer.FromPinnedBox(ᏑnSz));
+                (@unsafe.Pointer.To<Ti64>(evalᴛ9)).Value += (int64)evalᴛ10;
             }
-            (@unsafe.Pointer.To<TFts5SegIter>((@unsafe.Pointer)pIter)).Value.FbDel = libc.Uint8FromInt32(nSz & libc.Int32FromInt32(0x0001));
+            var evalᴛ11 = libc.Int32FromInt32(0x0001);
+            (@unsafe.Pointer.To<TFts5SegIter>((@unsafe.Pointer)pIter)).Value.FbDel = libc.Uint8FromInt32(nSz & evalᴛ11);
             (@unsafe.Pointer.To<TFts5SegIter>((@unsafe.Pointer)pIter)).Value.FnPos = nSz >> (int)((int32)1);
         }
     }
@@ -5669,22 +5533,9 @@ next_none_eof:;
 }
 
 internal static void _fts5SegIterReverse(ж<libc.TLS> tls, uintptr p, uintptr pIter) {
-    int32 bTermless = default;
-    int32 iEnd = default;
-    int32 iOff = default;
-    int32 iPoslist = default;
-    int32 iRowid = default;
-    int32 iSegid = default;
-    int32 pgno = default;
-    int32 pgnoLast = default;
-    int32 v1 = default;
+    int32 bTermless = default, iEnd = default, iOff = default, iPoslist = default, iRowid = default, iSegid = default, pgno = default, pgnoLast = default, v1 = default;
     Ti64 iAbs = default;
-    uintptr pDlidx = default;
-    uintptr pLast = default;
-    uintptr pLeaf = default;
-    uintptr pNew = default;
-    uintptr pSeg = default;
-    uintptr tmp = default;
+    uintptr pDlidx = default, pLast = default, pLeaf = default, pNew = default, pSeg = default, tmp = default;
     _ = bTermless;
     _ = iAbs;
     _ = iEnd;
@@ -5731,7 +5582,15 @@ internal static void _fts5SegIterReverse(ж<libc.TLS> tls, uintptr p, uintptr pI
                 if (!(!((@unsafe.Pointer.To<TFts5Index>((@unsafe.Pointer)p)).Value.Frc != 0) && pgno <= (@unsafe.Pointer.To<TFts5StructureSegment>((@unsafe.Pointer)pSeg)).Value.FpgnoLast)) {
                     break;
                 }
-                iAbs = ((int64)(@unsafe.Pointer.To<TFts5StructureSegment>((@unsafe.Pointer)pSeg)).Value.FiSegid).Lsh((int64)(libc.Int32FromInt32(FTS5_DATA_PAGE_B) + libc.Int32FromInt32(FTS5_DATA_HEIGHT_B) + libc.Int32FromInt32(FTS5_DATA_DLI_B))) + ((int64)libc.Int32FromInt32(0)).Lsh((int64)(libc.Int32FromInt32(FTS5_DATA_PAGE_B) + libc.Int32FromInt32(FTS5_DATA_HEIGHT_B))) + ((int64)libc.Int32FromInt32(0)).Lsh((int64)(libc.Int32FromInt32(FTS5_DATA_PAGE_B))) + (int64)pgno;
+                var evalᴛ1 = libc.Int32FromInt32(FTS5_DATA_PAGE_B);
+                var evalᴛ2 = libc.Int32FromInt32(FTS5_DATA_HEIGHT_B);
+                var evalᴛ3 = libc.Int32FromInt32(FTS5_DATA_DLI_B);
+                var evalᴛ4 = libc.Int32FromInt32(0);
+                var evalᴛ5 = libc.Int32FromInt32(FTS5_DATA_PAGE_B);
+                var evalᴛ6 = libc.Int32FromInt32(FTS5_DATA_HEIGHT_B);
+                var evalᴛ7 = libc.Int32FromInt32(0);
+                var evalᴛ8 = libc.Int32FromInt32(FTS5_DATA_PAGE_B);
+                iAbs = ((int64)(@unsafe.Pointer.To<TFts5StructureSegment>((@unsafe.Pointer)pSeg)).Value.FiSegid).Lsh((int64)(evalᴛ1 + evalᴛ2 + evalᴛ3)) + ((int64)evalᴛ4).Lsh((int64)(evalᴛ5 + evalᴛ6)) + ((int64)evalᴛ7).Lsh((int64)(evalᴛ8)) + (int64)pgno;
                 pNew = _fts5LeafRead(tls, p, iAbs);
                 if (pNew != 0) {
                     iRowid = libc.Int32FromUint16(_fts5GetU16(ref (tls).DerefOrNull(), (@unsafe.Pointer.To<TFts5Data>((@unsafe.Pointer)pNew)).Value.Fp));
@@ -5776,14 +5635,9 @@ _2:;
 }
 
 internal static void _fts5SegIterReverseInitPage(ж<libc.TLS> tls, uintptr p, uintptr pIter) {
-    uintptr a = default;
-    uintptr aNew = default;
-    uintptr v1 = default;
+    uintptr a = default, aNew = default, v1 = default;
     ref var bDummy = ref heap(new int32(), out var ᏑbDummy);
-    int32 eDetail = default;
-    int32 i = default;
-    int32 iRowidOffset = default;
-    int32 n = default;
+    int32 eDetail = default, i = default, iRowidOffset = default, n = default;
     ref var nPos = ref heap(new int32(), out var ᏑnPos);
     int32 v2 = default;
     ref var iDelta = ref heap(new Tu64(), out var ᏑiDelta);
@@ -5832,7 +5686,8 @@ internal static void _fts5SegIterReverseInitPage(ж<libc.TLS> tls, uintptr p, ui
         (@unsafe.Pointer.To<Ti64>((@unsafe.Pointer)v1)).Value = (Ti64)((uint64)(~@unsafe.Pointer.To<Ti64>((@unsafe.Pointer)v1)) + iDelta);
         if (iRowidOffset >= (@unsafe.Pointer.To<TFts5SegIter>((@unsafe.Pointer)pIter)).Value.FnRowidOffset) {
             nNew = (int64)((@unsafe.Pointer.To<TFts5SegIter>((@unsafe.Pointer)pIter)).Value.FnRowidOffset + (int32)8);
-            aNew = Xsqlite3_realloc64(tls, (@unsafe.Pointer.To<TFts5SegIter>((@unsafe.Pointer)pIter)).Value.FaRowidOffset, libc.Uint64FromInt64(nNew) * (uint64)4);
+            var evalᴛ1 = libc.Uint64FromInt64(nNew);
+            aNew = Xsqlite3_realloc64(tls, (@unsafe.Pointer.To<TFts5SegIter>((@unsafe.Pointer)pIter)).Value.FaRowidOffset, evalᴛ1 * (uint64)4);
             if (aNew == (uintptr)0) {
                 (@unsafe.Pointer.To<TFts5Index>((@unsafe.Pointer)p)).Value.Frc = (int32)SQLITE_NOMEM;
                 break;
@@ -5850,8 +5705,7 @@ internal static void _fts5SegIterReverseInitPage(ж<libc.TLS> tls, uintptr p, ui
 }
 
 internal static void _fts5SegIterReverseNewPage(ж<libc.TLS> tls, uintptr p, uintptr pIter) {
-    uintptr a = default;
-    uintptr pNew = default;
+    uintptr a = default, pNew = default;
     int32 iRowidOff = default;
     _ = a;
     _ = iRowidOff;
@@ -5860,7 +5714,15 @@ internal static void _fts5SegIterReverseNewPage(ж<libc.TLS> tls, uintptr p, uin
     (@unsafe.Pointer.To<TFts5SegIter>((@unsafe.Pointer)pIter)).Value.FpLeaf = (uintptr)0;
     while ((@unsafe.Pointer.To<TFts5Index>((@unsafe.Pointer)p)).Value.Frc == SQLITE_OK && (@unsafe.Pointer.To<TFts5SegIter>((@unsafe.Pointer)pIter)).Value.FiLeafPgno > (@unsafe.Pointer.To<TFts5SegIter>((@unsafe.Pointer)pIter)).Value.FiTermLeafPgno) {
         (@unsafe.Pointer.To<TFts5SegIter>((@unsafe.Pointer)pIter)).Value.FiLeafPgno = (@unsafe.Pointer.To<TFts5SegIter>((@unsafe.Pointer)pIter)).Value.FiLeafPgno - 1;
-        pNew = _fts5LeafRead(tls, p, ((int64)(@unsafe.Pointer.To<TFts5StructureSegment>((@unsafe.Pointer)(@unsafe.Pointer.To<TFts5SegIter>((@unsafe.Pointer)pIter)).Value.FpSeg)).Value.FiSegid).Lsh((int64)(libc.Int32FromInt32(FTS5_DATA_PAGE_B) + libc.Int32FromInt32(FTS5_DATA_HEIGHT_B) + libc.Int32FromInt32(FTS5_DATA_DLI_B))) + ((int64)libc.Int32FromInt32(0)).Lsh((int64)(libc.Int32FromInt32(FTS5_DATA_PAGE_B) + libc.Int32FromInt32(FTS5_DATA_HEIGHT_B))) + ((int64)libc.Int32FromInt32(0)).Lsh((int64)(libc.Int32FromInt32(FTS5_DATA_PAGE_B))) + (int64)(@unsafe.Pointer.To<TFts5SegIter>((@unsafe.Pointer)pIter)).Value.FiLeafPgno);
+        var evalᴛ1 = libc.Int32FromInt32(FTS5_DATA_PAGE_B);
+        var evalᴛ2 = libc.Int32FromInt32(FTS5_DATA_HEIGHT_B);
+        var evalᴛ3 = libc.Int32FromInt32(FTS5_DATA_DLI_B);
+        var evalᴛ4 = libc.Int32FromInt32(0);
+        var evalᴛ5 = libc.Int32FromInt32(FTS5_DATA_PAGE_B);
+        var evalᴛ6 = libc.Int32FromInt32(FTS5_DATA_HEIGHT_B);
+        var evalᴛ7 = libc.Int32FromInt32(0);
+        var evalᴛ8 = libc.Int32FromInt32(FTS5_DATA_PAGE_B);
+        pNew = _fts5LeafRead(tls, p, ((int64)(@unsafe.Pointer.To<TFts5StructureSegment>((@unsafe.Pointer)(@unsafe.Pointer.To<TFts5SegIter>((@unsafe.Pointer)pIter)).Value.FpSeg)).Value.FiSegid).Lsh((int64)(evalᴛ1 + evalᴛ2 + evalᴛ3)) + ((int64)evalᴛ4).Lsh((int64)(evalᴛ5 + evalᴛ6)) + ((int64)evalᴛ7).Lsh((int64)(evalᴛ8)) + (int64)(@unsafe.Pointer.To<TFts5SegIter>((@unsafe.Pointer)pIter)).Value.FiLeafPgno);
         if (pNew != 0) {
             if ((@unsafe.Pointer.To<TFts5SegIter>((@unsafe.Pointer)pIter)).Value.FiLeafPgno == (@unsafe.Pointer.To<TFts5SegIter>((@unsafe.Pointer)pIter)).Value.FiTermLeafPgno) {
                 if ((@unsafe.Pointer.To<TFts5SegIter>((@unsafe.Pointer)pIter)).Value.FiTermLeafOffset < (@unsafe.Pointer.To<TFts5Data>((@unsafe.Pointer)pNew)).Value.FszLeaf) {
@@ -5880,7 +5742,10 @@ internal static void _fts5SegIterReverseNewPage(ж<libc.TLS> tls, uintptr p, uin
             }
             if ((@unsafe.Pointer.To<TFts5SegIter>((@unsafe.Pointer)pIter)).Value.FpLeaf != 0) {
                 a = (@unsafe.Pointer.To<TFts5Data>((@unsafe.Pointer)(@unsafe.Pointer.To<TFts5SegIter>((@unsafe.Pointer)pIter)).Value.FpLeaf)).Value.Fp + (uintptr)(@unsafe.Pointer.To<TFts5SegIter>((@unsafe.Pointer)pIter)).Value.FiLeafOffset;
-                (@unsafe.Pointer.To<Ti64>(__ccgo_ptr(pIter + 32))).Value += libc.Int64FromUint8(_sqlite3Fts5GetVarint(ref (tls).DerefOrNull(), (@unsafe.Pointer)a, (@unsafe.Pointer)(pIter + 112)));
+                var evalᴛ9 = __ccgo_ptr(pIter + 32);
+                var evalᴛ10 = _sqlite3Fts5GetVarint(ref (tls).DerefOrNull(), (@unsafe.Pointer)a, (@unsafe.Pointer)(pIter + 112));
+                var evalᴛ11 = libc.Int64FromUint8(evalᴛ10);
+                (@unsafe.Pointer.To<Ti64>(evalᴛ9)).Value += evalᴛ11;
                 break;
             } else {
                 _fts5DataRelease(tls, pNew);
@@ -5894,10 +5759,8 @@ internal static void _fts5SegIterReverseNewPage(ж<libc.TLS> tls, uintptr p, uin
 }
 
 internal static int32 /*r*/ _fts5SentenceFinderAdd(ж<libc.TLS> tls, uintptr p, int32 iAdd) {
-    uintptr aNew = default;
-    uintptr v3 = default;
-    int32 nNew = default;
-    int32 v1 = default;
+    uintptr aNew = default, v3 = default;
+    int32 nNew = default, v1 = default;
     _ = aNew;
     _ = nNew;
     _ = v1;
@@ -5909,7 +5772,8 @@ internal static int32 /*r*/ _fts5SentenceFinderAdd(ж<libc.TLS> tls, uintptr p, 
             v1 = (int32)64;
         }
         nNew = v1;
-        aNew = Xsqlite3_realloc64(tls, (@unsafe.Pointer.To<TFts5SFinder>((@unsafe.Pointer)p)).Value.FaFirst, (uint64)(libc.Uint64FromInt32(nNew) * (uint64)4));
+        var evalᴛ1 = libc.Uint64FromInt32(nNew);
+        aNew = Xsqlite3_realloc64(tls, (@unsafe.Pointer.To<TFts5SFinder>((@unsafe.Pointer)p)).Value.FaFirst, (uint64)(evalᴛ1 * (uint64)4));
         if (aNew == (uintptr)0) {
             return (int32)SQLITE_NOMEM;
         }
@@ -5924,14 +5788,10 @@ internal static int32 /*r*/ _fts5SentenceFinderAdd(ж<libc.TLS> tls, uintptr p, 
 }
 
 internal static int32 /*r*/ _fts5StorageContentlessDelete(ж<libc.TLS> tls, uintptr p, Ti64 iDel) {
-    uintptr aBlob = default;
-    uintptr aCol = default;
+    uintptr aBlob = default, aCol = default;
     ref var pLookup = ref heap(new uintptr(), out var ᏑpLookup);
     Ti64 iOrigin = default;
-    int32 ii = default;
-    int32 nBlob = default;
-    int32 rc = default;
-    int32 rc2 = default;
+    int32 ii = default, nBlob = default, rc = default, rc2 = default;
     _ = aBlob;
     _ = aCol;
     _ = iOrigin;
@@ -5965,7 +5825,9 @@ internal static int32 /*r*/ _fts5StorageContentlessDelete(ж<libc.TLS> tls, uint
                         if (!(ii < (@unsafe.Pointer.To<TFts5Config>((@unsafe.Pointer)(@unsafe.Pointer.To<TFts5Storage>((@unsafe.Pointer)p)).Value.FpConfig)).Value.FnCol)) {
                             break;
                         }
-                        (@unsafe.Pointer.To<Ti64>(__ccgo_ptr((@unsafe.Pointer.To<TFts5Storage>((@unsafe.Pointer)p)).Value.FaTotalSize + (uintptr)ii * 8))).Value -= (int64)(~@unsafe.Pointer.To<int32>(__ccgo_ptr(aCol + (uintptr)ii * 4)));
+                        var evalᴛ1 = __ccgo_ptr((@unsafe.Pointer.To<TFts5Storage>((@unsafe.Pointer)p)).Value.FaTotalSize + (uintptr)ii * 8);
+                        var evalᴛ2 = __ccgo_ptr(aCol + (uintptr)ii * 4);
+                        (@unsafe.Pointer.To<Ti64>(evalᴛ1)).Value -= (int64)(~@unsafe.Pointer.To<int32>(evalᴛ2));
                         goto _1;
 _1:;
                         ii = ii + 1;
@@ -5987,134 +5849,126 @@ _1:;
     return rc;
 }
 
-internal static int32 /*r*/ _fts5StorageDeleteFromIndex(ж<libc.TLS> tls, uintptr p, Ti64 iDel, uintptr apVal, int32 bSaveRow) {
-    int32 r = default;
-    GoFrame ᒐ = default;
-    try {
-        var bp = tls.Alloc(16);
-        defer(tls.Free, (nint)16, ref ᒐ);
-        int32 iCol = default;
-        ref var nLoc = ref heap(new int32(), out var ᏑnLoc);
-        ref var nText = ref heap(new int32(), out var ᏑnText);
-        int32 rc = default;
-        int32 rc2 = default;
-        uintptr pConfig = default;
-        uintptr pFree = default;
-        ref var pLoc = ref heap(new uintptr(), out var ᏑpLoc);
-        ref var pSeek = ref heap(new uintptr(), out var ᏑpSeek);
-        ref var pText = ref heap(new uintptr(), out var ᏑpText);
-        uintptr pVal = default;
-        uintptr v2 = default;
-        TFts5InsertCtx _ᴛ1 = default;
-        _ = iCol;
-        _ = nLoc;
-        _ = nText;
-        _ = pConfig;
-        _ = pFree;
-        _ = pLoc;
-        _ = pSeek;
-        _ = pText;
-        _ = pVal;
-        _ = rc;
-        _ = rc2;
-        _ = v2;
-        pConfig = (@unsafe.Pointer.To<TFts5Storage>((@unsafe.Pointer)p)).Value.FpConfig;
-        pSeek = (uintptr)0;
-        rc = SQLITE_OK;
-        if (apVal == (uintptr)0) {
-            if ((@unsafe.Pointer.To<TFts5Storage>((@unsafe.Pointer)p)).Value.FpSavedRow != 0 && bSaveRow != 0) {
-                pSeek = (@unsafe.Pointer.To<TFts5Storage>((@unsafe.Pointer)p)).Value.FpSavedRow;
-                (@unsafe.Pointer.To<TFts5Storage>((@unsafe.Pointer)p)).Value.FpSavedRow = (uintptr)0;
-            } else {
-                rc = _fts5StorageGetStmt(tls, p, (int32)FTS5_STMT_LOOKUP + bSaveRow, @unsafe.Pointer.FromBox(ᏑpSeek), (uintptr)0);
-                if (rc != SQLITE_OK) {
-                    r = rc; goto ᒐdone;
-                }
-                Xsqlite3_bind_int64(tls, pSeek, (int32)1, iDel);
-                if (Xsqlite3_step(tls, pSeek) != (int32)SQLITE_ROW) {
-                    r = Xsqlite3_reset(tls, pSeek); goto ᒐdone;
-                }
+internal static int32 /*r*/ _fts5StorageDeleteFromIndex(ж<libc.TLS> tls, uintptr p, Ti64 iDel, uintptr apVal, int32 bSaveRow) { int32 r = default; GoFrame ᒐ = default; try {
+    var bp = tls.Alloc(16);
+    defer(tls.Free, (nint)16, ref ᒐ);
+    int32 iCol = default;
+    ref var nLoc = ref heap(new int32(), out var ᏑnLoc);
+    ref var nText = ref heap(new int32(), out var ᏑnText);
+    int32 rc = default, rc2 = default;
+    uintptr pConfig = default, pFree = default;
+    ref var pLoc = ref heap(new uintptr(), out var ᏑpLoc);
+    ref var pSeek = ref heap(new uintptr(), out var ᏑpSeek);
+    ref var pText = ref heap(new uintptr(), out var ᏑpText);
+    uintptr pVal = default, v2 = default;
+    TFts5InsertCtx _ᴛ1 = default;
+    _ = iCol;
+    _ = nLoc;
+    _ = nText;
+    _ = pConfig;
+    _ = pFree;
+    _ = pLoc;
+    _ = pSeek;
+    _ = pText;
+    _ = pVal;
+    _ = rc;
+    _ = rc2;
+    _ = v2;
+    pConfig = (@unsafe.Pointer.To<TFts5Storage>((@unsafe.Pointer)p)).Value.FpConfig;
+    pSeek = (uintptr)0;
+    rc = SQLITE_OK;
+    if (apVal == (uintptr)0) {
+        if ((@unsafe.Pointer.To<TFts5Storage>((@unsafe.Pointer)p)).Value.FpSavedRow != 0 && bSaveRow != 0) {
+            pSeek = (@unsafe.Pointer.To<TFts5Storage>((@unsafe.Pointer)p)).Value.FpSavedRow;
+            (@unsafe.Pointer.To<TFts5Storage>((@unsafe.Pointer)p)).Value.FpSavedRow = (uintptr)0;
+        } else {
+            rc = _fts5StorageGetStmt(tls, p, (int32)FTS5_STMT_LOOKUP + bSaveRow, @unsafe.Pointer.FromBox(ᏑpSeek), (uintptr)0);
+            if (rc != SQLITE_OK) {
+                r = rc; goto ᒐdone;
+            }
+            Xsqlite3_bind_int64(tls, pSeek, (int32)1, iDel);
+            if (Xsqlite3_step(tls, pSeek) != (int32)SQLITE_ROW) {
+                r = Xsqlite3_reset(tls, pSeek); goto ᒐdone;
             }
         }
-        (@unsafe.Pointer.To<TFts5InsertCtx>(__ccgo_ptr(bp))).Value.FpStorage = p;
-        (@unsafe.Pointer.To<TFts5InsertCtx>(__ccgo_ptr(bp))).Value.FiCol = -(int32)1;
-        iCol = (int32)1;
-        for (;;) {
-            if (!(rc == SQLITE_OK && iCol <= (@unsafe.Pointer.To<TFts5Config>((@unsafe.Pointer)pConfig)).Value.FnCol)) {
-                break;
+    }
+    (@unsafe.Pointer.To<TFts5InsertCtx>(__ccgo_ptr(bp))).Value.FpStorage = p;
+    (@unsafe.Pointer.To<TFts5InsertCtx>(__ccgo_ptr(bp))).Value.FiCol = -(int32)1;
+    iCol = (int32)1;
+    for (;;) {
+        if (!(rc == SQLITE_OK && iCol <= (@unsafe.Pointer.To<TFts5Config>((@unsafe.Pointer)pConfig)).Value.FnCol)) {
+            break;
+        }
+        if (libc.Int32FromUint8(~@unsafe.Pointer.To<Tu8>(__ccgo_ptr((@unsafe.Pointer.To<TFts5Config>((@unsafe.Pointer)pConfig)).Value.FabUnindexed + (uintptr)(iCol - (int32)1)))) == 0) {
+            pVal = (uintptr)0;
+            pFree = (uintptr)0;
+            pText = (uintptr)0;
+            nText = 0;
+            pLoc = (uintptr)0;
+            nLoc = 0;
+            if (pSeek != 0) {
+                pVal = Xsqlite3_column_value(tls, pSeek, iCol);
+            } else {
+                pVal = ~@unsafe.Pointer.To<uintptr>(__ccgo_ptr(apVal + (uintptr)(iCol - (int32)1) * 8));
             }
-            if (libc.Int32FromUint8(~@unsafe.Pointer.To<Tu8>(__ccgo_ptr((@unsafe.Pointer.To<TFts5Config>((@unsafe.Pointer)pConfig)).Value.FabUnindexed + (uintptr)(iCol - (int32)1)))) == 0) {
-                pVal = (uintptr)0;
-                pFree = (uintptr)0;
-                pText = (uintptr)0;
-                nText = 0;
-                pLoc = (uintptr)0;
-                nLoc = 0;
-                if (pSeek != 0) {
-                    pVal = Xsqlite3_column_value(tls, pSeek, iCol);
-                } else {
-                    pVal = ~@unsafe.Pointer.To<uintptr>(__ccgo_ptr(apVal + (uintptr)(iCol - (int32)1) * 8));
-                }
-                if ((@unsafe.Pointer.To<TFts5Config>((@unsafe.Pointer)pConfig)).Value.FbLocale != 0 && _sqlite3Fts5IsLocaleValue(tls, pConfig, pVal) != 0) {
-                    rc = _sqlite3Fts5DecodeLocaleValue(tls, pVal, @unsafe.Pointer.FromBox(ᏑpText), @unsafe.Pointer.FromPinnedBox(ᏑnText), @unsafe.Pointer.FromBox(ᏑpLoc), @unsafe.Pointer.FromPinnedBox(ᏑnLoc));
-                } else {
-                    if (Xsqlite3_value_type(tls, pVal) != (int32)SQLITE_TEXT) {
-                        v2 = Xsqlite3_value_dup(tls, pVal);
-                        pVal = v2;
-                        pFree = v2;
-                        if (pVal == (uintptr)0) {
-                            rc = (int32)SQLITE_NOMEM;
-                        }
-                    }
-                    if (rc == SQLITE_OK) {
-                        pText = Xsqlite3_value_text(tls, pVal);
-                        nText = Xsqlite3_value_bytes(tls, pVal);
-                        if ((@unsafe.Pointer.To<TFts5Config>((@unsafe.Pointer)pConfig)).Value.FbLocale != 0 && pSeek != 0) {
-                            pLoc = Xsqlite3_column_text(tls, pSeek, iCol + (@unsafe.Pointer.To<TFts5Config>((@unsafe.Pointer)pConfig)).Value.FnCol);
-                            nLoc = Xsqlite3_column_bytes(tls, pSeek, iCol + (@unsafe.Pointer.To<TFts5Config>((@unsafe.Pointer)pConfig)).Value.FnCol);
-                        }
+            if ((@unsafe.Pointer.To<TFts5Config>((@unsafe.Pointer)pConfig)).Value.FbLocale != 0 && _sqlite3Fts5IsLocaleValue(tls, pConfig, pVal) != 0) {
+                rc = _sqlite3Fts5DecodeLocaleValue(tls, pVal, @unsafe.Pointer.FromBox(ᏑpText), @unsafe.Pointer.FromPinnedBox(ᏑnText), @unsafe.Pointer.FromBox(ᏑpLoc), @unsafe.Pointer.FromPinnedBox(ᏑnLoc));
+            } else {
+                if (Xsqlite3_value_type(tls, pVal) != (int32)SQLITE_TEXT) {
+                    v2 = Xsqlite3_value_dup(tls, pVal);
+                    pVal = v2;
+                    pFree = v2;
+                    if (pVal == (uintptr)0) {
+                        rc = (int32)SQLITE_NOMEM;
                     }
                 }
                 if (rc == SQLITE_OK) {
-                    _sqlite3Fts5SetLocale(ref (tls).DerefOrNull(), pConfig, pLoc, nLoc);
-                    (@unsafe.Pointer.To<TFts5InsertCtx>(__ccgo_ptr(bp))).Value.FszCol = 0;
-                    rc = _sqlite3Fts5Tokenize(tls, pConfig, (int32)FTS5_TOKENIZE_DOCUMENT, pText, nText, bp, __ccgo_fp(_fts5StorageInsertCallback));
-                    (@unsafe.Pointer.To<Ti64>(__ccgo_ptr((@unsafe.Pointer.To<TFts5Storage>((@unsafe.Pointer)p)).Value.FaTotalSize + (uintptr)(iCol - (int32)1) * 8))).Value -= (int64)(@unsafe.Pointer.To<TFts5InsertCtx>(__ccgo_ptr(bp))).Value.FszCol;
-                    if (rc == SQLITE_OK && ~@unsafe.Pointer.To<Ti64>(__ccgo_ptr((@unsafe.Pointer.To<TFts5Storage>((@unsafe.Pointer)p)).Value.FaTotalSize + (uintptr)(iCol - (int32)1) * 8)) < 0) {
-                        rc = libc.Int32FromInt32(SQLITE_CORRUPT) | libc.Int32FromInt32(1).Lsh((int64)(libc.Int32FromInt32(8)));
+                    pText = Xsqlite3_value_text(tls, pVal);
+                    nText = Xsqlite3_value_bytes(tls, pVal);
+                    if ((@unsafe.Pointer.To<TFts5Config>((@unsafe.Pointer)pConfig)).Value.FbLocale != 0 && pSeek != 0) {
+                        pLoc = Xsqlite3_column_text(tls, pSeek, iCol + (@unsafe.Pointer.To<TFts5Config>((@unsafe.Pointer)pConfig)).Value.FnCol);
+                        nLoc = Xsqlite3_column_bytes(tls, pSeek, iCol + (@unsafe.Pointer.To<TFts5Config>((@unsafe.Pointer)pConfig)).Value.FnCol);
                     }
-                    _sqlite3Fts5ClearLocale(ref (tls).DerefOrNull(), pConfig);
                 }
-                Xsqlite3_value_free(tls, pFree);
             }
-            goto _1;
-_1:;
-            iCol = iCol + 1;
-        }
-        if (rc == SQLITE_OK && (@unsafe.Pointer.To<TFts5Storage>((@unsafe.Pointer)p)).Value.FnTotalRow < (int64)1) {
-            rc = libc.Int32FromInt32(SQLITE_CORRUPT) | libc.Int32FromInt32(1).Lsh((int64)(libc.Int32FromInt32(8)));
-        } else {
-            (@unsafe.Pointer.To<TFts5Storage>((@unsafe.Pointer)p)).Value.FnTotalRow = (@unsafe.Pointer.To<TFts5Storage>((@unsafe.Pointer)p)).Value.FnTotalRow - 1;
-        }
-        if (rc == SQLITE_OK && bSaveRow != 0) {
-            (@unsafe.Pointer.To<TFts5Storage>((@unsafe.Pointer)p)).Value.FpSavedRow = pSeek;
-        } else {
-            rc2 = Xsqlite3_reset(tls, pSeek);
             if (rc == SQLITE_OK) {
-                rc = rc2;
+                _sqlite3Fts5SetLocale(ref (tls).DerefOrNull(), pConfig, pLoc, nLoc);
+                (@unsafe.Pointer.To<TFts5InsertCtx>(__ccgo_ptr(bp))).Value.FszCol = 0;
+                var evalᴛ1 = __ccgo_fp(_fts5StorageInsertCallback);
+                rc = _sqlite3Fts5Tokenize(tls, pConfig, (int32)FTS5_TOKENIZE_DOCUMENT, pText, nText, bp, evalᴛ1);
+                var evalᴛ2 = __ccgo_ptr((@unsafe.Pointer.To<TFts5Storage>((@unsafe.Pointer)p)).Value.FaTotalSize + (uintptr)(iCol - (int32)1) * 8);
+                var evalᴛ3 = __ccgo_ptr(bp);
+                (@unsafe.Pointer.To<Ti64>(evalᴛ2)).Value -= (int64)(@unsafe.Pointer.To<TFts5InsertCtx>(evalᴛ3)).Value.FszCol;
+                if (rc == SQLITE_OK && ~@unsafe.Pointer.To<Ti64>(__ccgo_ptr((@unsafe.Pointer.To<TFts5Storage>((@unsafe.Pointer)p)).Value.FaTotalSize + (uintptr)(iCol - (int32)1) * 8)) < 0) {
+                    rc = libc.Int32FromInt32(SQLITE_CORRUPT) | libc.Int32FromInt32(1).Lsh((int64)(libc.Int32FromInt32(8)));
+                }
+                _sqlite3Fts5ClearLocale(ref (tls).DerefOrNull(), pConfig);
             }
+            Xsqlite3_value_free(tls, pFree);
         }
-        r = rc;
+        goto _1;
+_1:;
+        iCol = iCol + 1;
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-    ᒐdone: return r;
-}
+    if (rc == SQLITE_OK && (@unsafe.Pointer.To<TFts5Storage>((@unsafe.Pointer)p)).Value.FnTotalRow < (int64)1) {
+        rc = libc.Int32FromInt32(SQLITE_CORRUPT) | libc.Int32FromInt32(1).Lsh((int64)(libc.Int32FromInt32(8)));
+    } else {
+        (@unsafe.Pointer.To<TFts5Storage>((@unsafe.Pointer)p)).Value.FnTotalRow = (@unsafe.Pointer.To<TFts5Storage>((@unsafe.Pointer)p)).Value.FnTotalRow - 1;
+    }
+    if (rc == SQLITE_OK && bSaveRow != 0) {
+        (@unsafe.Pointer.To<TFts5Storage>((@unsafe.Pointer)p)).Value.FpSavedRow = pSeek;
+    } else {
+        rc2 = Xsqlite3_reset(tls, pSeek);
+        if (rc == SQLITE_OK) {
+            rc = rc2;
+        }
+    }
+    r = rc;
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } ᒐdone: return r; }
 
 internal static void _fts5TokendataIterAppendMap(ж<libc.TLS> tls, uintptr p, uintptr pT, int32 iIter, int32 nByte, Ti64 iRowid, Ti64 iPos) {
     uintptr aNew = default;
-    Ti64 nAlloc = default;
-    Ti64 nNew = default;
+    Ti64 nAlloc = default, nNew = default;
     int64 v1 = default;
     _ = aNew;
     _ = nAlloc;
@@ -6129,7 +5983,8 @@ internal static void _fts5TokendataIterAppendMap(ж<libc.TLS> tls, uintptr p, ui
             }
             nNew = v1;
             nAlloc = libc.Int64FromUint64(libc.Uint64FromInt64(nNew) * (uint64)24);
-            aNew = Xsqlite3_realloc64(tls, (@unsafe.Pointer.To<TFts5TokenDataIter>((@unsafe.Pointer)pT)).Value.FaMap, libc.Uint64FromInt64(nAlloc));
+            var evalᴛ1 = libc.Uint64FromInt64(nAlloc);
+            aNew = Xsqlite3_realloc64(tls, (@unsafe.Pointer.To<TFts5TokenDataIter>((@unsafe.Pointer)pT)).Value.FaMap, evalᴛ1);
             if (aNew == (uintptr)0) {
                 (@unsafe.Pointer.To<TFts5Index>((@unsafe.Pointer)p)).Value.Frc = (int32)SQLITE_NOMEM;
                 return;
@@ -6147,9 +6002,7 @@ internal static void _fts5TokendataIterAppendMap(ж<libc.TLS> tls, uintptr p, ui
 
 internal static void _fts5TokendataIterNext(ж<libc.TLS> tls, uintptr pIter, int32 bFrom, Ti64 iFrom) {
     int32 ii = default;
-    uintptr p = default;
-    uintptr pIndex = default;
-    uintptr pT = default;
+    uintptr p = default, pIndex = default, pT = default;
     _ = ii;
     _ = p;
     _ = pIndex;
@@ -6183,13 +6036,9 @@ internal static int32 /*r*/ _fts5UnicodeIsAlnum(ref libc.TLS tls, uintptr p, int
 
 internal static int32 /*r*/ _fts5VisitEntries(ж<libc.TLS> tls, uintptr p, uintptr pColset, uintptr pToken, int32 nToken, int32 bPrefix, uintptr __ccgo_fp_xVisit, uintptr pCtx) {
     ref var bNewTerm = ref heap(new int32(), out var ᏑbNewTerm);
-    int32 flags = default;
-    int32 nNew = default;
-    int32 v1 = default;
+    int32 flags = default, nNew = default, v1 = default;
     ref var p1 = ref heap(new uintptr(), out var Ꮡp1);
-    uintptr pNew = default;
-    uintptr pSeg = default;
-    uintptr pStruct = default;
+    uintptr pNew = default, pSeg = default, pStruct = default;
     _ = bNewTerm;
     _ = flags;
     _ = nNew;
@@ -6213,7 +6062,8 @@ internal static int32 /*r*/ _fts5VisitEntries(ж<libc.TLS> tls, uintptr p, uintp
         if (!(_fts5MultiIterEof(ref (tls).DerefOrNull(), p, p1) == 0)) {
             break;
         }
-        pSeg = p1 + 104 + (uintptr)(@unsafe.Pointer.To<TFts5CResult>(__ccgo_ptr((@unsafe.Pointer.To<TFts5Iter>((@unsafe.Pointer)p1)).Value.FaFirst + 1 * 4))).Value.FiFirst * 128;
+        var evalᴛ1 = __ccgo_ptr((@unsafe.Pointer.To<TFts5Iter>((@unsafe.Pointer)p1)).Value.FaFirst + 1 * 4);
+        pSeg = p1 + 104 + (uintptr)(@unsafe.Pointer.To<TFts5CResult>(evalᴛ1)).Value.FiFirst * 128;
         nNew = 0;
         pNew = (uintptr)0;
         GoFuncCookie.Func<Action<ж<libc.TLS>, uintptr, uintptr>>((@unsafe.Pointer.To<TFts5Iter>((@unsafe.Pointer)p1)).Value.FxSetOutputs)(tls, p1, pSeg);
@@ -6238,8 +6088,7 @@ _2:;
 }
 
 internal static int32 /*r*/ _fts5VocabInstanceNewTerm(ж<libc.TLS> tls, uintptr pCsr) {
-    int32 bCmp = default;
-    int32 nCmp = default;
+    int32 bCmp = default, nCmp = default;
     ref var nTerm = ref heap(new int32(), out var ᏑnTerm);
     ref var rc = ref heap(new int32(), out var Ꮡrc);
     int32 v1 = default;
@@ -6262,7 +6111,8 @@ internal static int32 /*r*/ _fts5VocabInstanceNewTerm(ж<libc.TLS> tls, uintptr 
                 v1 = (@unsafe.Pointer.To<TFts5VocabCursor>((@unsafe.Pointer)pCsr)).Value.FnLeTerm;
             }
             nCmp = v1;
-            bCmp = libc.Xmemcmp(tls, (@unsafe.Pointer.To<TFts5VocabCursor>((@unsafe.Pointer)pCsr)).Value.FzLeTerm, zTerm, libc.Uint64FromInt32(nCmp));
+            var evalᴛ1 = libc.Uint64FromInt32(nCmp);
+            bCmp = libc.Xmemcmp(tls, (@unsafe.Pointer.To<TFts5VocabCursor>((@unsafe.Pointer)pCsr)).Value.FzLeTerm, zTerm, evalᴛ1);
             if (bCmp < 0 || bCmp == 0 && (@unsafe.Pointer.To<TFts5VocabCursor>((@unsafe.Pointer)pCsr)).Value.FnLeTerm < nTerm) {
                 (@unsafe.Pointer.To<TFts5VocabCursor>((@unsafe.Pointer)pCsr)).Value.FbEof = (int32)1;
             }
@@ -6273,12 +6123,9 @@ internal static int32 /*r*/ _fts5VocabInstanceNewTerm(ж<libc.TLS> tls, uintptr 
 }
 
 internal static void _fts5WriteAppendPoslistData(ж<libc.TLS> tls, uintptr p, uintptr pWriter, uintptr aData, int32 nData) {
-    uintptr a = default;
-    uintptr pPage = default;
+    uintptr a = default, pPage = default;
     ref var dummy = ref heap(new Ti64(), out var Ꮡdummy);
-    int32 n = default;
-    int32 nCopy = default;
-    int32 nReq = default;
+    int32 n = default, nCopy = default, nReq = default;
     _ = a;
     _ = dummy;
     _ = n;
@@ -6313,7 +6160,8 @@ internal static void _fts5WriteAppendRowid(ж<libc.TLS> tls, uintptr p, uintptr 
             _fts5WriteFlushLeaf(tls, p, pWriter);
         }
         if ((@unsafe.Pointer.To<TFts5SegWriter>((@unsafe.Pointer)pWriter)).Value.FbFirstRowidInPage != 0) {
-            _fts5PutU16(ref (tls).DerefOrNull(), (@unsafe.Pointer.To<TFts5PageWriter>((@unsafe.Pointer)pPage)).Value.Fbuf.Fp, libc.Uint16FromInt32((@unsafe.Pointer.To<TFts5PageWriter>((@unsafe.Pointer)pPage)).Value.Fbuf.Fn));
+            var evalᴛ1 = libc.Uint16FromInt32((@unsafe.Pointer.To<TFts5PageWriter>((@unsafe.Pointer)pPage)).Value.Fbuf.Fn);
+            _fts5PutU16(ref (tls).DerefOrNull(), (@unsafe.Pointer.To<TFts5PageWriter>((@unsafe.Pointer)pPage)).Value.Fbuf.Fp, evalᴛ1);
             _fts5WriteDlidxAppend(tls, p, (@unsafe.Pointer)pWriter, iRowid);
         }
         if ((@unsafe.Pointer.To<TFts5SegWriter>((@unsafe.Pointer)pWriter)).Value.FbFirstRowidInDoclist != 0 || (@unsafe.Pointer.To<TFts5SegWriter>((@unsafe.Pointer)pWriter)).Value.FbFirstRowidInPage != 0) {
@@ -6328,12 +6176,8 @@ internal static void _fts5WriteAppendRowid(ж<libc.TLS> tls, uintptr p, uintptr 
 }
 
 internal static void _fts5WriteAppendTerm(ж<libc.TLS> tls, uintptr p, uintptr pWriter, int32 nTerm, uintptr pTerm) {
-    int32 n = default;
-    int32 nMin = default;
-    int32 nPrefix = default;
-    int32 v1 = default;
-    uintptr pPage = default;
-    uintptr pPgidx = default;
+    int32 n = default, nMin = default, nPrefix = default, v1 = default;
+    uintptr pPage = default, pPgidx = default;
     _ = n;
     _ = nMin;
     _ = nPrefix;
@@ -6359,7 +6203,10 @@ internal static void _fts5WriteAppendTerm(ж<libc.TLS> tls, uintptr p, uintptr p
             _sqlite3Fts5BufferSize(tls, (@unsafe.Pointer)(p + 60), (@unsafe.Pointer)(pPage + 8), libc.Uint32FromInt32(nTerm + (int32)FTS5_DATA_PADDING + (@unsafe.Pointer.To<TFts5Buffer>((@unsafe.Pointer)(pPage + 8))).Value.Fn));
         }
     }
-    (@unsafe.Pointer.To<int32>(__ccgo_ptr(pPgidx + 8))).Value += _sqlite3Fts5PutVarint(tls, (@unsafe.Pointer)((@unsafe.Pointer.To<TFts5Buffer>((@unsafe.Pointer)pPgidx)).Value.Fp + (uintptr)(@unsafe.Pointer.To<TFts5Buffer>((@unsafe.Pointer)pPgidx)).Value.Fn), libc.Uint64FromInt32((@unsafe.Pointer.To<TFts5PageWriter>((@unsafe.Pointer)pPage)).Value.Fbuf.Fn - (@unsafe.Pointer.To<TFts5PageWriter>((@unsafe.Pointer)pPage)).Value.FiPrevPgidx));
+    var evalᴛ1 = __ccgo_ptr(pPgidx + 8);
+    var evalᴛ2 = libc.Uint64FromInt32((@unsafe.Pointer.To<TFts5PageWriter>((@unsafe.Pointer)pPage)).Value.Fbuf.Fn - (@unsafe.Pointer.To<TFts5PageWriter>((@unsafe.Pointer)pPage)).Value.FiPrevPgidx);
+    var evalᴛ3 = _sqlite3Fts5PutVarint(tls, (@unsafe.Pointer)((@unsafe.Pointer.To<TFts5Buffer>((@unsafe.Pointer)pPgidx)).Value.Fp + (uintptr)(@unsafe.Pointer.To<TFts5Buffer>((@unsafe.Pointer)pPgidx)).Value.Fn), evalᴛ2);
+    (@unsafe.Pointer.To<int32>(evalᴛ1)).Value += evalᴛ3;
     (@unsafe.Pointer.To<TFts5PageWriter>((@unsafe.Pointer)pPage)).Value.FiPrevPgidx = (@unsafe.Pointer.To<TFts5PageWriter>((@unsafe.Pointer)pPage)).Value.Fbuf.Fn;
     if ((@unsafe.Pointer.To<TFts5SegWriter>((@unsafe.Pointer)pWriter)).Value.FbFirstTermInPage != 0) {
         nPrefix = 0;
@@ -6388,12 +6235,8 @@ internal static void _fts5WriteAppendTerm(ж<libc.TLS> tls, uintptr p, uintptr p
 }
 
 internal static void _fts5WriteDlidxAppend(ж<libc.TLS> tls, uintptr p, @unsafe.Pointer pWriter, Ti64 iRowid) {
-    int32 bDone = default;
-    int32 i = default;
-    int32 v2 = default;
-    Ti64 iFirst = default;
-    Ti64 iPgno = default;
-    Ti64 iVal = default;
+    int32 bDone = default, i = default, v2 = default;
+    Ti64 iFirst = default, iPgno = default, iVal = default;
     @unsafe.Pointer pDlidx = default;
     _ = bDone;
     _ = i;
@@ -6411,7 +6254,14 @@ internal static void _fts5WriteDlidxAppend(ж<libc.TLS> tls, uintptr p, @unsafe.
         pDlidx = (@unsafe.Pointer)(~@unsafe.Pointer.To<uintptr>(@unsafe.Add(pWriter, 88)) + (uintptr)i * 32);
         if (~@unsafe.Pointer.To<int32>(@unsafe.Add(pDlidx, 24)) >= (@unsafe.Pointer.To<TFts5Config>((@unsafe.Pointer)(@unsafe.Pointer.To<TFts5Index>((@unsafe.Pointer)p)).Value.FpConfig)).Value.Fpgsz) {
             (@unsafe.Pointer.To<Tu8>(__ccgo_ptr(~@unsafe.Pointer.To<uintptr>(@unsafe.Add(pDlidx, 16))))).Value = (uint8)0x01;
-            _fts5DataWrite(tls, p, ((int64)(~@unsafe.Pointer.To<int32>(pWriter))).Lsh((int64)(libc.Int32FromInt32(FTS5_DATA_PAGE_B) + libc.Int32FromInt32(FTS5_DATA_HEIGHT_B) + libc.Int32FromInt32(FTS5_DATA_DLI_B))) + ((int64)libc.Int32FromInt32(1)).Lsh((int64)(libc.Int32FromInt32(FTS5_DATA_PAGE_B) + libc.Int32FromInt32(FTS5_DATA_HEIGHT_B))) + ((int64)i).Lsh((int64)(libc.Int32FromInt32(FTS5_DATA_PAGE_B))) + (int64)(~@unsafe.Pointer.To<int32>(pDlidx)), ~@unsafe.Pointer.To<uintptr>(@unsafe.Add(pDlidx, 16)), ~@unsafe.Pointer.To<int32>(@unsafe.Add(pDlidx, 24)));
+            var evalᴛ1 = libc.Int32FromInt32(FTS5_DATA_PAGE_B);
+            var evalᴛ2 = libc.Int32FromInt32(FTS5_DATA_HEIGHT_B);
+            var evalᴛ3 = libc.Int32FromInt32(FTS5_DATA_DLI_B);
+            var evalᴛ4 = libc.Int32FromInt32(1);
+            var evalᴛ5 = libc.Int32FromInt32(FTS5_DATA_PAGE_B);
+            var evalᴛ6 = libc.Int32FromInt32(FTS5_DATA_HEIGHT_B);
+            var evalᴛ7 = libc.Int32FromInt32(FTS5_DATA_PAGE_B);
+            _fts5DataWrite(tls, p, ((int64)(~@unsafe.Pointer.To<int32>(pWriter))).Lsh((int64)(evalᴛ1 + evalᴛ2 + evalᴛ3)) + ((int64)evalᴛ4).Lsh((int64)(evalᴛ5 + evalᴛ6)) + ((int64)i).Lsh((int64)(evalᴛ7)) + (int64)(~@unsafe.Pointer.To<int32>(pDlidx)), ~@unsafe.Pointer.To<uintptr>(@unsafe.Add(pDlidx, 16)), ~@unsafe.Pointer.To<int32>(@unsafe.Add(pDlidx, 24)));
             _fts5WriteDlidxGrow(tls, p, pWriter, i + (int32)2);
             pDlidx = (@unsafe.Pointer)(~@unsafe.Pointer.To<uintptr>(@unsafe.Add(pWriter, 88)) + (uintptr)i * 32);
             if ((@unsafe.Pointer.To<TFts5Index>((@unsafe.Pointer)p)).Value.Frc == SQLITE_OK && ~@unsafe.Pointer.To<int32>(@unsafe.Add(pDlidx, 56)) == 0) {
@@ -6457,13 +6307,22 @@ internal static void _fts5WriteFlushLeaf(ж<libc.TLS> tls, uintptr p, uintptr pW
     _ = iRowid;
     _ = pPage;
     pPage = pWriter + 8;
-    _fts5PutU16(ref (tls).DerefOrNull(), (@unsafe.Pointer.To<TFts5PageWriter>((@unsafe.Pointer)pPage)).Value.Fbuf.Fp + 2, libc.Uint16FromInt32((@unsafe.Pointer.To<TFts5PageWriter>((@unsafe.Pointer)pPage)).Value.Fbuf.Fn));
+    var evalᴛ1 = libc.Uint16FromInt32((@unsafe.Pointer.To<TFts5PageWriter>((@unsafe.Pointer)pPage)).Value.Fbuf.Fn);
+    _fts5PutU16(ref (tls).DerefOrNull(), (@unsafe.Pointer.To<TFts5PageWriter>((@unsafe.Pointer)pPage)).Value.Fbuf.Fp + 2, evalᴛ1);
     if ((@unsafe.Pointer.To<TFts5SegWriter>((@unsafe.Pointer)pWriter)).Value.FbFirstTermInPage != 0) {
         _fts5WriteBtreeNoTerm(tls, p, pWriter);
     } else {
         _sqlite3Fts5BufferAppendBlob(tls, (@unsafe.Pointer)(p + 60), pPage + 8, libc.Uint32FromInt32((@unsafe.Pointer.To<TFts5PageWriter>((@unsafe.Pointer)pPage)).Value.Fpgidx.Fn), (@unsafe.Pointer.To<TFts5PageWriter>((@unsafe.Pointer)pPage)).Value.Fpgidx.Fp);
     }
-    iRowid = ((int64)(@unsafe.Pointer.To<TFts5SegWriter>((@unsafe.Pointer)pWriter)).Value.FiSegid).Lsh((int64)(libc.Int32FromInt32(FTS5_DATA_PAGE_B) + libc.Int32FromInt32(FTS5_DATA_HEIGHT_B) + libc.Int32FromInt32(FTS5_DATA_DLI_B))) + ((int64)libc.Int32FromInt32(0)).Lsh((int64)(libc.Int32FromInt32(FTS5_DATA_PAGE_B) + libc.Int32FromInt32(FTS5_DATA_HEIGHT_B))) + ((int64)libc.Int32FromInt32(0)).Lsh((int64)(libc.Int32FromInt32(FTS5_DATA_PAGE_B))) + (int64)(@unsafe.Pointer.To<TFts5PageWriter>((@unsafe.Pointer)pPage)).Value.Fpgno;
+    var evalᴛ2 = libc.Int32FromInt32(FTS5_DATA_PAGE_B);
+    var evalᴛ3 = libc.Int32FromInt32(FTS5_DATA_HEIGHT_B);
+    var evalᴛ4 = libc.Int32FromInt32(FTS5_DATA_DLI_B);
+    var evalᴛ5 = libc.Int32FromInt32(0);
+    var evalᴛ6 = libc.Int32FromInt32(FTS5_DATA_PAGE_B);
+    var evalᴛ7 = libc.Int32FromInt32(FTS5_DATA_HEIGHT_B);
+    var evalᴛ8 = libc.Int32FromInt32(0);
+    var evalᴛ9 = libc.Int32FromInt32(FTS5_DATA_PAGE_B);
+    iRowid = ((int64)(@unsafe.Pointer.To<TFts5SegWriter>((@unsafe.Pointer)pWriter)).Value.FiSegid).Lsh((int64)(evalᴛ2 + evalᴛ3 + evalᴛ4)) + ((int64)evalᴛ5).Lsh((int64)(evalᴛ6 + evalᴛ7)) + ((int64)evalᴛ8).Lsh((int64)(evalᴛ9)) + (int64)(@unsafe.Pointer.To<TFts5PageWriter>((@unsafe.Pointer)pPage)).Value.Fpgno;
     _fts5DataWrite(tls, p, iRowid, (@unsafe.Pointer.To<TFts5PageWriter>((@unsafe.Pointer)pPage)).Value.Fbuf.Fp, (@unsafe.Pointer.To<TFts5PageWriter>((@unsafe.Pointer)pPage)).Value.Fbuf.Fn);
     _sqlite3Fts5BufferZero(ref (tls).DerefOrNull(), (@unsafe.Pointer)(pPage + 8));
     _sqlite3Fts5BufferZero(ref (tls).DerefOrNull(), (@unsafe.Pointer)(pPage + 24));
@@ -6478,11 +6337,7 @@ internal static void _fts5WriteFlushLeaf(ж<libc.TLS> tls, uintptr p, uintptr pW
 internal static int32 /*r*/ _fts5_remove_diacritic(ref libc.TLS tls, int32 c, int32 bComplex) {
     array<uint8> aChar = new(126);
     array<uint16> aDia = new(126);
-    int32 iHi = default;
-    int32 iLo = default;
-    int32 iRes = default;
-    int32 iTest = default;
-    int32 v1 = default;
+    int32 iHi = default, iLo = default, iRes = default, iTest = default, v1 = default;
     uint32 key = default;
     _ = aChar;
     _ = aDia;
@@ -6764,11 +6619,9 @@ internal static int32 /*r*/ _fts5_remove_diacritic(ref libc.TLS tls, int32 c, in
 
 internal static uint8 /*r*/ _fts5yy_reduce(ж<libc.TLS> tls, uintptr fts5yypParser, uint32 fts5yyruleno, int32 fts5yyLookahead, TFts5Token fts5yyLookaheadToken) {
     uint8 fts5yyact = default;
-    int32 fts5yygoto = default;
-    int32 fts5yysize = default;
+    int32 fts5yygoto = default, fts5yysize = default;
     ref var fts5yylhsminor = ref heap(new Tfts5YYMINORTYPE(), out var Ꮡfts5yylhsminor);
-    uintptr fts5yymsp = default;
-    uintptr pParse = default;
+    uintptr fts5yymsp = default, pParse = default;
     _ = fts5yyact;
     _ = fts5yygoto;
     _ = fts5yylhsminor;
@@ -6936,7 +6789,9 @@ _10:;
     (@unsafe.Pointer.To<uintptr>((@unsafe.Pointer)(fts5yymsp + (uintptr)(-libc.Int32FromInt32(2)) * 24 + 8))).Value = (Ꮡfts5yylhsminor.Reinterpret<Tfts5YYMINORTYPE, uintptr>()).Value;
     goto _30;
 _11:;
-    _sqlite3Fts5ParseSetColset(tls, (@unsafe.Pointer)pParse, ~@unsafe.Pointer.To<uintptr>((@unsafe.Pointer)(fts5yymsp + (uintptr)(-libc.Int32FromInt32(1)) * 24 + 8)), ~@unsafe.Pointer.To<uintptr>((@unsafe.Pointer)(fts5yymsp + (uintptr)(-libc.Int32FromInt32(4)) * 24 + 8)));
+    var evalᴛ1 = libc.Int32FromInt32(1);
+    var evalᴛ2 = libc.Int32FromInt32(4);
+    _sqlite3Fts5ParseSetColset(tls, (@unsafe.Pointer)pParse, ~@unsafe.Pointer.To<uintptr>((@unsafe.Pointer)(fts5yymsp + (uintptr)(-evalᴛ1) * 24 + 8)), ~@unsafe.Pointer.To<uintptr>((@unsafe.Pointer)(fts5yymsp + (uintptr)(-evalᴛ2) * 24 + 8)));
     (Ꮡfts5yylhsminor.Reinterpret<Tfts5YYMINORTYPE, uintptr>()).Value = (@unsafe.Pointer.To<uintptr>((@unsafe.Pointer)(fts5yymsp + (uintptr)(-libc.Int32FromInt32(1)) * 24 + 8))).Value;
     (@unsafe.Pointer.To<uintptr>((@unsafe.Pointer)(fts5yymsp + (uintptr)(-libc.Int32FromInt32(4)) * 24 + 8))).Value = (Ꮡfts5yylhsminor.Reinterpret<Tfts5YYMINORTYPE, uintptr>()).Value;
     goto _30;
@@ -6958,7 +6813,8 @@ _16:;
     goto _30;
 _17:;
     (Ꮡfts5yylhsminor.Reinterpret<Tfts5YYMINORTYPE, uintptr>()).Value = _sqlite3Fts5ParseNode(tls, (@unsafe.Pointer)pParse, (int32)FTS5_STRING, (uintptr)0, (uintptr)0, ~@unsafe.Pointer.To<uintptr>((@unsafe.Pointer)(fts5yymsp + 8)));
-    _sqlite3Fts5ParseSetColset(tls, (@unsafe.Pointer)pParse, ~Ꮡfts5yylhsminor.Reinterpret<Tfts5YYMINORTYPE, uintptr>(), ~@unsafe.Pointer.To<uintptr>((@unsafe.Pointer)(fts5yymsp + (uintptr)(-libc.Int32FromInt32(2)) * 24 + 8)));
+    var evalᴛ3 = libc.Int32FromInt32(2);
+    _sqlite3Fts5ParseSetColset(tls, (@unsafe.Pointer)pParse, ~Ꮡfts5yylhsminor.Reinterpret<Tfts5YYMINORTYPE, uintptr>(), ~@unsafe.Pointer.To<uintptr>((@unsafe.Pointer)(fts5yymsp + (uintptr)(-evalᴛ3) * 24 + 8)));
     (@unsafe.Pointer.To<uintptr>((@unsafe.Pointer)(fts5yymsp + (uintptr)(-libc.Int32FromInt32(2)) * 24 + 8))).Value = (Ꮡfts5yylhsminor.Reinterpret<Tfts5YYMINORTYPE, uintptr>()).Value;
     goto _30;
 _18:;
@@ -6971,7 +6827,9 @@ _19:;
     goto _30;
 _20:;
     _sqlite3Fts5ParseNear(tls, pParse, fts5yymsp + (uintptr)(-libc.Int32FromInt32(4)) * 24 + 8);
-    _sqlite3Fts5ParseSetDistance(tls, pParse, ~@unsafe.Pointer.To<uintptr>((@unsafe.Pointer)(fts5yymsp + (uintptr)(-libc.Int32FromInt32(2)) * 24 + 8)), fts5yymsp + (uintptr)(-libc.Int32FromInt32(1)) * 24 + 8);
+    var evalᴛ4 = libc.Int32FromInt32(2);
+    var evalᴛ5 = libc.Int32FromInt32(1);
+    _sqlite3Fts5ParseSetDistance(tls, pParse, ~@unsafe.Pointer.To<uintptr>((@unsafe.Pointer)(fts5yymsp + (uintptr)(-evalᴛ4) * 24 + 8)), fts5yymsp + (uintptr)(-evalᴛ5) * 24 + 8);
     (Ꮡfts5yylhsminor.Reinterpret<Tfts5YYMINORTYPE, uintptr>()).Value = (@unsafe.Pointer.To<uintptr>((@unsafe.Pointer)(fts5yymsp + (uintptr)(-libc.Int32FromInt32(2)) * 24 + 8))).Value;
     (@unsafe.Pointer.To<uintptr>((@unsafe.Pointer)(fts5yymsp + (uintptr)(-libc.Int32FromInt32(4)) * 24 + 8))).Value = (Ꮡfts5yylhsminor.Reinterpret<Tfts5YYMINORTYPE, uintptr>()).Value;
     goto _30;
@@ -6991,7 +6849,9 @@ _24:;
     (@unsafe.Pointer.To<TFts5Token>((@unsafe.Pointer)(fts5yymsp + (uintptr)(-libc.Int32FromInt32(1)) * 24 + 8))).Value = (@unsafe.Pointer.To<TFts5Token>((@unsafe.Pointer)(fts5yymsp + 8))).Value;
     goto _30;
 _25:;
-    (Ꮡfts5yylhsminor.Reinterpret<Tfts5YYMINORTYPE, uintptr>()).Value = _sqlite3Fts5ParseTerm(tls, pParse, ~@unsafe.Pointer.To<uintptr>((@unsafe.Pointer)(fts5yymsp + (uintptr)(-libc.Int32FromInt32(3)) * 24 + 8)), fts5yymsp + (uintptr)(-libc.Int32FromInt32(1)) * 24 + 8, ~@unsafe.Pointer.To<int32>((@unsafe.Pointer)(fts5yymsp + 8)));
+    var evalᴛ6 = libc.Int32FromInt32(3);
+    var evalᴛ7 = libc.Int32FromInt32(1);
+    (Ꮡfts5yylhsminor.Reinterpret<Tfts5YYMINORTYPE, uintptr>()).Value = _sqlite3Fts5ParseTerm(tls, pParse, ~@unsafe.Pointer.To<uintptr>((@unsafe.Pointer)(fts5yymsp + (uintptr)(-evalᴛ6) * 24 + 8)), fts5yymsp + (uintptr)(-evalᴛ7) * 24 + 8, ~@unsafe.Pointer.To<int32>((@unsafe.Pointer)(fts5yymsp + 8)));
     (@unsafe.Pointer.To<uintptr>((@unsafe.Pointer)(fts5yymsp + (uintptr)(-libc.Int32FromInt32(3)) * 24 + 8))).Value = (Ꮡfts5yylhsminor.Reinterpret<Tfts5YYMINORTYPE, uintptr>()).Value;
     goto _30;
 _26:;
@@ -7009,7 +6869,9 @@ _29:;
 _30:;
     fts5yygoto = libc.Int32FromUint8(_fts5yyRuleInfoLhs[fts5yyruleno]);
     fts5yysize = (int32)_fts5yyRuleInfoNRhs[fts5yyruleno];
-    fts5yyact = _fts5yy_find_reduce_action(ref (tls).DerefOrNull(), (@unsafe.Pointer.To<Tfts5yyStackEntry>(__ccgo_ptr(fts5yymsp + (uintptr)fts5yysize * 24))).Value.Fstateno, libc.Uint8FromInt32(fts5yygoto));
+    var evalᴛ8 = __ccgo_ptr(fts5yymsp + (uintptr)fts5yysize * 24);
+    var evalᴛ9 = libc.Uint8FromInt32(fts5yygoto);
+    fts5yyact = _fts5yy_find_reduce_action(ref (tls).DerefOrNull(), (@unsafe.Pointer.To<Tfts5yyStackEntry>(evalᴛ8)).Value.Fstateno, evalᴛ9);
     fts5yymsp = fts5yymsp + (uintptr)(fts5yysize + (int32)1) * 24;
     (@unsafe.Pointer.To<Tfts5yyParser>((@unsafe.Pointer)fts5yypParser)).Value.Ffts5yytos = fts5yymsp;
     (@unsafe.Pointer.To<Tfts5yyStackEntry>((@unsafe.Pointer)fts5yymsp)).Value.Fstateno = fts5yyact;
@@ -7039,8 +6901,7 @@ internal static void _fts5yy_shift(ж<libc.TLS> tls, uintptr fts5yypParser, uint
 }
 
 internal static int32 /*r*/ _gatherSelectWindowsCallback(ж<libc.TLS> tls, uintptr pWalker, uintptr pExpr) {
-    uintptr pSelect = default;
-    uintptr pWin = default;
+    uintptr pSelect = default, pWin = default;
     _ = pSelect;
     _ = pWin;
     if (libc.Int32FromUint8((@unsafe.Pointer.To<TExpr>((@unsafe.Pointer)pExpr)).Value.Fop) == (int32)TK_FUNCTION && (Tu32)((@unsafe.Pointer.To<TExpr>((@unsafe.Pointer)pExpr)).Value.Fflags & libc.Uint32FromInt32(libc.Int32FromInt32(EP_WinFunc))) != (uint32)0) {
@@ -7056,8 +6917,10 @@ internal static void _getCellInfo(ж<libc.TLS> tls, uintptr pCur) {
     _ = v1;
     if (libc.Int32FromUint16((@unsafe.Pointer.To<TBtCursor>((@unsafe.Pointer)pCur)).Value.Finfo.FnSize) == 0) {
         v1 = pCur + 1;
-        (@unsafe.Pointer.To<Tu8>((@unsafe.Pointer)v1)).Value = (Tu8)((int32)(~@unsafe.Pointer.To<Tu8>((@unsafe.Pointer)v1)) | libc.Int32FromInt32(BTCF_ValidNKey));
-        _btreeParseCell(tls, (@unsafe.Pointer.To<TBtCursor>((@unsafe.Pointer)pCur)).Value.FpPage, libc.Int32FromUint16((@unsafe.Pointer.To<TBtCursor>((@unsafe.Pointer)pCur)).Value.Fix), pCur + 48);
+        var evalᴛ1 = libc.Int32FromInt32(BTCF_ValidNKey);
+        (@unsafe.Pointer.To<Tu8>((@unsafe.Pointer)v1)).Value = (Tu8)((int32)(~@unsafe.Pointer.To<Tu8>((@unsafe.Pointer)v1)) | evalᴛ1);
+        var evalᴛ2 = libc.Int32FromUint16((@unsafe.Pointer.To<TBtCursor>((@unsafe.Pointer)pCur)).Value.Fix);
+        _btreeParseCell(tls, (@unsafe.Pointer.To<TBtCursor>((@unsafe.Pointer)pCur)).Value.FpPage, evalᴛ2, pCur + 48);
     } else {
     }
 }
@@ -7068,8 +6931,7 @@ internal static int32 /*r*/ _getPageReferenced(ref libc.TLS tls, @unsafe.Pointer
 
 internal static int32 /*r*/ _growOpArray(ж<libc.TLS> tls, uintptr v, int32 nOp) {
     Tsqlite3_int64 nNew = default;
-    uintptr p = default;
-    uintptr pNew = default;
+    uintptr p = default, pNew = default;
     int64 v1 = default;
     int32 v2 = default;
     _ = nNew;
@@ -7089,7 +6951,8 @@ internal static int32 /*r*/ _growOpArray(ж<libc.TLS> tls, uintptr v, int32 nOp)
         _sqlite3OomFault(tls, (@unsafe.Pointer.To<TParse>((@unsafe.Pointer)p)).Value.Fdb);
         return (int32)SQLITE_NOMEM;
     }
-    pNew = _sqlite3DbRealloc(tls, (@unsafe.Pointer.To<TParse>((@unsafe.Pointer)p)).Value.Fdb, (@unsafe.Pointer.To<TVdbe>((@unsafe.Pointer)v)).Value.FaOp, libc.Uint64FromInt64(nNew) * (uint64)24);
+    var evalᴛ1 = libc.Uint64FromInt64(nNew);
+    pNew = _sqlite3DbRealloc(tls, (@unsafe.Pointer.To<TParse>((@unsafe.Pointer)p)).Value.Fdb, (@unsafe.Pointer.To<TVdbe>((@unsafe.Pointer)v)).Value.FaOp, evalᴛ1 * (uint64)24);
     if (pNew != 0) {
         (@unsafe.Pointer.To<TParse>((@unsafe.Pointer)p)).Value.FszOpAlloc = _sqlite3DbMallocSize(tls, (@unsafe.Pointer)(@unsafe.Pointer.To<TParse>((@unsafe.Pointer)p)).Value.Fdb, pNew);
         (@unsafe.Pointer.To<TVdbe>((@unsafe.Pointer)v)).Value.FnOpAlloc = libc.Int32FromUint64(libc.Uint64FromInt32((@unsafe.Pointer.To<TParse>((@unsafe.Pointer)p)).Value.FszOpAlloc) / (uint64)24);
@@ -7104,10 +6967,7 @@ internal static int32 /*r*/ _growOpArray(ж<libc.TLS> tls, uintptr v, int32 nOp)
 }
 
 internal static int32 /*r*/ _havingToWhereExprCb(ж<libc.TLS> tls, uintptr pWalker, uintptr pExpr) {
-    uintptr db = default;
-    uintptr pNew = default;
-    uintptr pS = default;
-    uintptr pWhere = default;
+    uintptr db = default, pNew = default, pS = default, pWhere = default;
     TExpr t = new();
     _ = db;
     _ = pNew;
@@ -7137,11 +6997,12 @@ internal static int32 /*r*/ _havingToWhereExprCb(ж<libc.TLS> tls, uintptr pWalk
 internal static int32 /*r*/ _impliesNotNullRow(ж<libc.TLS> tls, uintptr pWalker, uintptr pExpr) {
     int32 r = default;
 
-    uintptr pLeft = default;
-    uintptr pRight = default;
+    uintptr pLeft = default, pRight = default;
     _ = pLeft;
     _ = pRight;
-    if ((Tu32)((@unsafe.Pointer.To<TExpr>((@unsafe.Pointer)pExpr)).Value.Fflags & libc.Uint32FromInt32(libc.Int32FromInt32(EP_OuterON))) != (uint32)0) {
+    var evalᴛ1 = libc.Int32FromInt32(EP_OuterON);
+    var evalᴛ2 = libc.Uint32FromInt32(evalᴛ1);
+    if ((Tu32)((@unsafe.Pointer.To<TExpr>((@unsafe.Pointer)pExpr)).Value.Fflags & evalᴛ2) != (uint32)0) {
         return (int32)WRC_Prune;
     }
     if ((Tu32)((@unsafe.Pointer.To<TExpr>((@unsafe.Pointer)pExpr)).Value.Fflags & libc.Uint32FromInt32(libc.Int32FromInt32(EP_InnerON))) != (uint32)0 && (@unsafe.Pointer.To<TWalker>((@unsafe.Pointer)pWalker)).Value.FmWFlags != 0) {
@@ -7241,17 +7102,10 @@ internal static int32 /*r*/ _incrAggDepth(ж<libc.TLS> tls, uintptr pWalker, uin
 }
 
 internal static void _initAvgEq(ref libc.TLS tls, uintptr pIdx) {
-    uintptr aSample = default;
-    uintptr pFinal = default;
-    TtRowcnt avgEq = default;
-    TtRowcnt nRow = default;
-    TtRowcnt sumEq = default;
-    int32 i = default;
-    int32 iCol = default;
-    int32 nCol = default;
-    int32 nSample = default;
-    Ti64 nDist100 = default;
-    Ti64 nSum100 = default;
+    uintptr aSample = default, pFinal = default;
+    TtRowcnt avgEq = default, nRow = default, sumEq = default;
+    int32 i = default, iCol = default, nCol = default, nSample = default;
+    Ti64 nDist100 = default, nSum100 = default;
     _ = aSample;
     _ = avgEq;
     _ = i;
@@ -7286,7 +7140,11 @@ internal static void _initAvgEq(ref libc.TLS tls, uintptr pIdx) {
                 nSample = nSample - 1;
             } else {
                 nRow = ~@unsafe.Pointer.To<TtRowcnt>(__ccgo_ptr((@unsafe.Pointer.To<TIndex>((@unsafe.Pointer)pIdx)).Value.FaiRowEst));
-                nDist100 = libc.Int64FromUint64(libc.Uint64FromInt64(libc.Int64FromInt32(100)) * ~@unsafe.Pointer.To<TtRowcnt>(__ccgo_ptr((@unsafe.Pointer.To<TIndex>((@unsafe.Pointer)pIdx)).Value.FaiRowEst)) / ~@unsafe.Pointer.To<TtRowcnt>(__ccgo_ptr((@unsafe.Pointer.To<TIndex>((@unsafe.Pointer)pIdx)).Value.FaiRowEst + (uintptr)(iCol + (int32)1) * 8)));
+                var evalᴛ1 = libc.Int64FromInt32(100);
+                var evalᴛ2 = libc.Uint64FromInt64(evalᴛ1);
+                var evalᴛ3 = __ccgo_ptr((@unsafe.Pointer.To<TIndex>((@unsafe.Pointer)pIdx)).Value.FaiRowEst);
+                var evalᴛ4 = __ccgo_ptr((@unsafe.Pointer.To<TIndex>((@unsafe.Pointer)pIdx)).Value.FaiRowEst + (uintptr)(iCol + (int32)1) * 8);
+                nDist100 = libc.Int64FromUint64(evalᴛ2 * ~@unsafe.Pointer.To<TtRowcnt>(evalᴛ3) / ~@unsafe.Pointer.To<TtRowcnt>(evalᴛ4));
             }
             (@unsafe.Pointer.To<TIndex>((@unsafe.Pointer)pIdx)).Value.FnRowEst0 = nRow;
             i = 0;
@@ -7317,17 +7175,9 @@ _1:;
 }
 
 internal static void _instrFunc(ж<libc.TLS> tls, uintptr context, int32 argc, uintptr argv) {
-    int32 N = default;
-    int32 isText = default;
-    int32 nHaystack = default;
-    int32 nNeedle = default;
-    int32 typeHaystack = default;
-    int32 typeNeedle = default;
+    int32 N = default, isText = default, nHaystack = default, nNeedle = default, typeHaystack = default, typeNeedle = default;
     uint8 firstChar = default;
-    uintptr pC1 = default;
-    uintptr pC2 = default;
-    uintptr zHaystack = default;
-    uintptr zNeedle = default;
+    uintptr pC1 = default, pC2 = default, zHaystack = default, zNeedle = default;
     _ = N;
     _ = firstChar;
     _ = isText;
@@ -7403,111 +7253,93 @@ endInstrOOM:;
     goto endInstr;
 }
 
-internal static int32 /*r*/ _isAuxiliaryVtabOperator(ж<libc.TLS> tls, uintptr db, uintptr pExpr, @unsafe.Pointer peOp2, @unsafe.Pointer ppLeft, @unsafe.Pointer ppRight) {
-    int32 r = default;
-    GoFrame ᒐ = default;
-    try {
-        var bp = tls.Alloc(16);
-        defer(tls.Free, (nint)16, ref ᒐ);
-        int32 i = default;
-        int32 res = default;
-        int32 v1 = default;
-        uintptr pCol = default;
-        uintptr pLeft = default;
-        uintptr pList = default;
-        uintptr pMod = default;
-        uintptr pRight = default;
-        uintptr pVtab = default;
-        uintptr t = default;
-        bool v2 = default;
-        uintptr _ᴛ1 = default;
-        uintptr _ᴛ2 = default;
-        _ = i;
-        _ = pCol;
-        _ = pLeft;
-        _ = pList;
-        _ = pMod;
-        _ = pRight;
-        _ = pVtab;
-        _ = res;
-        _ = t;
-        _ = v1;
-        _ = v2;
-        if (libc.Int32FromUint8((@unsafe.Pointer.To<TExpr>((@unsafe.Pointer)pExpr)).Value.Fop) == (int32)TK_FUNCTION) {
-            pList = ~@unsafe.Pointer.To<uintptr>((@unsafe.Pointer)(pExpr + 32));
-            if (pList == (uintptr)0 || (@unsafe.Pointer.To<TExprList>((@unsafe.Pointer)pList)).Value.FnExpr != (int32)2) {
-                r = 0; goto ᒐdone;
-            }
-            pCol = (@unsafe.Pointer.To<TExprList_item>((@unsafe.Pointer)(pList + 8 + 1 * 32))).Value.FpExpr;
-            v2 = libc.Int32FromUint8((@unsafe.Pointer.To<TExpr>((@unsafe.Pointer)pCol)).Value.Fop) == (int32)TK_COLUMN && libc.Int32FromUint8((@unsafe.Pointer.To<TTable>((@unsafe.Pointer)(~@unsafe.Pointer.To<uintptr>((@unsafe.Pointer)(pCol + 64))))).Value.FeTabType) == (int32)TABTYP_VTAB; if (v2) {
-                v1 = _sqlite3ExprIsLikeOperator(ref (tls).DerefOrNull(), pExpr);
-                i = v1;
-            }
-            if (v2 && v1 != 0) {
-                (@unsafe.Pointer.To<uint8>(peOp2)).Value = libc.Uint8FromInt32(i);
-                (@unsafe.Pointer.To<uintptr>(ppRight)).Value = (@unsafe.Pointer.To<TExprList_item>((@unsafe.Pointer)(pList + 8))).Value.FpExpr;
-                (@unsafe.Pointer.To<uintptr>(ppLeft)).Value = pCol;
-                r = (int32)1; goto ᒐdone;
-            }
-            pCol = (@unsafe.Pointer.To<TExprList_item>((@unsafe.Pointer)(pList + 8))).Value.FpExpr;
-            if (libc.Int32FromUint8((@unsafe.Pointer.To<TExpr>((@unsafe.Pointer)pCol)).Value.Fop) == (int32)TK_COLUMN && libc.Int32FromUint8((@unsafe.Pointer.To<TTable>((@unsafe.Pointer)(~@unsafe.Pointer.To<uintptr>((@unsafe.Pointer)(pCol + 64))))).Value.FeTabType) == (int32)TABTYP_VTAB) {
-                pVtab = (@unsafe.Pointer.To<TVTable>((@unsafe.Pointer)_sqlite3GetVTable(ref (tls).DerefOrNull(), db, ~@unsafe.Pointer.To<uintptr>((@unsafe.Pointer)(pCol + 64))))).Value.FpVtab;
-                pMod = (@unsafe.Pointer.To<Tsqlite3_vtab>((@unsafe.Pointer)pVtab)).Value.FpModule;
-                if ((@unsafe.Pointer.To<Tsqlite3_module>((@unsafe.Pointer)pMod)).Value.FxFindFunction != (uintptr)0) {
-                    i = GoFuncCookie.Func<Func<ж<libc.TLS>, uintptr, int32, uintptr, uintptr, uintptr, int32>>((@unsafe.Pointer.To<Tsqlite3_module>((@unsafe.Pointer)pMod)).Value.FxFindFunction)(tls, pVtab, (int32)2, ~@unsafe.Pointer.To<uintptr>((@unsafe.Pointer)(pExpr + 8)), bp, bp + 8);
-                    if (i >= (int32)SQLITE_INDEX_CONSTRAINT_FUNCTION) {
-                        (@unsafe.Pointer.To<uint8>(peOp2)).Value = libc.Uint8FromInt32(i);
-                        (@unsafe.Pointer.To<uintptr>(ppRight)).Value = (@unsafe.Pointer.To<TExprList_item>((@unsafe.Pointer)(pList + 8 + 1 * 32))).Value.FpExpr;
-                        (@unsafe.Pointer.To<uintptr>(ppLeft)).Value = pCol;
-                        r = (int32)1; goto ᒐdone;
-                    }
-                }
-            }
-        } else {
-            if (libc.Int32FromUint8((@unsafe.Pointer.To<TExpr>((@unsafe.Pointer)pExpr)).Value.Fop) >= (int32)TK_EQ) {
-                r = 0; goto ᒐdone;
-            } else {
-                if (libc.Int32FromUint8((@unsafe.Pointer.To<TExpr>((@unsafe.Pointer)pExpr)).Value.Fop) == (int32)TK_NE || libc.Int32FromUint8((@unsafe.Pointer.To<TExpr>((@unsafe.Pointer)pExpr)).Value.Fop) == (int32)TK_ISNOT || libc.Int32FromUint8((@unsafe.Pointer.To<TExpr>((@unsafe.Pointer)pExpr)).Value.Fop) == (int32)TK_NOTNULL) {
-                    res = 0;
-                    pLeft = (@unsafe.Pointer.To<TExpr>((@unsafe.Pointer)pExpr)).Value.FpLeft;
-                    pRight = (@unsafe.Pointer.To<TExpr>((@unsafe.Pointer)pExpr)).Value.FpRight;
-                    if (libc.Int32FromUint8((@unsafe.Pointer.To<TExpr>((@unsafe.Pointer)pLeft)).Value.Fop) == (int32)TK_COLUMN && libc.Int32FromUint8((@unsafe.Pointer.To<TTable>((@unsafe.Pointer)(~@unsafe.Pointer.To<uintptr>((@unsafe.Pointer)(pLeft + 64))))).Value.FeTabType) == (int32)TABTYP_VTAB) {
-                        res = res + 1;
-                    }
-                    if (pRight != 0 && (libc.Int32FromUint8((@unsafe.Pointer.To<TExpr>((@unsafe.Pointer)pRight)).Value.Fop) == (int32)TK_COLUMN && libc.Int32FromUint8((@unsafe.Pointer.To<TTable>((@unsafe.Pointer)(~@unsafe.Pointer.To<uintptr>((@unsafe.Pointer)(pRight + 64))))).Value.FeTabType) == (int32)TABTYP_VTAB)) {
-                        res = res + 1;
-                        t = pLeft;
-                        pLeft = pRight;
-                        pRight = t;
-                    }
-                    (@unsafe.Pointer.To<uintptr>(ppLeft)).Value = pLeft;
-                    (@unsafe.Pointer.To<uintptr>(ppRight)).Value = pRight;
-                    if (libc.Int32FromUint8((@unsafe.Pointer.To<TExpr>((@unsafe.Pointer)pExpr)).Value.Fop) == (int32)TK_NE) {
-                        (@unsafe.Pointer.To<uint8>(peOp2)).Value = (uint8)SQLITE_INDEX_CONSTRAINT_NE;
-                    }
-                    if (libc.Int32FromUint8((@unsafe.Pointer.To<TExpr>((@unsafe.Pointer)pExpr)).Value.Fop) == (int32)TK_ISNOT) {
-                        (@unsafe.Pointer.To<uint8>(peOp2)).Value = (uint8)SQLITE_INDEX_CONSTRAINT_ISNOT;
-                    }
-                    if (libc.Int32FromUint8((@unsafe.Pointer.To<TExpr>((@unsafe.Pointer)pExpr)).Value.Fop) == (int32)TK_NOTNULL) {
-                        (@unsafe.Pointer.To<uint8>(peOp2)).Value = (uint8)SQLITE_INDEX_CONSTRAINT_ISNOTNULL;
-                    }
-                    r = res; goto ᒐdone;
+internal static int32 /*r*/ _isAuxiliaryVtabOperator(ж<libc.TLS> tls, uintptr db, uintptr pExpr, @unsafe.Pointer peOp2, @unsafe.Pointer ppLeft, @unsafe.Pointer ppRight) { int32 r = default; GoFrame ᒐ = default; try {
+    var bp = tls.Alloc(16);
+    defer(tls.Free, (nint)16, ref ᒐ);
+    int32 i = default, res = default, v1 = default;
+    uintptr pCol = default, pLeft = default, pList = default, pMod = default, pRight = default, pVtab = default, t = default;
+    bool v2 = default;
+    uintptr _ᴛ1 = default;
+    uintptr _ᴛ2 = default;
+    _ = i;
+    _ = pCol;
+    _ = pLeft;
+    _ = pList;
+    _ = pMod;
+    _ = pRight;
+    _ = pVtab;
+    _ = res;
+    _ = t;
+    _ = v1;
+    _ = v2;
+    if (libc.Int32FromUint8((@unsafe.Pointer.To<TExpr>((@unsafe.Pointer)pExpr)).Value.Fop) == (int32)TK_FUNCTION) {
+        pList = ~@unsafe.Pointer.To<uintptr>((@unsafe.Pointer)(pExpr + 32));
+        if (pList == (uintptr)0 || (@unsafe.Pointer.To<TExprList>((@unsafe.Pointer)pList)).Value.FnExpr != (int32)2) {
+            r = 0; goto ᒐdone;
+        }
+        pCol = (@unsafe.Pointer.To<TExprList_item>((@unsafe.Pointer)(pList + 8 + 1 * 32))).Value.FpExpr;
+        v2 = libc.Int32FromUint8((@unsafe.Pointer.To<TExpr>((@unsafe.Pointer)pCol)).Value.Fop) == (int32)TK_COLUMN && libc.Int32FromUint8((@unsafe.Pointer.To<TTable>((@unsafe.Pointer)(~@unsafe.Pointer.To<uintptr>((@unsafe.Pointer)(pCol + 64))))).Value.FeTabType) == (int32)TABTYP_VTAB; if (v2) {
+            v1 = _sqlite3ExprIsLikeOperator(ref (tls).DerefOrNull(), pExpr);
+            i = v1;
+        }
+        if (v2 && v1 != 0) {
+            (@unsafe.Pointer.To<uint8>(peOp2)).Value = libc.Uint8FromInt32(i);
+            (@unsafe.Pointer.To<uintptr>(ppRight)).Value = (@unsafe.Pointer.To<TExprList_item>((@unsafe.Pointer)(pList + 8))).Value.FpExpr;
+            (@unsafe.Pointer.To<uintptr>(ppLeft)).Value = pCol;
+            r = (int32)1; goto ᒐdone;
+        }
+        pCol = (@unsafe.Pointer.To<TExprList_item>((@unsafe.Pointer)(pList + 8))).Value.FpExpr;
+        if (libc.Int32FromUint8((@unsafe.Pointer.To<TExpr>((@unsafe.Pointer)pCol)).Value.Fop) == (int32)TK_COLUMN && libc.Int32FromUint8((@unsafe.Pointer.To<TTable>((@unsafe.Pointer)(~@unsafe.Pointer.To<uintptr>((@unsafe.Pointer)(pCol + 64))))).Value.FeTabType) == (int32)TABTYP_VTAB) {
+            pVtab = (@unsafe.Pointer.To<TVTable>((@unsafe.Pointer)_sqlite3GetVTable(ref (tls).DerefOrNull(), db, ~@unsafe.Pointer.To<uintptr>((@unsafe.Pointer)(pCol + 64))))).Value.FpVtab;
+            pMod = (@unsafe.Pointer.To<Tsqlite3_vtab>((@unsafe.Pointer)pVtab)).Value.FpModule;
+            if ((@unsafe.Pointer.To<Tsqlite3_module>((@unsafe.Pointer)pMod)).Value.FxFindFunction != (uintptr)0) {
+                i = GoFuncCookie.Func<Func<ж<libc.TLS>, uintptr, int32, uintptr, uintptr, uintptr, int32>>((@unsafe.Pointer.To<Tsqlite3_module>((@unsafe.Pointer)pMod)).Value.FxFindFunction)(tls, pVtab, (int32)2, ~@unsafe.Pointer.To<uintptr>((@unsafe.Pointer)(pExpr + 8)), bp, bp + 8);
+                if (i >= (int32)SQLITE_INDEX_CONSTRAINT_FUNCTION) {
+                    (@unsafe.Pointer.To<uint8>(peOp2)).Value = libc.Uint8FromInt32(i);
+                    (@unsafe.Pointer.To<uintptr>(ppRight)).Value = (@unsafe.Pointer.To<TExprList_item>((@unsafe.Pointer)(pList + 8 + 1 * 32))).Value.FpExpr;
+                    (@unsafe.Pointer.To<uintptr>(ppLeft)).Value = pCol;
+                    r = (int32)1; goto ᒐdone;
                 }
             }
         }
-        r = 0;
+    } else {
+        if (libc.Int32FromUint8((@unsafe.Pointer.To<TExpr>((@unsafe.Pointer)pExpr)).Value.Fop) >= (int32)TK_EQ) {
+            r = 0; goto ᒐdone;
+        } else {
+            if (libc.Int32FromUint8((@unsafe.Pointer.To<TExpr>((@unsafe.Pointer)pExpr)).Value.Fop) == (int32)TK_NE || libc.Int32FromUint8((@unsafe.Pointer.To<TExpr>((@unsafe.Pointer)pExpr)).Value.Fop) == (int32)TK_ISNOT || libc.Int32FromUint8((@unsafe.Pointer.To<TExpr>((@unsafe.Pointer)pExpr)).Value.Fop) == (int32)TK_NOTNULL) {
+                res = 0;
+                pLeft = (@unsafe.Pointer.To<TExpr>((@unsafe.Pointer)pExpr)).Value.FpLeft;
+                pRight = (@unsafe.Pointer.To<TExpr>((@unsafe.Pointer)pExpr)).Value.FpRight;
+                if (libc.Int32FromUint8((@unsafe.Pointer.To<TExpr>((@unsafe.Pointer)pLeft)).Value.Fop) == (int32)TK_COLUMN && libc.Int32FromUint8((@unsafe.Pointer.To<TTable>((@unsafe.Pointer)(~@unsafe.Pointer.To<uintptr>((@unsafe.Pointer)(pLeft + 64))))).Value.FeTabType) == (int32)TABTYP_VTAB) {
+                    res = res + 1;
+                }
+                if (pRight != 0 && (libc.Int32FromUint8((@unsafe.Pointer.To<TExpr>((@unsafe.Pointer)pRight)).Value.Fop) == (int32)TK_COLUMN && libc.Int32FromUint8((@unsafe.Pointer.To<TTable>((@unsafe.Pointer)(~@unsafe.Pointer.To<uintptr>((@unsafe.Pointer)(pRight + 64))))).Value.FeTabType) == (int32)TABTYP_VTAB)) {
+                    res = res + 1;
+                    t = pLeft;
+                    pLeft = pRight;
+                    pRight = t;
+                }
+                (@unsafe.Pointer.To<uintptr>(ppLeft)).Value = pLeft;
+                (@unsafe.Pointer.To<uintptr>(ppRight)).Value = pRight;
+                if (libc.Int32FromUint8((@unsafe.Pointer.To<TExpr>((@unsafe.Pointer)pExpr)).Value.Fop) == (int32)TK_NE) {
+                    (@unsafe.Pointer.To<uint8>(peOp2)).Value = (uint8)SQLITE_INDEX_CONSTRAINT_NE;
+                }
+                if (libc.Int32FromUint8((@unsafe.Pointer.To<TExpr>((@unsafe.Pointer)pExpr)).Value.Fop) == (int32)TK_ISNOT) {
+                    (@unsafe.Pointer.To<uint8>(peOp2)).Value = (uint8)SQLITE_INDEX_CONSTRAINT_ISNOT;
+                }
+                if (libc.Int32FromUint8((@unsafe.Pointer.To<TExpr>((@unsafe.Pointer)pExpr)).Value.Fop) == (int32)TK_NOTNULL) {
+                    (@unsafe.Pointer.To<uint8>(peOp2)).Value = (uint8)SQLITE_INDEX_CONSTRAINT_ISNOTNULL;
+                }
+                r = res; goto ᒐdone;
+            }
+        }
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-    ᒐdone: return r;
-}
+    r = 0;
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } ᒐdone: return r; }
 
 internal static int32 /*r*/ _isDistinctRedundant(ж<libc.TLS> tls, uintptr pParse, uintptr pTabList, uintptr pWC, uintptr pDistinct) {
-    int32 i = default;
-    int32 iBase = default;
-    uintptr p = default;
-    uintptr pIdx = default;
-    uintptr pTab = default;
+    int32 i = default, iBase = default;
+    uintptr p = default, pIdx = default, pTab = default;
     _ = i;
     _ = iBase;
     _ = p;
@@ -7576,9 +7408,7 @@ _2:;
 }
 
 internal static int32 /*r*/ _isSetNullAction(ref libc.TLS tls, uintptr pParse, uintptr pFKey) {
-    uintptr p = default;
-    uintptr pTop = default;
-    uintptr v1 = default;
+    uintptr p = default, pTop = default, v1 = default;
     _ = p;
     _ = pTop;
     _ = v1;
@@ -7607,18 +7437,19 @@ internal static void _jsonAfterEditSizeAdjust(ж<libc.TLS> tls, uintptr pParse, 
     (@unsafe.Pointer.To<TJsonParse>((@unsafe.Pointer)pParse)).Value.FnBlob = (@unsafe.Pointer.To<TJsonParse>((@unsafe.Pointer)pParse)).Value.FnBlobAlloc;
     _jsonbPayloadSize(ref (tls).DerefOrNull(), (@unsafe.Pointer)pParse, iRoot, @unsafe.Pointer.FromPinnedBox(Ꮡsz));
     (@unsafe.Pointer.To<TJsonParse>((@unsafe.Pointer)pParse)).Value.FnBlob = nBlob;
-    sz = sz + libc.Uint32FromInt32((@unsafe.Pointer.To<TJsonParse>((@unsafe.Pointer)pParse)).Value.Fdelta);
-    (@unsafe.Pointer.To<int32>(__ccgo_ptr(pParse + 52))).Value += _jsonBlobChangePayloadSize(tls, pParse, iRoot, sz);
+    var evalᴛ1 = libc.Uint32FromInt32((@unsafe.Pointer.To<TJsonParse>((@unsafe.Pointer)pParse)).Value.Fdelta);
+    sz = sz + evalᴛ1;
+    var evalᴛ2 = __ccgo_ptr(pParse + 52);
+    var evalᴛ3 = _jsonBlobChangePayloadSize(tls, pParse, iRoot, sz);
+    (@unsafe.Pointer.To<int32>(evalᴛ2)).Value += evalᴛ3;
 }
 
 internal static int32 /*r*/ _jsonArgIsJsonb(ж<libc.TLS> tls, uintptr pArg, @unsafe.Pointer p) {
-    Tu8 c = default;
-    Tu8 v1 = default;
+    Tu8 c = default, v1 = default;
     Tu32 n = default;
     ref var sz = ref heap(new Tu32(), out var Ꮡsz);
     Tu32 v3 = default;
-    bool v2 = default;
-    bool v4 = default;
+    bool v2 = default, v4 = default;
     _ = c;
     _ = n;
     _ = sz;
@@ -7663,20 +7494,12 @@ internal static void _jsonBlobExpandAndAppendOneByte(ж<libc.TLS> tls, uintptr p
 }
 
 internal static int32 /*r*/ _jsonEachNext(ж<libc.TLS> tls, uintptr cur) {
-    Tu32 i = default;
-    Tu32 i1 = default;
-    Tu32 iVal = default;
-    Tu32 n = default;
-    Tu32 n1 = default;
+    Tu32 i = default, i1 = default, iVal = default, n = default, n1 = default;
     ref var sz = ref heap(new Tu32(), out var Ꮡsz);
     ref var sz1 = ref heap(new Tu32(), out var Ꮡsz1);
-    Tu8 levelChange = default;
-    Tu8 x = default;
+    Tu8 levelChange = default, x = default;
     Tu64 nNew = default;
-    uintptr p = default;
-    uintptr pNew = default;
-    uintptr pParent = default;
-    uintptr pParent1 = default;
+    uintptr p = default, pNew = default, pParent = default, pParent1 = default;
     int32 rc = default;
     _ = i;
     _ = i1;
@@ -7771,44 +7594,46 @@ internal static void _jsonPrintf(ж<libc.TLS> tls, int32 N, uintptr p, uintptr z
     ap = va;
     Xsqlite3_vsnprintf(tls, N, (@unsafe.Pointer.To<TJsonString>((@unsafe.Pointer)p)).Value.FzBuf + (uintptr)(@unsafe.Pointer.To<TJsonString>((@unsafe.Pointer)p)).Value.FnUsed, zFormat, ap);
     _ = ap;
-    (@unsafe.Pointer.To<Tu64>(__ccgo_ptr(p + 24))).Value += libc.Uint64FromInt32(libc.Int32FromUint64(libc.Xstrlen(tls, (@unsafe.Pointer.To<TJsonString>((@unsafe.Pointer)p)).Value.FzBuf + (uintptr)(@unsafe.Pointer.To<TJsonString>((@unsafe.Pointer)p)).Value.FnUsed)));
+    var evalᴛ1 = __ccgo_ptr(p + 24);
+    var evalᴛ2 = libc.Xstrlen(tls, (@unsafe.Pointer.To<TJsonString>((@unsafe.Pointer)p)).Value.FzBuf + (uintptr)(@unsafe.Pointer.To<TJsonString>((@unsafe.Pointer)p)).Value.FnUsed);
+    var evalᴛ3 = libc.Int32FromUint64(evalᴛ2);
+    var evalᴛ4 = libc.Uint64FromInt32(evalᴛ3);
+    (@unsafe.Pointer.To<Tu64>(evalᴛ1)).Value += evalᴛ4;
 }
 
-internal static void _jsonReturnParse(ж<libc.TLS> tls, uintptr ctx, uintptr p) {
-    GoFrame ᒐ = default;
-    try {
-        var bp = tls.Alloc(144);
-        defer(tls.Free, (nint)144, ref ᒐ);
-        int32 flgs = default;
-        TJsonString _ᴛ1 = new();
-        _ = flgs;
-        if ((@unsafe.Pointer.To<TJsonParse>((@unsafe.Pointer)p)).Value.Foom != 0) {
-            Xsqlite3_result_error_nomem(tls, ctx);
-            return;
-        }
-        flgs = (int32)(int64)Xsqlite3_user_data(tls, ctx);
-        if ((flgs & (int32)JSON_BLOB) != 0) {
-            if ((@unsafe.Pointer.To<TJsonParse>((@unsafe.Pointer)p)).Value.FnBlobAlloc > (uint32)0 && !((@unsafe.Pointer.To<TJsonParse>((@unsafe.Pointer)p)).Value.FbReadOnly != 0)) {
-                Xsqlite3_result_blob(tls, ctx, (@unsafe.Pointer.To<TJsonParse>((@unsafe.Pointer)p)).Value.FaBlob, libc.Int32FromUint32((@unsafe.Pointer.To<TJsonParse>((@unsafe.Pointer)p)).Value.FnBlob), __ccgo_fp(_sqlite3RowSetClear));
-                (@unsafe.Pointer.To<TJsonParse>((@unsafe.Pointer)p)).Value.FnBlobAlloc = (uint32)0;
-            } else {
-                Xsqlite3_result_blob(tls, ctx, (@unsafe.Pointer.To<TJsonParse>((@unsafe.Pointer)p)).Value.FaBlob, libc.Int32FromUint32((@unsafe.Pointer.To<TJsonParse>((@unsafe.Pointer)p)).Value.FnBlob), (uintptr)(-libc.Int32FromInt32(1)));
-            }
-        } else {
-            _jsonStringInit(ref (tls).DerefOrNull(), bp, ctx);
-            (@unsafe.Pointer.To<TJsonParse>((@unsafe.Pointer)p)).Value.Fdelta = 0;
-            _jsonTranslateBlobToText(tls, p, (uint32)0, bp);
-            _jsonReturnString(tls, bp, p, ctx);
-            Xsqlite3_result_subtype(tls, ctx, (uint32)JSON_SUBTYPE);
-        }
+internal static void _jsonReturnParse(ж<libc.TLS> tls, uintptr ctx, uintptr p) { GoFrame ᒐ = default; try {
+    var bp = tls.Alloc(144);
+    defer(tls.Free, (nint)144, ref ᒐ);
+    int32 flgs = default;
+    TJsonString _ᴛ1 = new();
+    _ = flgs;
+    if ((@unsafe.Pointer.To<TJsonParse>((@unsafe.Pointer)p)).Value.Foom != 0) {
+        Xsqlite3_result_error_nomem(tls, ctx);
+        return;
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-}
+    flgs = (int32)(int64)Xsqlite3_user_data(tls, ctx);
+    if ((flgs & (int32)JSON_BLOB) != 0) {
+        if ((@unsafe.Pointer.To<TJsonParse>((@unsafe.Pointer)p)).Value.FnBlobAlloc > (uint32)0 && !((@unsafe.Pointer.To<TJsonParse>((@unsafe.Pointer)p)).Value.FbReadOnly != 0)) {
+            var evalᴛ1 = libc.Int32FromUint32((@unsafe.Pointer.To<TJsonParse>((@unsafe.Pointer)p)).Value.FnBlob);
+            var evalᴛ2 = __ccgo_fp(_sqlite3RowSetClear);
+            Xsqlite3_result_blob(tls, ctx, (@unsafe.Pointer.To<TJsonParse>((@unsafe.Pointer)p)).Value.FaBlob, evalᴛ1, evalᴛ2);
+            (@unsafe.Pointer.To<TJsonParse>((@unsafe.Pointer)p)).Value.FnBlobAlloc = (uint32)0;
+        } else {
+            var evalᴛ3 = libc.Int32FromUint32((@unsafe.Pointer.To<TJsonParse>((@unsafe.Pointer)p)).Value.FnBlob);
+            var evalᴛ4 = libc.Int32FromInt32(1);
+            Xsqlite3_result_blob(tls, ctx, (@unsafe.Pointer.To<TJsonParse>((@unsafe.Pointer)p)).Value.FaBlob, evalᴛ3, (uintptr)(-evalᴛ4));
+        }
+    } else {
+        _jsonStringInit(ref (tls).DerefOrNull(), bp, ctx);
+        (@unsafe.Pointer.To<TJsonParse>((@unsafe.Pointer)p)).Value.Fdelta = 0;
+        _jsonTranslateBlobToText(tls, p, (uint32)0, bp);
+        _jsonReturnString(tls, bp, p, ctx);
+        Xsqlite3_result_subtype(tls, ctx, (uint32)JSON_SUBTYPE);
+    }
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } }
 
 internal static void _jsonSetFunc(ж<libc.TLS> tls, uintptr ctx, int32 argc, uintptr argv) {
-    int32 eInsType = default;
-    int32 flags = default;
+    int32 eInsType = default, flags = default;
     _ = eInsType;
     _ = flags;
     flags = (int32)(int64)Xsqlite3_user_data(tls, ctx);
@@ -7845,10 +7670,8 @@ internal static int32 /*r*/ _jsonSkipLabel(ref libc.TLS tls, uintptr p) {
 }
 
 internal static Tu32 /*r*/ _jsonbPayloadSize(ref libc.TLS tls, @unsafe.Pointer pParse, Tu32 i, @unsafe.Pointer pSz) {
-    Tu32 n = default;
-    Tu32 sz = default;
-    Tu8 x = default;
-    Tu8 v1 = default;
+    Tu32 n = default, sz = default;
+    Tu8 x = default, v1 = default;
     _ = n;
     _ = sz;
     _ = x;
@@ -7884,8 +7707,7 @@ internal static Tu32 /*r*/ _jsonbPayloadSize(ref libc.TLS tls, @unsafe.Pointer p
 }
 
 internal static Tu32 /*r*/ _jsonbPayloadSizeWide(ref libc.TLS tls, @unsafe.Pointer pParse, Tu32 i, @unsafe.Pointer pSz, Tu8 x) {
-    Tu32 n = default;
-    Tu32 sz = default;
+    Tu32 n = default, sz = default;
     _ = n;
     _ = sz;
     if (libc.Int32FromUint8(x) == (int32)13) {
@@ -7901,14 +7723,36 @@ internal static Tu32 /*r*/ _jsonbPayloadSizeWide(ref libc.TLS tls, @unsafe.Point
                 (@unsafe.Pointer.To<Tu32>(pSz)).Value = (uint32)0;
                 return (uint32)0;
             }
-            sz = ((uint32)(~@unsafe.Pointer.To<Tu8>(__ccgo_ptr(~@unsafe.Pointer.To<uintptr>(pParse) + (uintptr)(i + (uint32)1))))).Lsh((int64)(libc.Int32FromInt32(24))) + libc.Uint32FromInt32(libc.Int32FromUint8(~@unsafe.Pointer.To<Tu8>(__ccgo_ptr(~@unsafe.Pointer.To<uintptr>(pParse) + (uintptr)(i + (uint32)2)))).Lsh((int64)(libc.Int32FromInt32(16)))) + libc.Uint32FromInt32(libc.Int32FromUint8(~@unsafe.Pointer.To<Tu8>(__ccgo_ptr(~@unsafe.Pointer.To<uintptr>(pParse) + (uintptr)(i + (uint32)3)))).Lsh((int64)(libc.Int32FromInt32(8)))) + (uint32)(~@unsafe.Pointer.To<Tu8>(__ccgo_ptr(~@unsafe.Pointer.To<uintptr>(pParse) + (uintptr)(i + (uint32)4))));
+            var evalᴛ1 = __ccgo_ptr(~@unsafe.Pointer.To<uintptr>(pParse) + (uintptr)(i + (uint32)1));
+            var evalᴛ2 = libc.Int32FromInt32(24);
+            var evalᴛ3 = __ccgo_ptr(~@unsafe.Pointer.To<uintptr>(pParse) + (uintptr)(i + (uint32)2));
+            var evalᴛ4 = libc.Int32FromUint8(~@unsafe.Pointer.To<Tu8>(evalᴛ3));
+            var evalᴛ5 = libc.Int32FromInt32(16);
+            var evalᴛ6 = libc.Uint32FromInt32(evalᴛ4.Lsh((int64)(evalᴛ5)));
+            var evalᴛ7 = __ccgo_ptr(~@unsafe.Pointer.To<uintptr>(pParse) + (uintptr)(i + (uint32)3));
+            var evalᴛ8 = libc.Int32FromUint8(~@unsafe.Pointer.To<Tu8>(evalᴛ7));
+            var evalᴛ9 = libc.Int32FromInt32(8);
+            var evalᴛ10 = libc.Uint32FromInt32(evalᴛ8.Lsh((int64)(evalᴛ9)));
+            var evalᴛ11 = __ccgo_ptr(~@unsafe.Pointer.To<uintptr>(pParse) + (uintptr)(i + (uint32)4));
+            sz = ((uint32)(~@unsafe.Pointer.To<Tu8>(evalᴛ1))).Lsh((int64)(evalᴛ2)) + evalᴛ6 + evalᴛ10 + (uint32)(~@unsafe.Pointer.To<Tu8>(evalᴛ11));
             n = (uint32)5;
         } else {
             if (i + (uint32)8 >= ~@unsafe.Pointer.To<Tu32>(@unsafe.Add(pParse, 8)) || libc.Int32FromUint8(~@unsafe.Pointer.To<Tu8>(__ccgo_ptr(~@unsafe.Pointer.To<uintptr>(pParse) + (uintptr)(i + (uint32)1)))) != 0 || libc.Int32FromUint8(~@unsafe.Pointer.To<Tu8>(__ccgo_ptr(~@unsafe.Pointer.To<uintptr>(pParse) + (uintptr)(i + (uint32)2)))) != 0 || libc.Int32FromUint8(~@unsafe.Pointer.To<Tu8>(__ccgo_ptr(~@unsafe.Pointer.To<uintptr>(pParse) + (uintptr)(i + (uint32)3)))) != 0 || libc.Int32FromUint8(~@unsafe.Pointer.To<Tu8>(__ccgo_ptr(~@unsafe.Pointer.To<uintptr>(pParse) + (uintptr)(i + (uint32)4)))) != 0) {
                 (@unsafe.Pointer.To<Tu32>(pSz)).Value = (uint32)0;
                 return (uint32)0;
             }
-            sz = ((uint32)(~@unsafe.Pointer.To<Tu8>(__ccgo_ptr(~@unsafe.Pointer.To<uintptr>(pParse) + (uintptr)(i + (uint32)5))))).Lsh((int64)(libc.Int32FromInt32(24))) + libc.Uint32FromInt32(libc.Int32FromUint8(~@unsafe.Pointer.To<Tu8>(__ccgo_ptr(~@unsafe.Pointer.To<uintptr>(pParse) + (uintptr)(i + (uint32)6)))).Lsh((int64)(libc.Int32FromInt32(16)))) + libc.Uint32FromInt32(libc.Int32FromUint8(~@unsafe.Pointer.To<Tu8>(__ccgo_ptr(~@unsafe.Pointer.To<uintptr>(pParse) + (uintptr)(i + (uint32)7)))).Lsh((int64)(libc.Int32FromInt32(8)))) + (uint32)(~@unsafe.Pointer.To<Tu8>(__ccgo_ptr(~@unsafe.Pointer.To<uintptr>(pParse) + (uintptr)(i + (uint32)8))));
+            var evalᴛ12 = __ccgo_ptr(~@unsafe.Pointer.To<uintptr>(pParse) + (uintptr)(i + (uint32)5));
+            var evalᴛ13 = libc.Int32FromInt32(24);
+            var evalᴛ14 = __ccgo_ptr(~@unsafe.Pointer.To<uintptr>(pParse) + (uintptr)(i + (uint32)6));
+            var evalᴛ15 = libc.Int32FromUint8(~@unsafe.Pointer.To<Tu8>(evalᴛ14));
+            var evalᴛ16 = libc.Int32FromInt32(16);
+            var evalᴛ17 = libc.Uint32FromInt32(evalᴛ15.Lsh((int64)(evalᴛ16)));
+            var evalᴛ18 = __ccgo_ptr(~@unsafe.Pointer.To<uintptr>(pParse) + (uintptr)(i + (uint32)7));
+            var evalᴛ19 = libc.Int32FromUint8(~@unsafe.Pointer.To<Tu8>(evalᴛ18));
+            var evalᴛ20 = libc.Int32FromInt32(8);
+            var evalᴛ21 = libc.Uint32FromInt32(evalᴛ19.Lsh((int64)(evalᴛ20)));
+            var evalᴛ22 = __ccgo_ptr(~@unsafe.Pointer.To<uintptr>(pParse) + (uintptr)(i + (uint32)8));
+            sz = ((uint32)(~@unsafe.Pointer.To<Tu8>(evalᴛ12))).Lsh((int64)(evalᴛ13)) + evalᴛ17 + evalᴛ21 + (uint32)(~@unsafe.Pointer.To<Tu8>(evalᴛ22));
             n = (uint32)9;
         }
     }
@@ -7921,8 +7765,7 @@ internal static Tu32 /*r*/ _jsonbPayloadSizeWide(ref libc.TLS tls, @unsafe.Point
 }
 
 internal static void _lengthFunc(ж<libc.TLS> tls, uintptr context, int32 argc, uintptr argv) {
-    uintptr z = default;
-    uintptr z0 = default;
+    uintptr z = default, z0 = default;
     _ = z;
     _ = z0;
     _ = argc;
@@ -7970,12 +7813,8 @@ internal static void _lengthFunc(ж<libc.TLS> tls, uintptr context, int32 argc, 
 }
 
 internal static void _lockTable(ж<libc.TLS> tls, uintptr pParse, int32 iDb, TPgno iTab, Tu8 isWriteLock, uintptr zName) {
-    int32 i = default;
-    int32 nBytes = default;
-    int32 v3 = default;
-    uintptr p = default;
-    uintptr pToplevel = default;
-    uintptr v1 = default;
+    int32 i = default, nBytes = default, v3 = default;
+    uintptr p = default, pToplevel = default, v1 = default;
     _ = i;
     _ = nBytes;
     _ = p;
@@ -8002,11 +7841,13 @@ internal static void _lockTable(ж<libc.TLS> tls, uintptr pParse, int32 iDb, TPg
 _2:;
         i = i + 1;
     }
-    nBytes = libc.Int32FromUint64((uint64)24 * libc.Uint64FromInt32((@unsafe.Pointer.To<TParse>((@unsafe.Pointer)pToplevel)).Value.FnTableLock + libc.Int32FromInt32(1)));
+    var evalᴛ1 = libc.Int32FromInt32(1);
+    nBytes = libc.Int32FromUint64((uint64)24 * libc.Uint64FromInt32((@unsafe.Pointer.To<TParse>((@unsafe.Pointer)pToplevel)).Value.FnTableLock + evalᴛ1));
     if ((@unsafe.Pointer.To<TParse>((@unsafe.Pointer)pToplevel)).Value.FnTableLock == 0) {
         (@unsafe.Pointer.To<TParse>((@unsafe.Pointer)pToplevel)).Value.FaTableLock = (uintptr)0;
     }
-    (@unsafe.Pointer.To<TParse>((@unsafe.Pointer)pToplevel)).Value.FaTableLock = _sqlite3DbReallocOrFree(tls, (@unsafe.Pointer.To<TParse>((@unsafe.Pointer)pToplevel)).Value.Fdb, (@unsafe.Pointer.To<TParse>((@unsafe.Pointer)pToplevel)).Value.FaTableLock, libc.Uint64FromInt32(nBytes));
+    var evalᴛ2 = libc.Uint64FromInt32(nBytes);
+    (@unsafe.Pointer.To<TParse>((@unsafe.Pointer)pToplevel)).Value.FaTableLock = _sqlite3DbReallocOrFree(tls, (@unsafe.Pointer.To<TParse>((@unsafe.Pointer)pToplevel)).Value.Fdb, (@unsafe.Pointer.To<TParse>((@unsafe.Pointer)pToplevel)).Value.FaTableLock, evalᴛ2);
     if ((@unsafe.Pointer.To<TParse>((@unsafe.Pointer)pToplevel)).Value.FaTableLock != 0) {
         v1 = pToplevel + 140;
         v3 = ~@unsafe.Pointer.To<int32>((@unsafe.Pointer)v1);
@@ -8029,17 +7870,22 @@ internal static int32 /*r*/ _moveToChild(ж<libc.TLS> tls, uintptr pCur, Tu32 ne
     _ = rc;
     _ = v1;
     _ = v2;
-    if ((int32)(@unsafe.Pointer.To<TBtCursor>((@unsafe.Pointer)pCur)).Value.FiPage >= libc.Int32FromInt32(BTCURSOR_MAX_DEPTH) - libc.Int32FromInt32(1)) {
+    var evalᴛ1 = libc.Int32FromInt32(BTCURSOR_MAX_DEPTH);
+    var evalᴛ2 = libc.Int32FromInt32(1);
+    if ((int32)(@unsafe.Pointer.To<TBtCursor>((@unsafe.Pointer)pCur)).Value.FiPage >= evalᴛ1 - evalᴛ2) {
         return _sqlite3CorruptError(tls, (int32)78639);
     }
     (@unsafe.Pointer.To<TBtCursor>((@unsafe.Pointer)pCur)).Value.Finfo.FnSize = (uint16)0;
     v1 = pCur + 1;
-    (@unsafe.Pointer.To<Tu8>((@unsafe.Pointer)v1)).Value = (Tu8)((int32)(~@unsafe.Pointer.To<Tu8>((@unsafe.Pointer)v1)) & ~(libc.Int32FromInt32(BTCF_ValidNKey) | libc.Int32FromInt32(BTCF_ValidOvfl)));
+    var evalᴛ3 = libc.Int32FromInt32(BTCF_ValidNKey);
+    var evalᴛ4 = libc.Int32FromInt32(BTCF_ValidOvfl);
+    (@unsafe.Pointer.To<Tu8>((@unsafe.Pointer)v1)).Value = (Tu8)((int32)(~@unsafe.Pointer.To<Tu8>((@unsafe.Pointer)v1)) & ~(evalᴛ3 | evalᴛ4));
     (@unsafe.Pointer.To<Tu16>(__ccgo_ptr(pCur + 88 + (uintptr)(@unsafe.Pointer.To<TBtCursor>((@unsafe.Pointer)pCur)).Value.FiPage * 2))).Value = (@unsafe.Pointer.To<TBtCursor>((@unsafe.Pointer)pCur)).Value.Fix;
     (@unsafe.Pointer.To<uintptr>(__ccgo_ptr(pCur + 144 + (uintptr)(@unsafe.Pointer.To<TBtCursor>((@unsafe.Pointer)pCur)).Value.FiPage * 8))).Value = (@unsafe.Pointer.To<TBtCursor>((@unsafe.Pointer)pCur)).Value.FpPage;
     (@unsafe.Pointer.To<TBtCursor>((@unsafe.Pointer)pCur)).Value.Fix = (uint16)0;
     (@unsafe.Pointer.To<TBtCursor>((@unsafe.Pointer)pCur)).Value.FiPage = (Ti8)((@unsafe.Pointer.To<TBtCursor>((@unsafe.Pointer)pCur)).Value.FiPage + 1);
-    rc = _getAndInitPage(tls, (@unsafe.Pointer.To<TBtCursor>((@unsafe.Pointer)pCur)).Value.FpBt, newPgno, (@unsafe.Pointer)(pCur + 136), libc.Int32FromUint8((@unsafe.Pointer.To<TBtCursor>((@unsafe.Pointer)pCur)).Value.FcurPagerFlags));
+    var evalᴛ5 = libc.Int32FromUint8((@unsafe.Pointer.To<TBtCursor>((@unsafe.Pointer)pCur)).Value.FcurPagerFlags);
+    rc = _getAndInitPage(tls, (@unsafe.Pointer.To<TBtCursor>((@unsafe.Pointer)pCur)).Value.FpBt, newPgno, (@unsafe.Pointer)(pCur + 136), evalᴛ5);
     if (rc == SQLITE_OK && (libc.Int32FromUint16((@unsafe.Pointer.To<TMemPage>((@unsafe.Pointer)(@unsafe.Pointer.To<TBtCursor>((@unsafe.Pointer)pCur)).Value.FpPage)).Value.FnCell) < (int32)1 || libc.Int32FromUint8((@unsafe.Pointer.To<TMemPage>((@unsafe.Pointer)(@unsafe.Pointer.To<TBtCursor>((@unsafe.Pointer)pCur)).Value.FpPage)).Value.FintKey) != libc.Int32FromUint8((@unsafe.Pointer.To<TBtCursor>((@unsafe.Pointer)pCur)).Value.FcurIntKey))) {
         _releasePage(tls, (@unsafe.Pointer.To<TBtCursor>((@unsafe.Pointer)pCur)).Value.FpPage);
         rc = _sqlite3CorruptError(tls, (int32)78653);
@@ -8054,15 +7900,8 @@ internal static int32 /*r*/ _moveToChild(ж<libc.TLS> tls, uintptr pCur, Tu32 ne
 }
 
 internal static uintptr /*r*/ _multiSelectByMergeKeyInfo(ж<libc.TLS> tls, uintptr pParse, uintptr p, int32 nExtra) {
-    uintptr db = default;
-    uintptr pColl = default;
-    uintptr pItem = default;
-    uintptr pOrderBy = default;
-    uintptr pRet = default;
-    uintptr pTerm = default;
-    int32 i = default;
-    int32 nOrderBy = default;
-    int32 v1 = default;
+    uintptr db = default, pColl = default, pItem = default, pOrderBy = default, pRet = default, pTerm = default;
+    int32 i = default, nOrderBy = default, v1 = default;
     _ = db;
     _ = i;
     _ = nOrderBy;
@@ -8117,9 +7956,7 @@ internal static void _nodeHashInsert(ref libc.TLS tls, uintptr pRtree, uintptr p
 }
 
 internal static void _optimizeAggregateUseOfIndexedExpr(ж<libc.TLS> tls, uintptr pParse, uintptr pSelect, uintptr pAggInfo, uintptr pNC) {
-    int32 j = default;
-    int32 k = default;
-    int32 mx = default;
+    int32 j = default, k = default, mx = default;
     _ = j;
     _ = k;
     _ = mx;
@@ -8162,20 +7999,9 @@ internal static uintptr /*r*/ _out2Prerelease(ж<libc.TLS> tls, uintptr p, uintp
 }
 
 internal static int32 /*r*/ _pageFreeArray(ж<libc.TLS> tls, uintptr pPg, int32 iFirst, int32 nCell, @unsafe.Pointer pCArray) {
-    array<int32> aAfter = new(10);
-    array<int32> aOfst = new(10);
-    uintptr aData = default;
-    uintptr pCell = default;
-    uintptr pEnd = default;
-    uintptr pStart = default;
-    int32 i = default;
-    int32 iAfter = default;
-    int32 iEnd = default;
-    int32 iOfst = default;
-    int32 j = default;
-    int32 nFree = default;
-    int32 nRet = default;
-    int32 sz = default;
+    array<int32> aAfter = new(10), aOfst = new(10);
+    uintptr aData = default, pCell = default, pEnd = default, pStart = default;
+    int32 i = default, iAfter = default, iEnd = default, iOfst = default, j = default, nFree = default, nRet = default, sz = default;
     _ = aAfter;
     _ = aData;
     _ = aOfst;
@@ -8272,7 +8098,8 @@ internal static int32 /*r*/ _pagerOpenWal(ж<libc.TLS> tls, uintptr pPager) {
         rc = _pagerExclusiveLock(tls, pPager);
     }
     if (rc == SQLITE_OK) {
-        rc = _sqlite3WalOpen(tls, (@unsafe.Pointer.To<TPager>((@unsafe.Pointer)pPager)).Value.FpVfs, (@unsafe.Pointer.To<TPager>((@unsafe.Pointer)pPager)).Value.Ffd, (@unsafe.Pointer.To<TPager>((@unsafe.Pointer)pPager)).Value.FzWal, libc.Int32FromUint8((@unsafe.Pointer.To<TPager>((@unsafe.Pointer)pPager)).Value.FexclusiveMode), (@unsafe.Pointer.To<TPager>((@unsafe.Pointer)pPager)).Value.FjournalSizeLimit, pPager + 296);
+        var evalᴛ1 = libc.Int32FromUint8((@unsafe.Pointer.To<TPager>((@unsafe.Pointer)pPager)).Value.FexclusiveMode);
+        rc = _sqlite3WalOpen(tls, (@unsafe.Pointer.To<TPager>((@unsafe.Pointer)pPager)).Value.FpVfs, (@unsafe.Pointer.To<TPager>((@unsafe.Pointer)pPager)).Value.Ffd, (@unsafe.Pointer.To<TPager>((@unsafe.Pointer)pPager)).Value.FzWal, evalᴛ1, (@unsafe.Pointer.To<TPager>((@unsafe.Pointer)pPager)).Value.FjournalSizeLimit, pPager + 296);
     }
     _pagerFixMaplimit(tls, pPager);
     return rc;
@@ -8280,8 +8107,7 @@ internal static int32 /*r*/ _pagerOpenWal(ж<libc.TLS> tls, uintptr pPager) {
 
 internal static int32 /*r*/ _pagerPlaybackSavepoint(ж<libc.TLS> tls, uintptr pPager, uintptr pSavepoint) {
     ref var dummy = ref heap(new Tu32(), out var Ꮡdummy);
-    Tu32 ii = default;
-    Tu32 ii1 = default;
+    Tu32 ii = default, ii1 = default;
     ref var nJRec = ref heap(new Tu32(), out var ᏑnJRec);
     Ti64 iHdrOff = default;
     ref var offset = ref heap(new Ti64(), out var Ꮡoffset);
@@ -8338,7 +8164,8 @@ internal static int32 /*r*/ _pagerPlaybackSavepoint(ж<libc.TLS> tls, uintptr pP
         nJRec = (uint32)0;
         rc = _readJournalHdr(tls, pPager, 0, szJ, @unsafe.Pointer.FromPinnedBox(ᏑnJRec), @unsafe.Pointer.FromPinnedBox(Ꮡdummy));
         if (nJRec == (uint32)0 && (@unsafe.Pointer.To<TPager>((@unsafe.Pointer)pPager)).Value.FjournalHdr + libc.Int64FromUint32((@unsafe.Pointer.To<TPager>((@unsafe.Pointer)pPager)).Value.FsectorSize) == (@unsafe.Pointer.To<TPager>((@unsafe.Pointer)pPager)).Value.FjournalOff) {
-            nJRec = libc.Uint32FromInt64(quo((szJ - (@unsafe.Pointer.To<TPager>((@unsafe.Pointer)pPager)).Value.FjournalOff), ((@unsafe.Pointer.To<TPager>((@unsafe.Pointer)pPager)).Value.FpageSize + libc.Int64FromInt32(8))));
+            var evalᴛ1 = libc.Int64FromInt32(8);
+            nJRec = libc.Uint32FromInt64(quo((szJ - (@unsafe.Pointer.To<TPager>((@unsafe.Pointer)pPager)).Value.FjournalOff), ((@unsafe.Pointer.To<TPager>((@unsafe.Pointer)pPager)).Value.FpageSize + evalᴛ1)));
         }
         ii = (uint32)0;
         for (;;) {
@@ -8411,10 +8238,8 @@ internal static int32 /*r*/ _pagerStress(ж<libc.TLS> tls, uintptr p, uintptr pP
 internal static int32 /*r*/ _pagerWalFrames(ж<libc.TLS> tls, uintptr pPager, uintptr pListʗp, TPgno nTruncate, int32 isCommit) {
     ref var pList = ref heap(pListʗp, out var ᏑpList);
 
-    int32 nList = default;
-    int32 rc = default;
-    uintptr p = default;
-    uintptr v2 = default;
+    int32 nList = default, rc = default;
+    uintptr p = default, v2 = default;
     @unsafe.Pointer ppNext = default;
     _ = nList;
     _ = p;
@@ -8442,11 +8267,14 @@ _1:;
     } else {
         nList = (int32)1;
     }
-    (@unsafe.Pointer.To<Tu32>(__ccgo_ptr(pPager + 248 + 2 * 4))).Value += libc.Uint32FromInt32(nList);
+    var evalᴛ1 = __ccgo_ptr(pPager + 248 + 2 * 4);
+    var evalᴛ2 = libc.Uint32FromInt32(nList);
+    (@unsafe.Pointer.To<Tu32>(evalᴛ1)).Value += evalᴛ2;
     if ((@unsafe.Pointer.To<TPgHdr>((@unsafe.Pointer)pList)).Value.Fpgno == (uint32)1) {
         _pager_write_changecounter(ref (tls).DerefOrNull(), pList);
     }
-    rc = _sqlite3WalFrames(tls, (@unsafe.Pointer.To<TPager>((@unsafe.Pointer)pPager)).Value.FpWal, (int32)(@unsafe.Pointer.To<TPager>((@unsafe.Pointer)pPager)).Value.FpageSize, pList, nTruncate, isCommit, libc.Int32FromUint8((@unsafe.Pointer.To<TPager>((@unsafe.Pointer)pPager)).Value.FwalSyncFlags));
+    var evalᴛ3 = libc.Int32FromUint8((@unsafe.Pointer.To<TPager>((@unsafe.Pointer)pPager)).Value.FwalSyncFlags);
+    rc = _sqlite3WalFrames(tls, (@unsafe.Pointer.To<TPager>((@unsafe.Pointer)pPager)).Value.FpWal, (int32)(@unsafe.Pointer.To<TPager>((@unsafe.Pointer)pPager)).Value.FpageSize, pList, nTruncate, isCommit, evalᴛ3);
     if (rc == SQLITE_OK && (@unsafe.Pointer.To<TPager>((@unsafe.Pointer)pPager)).Value.FpBackup != 0) {
         p = pList;
         for (;;) {
@@ -8462,113 +8290,101 @@ _3:;
     return rc;
 }
 
-internal static int32 /*r*/ _pagerWriteLargeSector(ж<libc.TLS> tls, uintptr pPg) {
-    int32 r = default;
-    GoFrame ᒐ = default;
-    try {
-        var bp = tls.Alloc(16);
-        defer(tls.Free, (nint)16, ref ᒐ);
-        int32 ii = default;
-        int32 nPage = default;
-        int32 needSync = default;
-        int32 rc = default;
-        TPgno nPageCount = default;
-        TPgno nPagePerSector = default;
-        TPgno pg = default;
-        TPgno pg1 = default;
-        uintptr pPage1 = default;
-        uintptr pPager = default;
-        uintptr v1 = default;
-        uintptr _ᴛ1 = default;
-        _ = ii;
-        _ = nPage;
-        _ = nPageCount;
-        _ = nPagePerSector;
-        _ = needSync;
-        _ = pPage1;
-        _ = pPager;
-        _ = pg;
-        _ = pg1;
-        _ = rc;
-        _ = v1;
-        rc = SQLITE_OK;
-        nPage = 0;
-        needSync = 0;
-        pPager = (@unsafe.Pointer.To<TPgHdr>((@unsafe.Pointer)pPg)).Value.FpPager;
-        nPagePerSector = libc.Uint32FromInt64(quo(libc.Int64FromUint32((@unsafe.Pointer.To<TPager>((@unsafe.Pointer)pPager)).Value.FsectorSize), (@unsafe.Pointer.To<TPager>((@unsafe.Pointer)pPager)).Value.FpageSize));
-        v1 = pPager + 25;
-        (@unsafe.Pointer.To<Tu8>((@unsafe.Pointer)v1)).Value = (Tu8)((int32)(~@unsafe.Pointer.To<Tu8>((@unsafe.Pointer)v1)) | libc.Int32FromInt32(SPILLFLAG_NOSYNC));
-        pg1 = (TPgno)(((@unsafe.Pointer.To<TPgHdr>((@unsafe.Pointer)pPg)).Value.Fpgno - (uint32)1) & ~(nPagePerSector - libc.Uint32FromInt32(1))) + (uint32)1;
-        nPageCount = (@unsafe.Pointer.To<TPager>((@unsafe.Pointer)pPager)).Value.FdbSize;
-        if ((@unsafe.Pointer.To<TPgHdr>((@unsafe.Pointer)pPg)).Value.Fpgno > nPageCount) {
-            nPage = libc.Int32FromUint32((@unsafe.Pointer.To<TPgHdr>((@unsafe.Pointer)pPg)).Value.Fpgno - pg1 + (uint32)1);
+internal static int32 /*r*/ _pagerWriteLargeSector(ж<libc.TLS> tls, uintptr pPg) { int32 r = default; GoFrame ᒐ = default; try {
+    var bp = tls.Alloc(16);
+    defer(tls.Free, (nint)16, ref ᒐ);
+    int32 ii = default, nPage = default, needSync = default, rc = default;
+    TPgno nPageCount = default, nPagePerSector = default, pg = default, pg1 = default;
+    uintptr pPage1 = default, pPager = default, v1 = default;
+    uintptr _ᴛ1 = default;
+    _ = ii;
+    _ = nPage;
+    _ = nPageCount;
+    _ = nPagePerSector;
+    _ = needSync;
+    _ = pPage1;
+    _ = pPager;
+    _ = pg;
+    _ = pg1;
+    _ = rc;
+    _ = v1;
+    rc = SQLITE_OK;
+    nPage = 0;
+    needSync = 0;
+    pPager = (@unsafe.Pointer.To<TPgHdr>((@unsafe.Pointer)pPg)).Value.FpPager;
+    nPagePerSector = libc.Uint32FromInt64(quo(libc.Int64FromUint32((@unsafe.Pointer.To<TPager>((@unsafe.Pointer)pPager)).Value.FsectorSize), (@unsafe.Pointer.To<TPager>((@unsafe.Pointer)pPager)).Value.FpageSize));
+    v1 = pPager + 25;
+    var evalᴛ1 = libc.Int32FromInt32(SPILLFLAG_NOSYNC);
+    (@unsafe.Pointer.To<Tu8>((@unsafe.Pointer)v1)).Value = (Tu8)((int32)(~@unsafe.Pointer.To<Tu8>((@unsafe.Pointer)v1)) | evalᴛ1);
+    var evalᴛ2 = libc.Uint32FromInt32(1);
+    pg1 = (TPgno)(((@unsafe.Pointer.To<TPgHdr>((@unsafe.Pointer)pPg)).Value.Fpgno - (uint32)1) & ~(nPagePerSector - evalᴛ2)) + (uint32)1;
+    nPageCount = (@unsafe.Pointer.To<TPager>((@unsafe.Pointer)pPager)).Value.FdbSize;
+    if ((@unsafe.Pointer.To<TPgHdr>((@unsafe.Pointer)pPg)).Value.Fpgno > nPageCount) {
+        nPage = libc.Int32FromUint32((@unsafe.Pointer.To<TPgHdr>((@unsafe.Pointer)pPg)).Value.Fpgno - pg1 + (uint32)1);
+    } else {
+        if (pg1 + nPagePerSector - (uint32)1 > nPageCount) {
+            nPage = libc.Int32FromUint32(nPageCount + (uint32)1 - pg1);
         } else {
-            if (pg1 + nPagePerSector - (uint32)1 > nPageCount) {
-                nPage = libc.Int32FromUint32(nPageCount + (uint32)1 - pg1);
-            } else {
-                nPage = libc.Int32FromUint32(nPagePerSector);
-            }
+            nPage = libc.Int32FromUint32(nPagePerSector);
         }
-        ii = 0;
-        for (;;) {
-            if (!(ii < nPage && rc == SQLITE_OK)) {
-                break;
-            }
-            pg = pg1 + libc.Uint32FromInt32(ii);
-            if (pg == (@unsafe.Pointer.To<TPgHdr>((@unsafe.Pointer)pPg)).Value.Fpgno || !(_sqlite3BitvecTest(ref (tls).DerefOrNull(), (@unsafe.Pointer.To<TPager>((@unsafe.Pointer)pPager)).Value.FpInJournal, pg) != 0)) {
-                if (pg != (@unsafe.Pointer.To<TPager>((@unsafe.Pointer)pPager)).Value.FlckPgno) {
-                    rc = _sqlite3PagerGet(tls, pPager, pg, bp, 0);
-                    if (rc == SQLITE_OK) {
-                        rc = _pager_write(tls, ~@unsafe.Pointer.To<uintptr>(__ccgo_ptr(bp)));
-                        if ((libc.Int32FromUint16((@unsafe.Pointer.To<TPgHdr>((@unsafe.Pointer)(~@unsafe.Pointer.To<uintptr>(__ccgo_ptr(bp))))).Value.Fflags) & (int32)PGHDR_NEED_SYNC) != 0) {
-                            needSync = (int32)1;
-                        }
-                        _sqlite3PagerUnrefNotNull(tls, ~@unsafe.Pointer.To<uintptr>(__ccgo_ptr(bp)));
-                    }
-                }
-            } else {
-                v1 = _sqlite3PagerLookup(tls, pPager, pg);
-                (@unsafe.Pointer.To<uintptr>(__ccgo_ptr(bp))).Value = v1;
-                if (v1 != (uintptr)0) {
+    }
+    ii = 0;
+    for (;;) {
+        if (!(ii < nPage && rc == SQLITE_OK)) {
+            break;
+        }
+        pg = pg1 + libc.Uint32FromInt32(ii);
+        if (pg == (@unsafe.Pointer.To<TPgHdr>((@unsafe.Pointer)pPg)).Value.Fpgno || !(_sqlite3BitvecTest(ref (tls).DerefOrNull(), (@unsafe.Pointer.To<TPager>((@unsafe.Pointer)pPager)).Value.FpInJournal, pg) != 0)) {
+            if (pg != (@unsafe.Pointer.To<TPager>((@unsafe.Pointer)pPager)).Value.FlckPgno) {
+                rc = _sqlite3PagerGet(tls, pPager, pg, bp, 0);
+                if (rc == SQLITE_OK) {
+                    rc = _pager_write(tls, ~@unsafe.Pointer.To<uintptr>(__ccgo_ptr(bp)));
                     if ((libc.Int32FromUint16((@unsafe.Pointer.To<TPgHdr>((@unsafe.Pointer)(~@unsafe.Pointer.To<uintptr>(__ccgo_ptr(bp))))).Value.Fflags) & (int32)PGHDR_NEED_SYNC) != 0) {
                         needSync = (int32)1;
                     }
                     _sqlite3PagerUnrefNotNull(tls, ~@unsafe.Pointer.To<uintptr>(__ccgo_ptr(bp)));
                 }
             }
-            goto _2;
-_2:;
-            ii = ii + 1;
-        }
-        if (rc == SQLITE_OK && needSync != 0) {
-            ii = 0;
-            for (;;) {
-                if (!(ii < nPage)) {
-                    break;
+        } else {
+            v1 = _sqlite3PagerLookup(tls, pPager, pg);
+            (@unsafe.Pointer.To<uintptr>(__ccgo_ptr(bp))).Value = v1;
+            if (v1 != (uintptr)0) {
+                if ((libc.Int32FromUint16((@unsafe.Pointer.To<TPgHdr>((@unsafe.Pointer)(~@unsafe.Pointer.To<uintptr>(__ccgo_ptr(bp))))).Value.Fflags) & (int32)PGHDR_NEED_SYNC) != 0) {
+                    needSync = (int32)1;
                 }
-                pPage1 = _sqlite3PagerLookup(tls, pPager, pg1 + libc.Uint32FromInt32(ii));
-                if (pPage1 != 0) {
-                    v1 = pPage1 + 52;
-                    (@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v1)).Value = (Tu16)((int32)(~@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v1)) | libc.Int32FromInt32(PGHDR_NEED_SYNC));
-                    _sqlite3PagerUnrefNotNull(tls, pPage1);
-                }
-                goto _4;
-_4:;
-                ii = ii + 1;
+                _sqlite3PagerUnrefNotNull(tls, ~@unsafe.Pointer.To<uintptr>(__ccgo_ptr(bp)));
             }
         }
-        v1 = pPager + 25;
-        (@unsafe.Pointer.To<Tu8>((@unsafe.Pointer)v1)).Value = (Tu8)((int32)(~@unsafe.Pointer.To<Tu8>((@unsafe.Pointer)v1)) & ~libc.Int32FromInt32(SPILLFLAG_NOSYNC));
-        r = rc;
+        goto _2;
+_2:;
+        ii = ii + 1;
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-    return r;
-}
+    if (rc == SQLITE_OK && needSync != 0) {
+        ii = 0;
+        for (;;) {
+            if (!(ii < nPage)) {
+                break;
+            }
+            pPage1 = _sqlite3PagerLookup(tls, pPager, pg1 + libc.Uint32FromInt32(ii));
+            if (pPage1 != 0) {
+                v1 = pPage1 + 52;
+                var evalᴛ3 = libc.Int32FromInt32(PGHDR_NEED_SYNC);
+                (@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v1)).Value = (Tu16)((int32)(~@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v1)) | evalᴛ3);
+                _sqlite3PagerUnrefNotNull(tls, pPage1);
+            }
+            goto _4;
+_4:;
+            ii = ii + 1;
+        }
+    }
+    v1 = pPager + 25;
+    var evalᴛ4 = libc.Int32FromInt32(SPILLFLAG_NOSYNC);
+    (@unsafe.Pointer.To<Tu8>((@unsafe.Pointer)v1)).Value = (Tu8)((int32)(~@unsafe.Pointer.To<Tu8>((@unsafe.Pointer)v1)) & ~evalᴛ4);
+    r = rc;
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } return r; }
 
 internal static int32 /*r*/ _pager_write(ж<libc.TLS> tls, uintptr pPg) {
-    uintptr pPager = default;
-    uintptr v1 = default;
+    uintptr pPager = default, v1 = default;
     int32 rc = default;
     _ = pPager;
     _ = rc;
@@ -8591,12 +8407,14 @@ internal static int32 /*r*/ _pager_write(ж<libc.TLS> tls, uintptr pPg) {
         } else {
             if (libc.Int32FromUint8((@unsafe.Pointer.To<TPager>((@unsafe.Pointer)pPager)).Value.FeState) != (int32)PAGER_WRITER_DBMOD) {
                 v1 = pPg + 52;
-                (@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v1)).Value = (Tu16)((int32)(~@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v1)) | libc.Int32FromInt32(PGHDR_NEED_SYNC));
+                var evalᴛ1 = libc.Int32FromInt32(PGHDR_NEED_SYNC);
+                (@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v1)).Value = (Tu16)((int32)(~@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v1)) | evalᴛ1);
             }
         }
     }
     v1 = pPg + 52;
-    (@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v1)).Value = (Tu16)((int32)(~@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v1)) | libc.Int32FromInt32(PGHDR_WRITEABLE));
+    var evalᴛ2 = libc.Int32FromInt32(PGHDR_WRITEABLE);
+    (@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v1)).Value = (Tu16)((int32)(~@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v1)) | evalᴛ2);
     if ((@unsafe.Pointer.To<TPager>((@unsafe.Pointer)pPager)).Value.FnSavepoint > 0) {
         rc = _subjournalPageIfRequired(tls, pPg);
     }
@@ -8612,8 +8430,10 @@ internal static int32 /*r*/ _parseGrowPhraseArray(ж<libc.TLS> tls, @unsafe.Poin
     _ = apNew;
     _ = nByte;
     if (~@unsafe.Pointer.To<int32>(@unsafe.Add(pParse, 20)) % (int32)8 == 0) {
-        nByte = libc.Int64FromUint64((uint64)8 * libc.Uint64FromInt32(~@unsafe.Pointer.To<int32>(@unsafe.Add(pParse, 20)) + libc.Int32FromInt32(8)));
-        apNew = Xsqlite3_realloc64(tls, ~@unsafe.Pointer.To<uintptr>(@unsafe.Add(pParse, 24)), libc.Uint64FromInt64(nByte));
+        var evalᴛ1 = libc.Int32FromInt32(8);
+        nByte = libc.Int64FromUint64((uint64)8 * libc.Uint64FromInt32(~@unsafe.Pointer.To<int32>(@unsafe.Add(pParse, 20)) + evalᴛ1));
+        var evalᴛ2 = libc.Uint64FromInt64(nByte);
+        apNew = Xsqlite3_realloc64(tls, ~@unsafe.Pointer.To<uintptr>(@unsafe.Add(pParse, 24)), evalᴛ2);
         if (apNew == (uintptr)0) {
             (@unsafe.Pointer.To<int32>(@unsafe.Add(pParse, 16))).Value = (int32)SQLITE_NOMEM;
             return (int32)SQLITE_NOMEM;
@@ -8655,8 +8475,7 @@ internal static uintptr /*r*/ _pcache1Alloc(ж<libc.TLS> tls, int32 nByte) {
 }
 
 internal static uintptr /*r*/ _pcache1AllocPage(ж<libc.TLS> tls, uintptr pCache, int32 benignMalloc) {
-    uintptr p = default;
-    uintptr pPg = default;
+    uintptr p = default, pPg = default;
     _ = p;
     _ = pPg;
     p = (uintptr)0;
@@ -8690,8 +8509,7 @@ internal static uintptr /*r*/ _pcache1AllocPage(ж<libc.TLS> tls, uintptr pCache
 
 internal static void _pcache1Cachesize(ж<libc.TLS> tls, uintptr p, int32 nMax) {
     Tu32 n = default;
-    uintptr pCache = default;
-    uintptr pGroup = default;
+    uintptr pCache = default, pGroup = default;
     _ = n;
     _ = pCache;
     _ = pGroup;
@@ -8713,9 +8531,7 @@ internal static void _pcache1Cachesize(ж<libc.TLS> tls, uintptr p, int32 nMax) 
 }
 
 internal static uintptr /*r*/ _pcache1Create(ж<libc.TLS> tls, int32 szPage, int32 szExtra, int32 bPurgeable) {
-    uintptr pCache = default;
-    uintptr pGroup = default;
-    uintptr v1 = default;
+    uintptr pCache = default, pGroup = default, v1 = default;
     Ti64 sz = default;
     int32 v2 = default;
     _ = pCache;
@@ -8768,11 +8584,8 @@ internal static uintptr /*r*/ _pcache1Create(ж<libc.TLS> tls, int32 szPage, int
 }
 
 internal static uintptr /*r*/ _pcache1FetchStage2(ж<libc.TLS> tls, uintptr pCache, uint32 iKey, int32 createFlag) {
-    uint32 h = default;
-    uint32 nPinned = default;
-    uintptr pGroup = default;
-    uintptr pOther = default;
-    uintptr pPage = default;
+    uint32 h = default, nPinned = default;
+    uintptr pGroup = default, pOther = default, pPage = default;
     _ = h;
     _ = nPinned;
     _ = pGroup;
@@ -8796,7 +8609,9 @@ internal static uintptr /*r*/ _pcache1FetchStage2(ж<libc.TLS> tls, uintptr pCac
             _pcache1FreePage(tls, pPage);
             pPage = (uintptr)0;
         } else {
-            (@unsafe.Pointer.To<uint32>(__ccgo_ptr(pGroup + 20))).Value -= libc.Uint32FromInt32((@unsafe.Pointer.To<TPCache1>((@unsafe.Pointer)pOther)).Value.FbPurgeable - (@unsafe.Pointer.To<TPCache1>((@unsafe.Pointer)pCache)).Value.FbPurgeable);
+            var evalᴛ1 = __ccgo_ptr(pGroup + 20);
+            var evalᴛ2 = libc.Uint32FromInt32((@unsafe.Pointer.To<TPCache1>((@unsafe.Pointer)pOther)).Value.FbPurgeable - (@unsafe.Pointer.To<TPCache1>((@unsafe.Pointer)pCache)).Value.FbPurgeable);
+            (@unsafe.Pointer.To<uint32>(evalᴛ1)).Value -= evalᴛ2;
         }
     }
     if (!(pPage != 0)) {
@@ -8819,11 +8634,8 @@ internal static uintptr /*r*/ _pcache1FetchStage2(ж<libc.TLS> tls, uintptr pCac
 }
 
 internal static int32 /*r*/ _pcache1InitBulk(ж<libc.TLS> tls, uintptr pCache) {
-    int32 nBulk = default;
-    int32 v2 = default;
-    uintptr pX = default;
-    uintptr zBulk = default;
-    uintptr v1 = default;
+    int32 nBulk = default, v2 = default;
+    uintptr pX = default, zBulk = default, v1 = default;
     Ti64 szBulk = default;
     _ = nBulk;
     _ = pX;
@@ -8843,8 +8655,10 @@ internal static int32 /*r*/ _pcache1InitBulk(ж<libc.TLS> tls, uintptr pCache) {
     } else {
         szBulk = (int64)(-(int32)1024) * (int64)_pcache1_g.FnInitPage;
     }
-    if (szBulk > (int64)(@unsafe.Pointer.To<TPCache1>((@unsafe.Pointer)pCache)).Value.FszAlloc * libc.Int64FromUint32((@unsafe.Pointer.To<TPCache1>((@unsafe.Pointer)pCache)).Value.FnMax)) {
-        szBulk = (int64)(@unsafe.Pointer.To<TPCache1>((@unsafe.Pointer)pCache)).Value.FszAlloc * libc.Int64FromUint32((@unsafe.Pointer.To<TPCache1>((@unsafe.Pointer)pCache)).Value.FnMax);
+    var evalᴛ1 = libc.Int64FromUint32((@unsafe.Pointer.To<TPCache1>((@unsafe.Pointer)pCache)).Value.FnMax);
+    if (szBulk > (int64)(@unsafe.Pointer.To<TPCache1>((@unsafe.Pointer)pCache)).Value.FszAlloc * evalᴛ1) {
+        var evalᴛ2 = libc.Int64FromUint32((@unsafe.Pointer.To<TPCache1>((@unsafe.Pointer)pCache)).Value.FnMax);
+        szBulk = (int64)(@unsafe.Pointer.To<TPCache1>((@unsafe.Pointer)pCache)).Value.FszAlloc * evalᴛ2;
     }
     if (szBulk >= (int64)(@unsafe.Pointer.To<TPCache1>((@unsafe.Pointer)pCache)).Value.FszAlloc) {
         v1 = _sqlite3Malloc(tls, libc.Uint64FromInt64(szBulk));
@@ -8877,15 +8691,16 @@ _3:;
 }
 
 internal static void _populateCellCache(ж<libc.TLS> tls, @unsafe.Pointer p, int32 idx, int32 N) {
-    uintptr pRef = default;
-    uintptr szCell = default;
+    uintptr pRef = default, szCell = default;
     _ = pRef;
     _ = szCell;
     pRef = ~@unsafe.Pointer.To<uintptr>(@unsafe.Add(p, 8));
     szCell = ~@unsafe.Pointer.To<uintptr>(@unsafe.Add(p, 24));
     while (N > 0) {
         if (libc.Int32FromUint16(~@unsafe.Pointer.To<Tu16>(__ccgo_ptr(szCell + (uintptr)idx * 2))) == 0) {
-            (@unsafe.Pointer.To<Tu16>(__ccgo_ptr(szCell + (uintptr)idx * 2))).Value = GoFuncCookie.Func<Func<ж<libc.TLS>, uintptr, uintptr, Tu16>>((@unsafe.Pointer.To<TMemPage>((@unsafe.Pointer)pRef)).Value.FxCellSize)(tls, pRef, ~@unsafe.Pointer.To<uintptr>(__ccgo_ptr(~@unsafe.Pointer.To<uintptr>(@unsafe.Add(p, 16)) + (uintptr)idx * 8)));
+            var evalᴛ1 = __ccgo_ptr(szCell + (uintptr)idx * 2);
+            var evalᴛ2 = __ccgo_ptr(~@unsafe.Pointer.To<uintptr>(@unsafe.Add(p, 16)) + (uintptr)idx * 8);
+            (@unsafe.Pointer.To<Tu16>(evalᴛ1)).Value = GoFuncCookie.Func<Func<ж<libc.TLS>, uintptr, uintptr, Tu16>>((@unsafe.Pointer.To<TMemPage>((@unsafe.Pointer)pRef)).Value.FxCellSize)(tls, pRef, ~@unsafe.Pointer.To<uintptr>(evalᴛ2));
         } else {
         }
         idx = idx + 1;
@@ -8894,8 +8709,7 @@ internal static void _populateCellCache(ж<libc.TLS> tls, @unsafe.Pointer p, int
 }
 
 internal static int32 /*r*/ _pragmaVtabColumn(ж<libc.TLS> tls, uintptr pVtabCursor, uintptr ctx, int32 i) {
-    uintptr pCsr = default;
-    uintptr pTab = default;
+    uintptr pCsr = default, pTab = default;
     _ = pCsr;
     _ = pTab;
     pCsr = pVtabCursor;
@@ -8903,7 +8717,10 @@ internal static int32 /*r*/ _pragmaVtabColumn(ж<libc.TLS> tls, uintptr pVtabCur
     if (i < libc.Int32FromUint8((@unsafe.Pointer.To<TPragmaVtab>((@unsafe.Pointer)pTab)).Value.FiHidden)) {
         Xsqlite3_result_value(tls, ctx, Xsqlite3_column_value(tls, (@unsafe.Pointer.To<TPragmaVtabCursor>((@unsafe.Pointer)pCsr)).Value.FpPragma, i));
     } else {
-        Xsqlite3_result_text(tls, ctx, ~@unsafe.Pointer.To<uintptr>(__ccgo_ptr(pCsr + 24 + (uintptr)(i - libc.Int32FromUint8((@unsafe.Pointer.To<TPragmaVtab>((@unsafe.Pointer)pTab)).Value.FiHidden)) * 8)), -(int32)1, (uintptr)(-libc.Int32FromInt32(1)));
+        var evalᴛ1 = libc.Int32FromUint8((@unsafe.Pointer.To<TPragmaVtab>((@unsafe.Pointer)pTab)).Value.FiHidden);
+        var evalᴛ2 = __ccgo_ptr(pCsr + 24 + (uintptr)(i - evalᴛ1) * 8);
+        var evalᴛ3 = libc.Int32FromInt32(1);
+        Xsqlite3_result_text(tls, ctx, ~@unsafe.Pointer.To<uintptr>(evalᴛ2), -(int32)1, (uintptr)(-evalᴛ3));
     }
     return SQLITE_OK;
 }
@@ -8928,10 +8745,7 @@ _1:;
 }
 
 internal static void _prefixIterSetupCb(ж<libc.TLS> tls, uintptr p, uintptr pCtx, uintptr p1, uintptr pNew, int32 nNew) {
-    int32 i = default;
-    int32 i1 = default;
-    int32 iStore = default;
-    int32 nMerge = default;
+    int32 i = default, i1 = default, iStore = default, nMerge = default;
     uintptr pSetup = default;
     _ = i;
     _ = i1;
@@ -8981,7 +8795,9 @@ _1:;
             }
             (@unsafe.Pointer.To<TPrefixSetupCtx>((@unsafe.Pointer)pSetup)).Value.FiLastRowid = 0;
         }
-        GoFuncCookie.Func<Action<ж<libc.TLS>, uintptr, Tu64, uintptr, uintptr>>((@unsafe.Pointer.To<TPrefixSetupCtx>((@unsafe.Pointer)pSetup)).Value.FxAppend)(tls, p, libc.Uint64FromInt64((@unsafe.Pointer.To<TFts5Iter>((@unsafe.Pointer)p1)).Value.Fbase.FiRowid) - libc.Uint64FromInt64((@unsafe.Pointer.To<TPrefixSetupCtx>((@unsafe.Pointer)pSetup)).Value.FiLastRowid), p1, pSetup + 48);
+        var evalᴛ1 = libc.Uint64FromInt64((@unsafe.Pointer.To<TFts5Iter>((@unsafe.Pointer)p1)).Value.Fbase.FiRowid);
+        var evalᴛ2 = libc.Uint64FromInt64((@unsafe.Pointer.To<TPrefixSetupCtx>((@unsafe.Pointer)pSetup)).Value.FiLastRowid);
+        GoFuncCookie.Func<Action<ж<libc.TLS>, uintptr, Tu64, uintptr, uintptr>>((@unsafe.Pointer.To<TPrefixSetupCtx>((@unsafe.Pointer)pSetup)).Value.FxAppend)(tls, p, evalᴛ1 - evalᴛ2, p1, pSetup + 48);
         (@unsafe.Pointer.To<TPrefixSetupCtx>((@unsafe.Pointer)pSetup)).Value.FiLastRowid = (@unsafe.Pointer.To<TFts5Iter>((@unsafe.Pointer)p1)).Value.Fbase.FiRowid;
     }
     if ((@unsafe.Pointer.To<TPrefixSetupCtx>((@unsafe.Pointer)pSetup)).Value.FpTokendata != 0) {
@@ -9002,147 +8818,136 @@ internal static void _prefixIterSetupTokendataCb(ж<libc.TLS> tls, uintptr p, ui
     if (pNew != 0) {
         (@unsafe.Pointer.To<TTokendataSetupCtx>((@unsafe.Pointer)pSetup)).Value.FnTermByte = nNew - (int32)1;
         (@unsafe.Pointer.To<TTokendataSetupCtx>((@unsafe.Pointer)pSetup)).Value.FiTermOff = (@unsafe.Pointer.To<TFts5TokenDataIter>((@unsafe.Pointer)(@unsafe.Pointer.To<TTokendataSetupCtx>((@unsafe.Pointer)pSetup)).Value.FpT)).Value.Fterms.Fn;
-        _sqlite3Fts5BufferAppendBlob(tls, (@unsafe.Pointer)(p + 60), (@unsafe.Pointer.To<TTokendataSetupCtx>((@unsafe.Pointer)pSetup)).Value.FpT + 24, libc.Uint32FromInt32(nNew - (int32)1), pNew + (uintptr)1);
+        var evalᴛ1 = libc.Uint32FromInt32(nNew - (int32)1);
+        _sqlite3Fts5BufferAppendBlob(tls, (@unsafe.Pointer)(p + 60), (@unsafe.Pointer.To<TTokendataSetupCtx>((@unsafe.Pointer)pSetup)).Value.FpT + 24, evalᴛ1, pNew + (uintptr)1);
     }
     while (0 == _sqlite3Fts5PoslistNext64(ref (tls).DerefOrNull(), (@unsafe.Pointer.To<TFts5Iter>((@unsafe.Pointer)p1)).Value.Fbase.FpData, (@unsafe.Pointer.To<TFts5Iter>((@unsafe.Pointer)p1)).Value.Fbase.FnData, @unsafe.Pointer.FromPinnedBox(ᏑiPosOff), @unsafe.Pointer.FromPinnedBox(ᏑiPos))) {
         _fts5TokendataIterAppendMap(tls, p, (@unsafe.Pointer.To<TTokendataSetupCtx>((@unsafe.Pointer)pSetup)).Value.FpT, (@unsafe.Pointer.To<TTokendataSetupCtx>((@unsafe.Pointer)pSetup)).Value.FiTermOff, (@unsafe.Pointer.To<TTokendataSetupCtx>((@unsafe.Pointer)pSetup)).Value.FnTermByte, (@unsafe.Pointer.To<TFts5Iter>((@unsafe.Pointer)p1)).Value.Fbase.FiRowid, iPos);
     }
 }
 
-internal static int32 /*r*/ _pushDownWhereTerms(ж<libc.TLS> tls, uintptr pParse, uintptr pSubq, uintptr pWhere, uintptr pSrcList, int32 iSrc) {
-    int32 r = default;
-    GoFrame ᒐ = default;
-    try {
-        tls.Alloc(16);
-        defer(tls.Free, (nint)16, ref ᒐ);
-        int32 ii = default;
-        int32 nChng = default;
-        int32 notUnionAll = default;
-        Tu8 op = default;
-        uintptr pColl = default;
-        uintptr pList = default;
-        uintptr pNew = default;
-        uintptr pSel = default;
-        uintptr pSrc = default;
-        ref var x = ref heap(new TSubstContext(), out var Ꮡx);
-        _ = ii;
-        _ = nChng;
-        _ = notUnionAll;
-        _ = op;
-        _ = pColl;
-        _ = pList;
-        _ = pNew;
-        _ = pSel;
-        _ = pSrc;
-        _ = x;
-        nChng = 0;
-        pSrc = pSrcList + 8 + (uintptr)iSrc * 80;
-        if (pWhere == (uintptr)0) {
-            r = 0; goto ᒐdone;
+internal static int32 /*r*/ _pushDownWhereTerms(ж<libc.TLS> tls, uintptr pParse, uintptr pSubq, uintptr pWhere, uintptr pSrcList, int32 iSrc) { int32 r = default; GoFrame ᒐ = default; try {
+    tls.Alloc(16);
+    defer(tls.Free, (nint)16, ref ᒐ);
+    int32 ii = default, nChng = default, notUnionAll = default;
+    Tu8 op = default;
+    uintptr pColl = default, pList = default, pNew = default, pSel = default, pSrc = default;
+    ref var x = ref heap(new TSubstContext(), out var Ꮡx);
+    _ = ii;
+    _ = nChng;
+    _ = notUnionAll;
+    _ = op;
+    _ = pColl;
+    _ = pList;
+    _ = pNew;
+    _ = pSel;
+    _ = pSrc;
+    _ = x;
+    nChng = 0;
+    pSrc = pSrcList + 8 + (uintptr)iSrc * 80;
+    if (pWhere == (uintptr)0) {
+        r = 0; goto ᒐdone;
+    }
+    var evalᴛ1 = libc.Int32FromInt32(SF_Recursive);
+    var evalᴛ2 = libc.Int32FromInt32(SF_MultiPart);
+    var evalᴛ3 = libc.Uint32FromInt32(evalᴛ1 | evalᴛ2);
+    if ((Tu32)((@unsafe.Pointer.To<TSelect>((@unsafe.Pointer)pSubq)).Value.FselFlags & evalᴛ3) != 0) {
+        r = 0; goto ᒐdone;
+    }
+    if ((libc.Int32FromUint8((@unsafe.Pointer.To<TSrcItem>((@unsafe.Pointer)pSrc)).Value.Ffg.Fjointype) & (libc.Int32FromInt32(JT_LTORJ) | libc.Int32FromInt32(JT_RIGHT))) != 0) {
+        r = 0; goto ᒐdone;
+    }
+    if ((@unsafe.Pointer.To<TSelect>((@unsafe.Pointer)pSubq)).Value.FpPrior != 0) {
+        notUnionAll = 0;
+        pSel = pSubq;
+        for (;;) {
+            if (!(pSel != 0)) {
+                break;
+            }
+            op = (@unsafe.Pointer.To<TSelect>((@unsafe.Pointer)pSel)).Value.Fop;
+            if (libc.Int32FromUint8(op) != (int32)TK_ALL && libc.Int32FromUint8(op) != (int32)TK_SELECT) {
+                notUnionAll = (int32)1;
+            }
+            if ((@unsafe.Pointer.To<TSelect>((@unsafe.Pointer)pSel)).Value.FpWin != 0) {
+                r = 0; goto ᒐdone;
+            }
+            goto _1;
+_1:;
+            pSel = (@unsafe.Pointer.To<TSelect>((@unsafe.Pointer)pSel)).Value.FpPrior;
         }
-        if ((Tu32)((@unsafe.Pointer.To<TSelect>((@unsafe.Pointer)pSubq)).Value.FselFlags & libc.Uint32FromInt32(libc.Int32FromInt32(SF_Recursive) | libc.Int32FromInt32(SF_MultiPart))) != 0) {
-            r = 0; goto ᒐdone;
-        }
-        if ((libc.Int32FromUint8((@unsafe.Pointer.To<TSrcItem>((@unsafe.Pointer)pSrc)).Value.Ffg.Fjointype) & (libc.Int32FromInt32(JT_LTORJ) | libc.Int32FromInt32(JT_RIGHT))) != 0) {
-            r = 0; goto ᒐdone;
-        }
-        if ((@unsafe.Pointer.To<TSelect>((@unsafe.Pointer)pSubq)).Value.FpPrior != 0) {
-            notUnionAll = 0;
+        if (notUnionAll != 0) {
             pSel = pSubq;
             for (;;) {
                 if (!(pSel != 0)) {
                     break;
                 }
-                op = (@unsafe.Pointer.To<TSelect>((@unsafe.Pointer)pSel)).Value.Fop;
-                if (libc.Int32FromUint8(op) != (int32)TK_ALL && libc.Int32FromUint8(op) != (int32)TK_SELECT) {
-                    notUnionAll = (int32)1;
-                }
-                if ((@unsafe.Pointer.To<TSelect>((@unsafe.Pointer)pSel)).Value.FpWin != 0) {
-                    r = 0; goto ᒐdone;
-                }
-                goto _1;
-_1:;
-                pSel = (@unsafe.Pointer.To<TSelect>((@unsafe.Pointer)pSel)).Value.FpPrior;
-            }
-            if (notUnionAll != 0) {
-                pSel = pSubq;
+                pList = (@unsafe.Pointer.To<TSelect>((@unsafe.Pointer)pSel)).Value.FpEList;
+                ii = 0;
                 for (;;) {
-                    if (!(pSel != 0)) {
+                    if (!(ii < (@unsafe.Pointer.To<TExprList>((@unsafe.Pointer)pList)).Value.FnExpr)) {
                         break;
                     }
-                    pList = (@unsafe.Pointer.To<TSelect>((@unsafe.Pointer)pSel)).Value.FpEList;
-                    ii = 0;
-                    for (;;) {
-                        if (!(ii < (@unsafe.Pointer.To<TExprList>((@unsafe.Pointer)pList)).Value.FnExpr)) {
-                            break;
-                        }
-                        pColl = _sqlite3ExprCollSeq(tls, pParse, (@unsafe.Pointer.To<TExprList_item>((@unsafe.Pointer)(pList + 8 + (uintptr)ii * 32))).Value.FpExpr);
-                        if (!(_sqlite3IsBinary(ref (tls).DerefOrNull(), pColl) != 0)) {
-                            r = 0; goto ᒐdone;
-                        }
-                        goto _3;
-_3:;
-                        ii = ii + 1;
+                    pColl = _sqlite3ExprCollSeq(tls, pParse, (@unsafe.Pointer.To<TExprList_item>((@unsafe.Pointer)(pList + 8 + (uintptr)ii * 32))).Value.FpExpr);
+                    if (!(_sqlite3IsBinary(ref (tls).DerefOrNull(), pColl) != 0)) {
+                        r = 0; goto ᒐdone;
                     }
-                    goto _2;
-_2:;
-                    pSel = (@unsafe.Pointer.To<TSelect>((@unsafe.Pointer)pSel)).Value.FpPrior;
+                    goto _3;
+_3:;
+                    ii = ii + 1;
                 }
-            }
-        } else {
-            if ((@unsafe.Pointer.To<TSelect>((@unsafe.Pointer)pSubq)).Value.FpWin != 0 && (@unsafe.Pointer.To<TWindow>((@unsafe.Pointer)(@unsafe.Pointer.To<TSelect>((@unsafe.Pointer)pSubq)).Value.FpWin)).Value.FpPartition == (uintptr)0) {
-                r = 0; goto ᒐdone;
+                goto _2;
+_2:;
+                pSel = (@unsafe.Pointer.To<TSelect>((@unsafe.Pointer)pSel)).Value.FpPrior;
             }
         }
-        if ((@unsafe.Pointer.To<TSelect>((@unsafe.Pointer)pSubq)).Value.FpLimit != (uintptr)0) {
+    } else {
+        if ((@unsafe.Pointer.To<TSelect>((@unsafe.Pointer)pSubq)).Value.FpWin != 0 && (@unsafe.Pointer.To<TWindow>((@unsafe.Pointer)(@unsafe.Pointer.To<TSelect>((@unsafe.Pointer)pSubq)).Value.FpWin)).Value.FpPartition == (uintptr)0) {
             r = 0; goto ᒐdone;
         }
-        while (libc.Int32FromUint8((@unsafe.Pointer.To<TExpr>((@unsafe.Pointer)pWhere)).Value.Fop) == (int32)TK_AND) {
-            nChng = nChng + _pushDownWhereTerms(tls, pParse, pSubq, (@unsafe.Pointer.To<TExpr>((@unsafe.Pointer)pWhere)).Value.FpRight, pSrcList, iSrc);
-            pWhere = (@unsafe.Pointer.To<TExpr>((@unsafe.Pointer)pWhere)).Value.FpLeft;
-        }
-        if (_sqlite3ExprIsSingleTableConstraint(tls, pWhere, pSrcList, iSrc, (int32)1) != 0) {
-            nChng = nChng + 1;
-            (@unsafe.Pointer.To<Tu32>(__ccgo_ptr(pSubq + 4))).Value |= (uint32)SF_PushDown;
-            while (pSubq != 0) {
-                pNew = _sqlite3ExprDup(tls, (@unsafe.Pointer.To<TParse>((@unsafe.Pointer)pParse)).Value.Fdb, pWhere, 0);
-                _unsetJoinExpr(ref (tls).DerefOrNull(), pNew, -(int32)1, (int32)1);
-                x.FpParse = pParse;
-                x.FiTable = (@unsafe.Pointer.To<TSrcItem>((@unsafe.Pointer)pSrc)).Value.FiCursor;
-                x.FiNewTable = (@unsafe.Pointer.To<TSrcItem>((@unsafe.Pointer)pSrc)).Value.FiCursor;
-                x.FisOuterJoin = 0;
-                x.FnSelDepth = 0;
-                x.FpEList = (@unsafe.Pointer.To<TSelect>((@unsafe.Pointer)pSubq)).Value.FpEList;
-                x.FpCList = _findLeftmostExprlist(ref (tls).DerefOrNull(), pSubq);
-                pNew = _substExpr(tls, @unsafe.Pointer.FromPinnedBox(Ꮡx), pNew);
-                if ((@unsafe.Pointer.To<TParse>((@unsafe.Pointer)pParse)).Value.FnErr == 0 && libc.Int32FromUint8((@unsafe.Pointer.To<TExpr>((@unsafe.Pointer)pNew)).Value.Fop) == (int32)TK_IN && (Tu32)((@unsafe.Pointer.To<TExpr>((@unsafe.Pointer)pNew)).Value.Fflags & (uint32)EP_xIsSelect) != (uint32)0) {
-                    (@unsafe.Pointer.To<Tu32>(__ccgo_ptr(~@unsafe.Pointer.To<uintptr>((@unsafe.Pointer)(pNew + 32)) + 4))).Value |= (uint32)SF_ClonedRhsIn;
-                    (@unsafe.Pointer.To<Tu32>(__ccgo_ptr(~@unsafe.Pointer.To<uintptr>((@unsafe.Pointer)(pWhere + 32)) + 4))).Value |= (uint32)SF_ClonedRhsIn;
-                }
-                if ((@unsafe.Pointer.To<TSelect>((@unsafe.Pointer)pSubq)).Value.FpWin != 0 && 0 == _pushDownWindowCheck(tls, pParse, pSubq, pNew)) {
-                    _sqlite3ExprDelete(tls, (@unsafe.Pointer)(@unsafe.Pointer.To<TParse>((@unsafe.Pointer)pParse)).Value.Fdb, pNew);
-                    nChng = nChng - 1;
-                    break;
-                }
-                if ((Tu32)((@unsafe.Pointer.To<TSelect>((@unsafe.Pointer)pSubq)).Value.FselFlags & (uint32)SF_Aggregate) != 0) {
-                    (@unsafe.Pointer.To<TSelect>((@unsafe.Pointer)pSubq)).Value.FpHaving = _sqlite3ExprAnd(tls, pParse, (@unsafe.Pointer.To<TSelect>((@unsafe.Pointer)pSubq)).Value.FpHaving, pNew);
-                } else {
-                    (@unsafe.Pointer.To<TSelect>((@unsafe.Pointer)pSubq)).Value.FpWhere = _sqlite3ExprAnd(tls, pParse, (@unsafe.Pointer.To<TSelect>((@unsafe.Pointer)pSubq)).Value.FpWhere, pNew);
-                }
-                pSubq = (@unsafe.Pointer.To<TSelect>((@unsafe.Pointer)pSubq)).Value.FpPrior;
-            }
-        }
-        r = nChng;
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-    ᒐdone: return r;
-}
+    if ((@unsafe.Pointer.To<TSelect>((@unsafe.Pointer)pSubq)).Value.FpLimit != (uintptr)0) {
+        r = 0; goto ᒐdone;
+    }
+    while (libc.Int32FromUint8((@unsafe.Pointer.To<TExpr>((@unsafe.Pointer)pWhere)).Value.Fop) == (int32)TK_AND) {
+        nChng = nChng + _pushDownWhereTerms(tls, pParse, pSubq, (@unsafe.Pointer.To<TExpr>((@unsafe.Pointer)pWhere)).Value.FpRight, pSrcList, iSrc);
+        pWhere = (@unsafe.Pointer.To<TExpr>((@unsafe.Pointer)pWhere)).Value.FpLeft;
+    }
+    if (_sqlite3ExprIsSingleTableConstraint(tls, pWhere, pSrcList, iSrc, (int32)1) != 0) {
+        nChng = nChng + 1;
+        (@unsafe.Pointer.To<Tu32>(__ccgo_ptr(pSubq + 4))).Value |= (uint32)SF_PushDown;
+        while (pSubq != 0) {
+            pNew = _sqlite3ExprDup(tls, (@unsafe.Pointer.To<TParse>((@unsafe.Pointer)pParse)).Value.Fdb, pWhere, 0);
+            _unsetJoinExpr(ref (tls).DerefOrNull(), pNew, -(int32)1, (int32)1);
+            x.FpParse = pParse;
+            x.FiTable = (@unsafe.Pointer.To<TSrcItem>((@unsafe.Pointer)pSrc)).Value.FiCursor;
+            x.FiNewTable = (@unsafe.Pointer.To<TSrcItem>((@unsafe.Pointer)pSrc)).Value.FiCursor;
+            x.FisOuterJoin = 0;
+            x.FnSelDepth = 0;
+            x.FpEList = (@unsafe.Pointer.To<TSelect>((@unsafe.Pointer)pSubq)).Value.FpEList;
+            x.FpCList = _findLeftmostExprlist(ref (tls).DerefOrNull(), pSubq);
+            pNew = _substExpr(tls, @unsafe.Pointer.FromPinnedBox(Ꮡx), pNew);
+            if ((@unsafe.Pointer.To<TParse>((@unsafe.Pointer)pParse)).Value.FnErr == 0 && libc.Int32FromUint8((@unsafe.Pointer.To<TExpr>((@unsafe.Pointer)pNew)).Value.Fop) == (int32)TK_IN && (Tu32)((@unsafe.Pointer.To<TExpr>((@unsafe.Pointer)pNew)).Value.Fflags & (uint32)EP_xIsSelect) != (uint32)0) {
+                (@unsafe.Pointer.To<Tu32>(__ccgo_ptr(~@unsafe.Pointer.To<uintptr>((@unsafe.Pointer)(pNew + 32)) + 4))).Value |= (uint32)SF_ClonedRhsIn;
+                (@unsafe.Pointer.To<Tu32>(__ccgo_ptr(~@unsafe.Pointer.To<uintptr>((@unsafe.Pointer)(pWhere + 32)) + 4))).Value |= (uint32)SF_ClonedRhsIn;
+            }
+            if ((@unsafe.Pointer.To<TSelect>((@unsafe.Pointer)pSubq)).Value.FpWin != 0 && 0 == _pushDownWindowCheck(tls, pParse, pSubq, pNew)) {
+                _sqlite3ExprDelete(tls, (@unsafe.Pointer)(@unsafe.Pointer.To<TParse>((@unsafe.Pointer)pParse)).Value.Fdb, pNew);
+                nChng = nChng - 1;
+                break;
+            }
+            if ((Tu32)((@unsafe.Pointer.To<TSelect>((@unsafe.Pointer)pSubq)).Value.FselFlags & (uint32)SF_Aggregate) != 0) {
+                (@unsafe.Pointer.To<TSelect>((@unsafe.Pointer)pSubq)).Value.FpHaving = _sqlite3ExprAnd(tls, pParse, (@unsafe.Pointer.To<TSelect>((@unsafe.Pointer)pSubq)).Value.FpHaving, pNew);
+            } else {
+                (@unsafe.Pointer.To<TSelect>((@unsafe.Pointer)pSubq)).Value.FpWhere = _sqlite3ExprAnd(tls, pParse, (@unsafe.Pointer.To<TSelect>((@unsafe.Pointer)pSubq)).Value.FpWhere, pNew);
+            }
+            pSubq = (@unsafe.Pointer.To<TSelect>((@unsafe.Pointer)pSubq)).Value.FpPrior;
+        }
+    }
+    r = nChng;
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } ᒐdone: return r; }
 
 internal static int32 /*r*/ _querySharedCacheTableLock(ж<libc.TLS> tls, uintptr p, TPgno iTab, Tu8 eLock) {
-    uintptr pBt = default;
-    uintptr pIter = default;
-    uintptr v2 = default;
+    uintptr pBt = default, pIter = default, v2 = default;
     _ = pBt;
     _ = pIter;
     _ = v2;
@@ -9163,7 +8968,8 @@ internal static int32 /*r*/ _querySharedCacheTableLock(ж<libc.TLS> tls, uintptr
             _sqlite3ConnectionBlocked(tls, (@unsafe.Pointer.To<TBtree>((@unsafe.Pointer)p)).Value.Fdb, (@unsafe.Pointer.To<TBtree>((@unsafe.Pointer)(@unsafe.Pointer.To<TBtLock>((@unsafe.Pointer)pIter)).Value.FpBtree)).Value.Fdb);
             if (libc.Int32FromUint8(eLock) == (int32)WRITE_LOCK) {
                 v2 = pBt + 40;
-                (@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v2)).Value = (Tu16)((int32)(~@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v2)) | libc.Int32FromInt32(BTS_PENDING));
+                var evalᴛ1 = libc.Int32FromInt32(BTS_PENDING);
+                (@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v2)).Value = (Tu16)((int32)(~@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v2)) | evalᴛ1);
             }
             return libc.Int32FromInt32(SQLITE_LOCKED) | libc.Int32FromInt32(1).Lsh((int64)(libc.Int32FromInt32(8)));
         }
@@ -9193,10 +8999,8 @@ internal static void _rbuAllocateIterArrays(ж<libc.TLS> tls, uintptr p, uintptr
 
 internal static int32 /*r*/ _rbuCaptureWalRead(ж<libc.TLS> tls, uintptr pRbu, Ti64 iOff, int32 iAmt) {
     uintptr aNew = default;
-    Tu32 iFrame = default;
-    Tu32 mReq = default;
-    int32 nNew = default;
-    int32 v1 = default;
+    Tu32 iFrame = default, mReq = default;
+    int32 nNew = default, v1 = default;
     _ = aNew;
     _ = iFrame;
     _ = mReq;
@@ -9215,7 +9019,8 @@ internal static int32 /*r*/ _rbuCaptureWalRead(ж<libc.TLS> tls, uintptr pRbu, T
             v1 = (int32)64;
         }
         nNew = v1 * (int32)2;
-        aNew = Xsqlite3_realloc64(tls, (@unsafe.Pointer.To<Tsqlite3rbu>((@unsafe.Pointer)pRbu)).Value.FaFrame, (uint64)(libc.Uint64FromInt32(nNew) * (uint64)8));
+        var evalᴛ1 = libc.Uint64FromInt32(nNew);
+        aNew = Xsqlite3_realloc64(tls, (@unsafe.Pointer.To<Tsqlite3rbu>((@unsafe.Pointer)pRbu)).Value.FaFrame, (uint64)(evalᴛ1 * (uint64)8));
         if (aNew == (uintptr)0) {
             return (int32)SQLITE_NOMEM;
         }
@@ -9233,11 +9038,9 @@ internal static int32 /*r*/ _rbuCaptureWalRead(ж<libc.TLS> tls, uintptr pRbu, T
 }
 
 internal static uint32 /*r*/ _rbuDeltaGetInt(ref libc.TLS tls, @unsafe.Pointer pz, @unsafe.Pointer pLen) {
-    int32 c = default;
-    int32 v1 = default;
+    int32 c = default, v1 = default;
     uint32 v = default;
-    uintptr z = default;
-    uintptr zEnd = default;
+    uintptr z = default, zEnd = default;
     bool v2 = default;
     _ = c;
     _ = v;
@@ -9250,7 +9053,8 @@ internal static uint32 /*r*/ _rbuDeltaGetInt(ref libc.TLS tls, @unsafe.Pointer p
     zEnd = z + (uintptr)(~@unsafe.Pointer.To<int32>(pLen));
     for (;;) {
         v2 = z < zEnd; if (v2) {
-            v1 = (int32)_zValue[~@unsafe.Pointer.To<uint8>(__ccgo_ptr(z))];
+            var evalᴛ1 = __ccgo_ptr(z);
+            v1 = (int32)_zValue[~@unsafe.Pointer.To<uint8>(evalᴛ1)];
             c = v1;
         }
         if (!(v2 && v1 >= 0)) {
@@ -9264,11 +9068,9 @@ internal static uint32 /*r*/ _rbuDeltaGetInt(ref libc.TLS tls, @unsafe.Pointer p
     return v;
 }
 
-internal static int32 /*r*/ _rbuVfsShmLock(ж<libc.TLS> tls, uintptr pFile, int32 ofst, int32 n, int32 flags) {
-    int32 bCapture = default;
-    int32 rc = default;
-    uintptr p = default;
-    uintptr pRbu = default;
+internal static partial int32 /*r*/ _rbuVfsShmLock(ж<libc.TLS> tls, uintptr pFile, int32 ofst, int32 n, int32 flags) {
+    int32 bCapture = default, rc = default;
+    uintptr p = default, pRbu = default;
     _ = bCapture;
     _ = p;
     _ = pRbu;
@@ -9288,95 +9090,88 @@ internal static int32 /*r*/ _rbuVfsShmLock(ж<libc.TLS> tls, uintptr pFile, int3
         if (bCapture == 0 || 0 == (flags & (int32)SQLITE_SHM_UNLOCK)) {
             rc = GoFuncCookie.Func<Func<ж<libc.TLS>, uintptr, int32, int32, int32, int32>>((@unsafe.Pointer.To<Tsqlite3_io_methods>((@unsafe.Pointer)(@unsafe.Pointer.To<Tsqlite3_file>((@unsafe.Pointer)(@unsafe.Pointer.To<Trbu_file>((@unsafe.Pointer)p)).Value.FpReal)).Value.FpMethods)).Value.FxShmLock)(tls, (@unsafe.Pointer.To<Trbu_file>((@unsafe.Pointer)p)).Value.FpReal, ofst, n, flags);
             if (bCapture != 0 && rc == SQLITE_OK) {
-                (@unsafe.Pointer.To<Tu32>(__ccgo_ptr(pRbu + 340))).Value |= libc.Uint32FromInt32((((int32)1).Lsh((int64)(n)) - (int32)1).Lsh((int64)(ofst)));
+                var evalᴛ1 = __ccgo_ptr(pRbu + 340);
+                var evalᴛ2 = libc.Uint32FromInt32((((int32)1).Lsh((int64)(n)) - (int32)1).Lsh((int64)(ofst)));
+                (@unsafe.Pointer.To<Tu32>(evalᴛ1)).Value |= evalᴛ2;
             }
         }
     }
     return rc;
 }
 
-internal static int32 /*r*/ _readJournalHdr(ж<libc.TLS> tls, uintptr pPager, int32 isHot, Ti64 journalSize, @unsafe.Pointer pNRec, @unsafe.Pointer pDbSize) {
-    int32 r = default;
-    GoFrame ᒐ = default;
-    try {
-        var bp = tls.Alloc(16);
-        defer(tls.Free, (nint)16, ref ᒐ);
-        Ti64 iHdrOff = default;
-        ref var iPageSize = ref heap(new Tu32(), out var ᏑiPageSize);
-        ref var iSectorSize = ref heap(new Tu32(), out var ᏑiSectorSize);
-        int32 rc = default;
-        int32 v1 = default;
-        int32 v2 = default;
-        int32 v4 = default;
-        bool v3 = default;
-        bool v5 = default;
-        array<uint8> _ᴛ1 = new(8);
-        _ = iHdrOff;
-        _ = iPageSize;
-        _ = iSectorSize;
-        _ = rc;
-        _ = v1;
-        _ = v2;
-        _ = v3;
-        _ = v4;
-        _ = v5;
-        (@unsafe.Pointer.To<TPager>((@unsafe.Pointer)pPager)).Value.FjournalOff = _journalHdrOffset(ref (tls).DerefOrNull(), pPager);
-        if ((@unsafe.Pointer.To<TPager>((@unsafe.Pointer)pPager)).Value.FjournalOff + libc.Int64FromUint32((@unsafe.Pointer.To<TPager>((@unsafe.Pointer)pPager)).Value.FsectorSize) > journalSize) {
-            r = (int32)SQLITE_DONE; goto ᒐdone;
-        }
-        iHdrOff = (@unsafe.Pointer.To<TPager>((@unsafe.Pointer)pPager)).Value.FjournalOff;
-        if (isHot != 0 || iHdrOff != (@unsafe.Pointer.To<TPager>((@unsafe.Pointer)pPager)).Value.FjournalHdr) {
-            rc = _sqlite3OsRead(tls, (@unsafe.Pointer.To<TPager>((@unsafe.Pointer)pPager)).Value.Fjfd, bp, (int32)8, iHdrOff);
-            if (rc != 0) {
-                r = rc; goto ᒐdone;
-            }
-            if (libc.Xmemcmp(tls, bp, (uintptr)Ꮡ_aJournalMagic, (uint64)8) != 0) {
-                r = (int32)SQLITE_DONE; goto ᒐdone;
-            }
-        }
-        v1 = _read32bits(tls, (@unsafe.Pointer.To<TPager>((@unsafe.Pointer)pPager)).Value.Fjfd, iHdrOff + (int64)8, pNRec);
-        rc = v1;
-        v3 = SQLITE_OK != v1; if (!v3) {
-            v2 = _read32bits(tls, (@unsafe.Pointer.To<TPager>((@unsafe.Pointer)pPager)).Value.Fjfd, iHdrOff + (int64)12, (@unsafe.Pointer)(pPager + 56));
-            rc = v2;
-        }
-        v5 = v3 || SQLITE_OK != v2; if (!v5) {
-            v4 = _read32bits(tls, (@unsafe.Pointer.To<TPager>((@unsafe.Pointer)pPager)).Value.Fjfd, iHdrOff + (int64)16, pDbSize);
-            rc = v4;
-        }
-        if (v5 || SQLITE_OK != v4) {
+internal static int32 /*r*/ _readJournalHdr(ж<libc.TLS> tls, uintptr pPager, int32 isHot, Ti64 journalSize, @unsafe.Pointer pNRec, @unsafe.Pointer pDbSize) { int32 r = default; GoFrame ᒐ = default; try {
+    var bp = tls.Alloc(16);
+    defer(tls.Free, (nint)16, ref ᒐ);
+    Ti64 iHdrOff = default;
+    ref var iPageSize = ref heap(new Tu32(), out var ᏑiPageSize);
+    ref var iSectorSize = ref heap(new Tu32(), out var ᏑiSectorSize);
+    int32 rc = default, v1 = default, v2 = default, v4 = default;
+    bool v3 = default, v5 = default;
+    array<uint8> _ᴛ1 = new(8);
+    _ = iHdrOff;
+    _ = iPageSize;
+    _ = iSectorSize;
+    _ = rc;
+    _ = v1;
+    _ = v2;
+    _ = v3;
+    _ = v4;
+    _ = v5;
+    (@unsafe.Pointer.To<TPager>((@unsafe.Pointer)pPager)).Value.FjournalOff = _journalHdrOffset(ref (tls).DerefOrNull(), pPager);
+    var evalᴛ1 = libc.Int64FromUint32((@unsafe.Pointer.To<TPager>((@unsafe.Pointer)pPager)).Value.FsectorSize);
+    if ((@unsafe.Pointer.To<TPager>((@unsafe.Pointer)pPager)).Value.FjournalOff + evalᴛ1 > journalSize) {
+        r = (int32)SQLITE_DONE; goto ᒐdone;
+    }
+    iHdrOff = (@unsafe.Pointer.To<TPager>((@unsafe.Pointer)pPager)).Value.FjournalOff;
+    if (isHot != 0 || iHdrOff != (@unsafe.Pointer.To<TPager>((@unsafe.Pointer)pPager)).Value.FjournalHdr) {
+        rc = _sqlite3OsRead(tls, (@unsafe.Pointer.To<TPager>((@unsafe.Pointer)pPager)).Value.Fjfd, bp, (int32)8, iHdrOff);
+        if (rc != 0) {
             r = rc; goto ᒐdone;
         }
-        if ((@unsafe.Pointer.To<TPager>((@unsafe.Pointer)pPager)).Value.FjournalOff == 0) {
-            v1 = _read32bits(tls, (@unsafe.Pointer.To<TPager>((@unsafe.Pointer)pPager)).Value.Fjfd, iHdrOff + (int64)20, @unsafe.Pointer.FromPinnedBox(ᏑiSectorSize));
-            rc = v1;
-            v3 = SQLITE_OK != v1; if (!v3) {
-                v2 = _read32bits(tls, (@unsafe.Pointer.To<TPager>((@unsafe.Pointer)pPager)).Value.Fjfd, iHdrOff + (int64)24, @unsafe.Pointer.FromPinnedBox(ᏑiPageSize));
-                rc = v2;
-            }
-            if (v3 || SQLITE_OK != v2) {
-                r = rc; goto ᒐdone;
-            }
-            if (iPageSize == (uint32)0) {
-                iPageSize = libc.Uint32FromInt64((@unsafe.Pointer.To<TPager>((@unsafe.Pointer)pPager)).Value.FpageSize);
-            }
-            if (iPageSize < (uint32)512 || iSectorSize < (uint32)32 || iPageSize > (uint32)SQLITE_MAX_PAGE_SIZE || iSectorSize > (uint32)MAX_SECTOR_SIZE || (Tu32)((iPageSize - (uint32)1) & iPageSize) != (uint32)0 || (Tu32)((iSectorSize - (uint32)1) & iSectorSize) != (uint32)0) {
-                r = (int32)SQLITE_DONE; goto ᒐdone;
-            }
-            rc = _sqlite3PagerSetPagesize(tls, pPager, @unsafe.Pointer.FromPinnedBox(ᏑiPageSize), -(int32)1);
-            (@unsafe.Pointer.To<TPager>((@unsafe.Pointer)pPager)).Value.FsectorSize = iSectorSize;
+        if (libc.Xmemcmp(tls, bp, (uintptr)Ꮡ_aJournalMagic, (uint64)8) != 0) {
+            r = (int32)SQLITE_DONE; goto ᒐdone;
         }
-        (@unsafe.Pointer.To<Ti64>(__ccgo_ptr(pPager + 96))).Value += libc.Int64FromUint32((@unsafe.Pointer.To<TPager>((@unsafe.Pointer)pPager)).Value.FsectorSize);
-        r = rc;
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-    ᒐdone: return r;
-}
+    v1 = _read32bits(tls, (@unsafe.Pointer.To<TPager>((@unsafe.Pointer)pPager)).Value.Fjfd, iHdrOff + (int64)8, pNRec);
+    rc = v1;
+    v3 = SQLITE_OK != v1; if (!v3) {
+        v2 = _read32bits(tls, (@unsafe.Pointer.To<TPager>((@unsafe.Pointer)pPager)).Value.Fjfd, iHdrOff + (int64)12, (@unsafe.Pointer)(pPager + 56));
+        rc = v2;
+    }
+    v5 = v3 || SQLITE_OK != v2; if (!v5) {
+        v4 = _read32bits(tls, (@unsafe.Pointer.To<TPager>((@unsafe.Pointer)pPager)).Value.Fjfd, iHdrOff + (int64)16, pDbSize);
+        rc = v4;
+    }
+    if (v5 || SQLITE_OK != v4) {
+        r = rc; goto ᒐdone;
+    }
+    if ((@unsafe.Pointer.To<TPager>((@unsafe.Pointer)pPager)).Value.FjournalOff == 0) {
+        v1 = _read32bits(tls, (@unsafe.Pointer.To<TPager>((@unsafe.Pointer)pPager)).Value.Fjfd, iHdrOff + (int64)20, @unsafe.Pointer.FromPinnedBox(ᏑiSectorSize));
+        rc = v1;
+        v3 = SQLITE_OK != v1; if (!v3) {
+            v2 = _read32bits(tls, (@unsafe.Pointer.To<TPager>((@unsafe.Pointer)pPager)).Value.Fjfd, iHdrOff + (int64)24, @unsafe.Pointer.FromPinnedBox(ᏑiPageSize));
+            rc = v2;
+        }
+        if (v3 || SQLITE_OK != v2) {
+            r = rc; goto ᒐdone;
+        }
+        if (iPageSize == (uint32)0) {
+            iPageSize = libc.Uint32FromInt64((@unsafe.Pointer.To<TPager>((@unsafe.Pointer)pPager)).Value.FpageSize);
+        }
+        if (iPageSize < (uint32)512 || iSectorSize < (uint32)32 || iPageSize > (uint32)SQLITE_MAX_PAGE_SIZE || iSectorSize > (uint32)MAX_SECTOR_SIZE || (Tu32)((iPageSize - (uint32)1) & iPageSize) != (uint32)0 || (Tu32)((iSectorSize - (uint32)1) & iSectorSize) != (uint32)0) {
+            r = (int32)SQLITE_DONE; goto ᒐdone;
+        }
+        rc = _sqlite3PagerSetPagesize(tls, pPager, @unsafe.Pointer.FromPinnedBox(ᏑiPageSize), -(int32)1);
+        (@unsafe.Pointer.To<TPager>((@unsafe.Pointer)pPager)).Value.FsectorSize = iSectorSize;
+    }
+    var evalᴛ2 = __ccgo_ptr(pPager + 96);
+    var evalᴛ3 = libc.Int64FromUint32((@unsafe.Pointer.To<TPager>((@unsafe.Pointer)pPager)).Value.FsectorSize);
+    (@unsafe.Pointer.To<Ti64>(evalᴛ2)).Value += evalᴛ3;
+    r = rc;
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } ᒐdone: return r; }
 
 internal static void _recomputeColumnsNotIndexed(ref libc.TLS tls, uintptr pIdx) {
-    int32 j = default;
-    int32 x = default;
+    int32 j = default, x = default;
     TBitmask m = default;
     uintptr pTab = default;
     _ = j;
@@ -9416,14 +9211,14 @@ internal static int32 /*r*/ _recomputeColumnsUsedExpr(ж<libc.TLS> tls, uintptr 
     if ((int32)(@unsafe.Pointer.To<TExpr>((@unsafe.Pointer)pExpr)).Value.FiColumn < 0) {
         return WRC_Continue;
     }
-    (@unsafe.Pointer.To<TBitmask>(__ccgo_ptr(pItem + 40))).Value |= _sqlite3ExprColUsed(ref (tls).DerefOrNull(), pExpr);
+    var evalᴛ1 = __ccgo_ptr(pItem + 40);
+    var evalᴛ2 = _sqlite3ExprColUsed(ref (tls).DerefOrNull(), pExpr);
+    (@unsafe.Pointer.To<TBitmask>(evalᴛ1)).Value |= evalᴛ2;
     return WRC_Continue;
 }
 
 internal static void _releaseMemArray(ж<libc.TLS> tls, uintptr p, int32 N) {
-    uintptr db = default;
-    uintptr pEnd = default;
-    uintptr v1 = default;
+    uintptr db = default, pEnd = default, v1 = default;
     _ = db;
     _ = pEnd;
     _ = v1;
@@ -9468,19 +9263,8 @@ _4:;
 }
 
 internal static uintptr /*r*/ _removeUnindexableInClauseTerms(ж<libc.TLS> tls, uintptr pParse, int32 iEq, uintptr pLoop, uintptr pX) {
-    uintptr db = default;
-    uintptr p = default;
-    uintptr pLhs = default;
-    uintptr pNew = default;
-    uintptr pOrigLhs = default;
-    uintptr pOrigRhs = default;
-    uintptr pRhs = default;
-    uintptr pSelect = default;
-    uintptr v4 = default;
-    int32 i = default;
-    int32 iField = default;
-    int32 nRhs = default;
-    int32 v3 = default;
+    uintptr db = default, p = default, pLhs = default, pNew = default, pOrigLhs = default, pOrigRhs = default, pRhs = default, pSelect = default, v4 = default;
+    int32 i = default, iField = default, nRhs = default, v3 = default;
     _ = db;
     _ = i;
     _ = iField;
@@ -9518,7 +9302,10 @@ internal static uintptr /*r*/ _removeUnindexableInClauseTerms(ж<libc.TLS> tls, 
                 if ((@unsafe.Pointer.To<TWhereTerm>((@unsafe.Pointer)(~@unsafe.Pointer.To<uintptr>(__ccgo_ptr((@unsafe.Pointer.To<TWhereLoop>((@unsafe.Pointer)pLoop)).Value.FaLTerm + (uintptr)i * 8))))).Value.FpExpr == pX) {
                     iField = (@unsafe.Pointer.To<_exprAnalyze_type>((@unsafe.Pointer)(~@unsafe.Pointer.To<uintptr>(__ccgo_ptr((@unsafe.Pointer.To<TWhereLoop>((@unsafe.Pointer)pLoop)).Value.FaLTerm + (uintptr)i * 8)) + 32))).Value.FiField - (int32)1;
                     if (iField != nRhs) {
-                        (@unsafe.Pointer.To<Tu32>(__ccgo_ptr(pNew + 4))).Value &= ~libc.Uint32FromInt32(libc.Int32FromInt32(EP_Subrtn));
+                        var evalᴛ1 = __ccgo_ptr(pNew + 4);
+                        var evalᴛ2 = libc.Int32FromInt32(EP_Subrtn);
+                        var evalᴛ3 = libc.Uint32FromInt32(evalᴛ2);
+                        (@unsafe.Pointer.To<Tu32>(evalᴛ1)).Value &= ~evalᴛ3;
                     }
                     if ((@unsafe.Pointer.To<TExprList_item>((@unsafe.Pointer)(pOrigRhs + 8 + (uintptr)iField * 32))).Value.FpExpr == (uintptr)0) {
                         goto _2;
@@ -9526,7 +9313,8 @@ internal static uintptr /*r*/ _removeUnindexableInClauseTerms(ж<libc.TLS> tls, 
                     pRhs = _sqlite3ExprListAppend(tls, pParse, pRhs, (@unsafe.Pointer.To<TExprList_item>((@unsafe.Pointer)(pOrigRhs + 8 + (uintptr)iField * 32))).Value.FpExpr);
                     (@unsafe.Pointer.To<TExprList_item>((@unsafe.Pointer)(pOrigRhs + 8 + (uintptr)iField * 32))).Value.FpExpr = (uintptr)0;
                     if (pRhs != 0) {
-                        (@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)(pRhs + 8 + (uintptr)((@unsafe.Pointer.To<TExprList>((@unsafe.Pointer)pRhs)).Value.FnExpr - (int32)1) * 32 + 24))).Value = libc.Uint16FromInt32(iField + (int32)1);
+                        var evalᴛ4 = libc.Uint16FromInt32(iField + (int32)1);
+                        (@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)(pRhs + 8 + (uintptr)((@unsafe.Pointer.To<TExprList>((@unsafe.Pointer)pRhs)).Value.FnExpr - (int32)1) * 32 + 24))).Value = evalᴛ4;
                     }
                     if (pOrigLhs != 0) {
                         pLhs = _sqlite3ExprListAppend(tls, pParse, pLhs, (@unsafe.Pointer.To<TExprList_item>((@unsafe.Pointer)(pOrigLhs + 8 + (uintptr)iField * 32))).Value.FpExpr);
@@ -9609,16 +9397,17 @@ internal static int32 /*r*/ _renameTableExprCb(ж<libc.TLS> tls, uintptr pWalker
 
 internal static int32 /*r*/ _renameTableSelectCb(ж<libc.TLS> tls, uintptr pWalker, uintptr pSelect) {
     int32 i = default;
-    uintptr p = default;
-    uintptr pItem = default;
-    uintptr pSrc = default;
+    uintptr p = default, pItem = default, pSrc = default;
     _ = i;
     _ = p;
     _ = pItem;
     _ = pSrc;
     p = ~@unsafe.Pointer.To<uintptr>((@unsafe.Pointer)(pWalker + 40));
     pSrc = (@unsafe.Pointer.To<TSelect>((@unsafe.Pointer)pSelect)).Value.FpSrc;
-    if ((Tu32)((@unsafe.Pointer.To<TSelect>((@unsafe.Pointer)pSelect)).Value.FselFlags & libc.Uint32FromInt32(libc.Int32FromInt32(SF_View) | libc.Int32FromInt32(SF_CopyCte))) != 0) {
+    var evalᴛ1 = libc.Int32FromInt32(SF_View);
+    var evalᴛ2 = libc.Int32FromInt32(SF_CopyCte);
+    var evalᴛ3 = libc.Uint32FromInt32(evalᴛ1 | evalᴛ2);
+    if ((Tu32)((@unsafe.Pointer.To<TSelect>((@unsafe.Pointer)pSelect)).Value.FselFlags & evalᴛ3) != 0) {
         return (int32)WRC_Prune;
     }
     if (pSrc == (uintptr)0) {
@@ -9646,7 +9435,10 @@ internal static int32 /*r*/ _renameUnmapExprCb(ж<libc.TLS> tls, uintptr pWalker
     _ = pParse;
     pParse = (@unsafe.Pointer.To<TWalker>((@unsafe.Pointer)pWalker)).Value.FpParse;
     _sqlite3RenameTokenRemap(ref (tls).DerefOrNull(), pParse, (uintptr)0, pExpr);
-    if ((Tu32)((@unsafe.Pointer.To<TExpr>((@unsafe.Pointer)pExpr)).Value.Fflags & libc.Uint32FromInt32(libc.Int32FromInt32(EP_WinFunc) | libc.Int32FromInt32(EP_Subrtn))) == (uint32)0) {
+    var evalᴛ1 = libc.Int32FromInt32(EP_WinFunc);
+    var evalᴛ2 = libc.Int32FromInt32(EP_Subrtn);
+    var evalᴛ3 = libc.Uint32FromInt32(evalᴛ1 | evalᴛ2);
+    if ((Tu32)((@unsafe.Pointer.To<TExpr>((@unsafe.Pointer)pExpr)).Value.Fflags & evalᴛ3) == (uint32)0) {
         _sqlite3RenameTokenRemap(ref (tls).DerefOrNull(), pParse, (uintptr)0, pExpr + 64);
     }
     return WRC_Continue;
@@ -9659,7 +9451,10 @@ internal static int32 /*r*/ _renumberCursorsCb(ж<libc.TLS> tls, uintptr pWalker
     if (op == (int32)TK_COLUMN || op == (int32)TK_IF_NULL_ROW) {
         _renumberCursorDoMapping(ref (tls).DerefOrNull(), pWalker, pExpr + 44);
     }
-    if ((Tu32)((@unsafe.Pointer.To<TExpr>((@unsafe.Pointer)pExpr)).Value.Fflags & libc.Uint32FromInt32(libc.Int32FromInt32(EP_OuterON) | libc.Int32FromInt32(EP_InnerON))) != (uint32)0) {
+    var evalᴛ1 = libc.Int32FromInt32(EP_OuterON);
+    var evalᴛ2 = libc.Int32FromInt32(EP_InnerON);
+    var evalᴛ3 = libc.Uint32FromInt32(evalᴛ1 | evalᴛ2);
+    if ((Tu32)((@unsafe.Pointer.To<TExpr>((@unsafe.Pointer)pExpr)).Value.Fflags & evalᴛ3) != (uint32)0) {
         _renumberCursorDoMapping(ref (tls).DerefOrNull(), pWalker, pExpr + 52);
     }
     return WRC_Continue;
@@ -9669,7 +9464,8 @@ internal static void _resizeResolveLabel(ж<libc.TLS> tls, uintptr p, uintptr v,
     int32 nNewSize = default;
     _ = nNewSize;
     nNewSize = (int32)25 - (@unsafe.Pointer.To<TParse>((@unsafe.Pointer)p)).Value.FnLabel;
-    (@unsafe.Pointer.To<TParse>((@unsafe.Pointer)p)).Value.FaLabel = _sqlite3DbReallocOrFree(tls, (@unsafe.Pointer.To<TParse>((@unsafe.Pointer)p)).Value.Fdb, (@unsafe.Pointer.To<TParse>((@unsafe.Pointer)p)).Value.FaLabel, (uint64)(libc.Uint64FromInt32(nNewSize) * (uint64)4));
+    var evalᴛ1 = libc.Uint64FromInt32(nNewSize);
+    (@unsafe.Pointer.To<TParse>((@unsafe.Pointer)p)).Value.FaLabel = _sqlite3DbReallocOrFree(tls, (@unsafe.Pointer.To<TParse>((@unsafe.Pointer)p)).Value.Fdb, (@unsafe.Pointer.To<TParse>((@unsafe.Pointer)p)).Value.FaLabel, (uint64)(evalᴛ1 * (uint64)4));
     if ((@unsafe.Pointer.To<TParse>((@unsafe.Pointer)p)).Value.FaLabel == (uintptr)0) {
         (@unsafe.Pointer.To<TParse>((@unsafe.Pointer)p)).Value.FnLabelAlloc = 0;
     } else {
@@ -9685,7 +9481,9 @@ internal static int32 /*r*/ _resolveRemoveWindowsCb(ж<libc.TLS> tls, uintptr pW
     uintptr pWin = default;
     _ = pWin;
     _ = pWalker;
-    if ((Tu32)((@unsafe.Pointer.To<TExpr>((@unsafe.Pointer)pExpr)).Value.Fflags & libc.Uint32FromInt32(libc.Int32FromInt32(EP_WinFunc))) != (uint32)0) {
+    var evalᴛ1 = libc.Int32FromInt32(EP_WinFunc);
+    var evalᴛ2 = libc.Uint32FromInt32(evalᴛ1);
+    if ((Tu32)((@unsafe.Pointer.To<TExpr>((@unsafe.Pointer)pExpr)).Value.Fflags & evalᴛ2) != (uint32)0) {
         pWin = ~@unsafe.Pointer.To<uintptr>((@unsafe.Pointer)(pExpr + 64));
         _sqlite3WindowUnlinkFromSelect(ref (tls).DerefOrNull(), pWin);
     }
@@ -9693,9 +9491,7 @@ internal static int32 /*r*/ _resolveRemoveWindowsCb(ж<libc.TLS> tls, uintptr pW
 }
 
 internal static void _resolveSetExprSubtypeArg(ref libc.TLS tls, uintptr pList) {
-    int32 ii = default;
-    int32 nn = default;
-    int32 v1 = default;
+    int32 ii = default, nn = default, v1 = default;
     uintptr pExpr = default;
     _ = ii;
     _ = nn;
@@ -9714,7 +9510,9 @@ internal static void _resolveSetExprSubtypeArg(ref libc.TLS tls, uintptr pList) 
         }
         pExpr = (@unsafe.Pointer.To<TExprList_item>((@unsafe.Pointer)(pList + 8 + (uintptr)ii * 32))).Value.FpExpr;
         while ((int32)1 != 0) {
-            (@unsafe.Pointer.To<Tu32>(__ccgo_ptr(pExpr + 4))).Value |= libc.Uint32FromUint32(EP_SubtArg);
+            var evalᴛ1 = __ccgo_ptr(pExpr + 4);
+            var evalᴛ2 = libc.Uint32FromUint32(EP_SubtArg);
+            (@unsafe.Pointer.To<Tu32>(evalᴛ1)).Value |= evalᴛ2;
             if (libc.Int32FromUint8((@unsafe.Pointer.To<TExpr>((@unsafe.Pointer)pExpr)).Value.Fop) == (int32)TK_SELECT) {
                 _resolveSetExprSubtypeArg(ref tls, (@unsafe.Pointer.To<TSelect>((@unsafe.Pointer)(~@unsafe.Pointer.To<uintptr>((@unsafe.Pointer)(pExpr + 32))))).Value.FpEList);
                 break;
@@ -9732,9 +9530,7 @@ _2:;
 }
 
 internal static uintptr /*r*/ _rowSetEntryAlloc(ж<libc.TLS> tls, uintptr p) {
-    uintptr pNew = default;
-    uintptr v1 = default;
-    uintptr v2 = default;
+    uintptr pNew = default, v1 = default, v2 = default;
     _ = pNew;
     _ = v1;
     _ = v2;
@@ -9756,13 +9552,8 @@ internal static uintptr /*r*/ _rowSetEntryAlloc(ж<libc.TLS> tls, uintptr p) {
 }
 
 internal static uintptr /*r*/ _rtreeEnqueue(ж<libc.TLS> tls, uintptr pCur, TRtreeDValue rScore, Tu8 iLevel) {
-    int32 i = default;
-    int32 j = default;
-    int32 nNew = default;
-    int32 v1 = default;
-    uintptr pNew = default;
-    uintptr pParent = default;
-    uintptr v2 = default;
+    int32 i = default, j = default, nNew = default, v1 = default;
+    uintptr pNew = default, pParent = default, v2 = default;
     _ = i;
     _ = j;
     _ = nNew;
@@ -9772,7 +9563,8 @@ internal static uintptr /*r*/ _rtreeEnqueue(ж<libc.TLS> tls, uintptr pCur, TRtr
     _ = v2;
     if ((@unsafe.Pointer.To<TRtreeCursor>((@unsafe.Pointer)pCur)).Value.FnPoint >= (@unsafe.Pointer.To<TRtreeCursor>((@unsafe.Pointer)pCur)).Value.FnPointAlloc) {
         nNew = (@unsafe.Pointer.To<TRtreeCursor>((@unsafe.Pointer)pCur)).Value.FnPointAlloc * (int32)2 + (int32)8;
-        pNew = Xsqlite3_realloc64(tls, (@unsafe.Pointer.To<TRtreeCursor>((@unsafe.Pointer)pCur)).Value.FaPoint, (uint64)(libc.Uint64FromInt32(nNew) * (uint64)24));
+        var evalᴛ1 = libc.Uint64FromInt32(nNew);
+        pNew = Xsqlite3_realloc64(tls, (@unsafe.Pointer.To<TRtreeCursor>((@unsafe.Pointer)pCur)).Value.FaPoint, (uint64)(evalᴛ1 * (uint64)24));
         if (pNew == (uintptr)0) {
             return (uintptr)0;
         }
@@ -9823,8 +9615,7 @@ internal static uintptr /*r*/ _rtreeSearchPointNew(ж<libc.TLS> tls, uintptr pCu
     uintptr r = default;
 
     int32 ii = default;
-    uintptr pFirst = default;
-    uintptr pNew = default;
+    uintptr pFirst = default, pNew = default;
     _ = ii;
     _ = pFirst;
     _ = pNew;
@@ -9840,7 +9631,8 @@ internal static uintptr /*r*/ _rtreeSearchPointNew(ж<libc.TLS> tls, uintptr pCu
             if (ii < (int32)RTREE_CACHE_SZ) {
                 (@unsafe.Pointer.To<uintptr>(__ccgo_ptr(pCur + 88 + (uintptr)ii * 8))).Value = (@unsafe.Pointer.To<uintptr>(__ccgo_ptr(pCur + 88))).Value;
             } else {
-                _nodeRelease(tls, (@unsafe.Pointer.To<TRtreeCursor>((@unsafe.Pointer)pCur)).Value.Fbase.FpVtab, ~@unsafe.Pointer.To<uintptr>(__ccgo_ptr(pCur + 88)));
+                var evalᴛ1 = __ccgo_ptr(pCur + 88);
+                _nodeRelease(tls, (@unsafe.Pointer.To<TRtreeCursor>((@unsafe.Pointer)pCur)).Value.Fbase.FpVtab, ~@unsafe.Pointer.To<uintptr>(evalᴛ1));
             }
             (@unsafe.Pointer.To<uintptr>(__ccgo_ptr(pCur + 88))).Value = (uintptr)0;
             (@unsafe.Pointer.To<TRtreeSearchPoint>(__ccgo_ptr(pNew))).Value = (@unsafe.Pointer.To<TRtreeCursor>((@unsafe.Pointer)pCur)).Value.FsPoint;
@@ -9856,11 +9648,7 @@ internal static uintptr /*r*/ _rtreeSearchPointNew(ж<libc.TLS> tls, uintptr pCu
 }
 
 internal static void _rtreeSearchPointPop(ж<libc.TLS> tls, uintptr p) {
-    int32 i = default;
-    int32 j = default;
-    int32 k = default;
-    int32 n = default;
-    int32 v1 = default;
+    int32 i = default, j = default, k = default, n = default, v1 = default;
     uintptr v2 = default;
     _ = i;
     _ = j;
@@ -9870,7 +9658,8 @@ internal static void _rtreeSearchPointPop(ж<libc.TLS> tls, uintptr p) {
     _ = v2;
     i = (int32)1 - libc.Int32FromUint8((@unsafe.Pointer.To<TRtreeCursor>((@unsafe.Pointer)p)).Value.FbPoint);
     if (~@unsafe.Pointer.To<uintptr>(__ccgo_ptr(p + 88 + (uintptr)i * 8)) != 0) {
-        _nodeRelease(tls, (@unsafe.Pointer.To<TRtreeCursor>((@unsafe.Pointer)p)).Value.Fbase.FpVtab, ~@unsafe.Pointer.To<uintptr>(__ccgo_ptr(p + 88 + (uintptr)i * 8)));
+        var evalᴛ1 = __ccgo_ptr(p + 88 + (uintptr)i * 8);
+        _nodeRelease(tls, (@unsafe.Pointer.To<TRtreeCursor>((@unsafe.Pointer)p)).Value.Fbase.FpVtab, ~@unsafe.Pointer.To<uintptr>(evalᴛ1));
         (@unsafe.Pointer.To<uintptr>(__ccgo_ptr(p + 88 + (uintptr)i * 8))).Value = (uintptr)0;
     }
     if ((@unsafe.Pointer.To<TRtreeCursor>((@unsafe.Pointer)p)).Value.FbPoint != 0) {
@@ -9918,11 +9707,8 @@ internal static void _rtreeSearchPointPop(ж<libc.TLS> tls, uintptr p) {
 
 internal static void _schemaIsValid(ж<libc.TLS> tls, @unsafe.Pointer pParse) {
     ref var cookie = ref heap(new int32(), out var Ꮡcookie);
-    int32 iDb = default;
-    int32 openedTransaction = default;
-    int32 rc = default;
-    uintptr db = default;
-    uintptr pBt = default;
+    int32 iDb = default, openedTransaction = default, rc = default;
+    uintptr db = default, pBt = default;
     _ = cookie;
     _ = db;
     _ = iDb;
@@ -9952,7 +9738,8 @@ internal static void _schemaIsValid(ж<libc.TLS> tls, @unsafe.Pointer pParse) {
             openedTransaction = (int32)1;
         }
         _sqlite3BtreeGetMeta(tls, pBt, (int32)BTREE_SCHEMA_VERSION, @unsafe.Pointer.FromPinnedBox(Ꮡcookie));
-        if (cookie != (@unsafe.Pointer.To<TSchema>((@unsafe.Pointer)(@unsafe.Pointer.To<TDb>(__ccgo_ptr((@unsafe.Pointer.To<Tsqlite3>((@unsafe.Pointer)db)).Value.FaDb + (uintptr)iDb * 32))).Value.FpSchema)).Value.Fschema_cookie) {
+        var evalᴛ1 = __ccgo_ptr((@unsafe.Pointer.To<Tsqlite3>((@unsafe.Pointer)db)).Value.FaDb + (uintptr)iDb * 32);
+        if (cookie != (@unsafe.Pointer.To<TSchema>((@unsafe.Pointer)(@unsafe.Pointer.To<TDb>(evalᴛ1)).Value.FpSchema)).Value.Fschema_cookie) {
             if ((libc.Int32FromUint16((@unsafe.Pointer.To<TSchema>((@unsafe.Pointer)(@unsafe.Pointer.To<TDb>(__ccgo_ptr((@unsafe.Pointer.To<Tsqlite3>((@unsafe.Pointer)db)).Value.FaDb + (uintptr)iDb * 32))).Value.FpSchema)).Value.FschemaFlags) & (int32)DB_SchemaLoaded) == (int32)DB_SchemaLoaded) {
                 (@unsafe.Pointer.To<int32>(@unsafe.Add(pParse, 24))).Value = (int32)SQLITE_SCHEMA;
             }
@@ -9972,11 +9759,8 @@ internal static int32 /*r*/ _seekAndWrite(ж<libc.TLS> tls, uintptr id, Ti64 off
 }
 
 internal static int32 /*r*/ _selectRefEnter(ж<libc.TLS> tls, uintptr pWalker, uintptr pSelect) {
-    Ti64 i = default;
-    Ti64 j = default;
-    uintptr p = default;
-    uintptr pSrc = default;
-    uintptr piNew = default;
+    Ti64 i = default, j = default;
+    uintptr p = default, pSrc = default, piNew = default;
     _ = i;
     _ = j;
     _ = p;
@@ -9989,7 +9773,8 @@ internal static int32 /*r*/ _selectRefEnter(ж<libc.TLS> tls, uintptr pWalker, u
     }
     j = (@unsafe.Pointer.To<TRefSrcList>((@unsafe.Pointer)p)).Value.FnExclude;
     (@unsafe.Pointer.To<Ti64>(__ccgo_ptr(p + 16))).Value += (int64)(@unsafe.Pointer.To<TSrcList>((@unsafe.Pointer)pSrc)).Value.FnSrc;
-    piNew = _sqlite3DbRealloc(tls, (@unsafe.Pointer.To<TRefSrcList>((@unsafe.Pointer)p)).Value.Fdb, (@unsafe.Pointer.To<TRefSrcList>((@unsafe.Pointer)p)).Value.FaiExclude, libc.Uint64FromInt64((@unsafe.Pointer.To<TRefSrcList>((@unsafe.Pointer)p)).Value.FnExclude) * (uint64)4);
+    var evalᴛ1 = libc.Uint64FromInt64((@unsafe.Pointer.To<TRefSrcList>((@unsafe.Pointer)p)).Value.FnExclude);
+    piNew = _sqlite3DbRealloc(tls, (@unsafe.Pointer.To<TRefSrcList>((@unsafe.Pointer)p)).Value.Fdb, (@unsafe.Pointer.To<TRefSrcList>((@unsafe.Pointer)p)).Value.FaiExclude, evalᴛ1 * (uint64)4);
     if (piNew == (uintptr)0) {
         (@unsafe.Pointer.To<TRefSrcList>((@unsafe.Pointer)p)).Value.FnExclude = 0;
         return (int32)WRC_Abort;
@@ -10011,11 +9796,8 @@ _1:;
 }
 
 internal static int32 /*r*/ _sessionAppendDelete(ж<libc.TLS> tls, uintptr pBuf, int32 bPatchset, uintptr p, int32 nCol, uintptr abPK) {
-    uintptr a = default;
-    uintptr pStart = default;
-    uintptr v2 = default;
-    int32 eType = default;
-    int32 i = default;
+    uintptr a = default, pStart = default, v2 = default;
+    int32 eType = default, i = default;
     ref var n = ref heap(new int32(), out var Ꮡn);
     ref var rc = ref heap(new int32(), out var Ꮡrc);
     _ = a;
@@ -10083,13 +9865,14 @@ internal static void _sessionAppendTableHdr(ж<libc.TLS> tls, uintptr pBuf, int3
     _sessionAppendByte(tls, (@unsafe.Pointer)pBuf, libc.Uint8FromInt32(v1), pRc);
     _sessionAppendVarint(tls, (@unsafe.Pointer)pBuf, (@unsafe.Pointer.To<TSessionTable>((@unsafe.Pointer)pTab)).Value.FnCol, pRc);
     _sessionAppendBlob(tls, pBuf, (@unsafe.Pointer.To<TSessionTable>((@unsafe.Pointer)pTab)).Value.FabPK, (@unsafe.Pointer.To<TSessionTable>((@unsafe.Pointer)pTab)).Value.FnCol, pRc);
-    _sessionAppendBlob(tls, pBuf, (@unsafe.Pointer.To<TSessionTable>((@unsafe.Pointer)pTab)).Value.FzName, libc.Int32FromUint64(libc.Xstrlen(tls, (@unsafe.Pointer.To<TSessionTable>((@unsafe.Pointer)pTab)).Value.FzName)) + (int32)1, pRc);
+    var evalᴛ1 = libc.Xstrlen(tls, (@unsafe.Pointer.To<TSessionTable>((@unsafe.Pointer)pTab)).Value.FzName);
+    var evalᴛ2 = libc.Int32FromUint64(evalᴛ1);
+    _sessionAppendBlob(tls, pBuf, (@unsafe.Pointer.To<TSessionTable>((@unsafe.Pointer)pTab)).Value.FzName, evalᴛ2 + (int32)1, pRc);
 }
 
 internal static int32 /*r*/ _sessionBufferGrow(ж<libc.TLS> tls, @unsafe.Pointer p, Ti64 nByte, @unsafe.Pointer pRc) {
     uintptr aNew = default;
-    Ti64 nNew = default;
-    Ti64 nReq = default;
+    Ti64 nNew = default, nReq = default;
     int32 v1 = default;
     _ = aNew;
     _ = nNew;
@@ -10113,7 +9896,8 @@ internal static int32 /*r*/ _sessionBufferGrow(ж<libc.TLS> tls, @unsafe.Pointer
                 return (int32)1;
             }
         }
-        aNew = Xsqlite3_realloc64(tls, ~@unsafe.Pointer.To<uintptr>(p), libc.Uint64FromInt64(nNew));
+        var evalᴛ1 = libc.Uint64FromInt64(nNew);
+        aNew = Xsqlite3_realloc64(tls, ~@unsafe.Pointer.To<uintptr>(p), evalᴛ1);
         if ((uintptr)0 == aNew) {
             (@unsafe.Pointer.To<int32>(pRc)).Value = (int32)SQLITE_NOMEM;
         } else {
@@ -10125,11 +9909,8 @@ internal static int32 /*r*/ _sessionBufferGrow(ж<libc.TLS> tls, @unsafe.Pointer
 }
 
 internal static int32 /*r*/ _sessionChangeEqual(ж<libc.TLS> tls, uintptr pTab, int32 bLeftPkOnly, uintptr aLeft, int32 bRightPkOnly, uintptr aRight) {
-    uintptr a1 = default;
-    uintptr a2 = default;
-    int32 iCol = default;
-    int32 n1 = default;
-    int32 n2 = default;
+    uintptr a1 = default, a2 = default;
+    int32 iCol = default, n1 = default, n2 = default;
     _ = a1;
     _ = a2;
     _ = iCol;
@@ -10167,8 +9948,7 @@ _1:;
 
 internal static int32 /*r*/ _sessionChangesetCheckCompat(ж<libc.TLS> tls, uintptr pTab, int32 nCol, uintptr abPK) {
     Tu8 bPK = default;
-    int32 ii = default;
-    int32 v2 = default;
+    int32 ii = default, v2 = default;
     _ = bPK;
     _ = ii;
     _ = v2;
@@ -10197,15 +9977,11 @@ _1:;
 }
 
 internal static int32 /*r*/ _sessionChangesetExtendRecord(ж<libc.TLS> tls, uintptr pGrp, uintptr pTab, int32 nCol, int32 op, uintptr aRec, int32 nRec, uintptr pOut) {
-    int32 eType = default;
-    int32 iOff = default;
-    int32 ii = default;
-    int32 n = default;
+    int32 eType = default, iOff = default, ii = default, n = default;
     ref var rc = ref heap(new int32(), out var Ꮡrc);
     Tsqlite3_int64 iVal = default;
     float64 rVal = default;
-    uintptr z = default;
-    uintptr z1 = default;
+    uintptr z = default, z1 = default;
     _ = eType;
     _ = iOff;
     _ = iVal;
@@ -10390,27 +10166,23 @@ internal static int32 /*r*/ _sessionConflictHandler(ж<libc.TLS> tls, int32 eTyp
 }
 
 internal static uintptr /*r*/ _sessionMalloc64(ж<libc.TLS> tls, uintptr pSession, Ti64 nByte) {
-    uintptr pRet = default;
-    uintptr v1 = default;
+    uintptr pRet = default, v1 = default;
     _ = pRet;
     _ = v1;
     pRet = Xsqlite3_malloc64(tls, libc.Uint64FromInt64(nByte));
     if (pSession != 0) {
         v1 = pSession + 56;
-        (@unsafe.Pointer.To<Ti64>((@unsafe.Pointer)v1)).Value = (Ti64)((uint64)(~@unsafe.Pointer.To<Ti64>((@unsafe.Pointer)v1)) + Xsqlite3_msize(tls, pRet));
+        var evalᴛ1 = Xsqlite3_msize(tls, pRet);
+        (@unsafe.Pointer.To<Ti64>((@unsafe.Pointer)v1)).Value = (Ti64)((uint64)(~@unsafe.Pointer.To<Ti64>((@unsafe.Pointer)v1)) + evalᴛ1);
     }
     return pRet;
 }
 
 internal static int32 /*r*/ _sessionOneChangeToHash(ж<libc.TLS> tls, uintptr pGrp, uintptr pTab, int32 op, int32 bIndirect, int32 nCol, uintptr aRec, int32 nRec, int32 bRebase) {
-    int32 bPkOnly1 = default;
-    int32 bPkOnly2 = default;
-    int32 iHash = default;
-    int32 rc = default;
+    int32 bPkOnly1 = default, bPkOnly2 = default, iHash = default, rc = default;
     uintptr pBuf = default;
     ref var pChange = ref heap(new uintptr(), out var ᏑpChange);
-    uintptr pExist = default;
-    uintptr pp = default;
+    uintptr pExist = default, pp = default;
     _ = bPkOnly1;
     _ = bPkOnly2;
     _ = iHash;
@@ -10461,7 +10233,8 @@ _1:;
         rc = _sessionChangeMerge(tls, pTab, bRebase, (@unsafe.Pointer.To<Tsqlite3_changegroup>((@unsafe.Pointer)pGrp)).Value.FbPatch, pExist, op, bIndirect, aRec, nRec, @unsafe.Pointer.FromBox(ᏑpChange));
     }
     if (rc == SQLITE_OK && pChange != 0) {
-        (@unsafe.Pointer.To<TSessionChange>((@unsafe.Pointer)pChange)).Value.FpNext = ~@unsafe.Pointer.To<uintptr>(__ccgo_ptr((@unsafe.Pointer.To<TSessionTable>((@unsafe.Pointer)pTab)).Value.FapChange + (uintptr)iHash * 8));
+        var evalᴛ1 = __ccgo_ptr((@unsafe.Pointer.To<TSessionTable>((@unsafe.Pointer)pTab)).Value.FapChange + (uintptr)iHash * 8);
+        (@unsafe.Pointer.To<TSessionChange>((@unsafe.Pointer)pChange)).Value.FpNext = ~@unsafe.Pointer.To<uintptr>(evalᴛ1);
         (@unsafe.Pointer.To<uintptr>(__ccgo_ptr((@unsafe.Pointer.To<TSessionTable>((@unsafe.Pointer)pTab)).Value.FapChange + (uintptr)iHash * 8))).Value = pChange;
         (@unsafe.Pointer.To<TSessionTable>((@unsafe.Pointer)pTab)).Value.FnEntry = (@unsafe.Pointer.To<TSessionTable>((@unsafe.Pointer)pTab)).Value.FnEntry + 1;
     }
@@ -10469,8 +10242,7 @@ _1:;
 }
 
 internal static int32 /*r*/ _sessionRebaseAdd(ж<libc.TLS> tls, uintptr p, int32 eType, uintptr pIter) {
-    int32 eOp = default;
-    int32 i = default;
+    int32 eOp = default, i = default;
     ref var rc = ref heap(new int32(), out var Ꮡrc);
     int32 v1 = default;
     ref var pVal = ref heap(new uintptr(), out var ᏑpVal);
@@ -10519,93 +10291,90 @@ _2:;
     return rc;
 }
 
-internal static int32 /*r*/ _sessionReinitTable(ж<libc.TLS> tls, uintptr pSession, uintptr pTab) {
-    int32 r = default;
-    GoFrame ᒐ = default;
-    try {
-        var bp = tls.Alloc(16);
-        defer(tls.Free, (nint)16, ref ᒐ);
-        uintptr a = default;
-        ref var abPK = ref heap(new uintptr(), out var ᏑabPK);
-        ref var aiIdx = ref heap(new uintptr(), out var ᏑaiIdx);
-        ref var azCol = ref heap(new uintptr(), out var ᏑazCol);
-        ref var azDflt = ref heap(new uintptr(), out var ᏑazDflt);
-        uintptr v1 = default;
-        int32 ii = default;
-        ref var nCol = ref heap(new int32(), out var ᏑnCol);
-        int32 nOldCol = default;
-        ref var nTotalCol = ref heap(new int32(), out var ᏑnTotalCol);
-        int32 _ᴛ1 = default;
-        _ = a;
-        _ = abPK;
-        _ = aiIdx;
-        _ = azCol;
-        _ = azDflt;
-        _ = ii;
-        _ = nCol;
-        _ = nOldCol;
-        _ = nTotalCol;
-        _ = v1;
-        nCol = 0;
-        nTotalCol = 0;
-        azCol = (uintptr)0;
-        azDflt = (uintptr)0;
-        aiIdx = (uintptr)0;
-        abPK = (uintptr)0;
-        (@unsafe.Pointer.To<int32>(__ccgo_ptr(bp))).Value = 0;
-        if ((@unsafe.Pointer.To<Tsqlite3_session>((@unsafe.Pointer)pSession)).Value.FbImplicitPK != 0) {
-            v1 = bp;
+internal static int32 /*r*/ _sessionReinitTable(ж<libc.TLS> tls, uintptr pSession, uintptr pTab) { int32 r = default; GoFrame ᒐ = default; try {
+    var bp = tls.Alloc(16);
+    defer(tls.Free, (nint)16, ref ᒐ);
+    uintptr a = default;
+    ref var abPK = ref heap(new uintptr(), out var ᏑabPK);
+    ref var aiIdx = ref heap(new uintptr(), out var ᏑaiIdx);
+    ref var azCol = ref heap(new uintptr(), out var ᏑazCol);
+    ref var azDflt = ref heap(new uintptr(), out var ᏑazDflt);
+    uintptr v1 = default;
+    int32 ii = default;
+    ref var nCol = ref heap(new int32(), out var ᏑnCol);
+    int32 nOldCol = default;
+    ref var nTotalCol = ref heap(new int32(), out var ᏑnTotalCol);
+    int32 _ᴛ1 = default;
+    _ = a;
+    _ = abPK;
+    _ = aiIdx;
+    _ = azCol;
+    _ = azDflt;
+    _ = ii;
+    _ = nCol;
+    _ = nOldCol;
+    _ = nTotalCol;
+    _ = v1;
+    nCol = 0;
+    nTotalCol = 0;
+    azCol = (uintptr)0;
+    azDflt = (uintptr)0;
+    aiIdx = (uintptr)0;
+    abPK = (uintptr)0;
+    (@unsafe.Pointer.To<int32>(__ccgo_ptr(bp))).Value = 0;
+    if ((@unsafe.Pointer.To<Tsqlite3_session>((@unsafe.Pointer)pSession)).Value.FbImplicitPK != 0) {
+        v1 = bp;
+    } else {
+        v1 = (uintptr)0;
+    }
+    (@unsafe.Pointer.To<Tsqlite3_session>((@unsafe.Pointer)pSession)).Value.Frc = _sessionTableInfo(tls, pSession, (@unsafe.Pointer.To<Tsqlite3_session>((@unsafe.Pointer)pSession)).Value.Fdb, (@unsafe.Pointer.To<Tsqlite3_session>((@unsafe.Pointer)pSession)).Value.FzDb, (@unsafe.Pointer.To<TSessionTable>((@unsafe.Pointer)pTab)).Value.FzName, @unsafe.Pointer.FromPinnedBox(ᏑnCol), @unsafe.Pointer.FromPinnedBox(ᏑnTotalCol), nil, @unsafe.Pointer.FromBox(ᏑazCol), @unsafe.Pointer.FromBox(ᏑazDflt), @unsafe.Pointer.FromBox(ᏑaiIdx), @unsafe.Pointer.FromBox(ᏑabPK), (@unsafe.Pointer)v1);
+    if ((@unsafe.Pointer.To<Tsqlite3_session>((@unsafe.Pointer)pSession)).Value.Frc == SQLITE_OK) {
+        if ((@unsafe.Pointer.To<TSessionTable>((@unsafe.Pointer)pTab)).Value.FnCol > nCol || (@unsafe.Pointer.To<TSessionTable>((@unsafe.Pointer)pTab)).Value.FbRowid != ~@unsafe.Pointer.To<int32>(__ccgo_ptr(bp))) {
+            (@unsafe.Pointer.To<Tsqlite3_session>((@unsafe.Pointer)pSession)).Value.Frc = (int32)SQLITE_SCHEMA;
         } else {
-            v1 = (uintptr)0;
-        }
-        (@unsafe.Pointer.To<Tsqlite3_session>((@unsafe.Pointer)pSession)).Value.Frc = _sessionTableInfo(tls, pSession, (@unsafe.Pointer.To<Tsqlite3_session>((@unsafe.Pointer)pSession)).Value.Fdb, (@unsafe.Pointer.To<Tsqlite3_session>((@unsafe.Pointer)pSession)).Value.FzDb, (@unsafe.Pointer.To<TSessionTable>((@unsafe.Pointer)pTab)).Value.FzName, @unsafe.Pointer.FromPinnedBox(ᏑnCol), @unsafe.Pointer.FromPinnedBox(ᏑnTotalCol), nil, @unsafe.Pointer.FromBox(ᏑazCol), @unsafe.Pointer.FromBox(ᏑazDflt), @unsafe.Pointer.FromBox(ᏑaiIdx), @unsafe.Pointer.FromBox(ᏑabPK), (@unsafe.Pointer)v1);
-        if ((@unsafe.Pointer.To<Tsqlite3_session>((@unsafe.Pointer)pSession)).Value.Frc == SQLITE_OK) {
-            if ((@unsafe.Pointer.To<TSessionTable>((@unsafe.Pointer)pTab)).Value.FnCol > nCol || (@unsafe.Pointer.To<TSessionTable>((@unsafe.Pointer)pTab)).Value.FbRowid != ~@unsafe.Pointer.To<int32>(__ccgo_ptr(bp))) {
-                (@unsafe.Pointer.To<Tsqlite3_session>((@unsafe.Pointer)pSession)).Value.Frc = (int32)SQLITE_SCHEMA;
-            } else {
-                nOldCol = (@unsafe.Pointer.To<TSessionTable>((@unsafe.Pointer)pTab)).Value.FnCol;
-                ii = 0;
-                for (;;) {
-                    if (!(ii < nCol)) {
-                        break;
+            nOldCol = (@unsafe.Pointer.To<TSessionTable>((@unsafe.Pointer)pTab)).Value.FnCol;
+            ii = 0;
+            for (;;) {
+                if (!(ii < nCol)) {
+                    break;
+                }
+                if (ii < (@unsafe.Pointer.To<TSessionTable>((@unsafe.Pointer)pTab)).Value.FnCol) {
+                    if (libc.Int32FromUint8(~@unsafe.Pointer.To<Tu8>(__ccgo_ptr((@unsafe.Pointer.To<TSessionTable>((@unsafe.Pointer)pTab)).Value.FabPK + (uintptr)ii))) != libc.Int32FromUint8(~@unsafe.Pointer.To<Tu8>(__ccgo_ptr(abPK + (uintptr)ii)))) {
+                        (@unsafe.Pointer.To<Tsqlite3_session>((@unsafe.Pointer)pSession)).Value.Frc = (int32)SQLITE_SCHEMA;
                     }
-                    if (ii < (@unsafe.Pointer.To<TSessionTable>((@unsafe.Pointer)pTab)).Value.FnCol) {
-                        if (libc.Int32FromUint8(~@unsafe.Pointer.To<Tu8>(__ccgo_ptr((@unsafe.Pointer.To<TSessionTable>((@unsafe.Pointer)pTab)).Value.FabPK + (uintptr)ii))) != libc.Int32FromUint8(~@unsafe.Pointer.To<Tu8>(__ccgo_ptr(abPK + (uintptr)ii)))) {
-                            (@unsafe.Pointer.To<Tsqlite3_session>((@unsafe.Pointer)pSession)).Value.Frc = (int32)SQLITE_SCHEMA;
-                        }
-                    } else {
-                        if (~@unsafe.Pointer.To<Tu8>(__ccgo_ptr(abPK + (uintptr)ii)) != 0) {
-                            (@unsafe.Pointer.To<Tsqlite3_session>((@unsafe.Pointer)pSession)).Value.Frc = (int32)SQLITE_SCHEMA;
-                        }
+                } else {
+                    if (~@unsafe.Pointer.To<Tu8>(__ccgo_ptr(abPK + (uintptr)ii)) != 0) {
+                        (@unsafe.Pointer.To<Tsqlite3_session>((@unsafe.Pointer)pSession)).Value.Frc = (int32)SQLITE_SCHEMA;
                     }
-                    goto _2;
+                }
+                goto _2;
 _2:;
-                    ii = ii + 1;
-                }
-                if ((@unsafe.Pointer.To<Tsqlite3_session>((@unsafe.Pointer)pSession)).Value.Frc == SQLITE_OK) {
-                    a = (@unsafe.Pointer.To<TSessionTable>((@unsafe.Pointer)pTab)).Value.FazCol;
-                    (@unsafe.Pointer.To<TSessionTable>((@unsafe.Pointer)pTab)).Value.FazCol = azCol;
-                    (@unsafe.Pointer.To<TSessionTable>((@unsafe.Pointer)pTab)).Value.FnCol = nCol;
-                    (@unsafe.Pointer.To<TSessionTable>((@unsafe.Pointer)pTab)).Value.FnTotalCol = nTotalCol;
-                    (@unsafe.Pointer.To<TSessionTable>((@unsafe.Pointer)pTab)).Value.FazDflt = azDflt;
-                    (@unsafe.Pointer.To<TSessionTable>((@unsafe.Pointer)pTab)).Value.FabPK = abPK;
-                    (@unsafe.Pointer.To<TSessionTable>((@unsafe.Pointer)pTab)).Value.FaiIdx = aiIdx;
-                    azCol = a;
-                }
-                if ((@unsafe.Pointer.To<Tsqlite3_session>((@unsafe.Pointer)pSession)).Value.FbEnableSize != 0) {
-                    (@unsafe.Pointer.To<Ti64>(__ccgo_ptr(pSession + 64))).Value += (int64)(nCol - nOldCol);
-                    (@unsafe.Pointer.To<Ti64>(__ccgo_ptr(pSession + 64))).Value += (int64)_sessionVarintLen(ref (tls).DerefOrNull(), nCol);
-                    (@unsafe.Pointer.To<Ti64>(__ccgo_ptr(pSession + 64))).Value -= (int64)_sessionVarintLen(ref (tls).DerefOrNull(), nOldCol);
-                }
+                ii = ii + 1;
+            }
+            if ((@unsafe.Pointer.To<Tsqlite3_session>((@unsafe.Pointer)pSession)).Value.Frc == SQLITE_OK) {
+                a = (@unsafe.Pointer.To<TSessionTable>((@unsafe.Pointer)pTab)).Value.FazCol;
+                (@unsafe.Pointer.To<TSessionTable>((@unsafe.Pointer)pTab)).Value.FazCol = azCol;
+                (@unsafe.Pointer.To<TSessionTable>((@unsafe.Pointer)pTab)).Value.FnCol = nCol;
+                (@unsafe.Pointer.To<TSessionTable>((@unsafe.Pointer)pTab)).Value.FnTotalCol = nTotalCol;
+                (@unsafe.Pointer.To<TSessionTable>((@unsafe.Pointer)pTab)).Value.FazDflt = azDflt;
+                (@unsafe.Pointer.To<TSessionTable>((@unsafe.Pointer)pTab)).Value.FabPK = abPK;
+                (@unsafe.Pointer.To<TSessionTable>((@unsafe.Pointer)pTab)).Value.FaiIdx = aiIdx;
+                azCol = a;
+            }
+            if ((@unsafe.Pointer.To<Tsqlite3_session>((@unsafe.Pointer)pSession)).Value.FbEnableSize != 0) {
+                (@unsafe.Pointer.To<Ti64>(__ccgo_ptr(pSession + 64))).Value += (int64)(nCol - nOldCol);
+                var evalᴛ1 = __ccgo_ptr(pSession + 64);
+                var evalᴛ2 = _sessionVarintLen(ref (tls).DerefOrNull(), nCol);
+                (@unsafe.Pointer.To<Ti64>(evalᴛ1)).Value += (int64)evalᴛ2;
+                var evalᴛ3 = __ccgo_ptr(pSession + 64);
+                var evalᴛ4 = _sessionVarintLen(ref (tls).DerefOrNull(), nOldCol);
+                (@unsafe.Pointer.To<Ti64>(evalᴛ3)).Value -= (int64)evalᴛ4;
             }
         }
-        Xsqlite3_free(tls, azCol);
-        r = (@unsafe.Pointer.To<Tsqlite3_session>((@unsafe.Pointer)pSession)).Value.Frc;
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-    return r;
-}
+    Xsqlite3_free(tls, azCol);
+    r = (@unsafe.Pointer.To<Tsqlite3_session>((@unsafe.Pointer)pSession)).Value.Frc;
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } return r; }
 
 internal static int32 /*r*/ _sessionUpdateChanges(ж<libc.TLS> tls, uintptr pSession, uintptr pTab) {
     int32 ii = default;
@@ -10650,8 +10419,7 @@ _1:;
 }
 
 internal static void _setResultStrOrError(ж<libc.TLS> tls, uintptr pCtx, uintptr z, int32 n, Tu8 enc, uintptr __ccgo_fp_xDel) {
-    uintptr pOut = default;
-    uintptr v1 = default;
+    uintptr pOut = default, v1 = default;
     int32 rc = default;
     _ = pOut;
     _ = rc;
@@ -10663,7 +10431,8 @@ internal static void _setResultStrOrError(ж<libc.TLS> tls, uintptr pCtx, uintpt
         if (libc.Int32FromUint8(enc) == (int32)SQLITE_UTF8_ZT) {
             rc = _sqlite3VdbeMemSetText(tls, pOut, z, (int64)n, __ccgo_fp_xDel);
             v1 = pOut + 20;
-            (@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v1)).Value = (Tu16)((int32)(~@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v1)) | libc.Int32FromInt32(MEM_Term));
+            var evalᴛ1 = libc.Int32FromInt32(MEM_Term);
+            (@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v1)).Value = (Tu16)((int32)(~@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v1)) | evalᴛ1);
         } else {
             rc = _sqlite3VdbeMemSetStr(tls, pOut, z, (int64)n, enc, __ccgo_fp_xDel);
         }
@@ -10683,9 +10452,7 @@ internal static void _setResultStrOrError(ж<libc.TLS> tls, uintptr pCtx, uintpt
 }
 
 internal static int32 /*r*/ _setSharedCacheTableLock(ж<libc.TLS> tls, uintptr p, TPgno iTable, Tu8 eLock) {
-    uintptr pBt = default;
-    uintptr pIter = default;
-    uintptr pLock = default;
+    uintptr pBt = default, pIter = default, pLock = default;
     _ = pBt;
     _ = pIter;
     _ = pLock;
@@ -10721,12 +10488,8 @@ _1:;
 }
 
 internal static int32 /*r*/ _setupLookaside(ж<libc.TLS> tls, uintptr db, uintptr pBuf, int32 sz, int32 cnt) {
-    int32 i = default;
-    int32 nBig = default;
-    int32 nSm = default;
-    int32 v1 = default;
-    uintptr p = default;
-    uintptr pStart = default;
+    int32 i = default, nBig = default, nSm = default, v1 = default;
+    uintptr p = default, pStart = default;
     Tsqlite3_int64 szAlloc = default;
     _ = i;
     _ = nBig;
@@ -10847,11 +10610,7 @@ _3:;
 }
 
 internal static void _sqlite3AddCollateType(ж<libc.TLS> tls, uintptr pParse, uintptr pToken) {
-    uintptr db = default;
-    uintptr p = default;
-    uintptr pIdx = default;
-    uintptr zColl = default;
-    uintptr v1 = default;
+    uintptr db = default, p = default, pIdx = default, zColl = default, v1 = default;
     int32 i = default;
     _ = db;
     _ = i;
@@ -10890,8 +10649,7 @@ _2:;
 
 internal static uintptr /*r*/ _sqlite3AllocateIndexObject(ж<libc.TLS> tls, uintptr db, int32 nCol, int32 nExtra, @unsafe.Pointer ppExtra) {
     Ti64 nByte = default;
-    uintptr p = default;
-    uintptr pExtra = default;
+    uintptr p = default, pExtra = default;
     _ = nByte;
     _ = p;
     _ = pExtra;
@@ -10918,17 +10676,10 @@ internal static void _sqlite3AlterFunctions(ж<libc.TLS> tls) {
 }
 
 internal static void _sqlite3Analyze(ж<libc.TLS> tls, uintptr pParse, uintptr pName1, uintptr pName2) {
-    uintptr db = default;
-    uintptr pIdx = default;
-    uintptr pTab = default;
+    uintptr db = default, pIdx = default, pTab = default;
     ref var pTableName = ref heap(new uintptr(), out var ᏑpTableName);
-    uintptr v = default;
-    uintptr z = default;
-    uintptr zDb = default;
-    uintptr v4 = default;
-    int32 i = default;
-    int32 iDb = default;
-    int32 v2 = default;
+    uintptr v = default, z = default, zDb = default, v4 = default;
+    int32 i = default, iDb = default, v2 = default;
     bool v3 = default;
     _ = db;
     _ = i;
@@ -11004,11 +10755,7 @@ _1:;
 }
 
 internal static void _sqlite3AutoincrementBegin(ж<libc.TLS> tls, uintptr pParse) {
-    uintptr aOp = default;
-    uintptr db = default;
-    uintptr p = default;
-    uintptr pDb = default;
-    uintptr v = default;
+    uintptr aOp = default, db = default, p = default, pDb = default, v = default;
     int32 memId = default;
     _ = aOp;
     _ = db;
@@ -11053,9 +10800,7 @@ _1:;
 }
 
 internal static int32 /*r*/ _sqlite3BinaryCompare(ж<libc.TLS> tls, uintptr NotUsed, int32 nKey1, uintptr pKey1, int32 nKey2, uintptr pKey2) {
-    int32 n = default;
-    int32 rc = default;
-    int32 v1 = default;
+    int32 n = default, rc = default, v1 = default;
     _ = n;
     _ = rc;
     _ = v1;
@@ -11076,9 +10821,7 @@ internal static int32 /*r*/ _sqlite3BinaryCompare(ж<libc.TLS> tls, uintptr NotU
 internal static int32 /*r*/ _sqlite3BitvecTestNotNull(ref libc.TLS tls, uintptr p, Tu32 i) {
     int32 r = default;
 
-    Tu32 bin = default;
-    Tu32 h = default;
-    Tu32 v1 = default;
+    Tu32 bin = default, h = default, v1 = default;
     _ = bin;
     _ = h;
     _ = v1;
@@ -11094,7 +10837,14 @@ internal static int32 /*r*/ _sqlite3BitvecTestNotNull(ref libc.TLS tls, uintptr 
             return 0;
         }
     }
-    if ((uint64)(@unsafe.Pointer.To<TBitvec>((@unsafe.Pointer)p)).Value.FiSize <= (libc.Uint64FromInt32(BITVEC_SZ) - libc.Uint64FromInt32(3) * libc.Uint64FromInt64(4)) / libc.Uint64FromInt64(8) * libc.Uint64FromInt64(8) / libc.Uint64FromInt64(1) * libc.Uint64FromInt32(BITVEC_SZELEM)) {
+    var evalᴛ1 = libc.Uint64FromInt32(BITVEC_SZ);
+    var evalᴛ2 = libc.Uint64FromInt32(3);
+    var evalᴛ3 = libc.Uint64FromInt64(4);
+    var evalᴛ4 = libc.Uint64FromInt64(8);
+    var evalᴛ5 = libc.Uint64FromInt64(8);
+    var evalᴛ6 = libc.Uint64FromInt64(1);
+    var evalᴛ7 = libc.Uint64FromInt32(BITVEC_SZELEM);
+    if ((uint64)(@unsafe.Pointer.To<TBitvec>((@unsafe.Pointer)p)).Value.FiSize <= (evalᴛ1 - evalᴛ2 * evalᴛ3) / evalᴛ4 * evalᴛ5 / evalᴛ6 * evalᴛ7) {
         return libc.BoolInt32((libc.Int32FromUint8(~@unsafe.Pointer.To<Tu8>(__ccgo_ptr(p + 16 + (uintptr)(i / (uint32)BITVEC_SZELEM)))) & (((int32)1).Lsh((uint64)((Tu32)(i & libc.Uint32FromInt32(libc.Int32FromInt32(BITVEC_SZELEM) - libc.Int32FromInt32(1))))))) != 0);
     } else {
         v1 = i;
@@ -11112,10 +10862,7 @@ internal static int32 /*r*/ _sqlite3BitvecTestNotNull(ref libc.TLS tls, uintptr 
 }
 
 internal static int32 /*r*/ _sqlite3BlobCompare(ж<libc.TLS> tls, uintptr pB1, uintptr pB2) {
-    int32 c = default;
-    int32 n1 = default;
-    int32 n2 = default;
-    int32 v1 = default;
+    int32 c = default, n1 = default, n2 = default, v1 = default;
     _ = c;
     _ = n1;
     _ = n2;
@@ -11144,7 +10891,8 @@ internal static int32 /*r*/ _sqlite3BlobCompare(ж<libc.TLS> tls, uintptr pB1, u
     } else {
         v1 = n1;
     }
-    c = libc.Xmemcmp(tls, (@unsafe.Pointer.To<TMem>((@unsafe.Pointer)pB1)).Value.Fz, (@unsafe.Pointer.To<TMem>((@unsafe.Pointer)pB2)).Value.Fz, libc.Uint64FromInt32(v1));
+    var evalᴛ1 = libc.Uint64FromInt32(v1);
+    c = libc.Xmemcmp(tls, (@unsafe.Pointer.To<TMem>((@unsafe.Pointer)pB1)).Value.Fz, (@unsafe.Pointer.To<TMem>((@unsafe.Pointer)pB2)).Value.Fz, evalᴛ1);
     if (c != 0) {
         return c;
     }
@@ -11158,8 +10906,7 @@ internal static int32 /*r*/ _sqlite3BtreeCursorSize(ref libc.TLS tls) {
 internal static int32 /*r*/ _sqlite3BtreeNext(ж<libc.TLS> tls, uintptr pCur, int32 flags) {
     int32 r = default;
 
-    uintptr pPage = default;
-    uintptr v1 = default;
+    uintptr pPage = default, v1 = default;
     Tu16 v2 = default;
     _ = pPage;
     _ = v1;
@@ -11167,7 +10914,9 @@ internal static int32 /*r*/ _sqlite3BtreeNext(ж<libc.TLS> tls, uintptr pCur, in
     _ = flags;
     (@unsafe.Pointer.To<TBtCursor>((@unsafe.Pointer)pCur)).Value.Finfo.FnSize = (uint16)0;
     v1 = pCur + 1;
-    (@unsafe.Pointer.To<Tu8>((@unsafe.Pointer)v1)).Value = (Tu8)((int32)(~@unsafe.Pointer.To<Tu8>((@unsafe.Pointer)v1)) & ~(libc.Int32FromInt32(BTCF_ValidNKey) | libc.Int32FromInt32(BTCF_ValidOvfl)));
+    var evalᴛ1 = libc.Int32FromInt32(BTCF_ValidNKey);
+    var evalᴛ2 = libc.Int32FromInt32(BTCF_ValidOvfl);
+    (@unsafe.Pointer.To<Tu8>((@unsafe.Pointer)v1)).Value = (Tu8)((int32)(~@unsafe.Pointer.To<Tu8>((@unsafe.Pointer)v1)) & ~(evalᴛ1 | evalᴛ2));
     if (libc.Int32FromUint8((@unsafe.Pointer.To<TBtCursor>((@unsafe.Pointer)pCur)).Value.FeState) != CURSOR_VALID) {
         return _btreeNext(tls, pCur);
     }
@@ -11228,9 +10977,13 @@ internal static int32 /*r*/ _sqlite3BtreeSecureDelete(ж<libc.TLS> tls, uintptr 
     _sqlite3BtreeEnter(tls, p);
     if (newFlag >= 0) {
         v1 = (@unsafe.Pointer.To<TBtree>((@unsafe.Pointer)p)).Value.FpBt + 40;
-        (@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v1)).Value = (Tu16)((int32)(~@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v1)) & ~libc.Int32FromInt32(BTS_FAST_SECURE));
+        var evalᴛ1 = libc.Int32FromInt32(BTS_FAST_SECURE);
+        (@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v1)).Value = (Tu16)((int32)(~@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v1)) & ~evalᴛ1);
         v1 = (@unsafe.Pointer.To<TBtree>((@unsafe.Pointer)p)).Value.FpBt + 40;
-        (@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v1)).Value = (Tu16)((int32)(~@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v1)) | libc.Int32FromUint16(libc.Uint16FromInt32(libc.Int32FromInt32(BTS_SECURE_DELETE) * newFlag)));
+        var evalᴛ2 = libc.Int32FromInt32(BTS_SECURE_DELETE);
+        var evalᴛ3 = libc.Uint16FromInt32(evalᴛ2 * newFlag);
+        var evalᴛ4 = libc.Int32FromUint16(evalᴛ3);
+        (@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v1)).Value = (Tu16)((int32)(~@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v1)) | evalᴛ4);
     }
     b = (libc.Int32FromUint16((@unsafe.Pointer.To<TBtShared>((@unsafe.Pointer)(@unsafe.Pointer.To<TBtree>((@unsafe.Pointer)p)).Value.FpBt)).Value.FbtsFlags) & (int32)BTS_FAST_SECURE) / (int32)BTS_SECURE_DELETE;
     _sqlite3BtreeLeave(tls, p);
@@ -11238,10 +10991,8 @@ internal static int32 /*r*/ _sqlite3BtreeSecureDelete(ж<libc.TLS> tls, uintptr 
 }
 
 internal static int32 /*r*/ _sqlite3BtreeSetPageSize(ж<libc.TLS> tls, uintptr p, int32 pageSize, int32 nReserve, int32 iFix) {
-    uintptr pBt = default;
-    uintptr v1 = default;
-    int32 rc = default;
-    int32 x = default;
+    uintptr pBt = default, v1 = default;
+    int32 rc = default, x = default;
     _ = pBt;
     _ = rc;
     _ = x;
@@ -11270,19 +11021,19 @@ internal static int32 /*r*/ _sqlite3BtreeSetPageSize(ж<libc.TLS> tls, uintptr p
         _freeTempSpace(tls, pBt);
     }
     rc = _sqlite3PagerSetPagesize(tls, (@unsafe.Pointer.To<TBtShared>((@unsafe.Pointer)pBt)).Value.FpPager, (@unsafe.Pointer)(pBt + 52), nReserve);
-    (@unsafe.Pointer.To<TBtShared>((@unsafe.Pointer)pBt)).Value.FusableSize = (@unsafe.Pointer.To<TBtShared>((@unsafe.Pointer)pBt)).Value.FpageSize - (uint32)libc.Uint16FromInt32(nReserve);
+    var evalᴛ1 = libc.Uint16FromInt32(nReserve);
+    (@unsafe.Pointer.To<TBtShared>((@unsafe.Pointer)pBt)).Value.FusableSize = (@unsafe.Pointer.To<TBtShared>((@unsafe.Pointer)pBt)).Value.FpageSize - (uint32)evalᴛ1;
     if (iFix != 0) {
         v1 = pBt + 40;
-        (@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v1)).Value = (Tu16)((int32)(~@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v1)) | libc.Int32FromInt32(BTS_PAGESIZE_FIXED));
+        var evalᴛ2 = libc.Int32FromInt32(BTS_PAGESIZE_FIXED);
+        (@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v1)).Value = (Tu16)((int32)(~@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v1)) | evalᴛ2);
     }
     _sqlite3BtreeLeave(tls, p);
     return rc;
 }
 
 internal static int32 /*r*/ _sqlite3BtreeSetVersion(ж<libc.TLS> tls, uintptr pBtree, int32 iVersion) {
-    uintptr aData = default;
-    uintptr pBt = default;
-    uintptr v1 = default;
+    uintptr aData = default, pBt = default, v1 = default;
     int32 rc = default;
     _ = aData;
     _ = pBt;
@@ -11290,10 +11041,12 @@ internal static int32 /*r*/ _sqlite3BtreeSetVersion(ж<libc.TLS> tls, uintptr pB
     _ = v1;
     pBt = (@unsafe.Pointer.To<TBtree>((@unsafe.Pointer)pBtree)).Value.FpBt;
     v1 = pBt + 40;
-    (@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v1)).Value = (Tu16)((int32)(~@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v1)) & ~libc.Int32FromInt32(BTS_NO_WAL));
+    var evalᴛ1 = libc.Int32FromInt32(BTS_NO_WAL);
+    (@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v1)).Value = (Tu16)((int32)(~@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v1)) & ~evalᴛ1);
     if (iVersion == (int32)1) {
         v1 = pBt + 40;
-        (@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v1)).Value = (Tu16)((int32)(~@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v1)) | libc.Int32FromInt32(BTS_NO_WAL));
+        var evalᴛ2 = libc.Int32FromInt32(BTS_NO_WAL);
+        (@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v1)).Value = (Tu16)((int32)(~@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v1)) | evalᴛ2);
     }
     rc = _sqlite3BtreeBeginTrans(tls, pBtree, 0, nil);
     if (rc == SQLITE_OK) {
@@ -11310,13 +11063,13 @@ internal static int32 /*r*/ _sqlite3BtreeSetVersion(ж<libc.TLS> tls, uintptr pB
         }
     }
     v1 = pBt + 40;
-    (@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v1)).Value = (Tu16)((int32)(~@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v1)) & ~libc.Int32FromInt32(BTS_NO_WAL));
+    var evalᴛ3 = libc.Int32FromInt32(BTS_NO_WAL);
+    (@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v1)).Value = (Tu16)((int32)(~@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v1)) & ~evalᴛ3);
     return rc;
 }
 
 internal static void _sqlite3ChangeCookie(ж<libc.TLS> tls, uintptr pParse, int32 iDb) {
-    uintptr db = default;
-    uintptr v = default;
+    uintptr db = default, v = default;
     _ = db;
     _ = v;
     db = (@unsafe.Pointer.To<TParse>((@unsafe.Pointer)pParse)).Value.Fdb;
@@ -11325,11 +11078,8 @@ internal static void _sqlite3ChangeCookie(ж<libc.TLS> tls, uintptr pParse, int3
 }
 
 internal static void _sqlite3CodeRowTriggerDirect(ж<libc.TLS> tls, uintptr pParse, uintptr p, uintptr pTab, int32 reg, int32 orconf, int32 ignoreJump) {
-    int32 bRecursive = default;
-    int32 v1 = default;
-    uintptr pPrg = default;
-    uintptr v = default;
-    uintptr v2 = default;
+    int32 bRecursive = default, v1 = default;
+    uintptr pPrg = default, v = default, v2 = default;
     _ = bRecursive;
     _ = pPrg;
     _ = v;
@@ -11357,17 +11107,18 @@ internal static uintptr /*r*/ _sqlite3ColumnExpr(ref libc.TLS tls, uintptr pTab,
     if ((@unsafe.Pointer.To<TTableᴛ1_Fu_Ftab>((@unsafe.Pointer)(pTab + 64))).Value.FpDfltList == (uintptr)0) {
         return (uintptr)0;
     }
-    if ((@unsafe.Pointer.To<TExprList>((@unsafe.Pointer)(@unsafe.Pointer.To<TTableᴛ1_Fu_Ftab>((@unsafe.Pointer)(pTab + 64))).Value.FpDfltList)).Value.FnExpr < libc.Int32FromUint16((@unsafe.Pointer.To<TColumn>((@unsafe.Pointer)pCol)).Value.FiDflt)) {
+    var evalᴛ1 = libc.Int32FromUint16((@unsafe.Pointer.To<TColumn>((@unsafe.Pointer)pCol)).Value.FiDflt);
+    if ((@unsafe.Pointer.To<TExprList>((@unsafe.Pointer)(@unsafe.Pointer.To<TTableᴛ1_Fu_Ftab>((@unsafe.Pointer)(pTab + 64))).Value.FpDfltList)).Value.FnExpr < evalᴛ1) {
         return (uintptr)0;
     }
-    return (@unsafe.Pointer.To<TExprList_item>((@unsafe.Pointer)((@unsafe.Pointer.To<TTableᴛ1_Fu_Ftab>((@unsafe.Pointer)(pTab + 64))).Value.FpDfltList + 8 + (uintptr)(libc.Int32FromUint16((@unsafe.Pointer.To<TColumn>((@unsafe.Pointer)pCol)).Value.FiDflt) - (int32)1) * 32))).Value.FpExpr;
+    var evalᴛ2 = libc.Int32FromUint16((@unsafe.Pointer.To<TColumn>((@unsafe.Pointer)pCol)).Value.FiDflt);
+    return (@unsafe.Pointer.To<TExprList_item>((@unsafe.Pointer)((@unsafe.Pointer.To<TTableᴛ1_Fu_Ftab>((@unsafe.Pointer)(pTab + 64))).Value.FpDfltList + 8 + (uintptr)(evalᴛ2 - (int32)1) * 32))).Value.FpExpr;
 }
 
 internal static int32 /*r*/ _sqlite3ColumnIndex(ref libc.TLS tls, uintptr pTab, uintptr zCol) {
     uintptr aCol = default;
     Tu8 h = default;
-    int32 i = default;
-    int32 nCol = default;
+    int32 i = default, nCol = default;
     _ = aCol;
     _ = h;
     _ = i;
@@ -11407,13 +11158,17 @@ internal static void _sqlite3ColumnSetExpr(ж<libc.TLS> tls, uintptr pParse, uin
         (@unsafe.Pointer.To<TColumn>((@unsafe.Pointer)pCol)).Value.FiDflt = libc.Uint16FromInt32(v1);
         (@unsafe.Pointer.To<TTableᴛ1_Fu_Ftab>((@unsafe.Pointer)(pTab + 64))).Value.FpDfltList = _sqlite3ExprListAppend(tls, pParse, pList, pExpr);
     } else {
-        _sqlite3ExprDelete(tls, (@unsafe.Pointer)(@unsafe.Pointer.To<TParse>((@unsafe.Pointer)pParse)).Value.Fdb, (@unsafe.Pointer.To<TExprList_item>((@unsafe.Pointer)(pList + 8 + (uintptr)(libc.Int32FromUint16((@unsafe.Pointer.To<TColumn>((@unsafe.Pointer)pCol)).Value.FiDflt) - (int32)1) * 32))).Value.FpExpr);
+        var evalᴛ1 = libc.Int32FromUint16((@unsafe.Pointer.To<TColumn>((@unsafe.Pointer)pCol)).Value.FiDflt);
+        _sqlite3ExprDelete(tls, (@unsafe.Pointer)(@unsafe.Pointer.To<TParse>((@unsafe.Pointer)pParse)).Value.Fdb, (@unsafe.Pointer.To<TExprList_item>((@unsafe.Pointer)(pList + 8 + (uintptr)(evalᴛ1 - (int32)1) * 32))).Value.FpExpr);
         (@unsafe.Pointer.To<TExprList_item>((@unsafe.Pointer)(pList + 8 + (uintptr)(libc.Int32FromUint16((@unsafe.Pointer.To<TColumn>((@unsafe.Pointer)pCol)).Value.FiDflt) - (int32)1) * 32))).Value.FpExpr = pExpr;
     }
 }
 
 internal static void _sqlite3CommitInternalChanges(ref libc.TLS tls, uintptr db) {
-    (@unsafe.Pointer.To<Tu32>(__ccgo_ptr(db + 44))).Value &= libc.Uint32FromInt32(~libc.Int32FromInt32(DBFLAG_SchemaChange));
+    var evalᴛ1 = __ccgo_ptr(db + 44);
+    var evalᴛ2 = libc.Int32FromInt32(DBFLAG_SchemaChange);
+    var evalᴛ3 = libc.Uint32FromInt32(~evalᴛ2);
+    (@unsafe.Pointer.To<Tu32>(evalᴛ1)).Value &= evalᴛ3;
 }
 
 internal static uintptr /*r*/ _sqlite3CompileOptions(ref libc.TLS tls, @unsafe.Pointer pnOpt) {
@@ -11422,30 +11177,8 @@ internal static uintptr /*r*/ _sqlite3CompileOptions(ref libc.TLS tls, @unsafe.P
 }
 
 internal static void _sqlite3ConstructBloomFilter(ж<libc.TLS> tls, uintptr pWInfo, int32 iLevel, uintptr pLevel, TBitmask notReady) {
-    int32 addrCont = default;
-    int32 addrOnce = default;
-    int32 addrTop = default;
-    int32 iCur = default;
-    int32 iSrc = default;
-    int32 jj = default;
-    int32 n = default;
-    int32 r1 = default;
-    int32 r11 = default;
-    int32 v1 = default;
-    uintptr pExpr = default;
-    uintptr pIdx = default;
-    uintptr pItem = default;
-    uintptr pLoop = default;
-    uintptr pParse = default;
-    uintptr pTab = default;
-    uintptr pTabItem = default;
-    uintptr pTabList = default;
-    uintptr pTerm = default;
-    uintptr pWCEnd = default;
-    uintptr saved_pIdxEpr = default;
-    uintptr saved_pIdxPartExpr = default;
-    uintptr v = default;
-    uintptr v2 = default;
+    int32 addrCont = default, addrOnce = default, addrTop = default, iCur = default, iSrc = default, jj = default, n = default, r1 = default, r11 = default, v1 = default;
+    uintptr pExpr = default, pIdx = default, pItem = default, pLoop = default, pParse = default, pTab = default, pTabItem = default, pTabList = default, pTerm = default, pWCEnd = default, saved_pIdxEpr = default, saved_pIdxPartExpr = default, v = default, v2 = default;
     Tu64 sz = default;
     _ = addrCont;
     _ = addrOnce;
@@ -11541,7 +11274,10 @@ _4:;
         _sqlite3VdbeResolveLabel(tls, v, addrCont);
         _sqlite3VdbeAddOp2(tls, v, (int32)OP_Next, (@unsafe.Pointer.To<TWhereLevel>((@unsafe.Pointer)pLevel)).Value.FiTabCur, addrTop + (int32)1);
         _sqlite3VdbeJumpHere(ref (tls).DerefOrNull(), v, addrTop);
-        (@unsafe.Pointer.To<Tu32>(__ccgo_ptr(pLoop + 48))).Value &= libc.Uint32FromInt32(~libc.Int32FromInt32(WHERE_BLOOMFILTER));
+        var evalᴛ1 = __ccgo_ptr(pLoop + 48);
+        var evalᴛ2 = libc.Int32FromInt32(WHERE_BLOOMFILTER);
+        var evalᴛ3 = libc.Uint32FromInt32(~evalᴛ2);
+        (@unsafe.Pointer.To<Tu32>(evalᴛ1)).Value &= evalᴛ3;
         for (;;) {
             iLevel = iLevel + 1;
             v1 = iLevel;
@@ -11560,7 +11296,10 @@ _4:;
             if ((TBitmask)((@unsafe.Pointer.To<TWhereLoop>((@unsafe.Pointer)pLoop)).Value.Fprereq & notReady) != 0) {
                 continue;
             }
-            if ((Tu32)((@unsafe.Pointer.To<TWhereLoop>((@unsafe.Pointer)pLoop)).Value.FwsFlags & libc.Uint32FromInt32(libc.Int32FromInt32(WHERE_BLOOMFILTER) | libc.Int32FromInt32(WHERE_COLUMN_IN))) == (uint32)WHERE_BLOOMFILTER) {
+            var evalᴛ4 = libc.Int32FromInt32(WHERE_BLOOMFILTER);
+            var evalᴛ5 = libc.Int32FromInt32(WHERE_COLUMN_IN);
+            var evalᴛ6 = libc.Uint32FromInt32(evalᴛ4 | evalᴛ5);
+            if ((Tu32)((@unsafe.Pointer.To<TWhereLoop>((@unsafe.Pointer)pLoop)).Value.FwsFlags & evalᴛ6) == (uint32)WHERE_BLOOMFILTER) {
                 break;
             }
         }
@@ -11597,10 +11336,7 @@ _1:;
 }
 
 internal static uintptr /*r*/ _sqlite3CreateColumnExpr(ж<libc.TLS> tls, uintptr db, uintptr pSrc, int32 iSrc, int32 iCol) {
-    uintptr p = default;
-    uintptr pItem = default;
-    uintptr pTab = default;
-    uintptr v1 = default;
+    uintptr p = default, pItem = default, pTab = default, v1 = default;
     uint64 v2 = default;
     int32 v3 = default;
     _ = p;
@@ -11633,14 +11369,16 @@ internal static uintptr /*r*/ _sqlite3CreateColumnExpr(ж<libc.TLS> tls, uintptr
                 } else {
                     v3 = iCol;
                 }
-                (@unsafe.Pointer.To<TBitmask>(__ccgo_ptr(pItem + 40))).Value |= libc.Uint64FromInt32(1).Lsh((int64)(v3));
+                var evalᴛ1 = __ccgo_ptr(pItem + 40);
+                var evalᴛ2 = libc.Uint64FromInt32(1);
+                (@unsafe.Pointer.To<TBitmask>(evalᴛ1)).Value |= evalᴛ2.Lsh((int64)(v3));
             }
         }
     }
     return p;
 }
 
-internal static int32 /*r*/ _sqlite3DbMallocSize(ж<libc.TLS> tls, @unsafe.Pointer db, uintptr p) {
+internal static partial int32 /*r*/ _sqlite3DbMallocSize(ж<libc.TLS> tls, @unsafe.Pointer db, uintptr p) {
     if (db != nil) {
         if ((uint64)p < (uint64)(~@unsafe.Pointer.To<uintptr>(@unsafe.Add(db, 536)))) {
             if ((uint64)p >= (uint64)(~@unsafe.Pointer.To<uintptr>(@unsafe.Add(db, 512)))) {
@@ -11655,9 +11393,7 @@ internal static int32 /*r*/ _sqlite3DbMallocSize(ж<libc.TLS> tls, @unsafe.Point
 }
 
 internal static void _sqlite3DeferForeignKey(ref libc.TLS tls, uintptr pParse, int32 isDeferred) {
-    uintptr pFKey = default;
-    uintptr pTab = default;
-    uintptr v1 = default;
+    uintptr pFKey = default, pTab = default, v1 = default;
     _ = pFKey;
     _ = pTab;
     _ = v1;
@@ -11679,8 +11415,7 @@ internal static void _sqlite3DeferForeignKey(ref libc.TLS tls, uintptr pParse, i
 
 internal static void _sqlite3DeleteColumnNames(ж<libc.TLS> tls, @unsafe.Pointer db, uintptr pTable) {
     int32 i = default;
-    uintptr pCol = default;
-    uintptr v1 = default;
+    uintptr pCol = default, v1 = default;
     _ = i;
     _ = pCol;
     _ = v1;
@@ -11719,7 +11454,11 @@ internal static uintptr /*r*/ _sqlite3ExprAddCollateToken(ж<libc.TLS> tls, uint
         pNew = _sqlite3ExprAlloc(tls, (@unsafe.Pointer.To<TParse>((@unsafe.Pointer)pParse)).Value.Fdb, (int32)TK_COLLATE, pCollName, dequote);
         if (pNew != 0) {
             (@unsafe.Pointer.To<TExpr>((@unsafe.Pointer)pNew)).Value.FpLeft = pExpr;
-            (@unsafe.Pointer.To<Tu32>(__ccgo_ptr(pNew + 4))).Value |= libc.Uint32FromInt32(libc.Int32FromInt32(EP_Collate) | libc.Int32FromInt32(EP_Skip));
+            var evalᴛ1 = __ccgo_ptr(pNew + 4);
+            var evalᴛ2 = libc.Int32FromInt32(EP_Collate);
+            var evalᴛ3 = libc.Int32FromInt32(EP_Skip);
+            var evalᴛ4 = libc.Uint32FromInt32(evalᴛ2 | evalᴛ3);
+            (@unsafe.Pointer.To<Tu32>(evalᴛ1)).Value |= evalᴛ4;
             (@unsafe.Pointer.To<TExpr>((@unsafe.Pointer)pNew)).Value.FnHeight = (@unsafe.Pointer.To<TExpr>((@unsafe.Pointer)pExpr)).Value.FnHeight + (int32)1;
             _sqlite3ExprCheckHeight(tls, pParse, (@unsafe.Pointer.To<TExpr>((@unsafe.Pointer)pNew)).Value.FnHeight);
             pExpr = pNew;
@@ -11740,7 +11479,10 @@ internal static TBitmask /*r*/ _sqlite3ExprColUsed(ref libc.TLS tls, uintptr pEx
     n = (int32)(@unsafe.Pointer.To<TExpr>((@unsafe.Pointer)pExpr)).Value.FiColumn;
     pExTab = ~@unsafe.Pointer.To<uintptr>((@unsafe.Pointer)(pExpr + 64));
     if ((Tu32)((@unsafe.Pointer.To<TTable>((@unsafe.Pointer)pExTab)).Value.FtabFlags & (uint32)TF_HasGenerated) != (uint32)0 && (libc.Int32FromUint16((@unsafe.Pointer.To<TColumn>(__ccgo_ptr((@unsafe.Pointer.To<TTable>((@unsafe.Pointer)pExTab)).Value.FaCol + (uintptr)n * 16))).Value.FcolFlags) & (int32)COLFLAG_GENERATED) != 0) {
-        if ((int32)(@unsafe.Pointer.To<TTable>((@unsafe.Pointer)pExTab)).Value.FnCol >= libc.Int32FromUint64(libc.Uint64FromInt64(8) * libc.Uint64FromInt32(8))) {
+        var evalᴛ1 = libc.Uint64FromInt64(8);
+        var evalᴛ2 = libc.Uint64FromInt32(8);
+        var evalᴛ3 = libc.Int32FromUint64(evalᴛ1 * evalᴛ2);
+        if ((int32)(@unsafe.Pointer.To<TTable>((@unsafe.Pointer)pExTab)).Value.FnCol >= evalᴛ3) {
             v1 = libc.Uint64FromInt32(-libc.Int32FromInt32(1));
         } else {
             v1 = libc.Uint64FromInt32(1).Lsh((int64)((@unsafe.Pointer.To<TTable>((@unsafe.Pointer)pExTab)).Value.FnCol)) - (uint64)1;
@@ -11795,10 +11537,17 @@ internal static int32 /*r*/ _sqlite3ExprCompare(ж<libc.TLS> tls, uintptr pParse
             if (_sqlite3StrICmp(ref (tls).DerefOrNull(), ~@unsafe.Pointer.To<uintptr>((@unsafe.Pointer)(pA + 8)), ~@unsafe.Pointer.To<uintptr>((@unsafe.Pointer)(pB + 8))) != 0) {
                 return (int32)2;
             }
-            if (libc.BoolInt32((Tu32)((@unsafe.Pointer.To<TExpr>((@unsafe.Pointer)pA)).Value.Fflags & libc.Uint32FromInt32(libc.Int32FromInt32(EP_WinFunc))) != (uint32)0) != libc.BoolInt32((Tu32)((@unsafe.Pointer.To<TExpr>((@unsafe.Pointer)pB)).Value.Fflags & libc.Uint32FromInt32(libc.Int32FromInt32(EP_WinFunc))) != (uint32)0)) {
+            var evalᴛ1 = libc.Int32FromInt32(EP_WinFunc);
+            var evalᴛ2 = libc.Uint32FromInt32(evalᴛ1);
+            var evalᴛ3 = libc.BoolInt32((Tu32)((@unsafe.Pointer.To<TExpr>((@unsafe.Pointer)pA)).Value.Fflags & evalᴛ2) != (uint32)0);
+            var evalᴛ4 = libc.Int32FromInt32(EP_WinFunc);
+            var evalᴛ5 = libc.Uint32FromInt32(evalᴛ4);
+            if (evalᴛ3 != libc.BoolInt32((Tu32)((@unsafe.Pointer.To<TExpr>((@unsafe.Pointer)pB)).Value.Fflags & evalᴛ5) != (uint32)0)) {
                 return (int32)2;
             }
-            if ((Tu32)((@unsafe.Pointer.To<TExpr>((@unsafe.Pointer)pA)).Value.Fflags & libc.Uint32FromInt32(libc.Int32FromInt32(EP_WinFunc))) != (uint32)0) {
+            var evalᴛ6 = libc.Int32FromInt32(EP_WinFunc);
+            var evalᴛ7 = libc.Uint32FromInt32(evalᴛ6);
+            if ((Tu32)((@unsafe.Pointer.To<TExpr>((@unsafe.Pointer)pA)).Value.Fflags & evalᴛ7) != (uint32)0) {
                 if (_sqlite3WindowCompare(tls, pParse, ~@unsafe.Pointer.To<uintptr>((@unsafe.Pointer)(pA + 64)), ~@unsafe.Pointer.To<uintptr>((@unsafe.Pointer)(pB + 64)), (int32)1) != 0) {
                     return (int32)2;
                 }
@@ -11819,7 +11568,13 @@ internal static int32 /*r*/ _sqlite3ExprCompare(ж<libc.TLS> tls, uintptr pParse
             }
         }
     }
-    if ((Tu32)((@unsafe.Pointer.To<TExpr>((@unsafe.Pointer)pA)).Value.Fflags & libc.Uint32FromInt32(libc.Int32FromInt32(EP_Distinct) | libc.Int32FromInt32(EP_Commuted))) != (Tu32)((@unsafe.Pointer.To<TExpr>((@unsafe.Pointer)pB)).Value.Fflags & libc.Uint32FromInt32(libc.Int32FromInt32(EP_Distinct) | libc.Int32FromInt32(EP_Commuted)))) {
+    var evalᴛ8 = libc.Int32FromInt32(EP_Distinct);
+    var evalᴛ9 = libc.Int32FromInt32(EP_Commuted);
+    var evalᴛ10 = libc.Uint32FromInt32(evalᴛ8 | evalᴛ9);
+    var evalᴛ11 = libc.Int32FromInt32(EP_Distinct);
+    var evalᴛ12 = libc.Int32FromInt32(EP_Commuted);
+    var evalᴛ13 = libc.Uint32FromInt32(evalᴛ11 | evalᴛ12);
+    if ((Tu32)((@unsafe.Pointer.To<TExpr>((@unsafe.Pointer)pA)).Value.Fflags & evalᴛ10) != (Tu32)((@unsafe.Pointer.To<TExpr>((@unsafe.Pointer)pB)).Value.Fflags & evalᴛ13)) {
         return (int32)2;
     }
     if ((Tu32)(combinedFlags & (uint32)EP_TokenOnly) == (uint32)0) {
@@ -11853,7 +11608,9 @@ internal static int32 /*r*/ _sqlite3ExprCompare(ж<libc.TLS> tls, uintptr pParse
 internal static uintptr /*r*/ _sqlite3ExprCompareCollSeq(ж<libc.TLS> tls, uintptr pParse, @unsafe.Pointer p) {
     uintptr r = default;
 
-    if ((Tu32)(~@unsafe.Pointer.To<Tu32>(@unsafe.Add(p, 4)) & libc.Uint32FromInt32(libc.Int32FromInt32(EP_Commuted))) != (uint32)0) {
+    var evalᴛ1 = libc.Int32FromInt32(EP_Commuted);
+    var evalᴛ2 = libc.Uint32FromInt32(evalᴛ1);
+    if ((Tu32)(~@unsafe.Pointer.To<Tu32>(@unsafe.Add(p, 4)) & evalᴛ2) != (uint32)0) {
         return _sqlite3BinaryCompareCollSeq(tls, pParse, ~@unsafe.Pointer.To<uintptr>(@unsafe.Add(p, 24)), ~@unsafe.Pointer.To<uintptr>(@unsafe.Add(p, 16)));
     } else {
         return _sqlite3BinaryCompareCollSeq(tls, pParse, ~@unsafe.Pointer.To<uintptr>(@unsafe.Add(p, 16)), ~@unsafe.Pointer.To<uintptr>(@unsafe.Add(p, 24)));
@@ -11866,7 +11623,11 @@ internal static void _sqlite3ExprDeleteNN(ж<libc.TLS> tls, @unsafe.Pointer db, 
     _ = pLeft;
     goto exprDeleteRestart;
 exprDeleteRestart:;
-    if (!((Tu32)((@unsafe.Pointer.To<TExpr>((@unsafe.Pointer)p)).Value.Fflags & libc.Uint32FromInt32(libc.Int32FromInt32(EP_TokenOnly) | libc.Int32FromInt32(EP_Leaf))) != libc.Uint32FromInt32(0))) {
+    var evalᴛ1 = libc.Int32FromInt32(EP_TokenOnly);
+    var evalᴛ2 = libc.Int32FromInt32(EP_Leaf);
+    var evalᴛ3 = libc.Uint32FromInt32(evalᴛ1 | evalᴛ2);
+    var evalᴛ4 = libc.Uint32FromInt32(0);
+    if (!((Tu32)((@unsafe.Pointer.To<TExpr>((@unsafe.Pointer)p)).Value.Fflags & evalᴛ3) != evalᴛ4)) {
         if ((@unsafe.Pointer.To<TExpr>((@unsafe.Pointer)p)).Value.FpRight != 0) {
             _sqlite3ExprDeleteNN(tls, db, (@unsafe.Pointer.To<TExpr>((@unsafe.Pointer)p)).Value.FpRight);
         } else {
@@ -11874,7 +11635,9 @@ exprDeleteRestart:;
                 _sqlite3SelectDelete(tls, db, ~@unsafe.Pointer.To<uintptr>((@unsafe.Pointer)(p + 32)));
             } else {
                 _sqlite3ExprListDelete(tls, db, ~@unsafe.Pointer.To<uintptr>((@unsafe.Pointer)(p + 32)));
-                if ((Tu32)((@unsafe.Pointer.To<TExpr>((@unsafe.Pointer)p)).Value.Fflags & libc.Uint32FromInt32(libc.Int32FromInt32(EP_WinFunc))) != (uint32)0) {
+                var evalᴛ5 = libc.Int32FromInt32(EP_WinFunc);
+                var evalᴛ6 = libc.Uint32FromInt32(evalᴛ5);
+                if ((Tu32)((@unsafe.Pointer.To<TExpr>((@unsafe.Pointer)p)).Value.Fflags & evalᴛ6) != (uint32)0) {
                     _sqlite3WindowDelete(tls, db, ~@unsafe.Pointer.To<uintptr>((@unsafe.Pointer)(p + 64)));
                 }
             }
@@ -11890,20 +11653,25 @@ exprDeleteRestart:;
             }
         }
     }
-    if (!((Tu32)((@unsafe.Pointer.To<TExpr>((@unsafe.Pointer)p)).Value.Fflags & libc.Uint32FromInt32(libc.Int32FromInt32(EP_Static))) != libc.Uint32FromInt32(0))) {
+    var evalᴛ7 = libc.Int32FromInt32(EP_Static);
+    var evalᴛ8 = libc.Uint32FromInt32(evalᴛ7);
+    var evalᴛ9 = libc.Uint32FromInt32(0);
+    if (!((Tu32)((@unsafe.Pointer.To<TExpr>((@unsafe.Pointer)p)).Value.Fflags & evalᴛ8) != evalᴛ9)) {
         _sqlite3DbNNFreeNN(tls, db, p);
     }
 }
 
 internal static uintptr /*r*/ _sqlite3ExprForVectorField(ж<libc.TLS> tls, uintptr pParse, uintptr pVector, int32 iField, int32 nField) {
-    uintptr pRet = default;
-    uintptr ppVector = default;
+    uintptr pRet = default, ppVector = default;
     _ = pRet;
     _ = ppVector;
     if (libc.Int32FromUint8((@unsafe.Pointer.To<TExpr>((@unsafe.Pointer)pVector)).Value.Fop) == (int32)TK_SELECT) {
         pRet = _sqlite3PExpr(tls, pParse, (int32)TK_SELECT_COLUMN, (uintptr)0, (uintptr)0);
         if (pRet != 0) {
-            (@unsafe.Pointer.To<Tu32>(__ccgo_ptr(pRet + 4))).Value |= libc.Uint32FromInt32(libc.Int32FromInt32(EP_FullSize));
+            var evalᴛ1 = __ccgo_ptr(pRet + 4);
+            var evalᴛ2 = libc.Int32FromInt32(EP_FullSize);
+            var evalᴛ3 = libc.Uint32FromInt32(evalᴛ2);
+            (@unsafe.Pointer.To<Tu32>(evalᴛ1)).Value |= evalᴛ3;
             (@unsafe.Pointer.To<TExpr>((@unsafe.Pointer)pRet)).Value.FiTable = nField;
             (@unsafe.Pointer.To<TExpr>((@unsafe.Pointer)pRet)).Value.FiColumn = (int16)iField;
             (@unsafe.Pointer.To<TExpr>((@unsafe.Pointer)pRet)).Value.FpLeft = pVector;
@@ -11938,67 +11706,51 @@ internal static int32 /*r*/ _sqlite3ExprImpliesExpr(ж<libc.TLS> tls, uintptr pP
     return 0;
 }
 
-internal static int32 /*r*/ _sqlite3ExprImpliesNonNullRow(ж<libc.TLS> tls, uintptr p, int32 iTab, int32 isRJ) {
-    int32 r = default;
-    GoFrame ᒐ = default;
-    try {
-        var bp = tls.Alloc(48);
-        defer(tls.Free, (nint)48, ref ᒐ);
-        TWalker _ᴛ1 = new();
-        p = _sqlite3ExprSkipCollateAndLikely(ref (tls).DerefOrNull(), p);
-        if (p == (uintptr)0) {
-            r = 0; goto ᒐdone;
-        }
-        if (libc.Int32FromUint8((@unsafe.Pointer.To<TExpr>((@unsafe.Pointer)p)).Value.Fop) == (int32)TK_NOTNULL) {
-            p = (@unsafe.Pointer.To<TExpr>((@unsafe.Pointer)p)).Value.FpLeft;
-        } else {
-            while (libc.Int32FromUint8((@unsafe.Pointer.To<TExpr>((@unsafe.Pointer)p)).Value.Fop) == (int32)TK_AND) {
-                if (_sqlite3ExprImpliesNonNullRow(tls, (@unsafe.Pointer.To<TExpr>((@unsafe.Pointer)p)).Value.FpLeft, iTab, isRJ) != 0) {
-                    r = (int32)1; goto ᒐdone;
-                }
-                p = (@unsafe.Pointer.To<TExpr>((@unsafe.Pointer)p)).Value.FpRight;
+internal static int32 /*r*/ _sqlite3ExprImpliesNonNullRow(ж<libc.TLS> tls, uintptr p, int32 iTab, int32 isRJ) { int32 r = default; GoFrame ᒐ = default; try {
+    var bp = tls.Alloc(48);
+    defer(tls.Free, (nint)48, ref ᒐ);
+    TWalker _ᴛ1 = new();
+    p = _sqlite3ExprSkipCollateAndLikely(ref (tls).DerefOrNull(), p);
+    if (p == (uintptr)0) {
+        r = 0; goto ᒐdone;
+    }
+    if (libc.Int32FromUint8((@unsafe.Pointer.To<TExpr>((@unsafe.Pointer)p)).Value.Fop) == (int32)TK_NOTNULL) {
+        p = (@unsafe.Pointer.To<TExpr>((@unsafe.Pointer)p)).Value.FpLeft;
+    } else {
+        while (libc.Int32FromUint8((@unsafe.Pointer.To<TExpr>((@unsafe.Pointer)p)).Value.Fop) == (int32)TK_AND) {
+            if (_sqlite3ExprImpliesNonNullRow(tls, (@unsafe.Pointer.To<TExpr>((@unsafe.Pointer)p)).Value.FpLeft, iTab, isRJ) != 0) {
+                r = (int32)1; goto ᒐdone;
             }
+            p = (@unsafe.Pointer.To<TExpr>((@unsafe.Pointer)p)).Value.FpRight;
         }
-        (@unsafe.Pointer.To<TWalker>(__ccgo_ptr(bp))).Value.FxExprCallback = __ccgo_fp(_impliesNotNullRow);
-        (@unsafe.Pointer.To<TWalker>(__ccgo_ptr(bp))).Value.FxSelectCallback = (uintptr)0;
-        (@unsafe.Pointer.To<TWalker>(__ccgo_ptr(bp))).Value.FxSelectCallback2 = (uintptr)0;
-        (@unsafe.Pointer.To<TWalker>(__ccgo_ptr(bp))).Value.FeCode = (uint16)0;
-        (@unsafe.Pointer.To<TWalker>(__ccgo_ptr(bp))).Value.FmWFlags = libc.BoolUint16(isRJ != 0);
-        (@unsafe.Pointer.To<int32>(@unsafe.Add(@unsafe.Pointer.FromPinnedBox(@unsafe.Pointer.To<TWalker>(__ccgo_ptr(bp)).of(TWalker.ᏑFu)), 0))).Value = iTab;
-        _sqlite3WalkExpr(tls, bp, p);
-        r = libc.Int32FromUint16((@unsafe.Pointer.To<TWalker>(__ccgo_ptr(bp))).Value.FeCode);
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-    ᒐdone: return r;
-}
+    (@unsafe.Pointer.To<TWalker>(__ccgo_ptr(bp))).Value.FxExprCallback = __ccgo_fp(_impliesNotNullRow);
+    (@unsafe.Pointer.To<TWalker>(__ccgo_ptr(bp))).Value.FxSelectCallback = (uintptr)0;
+    (@unsafe.Pointer.To<TWalker>(__ccgo_ptr(bp))).Value.FxSelectCallback2 = (uintptr)0;
+    (@unsafe.Pointer.To<TWalker>(__ccgo_ptr(bp))).Value.FeCode = (uint16)0;
+    (@unsafe.Pointer.To<TWalker>(__ccgo_ptr(bp))).Value.FmWFlags = libc.BoolUint16(isRJ != 0);
+    (@unsafe.Pointer.To<int32>(@unsafe.Add(@unsafe.Pointer.FromPinnedBox(@unsafe.Pointer.To<TWalker>(__ccgo_ptr(bp)).of(TWalker.ᏑFu)), 0))).Value = iTab;
+    _sqlite3WalkExpr(tls, bp, p);
+    r = libc.Int32FromUint16((@unsafe.Pointer.To<TWalker>(__ccgo_ptr(bp))).Value.FeCode);
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } ᒐdone: return r; }
 
-internal static int32 /*r*/ _sqlite3ExprIsConstantOrGroupBy(ж<libc.TLS> tls, uintptr pParse, uintptr p, uintptr pGroupBy) {
-    int32 r = default;
-    GoFrame ᒐ = default;
-    try {
-        var bp = tls.Alloc(48);
-        defer(tls.Free, (nint)48, ref ᒐ);
-        TWalker _ᴛ1 = new();
-        (@unsafe.Pointer.To<TWalker>(__ccgo_ptr(bp))).Value.FeCode = (uint16)1;
-        (@unsafe.Pointer.To<TWalker>(__ccgo_ptr(bp))).Value.FxExprCallback = __ccgo_fp(_exprNodeIsConstantOrGroupBy);
-        (@unsafe.Pointer.To<TWalker>(__ccgo_ptr(bp))).Value.FxSelectCallback = (uintptr)0;
-        (@unsafe.Pointer.To<uintptr>(@unsafe.Add(@unsafe.Pointer.FromPinnedBox(@unsafe.Pointer.To<TWalker>(__ccgo_ptr(bp)).of(TWalker.ᏑFu)), 0))).Value = pGroupBy;
-        (@unsafe.Pointer.To<TWalker>(__ccgo_ptr(bp))).Value.FpParse = pParse;
-        _sqlite3WalkExpr(tls, bp, p);
-        r = libc.Int32FromUint16((@unsafe.Pointer.To<TWalker>(__ccgo_ptr(bp))).Value.FeCode);
-    }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-    return r;
-}
+internal static int32 /*r*/ _sqlite3ExprIsConstantOrGroupBy(ж<libc.TLS> tls, uintptr pParse, uintptr p, uintptr pGroupBy) { int32 r = default; GoFrame ᒐ = default; try {
+    var bp = tls.Alloc(48);
+    defer(tls.Free, (nint)48, ref ᒐ);
+    TWalker _ᴛ1 = new();
+    (@unsafe.Pointer.To<TWalker>(__ccgo_ptr(bp))).Value.FeCode = (uint16)1;
+    (@unsafe.Pointer.To<TWalker>(__ccgo_ptr(bp))).Value.FxExprCallback = __ccgo_fp(_exprNodeIsConstantOrGroupBy);
+    (@unsafe.Pointer.To<TWalker>(__ccgo_ptr(bp))).Value.FxSelectCallback = (uintptr)0;
+    (@unsafe.Pointer.To<uintptr>(@unsafe.Add(@unsafe.Pointer.FromPinnedBox(@unsafe.Pointer.To<TWalker>(__ccgo_ptr(bp)).of(TWalker.ᏑFu)), 0))).Value = pGroupBy;
+    (@unsafe.Pointer.To<TWalker>(__ccgo_ptr(bp))).Value.FpParse = pParse;
+    _sqlite3WalkExpr(tls, bp, p);
+    r = libc.Int32FromUint16((@unsafe.Pointer.To<TWalker>(__ccgo_ptr(bp))).Value.FeCode);
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } return r; }
 
 internal static int32 /*r*/ _sqlite3ExprIsInteger(ж<libc.TLS> tls, uintptr p, @unsafe.Pointer pValue, uintptr pParse, int32 bRSI) {
-    int32 iSign = default;
-    int32 rc = default;
+    int32 iSign = default, rc = default;
     uintptr pVal = default;
-    Ti64 vv = default;
-    Ti64 v1 = default;
+    Ti64 vv = default, v1 = default;
     bool v2 = default;
     _ = iSign;
     _ = pVal;
@@ -12082,14 +11834,19 @@ internal static int32 /*r*/ _sqlite3ExprIsSingleTableConstraint(ж<libc.TLS> tls
         return 0;
     }
     if ((libc.Int32FromUint8((@unsafe.Pointer.To<TSrcItem>((@unsafe.Pointer)pSrc)).Value.Ffg.Fjointype) & (int32)JT_LEFT) != 0) {
-        if (!((Tu32)((@unsafe.Pointer.To<TExpr>((@unsafe.Pointer)pExpr)).Value.Fflags & libc.Uint32FromInt32(libc.Int32FromInt32(EP_OuterON))) != libc.Uint32FromInt32(0))) {
+        var evalᴛ1 = libc.Int32FromInt32(EP_OuterON);
+        var evalᴛ2 = libc.Uint32FromInt32(evalᴛ1);
+        var evalᴛ3 = libc.Uint32FromInt32(0);
+        if (!((Tu32)((@unsafe.Pointer.To<TExpr>((@unsafe.Pointer)pExpr)).Value.Fflags & evalᴛ2) != evalᴛ3)) {
             return 0;
         }
         if (~@unsafe.Pointer.To<int32>((@unsafe.Pointer)(pExpr + 52)) != (@unsafe.Pointer.To<TSrcItem>((@unsafe.Pointer)pSrc)).Value.FiCursor) {
             return 0;
         }
     } else {
-        if ((Tu32)((@unsafe.Pointer.To<TExpr>((@unsafe.Pointer)pExpr)).Value.Fflags & libc.Uint32FromInt32(libc.Int32FromInt32(EP_OuterON))) != (uint32)0) {
+        var evalᴛ4 = libc.Int32FromInt32(EP_OuterON);
+        var evalᴛ5 = libc.Uint32FromInt32(evalᴛ4);
+        if ((Tu32)((@unsafe.Pointer.To<TExpr>((@unsafe.Pointer)pExpr)).Value.Fflags & evalᴛ5) != (uint32)0) {
             return 0;
         }
     }
@@ -12113,34 +11870,25 @@ _1:;
     return _sqlite3ExprIsTableConstant(tls, pExpr, (@unsafe.Pointer.To<TSrcItem>((@unsafe.Pointer)pSrc)).Value.FiCursor, bAllowSubq);
 }
 
-internal static int32 /*r*/ _sqlite3ExprIsTableConstant(ж<libc.TLS> tls, uintptr p, int32 iCur, int32 bAllowSubq) {
-    int32 r = default;
-    GoFrame ᒐ = default;
-    try {
-        var bp = tls.Alloc(48);
-        defer(tls.Free, (nint)48, ref ᒐ);
-        TWalker _ᴛ1 = new();
-        (@unsafe.Pointer.To<TWalker>(__ccgo_ptr(bp))).Value.FeCode = (uint16)3;
-        (@unsafe.Pointer.To<TWalker>(__ccgo_ptr(bp))).Value.FpParse = (uintptr)0;
-        (@unsafe.Pointer.To<TWalker>(__ccgo_ptr(bp))).Value.FxExprCallback = __ccgo_fp(_exprNodeIsConstant);
-        if (bAllowSubq != 0) {
-            (@unsafe.Pointer.To<TWalker>(__ccgo_ptr(bp))).Value.FxSelectCallback = __ccgo_fp(_exprSelectWalkTableConstant);
-        } else {
-            (@unsafe.Pointer.To<TWalker>(__ccgo_ptr(bp))).Value.FxSelectCallback = __ccgo_fp(_sqlite3SelectWalkFail);
-        }
-        (@unsafe.Pointer.To<int32>(@unsafe.Add(@unsafe.Pointer.FromPinnedBox(@unsafe.Pointer.To<TWalker>(__ccgo_ptr(bp)).of(TWalker.ᏑFu)), 0))).Value = iCur;
-        _sqlite3WalkExpr(tls, bp, p);
-        r = libc.Int32FromUint16((@unsafe.Pointer.To<TWalker>(__ccgo_ptr(bp))).Value.FeCode);
+internal static int32 /*r*/ _sqlite3ExprIsTableConstant(ж<libc.TLS> tls, uintptr p, int32 iCur, int32 bAllowSubq) { int32 r = default; GoFrame ᒐ = default; try {
+    var bp = tls.Alloc(48);
+    defer(tls.Free, (nint)48, ref ᒐ);
+    TWalker _ᴛ1 = new();
+    (@unsafe.Pointer.To<TWalker>(__ccgo_ptr(bp))).Value.FeCode = (uint16)3;
+    (@unsafe.Pointer.To<TWalker>(__ccgo_ptr(bp))).Value.FpParse = (uintptr)0;
+    (@unsafe.Pointer.To<TWalker>(__ccgo_ptr(bp))).Value.FxExprCallback = __ccgo_fp(_exprNodeIsConstant);
+    if (bAllowSubq != 0) {
+        (@unsafe.Pointer.To<TWalker>(__ccgo_ptr(bp))).Value.FxSelectCallback = __ccgo_fp(_exprSelectWalkTableConstant);
+    } else {
+        (@unsafe.Pointer.To<TWalker>(__ccgo_ptr(bp))).Value.FxSelectCallback = __ccgo_fp(_sqlite3SelectWalkFail);
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-    return r;
-}
+    (@unsafe.Pointer.To<int32>(@unsafe.Add(@unsafe.Pointer.FromPinnedBox(@unsafe.Pointer.To<TWalker>(__ccgo_ptr(bp)).of(TWalker.ᏑFu)), 0))).Value = iCur;
+    _sqlite3WalkExpr(tls, bp, p);
+    r = libc.Int32FromUint16((@unsafe.Pointer.To<TWalker>(__ccgo_ptr(bp))).Value.FeCode);
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } return r; }
 
 internal static uintptr /*r*/ _sqlite3ExprListAppendGrow(ж<libc.TLS> tls, uintptr db, uintptr pList, uintptr pExpr) {
-    uintptr pItem = default;
-    uintptr pNew = default;
-    uintptr v2 = default;
+    uintptr pItem = default, pNew = default, v2 = default;
     int32 v1 = default;
     _ = pItem;
     _ = pNew;
@@ -12165,8 +11913,7 @@ internal static uintptr /*r*/ _sqlite3ExprListAppendGrow(ж<libc.TLS> tls, uintp
 }
 
 internal static uintptr /*r*/ _sqlite3ExprListAppendNew(ж<libc.TLS> tls, uintptr db, uintptr pExpr) {
-    uintptr pItem = default;
-    uintptr pList = default;
+    uintptr pItem = default, pList = default;
     _ = pItem;
     _ = pList;
     pList = _sqlite3DbMallocRawNN(tls, db, (uint64)((uint64)(libc.UintptrFromInt32(0) + 8) + libc.Uint64FromInt32(libc.Int32FromInt32(4)) * libc.Uint64FromInt64(32)));
@@ -12183,11 +11930,8 @@ internal static uintptr /*r*/ _sqlite3ExprListAppendNew(ж<libc.TLS> tls, uintpt
 }
 
 internal static int32 /*r*/ _sqlite3ExprListCompare(ж<libc.TLS> tls, uintptr pA, uintptr pB, int32 iTab) {
-    int32 i = default;
-    int32 res = default;
-    int32 v2 = default;
-    uintptr pExprA = default;
-    uintptr pExprB = default;
+    int32 i = default, res = default, v2 = default;
+    uintptr pExprA = default, pExprB = default;
     _ = i;
     _ = pExprA;
     _ = pExprB;
@@ -12226,14 +11970,7 @@ _1:;
 
 internal static uintptr /*r*/ _sqlite3ExprListDup(ж<libc.TLS> tls, uintptr db, uintptr p, int32 flags) {
     int32 i = default;
-    uintptr pItem = default;
-    uintptr pNew = default;
-    uintptr pNewExpr = default;
-    uintptr pOldExpr = default;
-    uintptr pOldItem = default;
-    uintptr pPriorSelectColNew = default;
-    uintptr pPriorSelectColOld = default;
-    uintptr v2 = default;
+    uintptr pItem = default, pNew = default, pNewExpr = default, pOldExpr = default, pOldItem = default, pPriorSelectColNew = default, pPriorSelectColOld = default, v2 = default;
     bool v3 = default;
     _ = i;
     _ = pItem;
@@ -12314,7 +12051,10 @@ internal static void _sqlite3ExprSetErrorOffset(ref libc.TLS tls, uintptr pExpr,
     if (pExpr == (uintptr)0) {
         return;
     }
-    if ((Tu32)((@unsafe.Pointer.To<TExpr>((@unsafe.Pointer)pExpr)).Value.Fflags & libc.Uint32FromInt32(libc.Int32FromInt32(EP_InnerON) | libc.Int32FromInt32(EP_OuterON))) != (uint32)0) {
+    var evalᴛ1 = libc.Int32FromInt32(EP_InnerON);
+    var evalᴛ2 = libc.Int32FromInt32(EP_OuterON);
+    var evalᴛ3 = libc.Uint32FromInt32(evalᴛ1 | evalᴛ2);
+    if ((Tu32)((@unsafe.Pointer.To<TExpr>((@unsafe.Pointer)pExpr)).Value.Fflags & evalᴛ3) != (uint32)0) {
         return;
     }
     (@unsafe.Pointer.To<int32>((@unsafe.Pointer)(pExpr + 52))).Value = iOfst;
@@ -12322,7 +12062,9 @@ internal static void _sqlite3ExprSetErrorOffset(ref libc.TLS tls, uintptr pExpr,
 
 internal static uintptr /*r*/ _sqlite3ExprSkipCollateAndLikely(ref libc.TLS tls, uintptr pExpr) {
     while (pExpr != 0 && (Tu32)((@unsafe.Pointer.To<TExpr>((@unsafe.Pointer)pExpr)).Value.Fflags & libc.Uint32FromInt32(libc.Int32FromInt32(EP_Skip) | libc.Int32FromInt32(EP_Unlikely))) != (uint32)0) {
-        if ((Tu32)((@unsafe.Pointer.To<TExpr>((@unsafe.Pointer)pExpr)).Value.Fflags & libc.Uint32FromInt32(libc.Int32FromInt32(EP_Unlikely))) != (uint32)0) {
+        var evalᴛ1 = libc.Int32FromInt32(EP_Unlikely);
+        var evalᴛ2 = libc.Uint32FromInt32(evalᴛ1);
+        if ((Tu32)((@unsafe.Pointer.To<TExpr>((@unsafe.Pointer)pExpr)).Value.Fflags & evalᴛ2) != (uint32)0) {
             pExpr = (@unsafe.Pointer.To<TExprList_item>((@unsafe.Pointer)(~@unsafe.Pointer.To<uintptr>((@unsafe.Pointer)(pExpr + 32)) + 8))).Value.FpExpr;
         } else {
             if (libc.Int32FromUint8((@unsafe.Pointer.To<TExpr>((@unsafe.Pointer)pExpr)).Value.Fop) == (int32)TK_COLLATE) {
@@ -12371,10 +12113,7 @@ internal static uintptr /*r*/ _sqlite3FindCollSeq(ж<libc.TLS> tls, uintptr db, 
 }
 
 internal static void _sqlite3FkClearTriggerCache(ж<libc.TLS> tls, uintptr db, int32 iDb) {
-    uintptr k = default;
-    uintptr pFKey = default;
-    uintptr pHash = default;
-    uintptr pTab = default;
+    uintptr k = default, pFKey = default, pHash = default, pTab = default;
     _ = k;
     _ = pFKey;
     _ = pHash;
@@ -12478,9 +12217,7 @@ _4:;
 }
 
 internal static int32 /*r*/ _sqlite3FkRequired(ж<libc.TLS> tls, uintptr pParse, uintptr pTab, uintptr aChange, int32 chngRowid) {
-    int32 bHaveFK = default;
-    int32 eRet = default;
-    int32 v3 = default;
+    int32 bHaveFK = default, eRet = default, v3 = default;
     uintptr p = default;
     _ = bHaveFK;
     _ = eRet;
@@ -12551,7 +12288,9 @@ internal static void _sqlite3Fts5BufferAppendVarint(ж<libc.TLS> tls, @unsafe.Po
     if (v1 != 0) {
         return;
     }
-    (@unsafe.Pointer.To<int32>(@unsafe.Add(pBuf, 8))).Value += _sqlite3Fts5PutVarint(tls, (@unsafe.Pointer)(~@unsafe.Pointer.To<uintptr>(pBuf) + (uintptr)(~@unsafe.Pointer.To<int32>(@unsafe.Add(pBuf, 8)))), libc.Uint64FromInt64(iVal));
+    var evalᴛ1 = libc.Uint64FromInt64(iVal);
+    var evalᴛ2 = _sqlite3Fts5PutVarint(tls, (@unsafe.Pointer)(~@unsafe.Pointer.To<uintptr>(pBuf) + (uintptr)(~@unsafe.Pointer.To<int32>(@unsafe.Add(pBuf, 8)))), evalᴛ1);
+    (@unsafe.Pointer.To<int32>(@unsafe.Add(pBuf, 8))).Value += evalᴛ2;
 }
 
 internal static int32 /*r*/ _sqlite3Fts5BufferSize(ж<libc.TLS> tls, @unsafe.Pointer pRc, @unsafe.Pointer pBuf, Tu32 nByte) {
@@ -12585,9 +12324,7 @@ internal static int32 /*r*/ _sqlite3Fts5BufferSize(ж<libc.TLS> tls, @unsafe.Poi
 
 internal static void _sqlite3Fts5HashScanEntry(ж<libc.TLS> tls, uintptr pHash, @unsafe.Pointer pzTerm, @unsafe.Pointer pnTerm, @unsafe.Pointer ppDoclist, @unsafe.Pointer pnDoclist) {
     int32 nTerm = default;
-    uintptr p = default;
-    uintptr zKey = default;
-    uintptr v1 = default;
+    uintptr p = default, zKey = default, v1 = default;
     _ = nTerm;
     _ = p;
     _ = zKey;
@@ -12611,11 +12348,8 @@ internal static void _sqlite3Fts5HashScanEntry(ж<libc.TLS> tls, uintptr pHash, 
 }
 
 internal static int32 /*r*/ _sqlite3Fts5IndexContentlessDelete(ж<libc.TLS> tls, uintptr p, Ti64 iOrigin, Ti64 iRowid) {
-    int32 bFound = default;
-    int32 iLvl = default;
-    int32 iSeg = default;
-    uintptr pSeg = default;
-    uintptr pStruct = default;
+    int32 bFound = default, iLvl = default, iSeg = default;
+    uintptr pSeg = default, pStruct = default;
     _ = bFound;
     _ = iLvl;
     _ = iSeg;
@@ -12658,10 +12392,7 @@ _1:;
 internal static int32 /*r*/ _sqlite3Fts5IndexIterWriteTokendata(ж<libc.TLS> tls, uintptr pIndexIter, uintptr pToken, int32 nToken, Ti64 iRowid, int32 iCol, int32 iOff) {
     Ti64 iPos = default;
     int32 ii = default;
-    uintptr p = default;
-    uintptr pIter = default;
-    uintptr pT = default;
-    uintptr pTerm = default;
+    uintptr p = default, pIter = default, pT = default, pTerm = default;
     _ = iPos;
     _ = ii;
     _ = p;
@@ -12703,8 +12434,7 @@ _1:;
 }
 
 internal static int32 /*r*/ _sqlite3Fts5IsLocaleValue(ж<libc.TLS> tls, uintptr pConfig, uintptr pVal) {
-    int32 nBlob = default;
-    int32 ret = default;
+    int32 nBlob = default, ret = default;
     uintptr pBlob = default;
     _ = nBlob;
     _ = pBlob;
@@ -12721,9 +12451,7 @@ internal static int32 /*r*/ _sqlite3Fts5IsLocaleValue(ж<libc.TLS> tls, uintptr 
 }
 
 internal static int32 /*r*/ _sqlite3Fts5IterNextScan(ж<libc.TLS> tls, uintptr pIndexIter) {
-    uintptr p = default;
-    uintptr pIter = default;
-    uintptr pSeg = default;
+    uintptr p = default, pIter = default, pSeg = default;
     _ = p;
     _ = pIter;
     _ = pSeg;
@@ -12742,12 +12470,8 @@ internal static int32 /*r*/ _sqlite3Fts5IterNextScan(ж<libc.TLS> tls, uintptr p
 }
 
 internal static uintptr /*r*/ _sqlite3Fts5ParseColsetInvert(ж<libc.TLS> tls, uintptr pParse, uintptr p) {
-    int32 i = default;
-    int32 iOld = default;
-    int32 nCol = default;
-    int32 v2 = default;
-    uintptr pRet = default;
-    uintptr v3 = default;
+    int32 i = default, iOld = default, nCol = default, v2 = default;
+    uintptr pRet = default, v3 = default;
     _ = i;
     _ = iOld;
     _ = nCol;
@@ -12827,8 +12551,7 @@ internal static void _sqlite3Fts5Parser(ж<libc.TLS> tls, uintptr fts5yyp, int32
 }
 
 internal static void _sqlite3Fts5ParserFinalize(ж<libc.TLS> tls, uintptr p) {
-    uintptr fts5yytos = default;
-    uintptr pParser = default;
+    uintptr fts5yytos = default, pParser = default;
     _ = fts5yytos;
     _ = pParser;
     pParser = p;
@@ -12859,10 +12582,15 @@ internal static void _sqlite3Fts5PoslistSafeAppend(ж<libc.TLS> tls, @unsafe.Poi
             v1 = ~@unsafe.Pointer.To<int32>(v2);
             (@unsafe.Pointer.To<int32>(v2)).Value = ~@unsafe.Pointer.To<int32>(v2) + 1;
             (@unsafe.Pointer.To<Tu8>(__ccgo_ptr(~@unsafe.Pointer.To<uintptr>(pBuf) + (uintptr)v1))).Value = (uint8)1;
-            (@unsafe.Pointer.To<int32>(@unsafe.Add(pBuf, 8))).Value += _sqlite3Fts5PutVarint(tls, (@unsafe.Pointer)(~@unsafe.Pointer.To<uintptr>(pBuf) + (uintptr)(~@unsafe.Pointer.To<int32>(@unsafe.Add(pBuf, 8)))), libc.Uint64FromInt64(iPos >> (int)(libc.Int32FromInt32(32))));
+            var evalᴛ1 = libc.Int32FromInt32(32);
+            var evalᴛ2 = libc.Uint64FromInt64(iPos >> (int)(evalᴛ1));
+            var evalᴛ3 = _sqlite3Fts5PutVarint(tls, (@unsafe.Pointer)(~@unsafe.Pointer.To<uintptr>(pBuf) + (uintptr)(~@unsafe.Pointer.To<int32>(@unsafe.Add(pBuf, 8)))), evalᴛ2);
+            (@unsafe.Pointer.To<int32>(@unsafe.Add(pBuf, 8))).Value += evalᴛ3;
             (@unsafe.Pointer.To<Ti64>(piPrev)).Value = (Ti64)(iPos & _colmask);
         }
-        (@unsafe.Pointer.To<int32>(@unsafe.Add(pBuf, 8))).Value += _sqlite3Fts5PutVarint(tls, (@unsafe.Pointer)(~@unsafe.Pointer.To<uintptr>(pBuf) + (uintptr)(~@unsafe.Pointer.To<int32>(@unsafe.Add(pBuf, 8)))), libc.Uint64FromInt64(iPos - ~@unsafe.Pointer.To<Ti64>(piPrev) + (int64)2));
+        var evalᴛ4 = libc.Uint64FromInt64(iPos - ~@unsafe.Pointer.To<Ti64>(piPrev) + (int64)2);
+        var evalᴛ5 = _sqlite3Fts5PutVarint(tls, (@unsafe.Pointer)(~@unsafe.Pointer.To<uintptr>(pBuf) + (uintptr)(~@unsafe.Pointer.To<int32>(@unsafe.Add(pBuf, 8)))), evalᴛ4);
+        (@unsafe.Pointer.To<int32>(@unsafe.Add(pBuf, 8))).Value += evalᴛ5;
         (@unsafe.Pointer.To<Ti64>(piPrev)).Value = iPos;
     }
 }
@@ -12886,8 +12614,7 @@ internal static int32 /*r*/ _sqlite3Fts5PoslistWriterAppend(ж<libc.TLS> tls, @u
 }
 
 internal static int32 /*r*/ _sqlite3Fts5StorageClose(ж<libc.TLS> tls, uintptr p) {
-    int32 i = default;
-    int32 rc = default;
+    int32 i = default, rc = default;
     _ = i;
     _ = rc;
     rc = SQLITE_OK;
@@ -12908,9 +12635,7 @@ _1:;
 }
 
 internal static int32 /*r*/ _sqlite3Fts5StorageContentInsert(ж<libc.TLS> tls, uintptr p, int32 bReplace, uintptr apVal, uintptr piRowid) {
-    int32 bUnindexed = default;
-    int32 i = default;
-    int32 iLoc = default;
+    int32 bUnindexed = default, i = default, iLoc = default;
     ref var nLoc = ref heap(new int32(), out var ᏑnLoc);
     ref var nText = ref heap(new int32(), out var ᏑnText);
     int32 rc = default;
@@ -12944,7 +12669,8 @@ internal static int32 /*r*/ _sqlite3Fts5StorageContentInsert(ж<libc.TLS> tls, u
         if (pInsert != 0) {
             Xsqlite3_clear_bindings(tls, pInsert);
         }
-        Xsqlite3_bind_value(tls, pInsert, (int32)1, ~@unsafe.Pointer.To<uintptr>(__ccgo_ptr(apVal + 1 * 8)));
+        var evalᴛ1 = __ccgo_ptr(apVal + 1 * 8);
+        Xsqlite3_bind_value(tls, pInsert, (int32)1, ~@unsafe.Pointer.To<uintptr>(evalᴛ1));
         i = (int32)2;
         for (;;) {
             if (!(rc == SQLITE_OK && i <= (@unsafe.Pointer.To<TFts5Config>((@unsafe.Pointer)pConfig)).Value.FnCol + (int32)1)) {
@@ -12956,7 +12682,8 @@ internal static int32 /*r*/ _sqlite3Fts5StorageContentInsert(ж<libc.TLS> tls, u
                 if (Xsqlite3_value_nochange(tls, pVal) != 0 && (@unsafe.Pointer.To<TFts5Storage>((@unsafe.Pointer)p)).Value.FpSavedRow != 0) {
                     pVal = Xsqlite3_column_value(tls, (@unsafe.Pointer.To<TFts5Storage>((@unsafe.Pointer)p)).Value.FpSavedRow, i - (int32)1);
                     if ((@unsafe.Pointer.To<TFts5Config>((@unsafe.Pointer)pConfig)).Value.FbLocale != 0 && bUnindexed == 0) {
-                        Xsqlite3_bind_value(tls, pInsert, (@unsafe.Pointer.To<TFts5Config>((@unsafe.Pointer)pConfig)).Value.FnCol + i, Xsqlite3_column_value(tls, (@unsafe.Pointer.To<TFts5Storage>((@unsafe.Pointer)p)).Value.FpSavedRow, (@unsafe.Pointer.To<TFts5Config>((@unsafe.Pointer)pConfig)).Value.FnCol + i - (int32)1));
+                        var evalᴛ2 = Xsqlite3_column_value(tls, (@unsafe.Pointer.To<TFts5Storage>((@unsafe.Pointer)p)).Value.FpSavedRow, (@unsafe.Pointer.To<TFts5Config>((@unsafe.Pointer)pConfig)).Value.FnCol + i - (int32)1);
+                        Xsqlite3_bind_value(tls, pInsert, (@unsafe.Pointer.To<TFts5Config>((@unsafe.Pointer)pConfig)).Value.FnCol + i, evalᴛ2);
                     }
                 } else {
                     if (_sqlite3Fts5IsLocaleValue(tls, pConfig, pVal) != 0) {
@@ -12966,10 +12693,12 @@ internal static int32 /*r*/ _sqlite3Fts5StorageContentInsert(ж<libc.TLS> tls, u
                         nLoc = 0;
                         rc = _sqlite3Fts5DecodeLocaleValue(tls, pVal, @unsafe.Pointer.FromBox(ᏑpText), @unsafe.Pointer.FromPinnedBox(ᏑnText), @unsafe.Pointer.FromBox(ᏑpLoc), @unsafe.Pointer.FromPinnedBox(ᏑnLoc));
                         if (rc == SQLITE_OK) {
-                            Xsqlite3_bind_text(tls, pInsert, i, pText, nText, (uintptr)(-libc.Int32FromInt32(1)));
+                            var evalᴛ3 = libc.Int32FromInt32(1);
+                            Xsqlite3_bind_text(tls, pInsert, i, pText, nText, (uintptr)(-evalᴛ3));
                             if (bUnindexed == 0) {
                                 iLoc = (@unsafe.Pointer.To<TFts5Config>((@unsafe.Pointer)pConfig)).Value.FnCol + i;
-                                Xsqlite3_bind_text(tls, pInsert, iLoc, pLoc, nLoc, (uintptr)(-libc.Int32FromInt32(1)));
+                                var evalᴛ4 = libc.Int32FromInt32(1);
+                                Xsqlite3_bind_text(tls, pInsert, iLoc, pLoc, nLoc, (uintptr)(-evalᴛ4));
                             }
                         }
                         goto _1;
@@ -12992,8 +12721,7 @@ _1:;
 
 internal static void _sqlite3Fts5TermsetFree(ж<libc.TLS> tls, uintptr p) {
     Tu32 i = default;
-    uintptr pDel = default;
-    uintptr pEntry = default;
+    uintptr pDel = default, pEntry = default;
     _ = i;
     _ = pDel;
     _ = pEntry;
@@ -13018,12 +12746,7 @@ _1:;
 }
 
 internal static int32 /*r*/ _sqlite3Fts5UnicodeFold(ref libc.TLS tls, int32 c, int32 eRemoveDiacritic) {
-    int32 cmp = default;
-    int32 iHi = default;
-    int32 iLo = default;
-    int32 iRes = default;
-    int32 iTest = default;
-    int32 ret = default;
+    int32 cmp = default, iHi = default, iLo = default, iRes = default, iTest = default, ret = default;
     uintptr p = default;
     _ = cmp;
     _ = iHi;
@@ -13054,7 +12777,8 @@ internal static int32 /*r*/ _sqlite3Fts5UnicodeFold(ref libc.TLS tls, int32 c, i
             }
             p = (uintptr)Ꮡ_aEntry + (uintptr)iRes * 4;
             if (c < libc.Int32FromUint16((@unsafe.Pointer.To<_aEntryᴛ1>((@unsafe.Pointer)p)).Value.FiCode) + libc.Int32FromUint8((@unsafe.Pointer.To<_aEntryᴛ1>((@unsafe.Pointer)p)).Value.FnRange) && 0 == ((int32)0x01 & libc.Int32FromUint8((@unsafe.Pointer.To<_aEntryᴛ1>((@unsafe.Pointer)p)).Value.Fflags) & (libc.Int32FromUint16((@unsafe.Pointer.To<_aEntryᴛ1>((@unsafe.Pointer)p)).Value.FiCode) ^ c))) {
-                ret = (c + libc.Int32FromUint16(_aiOff[(libc.Int32FromUint8((@unsafe.Pointer.To<_aEntryᴛ1>((@unsafe.Pointer)p)).Value.Fflags) >> (int)((int32)1))])) & (int32)0x0000FFFF;
+                var evalᴛ1 = libc.Int32FromUint8((@unsafe.Pointer.To<_aEntryᴛ1>((@unsafe.Pointer)p)).Value.Fflags);
+                ret = (c + libc.Int32FromUint16(_aiOff[(evalᴛ1 >> (int)((int32)1))])) & (int32)0x0000FFFF;
             }
             if (eRemoveDiacritic != 0) {
                 ret = _fts5_remove_diacritic(ref tls, ret, libc.BoolInt32(eRemoveDiacritic == (int32)2));
@@ -13089,10 +12813,8 @@ internal static int32 /*r*/ _sqlite3GetTempReg(ref libc.TLS tls, uintptr pParse)
 
 internal static Tu8 /*r*/ _sqlite3GetVarint(ref libc.TLS tls, uintptr p, @unsafe.Pointer v) {
     Tu64 iKey = default;
-    uintptr pStart = default;
-    uintptr v2 = default;
-    Tu8 x = default;
-    Tu8 v1 = default;
+    uintptr pStart = default, v2 = default;
+    Tu8 x = default, v1 = default;
     _ = iKey;
     _ = pStart;
     _ = x;
@@ -13175,11 +12897,8 @@ internal static int32 /*r*/ _sqlite3HeaderSizePcache1(ref libc.TLS tls) {
 }
 
 internal static uintptr /*r*/ _sqlite3IdListAppend(ж<libc.TLS> tls, uintptr pParse, uintptr pList, uintptr pToken) {
-    uintptr db = default;
-    uintptr pNew = default;
-    uintptr v2 = default;
-    int32 i = default;
-    int32 v1 = default;
+    uintptr db = default, pNew = default, v2 = default;
+    int32 i = default, v1 = default;
     _ = db;
     _ = i;
     _ = pNew;
@@ -13192,7 +12911,9 @@ internal static uintptr /*r*/ _sqlite3IdListAppend(ж<libc.TLS> tls, uintptr pPa
             return (uintptr)0;
         }
     } else {
-        pNew = _sqlite3DbRealloc(tls, db, pList, (uint64)((uint64)(libc.UintptrFromInt32(0) + 8) + libc.Uint64FromInt32((@unsafe.Pointer.To<TIdList>((@unsafe.Pointer)pList)).Value.FnId + libc.Int32FromInt32(1)) * libc.Uint64FromInt64(8)));
+        var evalᴛ1 = libc.UintptrFromInt32(0);
+        var evalᴛ2 = libc.Int32FromInt32(1);
+        pNew = _sqlite3DbRealloc(tls, db, pList, (uint64)((uint64)(evalᴛ1 + 8) + libc.Uint64FromInt32((@unsafe.Pointer.To<TIdList>((@unsafe.Pointer)pList)).Value.FnId + evalᴛ2) * libc.Uint64FromInt64(8)));
         if (pNew == (uintptr)0) {
             _sqlite3IdListDelete(tls, (@unsafe.Pointer)db, pList);
             return (uintptr)0;
@@ -13212,9 +12933,7 @@ internal static uintptr /*r*/ _sqlite3IdListAppend(ж<libc.TLS> tls, uintptr pPa
 
 internal static uintptr /*r*/ _sqlite3IdListDup(ж<libc.TLS> tls, uintptr db, uintptr p) {
     int32 i = default;
-    uintptr pNew = default;
-    uintptr pNewItem = default;
-    uintptr pOldItem = default;
+    uintptr pNew = default, pNewItem = default, pOldItem = default;
     _ = i;
     _ = pNew;
     _ = pNewItem;
@@ -13243,13 +12962,12 @@ _1:;
 }
 
 internal static int32 /*r*/ _sqlite3Init(ж<libc.TLS> tls, uintptr db, uintptr pzErrMsg) {
-    int32 commit_internal = default;
-    int32 i = default;
-    int32 rc = default;
+    int32 commit_internal = default, i = default, rc = default;
     _ = commit_internal;
     _ = i;
     _ = rc;
-    commit_internal = libc.BoolInt32(!((Tu32)((@unsafe.Pointer.To<Tsqlite3>((@unsafe.Pointer)db)).Value.FmDbFlags & libc.Uint32FromInt32(DBFLAG_SchemaChange)) != 0));
+    var evalᴛ1 = libc.Uint32FromInt32(DBFLAG_SchemaChange);
+    commit_internal = libc.BoolInt32(!((Tu32)((@unsafe.Pointer.To<Tsqlite3>((@unsafe.Pointer)db)).Value.FmDbFlags & evalᴛ1) != 0));
     (@unsafe.Pointer.To<Tsqlite3>((@unsafe.Pointer)db)).Value.Fenc = (@unsafe.Pointer.To<TSchema>((@unsafe.Pointer)(@unsafe.Pointer.To<TDb>(__ccgo_ptr((@unsafe.Pointer.To<Tsqlite3>((@unsafe.Pointer)db)).Value.FaDb))).Value.FpSchema)).Value.Fenc;
     if (!((libc.Int32FromUint16((@unsafe.Pointer.To<TSchema>((@unsafe.Pointer)(@unsafe.Pointer.To<TDb>(__ccgo_ptr((@unsafe.Pointer.To<Tsqlite3>((@unsafe.Pointer)db)).Value.FaDb))).Value.FpSchema)).Value.FschemaFlags) & libc.Int32FromInt32(DB_SchemaLoaded)) == libc.Int32FromInt32(DB_SchemaLoaded))) {
         rc = _sqlite3InitOne(tls, db, 0, pzErrMsg, (uint32)0);
@@ -13286,12 +13004,7 @@ internal static uintptr /*r*/ _sqlite3JournalModename(ref libc.TLS tls, int32 eM
 }
 
 internal static void _sqlite3LeaveMutexAndCloseZombie(ж<libc.TLS> tls, uintptr db) {
-    uintptr i = default;
-    uintptr p = default;
-    uintptr pColl = default;
-    uintptr pDb = default;
-    uintptr pMod = default;
-    uintptr pNext = default;
+    uintptr i = default, p = default, pColl = default, pDb = default, pMod = default, pNext = default;
     int32 j = default;
     _ = i;
     _ = j;
@@ -13358,7 +13071,9 @@ _2:;
                 break;
             }
             if ((@unsafe.Pointer.To<TCollSeq>(__ccgo_ptr(pColl + (uintptr)j * 40))).Value.FxDel != 0) {
-                GoFuncCookie.Func<Action<ж<libc.TLS>, uintptr>>((@unsafe.Pointer.To<TCollSeq>(__ccgo_ptr(pColl + (uintptr)j * 40))).Value.FxDel)(tls, (@unsafe.Pointer.To<TCollSeq>(__ccgo_ptr(pColl + (uintptr)j * 40))).Value.FpUser);
+                var evalᴛ1 = __ccgo_ptr(pColl + (uintptr)j * 40);
+                var evalᴛ2 = __ccgo_ptr(pColl + (uintptr)j * 40);
+                GoFuncCookie.Func<Action<ж<libc.TLS>, uintptr>>((@unsafe.Pointer.To<TCollSeq>(evalᴛ1)).Value.FxDel)(tls, (@unsafe.Pointer.To<TCollSeq>(evalᴛ2)).Value.FpUser);
             }
             goto _4;
 _4:;
@@ -13458,7 +13173,11 @@ internal static void _sqlite3OomClear(ref libc.TLS tls, uintptr db) {
 internal static void _sqlite3PExprAddSelect(ж<libc.TLS> tls, uintptr pParse, uintptr pExpr, uintptr pSelect) {
     if (pExpr != 0) {
         (@unsafe.Pointer.To<uintptr>((@unsafe.Pointer)(pExpr + 32))).Value = pSelect;
-        (@unsafe.Pointer.To<Tu32>(__ccgo_ptr(pExpr + 4))).Value |= libc.Uint32FromInt32(libc.Int32FromInt32(EP_xIsSelect) | libc.Int32FromInt32(EP_Subquery));
+        var evalᴛ1 = __ccgo_ptr(pExpr + 4);
+        var evalᴛ2 = libc.Int32FromInt32(EP_xIsSelect);
+        var evalᴛ3 = libc.Int32FromInt32(EP_Subquery);
+        var evalᴛ4 = libc.Uint32FromInt32(evalᴛ2 | evalᴛ3);
+        (@unsafe.Pointer.To<Tu32>(evalᴛ1)).Value |= evalᴛ4;
         _sqlite3ExprSetHeightAndFlags(tls, pParse, pExpr);
     } else {
         _sqlite3SelectDelete(tls, (@unsafe.Pointer)(@unsafe.Pointer.To<TParse>((@unsafe.Pointer)pParse)).Value.Fdb, pSelect);
@@ -13466,115 +13185,110 @@ internal static void _sqlite3PExprAddSelect(ж<libc.TLS> tls, uintptr pParse, ui
 }
 
 internal static void _sqlite3PagerDontWrite(ref libc.TLS tls, uintptr pPg) {
-    uintptr pPager = default;
-    uintptr v1 = default;
+    uintptr pPager = default, v1 = default;
     _ = pPager;
     _ = v1;
     pPager = (@unsafe.Pointer.To<TPgHdr>((@unsafe.Pointer)pPg)).Value.FpPager;
     if (!((@unsafe.Pointer.To<TPager>((@unsafe.Pointer)pPager)).Value.FtempFile != 0) && (libc.Int32FromUint16((@unsafe.Pointer.To<TPgHdr>((@unsafe.Pointer)pPg)).Value.Fflags) & (int32)PGHDR_DIRTY) != 0 && (@unsafe.Pointer.To<TPager>((@unsafe.Pointer)pPager)).Value.FnSavepoint == 0) {
         v1 = pPg + 52;
-        (@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v1)).Value = (Tu16)((int32)(~@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v1)) | libc.Int32FromInt32(PGHDR_DONT_WRITE));
+        var evalᴛ1 = libc.Int32FromInt32(PGHDR_DONT_WRITE);
+        (@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v1)).Value = (Tu16)((int32)(~@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v1)) | evalᴛ1);
         v1 = pPg + 52;
-        (@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v1)).Value = (Tu16)((int32)(~@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v1)) & ~libc.Int32FromInt32(PGHDR_WRITEABLE));
+        var evalᴛ2 = libc.Int32FromInt32(PGHDR_WRITEABLE);
+        (@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v1)).Value = (Tu16)((int32)(~@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v1)) & ~evalᴛ2);
     }
 }
 
 internal static int32 /*r*/ _sqlite3PagerMemUsed(ж<libc.TLS> tls, uintptr pPager) {
     int32 perPageSize = default;
     _ = perPageSize;
-    perPageSize = (int32)((@unsafe.Pointer.To<TPager>((@unsafe.Pointer)pPager)).Value.FpageSize + libc.Int64FromUint16((@unsafe.Pointer.To<TPager>((@unsafe.Pointer)pPager)).Value.FnExtra) + (int64)libc.Int32FromUint64(libc.Uint64FromInt64(80) + libc.Uint64FromInt32(5) * libc.Uint64FromInt64(8)));
+    var evalᴛ1 = libc.Int64FromUint16((@unsafe.Pointer.To<TPager>((@unsafe.Pointer)pPager)).Value.FnExtra);
+    var evalᴛ2 = libc.Uint64FromInt64(80);
+    var evalᴛ3 = libc.Uint64FromInt32(5);
+    var evalᴛ4 = libc.Uint64FromInt64(8);
+    var evalᴛ5 = libc.Int32FromUint64(evalᴛ2 + evalᴛ3 * evalᴛ4);
+    perPageSize = (int32)((@unsafe.Pointer.To<TPager>((@unsafe.Pointer)pPager)).Value.FpageSize + evalᴛ1 + (int64)evalᴛ5);
     return (int32)((int64)(perPageSize * _sqlite3PcachePagecount(tls, (@unsafe.Pointer.To<TPager>((@unsafe.Pointer)pPager)).Value.FpPCache) + _sqlite3MallocSize(tls, pPager)) + (@unsafe.Pointer.To<TPager>((@unsafe.Pointer)pPager)).Value.FpageSize);
 }
 
-internal static int32 /*r*/ _sqlite3PagerMovepage(ж<libc.TLS> tls, uintptr pPager, uintptr pPg, TPgno pgno, int32 isCommit) {
-    int32 r = default;
-    GoFrame ᒐ = default;
-    try {
-        var bp = tls.Alloc(16);
-        defer(tls.Free, (nint)16, ref ᒐ);
-        TPgno needSyncPgno = default;
-        TPgno origPgno = default;
-        uintptr pPgOld = default;
-        uintptr v3 = default;
-        int32 rc = default;
-        int32 v1 = default;
-        bool v2 = default;
-        uintptr _ᴛ1 = default;
-        _ = needSyncPgno;
-        _ = origPgno;
-        _ = pPgOld;
-        _ = rc;
-        _ = v1;
-        _ = v2;
-        _ = v3;
-        needSyncPgno = (uint32)0;
-        if ((@unsafe.Pointer.To<TPager>((@unsafe.Pointer)pPager)).Value.FtempFile != 0) {
-            rc = _sqlite3PagerWrite(tls, pPg);
-            if (rc != 0) {
-                r = rc; goto ᒐdone;
-            }
-        }
-        v2 = (libc.Int32FromUint16((@unsafe.Pointer.To<TDbPage>((@unsafe.Pointer)pPg)).Value.Fflags) & (int32)PGHDR_DIRTY) != 0; if (v2) {
-            v1 = _subjournalPageIfRequired(tls, pPg);
-            rc = v1;
-        }
-        if (v2 && SQLITE_OK != v1) {
+internal static int32 /*r*/ _sqlite3PagerMovepage(ж<libc.TLS> tls, uintptr pPager, uintptr pPg, TPgno pgno, int32 isCommit) { int32 r = default; GoFrame ᒐ = default; try {
+    var bp = tls.Alloc(16);
+    defer(tls.Free, (nint)16, ref ᒐ);
+    TPgno needSyncPgno = default, origPgno = default;
+    uintptr pPgOld = default, v3 = default;
+    int32 rc = default, v1 = default;
+    bool v2 = default;
+    uintptr _ᴛ1 = default;
+    _ = needSyncPgno;
+    _ = origPgno;
+    _ = pPgOld;
+    _ = rc;
+    _ = v1;
+    _ = v2;
+    _ = v3;
+    needSyncPgno = (uint32)0;
+    if ((@unsafe.Pointer.To<TPager>((@unsafe.Pointer)pPager)).Value.FtempFile != 0) {
+        rc = _sqlite3PagerWrite(tls, pPg);
+        if (rc != 0) {
             r = rc; goto ᒐdone;
         }
-        if ((libc.Int32FromUint16((@unsafe.Pointer.To<TDbPage>((@unsafe.Pointer)pPg)).Value.Fflags) & (int32)PGHDR_NEED_SYNC) != 0 && !(isCommit != 0)) {
-            needSyncPgno = (@unsafe.Pointer.To<TDbPage>((@unsafe.Pointer)pPg)).Value.Fpgno;
+    }
+    v2 = (libc.Int32FromUint16((@unsafe.Pointer.To<TDbPage>((@unsafe.Pointer)pPg)).Value.Fflags) & (int32)PGHDR_DIRTY) != 0; if (v2) {
+        v1 = _subjournalPageIfRequired(tls, pPg);
+        rc = v1;
+    }
+    if (v2 && SQLITE_OK != v1) {
+        r = rc; goto ᒐdone;
+    }
+    if ((libc.Int32FromUint16((@unsafe.Pointer.To<TDbPage>((@unsafe.Pointer)pPg)).Value.Fflags) & (int32)PGHDR_NEED_SYNC) != 0 && !(isCommit != 0)) {
+        needSyncPgno = (@unsafe.Pointer.To<TDbPage>((@unsafe.Pointer)pPg)).Value.Fpgno;
+    }
+    v3 = pPg + 52;
+    var evalᴛ1 = libc.Int32FromInt32(PGHDR_NEED_SYNC);
+    (@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v3)).Value = (Tu16)((int32)(~@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v3)) & ~evalᴛ1);
+    pPgOld = _sqlite3PagerLookup(tls, pPager, pgno);
+    if (pPgOld != 0) {
+        if ((@unsafe.Pointer.To<TPgHdr>((@unsafe.Pointer)pPgOld)).Value.FnRef > (int64)1) {
+            _sqlite3PagerUnrefNotNull(tls, pPgOld);
+            r = _sqlite3CorruptError(tls, (int32)66421); goto ᒐdone;
         }
         v3 = pPg + 52;
-        (@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v3)).Value = (Tu16)((int32)(~@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v3)) & ~libc.Int32FromInt32(PGHDR_NEED_SYNC));
-        pPgOld = _sqlite3PagerLookup(tls, pPager, pgno);
-        if (pPgOld != 0) {
-            if ((@unsafe.Pointer.To<TPgHdr>((@unsafe.Pointer)pPgOld)).Value.FnRef > (int64)1) {
-                _sqlite3PagerUnrefNotNull(tls, pPgOld);
-                r = _sqlite3CorruptError(tls, (int32)66421); goto ᒐdone;
-            }
-            v3 = pPg + 52;
-            (@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v3)).Value = (Tu16)((int32)(~@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v3)) | libc.Int32FromUint16((@unsafe.Pointer.To<TPgHdr>((@unsafe.Pointer)pPgOld)).Value.Fflags) & libc.Int32FromInt32(PGHDR_NEED_SYNC));
-            if ((@unsafe.Pointer.To<TPager>((@unsafe.Pointer)pPager)).Value.FtempFile != 0) {
-                _sqlite3PcacheMove(tls, pPgOld, (@unsafe.Pointer.To<TPager>((@unsafe.Pointer)pPager)).Value.FdbSize + (uint32)1);
-            } else {
-                _sqlite3PcacheDrop(tls, pPgOld);
-            }
+        var evalᴛ2 = libc.Int32FromUint16((@unsafe.Pointer.To<TPgHdr>((@unsafe.Pointer)pPgOld)).Value.Fflags);
+        var evalᴛ3 = libc.Int32FromInt32(PGHDR_NEED_SYNC);
+        (@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v3)).Value = (Tu16)((int32)(~@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v3)) | evalᴛ2 & evalᴛ3);
+        if ((@unsafe.Pointer.To<TPager>((@unsafe.Pointer)pPager)).Value.FtempFile != 0) {
+            _sqlite3PcacheMove(tls, pPgOld, (@unsafe.Pointer.To<TPager>((@unsafe.Pointer)pPager)).Value.FdbSize + (uint32)1);
+        } else {
+            _sqlite3PcacheDrop(tls, pPgOld);
         }
-        origPgno = (@unsafe.Pointer.To<TDbPage>((@unsafe.Pointer)pPg)).Value.Fpgno;
-        _sqlite3PcacheMove(tls, pPg, pgno);
-        _sqlite3PcacheMakeDirty(ref (tls).DerefOrNull(), pPg);
-        if ((@unsafe.Pointer.To<TPager>((@unsafe.Pointer)pPager)).Value.FtempFile != 0 && pPgOld != 0) {
-            _sqlite3PcacheMove(tls, pPgOld, origPgno);
-            _sqlite3PagerUnrefNotNull(tls, pPgOld);
-        }
-        if (needSyncPgno != 0) {
-            rc = _sqlite3PagerGet(tls, pPager, needSyncPgno, bp, 0);
-            if (rc != SQLITE_OK) {
-                if (needSyncPgno <= (@unsafe.Pointer.To<TPager>((@unsafe.Pointer)pPager)).Value.FdbOrigSize) {
-                    _sqlite3BitvecClear(tls, (@unsafe.Pointer.To<TPager>((@unsafe.Pointer)pPager)).Value.FpInJournal, needSyncPgno, (@unsafe.Pointer.To<TPager>((@unsafe.Pointer)pPager)).Value.FpTmpSpace);
-                }
-                r = rc; goto ᒐdone;
-            }
-            v3 = ~@unsafe.Pointer.To<uintptr>(__ccgo_ptr(bp)) + 52;
-            (@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v3)).Value = (Tu16)((int32)(~@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v3)) | libc.Int32FromInt32(PGHDR_NEED_SYNC));
-            _sqlite3PcacheMakeDirty(ref (tls).DerefOrNull(), ~@unsafe.Pointer.To<uintptr>(__ccgo_ptr(bp)));
-            _sqlite3PagerUnrefNotNull(tls, ~@unsafe.Pointer.To<uintptr>(__ccgo_ptr(bp)));
-        }
-        r = SQLITE_OK;
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-    ᒐdone: return r;
-}
+    origPgno = (@unsafe.Pointer.To<TDbPage>((@unsafe.Pointer)pPg)).Value.Fpgno;
+    _sqlite3PcacheMove(tls, pPg, pgno);
+    _sqlite3PcacheMakeDirty(ref (tls).DerefOrNull(), pPg);
+    if ((@unsafe.Pointer.To<TPager>((@unsafe.Pointer)pPager)).Value.FtempFile != 0 && pPgOld != 0) {
+        _sqlite3PcacheMove(tls, pPgOld, origPgno);
+        _sqlite3PagerUnrefNotNull(tls, pPgOld);
+    }
+    if (needSyncPgno != 0) {
+        rc = _sqlite3PagerGet(tls, pPager, needSyncPgno, bp, 0);
+        if (rc != SQLITE_OK) {
+            if (needSyncPgno <= (@unsafe.Pointer.To<TPager>((@unsafe.Pointer)pPager)).Value.FdbOrigSize) {
+                _sqlite3BitvecClear(tls, (@unsafe.Pointer.To<TPager>((@unsafe.Pointer)pPager)).Value.FpInJournal, needSyncPgno, (@unsafe.Pointer.To<TPager>((@unsafe.Pointer)pPager)).Value.FpTmpSpace);
+            }
+            r = rc; goto ᒐdone;
+        }
+        v3 = ~@unsafe.Pointer.To<uintptr>(__ccgo_ptr(bp)) + 52;
+        var evalᴛ4 = libc.Int32FromInt32(PGHDR_NEED_SYNC);
+        (@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v3)).Value = (Tu16)((int32)(~@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v3)) | evalᴛ4);
+        _sqlite3PcacheMakeDirty(ref (tls).DerefOrNull(), ~@unsafe.Pointer.To<uintptr>(__ccgo_ptr(bp)));
+        _sqlite3PagerUnrefNotNull(tls, ~@unsafe.Pointer.To<uintptr>(__ccgo_ptr(bp)));
+    }
+    r = SQLITE_OK;
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } ᒐdone: return r; }
 
 internal static int32 /*r*/ _sqlite3PagerSavepoint(ж<libc.TLS> tls, uintptr pPager, int32 op, int32 iSavepoint) {
-    int32 ii = default;
-    int32 nNew = default;
-    int32 rc = default;
-    int32 v1 = default;
-    uintptr pRel = default;
-    uintptr pSavepoint = default;
-    uintptr v3 = default;
+    int32 ii = default, nNew = default, rc = default, v1 = default;
+    uintptr pRel = default, pSavepoint = default, v3 = default;
     Ti64 sz = default;
     _ = ii;
     _ = nNew;
@@ -13607,7 +13321,8 @@ _2:;
             pRel = (@unsafe.Pointer.To<TPager>((@unsafe.Pointer)pPager)).Value.FaSavepoint + (uintptr)nNew * 56;
             if ((@unsafe.Pointer.To<TPagerSavepoint>((@unsafe.Pointer)pRel)).Value.FbTruncateOnRelease != 0 && (@unsafe.Pointer.To<Tsqlite3_file>((@unsafe.Pointer)(@unsafe.Pointer.To<TPager>((@unsafe.Pointer)pPager)).Value.Fsjfd)).Value.FpMethods != (uintptr)0) {
                 if (_sqlite3JournalIsInMemory(ref (tls).DerefOrNull(), (@unsafe.Pointer.To<TPager>((@unsafe.Pointer)pPager)).Value.Fsjfd) != 0) {
-                    sz = ((@unsafe.Pointer.To<TPager>((@unsafe.Pointer)pPager)).Value.FpageSize + (int64)4) * libc.Int64FromUint32((@unsafe.Pointer.To<TPagerSavepoint>((@unsafe.Pointer)pRel)).Value.FiSubRec);
+                    var evalᴛ1 = libc.Int64FromUint32((@unsafe.Pointer.To<TPagerSavepoint>((@unsafe.Pointer)pRel)).Value.FiSubRec);
+                    sz = ((@unsafe.Pointer.To<TPager>((@unsafe.Pointer)pPager)).Value.FpageSize + (int64)4) * evalᴛ1;
                     rc = _sqlite3OsTruncate(tls, (@unsafe.Pointer.To<TPager>((@unsafe.Pointer)pPager)).Value.Fsjfd, sz);
                 }
                 (@unsafe.Pointer.To<TPager>((@unsafe.Pointer)pPager)).Value.FnSubRec = (@unsafe.Pointer.To<TPagerSavepoint>((@unsafe.Pointer)pRel)).Value.FiSubRec;
@@ -13665,24 +13380,28 @@ internal static void _sqlite3PagerSetFlags(ref libc.TLS tls, uintptr pPager, uin
     (@unsafe.Pointer.To<TPager>((@unsafe.Pointer)pPager)).Value.FwalSyncFlags = libc.Uint8FromInt32(libc.Int32FromUint8((@unsafe.Pointer.To<TPager>((@unsafe.Pointer)pPager)).Value.FsyncFlags).Lsh((int64)(libc.Int32FromInt32(2))));
     if ((@unsafe.Pointer.To<TPager>((@unsafe.Pointer)pPager)).Value.FfullSync != 0) {
         v2 = pPager + 15;
-        (@unsafe.Pointer.To<Tu8>((@unsafe.Pointer)v2)).Value = (Tu8)((int32)(~@unsafe.Pointer.To<Tu8>((@unsafe.Pointer)v2)) | libc.Int32FromUint8((@unsafe.Pointer.To<TPager>((@unsafe.Pointer)pPager)).Value.FsyncFlags));
+        var evalᴛ1 = libc.Int32FromUint8((@unsafe.Pointer.To<TPager>((@unsafe.Pointer)pPager)).Value.FsyncFlags);
+        (@unsafe.Pointer.To<Tu8>((@unsafe.Pointer)v2)).Value = (Tu8)((int32)(~@unsafe.Pointer.To<Tu8>((@unsafe.Pointer)v2)) | evalᴛ1);
     }
     if ((pgFlags & (uint32)PAGER_CKPT_FULLFSYNC) != 0 && !((@unsafe.Pointer.To<TPager>((@unsafe.Pointer)pPager)).Value.FnoSync != 0)) {
         v2 = pPager + 15;
-        (@unsafe.Pointer.To<Tu8>((@unsafe.Pointer)v2)).Value = (Tu8)((int32)(~@unsafe.Pointer.To<Tu8>((@unsafe.Pointer)v2)) | libc.Int32FromInt32(SQLITE_SYNC_FULL).Lsh((int64)(libc.Int32FromInt32(2))));
+        var evalᴛ2 = libc.Int32FromInt32(SQLITE_SYNC_FULL);
+        var evalᴛ3 = libc.Int32FromInt32(2);
+        (@unsafe.Pointer.To<Tu8>((@unsafe.Pointer)v2)).Value = (Tu8)((int32)(~@unsafe.Pointer.To<Tu8>((@unsafe.Pointer)v2)) | evalᴛ2.Lsh((int64)(evalᴛ3)));
     }
     if ((pgFlags & (uint32)PAGER_CACHESPILL) != 0) {
         v2 = pPager + 25;
-        (@unsafe.Pointer.To<Tu8>((@unsafe.Pointer)v2)).Value = (Tu8)((int32)(~@unsafe.Pointer.To<Tu8>((@unsafe.Pointer)v2)) & ~libc.Int32FromInt32(SPILLFLAG_OFF));
+        var evalᴛ4 = libc.Int32FromInt32(SPILLFLAG_OFF);
+        (@unsafe.Pointer.To<Tu8>((@unsafe.Pointer)v2)).Value = (Tu8)((int32)(~@unsafe.Pointer.To<Tu8>((@unsafe.Pointer)v2)) & ~evalᴛ4);
     } else {
         v2 = pPager + 25;
-        (@unsafe.Pointer.To<Tu8>((@unsafe.Pointer)v2)).Value = (Tu8)((int32)(~@unsafe.Pointer.To<Tu8>((@unsafe.Pointer)v2)) | libc.Int32FromInt32(SPILLFLAG_OFF));
+        var evalᴛ5 = libc.Int32FromInt32(SPILLFLAG_OFF);
+        (@unsafe.Pointer.To<Tu8>((@unsafe.Pointer)v2)).Value = (Tu8)((int32)(~@unsafe.Pointer.To<Tu8>((@unsafe.Pointer)v2)) | evalᴛ5);
     }
 }
 
 internal static void _sqlite3ParseObjectReset(ж<libc.TLS> tls, @unsafe.Pointer pParse) {
-    uintptr db = default;
-    uintptr pCleanup = default;
+    uintptr db = default, pCleanup = default;
     int32 v1 = default;
     _ = db;
     _ = pCleanup;
@@ -13714,8 +13433,7 @@ internal static void _sqlite3ParseObjectReset(ж<libc.TLS> tls, @unsafe.Pointer 
 }
 
 internal static void _sqlite3Parser(ж<libc.TLS> tls, uintptr yyp, int32 yymajor, TToken yyminor) {
-    uintptr pParse = default;
-    uintptr yypParser = default;
+    uintptr pParse = default, yypParser = default;
     uint16 yyact = default;
     ref var yyminorunion = ref heap(new TYYMINORTYPE(), out var Ꮡyyminorunion);
     uint32 yyruleno = default;
@@ -13762,8 +13480,7 @@ internal static void _sqlite3Parser(ж<libc.TLS> tls, uintptr yyp, int32 yymajor
 }
 
 internal static void _sqlite3ParserFinalize(ж<libc.TLS> tls, uintptr p) {
-    uintptr pParser = default;
-    uintptr yytos = default;
+    uintptr pParser = default, yytos = default;
     _ = pParser;
     _ = yytos;
     pParser = p;
@@ -13784,10 +13501,13 @@ internal static void _sqlite3PcacheMakeDirty(ref libc.TLS tls, uintptr p) {
     _ = v1;
     if ((libc.Int32FromUint16((@unsafe.Pointer.To<TPgHdr>((@unsafe.Pointer)p)).Value.Fflags) & (libc.Int32FromInt32(PGHDR_CLEAN) | libc.Int32FromInt32(PGHDR_DONT_WRITE))) != 0) {
         v1 = p + 52;
-        (@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v1)).Value = (Tu16)((int32)(~@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v1)) & ~libc.Int32FromInt32(PGHDR_DONT_WRITE));
+        var evalᴛ1 = libc.Int32FromInt32(PGHDR_DONT_WRITE);
+        (@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v1)).Value = (Tu16)((int32)(~@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v1)) & ~evalᴛ1);
         if ((libc.Int32FromUint16((@unsafe.Pointer.To<TPgHdr>((@unsafe.Pointer)p)).Value.Fflags) & (int32)PGHDR_CLEAN) != 0) {
             v1 = p + 52;
-            (@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v1)).Value = (Tu16)((int32)(~@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v1)) ^ (libc.Int32FromInt32(PGHDR_DIRTY) | libc.Int32FromInt32(PGHDR_CLEAN)));
+            var evalᴛ2 = libc.Int32FromInt32(PGHDR_DIRTY);
+            var evalᴛ3 = libc.Int32FromInt32(PGHDR_CLEAN);
+            (@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v1)).Value = (Tu16)((int32)(~@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v1)) ^ (evalᴛ2 | evalᴛ3));
             _pcacheManageDirtyList(ref tls, p, (uint8)PCACHE_DIRTYLIST_ADD);
         }
     }
@@ -13811,15 +13531,23 @@ internal static void _sqlite3PcacheRelease(ж<libc.TLS> tls, uintptr p) {
     }
 }
 
-internal static int32 /*r*/ _sqlite3PcacheSetPageSize(ж<libc.TLS> tls, uintptr pCache, int32 szPage) {
+internal static partial int32 /*r*/ _sqlite3PcacheSetPageSize(ж<libc.TLS> tls, uintptr pCache, int32 szPage) {
     uintptr pNew = default;
     _ = pNew;
     if ((@unsafe.Pointer.To<TPCache>((@unsafe.Pointer)pCache)).Value.FszPage != 0) {
-        pNew = GoFuncCookie.Func<Func<ж<libc.TLS>, int32, int32, int32, uintptr>>(_sqlite3Config.Fpcache2.FxCreate)(tls, szPage, libc.Int32FromUint64(libc.Uint64FromInt32((@unsafe.Pointer.To<TPCache>((@unsafe.Pointer)pCache)).Value.FszExtra) + ((libc.Uint64FromInt64(80) + libc.Uint64FromInt32(7)) & libc.Uint64FromInt32(~libc.Int32FromInt32(7)))), libc.Int32FromUint8((@unsafe.Pointer.To<TPCache>((@unsafe.Pointer)pCache)).Value.FbPurgeable));
+        var evalᴛ1 = libc.Uint64FromInt32((@unsafe.Pointer.To<TPCache>((@unsafe.Pointer)pCache)).Value.FszExtra);
+        var evalᴛ2 = libc.Uint64FromInt64(80);
+        var evalᴛ3 = libc.Uint64FromInt32(7);
+        var evalᴛ4 = libc.Int32FromInt32(7);
+        var evalᴛ5 = libc.Uint64FromInt32(~evalᴛ4);
+        var evalᴛ6 = libc.Int32FromUint64(evalᴛ1 + ((evalᴛ2 + evalᴛ3) & evalᴛ5));
+        var evalᴛ7 = libc.Int32FromUint8((@unsafe.Pointer.To<TPCache>((@unsafe.Pointer)pCache)).Value.FbPurgeable);
+        pNew = GoFuncCookie.Func<Func<ж<libc.TLS>, int32, int32, int32, uintptr>>(_sqlite3Config.Fpcache2.FxCreate)(tls, szPage, evalᴛ6, evalᴛ7);
         if (pNew == (uintptr)0) {
             return (int32)SQLITE_NOMEM;
         }
-        GoFuncCookie.Func<Action<ж<libc.TLS>, uintptr, int32>>(_sqlite3Config.Fpcache2.FxCachesize)(tls, pNew, _numberOfCachePages(ref (tls).DerefOrNull(), pCache));
+        var evalᴛ8 = _numberOfCachePages(ref (tls).DerefOrNull(), pCache);
+        GoFuncCookie.Func<Action<ж<libc.TLS>, uintptr, int32>>(_sqlite3Config.Fpcache2.FxCachesize)(tls, pNew, evalᴛ8);
         if ((@unsafe.Pointer.To<TPCache>((@unsafe.Pointer)pCache)).Value.FpCache != 0) {
             GoFuncCookie.Func<Action<ж<libc.TLS>, uintptr>>(_sqlite3Config.Fpcache2.FxDestroy)(tls, (@unsafe.Pointer.To<TPCache>((@unsafe.Pointer)pCache)).Value.FpCache);
         }
@@ -13831,7 +13559,10 @@ internal static int32 /*r*/ _sqlite3PcacheSetPageSize(ж<libc.TLS> tls, uintptr 
 
 internal static void _sqlite3RecordErrorOffsetOfExpr(ref libc.TLS tls, uintptr db, uintptr pExpr) {
     while (pExpr != 0) {
-        if ((Tu32)((@unsafe.Pointer.To<TExpr>((@unsafe.Pointer)pExpr)).Value.Fflags & libc.Uint32FromInt32(libc.Int32FromInt32(EP_Reduced) | libc.Int32FromInt32(EP_TokenOnly))) != (uint32)0) {
+        var evalᴛ1 = libc.Int32FromInt32(EP_Reduced);
+        var evalᴛ2 = libc.Int32FromInt32(EP_TokenOnly);
+        var evalᴛ3 = libc.Uint32FromInt32(evalᴛ1 | evalᴛ2);
+        if ((Tu32)((@unsafe.Pointer.To<TExpr>((@unsafe.Pointer)pExpr)).Value.Fflags & evalᴛ3) != (uint32)0) {
             return;
         }
         if ((Tu32)((@unsafe.Pointer.To<TExpr>((@unsafe.Pointer)pExpr)).Value.Fflags & libc.Uint32FromInt32(libc.Int32FromInt32(EP_OuterON) | libc.Int32FromInt32(EP_InnerON))) != (uint32)0 || ~@unsafe.Pointer.To<int32>((@unsafe.Pointer)(pExpr + 52)) <= 0) {
@@ -13843,7 +13574,9 @@ internal static void _sqlite3RecordErrorOffsetOfExpr(ref libc.TLS tls, uintptr d
     if (pExpr == (uintptr)0) {
         return;
     }
-    if ((Tu32)((@unsafe.Pointer.To<TExpr>((@unsafe.Pointer)pExpr)).Value.Fflags & libc.Uint32FromInt32(libc.Int32FromInt32(EP_FromDDL))) != (uint32)0) {
+    var evalᴛ4 = libc.Int32FromInt32(EP_FromDDL);
+    var evalᴛ5 = libc.Uint32FromInt32(evalᴛ4);
+    if ((Tu32)((@unsafe.Pointer.To<TExpr>((@unsafe.Pointer)pExpr)).Value.Fflags & evalᴛ5) != (uint32)0) {
         return;
     }
     (@unsafe.Pointer.To<Tsqlite3>((@unsafe.Pointer)db)).Value.FerrByteOffset = ~@unsafe.Pointer.To<int32>((@unsafe.Pointer)(pExpr + 52));
@@ -13897,8 +13630,7 @@ internal static uintptr /*r*/ _sqlite3RenameTokenMap(ж<libc.TLS> tls, uintptr p
 
 internal static void _sqlite3ResetAllSchemasOfConnection(ж<libc.TLS> tls, uintptr db) {
     int32 i = default;
-    uintptr pDb = default;
-    uintptr v2 = default;
+    uintptr pDb = default, v2 = default;
     _ = i;
     _ = pDb;
     _ = v2;
@@ -13914,14 +13646,19 @@ internal static void _sqlite3ResetAllSchemasOfConnection(ж<libc.TLS> tls, uintp
                 _sqlite3SchemaClear(tls, (@unsafe.Pointer.To<TDb>((@unsafe.Pointer)pDb)).Value.FpSchema);
             } else {
                 v2 = (@unsafe.Pointer.To<TDb>(__ccgo_ptr((@unsafe.Pointer.To<Tsqlite3>((@unsafe.Pointer)db)).Value.FaDb + (uintptr)i * 32))).Value.FpSchema + 114;
-                (@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v2)).Value = (Tu16)((int32)(~@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v2)) | libc.Int32FromInt32(DB_ResetWanted));
+                var evalᴛ1 = libc.Int32FromInt32(DB_ResetWanted);
+                (@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v2)).Value = (Tu16)((int32)(~@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v2)) | evalᴛ1);
             }
         }
         goto _1;
 _1:;
         i = i + 1;
     }
-    (@unsafe.Pointer.To<Tu32>(__ccgo_ptr(db + 44))).Value &= libc.Uint32FromInt32(~(libc.Int32FromInt32(DBFLAG_SchemaChange) | libc.Int32FromInt32(DBFLAG_SchemaKnownOk)));
+    var evalᴛ2 = __ccgo_ptr(db + 44);
+    var evalᴛ3 = libc.Int32FromInt32(DBFLAG_SchemaChange);
+    var evalᴛ4 = libc.Int32FromInt32(DBFLAG_SchemaKnownOk);
+    var evalᴛ5 = libc.Uint32FromInt32(~(evalᴛ3 | evalᴛ4));
+    (@unsafe.Pointer.To<Tu32>(evalᴛ2)).Value &= evalᴛ5;
     _sqlite3VtabUnlockList(tls, db);
     _sqlite3BtreeLeaveAll(tls, db);
     if ((@unsafe.Pointer.To<Tsqlite3>((@unsafe.Pointer)db)).Value.FnSchemaLock == (uint32)0) {
@@ -13936,10 +13673,15 @@ internal static void _sqlite3ResetOneSchema(ж<libc.TLS> tls, uintptr db, int32 
     _ = v1;
     if (iDb >= 0) {
         v1 = (@unsafe.Pointer.To<TDb>(__ccgo_ptr((@unsafe.Pointer.To<Tsqlite3>((@unsafe.Pointer)db)).Value.FaDb + (uintptr)iDb * 32))).Value.FpSchema + 114;
-        (@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v1)).Value = (Tu16)((int32)(~@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v1)) | libc.Int32FromInt32(DB_ResetWanted));
+        var evalᴛ1 = libc.Int32FromInt32(DB_ResetWanted);
+        (@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v1)).Value = (Tu16)((int32)(~@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v1)) | evalᴛ1);
         v1 = (@unsafe.Pointer.To<TDb>(__ccgo_ptr((@unsafe.Pointer.To<Tsqlite3>((@unsafe.Pointer)db)).Value.FaDb + 1 * 32))).Value.FpSchema + 114;
-        (@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v1)).Value = (Tu16)((int32)(~@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v1)) | libc.Int32FromInt32(DB_ResetWanted));
-        (@unsafe.Pointer.To<Tu32>(__ccgo_ptr(db + 44))).Value &= libc.Uint32FromInt32(~libc.Int32FromInt32(DBFLAG_SchemaKnownOk));
+        var evalᴛ2 = libc.Int32FromInt32(DB_ResetWanted);
+        (@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v1)).Value = (Tu16)((int32)(~@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v1)) | evalᴛ2);
+        var evalᴛ3 = __ccgo_ptr(db + 44);
+        var evalᴛ4 = libc.Int32FromInt32(DBFLAG_SchemaKnownOk);
+        var evalᴛ5 = libc.Uint32FromInt32(~evalᴛ4);
+        (@unsafe.Pointer.To<Tu32>(evalᴛ3)).Value &= evalᴛ5;
     }
     if ((@unsafe.Pointer.To<Tsqlite3>((@unsafe.Pointer)db)).Value.FnSchemaLock == (uint32)0) {
         i = 0;
@@ -13949,7 +13691,10 @@ internal static void _sqlite3ResetOneSchema(ж<libc.TLS> tls, uintptr db, int32 
             }
             if ((libc.Int32FromUint16((@unsafe.Pointer.To<TSchema>((@unsafe.Pointer)(@unsafe.Pointer.To<TDb>(__ccgo_ptr((@unsafe.Pointer.To<Tsqlite3>((@unsafe.Pointer)db)).Value.FaDb + (uintptr)i * 32))).Value.FpSchema)).Value.FschemaFlags) & (int32)DB_ResetWanted) == (int32)DB_ResetWanted) {
                 _sqlite3SchemaClear(tls, (@unsafe.Pointer.To<TDb>(__ccgo_ptr((@unsafe.Pointer.To<Tsqlite3>((@unsafe.Pointer)db)).Value.FaDb + (uintptr)i * 32))).Value.FpSchema);
-                (@unsafe.Pointer.To<Tu32>(__ccgo_ptr(db + 44))).Value &= libc.Uint32FromInt32(~libc.Int32FromInt32(DBFLAG_SchemaKnownOk));
+                var evalᴛ6 = __ccgo_ptr(db + 44);
+                var evalᴛ7 = libc.Int32FromInt32(DBFLAG_SchemaKnownOk);
+                var evalᴛ8 = libc.Uint32FromInt32(~evalᴛ7);
+                (@unsafe.Pointer.To<Tu32>(evalᴛ6)).Value &= evalᴛ8;
             }
             goto _3;
 _3:;
@@ -13958,129 +13703,160 @@ _3:;
     }
 }
 
-internal static int32 /*r*/ _sqlite3ResolveExprListNames(ж<libc.TLS> tls, uintptr pNC, uintptr pList) {
-    int32 r = default;
-    GoFrame ᒐ = default;
-    try {
-        var bp = tls.Alloc(48);
-        defer(tls.Free, (nint)48, ref ᒐ);
-        int32 i = default;
-        int32 savedHasAgg = default;
-        uintptr pExpr = default;
-        TWalker _ᴛ1 = new();
-        _ = i;
-        _ = pExpr;
-        _ = savedHasAgg;
-        savedHasAgg = 0;
-        if (pList == (uintptr)0) {
-            r = SQLITE_OK; goto ᒐdone;
-        }
-        (@unsafe.Pointer.To<TWalker>(__ccgo_ptr(bp))).Value.FpParse = (@unsafe.Pointer.To<TNameContext>((@unsafe.Pointer)pNC)).Value.FpParse;
-        (@unsafe.Pointer.To<TWalker>(__ccgo_ptr(bp))).Value.FxExprCallback = __ccgo_fp(_resolveExprStep);
-        (@unsafe.Pointer.To<TWalker>(__ccgo_ptr(bp))).Value.FxSelectCallback = __ccgo_fp(_resolveSelectStep);
-        (@unsafe.Pointer.To<TWalker>(__ccgo_ptr(bp))).Value.FxSelectCallback2 = (uintptr)0;
-        (@unsafe.Pointer.To<uintptr>(@unsafe.Add(@unsafe.Pointer.FromPinnedBox(@unsafe.Pointer.To<TWalker>(__ccgo_ptr(bp)).of(TWalker.ᏑFu)), 0))).Value = pNC;
-        savedHasAgg = (@unsafe.Pointer.To<TNameContext>((@unsafe.Pointer)pNC)).Value.FncFlags & (libc.Int32FromInt32(NC_HasAgg) | libc.Int32FromInt32(NC_MinMaxAgg) | libc.Int32FromInt32(NC_HasWin) | libc.Int32FromInt32(NC_OrderAgg));
-        (@unsafe.Pointer.To<int32>(__ccgo_ptr(pNC + 40))).Value &= ~(libc.Int32FromInt32(NC_HasAgg) | libc.Int32FromInt32(NC_MinMaxAgg) | libc.Int32FromInt32(NC_HasWin) | libc.Int32FromInt32(NC_OrderAgg));
-        i = 0;
-        for (;;) {
-            if (!(i < (@unsafe.Pointer.To<TExprList>((@unsafe.Pointer)pList)).Value.FnExpr)) {
-                break;
-            }
-            pExpr = (@unsafe.Pointer.To<TExprList_item>((@unsafe.Pointer)(pList + 8 + (uintptr)i * 32))).Value.FpExpr;
-            if (pExpr == (uintptr)0) {
-                goto _1;
-            }
-            (@unsafe.Pointer.To<int32>(__ccgo_ptr((@unsafe.Pointer.To<TWalker>(__ccgo_ptr(bp))).Value.FpParse + 336))).Value += (@unsafe.Pointer.To<TExpr>((@unsafe.Pointer)pExpr)).Value.FnHeight;
-            if (_sqlite3ExprCheckHeight(tls, (@unsafe.Pointer.To<TWalker>(__ccgo_ptr(bp))).Value.FpParse, (@unsafe.Pointer.To<TParse>((@unsafe.Pointer)(@unsafe.Pointer.To<TWalker>(__ccgo_ptr(bp))).Value.FpParse)).Value.FnHeight) != 0) {
-                r = (int32)SQLITE_ERROR; goto ᒐdone;
-            }
-            _sqlite3WalkExprNN(tls, bp, pExpr);
-            (@unsafe.Pointer.To<int32>(__ccgo_ptr((@unsafe.Pointer.To<TWalker>(__ccgo_ptr(bp))).Value.FpParse + 336))).Value -= (@unsafe.Pointer.To<TExpr>((@unsafe.Pointer)pExpr)).Value.FnHeight;
-            if (((@unsafe.Pointer.To<TNameContext>((@unsafe.Pointer)pNC)).Value.FncFlags & (libc.Int32FromInt32(NC_HasAgg) | libc.Int32FromInt32(NC_MinMaxAgg) | libc.Int32FromInt32(NC_HasWin) | libc.Int32FromInt32(NC_OrderAgg))) != 0) {
-                (@unsafe.Pointer.To<Tu32>(__ccgo_ptr(pExpr + 4))).Value |= libc.Uint32FromInt32((@unsafe.Pointer.To<TNameContext>((@unsafe.Pointer)pNC)).Value.FncFlags & (libc.Int32FromInt32(NC_HasAgg) | libc.Int32FromInt32(NC_HasWin)));
-                savedHasAgg = savedHasAgg | (@unsafe.Pointer.To<TNameContext>((@unsafe.Pointer)pNC)).Value.FncFlags & (libc.Int32FromInt32(NC_HasAgg) | libc.Int32FromInt32(NC_MinMaxAgg) | libc.Int32FromInt32(NC_HasWin) | libc.Int32FromInt32(NC_OrderAgg));
-                (@unsafe.Pointer.To<int32>(__ccgo_ptr(pNC + 40))).Value &= ~(libc.Int32FromInt32(NC_HasAgg) | libc.Int32FromInt32(NC_MinMaxAgg) | libc.Int32FromInt32(NC_HasWin) | libc.Int32FromInt32(NC_OrderAgg));
-            }
-            if ((@unsafe.Pointer.To<TParse>((@unsafe.Pointer)(@unsafe.Pointer.To<TWalker>(__ccgo_ptr(bp))).Value.FpParse)).Value.FnErr > 0) {
-                r = (int32)SQLITE_ERROR; goto ᒐdone;
-            }
-            goto _1;
-_1:;
-            i = i + 1;
-        }
-        (@unsafe.Pointer.To<int32>(__ccgo_ptr(pNC + 40))).Value |= savedHasAgg;
-        r = SQLITE_OK;
+internal static int32 /*r*/ _sqlite3ResolveExprListNames(ж<libc.TLS> tls, uintptr pNC, uintptr pList) { int32 r = default; GoFrame ᒐ = default; try {
+    var bp = tls.Alloc(48);
+    defer(tls.Free, (nint)48, ref ᒐ);
+    int32 i = default, savedHasAgg = default;
+    uintptr pExpr = default;
+    TWalker _ᴛ1 = new();
+    _ = i;
+    _ = pExpr;
+    _ = savedHasAgg;
+    savedHasAgg = 0;
+    if (pList == (uintptr)0) {
+        r = SQLITE_OK; goto ᒐdone;
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-    ᒐdone: return r;
-}
-
-internal static int32 /*r*/ _sqlite3ResolveExprNames(ж<libc.TLS> tls, uintptr pNC, uintptr pExpr) {
-    int32 r = default;
-    GoFrame ᒐ = default;
-    try {
-        var bp = tls.Alloc(48);
-        defer(tls.Free, (nint)48, ref ᒐ);
-        int32 savedHasAgg = default;
-        uintptr v1 = default;
-        TWalker _ᴛ1 = new();
-        _ = savedHasAgg;
-        _ = v1;
+    (@unsafe.Pointer.To<TWalker>(__ccgo_ptr(bp))).Value.FpParse = (@unsafe.Pointer.To<TNameContext>((@unsafe.Pointer)pNC)).Value.FpParse;
+    (@unsafe.Pointer.To<TWalker>(__ccgo_ptr(bp))).Value.FxExprCallback = __ccgo_fp(_resolveExprStep);
+    (@unsafe.Pointer.To<TWalker>(__ccgo_ptr(bp))).Value.FxSelectCallback = __ccgo_fp(_resolveSelectStep);
+    (@unsafe.Pointer.To<TWalker>(__ccgo_ptr(bp))).Value.FxSelectCallback2 = (uintptr)0;
+    (@unsafe.Pointer.To<uintptr>(@unsafe.Add(@unsafe.Pointer.FromPinnedBox(@unsafe.Pointer.To<TWalker>(__ccgo_ptr(bp)).of(TWalker.ᏑFu)), 0))).Value = pNC;
+    var evalᴛ1 = libc.Int32FromInt32(NC_HasAgg);
+    var evalᴛ2 = libc.Int32FromInt32(NC_MinMaxAgg);
+    var evalᴛ3 = libc.Int32FromInt32(NC_HasWin);
+    var evalᴛ4 = libc.Int32FromInt32(NC_OrderAgg);
+    savedHasAgg = (@unsafe.Pointer.To<TNameContext>((@unsafe.Pointer)pNC)).Value.FncFlags & (evalᴛ1 | evalᴛ2 | evalᴛ3 | evalᴛ4);
+    var evalᴛ5 = __ccgo_ptr(pNC + 40);
+    var evalᴛ6 = libc.Int32FromInt32(NC_HasAgg);
+    var evalᴛ7 = libc.Int32FromInt32(NC_MinMaxAgg);
+    var evalᴛ8 = libc.Int32FromInt32(NC_HasWin);
+    var evalᴛ9 = libc.Int32FromInt32(NC_OrderAgg);
+    (@unsafe.Pointer.To<int32>(evalᴛ5)).Value &= ~(evalᴛ6 | evalᴛ7 | evalᴛ8 | evalᴛ9);
+    i = 0;
+    for (;;) {
+        if (!(i < (@unsafe.Pointer.To<TExprList>((@unsafe.Pointer)pList)).Value.FnExpr)) {
+            break;
+        }
+        pExpr = (@unsafe.Pointer.To<TExprList_item>((@unsafe.Pointer)(pList + 8 + (uintptr)i * 32))).Value.FpExpr;
         if (pExpr == (uintptr)0) {
-            r = SQLITE_OK; goto ᒐdone;
+            goto _1;
         }
-        savedHasAgg = (@unsafe.Pointer.To<TNameContext>((@unsafe.Pointer)pNC)).Value.FncFlags & (libc.Int32FromInt32(NC_HasAgg) | libc.Int32FromInt32(NC_MinMaxAgg) | libc.Int32FromInt32(NC_HasWin) | libc.Int32FromInt32(NC_OrderAgg));
-        (@unsafe.Pointer.To<int32>(__ccgo_ptr(pNC + 40))).Value &= ~(libc.Int32FromInt32(NC_HasAgg) | libc.Int32FromInt32(NC_MinMaxAgg) | libc.Int32FromInt32(NC_HasWin) | libc.Int32FromInt32(NC_OrderAgg));
-        (@unsafe.Pointer.To<TWalker>(__ccgo_ptr(bp))).Value.FpParse = (@unsafe.Pointer.To<TNameContext>((@unsafe.Pointer)pNC)).Value.FpParse;
-        (@unsafe.Pointer.To<TWalker>(__ccgo_ptr(bp))).Value.FxExprCallback = __ccgo_fp(_resolveExprStep);
-        if (((@unsafe.Pointer.To<TNameContext>((@unsafe.Pointer)pNC)).Value.FncFlags & (int32)NC_NoSelect) != 0) {
-            v1 = (uintptr)0;
-        } else {
-            v1 = __ccgo_fp(_resolveSelectStep);
-        }
-        (@unsafe.Pointer.To<TWalker>(__ccgo_ptr(bp))).Value.FxSelectCallback = v1;
-        (@unsafe.Pointer.To<TWalker>(__ccgo_ptr(bp))).Value.FxSelectCallback2 = (uintptr)0;
-        (@unsafe.Pointer.To<uintptr>(@unsafe.Add(@unsafe.Pointer.FromPinnedBox(@unsafe.Pointer.To<TWalker>(__ccgo_ptr(bp)).of(TWalker.ᏑFu)), 0))).Value = pNC;
         (@unsafe.Pointer.To<int32>(__ccgo_ptr((@unsafe.Pointer.To<TWalker>(__ccgo_ptr(bp))).Value.FpParse + 336))).Value += (@unsafe.Pointer.To<TExpr>((@unsafe.Pointer)pExpr)).Value.FnHeight;
-        if (_sqlite3ExprCheckHeight(tls, (@unsafe.Pointer.To<TWalker>(__ccgo_ptr(bp))).Value.FpParse, (@unsafe.Pointer.To<TParse>((@unsafe.Pointer)(@unsafe.Pointer.To<TWalker>(__ccgo_ptr(bp))).Value.FpParse)).Value.FnHeight) != 0) {
+        var evalᴛ10 = __ccgo_ptr(bp);
+        var evalᴛ11 = __ccgo_ptr(bp);
+        if (_sqlite3ExprCheckHeight(tls, (@unsafe.Pointer.To<TWalker>(evalᴛ10)).Value.FpParse, (@unsafe.Pointer.To<TParse>((@unsafe.Pointer)(@unsafe.Pointer.To<TWalker>(evalᴛ11)).Value.FpParse)).Value.FnHeight) != 0) {
             r = (int32)SQLITE_ERROR; goto ᒐdone;
         }
         _sqlite3WalkExprNN(tls, bp, pExpr);
         (@unsafe.Pointer.To<int32>(__ccgo_ptr((@unsafe.Pointer.To<TWalker>(__ccgo_ptr(bp))).Value.FpParse + 336))).Value -= (@unsafe.Pointer.To<TExpr>((@unsafe.Pointer)pExpr)).Value.FnHeight;
-        (@unsafe.Pointer.To<Tu32>(__ccgo_ptr(pExpr + 4))).Value |= libc.Uint32FromInt32((@unsafe.Pointer.To<TNameContext>((@unsafe.Pointer)pNC)).Value.FncFlags & (libc.Int32FromInt32(NC_HasAgg) | libc.Int32FromInt32(NC_HasWin)));
-        (@unsafe.Pointer.To<int32>(__ccgo_ptr(pNC + 40))).Value |= savedHasAgg;
-        r = libc.BoolInt32((@unsafe.Pointer.To<TNameContext>((@unsafe.Pointer)pNC)).Value.FnNcErr > 0 || (@unsafe.Pointer.To<TParse>((@unsafe.Pointer)(@unsafe.Pointer.To<TWalker>(__ccgo_ptr(bp))).Value.FpParse)).Value.FnErr > 0);
+        var evalᴛ12 = libc.Int32FromInt32(NC_HasAgg);
+        var evalᴛ13 = libc.Int32FromInt32(NC_MinMaxAgg);
+        var evalᴛ14 = libc.Int32FromInt32(NC_HasWin);
+        var evalᴛ15 = libc.Int32FromInt32(NC_OrderAgg);
+        if (((@unsafe.Pointer.To<TNameContext>((@unsafe.Pointer)pNC)).Value.FncFlags & (evalᴛ12 | evalᴛ13 | evalᴛ14 | evalᴛ15)) != 0) {
+            var evalᴛ16 = __ccgo_ptr(pExpr + 4);
+            var evalᴛ17 = libc.Int32FromInt32(NC_HasAgg);
+            var evalᴛ18 = libc.Int32FromInt32(NC_HasWin);
+            var evalᴛ19 = libc.Uint32FromInt32((@unsafe.Pointer.To<TNameContext>((@unsafe.Pointer)pNC)).Value.FncFlags & (evalᴛ17 | evalᴛ18));
+            (@unsafe.Pointer.To<Tu32>(evalᴛ16)).Value |= evalᴛ19;
+            var evalᴛ20 = libc.Int32FromInt32(NC_HasAgg);
+            var evalᴛ21 = libc.Int32FromInt32(NC_MinMaxAgg);
+            var evalᴛ22 = libc.Int32FromInt32(NC_HasWin);
+            var evalᴛ23 = libc.Int32FromInt32(NC_OrderAgg);
+            savedHasAgg = savedHasAgg | (@unsafe.Pointer.To<TNameContext>((@unsafe.Pointer)pNC)).Value.FncFlags & (evalᴛ20 | evalᴛ21 | evalᴛ22 | evalᴛ23);
+            var evalᴛ24 = __ccgo_ptr(pNC + 40);
+            var evalᴛ25 = libc.Int32FromInt32(NC_HasAgg);
+            var evalᴛ26 = libc.Int32FromInt32(NC_MinMaxAgg);
+            var evalᴛ27 = libc.Int32FromInt32(NC_HasWin);
+            var evalᴛ28 = libc.Int32FromInt32(NC_OrderAgg);
+            (@unsafe.Pointer.To<int32>(evalᴛ24)).Value &= ~(evalᴛ25 | evalᴛ26 | evalᴛ27 | evalᴛ28);
+        }
+        if ((@unsafe.Pointer.To<TParse>((@unsafe.Pointer)(@unsafe.Pointer.To<TWalker>(__ccgo_ptr(bp))).Value.FpParse)).Value.FnErr > 0) {
+            r = (int32)SQLITE_ERROR; goto ᒐdone;
+        }
+        goto _1;
+_1:;
+        i = i + 1;
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-    ᒐdone: return r;
-}
+    (@unsafe.Pointer.To<int32>(__ccgo_ptr(pNC + 40))).Value |= savedHasAgg;
+    r = SQLITE_OK;
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } ᒐdone: return r; }
+
+internal static int32 /*r*/ _sqlite3ResolveExprNames(ж<libc.TLS> tls, uintptr pNC, uintptr pExpr) { int32 r = default; GoFrame ᒐ = default; try {
+    var bp = tls.Alloc(48);
+    defer(tls.Free, (nint)48, ref ᒐ);
+    int32 savedHasAgg = default;
+    uintptr v1 = default;
+    TWalker _ᴛ1 = new();
+    _ = savedHasAgg;
+    _ = v1;
+    if (pExpr == (uintptr)0) {
+        r = SQLITE_OK; goto ᒐdone;
+    }
+    var evalᴛ1 = libc.Int32FromInt32(NC_HasAgg);
+    var evalᴛ2 = libc.Int32FromInt32(NC_MinMaxAgg);
+    var evalᴛ3 = libc.Int32FromInt32(NC_HasWin);
+    var evalᴛ4 = libc.Int32FromInt32(NC_OrderAgg);
+    savedHasAgg = (@unsafe.Pointer.To<TNameContext>((@unsafe.Pointer)pNC)).Value.FncFlags & (evalᴛ1 | evalᴛ2 | evalᴛ3 | evalᴛ4);
+    var evalᴛ5 = __ccgo_ptr(pNC + 40);
+    var evalᴛ6 = libc.Int32FromInt32(NC_HasAgg);
+    var evalᴛ7 = libc.Int32FromInt32(NC_MinMaxAgg);
+    var evalᴛ8 = libc.Int32FromInt32(NC_HasWin);
+    var evalᴛ9 = libc.Int32FromInt32(NC_OrderAgg);
+    (@unsafe.Pointer.To<int32>(evalᴛ5)).Value &= ~(evalᴛ6 | evalᴛ7 | evalᴛ8 | evalᴛ9);
+    (@unsafe.Pointer.To<TWalker>(__ccgo_ptr(bp))).Value.FpParse = (@unsafe.Pointer.To<TNameContext>((@unsafe.Pointer)pNC)).Value.FpParse;
+    (@unsafe.Pointer.To<TWalker>(__ccgo_ptr(bp))).Value.FxExprCallback = __ccgo_fp(_resolveExprStep);
+    if (((@unsafe.Pointer.To<TNameContext>((@unsafe.Pointer)pNC)).Value.FncFlags & (int32)NC_NoSelect) != 0) {
+        v1 = (uintptr)0;
+    } else {
+        v1 = __ccgo_fp(_resolveSelectStep);
+    }
+    (@unsafe.Pointer.To<TWalker>(__ccgo_ptr(bp))).Value.FxSelectCallback = v1;
+    (@unsafe.Pointer.To<TWalker>(__ccgo_ptr(bp))).Value.FxSelectCallback2 = (uintptr)0;
+    (@unsafe.Pointer.To<uintptr>(@unsafe.Add(@unsafe.Pointer.FromPinnedBox(@unsafe.Pointer.To<TWalker>(__ccgo_ptr(bp)).of(TWalker.ᏑFu)), 0))).Value = pNC;
+    (@unsafe.Pointer.To<int32>(__ccgo_ptr((@unsafe.Pointer.To<TWalker>(__ccgo_ptr(bp))).Value.FpParse + 336))).Value += (@unsafe.Pointer.To<TExpr>((@unsafe.Pointer)pExpr)).Value.FnHeight;
+    var evalᴛ10 = __ccgo_ptr(bp);
+    var evalᴛ11 = __ccgo_ptr(bp);
+    if (_sqlite3ExprCheckHeight(tls, (@unsafe.Pointer.To<TWalker>(evalᴛ10)).Value.FpParse, (@unsafe.Pointer.To<TParse>((@unsafe.Pointer)(@unsafe.Pointer.To<TWalker>(evalᴛ11)).Value.FpParse)).Value.FnHeight) != 0) {
+        r = (int32)SQLITE_ERROR; goto ᒐdone;
+    }
+    _sqlite3WalkExprNN(tls, bp, pExpr);
+    (@unsafe.Pointer.To<int32>(__ccgo_ptr((@unsafe.Pointer.To<TWalker>(__ccgo_ptr(bp))).Value.FpParse + 336))).Value -= (@unsafe.Pointer.To<TExpr>((@unsafe.Pointer)pExpr)).Value.FnHeight;
+    var evalᴛ12 = __ccgo_ptr(pExpr + 4);
+    var evalᴛ13 = libc.Int32FromInt32(NC_HasAgg);
+    var evalᴛ14 = libc.Int32FromInt32(NC_HasWin);
+    var evalᴛ15 = libc.Uint32FromInt32((@unsafe.Pointer.To<TNameContext>((@unsafe.Pointer)pNC)).Value.FncFlags & (evalᴛ13 | evalᴛ14));
+    (@unsafe.Pointer.To<Tu32>(evalᴛ12)).Value |= evalᴛ15;
+    (@unsafe.Pointer.To<int32>(__ccgo_ptr(pNC + 40))).Value |= savedHasAgg;
+    r = libc.BoolInt32((@unsafe.Pointer.To<TNameContext>((@unsafe.Pointer)pNC)).Value.FnNcErr > 0 || (@unsafe.Pointer.To<TParse>((@unsafe.Pointer)(@unsafe.Pointer.To<TWalker>(__ccgo_ptr(bp))).Value.FpParse)).Value.FnErr > 0);
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } ᒐdone: return r; }
 
 internal static void _sqlite3ResultIntReal(ref libc.TLS tls, uintptr pCtx) {
     uintptr v1 = default;
     _ = v1;
     if ((libc.Int32FromUint16((@unsafe.Pointer.To<TMem>((@unsafe.Pointer)(@unsafe.Pointer.To<Tsqlite3_context>((@unsafe.Pointer)pCtx)).Value.FpOut)).Value.Fflags) & (int32)MEM_Int) != 0) {
         v1 = (@unsafe.Pointer.To<Tsqlite3_context>((@unsafe.Pointer)pCtx)).Value.FpOut + 20;
-        (@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v1)).Value = (Tu16)((int32)(~@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v1)) & ~libc.Int32FromInt32(MEM_Int));
+        var evalᴛ1 = libc.Int32FromInt32(MEM_Int);
+        (@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v1)).Value = (Tu16)((int32)(~@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v1)) & ~evalᴛ1);
         v1 = (@unsafe.Pointer.To<Tsqlite3_context>((@unsafe.Pointer)pCtx)).Value.FpOut + 20;
-        (@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v1)).Value = (Tu16)((int32)(~@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v1)) | libc.Int32FromInt32(MEM_IntReal));
+        var evalᴛ2 = libc.Int32FromInt32(MEM_IntReal);
+        (@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v1)).Value = (Tu16)((int32)(~@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v1)) | evalᴛ2);
     }
 }
 
 internal static int32 /*r*/ _sqlite3ReturningSubqueryVarSelect(ж<libc.TLS> tls, uintptr NotUsed, uintptr pExpr) {
     _ = NotUsed;
     if ((Tu32)((@unsafe.Pointer.To<TExpr>((@unsafe.Pointer)pExpr)).Value.Fflags & (uint32)EP_xIsSelect) != (uint32)0 && (Tu32)((@unsafe.Pointer.To<TSelect>((@unsafe.Pointer)(~@unsafe.Pointer.To<uintptr>((@unsafe.Pointer)(pExpr + 32))))).Value.FselFlags & (uint32)SF_Correlated) != (uint32)0) {
-        (@unsafe.Pointer.To<Tu32>(__ccgo_ptr(pExpr + 4))).Value |= libc.Uint32FromInt32(libc.Int32FromInt32(EP_VarSelect));
+        var evalᴛ1 = __ccgo_ptr(pExpr + 4);
+        var evalᴛ2 = libc.Int32FromInt32(EP_VarSelect);
+        var evalᴛ3 = libc.Uint32FromInt32(evalᴛ2);
+        (@unsafe.Pointer.To<Tu32>(evalᴛ1)).Value |= evalᴛ3;
     }
     return WRC_Continue;
 }
 
 internal static void _sqlite3RollbackAll(ж<libc.TLS> tls, uintptr db, int32 tripCode) {
-    int32 i = default;
-    int32 inTrans = default;
-    int32 schemaChange = default;
+    int32 i = default, inTrans = default, schemaChange = default;
     uintptr p = default;
     _ = i;
     _ = inTrans;
@@ -14115,7 +13891,12 @@ _1:;
     _sqlite3BtreeLeaveAll(tls, db);
     (@unsafe.Pointer.To<Tsqlite3>((@unsafe.Pointer)db)).Value.FnDeferredCons = 0;
     (@unsafe.Pointer.To<Tsqlite3>((@unsafe.Pointer)db)).Value.FnDeferredImmCons = 0;
-    (@unsafe.Pointer.To<Tu64>(__ccgo_ptr(db + 48))).Value &= ~(libc.Uint64FromInt32(SQLITE_DeferFKs) | libc.Uint64FromInt32(libc.Int32FromInt32(0x00002)).Lsh((int64)(libc.Int32FromInt32(32))));
+    var evalᴛ1 = __ccgo_ptr(db + 48);
+    var evalᴛ2 = libc.Uint64FromInt32(SQLITE_DeferFKs);
+    var evalᴛ3 = libc.Int32FromInt32(0x00002);
+    var evalᴛ4 = libc.Uint64FromInt32(evalᴛ3);
+    var evalᴛ5 = libc.Int32FromInt32(32);
+    (@unsafe.Pointer.To<Tu64>(evalᴛ1)).Value &= ~(evalᴛ2 | evalᴛ4.Lsh((int64)(evalᴛ5)));
     if ((@unsafe.Pointer.To<Tsqlite3>((@unsafe.Pointer)db)).Value.FxRollbackCallback != 0 && (inTrans != 0 || !((@unsafe.Pointer.To<Tsqlite3>((@unsafe.Pointer)db)).Value.FautoCommit != 0))) {
         GoFuncCookie.Func<Action<ж<libc.TLS>, uintptr>>((@unsafe.Pointer.To<Tsqlite3>((@unsafe.Pointer)db)).Value.FxRollbackCallback)(tls, (@unsafe.Pointer.To<Tsqlite3>((@unsafe.Pointer)db)).Value.FpRollbackArg);
     }
@@ -14152,7 +13933,9 @@ internal static int32 /*r*/ _sqlite3RowSetNext(ж<libc.TLS> tls, uintptr p, @uns
             (@unsafe.Pointer.To<TRowSet>((@unsafe.Pointer)p)).Value.FpEntry = _rowSetEntrySort(tls, (@unsafe.Pointer.To<TRowSet>((@unsafe.Pointer)p)).Value.FpEntry);
         }
         v1 = p + 50;
-        (@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v1)).Value = (Tu16)((int32)(~@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v1)) | (libc.Int32FromInt32(ROWSET_SORTED) | libc.Int32FromInt32(ROWSET_NEXT)));
+        var evalᴛ1 = libc.Int32FromInt32(ROWSET_SORTED);
+        var evalᴛ2 = libc.Int32FromInt32(ROWSET_NEXT);
+        (@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v1)).Value = (Tu16)((int32)(~@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v1)) | (evalᴛ1 | evalᴛ2));
     }
     if ((@unsafe.Pointer.To<TRowSet>((@unsafe.Pointer)p)).Value.FpEntry != 0) {
         (@unsafe.Pointer.To<Ti64>(pRowid)).Value = (@unsafe.Pointer.To<TRowSetEntry>((@unsafe.Pointer)(@unsafe.Pointer.To<TRowSet>((@unsafe.Pointer)p)).Value.FpEntry)).Value.Fv;
@@ -14171,9 +13954,7 @@ internal static int32 /*r*/ _sqlite3RowSetTest(ж<libc.TLS> tls, uintptr pRowSet
     uintptr p = default;
     ref var pAux = ref heap(new uintptr(), out var ᏑpAux);
     ref var pTail = ref heap(new uintptr(), out var ᏑpTail);
-    uintptr pTree = default;
-    uintptr ppPrevTree = default;
-    uintptr v2 = default;
+    uintptr pTree = default, ppPrevTree = default, v2 = default;
     _ = p;
     _ = pAux;
     _ = pTail;
@@ -14218,7 +13999,8 @@ _1:;
             (@unsafe.Pointer.To<TRowSet>((@unsafe.Pointer)pRowSet)).Value.FpEntry = (uintptr)0;
             (@unsafe.Pointer.To<TRowSet>((@unsafe.Pointer)pRowSet)).Value.FpLast = (uintptr)0;
             v2 = pRowSet + 50;
-            (@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v2)).Value = (Tu16)((int32)(~@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v2)) | libc.Int32FromInt32(ROWSET_SORTED));
+            var evalᴛ1 = libc.Int32FromInt32(ROWSET_SORTED);
+            (@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v2)).Value = (Tu16)((int32)(~@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v2)) | evalᴛ1);
         }
         (@unsafe.Pointer.To<TRowSet>((@unsafe.Pointer)pRowSet)).Value.FiBatch = iBatch;
     }
@@ -14277,139 +14059,121 @@ internal static void _sqlite3SelectDestInit(ref libc.TLS tls, @unsafe.Pointer pD
     (@unsafe.Pointer.To<int32>(@unsafe.Add(pDest, 16))).Value = 0;
 }
 
-internal static uintptr /*r*/ _sqlite3SelectDup(ж<libc.TLS> tls, uintptr db, uintptr pDup, int32 flags) {
-    uintptr r = default;
-    GoFrame ᒐ = default;
-    try {
-        tls.Alloc(16);
-        defer(tls.Free, (nint)16, ref ᒐ);
-        uintptr p = default;
-        uintptr pNew = default;
-        uintptr pNext = default;
-        ref var pRet = ref heap(new uintptr(), out var ᏑpRet);
-        @unsafe.Pointer pp = default;
-        _ = p;
-        _ = pNew;
-        _ = pNext;
-        _ = pRet;
-        _ = pp;
-        pRet = (uintptr)0;
-        pNext = (uintptr)0;
-        pp = @unsafe.Pointer.FromBox(ᏑpRet);
-        p = pDup;
-        for (;;) {
-            if (!(p != 0)) {
-                break;
-            }
-            pNew = _sqlite3DbMallocRawNN(tls, db, (uint64)120);
-            if (pNew == (uintptr)0) {
-                break;
-            }
-            (@unsafe.Pointer.To<TSelect>((@unsafe.Pointer)pNew)).Value.FpEList = _sqlite3ExprListDup(tls, db, (@unsafe.Pointer.To<TSelect>((@unsafe.Pointer)p)).Value.FpEList, flags);
-            (@unsafe.Pointer.To<TSelect>((@unsafe.Pointer)pNew)).Value.FpSrc = _sqlite3SrcListDup(tls, db, (@unsafe.Pointer.To<TSelect>((@unsafe.Pointer)p)).Value.FpSrc, flags);
-            (@unsafe.Pointer.To<TSelect>((@unsafe.Pointer)pNew)).Value.FpWhere = _sqlite3ExprDup(tls, db, (@unsafe.Pointer.To<TSelect>((@unsafe.Pointer)p)).Value.FpWhere, flags);
-            (@unsafe.Pointer.To<TSelect>((@unsafe.Pointer)pNew)).Value.FpGroupBy = _sqlite3ExprListDup(tls, db, (@unsafe.Pointer.To<TSelect>((@unsafe.Pointer)p)).Value.FpGroupBy, flags);
-            (@unsafe.Pointer.To<TSelect>((@unsafe.Pointer)pNew)).Value.FpHaving = _sqlite3ExprDup(tls, db, (@unsafe.Pointer.To<TSelect>((@unsafe.Pointer)p)).Value.FpHaving, flags);
-            (@unsafe.Pointer.To<TSelect>((@unsafe.Pointer)pNew)).Value.FpOrderBy = _sqlite3ExprListDup(tls, db, (@unsafe.Pointer.To<TSelect>((@unsafe.Pointer)p)).Value.FpOrderBy, flags);
-            (@unsafe.Pointer.To<TSelect>((@unsafe.Pointer)pNew)).Value.Fop = (@unsafe.Pointer.To<TSelect>((@unsafe.Pointer)p)).Value.Fop;
-            (@unsafe.Pointer.To<TSelect>((@unsafe.Pointer)pNew)).Value.FpNext = pNext;
-            (@unsafe.Pointer.To<TSelect>((@unsafe.Pointer)pNew)).Value.FpPrior = (uintptr)0;
-            (@unsafe.Pointer.To<TSelect>((@unsafe.Pointer)pNew)).Value.FpLimit = _sqlite3ExprDup(tls, db, (@unsafe.Pointer.To<TSelect>((@unsafe.Pointer)p)).Value.FpLimit, flags);
-            (@unsafe.Pointer.To<TSelect>((@unsafe.Pointer)pNew)).Value.FiLimit = 0;
-            (@unsafe.Pointer.To<TSelect>((@unsafe.Pointer)pNew)).Value.FiOffset = 0;
-            (@unsafe.Pointer.To<TSelect>((@unsafe.Pointer)pNew)).Value.FselFlags = (@unsafe.Pointer.To<TSelect>((@unsafe.Pointer)p)).Value.FselFlags;
-            (@unsafe.Pointer.To<TSelect>((@unsafe.Pointer)pNew)).Value.FnSelectRow = (@unsafe.Pointer.To<TSelect>((@unsafe.Pointer)p)).Value.FnSelectRow;
-            (@unsafe.Pointer.To<TSelect>((@unsafe.Pointer)pNew)).Value.FpWith = _sqlite3WithDup(tls, db, (@unsafe.Pointer.To<TSelect>((@unsafe.Pointer)p)).Value.FpWith);
-            (@unsafe.Pointer.To<TSelect>((@unsafe.Pointer)pNew)).Value.FpWin = (uintptr)0;
-            (@unsafe.Pointer.To<TSelect>((@unsafe.Pointer)pNew)).Value.FpWinDefn = _sqlite3WindowListDup(tls, db, (@unsafe.Pointer.To<TSelect>((@unsafe.Pointer)p)).Value.FpWinDefn);
-            if ((@unsafe.Pointer.To<TSelect>((@unsafe.Pointer)p)).Value.FpWin != 0 && libc.Int32FromUint8((@unsafe.Pointer.To<Tsqlite3>((@unsafe.Pointer)db)).Value.FmallocFailed) == 0) {
-                _gatherSelectWindows(tls, pNew);
-            }
-            (@unsafe.Pointer.To<TSelect>((@unsafe.Pointer)pNew)).Value.FselId = (@unsafe.Pointer.To<TSelect>((@unsafe.Pointer)p)).Value.FselId;
-            if ((@unsafe.Pointer.To<Tsqlite3>((@unsafe.Pointer)db)).Value.FmallocFailed != 0) {
-                (@unsafe.Pointer.To<TSelect>((@unsafe.Pointer)pNew)).Value.FpNext = (uintptr)0;
-                _sqlite3SelectDelete(tls, (@unsafe.Pointer)db, pNew);
-                break;
-            }
-            (@unsafe.Pointer.To<uintptr>(pp)).Value = pNew;
-            pp = (@unsafe.Pointer)(pNew + 72);
-            pNext = pNew;
-            goto _1;
-_1:;
-            p = (@unsafe.Pointer.To<TSelect>((@unsafe.Pointer)p)).Value.FpPrior;
+internal static uintptr /*r*/ _sqlite3SelectDup(ж<libc.TLS> tls, uintptr db, uintptr pDup, int32 flags) { uintptr r = default; GoFrame ᒐ = default; try {
+    tls.Alloc(16);
+    defer(tls.Free, (nint)16, ref ᒐ);
+    uintptr p = default, pNew = default, pNext = default;
+    ref var pRet = ref heap(new uintptr(), out var ᏑpRet);
+    @unsafe.Pointer pp = default;
+    _ = p;
+    _ = pNew;
+    _ = pNext;
+    _ = pRet;
+    _ = pp;
+    pRet = (uintptr)0;
+    pNext = (uintptr)0;
+    pp = @unsafe.Pointer.FromBox(ᏑpRet);
+    p = pDup;
+    for (;;) {
+        if (!(p != 0)) {
+            break;
         }
-        r = pRet;
-    }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-    return r;
-}
-
-internal static uintptr /*r*/ _sqlite3SelectNew(ж<libc.TLS> tls, uintptr pParse, uintptr pEList, uintptr pSrc, uintptr pWhere, uintptr pGroupBy, uintptr pHaving, uintptr pOrderBy, Tu32 selFlags, uintptr pLimit) {
-    uintptr r = default;
-    GoFrame ᒐ = default;
-    try {
-        var bp = tls.Alloc(128);
-        defer(tls.Free, (nint)128, ref ᒐ);
-        uintptr pAllocated = default;
-        uintptr pNew = default;
-        uintptr v1 = default;
-        int32 v2 = default;
-        TSelect _ᴛ1 = default;
-        _ = pAllocated;
-        _ = pNew;
-        _ = v1;
-        _ = v2;
-        v1 = _sqlite3DbMallocRawNN(tls, (@unsafe.Pointer.To<TParse>((@unsafe.Pointer)pParse)).Value.Fdb, (uint64)120);
-        pNew = v1;
-        pAllocated = v1;
+        pNew = _sqlite3DbMallocRawNN(tls, db, (uint64)120);
         if (pNew == (uintptr)0) {
-            pNew = bp;
+            break;
         }
-        if (pEList == (uintptr)0) {
-            pEList = _sqlite3ExprListAppend(tls, pParse, (uintptr)0, _sqlite3Expr(tls, (@unsafe.Pointer.To<TParse>((@unsafe.Pointer)pParse)).Value.Fdb, (int32)TK_ASTERISK, (uintptr)0));
-        }
-        (@unsafe.Pointer.To<TSelect>((@unsafe.Pointer)pNew)).Value.FpEList = pEList;
-        (@unsafe.Pointer.To<TSelect>((@unsafe.Pointer)pNew)).Value.Fop = (uint8)TK_SELECT;
-        (@unsafe.Pointer.To<TSelect>((@unsafe.Pointer)pNew)).Value.FselFlags = selFlags;
+        (@unsafe.Pointer.To<TSelect>((@unsafe.Pointer)pNew)).Value.FpEList = _sqlite3ExprListDup(tls, db, (@unsafe.Pointer.To<TSelect>((@unsafe.Pointer)p)).Value.FpEList, flags);
+        (@unsafe.Pointer.To<TSelect>((@unsafe.Pointer)pNew)).Value.FpSrc = _sqlite3SrcListDup(tls, db, (@unsafe.Pointer.To<TSelect>((@unsafe.Pointer)p)).Value.FpSrc, flags);
+        (@unsafe.Pointer.To<TSelect>((@unsafe.Pointer)pNew)).Value.FpWhere = _sqlite3ExprDup(tls, db, (@unsafe.Pointer.To<TSelect>((@unsafe.Pointer)p)).Value.FpWhere, flags);
+        (@unsafe.Pointer.To<TSelect>((@unsafe.Pointer)pNew)).Value.FpGroupBy = _sqlite3ExprListDup(tls, db, (@unsafe.Pointer.To<TSelect>((@unsafe.Pointer)p)).Value.FpGroupBy, flags);
+        (@unsafe.Pointer.To<TSelect>((@unsafe.Pointer)pNew)).Value.FpHaving = _sqlite3ExprDup(tls, db, (@unsafe.Pointer.To<TSelect>((@unsafe.Pointer)p)).Value.FpHaving, flags);
+        (@unsafe.Pointer.To<TSelect>((@unsafe.Pointer)pNew)).Value.FpOrderBy = _sqlite3ExprListDup(tls, db, (@unsafe.Pointer.To<TSelect>((@unsafe.Pointer)p)).Value.FpOrderBy, flags);
+        (@unsafe.Pointer.To<TSelect>((@unsafe.Pointer)pNew)).Value.Fop = (@unsafe.Pointer.To<TSelect>((@unsafe.Pointer)p)).Value.Fop;
+        (@unsafe.Pointer.To<TSelect>((@unsafe.Pointer)pNew)).Value.FpNext = pNext;
+        (@unsafe.Pointer.To<TSelect>((@unsafe.Pointer)pNew)).Value.FpPrior = (uintptr)0;
+        (@unsafe.Pointer.To<TSelect>((@unsafe.Pointer)pNew)).Value.FpLimit = _sqlite3ExprDup(tls, db, (@unsafe.Pointer.To<TSelect>((@unsafe.Pointer)p)).Value.FpLimit, flags);
         (@unsafe.Pointer.To<TSelect>((@unsafe.Pointer)pNew)).Value.FiLimit = 0;
         (@unsafe.Pointer.To<TSelect>((@unsafe.Pointer)pNew)).Value.FiOffset = 0;
-        v1 = pParse + 132;
-        (@unsafe.Pointer.To<int32>((@unsafe.Pointer)v1)).Value = ~@unsafe.Pointer.To<int32>((@unsafe.Pointer)v1) + 1;
-        v2 = ~@unsafe.Pointer.To<int32>((@unsafe.Pointer)v1);
-        (@unsafe.Pointer.To<TSelect>((@unsafe.Pointer)pNew)).Value.FselId = libc.Uint32FromInt32(v2);
-        (@unsafe.Pointer.To<TSelect>((@unsafe.Pointer)pNew)).Value.FnSelectRow = 0;
-        if (pSrc == (uintptr)0) {
-            pSrc = _sqlite3DbMallocZero(tls, (@unsafe.Pointer.To<TParse>((@unsafe.Pointer)pParse)).Value.Fdb, (uint64)((uint64)(libc.UintptrFromInt32(0) + 8) + libc.Uint64FromInt64(80)));
-        }
-        (@unsafe.Pointer.To<TSelect>((@unsafe.Pointer)pNew)).Value.FpSrc = pSrc;
-        (@unsafe.Pointer.To<TSelect>((@unsafe.Pointer)pNew)).Value.FpWhere = pWhere;
-        (@unsafe.Pointer.To<TSelect>((@unsafe.Pointer)pNew)).Value.FpGroupBy = pGroupBy;
-        (@unsafe.Pointer.To<TSelect>((@unsafe.Pointer)pNew)).Value.FpHaving = pHaving;
-        (@unsafe.Pointer.To<TSelect>((@unsafe.Pointer)pNew)).Value.FpOrderBy = pOrderBy;
-        (@unsafe.Pointer.To<TSelect>((@unsafe.Pointer)pNew)).Value.FpPrior = (uintptr)0;
-        (@unsafe.Pointer.To<TSelect>((@unsafe.Pointer)pNew)).Value.FpNext = (uintptr)0;
-        (@unsafe.Pointer.To<TSelect>((@unsafe.Pointer)pNew)).Value.FpLimit = pLimit;
-        (@unsafe.Pointer.To<TSelect>((@unsafe.Pointer)pNew)).Value.FpWith = (uintptr)0;
+        (@unsafe.Pointer.To<TSelect>((@unsafe.Pointer)pNew)).Value.FselFlags = (@unsafe.Pointer.To<TSelect>((@unsafe.Pointer)p)).Value.FselFlags;
+        (@unsafe.Pointer.To<TSelect>((@unsafe.Pointer)pNew)).Value.FnSelectRow = (@unsafe.Pointer.To<TSelect>((@unsafe.Pointer)p)).Value.FnSelectRow;
+        (@unsafe.Pointer.To<TSelect>((@unsafe.Pointer)pNew)).Value.FpWith = _sqlite3WithDup(tls, db, (@unsafe.Pointer.To<TSelect>((@unsafe.Pointer)p)).Value.FpWith);
         (@unsafe.Pointer.To<TSelect>((@unsafe.Pointer)pNew)).Value.FpWin = (uintptr)0;
-        (@unsafe.Pointer.To<TSelect>((@unsafe.Pointer)pNew)).Value.FpWinDefn = (uintptr)0;
-        if ((@unsafe.Pointer.To<Tsqlite3>((@unsafe.Pointer)(@unsafe.Pointer.To<TParse>((@unsafe.Pointer)pParse)).Value.Fdb)).Value.FmallocFailed != 0) {
-            _clearSelect(tls, (@unsafe.Pointer)(@unsafe.Pointer.To<TParse>((@unsafe.Pointer)pParse)).Value.Fdb, pNew, libc.BoolInt32(pNew != bp));
-            pAllocated = (uintptr)0;
-        } else {
+        (@unsafe.Pointer.To<TSelect>((@unsafe.Pointer)pNew)).Value.FpWinDefn = _sqlite3WindowListDup(tls, db, (@unsafe.Pointer.To<TSelect>((@unsafe.Pointer)p)).Value.FpWinDefn);
+        if ((@unsafe.Pointer.To<TSelect>((@unsafe.Pointer)p)).Value.FpWin != 0 && libc.Int32FromUint8((@unsafe.Pointer.To<Tsqlite3>((@unsafe.Pointer)db)).Value.FmallocFailed) == 0) {
+            _gatherSelectWindows(tls, pNew);
         }
-        r = pAllocated;
+        (@unsafe.Pointer.To<TSelect>((@unsafe.Pointer)pNew)).Value.FselId = (@unsafe.Pointer.To<TSelect>((@unsafe.Pointer)p)).Value.FselId;
+        if ((@unsafe.Pointer.To<Tsqlite3>((@unsafe.Pointer)db)).Value.FmallocFailed != 0) {
+            (@unsafe.Pointer.To<TSelect>((@unsafe.Pointer)pNew)).Value.FpNext = (uintptr)0;
+            _sqlite3SelectDelete(tls, (@unsafe.Pointer)db, pNew);
+            break;
+        }
+        (@unsafe.Pointer.To<uintptr>(pp)).Value = pNew;
+        pp = (@unsafe.Pointer)(pNew + 72);
+        pNext = pNew;
+        goto _1;
+_1:;
+        p = (@unsafe.Pointer.To<TSelect>((@unsafe.Pointer)p)).Value.FpPrior;
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-    return r;
-}
+    r = pRet;
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } return r; }
+
+internal static uintptr /*r*/ _sqlite3SelectNew(ж<libc.TLS> tls, uintptr pParse, uintptr pEList, uintptr pSrc, uintptr pWhere, uintptr pGroupBy, uintptr pHaving, uintptr pOrderBy, Tu32 selFlags, uintptr pLimit) { uintptr r = default; GoFrame ᒐ = default; try {
+    var bp = tls.Alloc(128);
+    defer(tls.Free, (nint)128, ref ᒐ);
+    uintptr pAllocated = default, pNew = default, v1 = default;
+    int32 v2 = default;
+    TSelect _ᴛ1 = default;
+    _ = pAllocated;
+    _ = pNew;
+    _ = v1;
+    _ = v2;
+    v1 = _sqlite3DbMallocRawNN(tls, (@unsafe.Pointer.To<TParse>((@unsafe.Pointer)pParse)).Value.Fdb, (uint64)120);
+    pNew = v1;
+    pAllocated = v1;
+    if (pNew == (uintptr)0) {
+        pNew = bp;
+    }
+    if (pEList == (uintptr)0) {
+        pEList = _sqlite3ExprListAppend(tls, pParse, (uintptr)0, _sqlite3Expr(tls, (@unsafe.Pointer.To<TParse>((@unsafe.Pointer)pParse)).Value.Fdb, (int32)TK_ASTERISK, (uintptr)0));
+    }
+    (@unsafe.Pointer.To<TSelect>((@unsafe.Pointer)pNew)).Value.FpEList = pEList;
+    (@unsafe.Pointer.To<TSelect>((@unsafe.Pointer)pNew)).Value.Fop = (uint8)TK_SELECT;
+    (@unsafe.Pointer.To<TSelect>((@unsafe.Pointer)pNew)).Value.FselFlags = selFlags;
+    (@unsafe.Pointer.To<TSelect>((@unsafe.Pointer)pNew)).Value.FiLimit = 0;
+    (@unsafe.Pointer.To<TSelect>((@unsafe.Pointer)pNew)).Value.FiOffset = 0;
+    v1 = pParse + 132;
+    (@unsafe.Pointer.To<int32>((@unsafe.Pointer)v1)).Value = ~@unsafe.Pointer.To<int32>((@unsafe.Pointer)v1) + 1;
+    v2 = ~@unsafe.Pointer.To<int32>((@unsafe.Pointer)v1);
+    (@unsafe.Pointer.To<TSelect>((@unsafe.Pointer)pNew)).Value.FselId = libc.Uint32FromInt32(v2);
+    (@unsafe.Pointer.To<TSelect>((@unsafe.Pointer)pNew)).Value.FnSelectRow = 0;
+    if (pSrc == (uintptr)0) {
+        var evalᴛ1 = libc.UintptrFromInt32(0);
+        var evalᴛ2 = libc.Uint64FromInt64(80);
+        pSrc = _sqlite3DbMallocZero(tls, (@unsafe.Pointer.To<TParse>((@unsafe.Pointer)pParse)).Value.Fdb, (uint64)((uint64)(evalᴛ1 + 8) + evalᴛ2));
+    }
+    (@unsafe.Pointer.To<TSelect>((@unsafe.Pointer)pNew)).Value.FpSrc = pSrc;
+    (@unsafe.Pointer.To<TSelect>((@unsafe.Pointer)pNew)).Value.FpWhere = pWhere;
+    (@unsafe.Pointer.To<TSelect>((@unsafe.Pointer)pNew)).Value.FpGroupBy = pGroupBy;
+    (@unsafe.Pointer.To<TSelect>((@unsafe.Pointer)pNew)).Value.FpHaving = pHaving;
+    (@unsafe.Pointer.To<TSelect>((@unsafe.Pointer)pNew)).Value.FpOrderBy = pOrderBy;
+    (@unsafe.Pointer.To<TSelect>((@unsafe.Pointer)pNew)).Value.FpPrior = (uintptr)0;
+    (@unsafe.Pointer.To<TSelect>((@unsafe.Pointer)pNew)).Value.FpNext = (uintptr)0;
+    (@unsafe.Pointer.To<TSelect>((@unsafe.Pointer)pNew)).Value.FpLimit = pLimit;
+    (@unsafe.Pointer.To<TSelect>((@unsafe.Pointer)pNew)).Value.FpWith = (uintptr)0;
+    (@unsafe.Pointer.To<TSelect>((@unsafe.Pointer)pNew)).Value.FpWin = (uintptr)0;
+    (@unsafe.Pointer.To<TSelect>((@unsafe.Pointer)pNew)).Value.FpWinDefn = (uintptr)0;
+    if ((@unsafe.Pointer.To<Tsqlite3>((@unsafe.Pointer)(@unsafe.Pointer.To<TParse>((@unsafe.Pointer)pParse)).Value.Fdb)).Value.FmallocFailed != 0) {
+        var evalᴛ3 = libc.BoolInt32(pNew != bp);
+        _clearSelect(tls, (@unsafe.Pointer)(@unsafe.Pointer.To<TParse>((@unsafe.Pointer)pParse)).Value.Fdb, pNew, evalᴛ3);
+        pAllocated = (uintptr)0;
+    } else {
+    }
+    r = pAllocated;
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } return r; }
 
 internal static int32 /*r*/ _sqlite3ShadowTableName(ж<libc.TLS> tls, uintptr db, uintptr zName) {
-    uintptr pTab = default;
-    uintptr zCopy = default;
-    uintptr zTail = default;
-    uintptr v1 = default;
+    uintptr pTab = default, zCopy = default, zTail = default, v1 = default;
     _ = pTab;
     _ = zCopy;
     _ = zTail;
@@ -14436,10 +14200,8 @@ internal static int32 /*r*/ _sqlite3ShadowTableName(ж<libc.TLS> tls, uintptr db
 }
 
 internal static void _sqlite3SrcListShiftJoinType(ref libc.TLS tls, uintptr pParse, uintptr p) {
-    Tu8 allFlags = default;
-    Tu8 v3 = default;
-    int32 i = default;
-    int32 v1 = default;
+    Tu8 allFlags = default, v3 = default;
+    int32 i = default, v1 = default;
     uintptr v7 = default;
     _ = allFlags;
     _ = i;
@@ -14476,7 +14238,8 @@ _4:;
             i = i - 1;
             for (;;) {
                 v7 = p + 8 + (uintptr)i * 80 + 24;
-                (@unsafe.Pointer.To<Tu8>((@unsafe.Pointer)v7)).Value = (Tu8)((int32)(~@unsafe.Pointer.To<Tu8>((@unsafe.Pointer)v7)) | libc.Int32FromInt32(JT_LTORJ));
+                var evalᴛ1 = libc.Int32FromInt32(JT_LTORJ);
+                (@unsafe.Pointer.To<Tu8>((@unsafe.Pointer)v7)).Value = (Tu8)((int32)(~@unsafe.Pointer.To<Tu8>((@unsafe.Pointer)v7)) | evalᴛ1);
                 goto _6;
 _6:;
                 i = i - 1;
@@ -14490,10 +14253,8 @@ _6:;
 }
 
 internal static void _sqlite3Stat4ProbeFree(ж<libc.TLS> tls, uintptr pRec) {
-    uintptr aMem = default;
-    uintptr db = default;
-    int32 i = default;
-    int32 nCol = default;
+    uintptr aMem = default, db = default;
+    int32 i = default, nCol = default;
     _ = aMem;
     _ = db;
     _ = i;
@@ -14553,7 +14314,8 @@ internal static void _sqlite3StrAccumSetError(ж<libc.TLS> tls, @unsafe.Pointer 
         _sqlite3_str_reset__ccgo_gp(tls, p);
     }
     if (libc.Int32FromUint8(eError) == (int32)SQLITE_TOOBIG) {
-        _sqlite3ErrorToParser(ref (tls).DerefOrNull(), ~@unsafe.Pointer.To<uintptr>(p), libc.Int32FromUint8(eError));
+        var evalᴛ1 = libc.Int32FromUint8(eError);
+        _sqlite3ErrorToParser(ref (tls).DerefOrNull(), ~@unsafe.Pointer.To<uintptr>(p), evalᴛ1);
     }
 }
 
@@ -14565,10 +14327,8 @@ internal static int32 /*r*/ _sqlite3Strlen30(ж<libc.TLS> tls, uintptr z) {
 }
 
 internal static void _sqlite3TableAffinity(ж<libc.TLS> tls, uintptr v, uintptr pTab, int32 iReg) {
-    int32 i = default;
-    int32 p3 = default;
-    uintptr pPrev = default;
-    uintptr zColAff = default;
+    int32 i = default, p3 = default;
+    uintptr pPrev = default, zColAff = default;
     _ = i;
     _ = p3;
     _ = pPrev;
@@ -14644,10 +14404,8 @@ internal static void _sqlite3TokenInit(ж<libc.TLS> tls, @unsafe.Pointer p, uint
 
 internal static Tu32 /*r*/ _sqlite3TriggerColmask(ж<libc.TLS> tls, uintptr pParse, uintptr pTrigger, uintptr pChanges, int32 isNew, int32 tr_tm, uintptr pTab, int32 orconf) {
     Tu32 mask = default;
-    int32 op = default;
-    int32 v1 = default;
-    uintptr p = default;
-    uintptr pPrg = default;
+    int32 op = default, v1 = default;
+    uintptr p = default, pPrg = default;
     _ = mask;
     _ = op;
     _ = p;
@@ -14686,10 +14444,7 @@ _2:;
 }
 
 internal static uintptr /*r*/ _sqlite3TriggerList(ref libc.TLS tls, uintptr pParse, uintptr pTab) {
-    uintptr p = default;
-    uintptr pList = default;
-    uintptr pTmpSchema = default;
-    uintptr pTrig = default;
+    uintptr p = default, pList = default, pTmpSchema = default, pTrig = default;
     _ = p;
     _ = pList;
     _ = pTmpSchema;
@@ -14716,16 +14471,17 @@ internal static uintptr /*r*/ _sqlite3TriggerList(ref libc.TLS tls, uintptr pPar
 }
 
 internal static int32 /*r*/ _sqlite3VdbeAddFunctionCall(ж<libc.TLS> tls, uintptr pParse, int32 p1, int32 p2, int32 p3, int32 nArg, uintptr pFunc, int32 eCallCtx) {
-    int32 addr = default;
-    int32 v1 = default;
-    uintptr pCtx = default;
-    uintptr v = default;
+    int32 addr = default, v1 = default;
+    uintptr pCtx = default, v = default;
     _ = addr;
     _ = pCtx;
     _ = v;
     _ = v1;
     v = (@unsafe.Pointer.To<TParse>((@unsafe.Pointer)pParse)).Value.FpVdbe;
-    pCtx = _sqlite3DbMallocRawNN(tls, (@unsafe.Pointer.To<TParse>((@unsafe.Pointer)pParse)).Value.Fdb, (uint64)((uint64)(libc.UintptrFromInt32(0) + 48) + libc.Uint64FromInt32(nArg) * libc.Uint64FromInt64(8)));
+    var evalᴛ1 = libc.UintptrFromInt32(0);
+    var evalᴛ2 = libc.Uint64FromInt32(nArg);
+    var evalᴛ3 = libc.Uint64FromInt64(8);
+    pCtx = _sqlite3DbMallocRawNN(tls, (@unsafe.Pointer.To<TParse>((@unsafe.Pointer)pParse)).Value.Fdb, (uint64)((uint64)(evalᴛ1 + 48) + evalᴛ2 * evalᴛ3));
     if (pCtx == (uintptr)0) {
         _freeEphemeralFunction(tls, (@unsafe.Pointer.To<TParse>((@unsafe.Pointer)pParse)).Value.Fdb, pFunc);
         return 0;
@@ -14791,9 +14547,7 @@ internal static int32 /*r*/ _sqlite3VdbeAddOp4Int(ж<libc.TLS> tls, uintptr p, i
 
 internal static uintptr /*r*/ _sqlite3VdbeAddOpList(ж<libc.TLS> tls, uintptr p, int32 nOp, uintptr aOp, int32 iLineno) {
     int32 i = default;
-    uintptr pFirst = default;
-    uintptr pOut = default;
-    uintptr v1 = default;
+    uintptr pFirst = default, pOut = default, v1 = default;
     _ = i;
     _ = pFirst;
     _ = pOut;
@@ -14903,10 +14657,7 @@ internal static TRecordCompare /*r*/ _sqlite3VdbeFindCompare(ref libc.TLS tls, u
 }
 
 internal static int32 /*r*/ _sqlite3VdbeFindIndexKey(ж<libc.TLS> tls, uintptr pCur, uintptr pIdx, uintptr p, @unsafe.Pointer pRes, int32 bIntegrity) {
-    int32 iCol = default;
-    int32 ii = default;
-    int32 nStep = default;
-    int32 rc = default;
+    int32 iCol = default, ii = default, nStep = default, rc = default;
     ref var res = ref heap(new int32(), out var Ꮡres);
     int32 v2 = default;
     TBitmask mask = default;
@@ -14987,8 +14738,7 @@ _4:;
 }
 
 internal static void _sqlite3VdbeFrameDelete(ж<libc.TLS> tls, uintptr p) {
-    uintptr aMem = default;
-    uintptr apCsr = default;
+    uintptr aMem = default, apCsr = default;
     int32 i = default;
     _ = aMem;
     _ = apCsr;
@@ -15001,7 +14751,8 @@ internal static void _sqlite3VdbeFrameDelete(ж<libc.TLS> tls, uintptr p) {
             break;
         }
         if (~@unsafe.Pointer.To<uintptr>(__ccgo_ptr(apCsr + (uintptr)i * 8)) != 0) {
-            _sqlite3VdbeFreeCursorNN(tls, (@unsafe.Pointer.To<TVdbeFrame>((@unsafe.Pointer)p)).Value.Fv, ~@unsafe.Pointer.To<uintptr>(__ccgo_ptr(apCsr + (uintptr)i * 8)));
+            var evalᴛ1 = __ccgo_ptr(apCsr + (uintptr)i * 8);
+            _sqlite3VdbeFreeCursorNN(tls, (@unsafe.Pointer.To<TVdbeFrame>((@unsafe.Pointer)p)).Value.Fv, ~@unsafe.Pointer.To<uintptr>(evalᴛ1));
         }
         goto _1;
 _1:;
@@ -15013,8 +14764,7 @@ _1:;
 }
 
 internal static uintptr /*r*/ _sqlite3VdbeGetBoundValue(ж<libc.TLS> tls, uintptr v, int32 iVar, Tu8 aff) {
-    uintptr pMem = default;
-    uintptr pRet = default;
+    uintptr pMem = default, pRet = default;
     _ = pMem;
     _ = pRet;
     if (v != 0) {
@@ -15031,96 +14781,87 @@ internal static uintptr /*r*/ _sqlite3VdbeGetBoundValue(ж<libc.TLS> tls, uintpt
     return (uintptr)0;
 }
 
-internal static int32 /*r*/ _sqlite3VdbeIdxKeyCompare(ж<libc.TLS> tls, uintptr db, uintptr pC, @unsafe.Pointer pUnpacked, @unsafe.Pointer res) {
-    int32 r = default;
-    GoFrame ᒐ = default;
-    try {
-        var bp = tls.Alloc(64);
-        defer(tls.Free, (nint)64, ref ᒐ);
-        Ti64 nCellKey = default;
-        uintptr pCur = default;
-        int32 rc = default;
-        TMem _ᴛ1 = new();
-        _ = nCellKey;
-        _ = pCur;
-        _ = rc;
-        nCellKey = 0;
-        pCur = ~@unsafe.Pointer.To<uintptr>((@unsafe.Pointer)(pC + 48));
-        nCellKey = libc.Int64FromUint32(_sqlite3BtreePayloadSize(tls, pCur));
-        if (nCellKey <= 0 || nCellKey > (int64)0x7fffffff) {
-            (@unsafe.Pointer.To<int32>(res)).Value = 0;
-            r = _sqlite3CorruptError(tls, (int32)93131); goto ᒐdone;
-        }
-        _sqlite3VdbeMemInit(ref (tls).DerefOrNull(), __ccgo_ptr(bp), db, (uint16)0);
-        rc = _sqlite3VdbeMemFromBtreeZeroOffset(tls, pCur, libc.Uint32FromInt64(nCellKey), bp);
-        if (rc != 0) {
-            r = rc; goto ᒐdone;
-        }
-        (@unsafe.Pointer.To<int32>(res)).Value = _sqlite3VdbeRecordCompareWithSkip(tls, (@unsafe.Pointer.To<TMem>(__ccgo_ptr(bp))).Value.Fn, (@unsafe.Pointer.To<TMem>(__ccgo_ptr(bp))).Value.Fz, pUnpacked, 0);
-        _sqlite3VdbeMemReleaseMalloc(tls, bp);
-        r = SQLITE_OK;
+internal static int32 /*r*/ _sqlite3VdbeIdxKeyCompare(ж<libc.TLS> tls, uintptr db, uintptr pC, @unsafe.Pointer pUnpacked, @unsafe.Pointer res) { int32 r = default; GoFrame ᒐ = default; try {
+    var bp = tls.Alloc(64);
+    defer(tls.Free, (nint)64, ref ᒐ);
+    Ti64 nCellKey = default;
+    uintptr pCur = default;
+    int32 rc = default;
+    TMem _ᴛ1 = new();
+    _ = nCellKey;
+    _ = pCur;
+    _ = rc;
+    nCellKey = 0;
+    pCur = ~@unsafe.Pointer.To<uintptr>((@unsafe.Pointer)(pC + 48));
+    nCellKey = libc.Int64FromUint32(_sqlite3BtreePayloadSize(tls, pCur));
+    if (nCellKey <= 0 || nCellKey > (int64)0x7fffffff) {
+        (@unsafe.Pointer.To<int32>(res)).Value = 0;
+        r = _sqlite3CorruptError(tls, (int32)93131); goto ᒐdone;
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-    ᒐdone: return r;
-}
+    _sqlite3VdbeMemInit(ref (tls).DerefOrNull(), __ccgo_ptr(bp), db, (uint16)0);
+    rc = _sqlite3VdbeMemFromBtreeZeroOffset(tls, pCur, libc.Uint32FromInt64(nCellKey), bp);
+    if (rc != 0) {
+        r = rc; goto ᒐdone;
+    }
+    var evalᴛ1 = __ccgo_ptr(bp);
+    var evalᴛ2 = __ccgo_ptr(bp);
+    (@unsafe.Pointer.To<int32>(res)).Value = _sqlite3VdbeRecordCompareWithSkip(tls, (@unsafe.Pointer.To<TMem>(evalᴛ1)).Value.Fn, (@unsafe.Pointer.To<TMem>(evalᴛ2)).Value.Fz, pUnpacked, 0);
+    _sqlite3VdbeMemReleaseMalloc(tls, bp);
+    r = SQLITE_OK;
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } ᒐdone: return r; }
 
-internal static int32 /*r*/ _sqlite3VdbeIdxRowid(ж<libc.TLS> tls, uintptr db, uintptr pCur, @unsafe.Pointer rowid) {
-    int32 r = default;
-    GoFrame ᒐ = default;
-    try {
-        var bp = tls.Alloc(112);
-        defer(tls.Free, (nint)112, ref ᒐ);
-        Tu32 lenRowid = default;
-        ref var szHdr = ref heap(new Tu32(), out var ᏑszHdr);
-        ref var typeRowid = ref heap(new Tu32(), out var ᏑtypeRowid);
-        Ti64 nCellKey = default;
-        int32 rc = default;
-        TMem _ᴛ1 = new();
-        TMem _ᴛ2 = new();
-        _ = lenRowid;
-        _ = nCellKey;
-        _ = rc;
-        _ = szHdr;
-        _ = typeRowid;
-        nCellKey = 0;
-        nCellKey = libc.Int64FromUint32(_sqlite3BtreePayloadSize(tls, pCur));
-        _sqlite3VdbeMemInit(ref (tls).DerefOrNull(), __ccgo_ptr(bp), db, (uint16)0);
-        rc = _sqlite3VdbeMemFromBtreeZeroOffset(tls, pCur, libc.Uint32FromInt64(nCellKey), bp);
-        if (rc != 0) {
-            r = rc; goto ᒐdone;
-        }
-        szHdr = (uint32)(~@unsafe.Pointer.To<Tu8>(__ccgo_ptr((@unsafe.Pointer.To<TMem>(__ccgo_ptr(bp))).Value.Fz)));
-        if (szHdr >= (uint32)0x80) {
-            _sqlite3GetVarint32(ref (tls).DerefOrNull(), (@unsafe.Pointer.To<TMem>(__ccgo_ptr(bp))).Value.Fz, @unsafe.Pointer.FromPinnedBox(ᏑszHdr));
-        }
-        if (szHdr < (uint32)3 || szHdr > libc.Uint32FromInt32((@unsafe.Pointer.To<TMem>(__ccgo_ptr(bp))).Value.Fn)) {
-            goto idx_rowid_corruption;
-        }
-        typeRowid = (uint32)(~@unsafe.Pointer.To<Tu8>(__ccgo_ptr((@unsafe.Pointer.To<TMem>(__ccgo_ptr(bp))).Value.Fz + (uintptr)(szHdr - (uint32)1))));
-        if (typeRowid >= (uint32)0x80) {
-            _sqlite3GetVarint32(ref (tls).DerefOrNull(), (@unsafe.Pointer.To<TMem>(__ccgo_ptr(bp))).Value.Fz + (uintptr)(szHdr - (uint32)1), @unsafe.Pointer.FromPinnedBox(ᏑtypeRowid));
-        }
-        if (typeRowid < (uint32)1 || typeRowid > (uint32)9 || typeRowid == (uint32)7) {
-            goto idx_rowid_corruption;
-        }
-        lenRowid = (uint32)_sqlite3SmallTypeSizes[typeRowid];
-        if (libc.Uint32FromInt32((@unsafe.Pointer.To<TMem>(__ccgo_ptr(bp))).Value.Fn) < szHdr + lenRowid) {
-            goto idx_rowid_corruption;
-        }
-        _sqlite3VdbeSerialGet(tls, (@unsafe.Pointer.To<TMem>(__ccgo_ptr(bp))).Value.Fz + (uintptr)(libc.Uint32FromInt32((@unsafe.Pointer.To<TMem>(__ccgo_ptr(bp))).Value.Fn) - lenRowid), typeRowid, bp + 56);
-        (@unsafe.Pointer.To<Ti64>(rowid)).Value = (@unsafe.Pointer.To<Ti64>(@unsafe.Add(@unsafe.Pointer.FromPinnedBox(@unsafe.Pointer.To<TMem>(__ccgo_ptr(bp + 56)).of(TMem.ᏑFu)), 0))).Value;
-        _sqlite3VdbeMemReleaseMalloc(tls, bp);
-        r = SQLITE_OK; goto ᒐdone;
-        goto idx_rowid_corruption;
-idx_rowid_corruption:;
-        _sqlite3VdbeMemReleaseMalloc(tls, bp);
-        r = _sqlite3CorruptError(tls, (int32)93098);
+internal static int32 /*r*/ _sqlite3VdbeIdxRowid(ж<libc.TLS> tls, uintptr db, uintptr pCur, @unsafe.Pointer rowid) { int32 r = default; GoFrame ᒐ = default; try {
+    var bp = tls.Alloc(112);
+    defer(tls.Free, (nint)112, ref ᒐ);
+    Tu32 lenRowid = default;
+    ref var szHdr = ref heap(new Tu32(), out var ᏑszHdr);
+    ref var typeRowid = ref heap(new Tu32(), out var ᏑtypeRowid);
+    Ti64 nCellKey = default;
+    int32 rc = default;
+    TMem _ᴛ1 = new();
+    TMem _ᴛ2 = new();
+    _ = lenRowid;
+    _ = nCellKey;
+    _ = rc;
+    _ = szHdr;
+    _ = typeRowid;
+    nCellKey = 0;
+    nCellKey = libc.Int64FromUint32(_sqlite3BtreePayloadSize(tls, pCur));
+    _sqlite3VdbeMemInit(ref (tls).DerefOrNull(), __ccgo_ptr(bp), db, (uint16)0);
+    rc = _sqlite3VdbeMemFromBtreeZeroOffset(tls, pCur, libc.Uint32FromInt64(nCellKey), bp);
+    if (rc != 0) {
+        r = rc; goto ᒐdone;
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-    ᒐdone: return r;
-}
+    szHdr = (uint32)(~@unsafe.Pointer.To<Tu8>(__ccgo_ptr((@unsafe.Pointer.To<TMem>(__ccgo_ptr(bp))).Value.Fz)));
+    if (szHdr >= (uint32)0x80) {
+        _sqlite3GetVarint32(ref (tls).DerefOrNull(), (@unsafe.Pointer.To<TMem>(__ccgo_ptr(bp))).Value.Fz, @unsafe.Pointer.FromPinnedBox(ᏑszHdr));
+    }
+    if (szHdr < (uint32)3 || szHdr > libc.Uint32FromInt32((@unsafe.Pointer.To<TMem>(__ccgo_ptr(bp))).Value.Fn)) {
+        goto idx_rowid_corruption;
+    }
+    typeRowid = (uint32)(~@unsafe.Pointer.To<Tu8>(__ccgo_ptr((@unsafe.Pointer.To<TMem>(__ccgo_ptr(bp))).Value.Fz + (uintptr)(szHdr - (uint32)1))));
+    if (typeRowid >= (uint32)0x80) {
+        _sqlite3GetVarint32(ref (tls).DerefOrNull(), (@unsafe.Pointer.To<TMem>(__ccgo_ptr(bp))).Value.Fz + (uintptr)(szHdr - (uint32)1), @unsafe.Pointer.FromPinnedBox(ᏑtypeRowid));
+    }
+    if (typeRowid < (uint32)1 || typeRowid > (uint32)9 || typeRowid == (uint32)7) {
+        goto idx_rowid_corruption;
+    }
+    lenRowid = (uint32)_sqlite3SmallTypeSizes[typeRowid];
+    if (libc.Uint32FromInt32((@unsafe.Pointer.To<TMem>(__ccgo_ptr(bp))).Value.Fn) < szHdr + lenRowid) {
+        goto idx_rowid_corruption;
+    }
+    var evalᴛ1 = __ccgo_ptr(bp);
+    var evalᴛ2 = __ccgo_ptr(bp);
+    var evalᴛ3 = libc.Uint32FromInt32((@unsafe.Pointer.To<TMem>(evalᴛ2)).Value.Fn);
+    _sqlite3VdbeSerialGet(tls, (@unsafe.Pointer.To<TMem>(evalᴛ1)).Value.Fz + (uintptr)(evalᴛ3 - lenRowid), typeRowid, bp + 56);
+    (@unsafe.Pointer.To<Ti64>(rowid)).Value = (@unsafe.Pointer.To<Ti64>(@unsafe.Add(@unsafe.Pointer.FromPinnedBox(@unsafe.Pointer.To<TMem>(__ccgo_ptr(bp + 56)).of(TMem.ᏑFu)), 0))).Value;
+    _sqlite3VdbeMemReleaseMalloc(tls, bp);
+    r = SQLITE_OK; goto ᒐdone;
+    goto idx_rowid_corruption;
+idx_rowid_corruption:;
+    _sqlite3VdbeMemReleaseMalloc(tls, bp);
+    r = _sqlite3CorruptError(tls, (int32)93098);
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } ᒐdone: return r; }
 
 internal static void _sqlite3VdbeIntegerAffinity(ref libc.TLS tls, @unsafe.Pointer pMem) {
     Ti64 ix = default;
@@ -15153,7 +14894,9 @@ internal static int32 /*r*/ _sqlite3VdbeMemCast(ж<libc.TLS> tls, uintptr pMem, 
             }
         } else {
             v1 = pMem + 20;
-            (@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v1)).Value = (Tu16)((int32)(~@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v1)) & ~(libc.Int32FromInt32(MEM_TypeMask) & ~libc.Int32FromInt32(MEM_Blob)));
+            var evalᴛ1 = libc.Int32FromInt32(MEM_TypeMask);
+            var evalᴛ2 = libc.Int32FromInt32(MEM_Blob);
+            (@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v1)).Value = (Tu16)((int32)(~@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v1)) & ~(evalᴛ1 & ~evalᴛ2));
         }
         break;
     }
@@ -15171,12 +14914,22 @@ internal static int32 /*r*/ _sqlite3VdbeMemCast(ж<libc.TLS> tls, uintptr pMem, 
     }
     default: {
         v1 = pMem + 20;
-        (@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v1)).Value = (Tu16)((int32)(~@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v1)) | ((libc.Int32FromUint16((@unsafe.Pointer.To<TMem>((@unsafe.Pointer)pMem)).Value.Fflags) & libc.Int32FromInt32(MEM_Blob))).Rsh((int64)(libc.Int32FromInt32(3))));
+        var evalᴛ3 = libc.Int32FromUint16((@unsafe.Pointer.To<TMem>((@unsafe.Pointer)pMem)).Value.Fflags);
+        var evalᴛ4 = libc.Int32FromInt32(MEM_Blob);
+        var evalᴛ5 = libc.Int32FromInt32(3);
+        (@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v1)).Value = (Tu16)((int32)(~@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v1)) | ((evalᴛ3 & evalᴛ4)).Rsh((int64)(evalᴛ5)));
         _sqlite3ValueApplyAffinity(tls, pMem, (uint8)SQLITE_AFF_TEXT, encoding);
         v1 = pMem + 20;
-        (@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v1)).Value = (Tu16)((int32)(~@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v1)) & ~(libc.Int32FromInt32(MEM_Int) | libc.Int32FromInt32(MEM_Real) | libc.Int32FromInt32(MEM_IntReal) | libc.Int32FromInt32(MEM_Blob) | libc.Int32FromInt32(MEM_Zero)));
+        var evalᴛ6 = libc.Int32FromInt32(MEM_Int);
+        var evalᴛ7 = libc.Int32FromInt32(MEM_Real);
+        var evalᴛ8 = libc.Int32FromInt32(MEM_IntReal);
+        var evalᴛ9 = libc.Int32FromInt32(MEM_Blob);
+        var evalᴛ10 = libc.Int32FromInt32(MEM_Zero);
+        (@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v1)).Value = (Tu16)((int32)(~@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v1)) & ~(evalᴛ6 | evalᴛ7 | evalᴛ8 | evalᴛ9 | evalᴛ10));
         if (libc.Int32FromUint8(encoding) != (int32)SQLITE_UTF8) {
-            (@unsafe.Pointer.To<int32>(__ccgo_ptr(pMem + 16))).Value &= ~libc.Int32FromInt32(1);
+            var evalᴛ11 = __ccgo_ptr(pMem + 16);
+            var evalᴛ12 = libc.Int32FromInt32(1);
+            (@unsafe.Pointer.To<int32>(evalᴛ11)).Value &= ~evalᴛ12;
         }
         rc = _sqlite3VdbeChangeEncoding(tls, pMem, libc.Int32FromUint8(encoding));
         if (rc != 0) {
@@ -15190,8 +14943,7 @@ internal static int32 /*r*/ _sqlite3VdbeMemCast(ж<libc.TLS> tls, uintptr pMem, 
 }
 
 internal static int32 /*r*/ _sqlite3VdbeMemMakeWriteable(ж<libc.TLS> tls, uintptr pMem) {
-    int32 rc = default;
-    int32 v1 = default;
+    int32 rc = default, v1 = default;
     uintptr v2 = default;
     _ = rc;
     _ = v1;
@@ -15213,7 +14965,8 @@ internal static int32 /*r*/ _sqlite3VdbeMemMakeWriteable(ж<libc.TLS> tls, uintp
         }
     }
     v2 = pMem + 20;
-    (@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v2)).Value = (Tu16)((int32)(~@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v2)) & ~libc.Int32FromInt32(MEM_Ephem));
+    var evalᴛ1 = libc.Int32FromInt32(MEM_Ephem);
+    (@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v2)).Value = (Tu16)((int32)(~@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v2)) & ~evalᴛ1);
     return SQLITE_OK;
 }
 
@@ -15242,7 +14995,10 @@ internal static int32 /*r*/ _sqlite3VdbeMemNumerify(ж<libc.TLS> tls, uintptr pM
         }
     }
     v3 = pMem + 20;
-    (@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v3)).Value = (Tu16)((int32)(~@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v3)) & ~(libc.Int32FromInt32(MEM_Str) | libc.Int32FromInt32(MEM_Blob) | libc.Int32FromInt32(MEM_Zero)));
+    var evalᴛ1 = libc.Int32FromInt32(MEM_Str);
+    var evalᴛ2 = libc.Int32FromInt32(MEM_Blob);
+    var evalᴛ3 = libc.Int32FromInt32(MEM_Zero);
+    (@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v3)).Value = (Tu16)((int32)(~@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v3)) & ~(evalᴛ1 | evalᴛ2 | evalᴛ3));
     return SQLITE_OK;
 }
 
@@ -15259,10 +15015,15 @@ internal static int32 /*r*/ _sqlite3VdbeMemStringify(ж<libc.TLS> tls, uintptr p
     _vdbeMemRenderNum(tls, nByte, (@unsafe.Pointer.To<TMem>((@unsafe.Pointer)pMem)).Value.Fz, pMem);
     (@unsafe.Pointer.To<TMem>((@unsafe.Pointer)pMem)).Value.Fenc = (uint8)SQLITE_UTF8;
     v1 = pMem + 20;
-    (@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v1)).Value = (Tu16)((int32)(~@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v1)) | (libc.Int32FromInt32(MEM_Str) | libc.Int32FromInt32(MEM_Term)));
+    var evalᴛ1 = libc.Int32FromInt32(MEM_Str);
+    var evalᴛ2 = libc.Int32FromInt32(MEM_Term);
+    (@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v1)).Value = (Tu16)((int32)(~@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v1)) | (evalᴛ1 | evalᴛ2));
     if (bForce != 0) {
         v1 = pMem + 20;
-        (@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v1)).Value = (Tu16)((int32)(~@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v1)) & ~(libc.Int32FromInt32(MEM_Int) | libc.Int32FromInt32(MEM_Real) | libc.Int32FromInt32(MEM_IntReal)));
+        var evalᴛ3 = libc.Int32FromInt32(MEM_Int);
+        var evalᴛ4 = libc.Int32FromInt32(MEM_Real);
+        var evalᴛ5 = libc.Int32FromInt32(MEM_IntReal);
+        (@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v1)).Value = (Tu16)((int32)(~@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v1)) & ~(evalᴛ3 | evalᴛ4 | evalᴛ5));
     }
     _sqlite3VdbeChangeEncoding(tls, pMem, libc.Int32FromUint8(enc));
     return SQLITE_OK;
@@ -15285,17 +15046,10 @@ internal static int32 /*r*/ _sqlite3VdbeMemTranslate(ж<libc.TLS> tls, uintptr p
     int32 r = default;
 
     uint32 c = default;
-    int32 c2 = default;
-    int32 c21 = default;
-    int32 rc = default;
+    int32 c2 = default, c21 = default, rc = default;
     Tsqlite3_int64 len1 = default;
     Tu8 temp = default;
-    uintptr z = default;
-    uintptr zIn = default;
-    uintptr zOut = default;
-    uintptr zTerm = default;
-    uintptr v1 = default;
-    uintptr v2 = default;
+    uintptr z = default, zIn = default, zOut = default, zTerm = default, v1 = default, v2 = default;
     _ = c;
     _ = c2;
     _ = c21;
@@ -15314,7 +15068,8 @@ internal static int32 /*r*/ _sqlite3VdbeMemTranslate(ж<libc.TLS> tls, uintptr p
             return (int32)SQLITE_NOMEM;
         }
         zIn = (@unsafe.Pointer.To<TMem>((@unsafe.Pointer)pMem)).Value.Fz;
-        zTerm = zIn + (uintptr)((@unsafe.Pointer.To<TMem>((@unsafe.Pointer)pMem)).Value.Fn & ~libc.Int32FromInt32(1));
+        var evalᴛ1 = libc.Int32FromInt32(1);
+        zTerm = zIn + (uintptr)((@unsafe.Pointer.To<TMem>((@unsafe.Pointer)pMem)).Value.Fn & ~evalᴛ1);
         while (zIn < zTerm) {
             temp = ~@unsafe.Pointer.To<uint8>(__ccgo_ptr(zIn));
             (@unsafe.Pointer.To<uint8>(__ccgo_ptr(zIn))).Value = (@unsafe.Pointer.To<uint8>(__ccgo_ptr(zIn + libc.UintptrFromInt32(1)))).Value;
@@ -15327,14 +15082,17 @@ internal static int32 /*r*/ _sqlite3VdbeMemTranslate(ж<libc.TLS> tls, uintptr p
         goto translate_out;
     }
     if (libc.Int32FromUint8(desiredEnc) == (int32)SQLITE_UTF8) {
-        (@unsafe.Pointer.To<int32>(__ccgo_ptr(pMem + 16))).Value &= ~libc.Int32FromInt32(1);
+        var evalᴛ2 = __ccgo_ptr(pMem + 16);
+        var evalᴛ3 = libc.Int32FromInt32(1);
+        (@unsafe.Pointer.To<int32>(evalᴛ2)).Value &= ~evalᴛ3;
         len1 = (int64)2 * (int64)(@unsafe.Pointer.To<TMem>((@unsafe.Pointer)pMem)).Value.Fn + (int64)1;
     } else {
         len1 = (int64)2 * (int64)(@unsafe.Pointer.To<TMem>((@unsafe.Pointer)pMem)).Value.Fn + (int64)2;
     }
     zIn = (@unsafe.Pointer.To<TMem>((@unsafe.Pointer)pMem)).Value.Fz;
     zTerm = zIn + (uintptr)(@unsafe.Pointer.To<TMem>((@unsafe.Pointer)pMem)).Value.Fn;
-    zOut = _sqlite3DbMallocRaw(tls, (@unsafe.Pointer.To<TMem>((@unsafe.Pointer)pMem)).Value.Fdb, libc.Uint64FromInt64(len1));
+    var evalᴛ4 = libc.Uint64FromInt64(len1);
+    zOut = _sqlite3DbMallocRaw(tls, (@unsafe.Pointer.To<TMem>((@unsafe.Pointer)pMem)).Value.Fdb, evalᴛ4);
     if (!(zOut != 0)) {
         return (int32)SQLITE_NOMEM;
     }
@@ -15558,17 +15316,8 @@ translate_out:;
 }
 
 internal static int32 /*r*/ _sqlite3VdbeNextOpcode(ж<libc.TLS> tls, uintptr p, uintptr pSub, int32 eMode, uintptr piPc, @unsafe.Pointer piAddr, @unsafe.Pointer paOp) {
-    uintptr aOp = default;
-    uintptr apSub = default;
-    int32 i = default;
-    int32 iPc = default;
-    int32 j = default;
-    int32 j1 = default;
-    int32 nByte = default;
-    int32 nRow = default;
-    int32 nSub = default;
-    int32 rc = default;
-    int32 v2 = default;
+    uintptr aOp = default, apSub = default;
+    int32 i = default, iPc = default, j = default, j1 = default, nByte = default, nRow = default, nSub = default, rc = default, v2 = default;
     _ = aOp;
     _ = apSub;
     _ = i;
@@ -15672,84 +15421,102 @@ _4:;
     return rc;
 }
 
-internal static int32 /*r*/ _sqlite3VdbeRecordCompareWithSkip(ж<libc.TLS> tls, int32 nKey1, uintptr pKey1, @unsafe.Pointer pPKey2, int32 bSkip) {
-    int32 r = default;
-    GoFrame ᒐ = default;
-    try {
-        var bp = tls.Alloc(64);
-        defer(tls.Free, (nint)64, ref ᒐ);
-        uintptr aKey1 = default;
-        uintptr pKeyInfo = default;
-        uintptr pRhs = default;
-        uintptr v4 = default;
-        Tu32 d1 = default;
-        Tu32 idx1 = default;
-        ref var s1 = ref heap(new Tu32(), out var Ꮡs1);
-        ref var serial_type = ref heap(new Tu32(), out var Ꮡserial_type);
-        ref var szHdr1 = ref heap(new Tu32(), out var ᏑszHdr1);
-        Tu32 v1 = default;
-        int32 i = default;
-        int32 nCmp = default;
-        int32 nCmp1 = default;
-        int32 nStr = default;
-        int32 rc = default;
-        int32 sortFlags = default;
-        int32 v2 = default;
-        Ti64 lhs = default;
-        Ti64 rhs = default;
-        bool v5 = default;
-        TMem _ᴛ1 = new();
-        _ = aKey1;
-        _ = d1;
-        _ = i;
-        _ = idx1;
-        _ = lhs;
-        _ = nCmp;
-        _ = nCmp1;
-        _ = nStr;
-        _ = pKeyInfo;
-        _ = pRhs;
-        _ = rc;
-        _ = rhs;
-        _ = s1;
-        _ = serial_type;
-        _ = sortFlags;
-        _ = szHdr1;
-        _ = v1;
-        _ = v2;
-        _ = v4;
-        _ = v5;
-        rc = 0;
-        pRhs = ~@unsafe.Pointer.To<uintptr>(@unsafe.Add(pPKey2, 8));
-        aKey1 = pKey1;
-        if (bSkip != 0) {
-            s1 = (uint32)(~@unsafe.Pointer.To<uint8>(__ccgo_ptr(aKey1 + 1)));
-            if (s1 < (uint32)0x80) {
-                idx1 = (uint32)2;
-            } else {
-                idx1 = libc.Uint32FromInt32((int32)1 + libc.Int32FromUint8(_sqlite3GetVarint32(ref (tls).DerefOrNull(), aKey1 + 1, @unsafe.Pointer.FromPinnedBox(Ꮡs1))));
-            }
-            szHdr1 = (uint32)(~@unsafe.Pointer.To<uint8>(__ccgo_ptr(aKey1)));
-            d1 = szHdr1 + _sqlite3VdbeSerialTypeLen(ref (tls).DerefOrNull(), s1);
-            i = (int32)1;
-            pRhs += 56;
+internal static int32 /*r*/ _sqlite3VdbeRecordCompareWithSkip(ж<libc.TLS> tls, int32 nKey1, uintptr pKey1, @unsafe.Pointer pPKey2, int32 bSkip) { int32 r = default; GoFrame ᒐ = default; try {
+    var bp = tls.Alloc(64);
+    defer(tls.Free, (nint)64, ref ᒐ);
+    uintptr aKey1 = default, pKeyInfo = default, pRhs = default, v4 = default;
+    Tu32 d1 = default, idx1 = default;
+    ref var s1 = ref heap(new Tu32(), out var Ꮡs1);
+    ref var serial_type = ref heap(new Tu32(), out var Ꮡserial_type);
+    ref var szHdr1 = ref heap(new Tu32(), out var ᏑszHdr1);
+    Tu32 v1 = default;
+    int32 i = default, nCmp = default, nCmp1 = default, nStr = default, rc = default, sortFlags = default, v2 = default;
+    Ti64 lhs = default, rhs = default;
+    bool v5 = default;
+    TMem _ᴛ1 = new();
+    _ = aKey1;
+    _ = d1;
+    _ = i;
+    _ = idx1;
+    _ = lhs;
+    _ = nCmp;
+    _ = nCmp1;
+    _ = nStr;
+    _ = pKeyInfo;
+    _ = pRhs;
+    _ = rc;
+    _ = rhs;
+    _ = s1;
+    _ = serial_type;
+    _ = sortFlags;
+    _ = szHdr1;
+    _ = v1;
+    _ = v2;
+    _ = v4;
+    _ = v5;
+    rc = 0;
+    pRhs = ~@unsafe.Pointer.To<uintptr>(@unsafe.Add(pPKey2, 8));
+    aKey1 = pKey1;
+    if (bSkip != 0) {
+        s1 = (uint32)(~@unsafe.Pointer.To<uint8>(__ccgo_ptr(aKey1 + 1)));
+        if (s1 < (uint32)0x80) {
+            idx1 = (uint32)2;
         } else {
-            v1 = (uint32)(~@unsafe.Pointer.To<uint8>(__ccgo_ptr(aKey1)));
-            szHdr1 = v1;
-            if (v1 < (uint32)0x80) {
-                idx1 = (uint32)1;
+            idx1 = libc.Uint32FromInt32((int32)1 + libc.Int32FromUint8(_sqlite3GetVarint32(ref (tls).DerefOrNull(), aKey1 + 1, @unsafe.Pointer.FromPinnedBox(Ꮡs1))));
+        }
+        szHdr1 = (uint32)(~@unsafe.Pointer.To<uint8>(__ccgo_ptr(aKey1)));
+        var evalᴛ1 = _sqlite3VdbeSerialTypeLen(ref (tls).DerefOrNull(), s1);
+        d1 = szHdr1 + evalᴛ1;
+        i = (int32)1;
+        pRhs += 56;
+    } else {
+        v1 = (uint32)(~@unsafe.Pointer.To<uint8>(__ccgo_ptr(aKey1)));
+        szHdr1 = v1;
+        if (v1 < (uint32)0x80) {
+            idx1 = (uint32)1;
+        } else {
+            idx1 = (uint32)_sqlite3GetVarint32(ref (tls).DerefOrNull(), aKey1, @unsafe.Pointer.FromPinnedBox(ᏑszHdr1));
+        }
+        d1 = szHdr1;
+        i = 0;
+    }
+    if (d1 > libc.Uint32FromInt32(nKey1)) {
+        (@unsafe.Pointer.To<Tu8>(@unsafe.Add(pPKey2, 31))).Value = libc.Uint8FromInt32(_sqlite3CorruptError(tls, (int32)92637));
+        r = 0; goto ᒐdone;
+    }
+    while ((int32)1 != 0) {
+        if ((libc.Int32FromUint16((@unsafe.Pointer.To<TMem>((@unsafe.Pointer)pRhs)).Value.Fflags) & (libc.Int32FromInt32(MEM_Int) | libc.Int32FromInt32(MEM_IntReal))) != 0) {
+            serial_type = (uint32)(~@unsafe.Pointer.To<uint8>(__ccgo_ptr(aKey1 + (uintptr)idx1)));
+            if (serial_type >= (uint32)10) {
+                if (serial_type == (uint32)10) {
+                    v2 = -(int32)1;
+                } else {
+                    v2 = +libc.Int32FromInt32(1);
+                }
+                rc = v2;
             } else {
-                idx1 = (uint32)_sqlite3GetVarint32(ref (tls).DerefOrNull(), aKey1, @unsafe.Pointer.FromPinnedBox(ᏑszHdr1));
+                if (serial_type == (uint32)0) {
+                    rc = -(int32)1;
+                } else {
+                    if (serial_type == (uint32)7) {
+                        _sqlite3VdbeSerialGet7(tls, aKey1 + (uintptr)d1, bp);
+                        var evalᴛ2 = __ccgo_ptr(bp);
+                        rc = -_sqlite3IntFloatCompare(tls, ~@unsafe.Pointer.To<Ti64>((@unsafe.Pointer)pRhs), ~@unsafe.Pointer.To<float64>(@unsafe.Add(@unsafe.Pointer.FromPinnedBox(@unsafe.Pointer.To<TMem>(evalᴛ2).of(TMem.ᏑFu)), 0)));
+                    } else {
+                        lhs = _vdbeRecordDecodeInt(tls, serial_type, aKey1 + (uintptr)d1);
+                        rhs = ~@unsafe.Pointer.To<Ti64>((@unsafe.Pointer)pRhs);
+                        if (lhs < rhs) {
+                            rc = -(int32)1;
+                        } else {
+                            if (lhs > rhs) {
+                                rc = +libc.Int32FromInt32(1);
+                            }
+                        }
+                    }
+                }
             }
-            d1 = szHdr1;
-            i = 0;
-        }
-        if (d1 > libc.Uint32FromInt32(nKey1)) {
-            (@unsafe.Pointer.To<Tu8>(@unsafe.Add(pPKey2, 31))).Value = libc.Uint8FromInt32(_sqlite3CorruptError(tls, (int32)92637));
-            r = 0; goto ᒐdone;
-        }
-        while ((int32)1 != 0) {
-            if ((libc.Int32FromUint16((@unsafe.Pointer.To<TMem>((@unsafe.Pointer)pRhs)).Value.Fflags) & (libc.Int32FromInt32(MEM_Int) | libc.Int32FromInt32(MEM_IntReal))) != 0) {
+        } else {
+            if ((libc.Int32FromUint16((@unsafe.Pointer.To<TMem>((@unsafe.Pointer)pRhs)).Value.Fflags) & (int32)MEM_Real) != 0) {
                 serial_type = (uint32)(~@unsafe.Pointer.To<uint8>(__ccgo_ptr(aKey1 + (uintptr)idx1)));
                 if (serial_type >= (uint32)10) {
                     if (serial_type == (uint32)10) {
@@ -15763,182 +15530,147 @@ internal static int32 /*r*/ _sqlite3VdbeRecordCompareWithSkip(ж<libc.TLS> tls, 
                         rc = -(int32)1;
                     } else {
                         if (serial_type == (uint32)7) {
-                            _sqlite3VdbeSerialGet7(tls, aKey1 + (uintptr)d1, bp);
-                            rc = -_sqlite3IntFloatCompare(tls, ~@unsafe.Pointer.To<Ti64>((@unsafe.Pointer)pRhs), ~@unsafe.Pointer.To<float64>(@unsafe.Add(@unsafe.Pointer.FromPinnedBox(@unsafe.Pointer.To<TMem>(__ccgo_ptr(bp)).of(TMem.ᏑFu)), 0)));
-                        } else {
-                            lhs = _vdbeRecordDecodeInt(tls, serial_type, aKey1 + (uintptr)d1);
-                            rhs = ~@unsafe.Pointer.To<Ti64>((@unsafe.Pointer)pRhs);
-                            if (lhs < rhs) {
+                            if (_sqlite3VdbeSerialGet7(tls, aKey1 + (uintptr)d1, bp) != 0) {
                                 rc = -(int32)1;
                             } else {
-                                if (lhs > rhs) {
-                                    rc = +libc.Int32FromInt32(1);
+                                if (~@unsafe.Pointer.To<float64>(@unsafe.Add(@unsafe.Pointer.FromPinnedBox(@unsafe.Pointer.To<TMem>(__ccgo_ptr(bp)).of(TMem.ᏑFu)), 0)) < ~@unsafe.Pointer.To<float64>((@unsafe.Pointer)pRhs)) {
+                                    rc = -(int32)1;
+                                } else {
+                                    if (~@unsafe.Pointer.To<float64>(@unsafe.Add(@unsafe.Pointer.FromPinnedBox(@unsafe.Pointer.To<TMem>(__ccgo_ptr(bp)).of(TMem.ᏑFu)), 0)) > ~@unsafe.Pointer.To<float64>((@unsafe.Pointer)pRhs)) {
+                                        rc = +libc.Int32FromInt32(1);
+                                    } else {
+                                    }
                                 }
                             }
+                        } else {
+                            _sqlite3VdbeSerialGet(tls, aKey1 + (uintptr)d1, serial_type, bp);
+                            rc = _sqlite3IntFloatCompare(tls, ~@unsafe.Pointer.To<Ti64>(@unsafe.Add(@unsafe.Pointer.FromPinnedBox(@unsafe.Pointer.To<TMem>(__ccgo_ptr(bp)).of(TMem.ᏑFu)), 0)), ~@unsafe.Pointer.To<float64>((@unsafe.Pointer)pRhs));
                         }
                     }
                 }
             } else {
-                if ((libc.Int32FromUint16((@unsafe.Pointer.To<TMem>((@unsafe.Pointer)pRhs)).Value.Fflags) & (int32)MEM_Real) != 0) {
+                if ((libc.Int32FromUint16((@unsafe.Pointer.To<TMem>((@unsafe.Pointer)pRhs)).Value.Fflags) & (int32)MEM_Str) != 0) {
                     serial_type = (uint32)(~@unsafe.Pointer.To<uint8>(__ccgo_ptr(aKey1 + (uintptr)idx1)));
-                    if (serial_type >= (uint32)10) {
-                        if (serial_type == (uint32)10) {
-                            v2 = -(int32)1;
-                        } else {
-                            v2 = +libc.Int32FromInt32(1);
-                        }
-                        rc = v2;
+                    if (serial_type >= (uint32)0x80) {
+                        _sqlite3GetVarint32(ref (tls).DerefOrNull(), aKey1 + (uintptr)idx1, @unsafe.Pointer.FromPinnedBox(Ꮡserial_type));
+                    }
+                    if (serial_type < (uint32)12) {
+                        rc = -(int32)1;
                     } else {
-                        if (serial_type == (uint32)0) {
-                            rc = -(int32)1;
+                        var evalᴛ3 = libc.Uint32FromInt32(0x01);
+                        if (!((Tu32)(serial_type & evalᴛ3) != 0)) {
+                            rc = +libc.Int32FromInt32(1);
                         } else {
-                            if (serial_type == (uint32)7) {
-                                if (_sqlite3VdbeSerialGet7(tls, aKey1 + (uintptr)d1, bp) != 0) {
-                                    rc = -(int32)1;
+                            (@unsafe.Pointer.To<TMem>(__ccgo_ptr(bp))).Value.Fn = libc.Int32FromUint32((serial_type - (uint32)12) / (uint32)2);
+                            v5 = d1 + libc.Uint32FromInt32((@unsafe.Pointer.To<TMem>(__ccgo_ptr(bp))).Value.Fn) > libc.Uint32FromInt32(nKey1); if (!v5) {
+                                v4 = ~@unsafe.Pointer.To<uintptr>(pPKey2);
+                                pKeyInfo = v4;
+                            }
+                            if (v5 || libc.Int32FromUint16((@unsafe.Pointer.To<TKeyInfo>((@unsafe.Pointer)v4)).Value.FnAllField) <= i) {
+                                (@unsafe.Pointer.To<Tu8>(@unsafe.Add(pPKey2, 31))).Value = libc.Uint8FromInt32(_sqlite3CorruptError(tls, (int32)92718));
+                                r = 0; goto ᒐdone;
+                            } else {
+                                if (~@unsafe.Pointer.To<uintptr>((@unsafe.Pointer)(pKeyInfo + 32 + (uintptr)i * 8)) != 0) {
+                                    (@unsafe.Pointer.To<TMem>(__ccgo_ptr(bp))).Value.Fenc = (@unsafe.Pointer.To<TKeyInfo>((@unsafe.Pointer)pKeyInfo)).Value.Fenc;
+                                    (@unsafe.Pointer.To<TMem>(__ccgo_ptr(bp))).Value.Fdb = (@unsafe.Pointer.To<TKeyInfo>((@unsafe.Pointer)pKeyInfo)).Value.Fdb;
+                                    (@unsafe.Pointer.To<TMem>(__ccgo_ptr(bp))).Value.Fflags = (uint16)MEM_Str;
+                                    (@unsafe.Pointer.To<TMem>(__ccgo_ptr(bp))).Value.Fz = aKey1 + (uintptr)d1;
+                                    rc = _vdbeCompareMemString(tls, bp, pRhs, ~@unsafe.Pointer.To<uintptr>((@unsafe.Pointer)(pKeyInfo + 32 + (uintptr)i * 8)), @unsafe.Add(pPKey2, 31));
                                 } else {
-                                    if (~@unsafe.Pointer.To<float64>(@unsafe.Add(@unsafe.Pointer.FromPinnedBox(@unsafe.Pointer.To<TMem>(__ccgo_ptr(bp)).of(TMem.ᏑFu)), 0)) < ~@unsafe.Pointer.To<float64>((@unsafe.Pointer)pRhs)) {
-                                        rc = -(int32)1;
+                                    if ((@unsafe.Pointer.To<TMem>(__ccgo_ptr(bp))).Value.Fn < (@unsafe.Pointer.To<TMem>((@unsafe.Pointer)pRhs)).Value.Fn) {
+                                        v2 = (@unsafe.Pointer.To<TMem>(__ccgo_ptr(bp))).Value.Fn;
                                     } else {
-                                        if (~@unsafe.Pointer.To<float64>(@unsafe.Add(@unsafe.Pointer.FromPinnedBox(@unsafe.Pointer.To<TMem>(__ccgo_ptr(bp)).of(TMem.ᏑFu)), 0)) > ~@unsafe.Pointer.To<float64>((@unsafe.Pointer)pRhs)) {
-                                            rc = +libc.Int32FromInt32(1);
-                                        } else {
-                                        }
+                                        v2 = (@unsafe.Pointer.To<TMem>((@unsafe.Pointer)pRhs)).Value.Fn;
+                                    }
+                                    nCmp = v2;
+                                    var evalᴛ4 = libc.Uint64FromInt32(nCmp);
+                                    rc = libc.Xmemcmp(tls, aKey1 + (uintptr)d1, (@unsafe.Pointer.To<TMem>((@unsafe.Pointer)pRhs)).Value.Fz, evalᴛ4);
+                                    if (rc == 0) {
+                                        rc = (@unsafe.Pointer.To<TMem>(__ccgo_ptr(bp))).Value.Fn - (@unsafe.Pointer.To<TMem>((@unsafe.Pointer)pRhs)).Value.Fn;
                                     }
                                 }
-                            } else {
-                                _sqlite3VdbeSerialGet(tls, aKey1 + (uintptr)d1, serial_type, bp);
-                                rc = _sqlite3IntFloatCompare(tls, ~@unsafe.Pointer.To<Ti64>(@unsafe.Add(@unsafe.Pointer.FromPinnedBox(@unsafe.Pointer.To<TMem>(__ccgo_ptr(bp)).of(TMem.ᏑFu)), 0)), ~@unsafe.Pointer.To<float64>((@unsafe.Pointer)pRhs));
                             }
                         }
                     }
                 } else {
-                    if ((libc.Int32FromUint16((@unsafe.Pointer.To<TMem>((@unsafe.Pointer)pRhs)).Value.Fflags) & (int32)MEM_Str) != 0) {
+                    if ((libc.Int32FromUint16((@unsafe.Pointer.To<TMem>((@unsafe.Pointer)pRhs)).Value.Fflags) & (int32)MEM_Blob) != 0) {
                         serial_type = (uint32)(~@unsafe.Pointer.To<uint8>(__ccgo_ptr(aKey1 + (uintptr)idx1)));
                         if (serial_type >= (uint32)0x80) {
                             _sqlite3GetVarint32(ref (tls).DerefOrNull(), aKey1 + (uintptr)idx1, @unsafe.Pointer.FromPinnedBox(Ꮡserial_type));
                         }
-                        if (serial_type < (uint32)12) {
+                        if (serial_type < (uint32)12 || (Tu32)(serial_type & (uint32)0x01) != 0) {
                             rc = -(int32)1;
                         } else {
-                            if (!((Tu32)(serial_type & libc.Uint32FromInt32(0x01)) != 0)) {
-                                rc = +libc.Int32FromInt32(1);
+                            nStr = libc.Int32FromUint32((serial_type - (uint32)12) / (uint32)2);
+                            if (d1 + libc.Uint32FromInt32(nStr) > libc.Uint32FromInt32(nKey1)) {
+                                (@unsafe.Pointer.To<Tu8>(@unsafe.Add(pPKey2, 31))).Value = libc.Uint8FromInt32(_sqlite3CorruptError(tls, (int32)92748));
+                                r = 0; goto ᒐdone;
                             } else {
-                                (@unsafe.Pointer.To<TMem>(__ccgo_ptr(bp))).Value.Fn = libc.Int32FromUint32((serial_type - (uint32)12) / (uint32)2);
-                                v5 = d1 + libc.Uint32FromInt32((@unsafe.Pointer.To<TMem>(__ccgo_ptr(bp))).Value.Fn) > libc.Uint32FromInt32(nKey1); if (!v5) {
-                                    v4 = ~@unsafe.Pointer.To<uintptr>(pPKey2);
-                                    pKeyInfo = v4;
-                                }
-                                if (v5 || libc.Int32FromUint16((@unsafe.Pointer.To<TKeyInfo>((@unsafe.Pointer)v4)).Value.FnAllField) <= i) {
-                                    (@unsafe.Pointer.To<Tu8>(@unsafe.Add(pPKey2, 31))).Value = libc.Uint8FromInt32(_sqlite3CorruptError(tls, (int32)92718));
-                                    r = 0; goto ᒐdone;
-                                } else {
-                                    if (~@unsafe.Pointer.To<uintptr>((@unsafe.Pointer)(pKeyInfo + 32 + (uintptr)i * 8)) != 0) {
-                                        (@unsafe.Pointer.To<TMem>(__ccgo_ptr(bp))).Value.Fenc = (@unsafe.Pointer.To<TKeyInfo>((@unsafe.Pointer)pKeyInfo)).Value.Fenc;
-                                        (@unsafe.Pointer.To<TMem>(__ccgo_ptr(bp))).Value.Fdb = (@unsafe.Pointer.To<TKeyInfo>((@unsafe.Pointer)pKeyInfo)).Value.Fdb;
-                                        (@unsafe.Pointer.To<TMem>(__ccgo_ptr(bp))).Value.Fflags = (uint16)MEM_Str;
-                                        (@unsafe.Pointer.To<TMem>(__ccgo_ptr(bp))).Value.Fz = aKey1 + (uintptr)d1;
-                                        rc = _vdbeCompareMemString(tls, bp, pRhs, ~@unsafe.Pointer.To<uintptr>((@unsafe.Pointer)(pKeyInfo + 32 + (uintptr)i * 8)), @unsafe.Add(pPKey2, 31));
+                                if ((libc.Int32FromUint16((@unsafe.Pointer.To<TMem>((@unsafe.Pointer)pRhs)).Value.Fflags) & (int32)MEM_Zero) != 0) {
+                                    if (!(_isAllZero(ref (tls).DerefOrNull(), aKey1 + (uintptr)d1, nStr) != 0)) {
+                                        rc = (int32)1;
                                     } else {
-                                        if ((@unsafe.Pointer.To<TMem>(__ccgo_ptr(bp))).Value.Fn < (@unsafe.Pointer.To<TMem>((@unsafe.Pointer)pRhs)).Value.Fn) {
-                                            v2 = (@unsafe.Pointer.To<TMem>(__ccgo_ptr(bp))).Value.Fn;
-                                        } else {
-                                            v2 = (@unsafe.Pointer.To<TMem>((@unsafe.Pointer)pRhs)).Value.Fn;
-                                        }
-                                        nCmp = v2;
-                                        rc = libc.Xmemcmp(tls, aKey1 + (uintptr)d1, (@unsafe.Pointer.To<TMem>((@unsafe.Pointer)pRhs)).Value.Fz, libc.Uint64FromInt32(nCmp));
-                                        if (rc == 0) {
-                                            rc = (@unsafe.Pointer.To<TMem>(__ccgo_ptr(bp))).Value.Fn - (@unsafe.Pointer.To<TMem>((@unsafe.Pointer)pRhs)).Value.Fn;
-                                        }
+                                        rc = nStr - ~@unsafe.Pointer.To<TMem>((@unsafe.Pointer)pRhs).of(TMem.ᏑFu).Reinterpret<TMemValue, int32>();
+                                    }
+                                } else {
+                                    if (nStr < (@unsafe.Pointer.To<TMem>((@unsafe.Pointer)pRhs)).Value.Fn) {
+                                        v2 = nStr;
+                                    } else {
+                                        v2 = (@unsafe.Pointer.To<TMem>((@unsafe.Pointer)pRhs)).Value.Fn;
+                                    }
+                                    nCmp1 = v2;
+                                    var evalᴛ5 = libc.Uint64FromInt32(nCmp1);
+                                    rc = libc.Xmemcmp(tls, aKey1 + (uintptr)d1, (@unsafe.Pointer.To<TMem>((@unsafe.Pointer)pRhs)).Value.Fz, evalᴛ5);
+                                    if (rc == 0) {
+                                        rc = nStr - (@unsafe.Pointer.To<TMem>((@unsafe.Pointer)pRhs)).Value.Fn;
                                     }
                                 }
                             }
                         }
                     } else {
-                        if ((libc.Int32FromUint16((@unsafe.Pointer.To<TMem>((@unsafe.Pointer)pRhs)).Value.Fflags) & (int32)MEM_Blob) != 0) {
-                            serial_type = (uint32)(~@unsafe.Pointer.To<uint8>(__ccgo_ptr(aKey1 + (uintptr)idx1)));
-                            if (serial_type >= (uint32)0x80) {
-                                _sqlite3GetVarint32(ref (tls).DerefOrNull(), aKey1 + (uintptr)idx1, @unsafe.Pointer.FromPinnedBox(Ꮡserial_type));
-                            }
-                            if (serial_type < (uint32)12 || (Tu32)(serial_type & (uint32)0x01) != 0) {
-                                rc = -(int32)1;
-                            } else {
-                                nStr = libc.Int32FromUint32((serial_type - (uint32)12) / (uint32)2);
-                                if (d1 + libc.Uint32FromInt32(nStr) > libc.Uint32FromInt32(nKey1)) {
-                                    (@unsafe.Pointer.To<Tu8>(@unsafe.Add(pPKey2, 31))).Value = libc.Uint8FromInt32(_sqlite3CorruptError(tls, (int32)92748));
-                                    r = 0; goto ᒐdone;
-                                } else {
-                                    if ((libc.Int32FromUint16((@unsafe.Pointer.To<TMem>((@unsafe.Pointer)pRhs)).Value.Fflags) & (int32)MEM_Zero) != 0) {
-                                        if (!(_isAllZero(ref (tls).DerefOrNull(), aKey1 + (uintptr)d1, nStr) != 0)) {
-                                            rc = (int32)1;
-                                        } else {
-                                            rc = nStr - ~@unsafe.Pointer.To<TMem>((@unsafe.Pointer)pRhs).of(TMem.ᏑFu).Reinterpret<TMemValue, int32>();
-                                        }
-                                    } else {
-                                        if (nStr < (@unsafe.Pointer.To<TMem>((@unsafe.Pointer)pRhs)).Value.Fn) {
-                                            v2 = nStr;
-                                        } else {
-                                            v2 = (@unsafe.Pointer.To<TMem>((@unsafe.Pointer)pRhs)).Value.Fn;
-                                        }
-                                        nCmp1 = v2;
-                                        rc = libc.Xmemcmp(tls, aKey1 + (uintptr)d1, (@unsafe.Pointer.To<TMem>((@unsafe.Pointer)pRhs)).Value.Fz, libc.Uint64FromInt32(nCmp1));
-                                        if (rc == 0) {
-                                            rc = nStr - (@unsafe.Pointer.To<TMem>((@unsafe.Pointer)pRhs)).Value.Fn;
-                                        }
-                                    }
-                                }
-                            }
+                        serial_type = (uint32)(~@unsafe.Pointer.To<uint8>(__ccgo_ptr(aKey1 + (uintptr)idx1)));
+                        if (serial_type == (uint32)0 || serial_type == (uint32)10 || serial_type == (uint32)7 && _sqlite3VdbeSerialGet7(tls, aKey1 + (uintptr)d1, bp) != 0) {
                         } else {
-                            serial_type = (uint32)(~@unsafe.Pointer.To<uint8>(__ccgo_ptr(aKey1 + (uintptr)idx1)));
-                            if (serial_type == (uint32)0 || serial_type == (uint32)10 || serial_type == (uint32)7 && _sqlite3VdbeSerialGet7(tls, aKey1 + (uintptr)d1, bp) != 0) {
-                            } else {
-                                rc = (int32)1;
-                            }
+                            rc = (int32)1;
                         }
                     }
                 }
             }
-            if (rc != 0) {
-                sortFlags = libc.Int32FromUint8(~@unsafe.Pointer.To<Tu8>(__ccgo_ptr((@unsafe.Pointer.To<TKeyInfo>((@unsafe.Pointer)(~@unsafe.Pointer.To<uintptr>(pPKey2)))).Value.FaSortFlags + (uintptr)i)));
-                if (sortFlags != 0) {
-                    if ((sortFlags & (int32)KEYINFO_ORDER_BIGNULL) == 0 || (sortFlags & (int32)KEYINFO_ORDER_DESC) != libc.BoolInt32(serial_type == (uint32)0 || (libc.Int32FromUint16((@unsafe.Pointer.To<TMem>((@unsafe.Pointer)pRhs)).Value.Fflags) & (int32)MEM_Null) != 0)) {
-                        rc = -rc;
-                    }
-                }
-                r = rc; goto ᒐdone;
-            }
-            i = i + 1;
-            if (i == libc.Int32FromUint16(~@unsafe.Pointer.To<Tu16>(@unsafe.Add(pPKey2, 28)))) {
-                break;
-            }
-            pRhs += 56;
-            d1 = d1 + _sqlite3VdbeSerialTypeLen(ref (tls).DerefOrNull(), serial_type);
-            if (d1 > libc.Uint32FromInt32(nKey1)) {
-                break;
-            }
-            idx1 = idx1 + libc.Uint32FromInt32(_sqlite3VarintLen(ref (tls).DerefOrNull(), (uint64)serial_type));
-            if (idx1 >= szHdr1) {
-                (@unsafe.Pointer.To<Tu8>(@unsafe.Add(pPKey2, 31))).Value = libc.Uint8FromInt32(_sqlite3CorruptError(tls, (int32)92799));
-                r = 0; goto ᒐdone;
-            }
         }
-        (@unsafe.Pointer.To<Tu8>(@unsafe.Add(pPKey2, 34))).Value = (uint8)1;
-        r = (int32)(~@unsafe.Pointer.To<Ti8>(@unsafe.Add(pPKey2, 30)));
+        if (rc != 0) {
+            sortFlags = libc.Int32FromUint8(~@unsafe.Pointer.To<Tu8>(__ccgo_ptr((@unsafe.Pointer.To<TKeyInfo>((@unsafe.Pointer)(~@unsafe.Pointer.To<uintptr>(pPKey2)))).Value.FaSortFlags + (uintptr)i)));
+            if (sortFlags != 0) {
+                if ((sortFlags & (int32)KEYINFO_ORDER_BIGNULL) == 0 || (sortFlags & (int32)KEYINFO_ORDER_DESC) != libc.BoolInt32(serial_type == (uint32)0 || (libc.Int32FromUint16((@unsafe.Pointer.To<TMem>((@unsafe.Pointer)pRhs)).Value.Fflags) & (int32)MEM_Null) != 0)) {
+                    rc = -rc;
+                }
+            }
+            r = rc; goto ᒐdone;
+        }
+        i = i + 1;
+        if (i == libc.Int32FromUint16(~@unsafe.Pointer.To<Tu16>(@unsafe.Add(pPKey2, 28)))) {
+            break;
+        }
+        pRhs += 56;
+        d1 = d1 + _sqlite3VdbeSerialTypeLen(ref (tls).DerefOrNull(), serial_type);
+        if (d1 > libc.Uint32FromInt32(nKey1)) {
+            break;
+        }
+        idx1 = idx1 + libc.Uint32FromInt32(_sqlite3VarintLen(ref (tls).DerefOrNull(), (uint64)serial_type));
+        if (idx1 >= szHdr1) {
+            (@unsafe.Pointer.To<Tu8>(@unsafe.Add(pPKey2, 31))).Value = libc.Uint8FromInt32(_sqlite3CorruptError(tls, (int32)92799));
+            r = 0; goto ᒐdone;
+        }
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-    ᒐdone: return r;
-}
+    (@unsafe.Pointer.To<Tu8>(@unsafe.Add(pPKey2, 34))).Value = (uint8)1;
+    r = (int32)(~@unsafe.Pointer.To<Ti8>(@unsafe.Add(pPKey2, 30)));
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } ᒐdone: return r; }
 
 internal static void _sqlite3VdbeRecordUnpack(ж<libc.TLS> tls, int32 nKey, uintptr pKey, uintptr p) {
-    uintptr aKey = default;
-    uintptr pKeyInfo = default;
-    uintptr pMem = default;
-    Tu32 d = default;
-    Tu32 idx = default;
+    uintptr aKey = default, pKeyInfo = default, pMem = default;
+    Tu32 d = default, idx = default;
     ref var serial_type = ref heap(new Tu32(), out var Ꮡserial_type);
     ref var szHdr = ref heap(new Tu32(), out var ᏑszHdr);
-    Tu16 u = default;
-    Tu16 v3 = default;
+    Tu16 u = default, v3 = default;
     int32 v1 = default;
     _ = aKey;
     _ = d;
@@ -16016,7 +15748,8 @@ internal static int32 /*r*/ _sqlite3VdbeSetColName(ж<libc.TLS> tls, uintptr p, 
     if ((@unsafe.Pointer.To<Tsqlite3>((@unsafe.Pointer)(@unsafe.Pointer.To<TVdbe>((@unsafe.Pointer)p)).Value.Fdb)).Value.FmallocFailed != 0) {
         return (int32)SQLITE_NOMEM;
     }
-    pColName = (@unsafe.Pointer.To<TVdbe>((@unsafe.Pointer)p)).Value.FaColName + (uintptr)(idx + var1 * libc.Int32FromUint16((@unsafe.Pointer.To<TVdbe>((@unsafe.Pointer)p)).Value.FnResAlloc)) * 56;
+    var evalᴛ1 = libc.Int32FromUint16((@unsafe.Pointer.To<TVdbe>((@unsafe.Pointer)p)).Value.FnResAlloc);
+    pColName = (@unsafe.Pointer.To<TVdbe>((@unsafe.Pointer)p)).Value.FaColName + (uintptr)(idx + var1 * evalᴛ1) * 56;
     rc = _sqlite3VdbeMemSetText(tls, pColName, zName, (int64)(-(int32)1), __ccgo_fp_xDel);
     return rc;
 }
@@ -16030,7 +15763,8 @@ internal static void _sqlite3VdbeSetNumCols(ж<libc.TLS> tls, uintptr p, int32 n
     _ = v1;
     db = (@unsafe.Pointer.To<TVdbe>((@unsafe.Pointer)p)).Value.Fdb;
     if ((@unsafe.Pointer.To<TVdbe>((@unsafe.Pointer)p)).Value.FnResAlloc != 0) {
-        _releaseMemArray(tls, (@unsafe.Pointer.To<TVdbe>((@unsafe.Pointer)p)).Value.FaColName, libc.Int32FromUint16((@unsafe.Pointer.To<TVdbe>((@unsafe.Pointer)p)).Value.FnResAlloc) * (int32)COLNAME_N);
+        var evalᴛ1 = libc.Int32FromUint16((@unsafe.Pointer.To<TVdbe>((@unsafe.Pointer)p)).Value.FnResAlloc);
+        _releaseMemArray(tls, (@unsafe.Pointer.To<TVdbe>((@unsafe.Pointer)p)).Value.FaColName, evalᴛ1 * (int32)COLNAME_N);
         _sqlite3DbFree__ccgo_gp(tls, (@unsafe.Pointer)db, (@unsafe.Pointer.To<TVdbe>((@unsafe.Pointer)p)).Value.FaColName);
     }
     n = nResColumn * (int32)COLNAME_N;
@@ -16071,11 +15805,7 @@ _1:;
 internal static int32 /*r*/ _sqlite3VdbeSorterCompare(ж<libc.TLS> tls, uintptr pCsr, uintptr pVal, int32 nKeyCol, @unsafe.Pointer pRes) {
     int32 i = default;
     ref var nKey = ref heap(new int32(), out var ᏑnKey);
-    uintptr pKey = default;
-    uintptr pKeyInfo = default;
-    uintptr pSorter = default;
-    uintptr r2 = default;
-    uintptr v1 = default;
+    uintptr pKey = default, pKeyInfo = default, pSorter = default, r2 = default, v1 = default;
     _ = i;
     _ = nKey;
     _ = pKey;
@@ -16200,8 +15930,7 @@ internal static void _sqlite3VtabArgExtend(ref libc.TLS tls, uintptr pParse, uin
 }
 
 internal static void _sqlite3VtabBeginParse(ж<libc.TLS> tls, uintptr pParse, uintptr pName1, uintptr pName2, uintptr pModuleName, int32 ifNotExists) {
-    uintptr db = default;
-    uintptr pTable = default;
+    uintptr db = default, pTable = default;
     int32 iDb = default;
     _ = db;
     _ = iDb;
@@ -16219,13 +15948,14 @@ internal static void _sqlite3VtabBeginParse(ж<libc.TLS> tls, uintptr pParse, ui
     (@unsafe.Pointer.To<TParse>((@unsafe.Pointer)pParse)).Value.FsNameToken.Fn = libc.Uint32FromInt32((int32)(((t__predefined_ptrdiff_t)((@unsafe.Pointer.To<TToken>((@unsafe.Pointer)pModuleName)).Value.Fz + (uintptr)(@unsafe.Pointer.To<TToken>((@unsafe.Pointer)pModuleName)).Value.Fn)) - (int64)(@unsafe.Pointer.To<TParse>((@unsafe.Pointer)pParse)).Value.FsNameToken.Fz));
     if ((@unsafe.Pointer.To<TTableᴛ1_Fu_Fvtab>((@unsafe.Pointer)(pTable + 64))).Value.FazArg != 0) {
         iDb = _sqlite3SchemaToIndex(ref (tls).DerefOrNull(), db, (@unsafe.Pointer.To<TTable>((@unsafe.Pointer)pTable)).Value.FpSchema);
-        _sqlite3AuthCheck(tls, pParse, (int32)SQLITE_CREATE_VTABLE, (@unsafe.Pointer.To<TTable>((@unsafe.Pointer)pTable)).Value.FzName, ~@unsafe.Pointer.To<uintptr>(__ccgo_ptr((@unsafe.Pointer.To<TTableᴛ1_Fu_Fvtab>((@unsafe.Pointer)(pTable + 64))).Value.FazArg)), (@unsafe.Pointer.To<TDb>(__ccgo_ptr((@unsafe.Pointer.To<Tsqlite3>((@unsafe.Pointer)(@unsafe.Pointer.To<TParse>((@unsafe.Pointer)pParse)).Value.Fdb)).Value.FaDb + (uintptr)iDb * 32))).Value.FzDbSName);
+        var evalᴛ1 = __ccgo_ptr((@unsafe.Pointer.To<TTableᴛ1_Fu_Fvtab>((@unsafe.Pointer)(pTable + 64))).Value.FazArg);
+        var evalᴛ2 = __ccgo_ptr((@unsafe.Pointer.To<Tsqlite3>((@unsafe.Pointer)(@unsafe.Pointer.To<TParse>((@unsafe.Pointer)pParse)).Value.Fdb)).Value.FaDb + (uintptr)iDb * 32);
+        _sqlite3AuthCheck(tls, pParse, (int32)SQLITE_CREATE_VTABLE, (@unsafe.Pointer.To<TTable>((@unsafe.Pointer)pTable)).Value.FzName, ~@unsafe.Pointer.To<uintptr>(evalᴛ1), (@unsafe.Pointer.To<TDb>(evalᴛ2)).Value.FzDbSName);
     }
 }
 
 internal static int32 /*r*/ _sqlite3VtabCallDestroy(ж<libc.TLS> tls, uintptr db, int32 iDb, uintptr zTab) {
-    uintptr p = default;
-    uintptr pTab = default;
+    uintptr p = default, pTab = default;
     ref var xDestroy = ref heap(new uintptr(), out var ᏑxDestroy);
     int32 rc = default;
     _ = p;
@@ -16270,12 +16000,8 @@ internal static int32 /*r*/ _sqlite3VtabCommit(ж<libc.TLS> tls, uintptr db) {
 }
 
 internal static void _sqlite3VtabMakeWritable(ж<libc.TLS> tls, uintptr pParse, uintptr pTab) {
-    uintptr apVtabLock = default;
-    uintptr pToplevel = default;
-    uintptr v1 = default;
-    int32 i = default;
-    int32 n = default;
-    int32 v3 = default;
+    uintptr apVtabLock = default, pToplevel = default, v1 = default;
+    int32 i = default, n = default, v3 = default;
     _ = apVtabLock;
     _ = i;
     _ = n;
@@ -16300,8 +16026,10 @@ internal static void _sqlite3VtabMakeWritable(ж<libc.TLS> tls, uintptr pParse, 
 _2:;
         i = i + 1;
     }
-    n = libc.Int32FromUint64(libc.Uint64FromInt32((@unsafe.Pointer.To<TParse>((@unsafe.Pointer)pToplevel)).Value.FnVtabLock + libc.Int32FromInt32(1)) * (uint64)8);
-    apVtabLock = _sqlite3Realloc(tls, (@unsafe.Pointer.To<TParse>((@unsafe.Pointer)pToplevel)).Value.FapVtabLock, libc.Uint64FromInt32(n));
+    var evalᴛ1 = libc.Int32FromInt32(1);
+    n = libc.Int32FromUint64(libc.Uint64FromInt32((@unsafe.Pointer.To<TParse>((@unsafe.Pointer)pToplevel)).Value.FnVtabLock + evalᴛ1) * (uint64)8);
+    var evalᴛ2 = libc.Uint64FromInt32(n);
+    apVtabLock = _sqlite3Realloc(tls, (@unsafe.Pointer.To<TParse>((@unsafe.Pointer)pToplevel)).Value.FapVtabLock, evalᴛ2);
     if (apVtabLock != 0) {
         (@unsafe.Pointer.To<TParse>((@unsafe.Pointer)pToplevel)).Value.FapVtabLock = apVtabLock;
         v1 = pToplevel + 332;
@@ -16318,65 +16046,57 @@ internal static int32 /*r*/ _sqlite3VtabRollback(ж<libc.TLS> tls, uintptr db) {
     return SQLITE_OK;
 }
 
-internal static int32 /*r*/ _sqlite3WalOpen(ж<libc.TLS> tls, uintptr pVfs, uintptr pDbFd, uintptr zWalName, int32 bNoShm, Ti64 mxWalSize, uintptr ppWal) {
-    int32 r = default;
-    GoFrame ᒐ = default;
-    try {
-        var bp = tls.Alloc(16);
-        defer(tls.Free, (nint)16, ref ᒐ);
-        int32 iDC = default;
-        int32 rc = default;
-        int32 v1 = default;
-        uintptr pRet = default;
-        int32 _ᴛ1 = default;
-        _ = iDC;
-        _ = pRet;
-        _ = rc;
-        _ = v1;
-        (@unsafe.Pointer.To<uintptr>(__ccgo_ptr(ppWal))).Value = (uintptr)0;
-        pRet = _sqlite3MallocZero(tls, (uint64)((uint64)184 + libc.Uint64FromInt32((@unsafe.Pointer.To<Tsqlite3_vfs>((@unsafe.Pointer)pVfs)).Value.FszOsFile)));
-        if (!(pRet != 0)) {
-            r = (int32)SQLITE_NOMEM; goto ᒐdone;
-        }
-        (@unsafe.Pointer.To<TWal>((@unsafe.Pointer)pRet)).Value.FpVfs = pVfs;
-        (@unsafe.Pointer.To<TWal>((@unsafe.Pointer)pRet)).Value.FpWalFd = pRet + 1 * 184;
-        (@unsafe.Pointer.To<TWal>((@unsafe.Pointer)pRet)).Value.FpDbFd = pDbFd;
-        (@unsafe.Pointer.To<TWal>((@unsafe.Pointer)pRet)).Value.FreadLock = (int16)(-(int32)1);
-        (@unsafe.Pointer.To<TWal>((@unsafe.Pointer)pRet)).Value.FmxWalSize = mxWalSize;
-        (@unsafe.Pointer.To<TWal>((@unsafe.Pointer)pRet)).Value.FzWalName = zWalName;
-        (@unsafe.Pointer.To<TWal>((@unsafe.Pointer)pRet)).Value.FsyncHeader = (uint8)1;
-        (@unsafe.Pointer.To<TWal>((@unsafe.Pointer)pRet)).Value.FpadToSectorBoundary = (uint8)1;
-        if (bNoShm != 0) {
-            v1 = (int32)WAL_HEAPMEMORY_MODE;
-        } else {
-            v1 = WAL_NORMAL_MODE;
-        }
-        (@unsafe.Pointer.To<TWal>((@unsafe.Pointer)pRet)).Value.FexclusiveMode = libc.Uint8FromInt32(v1);
-        (@unsafe.Pointer.To<int32>(__ccgo_ptr(bp))).Value = libc.Int32FromInt32(SQLITE_OPEN_READWRITE) | libc.Int32FromInt32(SQLITE_OPEN_CREATE) | libc.Int32FromInt32(SQLITE_OPEN_WAL);
-        rc = _sqlite3OsOpen(tls, pVfs, zWalName, (@unsafe.Pointer.To<TWal>((@unsafe.Pointer)pRet)).Value.FpWalFd, ~@unsafe.Pointer.To<int32>(__ccgo_ptr(bp)), bp);
-        if (rc == SQLITE_OK && (~@unsafe.Pointer.To<int32>(__ccgo_ptr(bp)) & (int32)SQLITE_OPEN_READONLY) != 0) {
-            (@unsafe.Pointer.To<TWal>((@unsafe.Pointer)pRet)).Value.FreadOnly = (uint8)WAL_RDONLY;
-        }
-        if (rc != SQLITE_OK) {
-            _walIndexClose(tls, pRet, 0);
-            _sqlite3OsClose(tls, (@unsafe.Pointer.To<TWal>((@unsafe.Pointer)pRet)).Value.FpWalFd);
-            Xsqlite3_free(tls, pRet);
-        } else {
-            iDC = _sqlite3OsDeviceCharacteristics(tls, pDbFd);
-            if ((iDC & (int32)SQLITE_IOCAP_SEQUENTIAL) != 0) {
-                (@unsafe.Pointer.To<TWal>((@unsafe.Pointer)pRet)).Value.FsyncHeader = (uint8)0;
-            }
-            if ((iDC & (int32)SQLITE_IOCAP_POWERSAFE_OVERWRITE) != 0) {
-                (@unsafe.Pointer.To<TWal>((@unsafe.Pointer)pRet)).Value.FpadToSectorBoundary = (uint8)0;
-            }
-            (@unsafe.Pointer.To<uintptr>(__ccgo_ptr(ppWal))).Value = pRet;
-        }
-        r = rc;
+internal static int32 /*r*/ _sqlite3WalOpen(ж<libc.TLS> tls, uintptr pVfs, uintptr pDbFd, uintptr zWalName, int32 bNoShm, Ti64 mxWalSize, uintptr ppWal) { int32 r = default; GoFrame ᒐ = default; try {
+    var bp = tls.Alloc(16);
+    defer(tls.Free, (nint)16, ref ᒐ);
+    int32 iDC = default, rc = default, v1 = default;
+    uintptr pRet = default;
+    int32 _ᴛ1 = default;
+    _ = iDC;
+    _ = pRet;
+    _ = rc;
+    _ = v1;
+    (@unsafe.Pointer.To<uintptr>(__ccgo_ptr(ppWal))).Value = (uintptr)0;
+    pRet = _sqlite3MallocZero(tls, (uint64)((uint64)184 + libc.Uint64FromInt32((@unsafe.Pointer.To<Tsqlite3_vfs>((@unsafe.Pointer)pVfs)).Value.FszOsFile)));
+    if (!(pRet != 0)) {
+        r = (int32)SQLITE_NOMEM; goto ᒐdone;
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-    ᒐdone: return r;
-}
+    (@unsafe.Pointer.To<TWal>((@unsafe.Pointer)pRet)).Value.FpVfs = pVfs;
+    (@unsafe.Pointer.To<TWal>((@unsafe.Pointer)pRet)).Value.FpWalFd = pRet + 1 * 184;
+    (@unsafe.Pointer.To<TWal>((@unsafe.Pointer)pRet)).Value.FpDbFd = pDbFd;
+    (@unsafe.Pointer.To<TWal>((@unsafe.Pointer)pRet)).Value.FreadLock = (int16)(-(int32)1);
+    (@unsafe.Pointer.To<TWal>((@unsafe.Pointer)pRet)).Value.FmxWalSize = mxWalSize;
+    (@unsafe.Pointer.To<TWal>((@unsafe.Pointer)pRet)).Value.FzWalName = zWalName;
+    (@unsafe.Pointer.To<TWal>((@unsafe.Pointer)pRet)).Value.FsyncHeader = (uint8)1;
+    (@unsafe.Pointer.To<TWal>((@unsafe.Pointer)pRet)).Value.FpadToSectorBoundary = (uint8)1;
+    if (bNoShm != 0) {
+        v1 = (int32)WAL_HEAPMEMORY_MODE;
+    } else {
+        v1 = WAL_NORMAL_MODE;
+    }
+    (@unsafe.Pointer.To<TWal>((@unsafe.Pointer)pRet)).Value.FexclusiveMode = libc.Uint8FromInt32(v1);
+    (@unsafe.Pointer.To<int32>(__ccgo_ptr(bp))).Value = libc.Int32FromInt32(SQLITE_OPEN_READWRITE) | libc.Int32FromInt32(SQLITE_OPEN_CREATE) | libc.Int32FromInt32(SQLITE_OPEN_WAL);
+    var evalᴛ1 = __ccgo_ptr(bp);
+    rc = _sqlite3OsOpen(tls, pVfs, zWalName, (@unsafe.Pointer.To<TWal>((@unsafe.Pointer)pRet)).Value.FpWalFd, ~@unsafe.Pointer.To<int32>(evalᴛ1), bp);
+    if (rc == SQLITE_OK && (~@unsafe.Pointer.To<int32>(__ccgo_ptr(bp)) & (int32)SQLITE_OPEN_READONLY) != 0) {
+        (@unsafe.Pointer.To<TWal>((@unsafe.Pointer)pRet)).Value.FreadOnly = (uint8)WAL_RDONLY;
+    }
+    if (rc != SQLITE_OK) {
+        _walIndexClose(tls, pRet, 0);
+        _sqlite3OsClose(tls, (@unsafe.Pointer.To<TWal>((@unsafe.Pointer)pRet)).Value.FpWalFd);
+        Xsqlite3_free(tls, pRet);
+    } else {
+        iDC = _sqlite3OsDeviceCharacteristics(tls, pDbFd);
+        if ((iDC & (int32)SQLITE_IOCAP_SEQUENTIAL) != 0) {
+            (@unsafe.Pointer.To<TWal>((@unsafe.Pointer)pRet)).Value.FsyncHeader = (uint8)0;
+        }
+        if ((iDC & (int32)SQLITE_IOCAP_POWERSAFE_OVERWRITE) != 0) {
+            (@unsafe.Pointer.To<TWal>((@unsafe.Pointer)pRet)).Value.FpadToSectorBoundary = (uint8)0;
+        }
+        (@unsafe.Pointer.To<uintptr>(__ccgo_ptr(ppWal))).Value = pRet;
+    }
+    r = rc;
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } ᒐdone: return r; }
 
 internal static int32 /*r*/ _sqlite3WalkExprNN(ж<libc.TLS> tls, uintptr pWalker, uintptr pExpr) {
     int32 rc = default;
@@ -16386,7 +16106,11 @@ internal static int32 /*r*/ _sqlite3WalkExprNN(ж<libc.TLS> tls, uintptr pWalker
         if (rc != 0) {
             return rc & (int32)WRC_Abort;
         }
-        if (!((Tu32)((@unsafe.Pointer.To<TExpr>((@unsafe.Pointer)pExpr)).Value.Fflags & libc.Uint32FromInt32(libc.Int32FromInt32(EP_TokenOnly) | libc.Int32FromInt32(EP_Leaf))) != libc.Uint32FromInt32(0))) {
+        var evalᴛ1 = libc.Int32FromInt32(EP_TokenOnly);
+        var evalᴛ2 = libc.Int32FromInt32(EP_Leaf);
+        var evalᴛ3 = libc.Uint32FromInt32(evalᴛ1 | evalᴛ2);
+        var evalᴛ4 = libc.Uint32FromInt32(0);
+        if (!((Tu32)((@unsafe.Pointer.To<TExpr>((@unsafe.Pointer)pExpr)).Value.Fflags & evalᴛ3) != evalᴛ4)) {
             if ((@unsafe.Pointer.To<TExpr>((@unsafe.Pointer)pExpr)).Value.FpLeft != 0 && _sqlite3WalkExprNN(tls, pWalker, (@unsafe.Pointer.To<TExpr>((@unsafe.Pointer)pExpr)).Value.FpLeft) != 0) {
                 return (int32)WRC_Abort;
             }
@@ -16404,7 +16128,9 @@ internal static int32 /*r*/ _sqlite3WalkExprNN(ж<libc.TLS> tls, uintptr pWalker
                             return (int32)WRC_Abort;
                         }
                     }
-                    if ((Tu32)((@unsafe.Pointer.To<TExpr>((@unsafe.Pointer)pExpr)).Value.Fflags & libc.Uint32FromInt32(libc.Int32FromInt32(EP_WinFunc))) != (uint32)0) {
+                    var evalᴛ5 = libc.Int32FromInt32(EP_WinFunc);
+                    var evalᴛ6 = libc.Uint32FromInt32(evalᴛ5);
+                    if ((Tu32)((@unsafe.Pointer.To<TExpr>((@unsafe.Pointer)pExpr)).Value.Fflags & evalᴛ6) != (uint32)0) {
                         if (_walkWindowList(tls, pWalker, ~@unsafe.Pointer.To<uintptr>((@unsafe.Pointer)(pExpr + 64)), (int32)1) != 0) {
                             return (int32)WRC_Abort;
                         }
@@ -16418,11 +16144,8 @@ internal static int32 /*r*/ _sqlite3WalkExprNN(ж<libc.TLS> tls, uintptr pWalker
 }
 
 internal static void _sqlite3WhereAddLimit(ж<libc.TLS> tls, uintptr pWC, uintptr p) {
-    int32 iCsr = default;
-    int32 ii = default;
-    uintptr pExpr = default;
-    uintptr pOrderBy = default;
-    uintptr pParent = default;
+    int32 iCsr = default, ii = default;
+    uintptr pExpr = default, pOrderBy = default, pParent = default;
     _ = iCsr;
     _ = ii;
     _ = pExpr;
@@ -16446,7 +16169,8 @@ internal static void _sqlite3WhereAddLimit(ж<libc.TLS> tls, uintptr pWC, uintpt
                 goto _1;
             }
             if ((@unsafe.Pointer.To<TWhereTerm>(__ccgo_ptr((@unsafe.Pointer.To<TWhereClause>((@unsafe.Pointer)pWC)).Value.Fa + (uintptr)ii * 56))).Value.FiParent >= 0) {
-                pParent = (@unsafe.Pointer.To<TWhereClause>((@unsafe.Pointer)pWC)).Value.Fa + (uintptr)(@unsafe.Pointer.To<TWhereTerm>(__ccgo_ptr((@unsafe.Pointer.To<TWhereClause>((@unsafe.Pointer)pWC)).Value.Fa + (uintptr)ii * 56))).Value.FiParent * 56;
+                var evalᴛ1 = __ccgo_ptr((@unsafe.Pointer.To<TWhereClause>((@unsafe.Pointer)pWC)).Value.Fa + (uintptr)ii * 56);
+                pParent = (@unsafe.Pointer.To<TWhereClause>((@unsafe.Pointer)pWC)).Value.Fa + (uintptr)(@unsafe.Pointer.To<TWhereTerm>(evalᴛ1)).Value.FiParent * 56;
                 if ((@unsafe.Pointer.To<TWhereTerm>((@unsafe.Pointer)pParent)).Value.FleftCursor == iCsr && (@unsafe.Pointer.To<TWhereTerm>((@unsafe.Pointer)pParent)).Value.FprereqRight == (uint64)0 && libc.Int32FromUint8((@unsafe.Pointer.To<TWhereTerm>((@unsafe.Pointer)pParent)).Value.FnChild) == (int32)1) {
                     goto _1;
                 }
@@ -16487,9 +16211,7 @@ _2:;
 }
 
 internal static void _sqlite3WhereClauseClear(ж<libc.TLS> tls, uintptr pWC) {
-    uintptr a = default;
-    uintptr aLast = default;
-    uintptr db = default;
+    uintptr a = default, aLast = default, db = default;
     _ = a;
     _ = aLast;
     _ = db;
@@ -16544,7 +16266,9 @@ internal static TBitmask /*r*/ _sqlite3WhereExprUsageFull(ref libc.TLS tls, uint
         mask = (TBitmask)(mask | _sqlite3WhereExprUsageNN(ref tls, pMaskSet, (@unsafe.Pointer.To<TExpr>((@unsafe.Pointer)p)).Value.FpRight));
     } else {
         if ((Tu32)((@unsafe.Pointer.To<TExpr>((@unsafe.Pointer)p)).Value.Fflags & (uint32)EP_xIsSelect) != (uint32)0) {
-            if ((Tu32)((@unsafe.Pointer.To<TExpr>((@unsafe.Pointer)p)).Value.Fflags & libc.Uint32FromInt32(libc.Int32FromInt32(EP_VarSelect))) != (uint32)0) {
+            var evalᴛ1 = libc.Int32FromInt32(EP_VarSelect);
+            var evalᴛ2 = libc.Uint32FromInt32(evalᴛ1);
+            if ((Tu32)((@unsafe.Pointer.To<TExpr>((@unsafe.Pointer)p)).Value.Fflags & evalᴛ2) != (uint32)0) {
                 (@unsafe.Pointer.To<TWhereMaskSet>((@unsafe.Pointer)pMaskSet)).Value.FbVarSelect = (int32)1;
             }
             mask = (TBitmask)(mask | _exprSelectUsage(ref tls, pMaskSet, ~@unsafe.Pointer.To<uintptr>((@unsafe.Pointer)(p + 32))));
@@ -16597,270 +16321,270 @@ _1:;
     return pRet;
 }
 
-internal static int32 /*r*/ _sqlite3_db_status64__ccgo_gp(ж<libc.TLS> tls, uintptr db, int32 op, @unsafe.Pointer pCurrent, @unsafe.Pointer pHighwtr, int32 resetFlag) {
-    int32 r = default;
-    GoFrame ᒐ = default;
-    try {
-        var bp = tls.Alloc(16);
-        defer(tls.Free, (nint)16, ref ᒐ);
-        ref var H = ref heap(new int32(), out var ᏑH);
-        int32 i = default;
-        int32 i1 = default;
-        int32 i2 = default;
-        int32 nByte = default;
-        int32 rc = default;
-        ref var nRet = ref heap(new Tu64(), out var ᏑnRet);
-        ref var nRet1 = ref heap(new Tu64(), out var ᏑnRet1);
-        uintptr p = default;
-        uintptr p1 = default;
-        uintptr pBt = default;
-        uintptr pPager = default;
-        uintptr pPager1 = default;
-        uintptr pPager2 = default;
-        uintptr pSchema = default;
-        uintptr pVdbe = default;
-        Tsqlite3_int64 totalUsed = default;
-        int32 _ᴛ1 = default;
-        int32 _ᴛ2 = default;
-        _ = H;
-        _ = i;
-        _ = i1;
-        _ = i2;
-        _ = nByte;
-        _ = nRet;
-        _ = nRet1;
-        _ = p;
-        _ = p1;
-        _ = pBt;
-        _ = pPager;
-        _ = pPager1;
-        _ = pPager2;
-        _ = pSchema;
-        _ = pVdbe;
-        _ = rc;
-        _ = totalUsed;
-        rc = SQLITE_OK;
-        Xsqlite3_mutex_enter(tls, (@unsafe.Pointer.To<Tsqlite3>((@unsafe.Pointer)db)).Value.Fmutex);
-        var opᴛ1 = op;
-        var matchᴛ1 = false;
-        if (opᴛ1 == SQLITE_DBSTATUS_LOOKASIDE_USED) { matchᴛ1 = true;
-            H = 0;
-            (@unsafe.Pointer.To<Tsqlite3_int64>(pCurrent)).Value = (int64)_sqlite3LookasideUsed(ref (tls).DerefOrNull(), db, @unsafe.Pointer.FromPinnedBox(ᏑH));
-            (@unsafe.Pointer.To<Tsqlite3_int64>(pHighwtr)).Value = (int64)H;
-            if (resetFlag != 0) {
-                p = (@unsafe.Pointer.To<Tsqlite3>((@unsafe.Pointer)db)).Value.Flookaside.FpFree;
-                if (p != 0) {
-                    while ((@unsafe.Pointer.To<TLookasideSlot>((@unsafe.Pointer)p)).Value.FpNext != 0) {
-                        p = (@unsafe.Pointer.To<TLookasideSlot>((@unsafe.Pointer)p)).Value.FpNext;
-                    }
-                    (@unsafe.Pointer.To<TLookasideSlot>((@unsafe.Pointer)p)).Value.FpNext = (@unsafe.Pointer.To<Tsqlite3>((@unsafe.Pointer)db)).Value.Flookaside.FpInit;
-                    (@unsafe.Pointer.To<Tsqlite3>((@unsafe.Pointer)db)).Value.Flookaside.FpInit = (@unsafe.Pointer.To<Tsqlite3>((@unsafe.Pointer)db)).Value.Flookaside.FpFree;
-                    (@unsafe.Pointer.To<Tsqlite3>((@unsafe.Pointer)db)).Value.Flookaside.FpFree = (uintptr)0;
+internal static int32 /*r*/ _sqlite3_db_status64__ccgo_gp(ж<libc.TLS> tls, uintptr db, int32 op, @unsafe.Pointer pCurrent, @unsafe.Pointer pHighwtr, int32 resetFlag) { int32 r = default; GoFrame ᒐ = default; try {
+    var bp = tls.Alloc(16);
+    defer(tls.Free, (nint)16, ref ᒐ);
+    ref var H = ref heap(new int32(), out var ᏑH);
+    int32 i = default, i1 = default, i2 = default, nByte = default, rc = default;
+    ref var nRet = ref heap(new Tu64(), out var ᏑnRet);
+    ref var nRet1 = ref heap(new Tu64(), out var ᏑnRet1);
+    uintptr p = default, p1 = default, pBt = default, pPager = default, pPager1 = default, pPager2 = default, pSchema = default, pVdbe = default;
+    Tsqlite3_int64 totalUsed = default;
+    int32 _ᴛ1 = default;
+    int32 _ᴛ2 = default;
+    _ = H;
+    _ = i;
+    _ = i1;
+    _ = i2;
+    _ = nByte;
+    _ = nRet;
+    _ = nRet1;
+    _ = p;
+    _ = p1;
+    _ = pBt;
+    _ = pPager;
+    _ = pPager1;
+    _ = pPager2;
+    _ = pSchema;
+    _ = pVdbe;
+    _ = rc;
+    _ = totalUsed;
+    rc = SQLITE_OK;
+    Xsqlite3_mutex_enter(tls, (@unsafe.Pointer.To<Tsqlite3>((@unsafe.Pointer)db)).Value.Fmutex);
+    var opᴛ1 = op;
+    var matchᴛ1 = false;
+    if (opᴛ1 == SQLITE_DBSTATUS_LOOKASIDE_USED) { matchᴛ1 = true;
+        H = 0;
+        (@unsafe.Pointer.To<Tsqlite3_int64>(pCurrent)).Value = (int64)_sqlite3LookasideUsed(ref (tls).DerefOrNull(), db, @unsafe.Pointer.FromPinnedBox(ᏑH));
+        (@unsafe.Pointer.To<Tsqlite3_int64>(pHighwtr)).Value = (int64)H;
+        if (resetFlag != 0) {
+            p = (@unsafe.Pointer.To<Tsqlite3>((@unsafe.Pointer)db)).Value.Flookaside.FpFree;
+            if (p != 0) {
+                while ((@unsafe.Pointer.To<TLookasideSlot>((@unsafe.Pointer)p)).Value.FpNext != 0) {
+                    p = (@unsafe.Pointer.To<TLookasideSlot>((@unsafe.Pointer)p)).Value.FpNext;
                 }
-                p = (@unsafe.Pointer.To<Tsqlite3>((@unsafe.Pointer)db)).Value.Flookaside.FpSmallFree;
-                if (p != 0) {
-                    while ((@unsafe.Pointer.To<TLookasideSlot>((@unsafe.Pointer)p)).Value.FpNext != 0) {
-                        p = (@unsafe.Pointer.To<TLookasideSlot>((@unsafe.Pointer)p)).Value.FpNext;
-                    }
-                    (@unsafe.Pointer.To<TLookasideSlot>((@unsafe.Pointer)p)).Value.FpNext = (@unsafe.Pointer.To<Tsqlite3>((@unsafe.Pointer)db)).Value.Flookaside.FpSmallInit;
-                    (@unsafe.Pointer.To<Tsqlite3>((@unsafe.Pointer)db)).Value.Flookaside.FpSmallInit = (@unsafe.Pointer.To<Tsqlite3>((@unsafe.Pointer)db)).Value.Flookaside.FpSmallFree;
-                    (@unsafe.Pointer.To<Tsqlite3>((@unsafe.Pointer)db)).Value.Flookaside.FpSmallFree = (uintptr)0;
+                (@unsafe.Pointer.To<TLookasideSlot>((@unsafe.Pointer)p)).Value.FpNext = (@unsafe.Pointer.To<Tsqlite3>((@unsafe.Pointer)db)).Value.Flookaside.FpInit;
+                (@unsafe.Pointer.To<Tsqlite3>((@unsafe.Pointer)db)).Value.Flookaside.FpInit = (@unsafe.Pointer.To<Tsqlite3>((@unsafe.Pointer)db)).Value.Flookaside.FpFree;
+                (@unsafe.Pointer.To<Tsqlite3>((@unsafe.Pointer)db)).Value.Flookaside.FpFree = (uintptr)0;
+            }
+            p = (@unsafe.Pointer.To<Tsqlite3>((@unsafe.Pointer)db)).Value.Flookaside.FpSmallFree;
+            if (p != 0) {
+                while ((@unsafe.Pointer.To<TLookasideSlot>((@unsafe.Pointer)p)).Value.FpNext != 0) {
+                    p = (@unsafe.Pointer.To<TLookasideSlot>((@unsafe.Pointer)p)).Value.FpNext;
                 }
+                (@unsafe.Pointer.To<TLookasideSlot>((@unsafe.Pointer)p)).Value.FpNext = (@unsafe.Pointer.To<Tsqlite3>((@unsafe.Pointer)db)).Value.Flookaside.FpSmallInit;
+                (@unsafe.Pointer.To<Tsqlite3>((@unsafe.Pointer)db)).Value.Flookaside.FpSmallInit = (@unsafe.Pointer.To<Tsqlite3>((@unsafe.Pointer)db)).Value.Flookaside.FpSmallFree;
+                (@unsafe.Pointer.To<Tsqlite3>((@unsafe.Pointer)db)).Value.Flookaside.FpSmallFree = (uintptr)0;
             }
         }
-        else if (opᴛ1 == (int32)SQLITE_DBSTATUS_LOOKASIDE_HIT) { matchᴛ1 = true;
-            fallthrough = true;
-        }
-        if (fallthrough || !matchᴛ1 && opᴛ1 == (int32)SQLITE_DBSTATUS_LOOKASIDE_MISS_SIZE) { matchᴛ1 = true;
-            fallthrough = true;
-        }
-        if (fallthrough || !matchᴛ1 && opᴛ1 == (int32)SQLITE_DBSTATUS_LOOKASIDE_MISS_FULL) { matchᴛ1 = true;
-            do {
-                (@unsafe.Pointer.To<Tsqlite3_int64>(pCurrent)).Value = 0;
-                (@unsafe.Pointer.To<Tsqlite3_int64>(pHighwtr)).Value = libc.Int64FromUint32(~@unsafe.Pointer.To<Tu32>(__ccgo_ptr(db + 448 + 16 + (uintptr)(op - (int32)SQLITE_DBSTATUS_LOOKASIDE_HIT) * 4)));
-                if (resetFlag != 0) {
-                    (@unsafe.Pointer.To<Tu32>(__ccgo_ptr(db + 448 + 16 + (uintptr)(op - (int32)SQLITE_DBSTATUS_LOOKASIDE_HIT) * 4))).Value = (uint32)0;
-                }
-                break;
-                fallthrough = true;
-            } while (false);
-        }
-        if (fallthrough || !matchᴛ1 && opᴛ1 == (int32)SQLITE_DBSTATUS_CACHE_USED_SHARED) { matchᴛ1 = true;
-            fallthrough = true;
-        }
-        if (fallthrough || !matchᴛ1 && opᴛ1 == (int32)SQLITE_DBSTATUS_CACHE_USED) { matchᴛ1 = true;
-            do {
-                totalUsed = 0;
-                _sqlite3BtreeEnterAll(tls, db);
-                i = 0;
-                for (;;) {
-                    if (!(i < (@unsafe.Pointer.To<Tsqlite3>((@unsafe.Pointer)db)).Value.FnDb)) {
-                        break;
-                    }
-                    pBt = (@unsafe.Pointer.To<TDb>(__ccgo_ptr((@unsafe.Pointer.To<Tsqlite3>((@unsafe.Pointer)db)).Value.FaDb + (uintptr)i * 32))).Value.FpBt;
-                    if (pBt != 0) {
-                        pPager = _sqlite3BtreePager(ref (tls).DerefOrNull(), pBt);
-                        nByte = _sqlite3PagerMemUsed(tls, pPager);
-                        if (op == (int32)SQLITE_DBSTATUS_CACHE_USED_SHARED) {
-                            nByte = quo(nByte, _sqlite3BtreeConnectionCount(ref (tls).DerefOrNull(), pBt));
-                        }
-                        totalUsed = totalUsed + (int64)nByte;
-                    }
-                    goto _1;
-_1:;
-                    i = i + 1;
-                }
-                _sqlite3BtreeLeaveAll(tls, db);
-                (@unsafe.Pointer.To<Tsqlite3_int64>(pCurrent)).Value = totalUsed;
-                (@unsafe.Pointer.To<Tsqlite3_int64>(pHighwtr)).Value = 0;
-                break;
-                fallthrough = true;
-            } while (false);
-        }
-        if (fallthrough || !matchᴛ1 && opᴛ1 == (int32)SQLITE_DBSTATUS_SCHEMA_USED) { matchᴛ1 = true;
-            do {
-                (@unsafe.Pointer.To<int32>(__ccgo_ptr(bp))).Value = 0;
-                _sqlite3BtreeEnterAll(tls, db);
-                (@unsafe.Pointer.To<Tsqlite3>((@unsafe.Pointer)db)).Value.FpnBytesFreed = bp;
-                (@unsafe.Pointer.To<Tsqlite3>((@unsafe.Pointer)db)).Value.Flookaside.FpEnd = (@unsafe.Pointer.To<Tsqlite3>((@unsafe.Pointer)db)).Value.Flookaside.FpStart;
-                i1 = 0;
-                for (;;) {
-                    if (!(i1 < (@unsafe.Pointer.To<Tsqlite3>((@unsafe.Pointer)db)).Value.FnDb)) {
-                        break;
-                    }
-                    pSchema = (@unsafe.Pointer.To<TDb>(__ccgo_ptr((@unsafe.Pointer.To<Tsqlite3>((@unsafe.Pointer)db)).Value.FaDb + (uintptr)i1 * 32))).Value.FpSchema;
-                    if (pSchema != (uintptr)0) {
-                        (@unsafe.Pointer.To<int32>(__ccgo_ptr(bp))).Value = libc.Int32FromUint32((uint32)(~@unsafe.Pointer.To<int32>(__ccgo_ptr(bp))) + libc.Uint32FromInt32(GoFuncCookie.Func<Func<ж<libc.TLS>, int32, int32>>(_sqlite3Config.Fm.FxRoundup)(tls, (int32)40)) * ((@unsafe.Pointer.To<TSchema>((@unsafe.Pointer)pSchema)).Value.FtblHash.Fcount + (@unsafe.Pointer.To<TSchema>((@unsafe.Pointer)pSchema)).Value.FtrigHash.Fcount + (@unsafe.Pointer.To<TSchema>((@unsafe.Pointer)pSchema)).Value.FidxHash.Fcount + (@unsafe.Pointer.To<TSchema>((@unsafe.Pointer)pSchema)).Value.FfkeyHash.Fcount));
-                        (@unsafe.Pointer.To<int32>(__ccgo_ptr(bp))).Value = libc.Int32FromUint64((uint64)(~@unsafe.Pointer.To<int32>(__ccgo_ptr(bp))) + Xsqlite3_msize(tls, (@unsafe.Pointer.To<TSchema>((@unsafe.Pointer)pSchema)).Value.FtblHash.Fht));
-                        (@unsafe.Pointer.To<int32>(__ccgo_ptr(bp))).Value = libc.Int32FromUint64((uint64)(~@unsafe.Pointer.To<int32>(__ccgo_ptr(bp))) + Xsqlite3_msize(tls, (@unsafe.Pointer.To<TSchema>((@unsafe.Pointer)pSchema)).Value.FtrigHash.Fht));
-                        (@unsafe.Pointer.To<int32>(__ccgo_ptr(bp))).Value = libc.Int32FromUint64((uint64)(~@unsafe.Pointer.To<int32>(__ccgo_ptr(bp))) + Xsqlite3_msize(tls, (@unsafe.Pointer.To<TSchema>((@unsafe.Pointer)pSchema)).Value.FidxHash.Fht));
-                        (@unsafe.Pointer.To<int32>(__ccgo_ptr(bp))).Value = libc.Int32FromUint64((uint64)(~@unsafe.Pointer.To<int32>(__ccgo_ptr(bp))) + Xsqlite3_msize(tls, (@unsafe.Pointer.To<TSchema>((@unsafe.Pointer)pSchema)).Value.FfkeyHash.Fht));
-                        p1 = (@unsafe.Pointer.To<THash>((@unsafe.Pointer)(pSchema + 56))).Value.Ffirst;
-                        for (;;) {
-                            if (!(p1 != 0)) {
-                                break;
-                            }
-                            _sqlite3DeleteTrigger(tls, (@unsafe.Pointer)db, (@unsafe.Pointer.To<THashElem>((@unsafe.Pointer)p1)).Value.Fdata);
-                            goto _3;
-_3:;
-                            p1 = (@unsafe.Pointer.To<THashElem>((@unsafe.Pointer)p1)).Value.Fnext;
-                        }
-                        p1 = (@unsafe.Pointer.To<THash>((@unsafe.Pointer)(pSchema + 8))).Value.Ffirst;
-                        for (;;) {
-                            if (!(p1 != 0)) {
-                                break;
-                            }
-                            _sqlite3DeleteTable(tls, (@unsafe.Pointer)db, (@unsafe.Pointer.To<THashElem>((@unsafe.Pointer)p1)).Value.Fdata);
-                            goto _4;
-_4:;
-                            p1 = (@unsafe.Pointer.To<THashElem>((@unsafe.Pointer)p1)).Value.Fnext;
-                        }
-                    }
-                    goto _2;
-_2:;
-                    i1 = i1 + 1;
-                }
-                (@unsafe.Pointer.To<Tsqlite3>((@unsafe.Pointer)db)).Value.FpnBytesFreed = (uintptr)0;
-                (@unsafe.Pointer.To<Tsqlite3>((@unsafe.Pointer)db)).Value.Flookaside.FpEnd = (@unsafe.Pointer.To<Tsqlite3>((@unsafe.Pointer)db)).Value.Flookaside.FpTrueEnd;
-                _sqlite3BtreeLeaveAll(tls, db);
-                (@unsafe.Pointer.To<Tsqlite3_int64>(pHighwtr)).Value = 0;
-                (@unsafe.Pointer.To<Tsqlite3_int64>(pCurrent)).Value = (int64)(~@unsafe.Pointer.To<int32>(__ccgo_ptr(bp)));
-                break;
-                fallthrough = true;
-            } while (false);
-        }
-        if (fallthrough || !matchᴛ1 && opᴛ1 == (int32)SQLITE_DBSTATUS_STMT_USED) { matchᴛ1 = true;
-            do {
-                (@unsafe.Pointer.To<int32>(__ccgo_ptr(bp + 4))).Value = 0;
-                (@unsafe.Pointer.To<Tsqlite3>((@unsafe.Pointer)db)).Value.FpnBytesFreed = bp + 4;
-                (@unsafe.Pointer.To<Tsqlite3>((@unsafe.Pointer)db)).Value.Flookaside.FpEnd = (@unsafe.Pointer.To<Tsqlite3>((@unsafe.Pointer)db)).Value.Flookaside.FpStart;
-                pVdbe = (@unsafe.Pointer.To<Tsqlite3>((@unsafe.Pointer)db)).Value.FpVdbe;
-                for (;;) {
-                    if (!(pVdbe != 0)) {
-                        break;
-                    }
-                    _sqlite3VdbeDelete(tls, pVdbe);
-                    goto _5;
-_5:;
-                    pVdbe = (@unsafe.Pointer.To<TVdbe>((@unsafe.Pointer)pVdbe)).Value.FpVNext;
-                }
-                (@unsafe.Pointer.To<Tsqlite3>((@unsafe.Pointer)db)).Value.Flookaside.FpEnd = (@unsafe.Pointer.To<Tsqlite3>((@unsafe.Pointer)db)).Value.Flookaside.FpTrueEnd;
-                (@unsafe.Pointer.To<Tsqlite3>((@unsafe.Pointer)db)).Value.FpnBytesFreed = (uintptr)0;
-                (@unsafe.Pointer.To<Tsqlite3_int64>(pHighwtr)).Value = 0;
-                (@unsafe.Pointer.To<Tsqlite3_int64>(pCurrent)).Value = (int64)(~@unsafe.Pointer.To<int32>(__ccgo_ptr(bp + 4)));
-                break;
-                fallthrough = true;
-            } while (false);
-        }
-        if (fallthrough || !matchᴛ1 && opᴛ1 == (int32)SQLITE_DBSTATUS_CACHE_SPILL) { matchᴛ1 = true;
-            op = libc.Int32FromInt32(SQLITE_DBSTATUS_CACHE_WRITE) + libc.Int32FromInt32(1);
-            fallthrough = true;
-        }
-        if (fallthrough || !matchᴛ1 && opᴛ1 == (int32)SQLITE_DBSTATUS_CACHE_HIT) { matchᴛ1 = true;
-            fallthrough = true;
-        }
-        if (fallthrough || !matchᴛ1 && opᴛ1 == (int32)SQLITE_DBSTATUS_CACHE_MISS) { matchᴛ1 = true;
-            fallthrough = true;
-        }
-        if (fallthrough || !matchᴛ1 && opᴛ1 == (int32)SQLITE_DBSTATUS_CACHE_WRITE) { matchᴛ1 = true;
-            do {
-                nRet = (uint64)0;
-                i2 = 0;
-                for (;;) {
-                    if (!(i2 < (@unsafe.Pointer.To<Tsqlite3>((@unsafe.Pointer)db)).Value.FnDb)) {
-                        break;
-                    }
-                    if ((@unsafe.Pointer.To<TDb>(__ccgo_ptr((@unsafe.Pointer.To<Tsqlite3>((@unsafe.Pointer)db)).Value.FaDb + (uintptr)i2 * 32))).Value.FpBt != 0) {
-                        pPager1 = _sqlite3BtreePager(ref (tls).DerefOrNull(), (@unsafe.Pointer.To<TDb>(__ccgo_ptr((@unsafe.Pointer.To<Tsqlite3>((@unsafe.Pointer)db)).Value.FaDb + (uintptr)i2 * 32))).Value.FpBt);
-                        _sqlite3PagerCacheStat(ref (tls).DerefOrNull(), pPager1, op, resetFlag, @unsafe.Pointer.FromPinnedBox(ᏑnRet));
-                    }
-                    goto _6;
-_6:;
-                    i2 = i2 + 1;
-                }
-                (@unsafe.Pointer.To<Tsqlite3_int64>(pHighwtr)).Value = 0;
-                (@unsafe.Pointer.To<Tsqlite3_int64>(pCurrent)).Value = libc.Int64FromUint64(nRet);
-                break;
-                fallthrough = true;
-            } while (false);
-        }
-        if (fallthrough || !matchᴛ1 && opᴛ1 == (int32)SQLITE_DBSTATUS_TEMPBUF_SPILL) { matchᴛ1 = true;
-            do {
-                nRet1 = (uint64)0;
-                if ((@unsafe.Pointer.To<TDb>(__ccgo_ptr((@unsafe.Pointer.To<Tsqlite3>((@unsafe.Pointer)db)).Value.FaDb + 1 * 32))).Value.FpBt != 0) {
-                    pPager2 = _sqlite3BtreePager(ref (tls).DerefOrNull(), (@unsafe.Pointer.To<TDb>(__ccgo_ptr((@unsafe.Pointer.To<Tsqlite3>((@unsafe.Pointer)db)).Value.FaDb + 1 * 32))).Value.FpBt);
-                    _sqlite3PagerCacheStat(ref (tls).DerefOrNull(), pPager2, (int32)SQLITE_DBSTATUS_CACHE_WRITE, resetFlag, @unsafe.Pointer.FromPinnedBox(ᏑnRet1));
-                    nRet1 = nRet1 * libc.Uint64FromInt32(_sqlite3BtreeGetPageSize(ref (tls).DerefOrNull(), (@unsafe.Pointer.To<TDb>(__ccgo_ptr((@unsafe.Pointer.To<Tsqlite3>((@unsafe.Pointer)db)).Value.FaDb + 1 * 32))).Value.FpBt));
-                }
-                nRet1 = nRet1 + (@unsafe.Pointer.To<Tsqlite3>((@unsafe.Pointer)db)).Value.FnSpill;
-                if (resetFlag != 0) {
-                    (@unsafe.Pointer.To<Tsqlite3>((@unsafe.Pointer)db)).Value.FnSpill = (uint64)0;
-                }
-                (@unsafe.Pointer.To<Tsqlite3_int64>(pHighwtr)).Value = 0;
-                (@unsafe.Pointer.To<Tsqlite3_int64>(pCurrent)).Value = libc.Int64FromUint64(nRet1);
-                break;
-                fallthrough = true;
-            } while (false);
-        }
-        if (fallthrough || !matchᴛ1 && opᴛ1 == (int32)SQLITE_DBSTATUS_DEFERRED_FKS) {
-            (@unsafe.Pointer.To<Tsqlite3_int64>(pHighwtr)).Value = 0;
-            (@unsafe.Pointer.To<Tsqlite3_int64>(pCurrent)).Value = libc.BoolInt64((@unsafe.Pointer.To<Tsqlite3>((@unsafe.Pointer)db)).Value.FnDeferredImmCons > 0 || (@unsafe.Pointer.To<Tsqlite3>((@unsafe.Pointer)db)).Value.FnDeferredCons > 0);
-        }
-        else if (!matchᴛ1) { /* default: */
-            rc = (int32)SQLITE_ERROR;
-        }
-
-        Xsqlite3_mutex_leave(tls, (@unsafe.Pointer.To<Tsqlite3>((@unsafe.Pointer)db)).Value.Fmutex);
-        r = rc;
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-    return r;
-}
+    else if (opᴛ1 == (int32)SQLITE_DBSTATUS_LOOKASIDE_HIT) { matchᴛ1 = true;
+        fallthrough = true;
+    }
+    if (fallthrough || !matchᴛ1 && opᴛ1 == (int32)SQLITE_DBSTATUS_LOOKASIDE_MISS_SIZE) { matchᴛ1 = true;
+        fallthrough = true;
+    }
+    if (fallthrough || !matchᴛ1 && opᴛ1 == (int32)SQLITE_DBSTATUS_LOOKASIDE_MISS_FULL) { matchᴛ1 = true;
+        do {
+            (@unsafe.Pointer.To<Tsqlite3_int64>(pCurrent)).Value = 0;
+            (@unsafe.Pointer.To<Tsqlite3_int64>(pHighwtr)).Value = libc.Int64FromUint32(~@unsafe.Pointer.To<Tu32>(__ccgo_ptr(db + 448 + 16 + (uintptr)(op - (int32)SQLITE_DBSTATUS_LOOKASIDE_HIT) * 4)));
+            if (resetFlag != 0) {
+                (@unsafe.Pointer.To<Tu32>(__ccgo_ptr(db + 448 + 16 + (uintptr)(op - (int32)SQLITE_DBSTATUS_LOOKASIDE_HIT) * 4))).Value = (uint32)0;
+            }
+            break;
+            fallthrough = true;
+        } while (false);
+    }
+    if (fallthrough || !matchᴛ1 && opᴛ1 == (int32)SQLITE_DBSTATUS_CACHE_USED_SHARED) { matchᴛ1 = true;
+        fallthrough = true;
+    }
+    if (fallthrough || !matchᴛ1 && opᴛ1 == (int32)SQLITE_DBSTATUS_CACHE_USED) { matchᴛ1 = true;
+        do {
+            totalUsed = 0;
+            _sqlite3BtreeEnterAll(tls, db);
+            i = 0;
+            for (;;) {
+                if (!(i < (@unsafe.Pointer.To<Tsqlite3>((@unsafe.Pointer)db)).Value.FnDb)) {
+                    break;
+                }
+                pBt = (@unsafe.Pointer.To<TDb>(__ccgo_ptr((@unsafe.Pointer.To<Tsqlite3>((@unsafe.Pointer)db)).Value.FaDb + (uintptr)i * 32))).Value.FpBt;
+                if (pBt != 0) {
+                    pPager = _sqlite3BtreePager(ref (tls).DerefOrNull(), pBt);
+                    nByte = _sqlite3PagerMemUsed(tls, pPager);
+                    if (op == (int32)SQLITE_DBSTATUS_CACHE_USED_SHARED) {
+                        nByte = quo(nByte, _sqlite3BtreeConnectionCount(ref (tls).DerefOrNull(), pBt));
+                    }
+                    totalUsed = totalUsed + (int64)nByte;
+                }
+                goto _1;
+_1:;
+                i = i + 1;
+            }
+            _sqlite3BtreeLeaveAll(tls, db);
+            (@unsafe.Pointer.To<Tsqlite3_int64>(pCurrent)).Value = totalUsed;
+            (@unsafe.Pointer.To<Tsqlite3_int64>(pHighwtr)).Value = 0;
+            break;
+            fallthrough = true;
+        } while (false);
+    }
+    if (fallthrough || !matchᴛ1 && opᴛ1 == (int32)SQLITE_DBSTATUS_SCHEMA_USED) { matchᴛ1 = true;
+        do {
+            (@unsafe.Pointer.To<int32>(__ccgo_ptr(bp))).Value = 0;
+            _sqlite3BtreeEnterAll(tls, db);
+            (@unsafe.Pointer.To<Tsqlite3>((@unsafe.Pointer)db)).Value.FpnBytesFreed = bp;
+            (@unsafe.Pointer.To<Tsqlite3>((@unsafe.Pointer)db)).Value.Flookaside.FpEnd = (@unsafe.Pointer.To<Tsqlite3>((@unsafe.Pointer)db)).Value.Flookaside.FpStart;
+            i1 = 0;
+            for (;;) {
+                if (!(i1 < (@unsafe.Pointer.To<Tsqlite3>((@unsafe.Pointer)db)).Value.FnDb)) {
+                    break;
+                }
+                pSchema = (@unsafe.Pointer.To<TDb>(__ccgo_ptr((@unsafe.Pointer.To<Tsqlite3>((@unsafe.Pointer)db)).Value.FaDb + (uintptr)i1 * 32))).Value.FpSchema;
+                if (pSchema != (uintptr)0) {
+                    var evalᴛ1 = __ccgo_ptr(bp);
+                    var evalᴛ2 = __ccgo_ptr(bp);
+                    var evalᴛ3 = GoFuncCookie.Func<Func<ж<libc.TLS>, int32, int32>>(_sqlite3Config.Fm.FxRoundup)(tls, (int32)40);
+                    var evalᴛ4 = libc.Uint32FromInt32(evalᴛ3);
+                    (@unsafe.Pointer.To<int32>(evalᴛ1)).Value = libc.Int32FromUint32((uint32)(~@unsafe.Pointer.To<int32>(evalᴛ2)) + evalᴛ4 * ((@unsafe.Pointer.To<TSchema>((@unsafe.Pointer)pSchema)).Value.FtblHash.Fcount + (@unsafe.Pointer.To<TSchema>((@unsafe.Pointer)pSchema)).Value.FtrigHash.Fcount + (@unsafe.Pointer.To<TSchema>((@unsafe.Pointer)pSchema)).Value.FidxHash.Fcount + (@unsafe.Pointer.To<TSchema>((@unsafe.Pointer)pSchema)).Value.FfkeyHash.Fcount));
+                    var evalᴛ5 = __ccgo_ptr(bp);
+                    var evalᴛ6 = __ccgo_ptr(bp);
+                    var evalᴛ7 = Xsqlite3_msize(tls, (@unsafe.Pointer.To<TSchema>((@unsafe.Pointer)pSchema)).Value.FtblHash.Fht);
+                    (@unsafe.Pointer.To<int32>(evalᴛ5)).Value = libc.Int32FromUint64((uint64)(~@unsafe.Pointer.To<int32>(evalᴛ6)) + evalᴛ7);
+                    var evalᴛ8 = __ccgo_ptr(bp);
+                    var evalᴛ9 = __ccgo_ptr(bp);
+                    var evalᴛ10 = Xsqlite3_msize(tls, (@unsafe.Pointer.To<TSchema>((@unsafe.Pointer)pSchema)).Value.FtrigHash.Fht);
+                    (@unsafe.Pointer.To<int32>(evalᴛ8)).Value = libc.Int32FromUint64((uint64)(~@unsafe.Pointer.To<int32>(evalᴛ9)) + evalᴛ10);
+                    var evalᴛ11 = __ccgo_ptr(bp);
+                    var evalᴛ12 = __ccgo_ptr(bp);
+                    var evalᴛ13 = Xsqlite3_msize(tls, (@unsafe.Pointer.To<TSchema>((@unsafe.Pointer)pSchema)).Value.FidxHash.Fht);
+                    (@unsafe.Pointer.To<int32>(evalᴛ11)).Value = libc.Int32FromUint64((uint64)(~@unsafe.Pointer.To<int32>(evalᴛ12)) + evalᴛ13);
+                    var evalᴛ14 = __ccgo_ptr(bp);
+                    var evalᴛ15 = __ccgo_ptr(bp);
+                    var evalᴛ16 = Xsqlite3_msize(tls, (@unsafe.Pointer.To<TSchema>((@unsafe.Pointer)pSchema)).Value.FfkeyHash.Fht);
+                    (@unsafe.Pointer.To<int32>(evalᴛ14)).Value = libc.Int32FromUint64((uint64)(~@unsafe.Pointer.To<int32>(evalᴛ15)) + evalᴛ16);
+                    p1 = (@unsafe.Pointer.To<THash>((@unsafe.Pointer)(pSchema + 56))).Value.Ffirst;
+                    for (;;) {
+                        if (!(p1 != 0)) {
+                            break;
+                        }
+                        _sqlite3DeleteTrigger(tls, (@unsafe.Pointer)db, (@unsafe.Pointer.To<THashElem>((@unsafe.Pointer)p1)).Value.Fdata);
+                        goto _3;
+_3:;
+                        p1 = (@unsafe.Pointer.To<THashElem>((@unsafe.Pointer)p1)).Value.Fnext;
+                    }
+                    p1 = (@unsafe.Pointer.To<THash>((@unsafe.Pointer)(pSchema + 8))).Value.Ffirst;
+                    for (;;) {
+                        if (!(p1 != 0)) {
+                            break;
+                        }
+                        _sqlite3DeleteTable(tls, (@unsafe.Pointer)db, (@unsafe.Pointer.To<THashElem>((@unsafe.Pointer)p1)).Value.Fdata);
+                        goto _4;
+_4:;
+                        p1 = (@unsafe.Pointer.To<THashElem>((@unsafe.Pointer)p1)).Value.Fnext;
+                    }
+                }
+                goto _2;
+_2:;
+                i1 = i1 + 1;
+            }
+            (@unsafe.Pointer.To<Tsqlite3>((@unsafe.Pointer)db)).Value.FpnBytesFreed = (uintptr)0;
+            (@unsafe.Pointer.To<Tsqlite3>((@unsafe.Pointer)db)).Value.Flookaside.FpEnd = (@unsafe.Pointer.To<Tsqlite3>((@unsafe.Pointer)db)).Value.Flookaside.FpTrueEnd;
+            _sqlite3BtreeLeaveAll(tls, db);
+            (@unsafe.Pointer.To<Tsqlite3_int64>(pHighwtr)).Value = 0;
+            (@unsafe.Pointer.To<Tsqlite3_int64>(pCurrent)).Value = (int64)(~@unsafe.Pointer.To<int32>(__ccgo_ptr(bp)));
+            break;
+            fallthrough = true;
+        } while (false);
+    }
+    if (fallthrough || !matchᴛ1 && opᴛ1 == (int32)SQLITE_DBSTATUS_STMT_USED) { matchᴛ1 = true;
+        do {
+            (@unsafe.Pointer.To<int32>(__ccgo_ptr(bp + 4))).Value = 0;
+            (@unsafe.Pointer.To<Tsqlite3>((@unsafe.Pointer)db)).Value.FpnBytesFreed = bp + 4;
+            (@unsafe.Pointer.To<Tsqlite3>((@unsafe.Pointer)db)).Value.Flookaside.FpEnd = (@unsafe.Pointer.To<Tsqlite3>((@unsafe.Pointer)db)).Value.Flookaside.FpStart;
+            pVdbe = (@unsafe.Pointer.To<Tsqlite3>((@unsafe.Pointer)db)).Value.FpVdbe;
+            for (;;) {
+                if (!(pVdbe != 0)) {
+                    break;
+                }
+                _sqlite3VdbeDelete(tls, pVdbe);
+                goto _5;
+_5:;
+                pVdbe = (@unsafe.Pointer.To<TVdbe>((@unsafe.Pointer)pVdbe)).Value.FpVNext;
+            }
+            (@unsafe.Pointer.To<Tsqlite3>((@unsafe.Pointer)db)).Value.Flookaside.FpEnd = (@unsafe.Pointer.To<Tsqlite3>((@unsafe.Pointer)db)).Value.Flookaside.FpTrueEnd;
+            (@unsafe.Pointer.To<Tsqlite3>((@unsafe.Pointer)db)).Value.FpnBytesFreed = (uintptr)0;
+            (@unsafe.Pointer.To<Tsqlite3_int64>(pHighwtr)).Value = 0;
+            (@unsafe.Pointer.To<Tsqlite3_int64>(pCurrent)).Value = (int64)(~@unsafe.Pointer.To<int32>(__ccgo_ptr(bp + 4)));
+            break;
+            fallthrough = true;
+        } while (false);
+    }
+    if (fallthrough || !matchᴛ1 && opᴛ1 == (int32)SQLITE_DBSTATUS_CACHE_SPILL) { matchᴛ1 = true;
+        op = libc.Int32FromInt32(SQLITE_DBSTATUS_CACHE_WRITE) + libc.Int32FromInt32(1);
+        fallthrough = true;
+    }
+    if (fallthrough || !matchᴛ1 && opᴛ1 == (int32)SQLITE_DBSTATUS_CACHE_HIT) { matchᴛ1 = true;
+        fallthrough = true;
+    }
+    if (fallthrough || !matchᴛ1 && opᴛ1 == (int32)SQLITE_DBSTATUS_CACHE_MISS) { matchᴛ1 = true;
+        fallthrough = true;
+    }
+    if (fallthrough || !matchᴛ1 && opᴛ1 == (int32)SQLITE_DBSTATUS_CACHE_WRITE) { matchᴛ1 = true;
+        do {
+            nRet = (uint64)0;
+            i2 = 0;
+            for (;;) {
+                if (!(i2 < (@unsafe.Pointer.To<Tsqlite3>((@unsafe.Pointer)db)).Value.FnDb)) {
+                    break;
+                }
+                if ((@unsafe.Pointer.To<TDb>(__ccgo_ptr((@unsafe.Pointer.To<Tsqlite3>((@unsafe.Pointer)db)).Value.FaDb + (uintptr)i2 * 32))).Value.FpBt != 0) {
+                    pPager1 = _sqlite3BtreePager(ref (tls).DerefOrNull(), (@unsafe.Pointer.To<TDb>(__ccgo_ptr((@unsafe.Pointer.To<Tsqlite3>((@unsafe.Pointer)db)).Value.FaDb + (uintptr)i2 * 32))).Value.FpBt);
+                    _sqlite3PagerCacheStat(ref (tls).DerefOrNull(), pPager1, op, resetFlag, @unsafe.Pointer.FromPinnedBox(ᏑnRet));
+                }
+                goto _6;
+_6:;
+                i2 = i2 + 1;
+            }
+            (@unsafe.Pointer.To<Tsqlite3_int64>(pHighwtr)).Value = 0;
+            (@unsafe.Pointer.To<Tsqlite3_int64>(pCurrent)).Value = libc.Int64FromUint64(nRet);
+            break;
+            fallthrough = true;
+        } while (false);
+    }
+    if (fallthrough || !matchᴛ1 && opᴛ1 == (int32)SQLITE_DBSTATUS_TEMPBUF_SPILL) { matchᴛ1 = true;
+        do {
+            nRet1 = (uint64)0;
+            if ((@unsafe.Pointer.To<TDb>(__ccgo_ptr((@unsafe.Pointer.To<Tsqlite3>((@unsafe.Pointer)db)).Value.FaDb + 1 * 32))).Value.FpBt != 0) {
+                pPager2 = _sqlite3BtreePager(ref (tls).DerefOrNull(), (@unsafe.Pointer.To<TDb>(__ccgo_ptr((@unsafe.Pointer.To<Tsqlite3>((@unsafe.Pointer)db)).Value.FaDb + 1 * 32))).Value.FpBt);
+                _sqlite3PagerCacheStat(ref (tls).DerefOrNull(), pPager2, (int32)SQLITE_DBSTATUS_CACHE_WRITE, resetFlag, @unsafe.Pointer.FromPinnedBox(ᏑnRet1));
+                var evalᴛ17 = __ccgo_ptr((@unsafe.Pointer.To<Tsqlite3>((@unsafe.Pointer)db)).Value.FaDb + 1 * 32);
+                var evalᴛ18 = _sqlite3BtreeGetPageSize(ref (tls).DerefOrNull(), (@unsafe.Pointer.To<TDb>(evalᴛ17)).Value.FpBt);
+                var evalᴛ19 = libc.Uint64FromInt32(evalᴛ18);
+                nRet1 = nRet1 * evalᴛ19;
+            }
+            nRet1 = nRet1 + (@unsafe.Pointer.To<Tsqlite3>((@unsafe.Pointer)db)).Value.FnSpill;
+            if (resetFlag != 0) {
+                (@unsafe.Pointer.To<Tsqlite3>((@unsafe.Pointer)db)).Value.FnSpill = (uint64)0;
+            }
+            (@unsafe.Pointer.To<Tsqlite3_int64>(pHighwtr)).Value = 0;
+            (@unsafe.Pointer.To<Tsqlite3_int64>(pCurrent)).Value = libc.Int64FromUint64(nRet1);
+            break;
+            fallthrough = true;
+        } while (false);
+    }
+    if (fallthrough || !matchᴛ1 && opᴛ1 == (int32)SQLITE_DBSTATUS_DEFERRED_FKS) {
+        (@unsafe.Pointer.To<Tsqlite3_int64>(pHighwtr)).Value = 0;
+        (@unsafe.Pointer.To<Tsqlite3_int64>(pCurrent)).Value = libc.BoolInt64((@unsafe.Pointer.To<Tsqlite3>((@unsafe.Pointer)db)).Value.FnDeferredImmCons > 0 || (@unsafe.Pointer.To<Tsqlite3>((@unsafe.Pointer)db)).Value.FnDeferredCons > 0);
+    }
+    else if (!matchᴛ1) { /* default: */
+        rc = (int32)SQLITE_ERROR;
+    }
+
+    Xsqlite3_mutex_leave(tls, (@unsafe.Pointer.To<Tsqlite3>((@unsafe.Pointer)db)).Value.Fmutex);
+    r = rc;
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } return r; }
 
 internal static int32 /*r*/ _sqlite3_status64__ccgo_gp(ж<libc.TLS> tls, int32 op, @unsafe.Pointer pCurrent, @unsafe.Pointer pHighwater, int32 resetFlag) {
-    uintptr pMutex = default;
-    uintptr v1 = default;
+    uintptr pMutex = default, v1 = default;
     _ = pMutex;
     _ = v1;
     if (op < 0 || op >= libc.Int32FromUint64(libc.Uint64FromInt64(80) / libc.Uint64FromInt64(8))) {
@@ -16889,7 +16613,8 @@ internal static void _sqlite3_str_reset__ccgo_gp(ж<libc.TLS> tls, @unsafe.Point
     if ((libc.Int32FromUint8(~@unsafe.Pointer.To<Tu8>(@unsafe.Add(p, 29))) & (int32)SQLITE_PRINTF_MALLOCED) != 0) {
         _sqlite3DbFree__ccgo_gp(tls, (@unsafe.Pointer)(~@unsafe.Pointer.To<uintptr>(p)), ~@unsafe.Pointer.To<uintptr>(@unsafe.Add(p, 8)));
         v1 = @unsafe.Add(p, 29);
-        (@unsafe.Pointer.To<Tu8>(v1)).Value = (Tu8)((int32)(~@unsafe.Pointer.To<Tu8>(v1)) & ~libc.Int32FromInt32(SQLITE_PRINTF_MALLOCED));
+        var evalᴛ1 = libc.Int32FromInt32(SQLITE_PRINTF_MALLOCED);
+        (@unsafe.Pointer.To<Tu8>(v1)).Value = (Tu8)((int32)(~@unsafe.Pointer.To<Tu8>(v1)) & ~evalᴛ1);
     } else {
         if ((uintptr)p == (uintptr)Ꮡ_sqlite3OomStr) {
             return;
@@ -16902,9 +16627,7 @@ internal static void _sqlite3_str_reset__ccgo_gp(ж<libc.TLS> tls, @unsafe.Point
 
 internal static int32 /*r*/ _sqliteDefaultBusyCallback(ж<libc.TLS> tls, uintptr ptr, int32 count) {
     uintptr db = default;
-    int32 delay = default;
-    int32 prior = default;
-    int32 tmout = default;
+    int32 delay = default, prior = default, tmout = default;
     _ = db;
     _ = delay;
     _ = prior;
@@ -16915,8 +16638,16 @@ internal static int32 /*r*/ _sqliteDefaultBusyCallback(ж<libc.TLS> tls, uintptr
         delay = libc.Int32FromUint8(_delays[count]);
         prior = libc.Int32FromUint8(_totals[count]);
     } else {
-        delay = libc.Int32FromUint8(_delays[libc.Int32FromUint64(libc.Uint64FromInt64(12) / libc.Uint64FromInt64(1)) - libc.Int32FromInt32(1)]);
-        prior = libc.Int32FromUint8(_totals[libc.Int32FromUint64(libc.Uint64FromInt64(12) / libc.Uint64FromInt64(1)) - libc.Int32FromInt32(1)]) + delay * (count - (libc.Int32FromUint64(libc.Uint64FromInt64(12) / libc.Uint64FromInt64(1)) - libc.Int32FromInt32(1)));
+        var evalᴛ1 = libc.Uint64FromInt64(12);
+        var evalᴛ2 = libc.Uint64FromInt64(1);
+        var evalᴛ3 = libc.Int32FromUint64(evalᴛ1 / evalᴛ2);
+        var evalᴛ4 = libc.Int32FromInt32(1);
+        delay = libc.Int32FromUint8(_delays[evalᴛ3 - evalᴛ4]);
+        var evalᴛ5 = libc.Uint64FromInt64(12);
+        var evalᴛ6 = libc.Uint64FromInt64(1);
+        var evalᴛ7 = libc.Int32FromUint64(evalᴛ5 / evalᴛ6);
+        var evalᴛ8 = libc.Int32FromInt32(1);
+        prior = libc.Int32FromUint8(_totals[evalᴛ7 - evalᴛ8]) + delay * (count - (libc.Int32FromUint64(libc.Uint64FromInt64(12) / libc.Uint64FromInt64(1)) - libc.Int32FromInt32(1)));
     }
     if (prior + delay > tmout) {
         delay = tmout - prior;
@@ -16929,9 +16660,7 @@ internal static int32 /*r*/ _sqliteDefaultBusyCallback(ж<libc.TLS> tls, uintptr
 }
 
 internal static void _sqliteViewResetAll(ж<libc.TLS> tls, uintptr db, int32 idx) {
-    uintptr i = default;
-    uintptr pTab = default;
-    uintptr v2 = default;
+    uintptr i = default, pTab = default, v2 = default;
     _ = i;
     _ = pTab;
     _ = v2;
@@ -16952,16 +16681,15 @@ _1:;
         i = (@unsafe.Pointer.To<THashElem>((@unsafe.Pointer)i)).Value.Fnext;
     }
     v2 = (@unsafe.Pointer.To<TDb>(__ccgo_ptr((@unsafe.Pointer.To<Tsqlite3>((@unsafe.Pointer)db)).Value.FaDb + (uintptr)idx * 32))).Value.FpSchema + 114;
-    (@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v2)).Value = (Tu16)((int32)(~@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v2)) & ~libc.Int32FromInt32(DB_UnresetViews));
+    var evalᴛ1 = libc.Int32FromInt32(DB_UnresetViews);
+    (@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v2)).Value = (Tu16)((int32)(~@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v2)) & ~evalᴛ1);
 }
 
 internal static int32 /*r*/ _stat4ValueFromExpr(ж<libc.TLS> tls, uintptr pParse, uintptr pExpr, Tu8 affinity, @unsafe.Pointer pAlloc, @unsafe.Pointer ppVal) {
     uintptr db = default;
     ref var pVal = ref heap(new uintptr(), out var ᏑpVal);
-    uintptr v = default;
-    uintptr v1 = default;
-    int32 iBindVar = default;
-    int32 rc = default;
+    uintptr v = default, v1 = default;
+    int32 iBindVar = default, rc = default;
     _ = db;
     _ = iBindVar;
     _ = pVal;
@@ -17000,11 +16728,7 @@ internal static int32 /*r*/ _stat4ValueFromExpr(ж<libc.TLS> tls, uintptr pParse
 }
 
 internal static int32 /*r*/ _statBestIndex(ж<libc.TLS> tls, uintptr tab, uintptr pIdxInfo) {
-    int32 i = default;
-    int32 iAgg = default;
-    int32 iName = default;
-    int32 iSchema = default;
-    int32 v2 = default;
+    int32 i = default, iAgg = default, iName = default, iSchema = default, v2 = default;
     _ = i;
     _ = iAgg;
     _ = iName;
@@ -17074,8 +16798,7 @@ _1:;
 }
 
 internal static int32 /*r*/ _statColumn(ж<libc.TLS> tls, uintptr pCursor, uintptr ctx, int32 i) {
-    uintptr db = default;
-    uintptr pCsr = default;
+    uintptr db = default, pCsr = default;
     int32 iDb = default;
     _ = db;
     _ = iDb;
@@ -17083,12 +16806,14 @@ internal static int32 /*r*/ _statColumn(ж<libc.TLS> tls, uintptr pCursor, uintp
     pCsr = pCursor;
     switch (i) {
     case 0: {
-        Xsqlite3_result_text(tls, ctx, (@unsafe.Pointer.To<TStatCursor>((@unsafe.Pointer)pCsr)).Value.FzName, -(int32)1, (uintptr)(-libc.Int32FromInt32(1)));
+        var evalᴛ1 = libc.Int32FromInt32(1);
+        Xsqlite3_result_text(tls, ctx, (@unsafe.Pointer.To<TStatCursor>((@unsafe.Pointer)pCsr)).Value.FzName, -(int32)1, (uintptr)(-evalᴛ1));
         break;
     }
     case var ᴛ when ᴛ == (int32)1: {
         if (!((@unsafe.Pointer.To<TStatCursor>((@unsafe.Pointer)pCsr)).Value.FisAgg != 0)) {
-            Xsqlite3_result_text(tls, ctx, (@unsafe.Pointer.To<TStatCursor>((@unsafe.Pointer)pCsr)).Value.FzPath, -(int32)1, (uintptr)(-libc.Int32FromInt32(1)));
+            var evalᴛ2 = libc.Int32FromInt32(1);
+            Xsqlite3_result_text(tls, ctx, (@unsafe.Pointer.To<TStatCursor>((@unsafe.Pointer)pCsr)).Value.FzPath, -(int32)1, (uintptr)(-evalᴛ2));
         }
         break;
     }
@@ -17102,7 +16827,8 @@ internal static int32 /*r*/ _statColumn(ж<libc.TLS> tls, uintptr pCursor, uintp
     }
     case var ᴛ when ᴛ == (int32)3: {
         if (!((@unsafe.Pointer.To<TStatCursor>((@unsafe.Pointer)pCsr)).Value.FisAgg != 0)) {
-            Xsqlite3_result_text(tls, ctx, (@unsafe.Pointer.To<TStatCursor>((@unsafe.Pointer)pCsr)).Value.FzPagetype, -(int32)1, libc.UintptrFromInt32(0));
+            var evalᴛ3 = libc.UintptrFromInt32(0);
+            Xsqlite3_result_text(tls, ctx, (@unsafe.Pointer.To<TStatCursor>((@unsafe.Pointer)pCsr)).Value.FzPagetype, -(int32)1, evalᴛ3);
         }
         break;
     }
@@ -17135,7 +16861,9 @@ internal static int32 /*r*/ _statColumn(ж<libc.TLS> tls, uintptr pCursor, uintp
     case var ᴛ when ᴛ == (int32)10: {
         db = Xsqlite3_context_db_handle(tls, ctx);
         iDb = (@unsafe.Pointer.To<TStatCursor>((@unsafe.Pointer)pCsr)).Value.FiDb;
-        Xsqlite3_result_text(tls, ctx, (@unsafe.Pointer.To<TDb>(__ccgo_ptr((@unsafe.Pointer.To<Tsqlite3>((@unsafe.Pointer)db)).Value.FaDb + (uintptr)iDb * 32))).Value.FzDbSName, -(int32)1, libc.UintptrFromInt32(0));
+        var evalᴛ4 = __ccgo_ptr((@unsafe.Pointer.To<Tsqlite3>((@unsafe.Pointer)db)).Value.FaDb + (uintptr)iDb * 32);
+        var evalᴛ5 = libc.UintptrFromInt32(0);
+        Xsqlite3_result_text(tls, ctx, (@unsafe.Pointer.To<TDb>(evalᴛ4)).Value.FzDbSName, -(int32)1, evalᴛ5);
         break;
     }
     default: {
@@ -17148,15 +16876,8 @@ internal static int32 /*r*/ _statColumn(ж<libc.TLS> tls, uintptr pCursor, uintp
 }
 
 internal static void _statInit(ж<libc.TLS> tls, uintptr context, int32 argc, uintptr argv) {
-    uintptr db = default;
-    uintptr p = default;
-    uintptr pSpace = default;
-    int32 i = default;
-    int32 mxSample = default;
-    int32 nCol = default;
-    int32 nColUp = default;
-    int32 nKeyCol = default;
-    int32 v1 = default;
+    uintptr db = default, p = default, pSpace = default;
+    int32 i = default, mxSample = default, nCol = default, nColUp = default, nKeyCol = default, v1 = default;
     Ti64 n = default;
     _ = db;
     _ = i;
@@ -17169,7 +16890,9 @@ internal static void _statInit(ж<libc.TLS> tls, uintptr context, int32 argc, ui
     _ = pSpace;
     _ = v1;
     db = Xsqlite3_context_db_handle(tls, context);
-    if ((Tu32)((@unsafe.Pointer.To<Tsqlite3>((@unsafe.Pointer)db)).Value.FdbOptFlags & libc.Uint32FromInt32(libc.Int32FromInt32(SQLITE_Stat4))) == (uint32)0) {
+    var evalᴛ1 = libc.Int32FromInt32(SQLITE_Stat4);
+    var evalᴛ2 = libc.Uint32FromInt32(evalᴛ1);
+    if ((Tu32)((@unsafe.Pointer.To<Tsqlite3>((@unsafe.Pointer)db)).Value.FdbOptFlags & evalᴛ2) == (uint32)0) {
         v1 = (int32)SQLITE_STAT4_SAMPLES;
     } else {
         v1 = 0;
@@ -17206,7 +16929,11 @@ internal static void _statInit(ж<libc.TLS> tls, uintptr context, int32 argc, ui
     (@unsafe.Pointer.To<TStatAccum>((@unsafe.Pointer)p)).Value.FmxSample = v1;
     if (mxSample != 0) {
         (@unsafe.Pointer.To<TStatAccum>((@unsafe.Pointer)p)).Value.FiGet = -(int32)1;
-        (@unsafe.Pointer.To<TStatAccum>((@unsafe.Pointer)p)).Value.FnPSample = (@unsafe.Pointer.To<TStatAccum>((@unsafe.Pointer)p)).Value.FnEst / libc.Uint64FromInt32(quo(mxSample, libc.Int32FromInt32(3)) + libc.Int32FromInt32(1)) + libc.Uint64FromInt32(1);
+        var evalᴛ3 = libc.Int32FromInt32(3);
+        var evalᴛ4 = libc.Int32FromInt32(1);
+        var evalᴛ5 = libc.Uint64FromInt32(quo(mxSample, evalᴛ3) + evalᴛ4);
+        var evalᴛ6 = libc.Uint64FromInt32(1);
+        (@unsafe.Pointer.To<TStatAccum>((@unsafe.Pointer)p)).Value.FnPSample = (@unsafe.Pointer.To<TStatAccum>((@unsafe.Pointer)p)).Value.FnEst / evalᴛ5 + evalᴛ6;
         (@unsafe.Pointer.To<TStatAccum>((@unsafe.Pointer)p)).Value.Fcurrent.FanLt = (@unsafe.Pointer.To<TStatAccum>((@unsafe.Pointer)p)).Value.Fcurrent.FanEq + (uintptr)nColUp * 8;
         (@unsafe.Pointer.To<TStatAccum>((@unsafe.Pointer)p)).Value.FiPrn = (uint32)0x689e962d * libc.Uint32FromInt32(nCol) ^ (uint32)0xd0944565U * libc.Uint32FromInt32(Xsqlite3_value_int(tls, ~@unsafe.Pointer.To<uintptr>(__ccgo_ptr(argv + 2 * 8))));
         (@unsafe.Pointer.To<TStatAccum>((@unsafe.Pointer)p)).Value.Fa = (@unsafe.Pointer.To<TStatAccum>((@unsafe.Pointer)p)).Value.Fcurrent.FanLt + (uintptr)nColUp * 8;
@@ -17242,8 +16969,7 @@ _4:;
 }
 
 internal static void _statPush(ж<libc.TLS> tls, uintptr context, int32 argc, uintptr argv) {
-    int32 i = default;
-    int32 iChng = default;
+    int32 i = default, iChng = default;
     TtRowcnt nLt = default;
     uintptr p = default;
     Tu32 v4 = default;
@@ -17288,7 +17014,9 @@ _2:;
             }
             (@unsafe.Pointer.To<TtRowcnt>(__ccgo_ptr((@unsafe.Pointer.To<TStatAccum>((@unsafe.Pointer)p)).Value.Fcurrent.FanDLt + (uintptr)i * 8))).Value = ~@unsafe.Pointer.To<TtRowcnt>(__ccgo_ptr((@unsafe.Pointer.To<TStatAccum>((@unsafe.Pointer)p)).Value.Fcurrent.FanDLt + (uintptr)i * 8)) + 1;
             if ((@unsafe.Pointer.To<TStatAccum>((@unsafe.Pointer)p)).Value.FmxSample != 0) {
-                (@unsafe.Pointer.To<TtRowcnt>(__ccgo_ptr((@unsafe.Pointer.To<TStatAccum>((@unsafe.Pointer)p)).Value.Fcurrent.FanLt + (uintptr)i * 8))).Value += (@unsafe.Pointer.To<TtRowcnt>(__ccgo_ptr((@unsafe.Pointer.To<TStatAccum>((@unsafe.Pointer)p)).Value.Fcurrent.FanEq + (uintptr)i * 8))).Value;
+                var evalᴛ1 = __ccgo_ptr((@unsafe.Pointer.To<TStatAccum>((@unsafe.Pointer)p)).Value.Fcurrent.FanLt + (uintptr)i * 8);
+                var evalᴛ2 = __ccgo_ptr((@unsafe.Pointer.To<TStatAccum>((@unsafe.Pointer)p)).Value.Fcurrent.FanEq + (uintptr)i * 8);
+                (@unsafe.Pointer.To<TtRowcnt>(evalᴛ1)).Value += (@unsafe.Pointer.To<TtRowcnt>(evalᴛ2)).Value;
             }
             (@unsafe.Pointer.To<TtRowcnt>(__ccgo_ptr((@unsafe.Pointer.To<TStatAccum>((@unsafe.Pointer)p)).Value.Fcurrent.FanEq + (uintptr)i * 8))).Value = (uint64)1;
             goto _3;
@@ -17299,11 +17027,19 @@ _3:;
     (@unsafe.Pointer.To<TStatAccum>((@unsafe.Pointer)p)).Value.FnRow = (@unsafe.Pointer.To<TStatAccum>((@unsafe.Pointer)p)).Value.FnRow + 1;
     if ((@unsafe.Pointer.To<TStatAccum>((@unsafe.Pointer)p)).Value.FmxSample != 0) {
         if (Xsqlite3_value_type(tls, ~@unsafe.Pointer.To<uintptr>(__ccgo_ptr(argv + 2 * 8))) == (int32)SQLITE_INTEGER) {
-            _sampleSetRowidInt64(tls, (@unsafe.Pointer.To<TStatAccum>((@unsafe.Pointer)p)).Value.Fdb, p + 40, Xsqlite3_value_int64(tls, ~@unsafe.Pointer.To<uintptr>(__ccgo_ptr(argv + 2 * 8))));
+            var evalᴛ3 = __ccgo_ptr(argv + 2 * 8);
+            var evalᴛ4 = Xsqlite3_value_int64(tls, ~@unsafe.Pointer.To<uintptr>(evalᴛ3));
+            _sampleSetRowidInt64(tls, (@unsafe.Pointer.To<TStatAccum>((@unsafe.Pointer)p)).Value.Fdb, p + 40, evalᴛ4);
         } else {
-            _sampleSetRowid(tls, (@unsafe.Pointer.To<TStatAccum>((@unsafe.Pointer)p)).Value.Fdb, p + 40, Xsqlite3_value_bytes(tls, ~@unsafe.Pointer.To<uintptr>(__ccgo_ptr(argv + 2 * 8))), Xsqlite3_value_blob(tls, ~@unsafe.Pointer.To<uintptr>(__ccgo_ptr(argv + 2 * 8))));
+            var evalᴛ5 = __ccgo_ptr(argv + 2 * 8);
+            var evalᴛ6 = Xsqlite3_value_bytes(tls, ~@unsafe.Pointer.To<uintptr>(evalᴛ5));
+            var evalᴛ7 = __ccgo_ptr(argv + 2 * 8);
+            var evalᴛ8 = Xsqlite3_value_blob(tls, ~@unsafe.Pointer.To<uintptr>(evalᴛ7));
+            _sampleSetRowid(tls, (@unsafe.Pointer.To<TStatAccum>((@unsafe.Pointer)p)).Value.Fdb, p + 40, evalᴛ6, evalᴛ8);
         }
-        v4 = (@unsafe.Pointer.To<TStatAccum>((@unsafe.Pointer)p)).Value.FiPrn * libc.Uint32FromInt32(1103515245) + libc.Uint32FromInt32(12345);
+        var evalᴛ9 = libc.Uint32FromInt32(1103515245);
+        var evalᴛ10 = libc.Uint32FromInt32(12345);
+        v4 = (@unsafe.Pointer.To<TStatAccum>((@unsafe.Pointer)p)).Value.FiPrn * evalᴛ9 + evalᴛ10;
         (@unsafe.Pointer.To<TStatAccum>((@unsafe.Pointer)p)).Value.FiPrn = v4;
         (@unsafe.Pointer.To<TStatAccum>((@unsafe.Pointer)p)).Value.Fcurrent.FiHash = v4;
         nLt = ~@unsafe.Pointer.To<TtRowcnt>(__ccgo_ptr((@unsafe.Pointer.To<TStatAccum>((@unsafe.Pointer)p)).Value.Fcurrent.FanLt + (uintptr)((@unsafe.Pointer.To<TStatAccum>((@unsafe.Pointer)p)).Value.FnCol - (int32)1) * 8));
@@ -17356,46 +17092,39 @@ _1:;
     (@unsafe.Pointer.To<TStatCursor>((@unsafe.Pointer)pCsr)).Value.FisEof = (uint8)0;
 }
 
-internal static void _statSizeAndOffset(ж<libc.TLS> tls, uintptr pCsr) {
-    GoFrame ᒐ = default;
-    try {
-        var bp = tls.Alloc(16);
-        defer(tls.Free, (nint)16, ref ᒐ);
-        uintptr fd = default;
-        uintptr pBt = default;
-        uintptr pPager = default;
-        uintptr pTab = default;
-        array<Tsqlite3_int64> _ᴛ1 = new(2);
-        _ = fd;
-        _ = pBt;
-        _ = pPager;
-        _ = pTab;
-        pTab = (@unsafe.Pointer.To<Tsqlite3_vtab_cursor>((@unsafe.Pointer)pCsr)).Value.FpVtab;
-        pBt = (@unsafe.Pointer.To<TDb>(__ccgo_ptr((@unsafe.Pointer.To<Tsqlite3>((@unsafe.Pointer)(@unsafe.Pointer.To<TStatTable>((@unsafe.Pointer)pTab)).Value.Fdb)).Value.FaDb + (uintptr)(@unsafe.Pointer.To<TStatTable>((@unsafe.Pointer)pTab)).Value.FiDb * 32))).Value.FpBt;
-        pPager = _sqlite3BtreePager(ref (tls).DerefOrNull(), pBt);
-        fd = _sqlite3PagerFile(ref (tls).DerefOrNull(), pPager);
-        @unsafe.Pointer.ElementRef<Tsqlite3_int64>(__ccgo_ptr(bp), 0, 2) = libc.Int64FromUint32((@unsafe.Pointer.To<TStatCursor>((@unsafe.Pointer)pCsr)).Value.FiPageno);
-        if (_sqlite3OsFileControl(tls, fd, (int32)230440, bp) == SQLITE_OK) {
-            (@unsafe.Pointer.To<TStatCursor>((@unsafe.Pointer)pCsr)).Value.FiOffset = @unsafe.Pointer.ElementRef<Tsqlite3_int64>(__ccgo_ptr(bp), 0, 2);
-            (@unsafe.Pointer.To<Ti64>(__ccgo_ptr(pCsr + 2144))).Value += @unsafe.Pointer.ElementRef<Tsqlite3_int64>(__ccgo_ptr(bp), (int32)1, 2);
-        } else {
-            (@unsafe.Pointer.To<Ti64>(__ccgo_ptr(pCsr + 2144))).Value += (int64)_sqlite3BtreeGetPageSize(ref (tls).DerefOrNull(), pBt);
-            (@unsafe.Pointer.To<TStatCursor>((@unsafe.Pointer)pCsr)).Value.FiOffset = (@unsafe.Pointer.To<TStatCursor>((@unsafe.Pointer)pCsr)).Value.FszPage * libc.Int64FromUint32((@unsafe.Pointer.To<TStatCursor>((@unsafe.Pointer)pCsr)).Value.FiPageno - libc.Uint32FromInt32(1));
-        }
+internal static void _statSizeAndOffset(ж<libc.TLS> tls, uintptr pCsr) { GoFrame ᒐ = default; try {
+    var bp = tls.Alloc(16);
+    defer(tls.Free, (nint)16, ref ᒐ);
+    uintptr fd = default, pBt = default, pPager = default, pTab = default;
+    array<Tsqlite3_int64> _ᴛ1 = new(2);
+    _ = fd;
+    _ = pBt;
+    _ = pPager;
+    _ = pTab;
+    pTab = (@unsafe.Pointer.To<Tsqlite3_vtab_cursor>((@unsafe.Pointer)pCsr)).Value.FpVtab;
+    pBt = (@unsafe.Pointer.To<TDb>(__ccgo_ptr((@unsafe.Pointer.To<Tsqlite3>((@unsafe.Pointer)(@unsafe.Pointer.To<TStatTable>((@unsafe.Pointer)pTab)).Value.Fdb)).Value.FaDb + (uintptr)(@unsafe.Pointer.To<TStatTable>((@unsafe.Pointer)pTab)).Value.FiDb * 32))).Value.FpBt;
+    pPager = _sqlite3BtreePager(ref (tls).DerefOrNull(), pBt);
+    fd = _sqlite3PagerFile(ref (tls).DerefOrNull(), pPager);
+    @unsafe.Pointer.ElementRef<Tsqlite3_int64>(__ccgo_ptr(bp), 0, 2) = libc.Int64FromUint32((@unsafe.Pointer.To<TStatCursor>((@unsafe.Pointer)pCsr)).Value.FiPageno);
+    if (_sqlite3OsFileControl(tls, fd, (int32)230440, bp) == SQLITE_OK) {
+        (@unsafe.Pointer.To<TStatCursor>((@unsafe.Pointer)pCsr)).Value.FiOffset = @unsafe.Pointer.ElementRef<Tsqlite3_int64>(__ccgo_ptr(bp), 0, 2);
+        var evalᴛ1 = __ccgo_ptr(pCsr + 2144);
+        var evalᴛ2 = __ccgo_ptr(bp);
+        (@unsafe.Pointer.To<Ti64>(evalᴛ1)).Value += @unsafe.Pointer.ElementRef<Tsqlite3_int64>(evalᴛ2, (int32)1, 2);
+    } else {
+        var evalᴛ3 = __ccgo_ptr(pCsr + 2144);
+        var evalᴛ4 = _sqlite3BtreeGetPageSize(ref (tls).DerefOrNull(), pBt);
+        (@unsafe.Pointer.To<Ti64>(evalᴛ3)).Value += (int64)evalᴛ4;
+        var evalᴛ5 = libc.Uint32FromInt32(1);
+        var evalᴛ6 = libc.Int64FromUint32((@unsafe.Pointer.To<TStatCursor>((@unsafe.Pointer)pCsr)).Value.FiPageno - evalᴛ5);
+        (@unsafe.Pointer.To<TStatCursor>((@unsafe.Pointer)pCsr)).Value.FiOffset = (@unsafe.Pointer.To<TStatCursor>((@unsafe.Pointer)pCsr)).Value.FszPage * evalᴛ6;
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-}
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } }
 
 internal static void _substrFunc(ж<libc.TLS> tls, uintptr context, int32 argc, uintptr argv) {
-    int32 len1 = default;
-    int32 p0type = default;
-    Ti64 p1 = default;
-    Ti64 p2 = default;
-    Ti64 v5 = default;
-    uintptr z = default;
-    uintptr z2 = default;
-    uintptr v2 = default;
+    int32 len1 = default, p0type = default;
+    Ti64 p1 = default, p2 = default, v5 = default;
+    uintptr z = default, z2 = default, v2 = default;
     _ = len1;
     _ = p0type;
     _ = p1;
@@ -17533,8 +17262,7 @@ _4:;
 }
 
 internal static int32 /*r*/ _tableAndColumnIndex(ref libc.TLS tls, uintptr pSrc, int32 iStart, int32 iEnd, uintptr zCol, @unsafe.Pointer piTab, @unsafe.Pointer piCol, int32 bIgnoreHidden) {
-    int32 i = default;
-    int32 iCol = default;
+    int32 i = default, iCol = default;
     _ = i;
     _ = iCol;
     i = iStart;
@@ -17560,15 +17288,18 @@ _1:;
 
 internal static void _transferJoinMarkings(ref libc.TLS tls, uintptr pDerived, uintptr pBase) {
     if (pDerived != 0 && (Tu32)((@unsafe.Pointer.To<TExpr>((@unsafe.Pointer)pBase)).Value.Fflags & libc.Uint32FromInt32(libc.Int32FromInt32(EP_OuterON) | libc.Int32FromInt32(EP_InnerON))) != (uint32)0) {
-        (@unsafe.Pointer.To<Tu32>(__ccgo_ptr(pDerived + 4))).Value |= (Tu32)((@unsafe.Pointer.To<TExpr>((@unsafe.Pointer)pBase)).Value.Fflags & libc.Uint32FromInt32(libc.Int32FromInt32(EP_OuterON) | libc.Int32FromInt32(EP_InnerON)));
+        var evalᴛ1 = __ccgo_ptr(pDerived + 4);
+        var evalᴛ2 = libc.Int32FromInt32(EP_OuterON);
+        var evalᴛ3 = libc.Int32FromInt32(EP_InnerON);
+        var evalᴛ4 = libc.Uint32FromInt32(evalᴛ2 | evalᴛ3);
+        (@unsafe.Pointer.To<Tu32>(evalᴛ1)).Value |= (Tu32)((@unsafe.Pointer.To<TExpr>((@unsafe.Pointer)pBase)).Value.Fflags & evalᴛ4);
         (@unsafe.Pointer.To<int32>((@unsafe.Pointer)(pDerived + 52))).Value = (@unsafe.Pointer.To<int32>((@unsafe.Pointer)(pBase + 52))).Value;
     }
 }
 
 internal static void _translateColumnToCopy(ref libc.TLS tls, uintptr pParse, int32 iStart, int32 iTabCur, int32 iRegister, int32 iAutoidxCur) {
     int32 iEnd = default;
-    uintptr pOp = default;
-    uintptr v = default;
+    uintptr pOp = default, v = default;
     _ = iEnd;
     _ = pOp;
     _ = v;
@@ -17605,18 +17336,9 @@ _1:;
 }
 
 internal static void _trimFunc(ж<libc.TLS> tls, uintptr context, int32 argc, uintptr argv) {
-    uintptr aLen = default;
-    uintptr azChar = default;
-    uintptr z = default;
-    uintptr zCharSet = default;
-    uintptr zIn = default;
-    uintptr v1 = default;
-    int32 flags = default;
-    int32 i = default;
-    int32 nChar = default;
-    uint32 len1 = default;
-    uint32 len11 = default;
-    uint32 nIn = default;
+    uintptr aLen = default, azChar = default, z = default, zCharSet = default, zIn = default, v1 = default;
+    int32 flags = default, i = default, nChar = default;
+    uint32 len1 = default, len11 = default, nIn = default;
     _ = aLen;
     _ = azChar;
     _ = flags;
@@ -17776,10 +17498,12 @@ internal static void _unixModeBit(ref libc.TLS tls, uintptr pFile, uint8 mask, u
     } else {
         if (~@unsafe.Pointer.To<int32>(__ccgo_ptr(pArg)) == 0) {
             v1 = pFile + 30;
-            (@unsafe.Pointer.To<uint16>((@unsafe.Pointer)v1)).Value = (uint16)((int32)(~@unsafe.Pointer.To<uint16>((@unsafe.Pointer)v1)) & ~libc.Int32FromUint8(mask));
+            var evalᴛ1 = libc.Int32FromUint8(mask);
+            (@unsafe.Pointer.To<uint16>((@unsafe.Pointer)v1)).Value = (uint16)((int32)(~@unsafe.Pointer.To<uint16>((@unsafe.Pointer)v1)) & ~evalᴛ1);
         } else {
             v1 = pFile + 30;
-            (@unsafe.Pointer.To<uint16>((@unsafe.Pointer)v1)).Value = (uint16)((int32)(~@unsafe.Pointer.To<uint16>((@unsafe.Pointer)v1)) | libc.Int32FromUint8(mask));
+            var evalᴛ2 = libc.Int32FromUint8(mask);
+            (@unsafe.Pointer.To<uint16>((@unsafe.Pointer)v1)).Value = (uint16)((int32)(~@unsafe.Pointer.To<uint16>((@unsafe.Pointer)v1)) | evalᴛ2);
         }
     }
 }
@@ -17865,8 +17589,7 @@ _2:;
 }
 
 internal static void _unixShmPurge(ж<libc.TLS> tls, uintptr pFd) {
-    int32 i = default;
-    int32 nShmPerMap = default;
+    int32 i = default, nShmPerMap = default;
     uintptr p = default;
     _ = i;
     _ = nShmPerMap;
@@ -17881,7 +17604,9 @@ internal static void _unixShmPurge(ж<libc.TLS> tls, uintptr pFd) {
                 break;
             }
             if ((@unsafe.Pointer.To<TunixShmNode>((@unsafe.Pointer)p)).Value.FhShm >= 0) {
-                GoFuncCookie.Func<Func<ж<libc.TLS>, uintptr, Tsize_t, int32>>(_aSyscall[(int32)23].FpCurrent)(tls, ~@unsafe.Pointer.To<uintptr>(__ccgo_ptr((@unsafe.Pointer.To<TunixShmNode>((@unsafe.Pointer)p)).Value.FapRegion + (uintptr)i * 8)), libc.Uint64FromInt32((@unsafe.Pointer.To<TunixShmNode>((@unsafe.Pointer)p)).Value.FszRegion));
+                var evalᴛ1 = __ccgo_ptr((@unsafe.Pointer.To<TunixShmNode>((@unsafe.Pointer)p)).Value.FapRegion + (uintptr)i * 8);
+                var evalᴛ2 = libc.Uint64FromInt32((@unsafe.Pointer.To<TunixShmNode>((@unsafe.Pointer)p)).Value.FszRegion);
+                GoFuncCookie.Func<Func<ж<libc.TLS>, uintptr, Tsize_t, int32>>(_aSyscall[(int32)23].FpCurrent)(tls, ~@unsafe.Pointer.To<uintptr>(evalᴛ1), evalᴛ2);
             } else {
                 Xsqlite3_free(tls, ~@unsafe.Pointer.To<uintptr>(__ccgo_ptr((@unsafe.Pointer.To<TunixShmNode>((@unsafe.Pointer)p)).Value.FapRegion + (uintptr)i * 8)));
             }
@@ -17900,10 +17625,7 @@ _1:;
 }
 
 internal static int32 /*r*/ _unixShmUnmap(ж<libc.TLS> tls, uintptr fd, int32 deleteFlag) {
-    uintptr p = default;
-    uintptr pDbFd = default;
-    uintptr pShmNode = default;
-    uintptr pp = default;
+    uintptr p = default, pDbFd = default, pShmNode = default, pp = default;
     _ = p;
     _ = pDbFd;
     _ = pShmNode;
@@ -17940,36 +17662,39 @@ _1:;
     return SQLITE_OK;
 }
 
-internal static int32 /*r*/ _unixSleep(ж<libc.TLS> tls, uintptr NotUsed, int32 microseconds) {
-    int32 r = default;
-    GoFrame ᒐ = default;
-    try {
-        var bp = tls.Alloc(16);
-        defer(tls.Free, (nint)16, ref ᒐ);
-        Ttimespec _ᴛ1 = default;
-        (@unsafe.Pointer.To<Ttimespec>(__ccgo_ptr(bp))).Value.Ftv_sec = (int64)(microseconds / (int32)1000000);
-        (@unsafe.Pointer.To<Ttimespec>(__ccgo_ptr(bp))).Value.Ftv_nsec = (int64)(microseconds % (int32)1000000 * (int32)1000);
-        libc.Xnanosleep(tls, bp, libc.UintptrFromInt32(0));
-        _ = NotUsed;
-        r = microseconds;
-    }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-    return r;
-}
+internal static int32 /*r*/ _unixSleep(ж<libc.TLS> tls, uintptr NotUsed, int32 microseconds) { int32 r = default; GoFrame ᒐ = default; try {
+    var bp = tls.Alloc(16);
+    defer(tls.Free, (nint)16, ref ᒐ);
+    Ttimespec _ᴛ1 = default;
+    (@unsafe.Pointer.To<Ttimespec>(__ccgo_ptr(bp))).Value.Ftv_sec = (int64)(microseconds / (int32)1000000);
+    (@unsafe.Pointer.To<Ttimespec>(__ccgo_ptr(bp))).Value.Ftv_nsec = (int64)(microseconds % (int32)1000000 * (int32)1000);
+    libc.Xnanosleep(tls, bp, libc.UintptrFromInt32(0));
+    _ = NotUsed;
+    r = microseconds;
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } return r; }
 
 internal static void _unsetJoinExpr(ref libc.TLS tls, uintptr p, int32 iTable, int32 nullable) {
     int32 i = default;
     _ = i;
     while (p != 0) {
         if (iTable < 0 || (Tu32)((@unsafe.Pointer.To<TExpr>((@unsafe.Pointer)p)).Value.Fflags & libc.Uint32FromInt32(libc.Int32FromInt32(EP_OuterON))) != (uint32)0 && ~@unsafe.Pointer.To<int32>((@unsafe.Pointer)(p + 52)) == iTable) {
-            (@unsafe.Pointer.To<Tu32>(__ccgo_ptr(p + 4))).Value &= ~libc.Uint32FromInt32(libc.Int32FromInt32(EP_OuterON) | libc.Int32FromInt32(EP_InnerON));
+            var evalᴛ1 = __ccgo_ptr(p + 4);
+            var evalᴛ2 = libc.Int32FromInt32(EP_OuterON);
+            var evalᴛ3 = libc.Int32FromInt32(EP_InnerON);
+            var evalᴛ4 = libc.Uint32FromInt32(evalᴛ2 | evalᴛ3);
+            (@unsafe.Pointer.To<Tu32>(evalᴛ1)).Value &= ~evalᴛ4;
             if (iTable >= 0) {
-                (@unsafe.Pointer.To<Tu32>(__ccgo_ptr(p + 4))).Value |= libc.Uint32FromInt32(libc.Int32FromInt32(EP_InnerON));
+                var evalᴛ5 = __ccgo_ptr(p + 4);
+                var evalᴛ6 = libc.Int32FromInt32(EP_InnerON);
+                var evalᴛ7 = libc.Uint32FromInt32(evalᴛ6);
+                (@unsafe.Pointer.To<Tu32>(evalᴛ5)).Value |= evalᴛ7;
             }
         }
         if (libc.Int32FromUint8((@unsafe.Pointer.To<TExpr>((@unsafe.Pointer)p)).Value.Fop) == (int32)TK_COLUMN && (@unsafe.Pointer.To<TExpr>((@unsafe.Pointer)p)).Value.FiTable == iTable && !(nullable != 0)) {
-            (@unsafe.Pointer.To<Tu32>(__ccgo_ptr(p + 4))).Value &= ~libc.Uint32FromInt32(libc.Int32FromInt32(EP_CanBeNull));
+            var evalᴛ8 = __ccgo_ptr(p + 4);
+            var evalᴛ9 = libc.Int32FromInt32(EP_CanBeNull);
+            var evalᴛ10 = libc.Uint32FromInt32(evalᴛ9);
+            (@unsafe.Pointer.To<Tu32>(evalᴛ8)).Value &= ~evalᴛ10;
         }
         if (libc.Int32FromUint8((@unsafe.Pointer.To<TExpr>((@unsafe.Pointer)p)).Value.Fop) == (int32)TK_FUNCTION) {
             if (~@unsafe.Pointer.To<uintptr>((@unsafe.Pointer)(p + 32)) != 0) {
@@ -17991,28 +17716,8 @@ _1:;
 }
 
 internal static void _updateAccumulator(ж<libc.TLS> tls, uintptr pParse, int32 regAcc, uintptr pAggInfo, int32 eDistinctType) {
-    int32 addrHitTest = default;
-    int32 addrNext = default;
-    int32 i = default;
-    int32 j = default;
-    int32 jj = default;
-    int32 kk = default;
-    int32 nArg = default;
-    int32 regAgg = default;
-    int32 regAggSz = default;
-    int32 regBase = default;
-    int32 regDistinct = default;
-    int32 regHit = default;
-    int32 v2 = default;
-    uintptr pC = default;
-    uintptr pColl = default;
-    uintptr pF = default;
-    uintptr pFilter = default;
-    uintptr pItem = default;
-    uintptr pList = default;
-    uintptr pOBList = default;
-    uintptr v = default;
-    uintptr v3 = default;
+    int32 addrHitTest = default, addrNext = default, i = default, j = default, jj = default, kk = default, nArg = default, regAgg = default, regAggSz = default, regBase = default, regDistinct = default, regHit = default, v2 = default;
+    uintptr pC = default, pColl = default, pF = default, pFilter = default, pItem = default, pList = default, pOBList = default, v = default, v3 = default;
     _ = addrHitTest;
     _ = addrNext;
     _ = i;
@@ -18052,7 +17757,9 @@ internal static void _updateAccumulator(ж<libc.TLS> tls, uintptr pParse, int32 
         regAggSz = 0;
         regDistinct = 0;
         pList = ~@unsafe.Pointer.To<uintptr>((@unsafe.Pointer)((@unsafe.Pointer.To<TAggInfo_func>((@unsafe.Pointer)pF)).Value.FpFExpr + 32));
-        if ((Tu32)((@unsafe.Pointer.To<TExpr>((@unsafe.Pointer)(@unsafe.Pointer.To<TAggInfo_func>((@unsafe.Pointer)pF)).Value.FpFExpr)).Value.Fflags & libc.Uint32FromInt32(libc.Int32FromInt32(EP_WinFunc))) != (uint32)0) {
+        var evalᴛ1 = libc.Int32FromInt32(EP_WinFunc);
+        var evalᴛ2 = libc.Uint32FromInt32(evalᴛ1);
+        if ((Tu32)((@unsafe.Pointer.To<TExpr>((@unsafe.Pointer)(@unsafe.Pointer.To<TAggInfo_func>((@unsafe.Pointer)pF)).Value.FpFExpr)).Value.Fflags & evalᴛ2) != (uint32)0) {
             pFilter = (@unsafe.Pointer.To<TWindow>((@unsafe.Pointer)(~@unsafe.Pointer.To<uintptr>((@unsafe.Pointer)((@unsafe.Pointer.To<TAggInfo_func>((@unsafe.Pointer)pF)).Value.FpFExpr + 64))))).Value.FpFilter;
             if ((@unsafe.Pointer.To<TAggInfo>((@unsafe.Pointer)pAggInfo)).Value.FnAccumulator != 0 && (Tu32)((@unsafe.Pointer.To<TFuncDef>((@unsafe.Pointer)(@unsafe.Pointer.To<TAggInfo_func>((@unsafe.Pointer)pF)).Value.FpFunc)).Value.FfuncFlags & (uint32)SQLITE_FUNC_NEEDCOLL) != 0 && regAcc != 0) {
                 if (regHit == 0) {
@@ -18203,20 +17910,9 @@ _9:;
 }
 
 internal static void _updateFromSelect(ж<libc.TLS> tls, uintptr pParse, int32 iEph, uintptr pPk, uintptr pChanges, uintptr pTabList, uintptr pWhere, uintptr pOrderBy, uintptr pLimit) {
-    uintptr db = default;
-    uintptr pGrp = default;
-    uintptr pLimit2 = default;
-    uintptr pList = default;
-    uintptr pNew = default;
-    uintptr pOrderBy2 = default;
-    uintptr pSelect = default;
-    uintptr pSrc = default;
-    uintptr pTab = default;
-    uintptr pWhere2 = default;
+    uintptr db = default, pGrp = default, pLimit2 = default, pList = default, pNew = default, pOrderBy2 = default, pSelect = default, pSrc = default, pTab = default, pWhere2 = default;
     ref var dest = ref heap(new TSelectDest(), out var Ꮡdest);
-    int32 eDest = default;
-    int32 i = default;
-    int32 v2 = default;
+    int32 eDest = default, i = default, v2 = default;
     _ = db;
     _ = dest;
     _ = eDest;
@@ -18315,203 +18011,177 @@ _5:;
     _sqlite3SelectDelete(tls, (@unsafe.Pointer)db, pSelect);
 }
 
-internal static void _updateVirtualTable(ж<libc.TLS> tls, uintptr pParse, uintptr pSrc, uintptr pTab, uintptr pChanges, uintptr pRowid, uintptr aXRef, uintptr pWhere, int32 onError) {
-    GoFrame ᒐ = default;
-    try {
-        var bp = tls.Alloc(16);
-        defer(tls.Free, (nint)16, ref ᒐ);
-        int32 addr = default;
-        int32 eOnePass = default;
-        int32 ephemTab = default;
-        int32 i = default;
-        int32 iCsr = default;
-        int32 nArg = default;
-        int32 regArg = default;
-        int32 regRec = default;
-        int32 regRowid = default;
-        int32 v1 = default;
-        uintptr db = default;
-        uintptr pList = default;
-        uintptr pPk = default;
-        uintptr pPk1 = default;
-        uintptr pRow = default;
-        uintptr pRowExpr = default;
-        uintptr pVTab = default;
-        uintptr pWInfo = default;
-        uintptr v = default;
-        uintptr v2 = default;
-        Ti16 iPk = default;
-        Ti16 iPk1 = default;
-        array<int32> _ᴛ1 = new(2);
-        _ = addr;
-        _ = db;
-        _ = eOnePass;
-        _ = ephemTab;
-        _ = i;
-        _ = iCsr;
-        _ = iPk;
-        _ = iPk1;
-        _ = nArg;
-        _ = pList;
-        _ = pPk;
-        _ = pPk1;
-        _ = pRow;
-        _ = pRowExpr;
-        _ = pVTab;
-        _ = pWInfo;
-        _ = regArg;
-        _ = regRec;
-        _ = regRowid;
-        _ = v;
-        _ = v1;
-        _ = v2;
-        v = (@unsafe.Pointer.To<TParse>((@unsafe.Pointer)pParse)).Value.FpVdbe;
-        db = (@unsafe.Pointer.To<TParse>((@unsafe.Pointer)pParse)).Value.Fdb;
-        pVTab = _sqlite3GetVTable(ref (tls).DerefOrNull(), db, pTab);
-        pWInfo = (uintptr)0;
-        nArg = (int32)2 + (int32)(@unsafe.Pointer.To<TTable>((@unsafe.Pointer)pTab)).Value.FnCol;
-        iCsr = (@unsafe.Pointer.To<TSrcItem>((@unsafe.Pointer)(pSrc + 8))).Value.FiCursor;
-        v2 = pParse + 56;
-        v1 = ~@unsafe.Pointer.To<int32>((@unsafe.Pointer)v2);
-        (@unsafe.Pointer.To<int32>((@unsafe.Pointer)v2)).Value = ~@unsafe.Pointer.To<int32>((@unsafe.Pointer)v2) + 1;
-        ephemTab = v1;
-        addr = _sqlite3VdbeAddOp2(tls, v, (int32)OP_OpenEphemeral, ephemTab, nArg);
-        regArg = (@unsafe.Pointer.To<TParse>((@unsafe.Pointer)pParse)).Value.FnMem + (int32)1;
-        (@unsafe.Pointer.To<int32>(__ccgo_ptr(pParse + 60))).Value += nArg;
-        if ((@unsafe.Pointer.To<TSrcList>((@unsafe.Pointer)pSrc)).Value.FnSrc > (int32)1) {
-            pPk = (uintptr)0;
-            if ((Tu32)((@unsafe.Pointer.To<TTable>((@unsafe.Pointer)pTab)).Value.FtabFlags & (uint32)TF_WithoutRowid) == (uint32)0) {
-                if (pRowid != 0) {
-                    pRow = _sqlite3ExprDup(tls, db, pRowid, 0);
-                } else {
-                    pRow = _sqlite3PExpr(tls, pParse, (int32)TK_ROW, (uintptr)0, (uintptr)0);
-                }
+internal static void _updateVirtualTable(ж<libc.TLS> tls, uintptr pParse, uintptr pSrc, uintptr pTab, uintptr pChanges, uintptr pRowid, uintptr aXRef, uintptr pWhere, int32 onError) { GoFrame ᒐ = default; try {
+    var bp = tls.Alloc(16);
+    defer(tls.Free, (nint)16, ref ᒐ);
+    int32 addr = default, eOnePass = default, ephemTab = default, i = default, iCsr = default, nArg = default, regArg = default, regRec = default, regRowid = default, v1 = default;
+    uintptr db = default, pList = default, pPk = default, pPk1 = default, pRow = default, pRowExpr = default, pVTab = default, pWInfo = default, v = default, v2 = default;
+    Ti16 iPk = default, iPk1 = default;
+    array<int32> _ᴛ1 = new(2);
+    _ = addr;
+    _ = db;
+    _ = eOnePass;
+    _ = ephemTab;
+    _ = i;
+    _ = iCsr;
+    _ = iPk;
+    _ = iPk1;
+    _ = nArg;
+    _ = pList;
+    _ = pPk;
+    _ = pPk1;
+    _ = pRow;
+    _ = pRowExpr;
+    _ = pVTab;
+    _ = pWInfo;
+    _ = regArg;
+    _ = regRec;
+    _ = regRowid;
+    _ = v;
+    _ = v1;
+    _ = v2;
+    v = (@unsafe.Pointer.To<TParse>((@unsafe.Pointer)pParse)).Value.FpVdbe;
+    db = (@unsafe.Pointer.To<TParse>((@unsafe.Pointer)pParse)).Value.Fdb;
+    pVTab = _sqlite3GetVTable(ref (tls).DerefOrNull(), db, pTab);
+    pWInfo = (uintptr)0;
+    nArg = (int32)2 + (int32)(@unsafe.Pointer.To<TTable>((@unsafe.Pointer)pTab)).Value.FnCol;
+    iCsr = (@unsafe.Pointer.To<TSrcItem>((@unsafe.Pointer)(pSrc + 8))).Value.FiCursor;
+    v2 = pParse + 56;
+    v1 = ~@unsafe.Pointer.To<int32>((@unsafe.Pointer)v2);
+    (@unsafe.Pointer.To<int32>((@unsafe.Pointer)v2)).Value = ~@unsafe.Pointer.To<int32>((@unsafe.Pointer)v2) + 1;
+    ephemTab = v1;
+    addr = _sqlite3VdbeAddOp2(tls, v, (int32)OP_OpenEphemeral, ephemTab, nArg);
+    regArg = (@unsafe.Pointer.To<TParse>((@unsafe.Pointer)pParse)).Value.FnMem + (int32)1;
+    (@unsafe.Pointer.To<int32>(__ccgo_ptr(pParse + 60))).Value += nArg;
+    if ((@unsafe.Pointer.To<TSrcList>((@unsafe.Pointer)pSrc)).Value.FnSrc > (int32)1) {
+        pPk = (uintptr)0;
+        if ((Tu32)((@unsafe.Pointer.To<TTable>((@unsafe.Pointer)pTab)).Value.FtabFlags & (uint32)TF_WithoutRowid) == (uint32)0) {
+            if (pRowid != 0) {
+                pRow = _sqlite3ExprDup(tls, db, pRowid, 0);
             } else {
-                pPk = _sqlite3PrimaryKeyIndex(ref (tls).DerefOrNull(), pTab);
-                iPk = ~@unsafe.Pointer.To<Ti16>(__ccgo_ptr((@unsafe.Pointer.To<TIndex>((@unsafe.Pointer)pPk)).Value.FaiColumn));
-                if (~@unsafe.Pointer.To<int32>(__ccgo_ptr(aXRef + (uintptr)iPk * 4)) >= 0) {
-                    pRow = _sqlite3ExprDup(tls, db, (@unsafe.Pointer.To<TExprList_item>((@unsafe.Pointer)(pChanges + 8 + (uintptr)(~@unsafe.Pointer.To<int32>(__ccgo_ptr(aXRef + (uintptr)iPk * 4))) * 32))).Value.FpExpr, 0);
-                } else {
-                    pRow = _exprRowColumn(tls, pParse, (int32)iPk);
-                }
+                pRow = _sqlite3PExpr(tls, pParse, (int32)TK_ROW, (uintptr)0, (uintptr)0);
             }
-            pList = _sqlite3ExprListAppend(tls, pParse, (uintptr)0, pRow);
-            i = 0;
-            for (;;) {
-                if (!(i < (int32)(@unsafe.Pointer.To<TTable>((@unsafe.Pointer)pTab)).Value.FnCol)) {
-                    break;
+        } else {
+            pPk = _sqlite3PrimaryKeyIndex(ref (tls).DerefOrNull(), pTab);
+            iPk = ~@unsafe.Pointer.To<Ti16>(__ccgo_ptr((@unsafe.Pointer.To<TIndex>((@unsafe.Pointer)pPk)).Value.FaiColumn));
+            if (~@unsafe.Pointer.To<int32>(__ccgo_ptr(aXRef + (uintptr)iPk * 4)) >= 0) {
+                pRow = _sqlite3ExprDup(tls, db, (@unsafe.Pointer.To<TExprList_item>((@unsafe.Pointer)(pChanges + 8 + (uintptr)(~@unsafe.Pointer.To<int32>(__ccgo_ptr(aXRef + (uintptr)iPk * 4))) * 32))).Value.FpExpr, 0);
+            } else {
+                pRow = _exprRowColumn(tls, pParse, (int32)iPk);
+            }
+        }
+        pList = _sqlite3ExprListAppend(tls, pParse, (uintptr)0, pRow);
+        i = 0;
+        for (;;) {
+            if (!(i < (int32)(@unsafe.Pointer.To<TTable>((@unsafe.Pointer)pTab)).Value.FnCol)) {
+                break;
+            }
+            if (~@unsafe.Pointer.To<int32>(__ccgo_ptr(aXRef + (uintptr)i * 4)) >= 0) {
+                pList = _sqlite3ExprListAppend(tls, pParse, pList, _sqlite3ExprDup(tls, db, (@unsafe.Pointer.To<TExprList_item>((@unsafe.Pointer)(pChanges + 8 + (uintptr)(~@unsafe.Pointer.To<int32>(__ccgo_ptr(aXRef + (uintptr)i * 4))) * 32))).Value.FpExpr, 0));
+            } else {
+                pRowExpr = _exprRowColumn(tls, pParse, i);
+                if (pRowExpr != 0) {
+                    (@unsafe.Pointer.To<TExpr>((@unsafe.Pointer)pRowExpr)).Value.Fop2 = (uint8)OPFLAG_NOCHNG;
                 }
-                if (~@unsafe.Pointer.To<int32>(__ccgo_ptr(aXRef + (uintptr)i * 4)) >= 0) {
-                    pList = _sqlite3ExprListAppend(tls, pParse, pList, _sqlite3ExprDup(tls, db, (@unsafe.Pointer.To<TExprList_item>((@unsafe.Pointer)(pChanges + 8 + (uintptr)(~@unsafe.Pointer.To<int32>(__ccgo_ptr(aXRef + (uintptr)i * 4))) * 32))).Value.FpExpr, 0));
-                } else {
-                    pRowExpr = _exprRowColumn(tls, pParse, i);
-                    if (pRowExpr != 0) {
-                        (@unsafe.Pointer.To<TExpr>((@unsafe.Pointer)pRowExpr)).Value.Fop2 = (uint8)OPFLAG_NOCHNG;
-                    }
-                    pList = _sqlite3ExprListAppend(tls, pParse, pList, pRowExpr);
-                }
-                goto _3;
+                pList = _sqlite3ExprListAppend(tls, pParse, pList, pRowExpr);
+            }
+            goto _3;
 _3:;
-                i = i + 1;
+            i = i + 1;
+        }
+        _updateFromSelect(tls, pParse, ephemTab, pPk, pList, pSrc, pWhere, (uintptr)0, (uintptr)0);
+        _sqlite3ExprListDelete(tls, (@unsafe.Pointer)db, pList);
+        eOnePass = ONEPASS_OFF;
+    } else {
+        v2 = pParse + 60;
+        (@unsafe.Pointer.To<int32>((@unsafe.Pointer)v2)).Value = ~@unsafe.Pointer.To<int32>((@unsafe.Pointer)v2) + 1;
+        v1 = ~@unsafe.Pointer.To<int32>((@unsafe.Pointer)v2);
+        regRec = v1;
+        v2 = pParse + 60;
+        (@unsafe.Pointer.To<int32>((@unsafe.Pointer)v2)).Value = ~@unsafe.Pointer.To<int32>((@unsafe.Pointer)v2) + 1;
+        v1 = ~@unsafe.Pointer.To<int32>((@unsafe.Pointer)v2);
+        regRowid = v1;
+        pWInfo = _sqlite3WhereBegin(tls, pParse, pSrc, pWhere, (uintptr)0, (uintptr)0, (uintptr)0, (uint16)WHERE_ONEPASS_DESIRED, 0);
+        if (pWInfo == (uintptr)0) {
+            return;
+        }
+        i = 0;
+        for (;;) {
+            if (!(i < (int32)(@unsafe.Pointer.To<TTable>((@unsafe.Pointer)pTab)).Value.FnCol)) {
+                break;
             }
-            _updateFromSelect(tls, pParse, ephemTab, pPk, pList, pSrc, pWhere, (uintptr)0, (uintptr)0);
-            _sqlite3ExprListDelete(tls, (@unsafe.Pointer)db, pList);
-            eOnePass = ONEPASS_OFF;
-        } else {
-            v2 = pParse + 60;
-            (@unsafe.Pointer.To<int32>((@unsafe.Pointer)v2)).Value = ~@unsafe.Pointer.To<int32>((@unsafe.Pointer)v2) + 1;
-            v1 = ~@unsafe.Pointer.To<int32>((@unsafe.Pointer)v2);
-            regRec = v1;
-            v2 = pParse + 60;
-            (@unsafe.Pointer.To<int32>((@unsafe.Pointer)v2)).Value = ~@unsafe.Pointer.To<int32>((@unsafe.Pointer)v2) + 1;
-            v1 = ~@unsafe.Pointer.To<int32>((@unsafe.Pointer)v2);
-            regRowid = v1;
-            pWInfo = _sqlite3WhereBegin(tls, pParse, pSrc, pWhere, (uintptr)0, (uintptr)0, (uintptr)0, (uint16)WHERE_ONEPASS_DESIRED, 0);
-            if (pWInfo == (uintptr)0) {
-                return;
+            if (~@unsafe.Pointer.To<int32>(__ccgo_ptr(aXRef + (uintptr)i * 4)) >= 0) {
+                _sqlite3ExprCode(tls, pParse, (@unsafe.Pointer.To<TExprList_item>((@unsafe.Pointer)(pChanges + 8 + (uintptr)(~@unsafe.Pointer.To<int32>(__ccgo_ptr(aXRef + (uintptr)i * 4))) * 32))).Value.FpExpr, regArg + (int32)2 + i);
+            } else {
+                _sqlite3VdbeAddOp3(tls, v, (int32)OP_VColumn, iCsr, i, regArg + (int32)2 + i);
+                _sqlite3VdbeChangeP5(ref (tls).DerefOrNull(), v, (uint16)OPFLAG_NOCHNG);
             }
-            i = 0;
-            for (;;) {
-                if (!(i < (int32)(@unsafe.Pointer.To<TTable>((@unsafe.Pointer)pTab)).Value.FnCol)) {
-                    break;
-                }
-                if (~@unsafe.Pointer.To<int32>(__ccgo_ptr(aXRef + (uintptr)i * 4)) >= 0) {
-                    _sqlite3ExprCode(tls, pParse, (@unsafe.Pointer.To<TExprList_item>((@unsafe.Pointer)(pChanges + 8 + (uintptr)(~@unsafe.Pointer.To<int32>(__ccgo_ptr(aXRef + (uintptr)i * 4))) * 32))).Value.FpExpr, regArg + (int32)2 + i);
-                } else {
-                    _sqlite3VdbeAddOp3(tls, v, (int32)OP_VColumn, iCsr, i, regArg + (int32)2 + i);
-                    _sqlite3VdbeChangeP5(ref (tls).DerefOrNull(), v, (uint16)OPFLAG_NOCHNG);
-                }
-                goto _8;
+            goto _8;
 _8:;
-                i = i + 1;
-            }
-            if ((Tu32)((@unsafe.Pointer.To<TTable>((@unsafe.Pointer)pTab)).Value.FtabFlags & (uint32)TF_WithoutRowid) == (uint32)0) {
-                _sqlite3VdbeAddOp2(tls, v, (int32)OP_Rowid, iCsr, regArg);
-                if (pRowid != 0) {
-                    _sqlite3ExprCode(tls, pParse, pRowid, regArg + (int32)1);
-                } else {
-                    _sqlite3VdbeAddOp2(tls, v, (int32)OP_Rowid, iCsr, regArg + (int32)1);
-                }
+            i = i + 1;
+        }
+        if ((Tu32)((@unsafe.Pointer.To<TTable>((@unsafe.Pointer)pTab)).Value.FtabFlags & (uint32)TF_WithoutRowid) == (uint32)0) {
+            _sqlite3VdbeAddOp2(tls, v, (int32)OP_Rowid, iCsr, regArg);
+            if (pRowid != 0) {
+                _sqlite3ExprCode(tls, pParse, pRowid, regArg + (int32)1);
             } else {
-                pPk1 = _sqlite3PrimaryKeyIndex(ref (tls).DerefOrNull(), pTab);
-                iPk1 = ~@unsafe.Pointer.To<Ti16>(__ccgo_ptr((@unsafe.Pointer.To<TIndex>((@unsafe.Pointer)pPk1)).Value.FaiColumn));
-                _sqlite3VdbeAddOp3(tls, v, (int32)OP_VColumn, iCsr, (int32)iPk1, regArg);
-                _sqlite3VdbeAddOp2(tls, v, (int32)OP_SCopy, regArg + (int32)2 + (int32)iPk1, regArg + (int32)1);
+                _sqlite3VdbeAddOp2(tls, v, (int32)OP_Rowid, iCsr, regArg + (int32)1);
             }
-            eOnePass = _sqlite3WhereOkOnePass(tls, pWInfo, bp);
-            if (eOnePass != 0) {
-                _sqlite3VdbeChangeToNoop(tls, v, addr);
-                _sqlite3VdbeAddOp1(tls, v, (int32)OP_Close, iCsr);
-            } else {
-                _sqlite3MultiWrite(ref (tls).DerefOrNull(), pParse);
-                _sqlite3VdbeAddOp3(tls, v, (int32)OP_MakeRecord, regArg, nArg, regRec);
-                _sqlite3VdbeAddOp2(tls, v, (int32)OP_NewRowid, ephemTab, regRowid);
-                _sqlite3VdbeAddOp3(tls, v, (int32)OP_Insert, ephemTab, regRec, regRowid);
-            }
-        }
-        if (eOnePass == ONEPASS_OFF) {
-            if ((@unsafe.Pointer.To<TSrcList>((@unsafe.Pointer)pSrc)).Value.FnSrc == (int32)1) {
-                _sqlite3WhereEnd(tls, pWInfo);
-            }
-            addr = _sqlite3VdbeAddOp1(tls, v, (int32)OP_Rewind, ephemTab);
-            i = 0;
-            for (;;) {
-                if (!(i < nArg)) {
-                    break;
-                }
-                _sqlite3VdbeAddOp3(tls, v, (int32)OP_Column, ephemTab, i, regArg + i);
-                goto _9;
-_9:;
-                i = i + 1;
-            }
-        }
-        _sqlite3VtabMakeWritable(tls, pParse, pTab);
-        _sqlite3VdbeAddOp4(tls, v, (int32)OP_VUpdate, 0, nArg, regArg, pVTab, -(int32)12);
-        if (onError == (int32)OE_Default) {
-            v1 = (int32)OE_Abort;
         } else {
-            v1 = onError;
+            pPk1 = _sqlite3PrimaryKeyIndex(ref (tls).DerefOrNull(), pTab);
+            iPk1 = ~@unsafe.Pointer.To<Ti16>(__ccgo_ptr((@unsafe.Pointer.To<TIndex>((@unsafe.Pointer)pPk1)).Value.FaiColumn));
+            _sqlite3VdbeAddOp3(tls, v, (int32)OP_VColumn, iCsr, (int32)iPk1, regArg);
+            _sqlite3VdbeAddOp2(tls, v, (int32)OP_SCopy, regArg + (int32)2 + (int32)iPk1, regArg + (int32)1);
         }
-        _sqlite3VdbeChangeP5(ref (tls).DerefOrNull(), v, libc.Uint16FromInt32(v1));
-        _sqlite3MayAbort(ref (tls).DerefOrNull(), pParse);
-        if (eOnePass == ONEPASS_OFF) {
-            _sqlite3VdbeAddOp2(tls, v, (int32)OP_Next, ephemTab, addr + (int32)1);
-            _sqlite3VdbeJumpHere(ref (tls).DerefOrNull(), v, addr);
-            _sqlite3VdbeAddOp2(tls, v, (int32)OP_Close, ephemTab, 0);
+        eOnePass = _sqlite3WhereOkOnePass(tls, pWInfo, bp);
+        if (eOnePass != 0) {
+            _sqlite3VdbeChangeToNoop(tls, v, addr);
+            _sqlite3VdbeAddOp1(tls, v, (int32)OP_Close, iCsr);
         } else {
-            _sqlite3WhereEnd(tls, pWInfo);
+            _sqlite3MultiWrite(ref (tls).DerefOrNull(), pParse);
+            _sqlite3VdbeAddOp3(tls, v, (int32)OP_MakeRecord, regArg, nArg, regRec);
+            _sqlite3VdbeAddOp2(tls, v, (int32)OP_NewRowid, ephemTab, regRowid);
+            _sqlite3VdbeAddOp3(tls, v, (int32)OP_Insert, ephemTab, regRec, regRowid);
         }
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-}
+    if (eOnePass == ONEPASS_OFF) {
+        if ((@unsafe.Pointer.To<TSrcList>((@unsafe.Pointer)pSrc)).Value.FnSrc == (int32)1) {
+            _sqlite3WhereEnd(tls, pWInfo);
+        }
+        addr = _sqlite3VdbeAddOp1(tls, v, (int32)OP_Rewind, ephemTab);
+        i = 0;
+        for (;;) {
+            if (!(i < nArg)) {
+                break;
+            }
+            _sqlite3VdbeAddOp3(tls, v, (int32)OP_Column, ephemTab, i, regArg + i);
+            goto _9;
+_9:;
+            i = i + 1;
+        }
+    }
+    _sqlite3VtabMakeWritable(tls, pParse, pTab);
+    _sqlite3VdbeAddOp4(tls, v, (int32)OP_VUpdate, 0, nArg, regArg, pVTab, -(int32)12);
+    if (onError == (int32)OE_Default) {
+        v1 = (int32)OE_Abort;
+    } else {
+        v1 = onError;
+    }
+    _sqlite3VdbeChangeP5(ref (tls).DerefOrNull(), v, libc.Uint16FromInt32(v1));
+    _sqlite3MayAbort(ref (tls).DerefOrNull(), pParse);
+    if (eOnePass == ONEPASS_OFF) {
+        _sqlite3VdbeAddOp2(tls, v, (int32)OP_Next, ephemTab, addr + (int32)1);
+        _sqlite3VdbeJumpHere(ref (tls).DerefOrNull(), v, addr);
+        _sqlite3VdbeAddOp2(tls, v, (int32)OP_Close, ephemTab, 0);
+    } else {
+        _sqlite3WhereEnd(tls, pWInfo);
+    }
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } }
 
 internal static uintptr /*r*/ _valueNew(ж<libc.TLS> tls, uintptr db, @unsafe.Pointer p) {
-    int32 i = default;
-    int32 nCol = default;
+    int32 i = default, nCol = default;
     Ti64 nByte = default;
-    uintptr pIdx = default;
-    uintptr pRec = default;
+    uintptr pIdx = default, pRec = default;
     _ = i;
     _ = nByte;
     _ = nCol;
@@ -18573,7 +18243,8 @@ internal static uintptr /*r*/ _valueToText(ж<libc.TLS> tls, uintptr pVal, Tu8 e
             return (uintptr)0;
         }
         v2 = pVal + 20;
-        (@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v2)).Value = (Tu16)((int32)(~@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v2)) | libc.Int32FromInt32(MEM_Str));
+        var evalᴛ1 = libc.Int32FromInt32(MEM_Str);
+        (@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v2)).Value = (Tu16)((int32)(~@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v2)) | evalᴛ1);
         if (libc.Int32FromUint8((@unsafe.Pointer.To<Tsqlite3_value>((@unsafe.Pointer)pVal)).Value.Fenc) != (libc.Int32FromUint8(enc) & ~libc.Int32FromInt32(SQLITE_UTF16_ALIGNED))) {
             _sqlite3VdbeChangeEncoding(tls, pVal, libc.Int32FromUint8(enc) & ~libc.Int32FromInt32(SQLITE_UTF16_ALIGNED));
         }
@@ -18605,70 +18276,61 @@ internal static void _vdbeChangeP4Full(ж<libc.TLS> tls, uintptr p, uintptr pOp,
         if (n == 0) {
             n = _sqlite3Strlen30(tls, zP4);
         }
-        (@unsafe.Pointer.To<uintptr>((@unsafe.Pointer)(pOp + 16))).Value = _sqlite3DbStrNDup(tls, (@unsafe.Pointer.To<TVdbe>((@unsafe.Pointer)p)).Value.Fdb, zP4, libc.Uint64FromInt32(n));
+        var evalᴛ1 = libc.Uint64FromInt32(n);
+        (@unsafe.Pointer.To<uintptr>((@unsafe.Pointer)(pOp + 16))).Value = _sqlite3DbStrNDup(tls, (@unsafe.Pointer.To<TVdbe>((@unsafe.Pointer)p)).Value.Fdb, zP4, evalᴛ1);
         (@unsafe.Pointer.To<TOp>((@unsafe.Pointer)pOp)).Value.Fp4type = (int8)(-libc.Int32FromInt32(7));
     }
 }
 
-internal static int32 /*r*/ _vdbeIncrPopulate(ж<libc.TLS> tls, uintptr pIncr) {
-    int32 r = default;
-    GoFrame ᒐ = default;
-    try {
-        var bp = tls.Alloc(64);
-        defer(tls.Free, (nint)64, ref ᒐ);
-        ref var dummy = ref heap(new int32(), out var Ꮡdummy);
-        int32 nKey = default;
-        int32 rc = default;
-        int32 rc2 = default;
-        Ti64 iEof = default;
-        Ti64 iStart = default;
-        uintptr pMerger = default;
-        uintptr pOut = default;
-        uintptr pReader = default;
-        uintptr pTask = default;
-        TPmaWriter _ᴛ1 = default;
-        _ = dummy;
-        _ = iEof;
-        _ = iStart;
-        _ = nKey;
-        _ = pMerger;
-        _ = pOut;
-        _ = pReader;
-        _ = pTask;
-        _ = rc;
-        _ = rc2;
-        rc = SQLITE_OK;
-        iStart = (@unsafe.Pointer.To<TIncrMerger>((@unsafe.Pointer)pIncr)).Value.FiStartOff;
-        pOut = pIncr + 40 + 1 * 16;
-        pTask = (@unsafe.Pointer.To<TIncrMerger>((@unsafe.Pointer)pIncr)).Value.FpTask;
-        pMerger = (@unsafe.Pointer.To<TIncrMerger>((@unsafe.Pointer)pIncr)).Value.FpMerger;
-        _vdbePmaWriterInit(tls, (@unsafe.Pointer.To<TSorterFile>((@unsafe.Pointer)pOut)).Value.FpFd, bp, (@unsafe.Pointer.To<TVdbeSorter>((@unsafe.Pointer)(@unsafe.Pointer.To<TSortSubtask>((@unsafe.Pointer)pTask)).Value.FpSorter)).Value.Fpgsz, iStart);
-        while (rc == SQLITE_OK) {
-            pReader = (@unsafe.Pointer.To<TMergeEngine>((@unsafe.Pointer)pMerger)).Value.FaReadr + (uintptr)(~@unsafe.Pointer.To<int32>(__ccgo_ptr((@unsafe.Pointer.To<TMergeEngine>((@unsafe.Pointer)pMerger)).Value.FaTree + 1 * 4))) * 80;
-            nKey = (@unsafe.Pointer.To<TPmaReader>((@unsafe.Pointer)pReader)).Value.FnKey;
-            iEof = (@unsafe.Pointer.To<TPmaWriter>(__ccgo_ptr(bp))).Value.FiWriteOff + (int64)(@unsafe.Pointer.To<TPmaWriter>(__ccgo_ptr(bp))).Value.FiBufEnd;
-            if ((@unsafe.Pointer.To<TPmaReader>((@unsafe.Pointer)pReader)).Value.FpFd == (uintptr)0) {
-                break;
-            }
-            if (iEof + (int64)nKey + (int64)_sqlite3VarintLen(ref (tls).DerefOrNull(), libc.Uint64FromInt32(nKey)) > iStart + (int64)(@unsafe.Pointer.To<TIncrMerger>((@unsafe.Pointer)pIncr)).Value.FmxSz) {
-                break;
-            }
-            _vdbePmaWriteVarint(tls, bp, libc.Uint64FromInt32(nKey));
-            _vdbePmaWriteBlob(tls, bp, (@unsafe.Pointer.To<TPmaReader>((@unsafe.Pointer)pReader)).Value.FaKey, nKey);
-            rc = _vdbeMergeEngineStep(tls, (@unsafe.Pointer.To<TIncrMerger>((@unsafe.Pointer)pIncr)).Value.FpMerger, @unsafe.Pointer.FromPinnedBox(Ꮡdummy));
+internal static int32 /*r*/ _vdbeIncrPopulate(ж<libc.TLS> tls, uintptr pIncr) { int32 r = default; GoFrame ᒐ = default; try {
+    var bp = tls.Alloc(64);
+    defer(tls.Free, (nint)64, ref ᒐ);
+    ref var dummy = ref heap(new int32(), out var Ꮡdummy);
+    int32 nKey = default, rc = default, rc2 = default;
+    Ti64 iEof = default, iStart = default;
+    uintptr pMerger = default, pOut = default, pReader = default, pTask = default;
+    TPmaWriter _ᴛ1 = default;
+    _ = dummy;
+    _ = iEof;
+    _ = iStart;
+    _ = nKey;
+    _ = pMerger;
+    _ = pOut;
+    _ = pReader;
+    _ = pTask;
+    _ = rc;
+    _ = rc2;
+    rc = SQLITE_OK;
+    iStart = (@unsafe.Pointer.To<TIncrMerger>((@unsafe.Pointer)pIncr)).Value.FiStartOff;
+    pOut = pIncr + 40 + 1 * 16;
+    pTask = (@unsafe.Pointer.To<TIncrMerger>((@unsafe.Pointer)pIncr)).Value.FpTask;
+    pMerger = (@unsafe.Pointer.To<TIncrMerger>((@unsafe.Pointer)pIncr)).Value.FpMerger;
+    _vdbePmaWriterInit(tls, (@unsafe.Pointer.To<TSorterFile>((@unsafe.Pointer)pOut)).Value.FpFd, bp, (@unsafe.Pointer.To<TVdbeSorter>((@unsafe.Pointer)(@unsafe.Pointer.To<TSortSubtask>((@unsafe.Pointer)pTask)).Value.FpSorter)).Value.Fpgsz, iStart);
+    while (rc == SQLITE_OK) {
+        var evalᴛ1 = __ccgo_ptr((@unsafe.Pointer.To<TMergeEngine>((@unsafe.Pointer)pMerger)).Value.FaTree + 1 * 4);
+        pReader = (@unsafe.Pointer.To<TMergeEngine>((@unsafe.Pointer)pMerger)).Value.FaReadr + (uintptr)(~@unsafe.Pointer.To<int32>(evalᴛ1)) * 80;
+        nKey = (@unsafe.Pointer.To<TPmaReader>((@unsafe.Pointer)pReader)).Value.FnKey;
+        var evalᴛ2 = __ccgo_ptr(bp);
+        var evalᴛ3 = __ccgo_ptr(bp);
+        iEof = (@unsafe.Pointer.To<TPmaWriter>(evalᴛ2)).Value.FiWriteOff + (int64)(@unsafe.Pointer.To<TPmaWriter>(evalᴛ3)).Value.FiBufEnd;
+        if ((@unsafe.Pointer.To<TPmaReader>((@unsafe.Pointer)pReader)).Value.FpFd == (uintptr)0) {
+            break;
         }
-        rc2 = _vdbePmaWriterFinish(tls, bp, pOut + 8, pTask + 96);
-        if (rc == SQLITE_OK) {
-            rc = rc2;
+        if (iEof + (int64)nKey + (int64)_sqlite3VarintLen(ref (tls).DerefOrNull(), libc.Uint64FromInt32(nKey)) > iStart + (int64)(@unsafe.Pointer.To<TIncrMerger>((@unsafe.Pointer)pIncr)).Value.FmxSz) {
+            break;
         }
-        r = rc;
+        _vdbePmaWriteVarint(tls, bp, libc.Uint64FromInt32(nKey));
+        _vdbePmaWriteBlob(tls, bp, (@unsafe.Pointer.To<TPmaReader>((@unsafe.Pointer)pReader)).Value.FaKey, nKey);
+        rc = _vdbeMergeEngineStep(tls, (@unsafe.Pointer.To<TIncrMerger>((@unsafe.Pointer)pIncr)).Value.FpMerger, @unsafe.Pointer.FromPinnedBox(Ꮡdummy));
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-    return r;
-}
+    rc2 = _vdbePmaWriterFinish(tls, bp, pOut + 8, pTask + 96);
+    if (rc == SQLITE_OK) {
+        rc = rc2;
+    }
+    r = rc;
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } return r; }
 
-internal static void _vdbeMemClearExternAndSetNull(ж<libc.TLS> tls, uintptr p) {
+internal static partial void _vdbeMemClearExternAndSetNull(ж<libc.TLS> tls, uintptr p) {
     if ((libc.Int32FromUint16((@unsafe.Pointer.To<TMem>((@unsafe.Pointer)p)).Value.Fflags) & (int32)MEM_Agg) != 0) {
         _sqlite3VdbeMemFinalize(tls, p, ~@unsafe.Pointer.To<uintptr>((@unsafe.Pointer)p));
     }
@@ -18679,9 +18341,7 @@ internal static void _vdbeMemClearExternAndSetNull(ж<libc.TLS> tls, uintptr p) 
 }
 
 internal static int32 /*r*/ _vdbeMergeEngineInit(ж<libc.TLS> tls, uintptr pTask, uintptr pMerger, int32 eMode) {
-    int32 i = default;
-    int32 nTree = default;
-    int32 rc = default;
+    int32 i = default, nTree = default, rc = default;
     _ = i;
     _ = nTree;
     _ = rc;
@@ -18721,8 +18381,7 @@ _2:;
 internal static uintptr /*r*/ _vdbeMergeEngineNew(ж<libc.TLS> tls, int32 nReader) {
     int32 N = default;
     Ti64 nByte = default;
-    uintptr pNew = default;
-    uintptr v1 = default;
+    uintptr pNew = default, v1 = default;
     _ = N;
     _ = nByte;
     _ = pNew;
@@ -18747,82 +18406,73 @@ internal static uintptr /*r*/ _vdbeMergeEngineNew(ж<libc.TLS> tls, int32 nReade
     return pNew;
 }
 
-internal static int32 /*r*/ _vdbeMergeEngineStep(ж<libc.TLS> tls, uintptr pMerger, @unsafe.Pointer pbEof) {
-    int32 r = default;
-    GoFrame ᒐ = default;
-    try {
-        var bp = tls.Alloc(16);
-        defer(tls.Free, (nint)16, ref ᒐ);
-        int32 i = default;
-        int32 iPrev = default;
-        int32 iRes = default;
-        int32 rc = default;
-        int32 v2 = default;
-        uintptr pReadr1 = default;
-        uintptr pReadr2 = default;
-        uintptr pTask = default;
-        int32 _ᴛ1 = default;
-        _ = i;
-        _ = iPrev;
-        _ = iRes;
-        _ = pReadr1;
-        _ = pReadr2;
-        _ = pTask;
-        _ = rc;
-        _ = v2;
-        iPrev = ~@unsafe.Pointer.To<int32>(__ccgo_ptr((@unsafe.Pointer.To<TMergeEngine>((@unsafe.Pointer)pMerger)).Value.FaTree + 1 * 4));
-        pTask = (@unsafe.Pointer.To<TMergeEngine>((@unsafe.Pointer)pMerger)).Value.FpTask;
-        rc = _vdbePmaReaderNext(tls, (@unsafe.Pointer.To<TMergeEngine>((@unsafe.Pointer)pMerger)).Value.FaReadr + (uintptr)iPrev * 80);
-        if (rc == SQLITE_OK) {
-            (@unsafe.Pointer.To<int32>(__ccgo_ptr(bp))).Value = 0;
-            pReadr1 = (@unsafe.Pointer.To<TMergeEngine>((@unsafe.Pointer)pMerger)).Value.FaReadr + (uintptr)(iPrev & libc.Int32FromInt32(0xFFFE)) * 80;
-            pReadr2 = (@unsafe.Pointer.To<TMergeEngine>((@unsafe.Pointer)pMerger)).Value.FaReadr + (uintptr)(iPrev | libc.Int32FromInt32(0x0001)) * 80;
-            i = ((@unsafe.Pointer.To<TMergeEngine>((@unsafe.Pointer)pMerger)).Value.FnTree + iPrev) / (int32)2;
-            for (;;) {
-                if (!(i > 0)) {
-                    break;
-                }
-                if ((@unsafe.Pointer.To<TPmaReader>((@unsafe.Pointer)pReadr1)).Value.FpFd == (uintptr)0) {
-                    iRes = +libc.Int32FromInt32(1);
-                } else {
-                    if ((@unsafe.Pointer.To<TPmaReader>((@unsafe.Pointer)pReadr2)).Value.FpFd == (uintptr)0) {
-                        iRes = -(int32)1;
-                    } else {
-                        iRes = GoFuncCookie.Func<Func<ж<libc.TLS>, uintptr, uintptr, uintptr, int32, uintptr, int32, int32>>((@unsafe.Pointer.To<TSortSubtask>((@unsafe.Pointer)pTask)).Value.FxCompare)(tls, pTask, bp, (@unsafe.Pointer.To<TPmaReader>((@unsafe.Pointer)pReadr1)).Value.FaKey, (@unsafe.Pointer.To<TPmaReader>((@unsafe.Pointer)pReadr1)).Value.FnKey, (@unsafe.Pointer.To<TPmaReader>((@unsafe.Pointer)pReadr2)).Value.FaKey, (@unsafe.Pointer.To<TPmaReader>((@unsafe.Pointer)pReadr2)).Value.FnKey);
-                    }
-                }
-                if (iRes < 0 || iRes == 0 && pReadr1 < pReadr2) {
-                    (@unsafe.Pointer.To<int32>(__ccgo_ptr((@unsafe.Pointer.To<TMergeEngine>((@unsafe.Pointer)pMerger)).Value.FaTree + (uintptr)i * 4))).Value = (int32)(((int64)pReadr1 - (int64)(@unsafe.Pointer.To<TMergeEngine>((@unsafe.Pointer)pMerger)).Value.FaReadr) / 80);
-                    pReadr2 = (@unsafe.Pointer.To<TMergeEngine>((@unsafe.Pointer)pMerger)).Value.FaReadr + (uintptr)(~@unsafe.Pointer.To<int32>(__ccgo_ptr((@unsafe.Pointer.To<TMergeEngine>((@unsafe.Pointer)pMerger)).Value.FaTree + (uintptr)(i ^ (int32)0x0001) * 4))) * 80;
-                    (@unsafe.Pointer.To<int32>(__ccgo_ptr(bp))).Value = 0;
-                } else {
-                    if ((@unsafe.Pointer.To<TPmaReader>((@unsafe.Pointer)pReadr1)).Value.FpFd != 0) {
-                        (@unsafe.Pointer.To<int32>(__ccgo_ptr(bp))).Value = 0;
-                    }
-                    (@unsafe.Pointer.To<int32>(__ccgo_ptr((@unsafe.Pointer.To<TMergeEngine>((@unsafe.Pointer)pMerger)).Value.FaTree + (uintptr)i * 4))).Value = (int32)(((int64)pReadr2 - (int64)(@unsafe.Pointer.To<TMergeEngine>((@unsafe.Pointer)pMerger)).Value.FaReadr) / 80);
-                    pReadr1 = (@unsafe.Pointer.To<TMergeEngine>((@unsafe.Pointer)pMerger)).Value.FaReadr + (uintptr)(~@unsafe.Pointer.To<int32>(__ccgo_ptr((@unsafe.Pointer.To<TMergeEngine>((@unsafe.Pointer)pMerger)).Value.FaTree + (uintptr)(i ^ (int32)0x0001) * 4))) * 80;
-                }
-                goto _1;
-_1:;
-                i = i / (int32)2;
+internal static int32 /*r*/ _vdbeMergeEngineStep(ж<libc.TLS> tls, uintptr pMerger, @unsafe.Pointer pbEof) { int32 r = default; GoFrame ᒐ = default; try {
+    var bp = tls.Alloc(16);
+    defer(tls.Free, (nint)16, ref ᒐ);
+    int32 i = default, iPrev = default, iRes = default, rc = default, v2 = default;
+    uintptr pReadr1 = default, pReadr2 = default, pTask = default;
+    int32 _ᴛ1 = default;
+    _ = i;
+    _ = iPrev;
+    _ = iRes;
+    _ = pReadr1;
+    _ = pReadr2;
+    _ = pTask;
+    _ = rc;
+    _ = v2;
+    iPrev = ~@unsafe.Pointer.To<int32>(__ccgo_ptr((@unsafe.Pointer.To<TMergeEngine>((@unsafe.Pointer)pMerger)).Value.FaTree + 1 * 4));
+    pTask = (@unsafe.Pointer.To<TMergeEngine>((@unsafe.Pointer)pMerger)).Value.FpTask;
+    rc = _vdbePmaReaderNext(tls, (@unsafe.Pointer.To<TMergeEngine>((@unsafe.Pointer)pMerger)).Value.FaReadr + (uintptr)iPrev * 80);
+    if (rc == SQLITE_OK) {
+        (@unsafe.Pointer.To<int32>(__ccgo_ptr(bp))).Value = 0;
+        var evalᴛ1 = libc.Int32FromInt32(0xFFFE);
+        pReadr1 = (@unsafe.Pointer.To<TMergeEngine>((@unsafe.Pointer)pMerger)).Value.FaReadr + (uintptr)(iPrev & evalᴛ1) * 80;
+        var evalᴛ2 = libc.Int32FromInt32(0x0001);
+        pReadr2 = (@unsafe.Pointer.To<TMergeEngine>((@unsafe.Pointer)pMerger)).Value.FaReadr + (uintptr)(iPrev | evalᴛ2) * 80;
+        i = ((@unsafe.Pointer.To<TMergeEngine>((@unsafe.Pointer)pMerger)).Value.FnTree + iPrev) / (int32)2;
+        for (;;) {
+            if (!(i > 0)) {
+                break;
             }
-            (@unsafe.Pointer.To<int32>(pbEof)).Value = libc.BoolInt32((@unsafe.Pointer.To<TPmaReader>(__ccgo_ptr((@unsafe.Pointer.To<TMergeEngine>((@unsafe.Pointer)pMerger)).Value.FaReadr + (uintptr)(~@unsafe.Pointer.To<int32>(__ccgo_ptr((@unsafe.Pointer.To<TMergeEngine>((@unsafe.Pointer)pMerger)).Value.FaTree + 1 * 4))) * 80))).Value.FpFd == (uintptr)0);
+            if ((@unsafe.Pointer.To<TPmaReader>((@unsafe.Pointer)pReadr1)).Value.FpFd == (uintptr)0) {
+                iRes = +libc.Int32FromInt32(1);
+            } else {
+                if ((@unsafe.Pointer.To<TPmaReader>((@unsafe.Pointer)pReadr2)).Value.FpFd == (uintptr)0) {
+                    iRes = -(int32)1;
+                } else {
+                    iRes = GoFuncCookie.Func<Func<ж<libc.TLS>, uintptr, uintptr, uintptr, int32, uintptr, int32, int32>>((@unsafe.Pointer.To<TSortSubtask>((@unsafe.Pointer)pTask)).Value.FxCompare)(tls, pTask, bp, (@unsafe.Pointer.To<TPmaReader>((@unsafe.Pointer)pReadr1)).Value.FaKey, (@unsafe.Pointer.To<TPmaReader>((@unsafe.Pointer)pReadr1)).Value.FnKey, (@unsafe.Pointer.To<TPmaReader>((@unsafe.Pointer)pReadr2)).Value.FaKey, (@unsafe.Pointer.To<TPmaReader>((@unsafe.Pointer)pReadr2)).Value.FnKey);
+                }
+            }
+            if (iRes < 0 || iRes == 0 && pReadr1 < pReadr2) {
+                (@unsafe.Pointer.To<int32>(__ccgo_ptr((@unsafe.Pointer.To<TMergeEngine>((@unsafe.Pointer)pMerger)).Value.FaTree + (uintptr)i * 4))).Value = (int32)(((int64)pReadr1 - (int64)(@unsafe.Pointer.To<TMergeEngine>((@unsafe.Pointer)pMerger)).Value.FaReadr) / 80);
+                var evalᴛ3 = __ccgo_ptr((@unsafe.Pointer.To<TMergeEngine>((@unsafe.Pointer)pMerger)).Value.FaTree + (uintptr)(i ^ (int32)0x0001) * 4);
+                pReadr2 = (@unsafe.Pointer.To<TMergeEngine>((@unsafe.Pointer)pMerger)).Value.FaReadr + (uintptr)(~@unsafe.Pointer.To<int32>(evalᴛ3)) * 80;
+                (@unsafe.Pointer.To<int32>(__ccgo_ptr(bp))).Value = 0;
+            } else {
+                if ((@unsafe.Pointer.To<TPmaReader>((@unsafe.Pointer)pReadr1)).Value.FpFd != 0) {
+                    (@unsafe.Pointer.To<int32>(__ccgo_ptr(bp))).Value = 0;
+                }
+                (@unsafe.Pointer.To<int32>(__ccgo_ptr((@unsafe.Pointer.To<TMergeEngine>((@unsafe.Pointer)pMerger)).Value.FaTree + (uintptr)i * 4))).Value = (int32)(((int64)pReadr2 - (int64)(@unsafe.Pointer.To<TMergeEngine>((@unsafe.Pointer)pMerger)).Value.FaReadr) / 80);
+                var evalᴛ4 = __ccgo_ptr((@unsafe.Pointer.To<TMergeEngine>((@unsafe.Pointer)pMerger)).Value.FaTree + (uintptr)(i ^ (int32)0x0001) * 4);
+                pReadr1 = (@unsafe.Pointer.To<TMergeEngine>((@unsafe.Pointer)pMerger)).Value.FaReadr + (uintptr)(~@unsafe.Pointer.To<int32>(evalᴛ4)) * 80;
+            }
+            goto _1;
+_1:;
+            i = i / (int32)2;
         }
-        if (rc == SQLITE_OK) {
-            v2 = libc.Int32FromUint8((@unsafe.Pointer.To<TUnpackedRecord>((@unsafe.Pointer)(@unsafe.Pointer.To<TSortSubtask>((@unsafe.Pointer)pTask)).Value.FpUnpacked)).Value.FerrCode);
-        } else {
-            v2 = rc;
-        }
-        r = v2;
+        var evalᴛ5 = __ccgo_ptr((@unsafe.Pointer.To<TMergeEngine>((@unsafe.Pointer)pMerger)).Value.FaTree + 1 * 4);
+        (@unsafe.Pointer.To<int32>(pbEof)).Value = libc.BoolInt32((@unsafe.Pointer.To<TPmaReader>(__ccgo_ptr((@unsafe.Pointer.To<TMergeEngine>((@unsafe.Pointer)pMerger)).Value.FaReadr + (uintptr)(~@unsafe.Pointer.To<int32>(evalᴛ5)) * 80))).Value.FpFd == (uintptr)0);
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-    return r;
-}
+    if (rc == SQLITE_OK) {
+        v2 = libc.Int32FromUint8((@unsafe.Pointer.To<TUnpackedRecord>((@unsafe.Pointer)(@unsafe.Pointer.To<TSortSubtask>((@unsafe.Pointer)pTask)).Value.FpUnpacked)).Value.FerrCode);
+    } else {
+        v2 = rc;
+    }
+    r = v2;
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } return r; }
 
 internal static int32 /*r*/ _vdbePmaReaderNext(ж<libc.TLS> tls, uintptr pReadr) {
-    int32 bEof = default;
-    int32 rc = default;
+    int32 bEof = default, rc = default;
     ref var nRec = ref heap(new Tu64(), out var ᏑnRec);
     uintptr pIncr = default;
     _ = bEof;
@@ -18857,10 +18507,7 @@ internal static int32 /*r*/ _vdbePmaReaderNext(ж<libc.TLS> tls, uintptr pReadr)
 }
 
 internal static int32 /*r*/ _vdbePmaReaderSeek(ж<libc.TLS> tls, uintptr pTask, uintptr pReadr, uintptr pFile, Ti64 iOff) {
-    int32 iBuf = default;
-    int32 nRead = default;
-    int32 pgsz = default;
-    int32 rc = default;
+    int32 iBuf = default, nRead = default, pgsz = default, rc = default;
     _ = iBuf;
     _ = nRead;
     _ = pgsz;
@@ -18900,12 +18547,9 @@ internal static int32 /*r*/ _vdbePmaReaderSeek(ж<libc.TLS> tls, uintptr pTask, 
 
 internal static int32 /*r*/ _vdbeRecordCompareString(ж<libc.TLS> tls, int32 nKey1, uintptr pKey1, uintptr pPKey2) {
     uintptr aKey1 = default;
-    int32 nCmp = default;
-    int32 nStr = default;
-    int32 res = default;
+    int32 nCmp = default, nStr = default, res = default;
     ref var serial_type = ref heap(new int32(), out var Ꮡserial_type);
-    int32 szHdr = default;
-    int32 v1 = default;
+    int32 szHdr = default, v1 = default;
     _ = aKey1;
     _ = nCmp;
     _ = nStr;
@@ -18926,7 +18570,8 @@ vrcs_restart:;
         }
         res = (int32)(@unsafe.Pointer.To<TUnpackedRecord>((@unsafe.Pointer)pPKey2)).Value.Fr1;
     } else {
-        if (!((serial_type & libc.Int32FromInt32(0x01)) != 0)) {
+        var evalᴛ1 = libc.Int32FromInt32(0x01);
+        if (!((serial_type & evalᴛ1) != 0)) {
             res = (int32)(@unsafe.Pointer.To<TUnpackedRecord>((@unsafe.Pointer)pPKey2)).Value.Fr2;
         } else {
             szHdr = libc.Int32FromUint8(~@unsafe.Pointer.To<Tu8>(__ccgo_ptr(aKey1)));
@@ -18941,7 +18586,8 @@ vrcs_restart:;
                 v1 = nStr;
             }
             nCmp = v1;
-            res = libc.Xmemcmp(tls, aKey1 + (uintptr)szHdr, ~@unsafe.Pointer.To<uintptr>((@unsafe.Pointer)(pPKey2 + 16)), libc.Uint64FromInt32(nCmp));
+            var evalᴛ2 = libc.Uint64FromInt32(nCmp);
+            res = libc.Xmemcmp(tls, aKey1 + (uintptr)szHdr, ~@unsafe.Pointer.To<uintptr>((@unsafe.Pointer)(pPKey2 + 16)), evalᴛ2);
             if (res > 0) {
                 res = (int32)(@unsafe.Pointer.To<TUnpackedRecord>((@unsafe.Pointer)pPKey2)).Value.Fr2;
             } else {
@@ -18973,12 +18619,8 @@ vrcs_restart:;
 internal static int32 /*r*/ _vdbeSorterCompareText(ж<libc.TLS> tls, uintptr pTask, uintptr pbKey2Cached, uintptr pKey1, int32 nKey1, uintptr pKey2, int32 nKey2) {
     ref var n1 = ref heap(new int32(), out var Ꮡn1);
     ref var n2 = ref heap(new int32(), out var Ꮡn2);
-    int32 res = default;
-    int32 v11 = default;
-    uintptr p1 = default;
-    uintptr p2 = default;
-    uintptr v1 = default;
-    uintptr v2 = default;
+    int32 res = default, v11 = default;
+    uintptr p1 = default, p2 = default, v1 = default, v2 = default;
     _ = n1;
     _ = n2;
     _ = p1;
@@ -19021,13 +18663,8 @@ internal static int32 /*r*/ _vdbeSorterCompareText(ж<libc.TLS> tls, uintptr pTa
 }
 
 internal static int32 /*r*/ _vdbeSorterFlushPMA(ж<libc.TLS> tls, uintptr pSorter) {
-    uintptr aMem = default;
-    uintptr pCtx = default;
-    uintptr pTask = default;
-    int32 i = default;
-    int32 iTest = default;
-    int32 nWorker = default;
-    int32 rc = default;
+    uintptr aMem = default, pCtx = default, pTask = default;
+    int32 i = default, iTest = default, nWorker = default, rc = default;
     _ = aMem;
     _ = i;
     _ = iTest;
@@ -19084,9 +18721,7 @@ _1:;
 }
 
 internal static int32 /*r*/ _vdbeSorterJoinAll(ж<libc.TLS> tls, uintptr pSorter, int32 rcin) {
-    int32 i = default;
-    int32 rc = default;
-    int32 rc2 = default;
+    int32 i = default, rc = default, rc2 = default;
     uintptr pTask = default;
     _ = i;
     _ = pTask;
@@ -19111,13 +18746,7 @@ _1:;
 }
 
 internal static int32 /*r*/ _vdbeSorterMergeTreeBuild(ж<libc.TLS> tls, uintptr pSorter, @unsafe.Pointer ppOut) {
-    int32 i = default;
-    int32 iSeq = default;
-    int32 iTask = default;
-    int32 nDepth = default;
-    int32 nReader = default;
-    int32 rc = default;
-    int32 v3 = default;
+    int32 i = default, iSeq = default, iTask = default, nDepth = default, nReader = default, rc = default, v3 = default;
     ref var iReadOff = ref heap(new Ti64(), out var ᏑiReadOff);
     uintptr pMain = default;
     ref var pMerger = ref heap(new uintptr(), out var ᏑpMerger);
@@ -19207,17 +18836,10 @@ _1:;
 }
 
 internal static int32 /*r*/ _vdbeSorterSetupMerge(ж<libc.TLS> tls, uintptr pSorter) {
-    uintptr db = default;
-    uintptr p = default;
-    uintptr pIncr = default;
-    uintptr pLast = default;
+    uintptr db = default, p = default, pIncr = default, pLast = default;
     ref var pMain = ref heap(new uintptr(), out var ᏑpMain);
-    uintptr pReadr = default;
-    uintptr pTask0 = default;
-    uintptr v3 = default;
-    int32 i = default;
-    int32 iTask = default;
-    int32 rc = default;
+    uintptr pReadr = default, pTask0 = default, v3 = default;
+    int32 i = default, iTask = default, rc = default;
     TSorterCompare xCompare = default;
     _ = db;
     _ = i;
@@ -19305,276 +18927,251 @@ _4:;
     return rc;
 }
 
-internal static int32 /*r*/ _walCheckpoint(ж<libc.TLS> tls, uintptr pWal, uintptr db, int32 eMode, uintptr __ccgo_fp_xBusy, uintptr pBusyArg, int32 sync_flags, uintptr zBuf) {
-    int32 r = default;
-    GoFrame ᒐ = default;
-    try {
-        var bp = tls.Alloc(32);
-        defer(tls.Free, (nint)32, ref ᒐ);
-        int32 bChg = default;
-        int32 i = default;
-        int32 rc = default;
-        int32 szPage = default;
-        int32 v3 = default;
-        ref var iDbpage = ref heap(new Tu32(), out var ᏑiDbpage);
-        ref var iFrame = ref heap(new Tu32(), out var ᏑiFrame);
-        Tu32 iMark = default;
-        Tu32 mxPage = default;
-        Tu32 mxSafeFrame = default;
-        Tu32 nBackfill = default;
-        Tu32 y = default;
-        Ti64 iOffset = default;
-        Ti64 szDb = default;
-        uintptr pInfo = default;
-        ref var pIter = ref heap(new uintptr(), out var ᏑpIter);
-        uintptr pLive = default;
-        uint32 v2 = default;
-        bool v4 = default;
-        Ti64 _ᴛ1 = default;
-        Ti64 _ᴛ2 = default;
-        Tu32 _ᴛ3 = default;
-        _ = bChg;
-        _ = i;
-        _ = iDbpage;
-        _ = iFrame;
-        _ = iMark;
-        _ = iOffset;
-        _ = mxPage;
-        _ = mxSafeFrame;
-        _ = nBackfill;
-        _ = pInfo;
-        _ = pIter;
-        _ = pLive;
-        _ = rc;
-        _ = szDb;
-        _ = szPage;
-        _ = y;
-        _ = v2;
-        _ = v3;
-        _ = v4;
-        rc = SQLITE_OK;
-        pIter = (uintptr)0;
-        iDbpage = (uint32)0;
-        iFrame = (uint32)0;
-        szPage = _walPagesize(ref (tls).DerefOrNull(), pWal);
-        pInfo = _walCkptInfo(ref (tls).DerefOrNull(), pWal);
-        if ((@unsafe.Pointer.To<TWalCkptInfo>((@unsafe.Pointer)pInfo)).Value.FnBackfill < (@unsafe.Pointer.To<TWal>((@unsafe.Pointer)pWal)).Value.Fhdr.FmxFrame) {
-            mxSafeFrame = (@unsafe.Pointer.To<TWal>((@unsafe.Pointer)pWal)).Value.Fhdr.FmxFrame;
-            mxPage = (@unsafe.Pointer.To<TWal>((@unsafe.Pointer)pWal)).Value.Fhdr.FnPage;
-            i = (int32)1;
-            for (;;) {
-                if (!(i < libc.Int32FromInt32(SQLITE_SHM_NLOCK) - libc.Int32FromInt32(3))) {
-                    break;
-                }
-                y = libc.AtomicLoadNUint32(pInfo + 4 + (uintptr)i * 4, libc.Int32FromInt32(__ATOMIC_RELAXED));
-                _modernc_seh_inject(ref (tls).DerefOrNull(), pWal);
-                if (mxSafeFrame > y) {
-                    rc = _walBusyLock(tls, pWal, __ccgo_fp_xBusy, pBusyArg, (int32)3 + i, (int32)1);
-                    if (rc == SQLITE_OK) {
-                        if (i == (int32)1) {
-                            v2 = mxSafeFrame;
-                        } else {
-                            v2 = (uint32)READMARK_NOT_USED;
-                        }
-                        iMark = v2;
-                        libc.AtomicStoreNUint32(pInfo + 4 + (uintptr)i * 4, iMark, libc.Int32FromInt32(__ATOMIC_RELAXED));
-                        _modernc_seh_inject(ref (tls).DerefOrNull(), pWal);
-                        _walUnlockExclusive(tls, pWal, (int32)3 + i, (int32)1);
-                    } else {
-                        if (rc == (int32)SQLITE_BUSY) {
-                            mxSafeFrame = y;
-                            __ccgo_fp_xBusy = (uintptr)0;
-                        } else {
-                            goto walcheckpoint_out;
-                        }
-                    }
-                }
-                goto _1;
-_1:;
-                i = i + 1;
-            }
-            if ((@unsafe.Pointer.To<TWalCkptInfo>((@unsafe.Pointer)pInfo)).Value.FnBackfill < mxSafeFrame) {
-                rc = _walIteratorInit(tls, pWal, (@unsafe.Pointer.To<TWalCkptInfo>((@unsafe.Pointer)pInfo)).Value.FnBackfill, @unsafe.Pointer.FromBox(ᏑpIter));
-            }
-            v4 = pIter != 0; if (v4) {
-                v3 = _walBusyLock(tls, pWal, __ccgo_fp_xBusy, pBusyArg, libc.Int32FromInt32(3) + libc.Int32FromInt32(0), (int32)1);
-                rc = v3;
-            }
-            if (v4 && v3 == SQLITE_OK) {
-                nBackfill = (@unsafe.Pointer.To<TWalCkptInfo>((@unsafe.Pointer)pInfo)).Value.FnBackfill;
-                pLive = _walIndexHdr(ref (tls).DerefOrNull(), pWal);
-                bChg = libc.Xmemcmp(tls, pLive + 32, pWal + 72 + 32, (uint64)8);
-                if (0 == bChg) {
-                    (@unsafe.Pointer.To<TWalCkptInfo>((@unsafe.Pointer)pInfo)).Value.FnBackfillAttempted = mxSafeFrame;
-                    _modernc_seh_inject(ref (tls).DerefOrNull(), pWal);
-                    rc = _sqlite3OsSync(tls, (@unsafe.Pointer.To<TWal>((@unsafe.Pointer)pWal)).Value.FpWalFd, sync_flags >> (int)((int32)2) & (int32)0x03);
-                    if (rc == SQLITE_OK) {
-                        (@unsafe.Pointer.To<Ti64>(__ccgo_ptr(bp))).Value = libc.Int64FromUint32(mxPage) * (int64)szPage;
-                        _sqlite3OsFileControl(tls, (@unsafe.Pointer.To<TWal>((@unsafe.Pointer)pWal)).Value.FpDbFd, (int32)SQLITE_FCNTL_CKPT_START, (uintptr)0);
-                        rc = _sqlite3OsFileSize(tls, (@unsafe.Pointer.To<TWal>((@unsafe.Pointer)pWal)).Value.FpDbFd, bp + 8);
-                        if (rc == SQLITE_OK && ~@unsafe.Pointer.To<Ti64>(__ccgo_ptr(bp + 8)) < ~@unsafe.Pointer.To<Ti64>(__ccgo_ptr(bp))) {
-                            if (~@unsafe.Pointer.To<Ti64>(__ccgo_ptr(bp + 8)) + (int64)65536 + libc.Int64FromUint32((@unsafe.Pointer.To<TWal>((@unsafe.Pointer)pWal)).Value.Fhdr.FmxFrame) * (int64)szPage < ~@unsafe.Pointer.To<Ti64>(__ccgo_ptr(bp))) {
-                                rc = _sqlite3CorruptError(tls, (int32)69451);
-                            } else {
-                                _sqlite3OsFileControlHint(tls, (@unsafe.Pointer.To<TWal>((@unsafe.Pointer)pWal)).Value.FpDbFd, (int32)SQLITE_FCNTL_SIZE_HINT, bp);
-                            }
-                        }
-                    }
-                    while (rc == SQLITE_OK && 0 == _walIteratorNext(ref (tls).DerefOrNull(), pIter, @unsafe.Pointer.FromPinnedBox(ᏑiDbpage), @unsafe.Pointer.FromPinnedBox(ᏑiFrame))) {
-                        _modernc_seh_inject(ref (tls).DerefOrNull(), pWal);
-                        if (libc.AtomicLoadNInt32(db + 440, libc.Int32FromInt32(__ATOMIC_RELAXED)) != 0) {
-                            if ((@unsafe.Pointer.To<Tsqlite3>((@unsafe.Pointer)db)).Value.FmallocFailed != 0) {
-                                v3 = (int32)SQLITE_NOMEM;
-                            } else {
-                                v3 = (int32)SQLITE_INTERRUPT;
-                            }
-                            rc = v3;
-                            break;
-                        }
-                        if (iFrame <= nBackfill || iFrame > mxSafeFrame || iDbpage > mxPage) {
-                            continue;
-                        }
-                        iOffset = (int64)WAL_HDRSIZE + libc.Int64FromUint32(iFrame - libc.Uint32FromInt32(1)) * (int64)(szPage + libc.Int32FromInt32(WAL_FRAME_HDRSIZE)) + (int64)WAL_FRAME_HDRSIZE;
-                        rc = _sqlite3OsRead(tls, (@unsafe.Pointer.To<TWal>((@unsafe.Pointer)pWal)).Value.FpWalFd, zBuf, szPage, iOffset);
-                        if (rc != SQLITE_OK) {
-                            break;
-                        }
-                        iOffset = libc.Int64FromUint32(iDbpage - libc.Uint32FromInt32(1)) * (int64)szPage;
-                        rc = _sqlite3OsWrite(tls, (@unsafe.Pointer.To<TWal>((@unsafe.Pointer)pWal)).Value.FpDbFd, zBuf, szPage, iOffset);
-                        if (rc != SQLITE_OK) {
-                            break;
-                        }
-                    }
-                    _sqlite3OsFileControl(tls, (@unsafe.Pointer.To<TWal>((@unsafe.Pointer)pWal)).Value.FpDbFd, (int32)SQLITE_FCNTL_CKPT_DONE, (uintptr)0);
-                    if (rc == SQLITE_OK) {
-                        if (mxSafeFrame == (@unsafe.Pointer.To<TWalIndexHdr>((@unsafe.Pointer)_walIndexHdr(ref (tls).DerefOrNull(), pWal))).Value.FmxFrame) {
-                            szDb = libc.Int64FromUint32((@unsafe.Pointer.To<TWal>((@unsafe.Pointer)pWal)).Value.Fhdr.FnPage) * (int64)szPage;
-                            rc = _sqlite3OsTruncate(tls, (@unsafe.Pointer.To<TWal>((@unsafe.Pointer)pWal)).Value.FpDbFd, szDb);
-                            if (rc == SQLITE_OK) {
-                                rc = _sqlite3OsSync(tls, (@unsafe.Pointer.To<TWal>((@unsafe.Pointer)pWal)).Value.FpDbFd, sync_flags >> (int)((int32)2) & (int32)0x03);
-                            }
-                        }
-                        if (rc == SQLITE_OK) {
-                            libc.AtomicStoreNUint32(pInfo, mxSafeFrame, libc.Int32FromInt32(__ATOMIC_RELAXED));
-                            _modernc_seh_inject(ref (tls).DerefOrNull(), pWal);
-                        }
-                    }
-                }
-                _walUnlockExclusive(tls, pWal, libc.Int32FromInt32(3) + libc.Int32FromInt32(0), (int32)1);
-            }
-            if (rc == (int32)SQLITE_BUSY) {
-                rc = SQLITE_OK;
-            }
-        }
-        if (rc == SQLITE_OK && eMode != SQLITE_CHECKPOINT_PASSIVE) {
-            _modernc_seh_inject(ref (tls).DerefOrNull(), pWal);
-            if ((@unsafe.Pointer.To<TWalCkptInfo>((@unsafe.Pointer)pInfo)).Value.FnBackfill < (@unsafe.Pointer.To<TWal>((@unsafe.Pointer)pWal)).Value.Fhdr.FmxFrame) {
-                rc = (int32)SQLITE_BUSY;
-            } else {
-                if (eMode >= (int32)SQLITE_CHECKPOINT_RESTART) {
-                    Xsqlite3_randomness(tls, (int32)4, bp + 16);
-                    rc = _walBusyLock(tls, pWal, __ccgo_fp_xBusy, pBusyArg, libc.Int32FromInt32(3) + libc.Int32FromInt32(1), libc.Int32FromInt32(SQLITE_SHM_NLOCK) - libc.Int32FromInt32(3) - libc.Int32FromInt32(1));
-                    if (rc == SQLITE_OK) {
-                        if (eMode == (int32)SQLITE_CHECKPOINT_TRUNCATE) {
-                            _walRestartHdr(tls, pWal, ~@unsafe.Pointer.To<Tu32>(__ccgo_ptr(bp + 16)));
-                            rc = _sqlite3OsTruncate(tls, (@unsafe.Pointer.To<TWal>((@unsafe.Pointer)pWal)).Value.FpWalFd, 0);
-                        }
-                        _walUnlockExclusive(tls, pWal, libc.Int32FromInt32(3) + libc.Int32FromInt32(1), libc.Int32FromInt32(SQLITE_SHM_NLOCK) - libc.Int32FromInt32(3) - libc.Int32FromInt32(1));
-                    }
-                }
-            }
-        }
-        goto walcheckpoint_out;
-walcheckpoint_out:;
-        (@unsafe.Pointer.To<TWal>((@unsafe.Pointer)pWal)).Value.FpFree = (uintptr)0;
-        _walIteratorFree(tls, pIter);
-        r = rc;
-    }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-    return r;
-}
-
-internal static int32 /*r*/ _walFindFrame(ж<libc.TLS> tls, uintptr pWal, TPgno pgno, @unsafe.Pointer piRead) {
-    int32 r = default;
-    GoFrame ᒐ = default;
-    try {
-        var bp = tls.Alloc(32);
-        defer(tls.Free, (nint)32, ref ᒐ);
-        Tu32 iFrame = default;
-        Tu32 iH = default;
-        Tu32 iLast = default;
-        Tu32 iRead = default;
-        Tu32 v2 = default;
-        int32 iHash = default;
-        int32 iKey = default;
-        int32 iMinHash = default;
-        int32 nCollide = default;
-        int32 rc = default;
-        int32 v3 = default;
-        TWalHashLoc _ᴛ1 = default;
-        _ = iFrame;
-        _ = iH;
-        _ = iHash;
-        _ = iKey;
-        _ = iLast;
-        _ = iMinHash;
-        _ = iRead;
-        _ = nCollide;
-        _ = rc;
-        _ = v2;
-        _ = v3;
-        iRead = (uint32)0;
-        iLast = (@unsafe.Pointer.To<TWal>((@unsafe.Pointer)pWal)).Value.Fhdr.FmxFrame;
-        if (iLast == (uint32)0 || (int32)(@unsafe.Pointer.To<TWal>((@unsafe.Pointer)pWal)).Value.FreadLock == 0 && libc.Int32FromUint8((@unsafe.Pointer.To<TWal>((@unsafe.Pointer)pWal)).Value.FbShmUnreliable) == 0) {
-            (@unsafe.Pointer.To<Tu32>(piRead)).Value = (uint32)0;
-            r = SQLITE_OK; goto ᒐdone;
-        }
-        iMinHash = _walFramePage(ref (tls).DerefOrNull(), (@unsafe.Pointer.To<TWal>((@unsafe.Pointer)pWal)).Value.FminFrame);
-        iHash = _walFramePage(ref (tls).DerefOrNull(), iLast);
+internal static int32 /*r*/ _walCheckpoint(ж<libc.TLS> tls, uintptr pWal, uintptr db, int32 eMode, uintptr __ccgo_fp_xBusy, uintptr pBusyArg, int32 sync_flags, uintptr zBuf) { int32 r = default; GoFrame ᒐ = default; try {
+    var bp = tls.Alloc(32);
+    defer(tls.Free, (nint)32, ref ᒐ);
+    int32 bChg = default, i = default, rc = default, szPage = default, v3 = default;
+    ref var iDbpage = ref heap(new Tu32(), out var ᏑiDbpage);
+    ref var iFrame = ref heap(new Tu32(), out var ᏑiFrame);
+    Tu32 iMark = default, mxPage = default, mxSafeFrame = default, nBackfill = default, y = default;
+    Ti64 iOffset = default, szDb = default;
+    uintptr pInfo = default;
+    ref var pIter = ref heap(new uintptr(), out var ᏑpIter);
+    uintptr pLive = default;
+    uint32 v2 = default;
+    bool v4 = default;
+    Ti64 _ᴛ1 = default;
+    Ti64 _ᴛ2 = default;
+    Tu32 _ᴛ3 = default;
+    _ = bChg;
+    _ = i;
+    _ = iDbpage;
+    _ = iFrame;
+    _ = iMark;
+    _ = iOffset;
+    _ = mxPage;
+    _ = mxSafeFrame;
+    _ = nBackfill;
+    _ = pInfo;
+    _ = pIter;
+    _ = pLive;
+    _ = rc;
+    _ = szDb;
+    _ = szPage;
+    _ = y;
+    _ = v2;
+    _ = v3;
+    _ = v4;
+    rc = SQLITE_OK;
+    pIter = (uintptr)0;
+    iDbpage = (uint32)0;
+    iFrame = (uint32)0;
+    szPage = _walPagesize(ref (tls).DerefOrNull(), pWal);
+    pInfo = _walCkptInfo(ref (tls).DerefOrNull(), pWal);
+    if ((@unsafe.Pointer.To<TWalCkptInfo>((@unsafe.Pointer)pInfo)).Value.FnBackfill < (@unsafe.Pointer.To<TWal>((@unsafe.Pointer)pWal)).Value.Fhdr.FmxFrame) {
+        mxSafeFrame = (@unsafe.Pointer.To<TWal>((@unsafe.Pointer)pWal)).Value.Fhdr.FmxFrame;
+        mxPage = (@unsafe.Pointer.To<TWal>((@unsafe.Pointer)pWal)).Value.Fhdr.FnPage;
+        i = (int32)1;
         for (;;) {
-            if (!(iHash >= iMinHash)) {
+            if (!(i < libc.Int32FromInt32(SQLITE_SHM_NLOCK) - libc.Int32FromInt32(3))) {
                 break;
             }
-            rc = _walHashGet(tls, pWal, iHash, bp);
-            if (rc != SQLITE_OK) {
-                r = rc; goto ᒐdone;
-            }
-            nCollide = libc.Int32FromInt32(HASHTABLE_NPAGE) * libc.Int32FromInt32(2);
-            iKey = _walHash(ref (tls).DerefOrNull(), pgno);
+            y = libc.AtomicLoadNUint32(pInfo + 4 + (uintptr)i * 4, libc.Int32FromInt32(__ATOMIC_RELAXED));
             _modernc_seh_inject(ref (tls).DerefOrNull(), pWal);
-            for (;;) {
-                v2 = (uint32)libc.AtomicLoadNUint16((@unsafe.Pointer.To<TWalHashLoc>(__ccgo_ptr(bp))).Value.FaHash + (uintptr)iKey * 2, libc.Int32FromInt32(__ATOMIC_RELAXED));
-                iH = v2;
-                if (!(v2 != (uint32)0)) {
-                    break;
+            if (mxSafeFrame > y) {
+                rc = _walBusyLock(tls, pWal, __ccgo_fp_xBusy, pBusyArg, (int32)3 + i, (int32)1);
+                if (rc == SQLITE_OK) {
+                    if (i == (int32)1) {
+                        v2 = mxSafeFrame;
+                    } else {
+                        v2 = (uint32)READMARK_NOT_USED;
+                    }
+                    iMark = v2;
+                    libc.AtomicStoreNUint32(pInfo + 4 + (uintptr)i * 4, iMark, libc.Int32FromInt32(__ATOMIC_RELAXED));
+                    _modernc_seh_inject(ref (tls).DerefOrNull(), pWal);
+                    _walUnlockExclusive(tls, pWal, (int32)3 + i, (int32)1);
+                } else {
+                    if (rc == (int32)SQLITE_BUSY) {
+                        mxSafeFrame = y;
+                        __ccgo_fp_xBusy = (uintptr)0;
+                    } else {
+                        goto walcheckpoint_out;
+                    }
                 }
-                iFrame = iH + (@unsafe.Pointer.To<TWalHashLoc>(__ccgo_ptr(bp))).Value.FiZero;
-                if (iFrame <= iLast && iFrame >= (@unsafe.Pointer.To<TWal>((@unsafe.Pointer)pWal)).Value.FminFrame && ~@unsafe.Pointer.To<Tu32>(__ccgo_ptr((@unsafe.Pointer.To<TWalHashLoc>(__ccgo_ptr(bp))).Value.FaPgno + (uintptr)((Tu32)((iH - (uint32)1) & libc.Uint32FromInt32(libc.Int32FromInt32(HASHTABLE_NPAGE) - libc.Int32FromInt32(1)))) * 4)) == pgno) {
-                    iRead = iFrame;
-                }
-                v3 = nCollide;
-                nCollide = nCollide - 1;
-                if (v3 == 0) {
-                    (@unsafe.Pointer.To<Tu32>(piRead)).Value = (uint32)0;
-                    r = _sqlite3CorruptError(tls, (int32)70782); goto ᒐdone;
-                }
-                iKey = _walNextHash(ref (tls).DerefOrNull(), iKey);
-            }
-            if (iRead != 0) {
-                break;
             }
             goto _1;
 _1:;
-            iHash = iHash - 1;
+            i = i + 1;
         }
-        (@unsafe.Pointer.To<Tu32>(piRead)).Value = iRead;
-        r = SQLITE_OK;
+        if ((@unsafe.Pointer.To<TWalCkptInfo>((@unsafe.Pointer)pInfo)).Value.FnBackfill < mxSafeFrame) {
+            rc = _walIteratorInit(tls, pWal, (@unsafe.Pointer.To<TWalCkptInfo>((@unsafe.Pointer)pInfo)).Value.FnBackfill, @unsafe.Pointer.FromBox(ᏑpIter));
+        }
+        v4 = pIter != 0; if (v4) {
+            v3 = _walBusyLock(tls, pWal, __ccgo_fp_xBusy, pBusyArg, libc.Int32FromInt32(3) + libc.Int32FromInt32(0), (int32)1);
+            rc = v3;
+        }
+        if (v4 && v3 == SQLITE_OK) {
+            nBackfill = (@unsafe.Pointer.To<TWalCkptInfo>((@unsafe.Pointer)pInfo)).Value.FnBackfill;
+            pLive = _walIndexHdr(ref (tls).DerefOrNull(), pWal);
+            bChg = libc.Xmemcmp(tls, pLive + 32, pWal + 72 + 32, (uint64)8);
+            if (0 == bChg) {
+                (@unsafe.Pointer.To<TWalCkptInfo>((@unsafe.Pointer)pInfo)).Value.FnBackfillAttempted = mxSafeFrame;
+                _modernc_seh_inject(ref (tls).DerefOrNull(), pWal);
+                rc = _sqlite3OsSync(tls, (@unsafe.Pointer.To<TWal>((@unsafe.Pointer)pWal)).Value.FpWalFd, sync_flags >> (int)((int32)2) & (int32)0x03);
+                if (rc == SQLITE_OK) {
+                    (@unsafe.Pointer.To<Ti64>(__ccgo_ptr(bp))).Value = libc.Int64FromUint32(mxPage) * (int64)szPage;
+                    _sqlite3OsFileControl(tls, (@unsafe.Pointer.To<TWal>((@unsafe.Pointer)pWal)).Value.FpDbFd, (int32)SQLITE_FCNTL_CKPT_START, (uintptr)0);
+                    rc = _sqlite3OsFileSize(tls, (@unsafe.Pointer.To<TWal>((@unsafe.Pointer)pWal)).Value.FpDbFd, bp + 8);
+                    if (rc == SQLITE_OK && ~@unsafe.Pointer.To<Ti64>(__ccgo_ptr(bp + 8)) < ~@unsafe.Pointer.To<Ti64>(__ccgo_ptr(bp))) {
+                        var evalᴛ1 = __ccgo_ptr(bp + 8);
+                        var evalᴛ2 = libc.Int64FromUint32((@unsafe.Pointer.To<TWal>((@unsafe.Pointer)pWal)).Value.Fhdr.FmxFrame);
+                        var evalᴛ3 = __ccgo_ptr(bp);
+                        if (~@unsafe.Pointer.To<Ti64>(evalᴛ1) + (int64)65536 + evalᴛ2 * (int64)szPage < ~@unsafe.Pointer.To<Ti64>(evalᴛ3)) {
+                            rc = _sqlite3CorruptError(tls, (int32)69451);
+                        } else {
+                            _sqlite3OsFileControlHint(tls, (@unsafe.Pointer.To<TWal>((@unsafe.Pointer)pWal)).Value.FpDbFd, (int32)SQLITE_FCNTL_SIZE_HINT, bp);
+                        }
+                    }
+                }
+                while (rc == SQLITE_OK && 0 == _walIteratorNext(ref (tls).DerefOrNull(), pIter, @unsafe.Pointer.FromPinnedBox(ᏑiDbpage), @unsafe.Pointer.FromPinnedBox(ᏑiFrame))) {
+                    _modernc_seh_inject(ref (tls).DerefOrNull(), pWal);
+                    if (libc.AtomicLoadNInt32(db + 440, libc.Int32FromInt32(__ATOMIC_RELAXED)) != 0) {
+                        if ((@unsafe.Pointer.To<Tsqlite3>((@unsafe.Pointer)db)).Value.FmallocFailed != 0) {
+                            v3 = (int32)SQLITE_NOMEM;
+                        } else {
+                            v3 = (int32)SQLITE_INTERRUPT;
+                        }
+                        rc = v3;
+                        break;
+                    }
+                    if (iFrame <= nBackfill || iFrame > mxSafeFrame || iDbpage > mxPage) {
+                        continue;
+                    }
+                    var evalᴛ4 = libc.Uint32FromInt32(1);
+                    iOffset = (int64)WAL_HDRSIZE + libc.Int64FromUint32(iFrame - evalᴛ4) * (int64)(szPage + libc.Int32FromInt32(WAL_FRAME_HDRSIZE)) + (int64)WAL_FRAME_HDRSIZE;
+                    rc = _sqlite3OsRead(tls, (@unsafe.Pointer.To<TWal>((@unsafe.Pointer)pWal)).Value.FpWalFd, zBuf, szPage, iOffset);
+                    if (rc != SQLITE_OK) {
+                        break;
+                    }
+                    var evalᴛ5 = libc.Uint32FromInt32(1);
+                    iOffset = libc.Int64FromUint32(iDbpage - evalᴛ5) * (int64)szPage;
+                    rc = _sqlite3OsWrite(tls, (@unsafe.Pointer.To<TWal>((@unsafe.Pointer)pWal)).Value.FpDbFd, zBuf, szPage, iOffset);
+                    if (rc != SQLITE_OK) {
+                        break;
+                    }
+                }
+                _sqlite3OsFileControl(tls, (@unsafe.Pointer.To<TWal>((@unsafe.Pointer)pWal)).Value.FpDbFd, (int32)SQLITE_FCNTL_CKPT_DONE, (uintptr)0);
+                if (rc == SQLITE_OK) {
+                    if (mxSafeFrame == (@unsafe.Pointer.To<TWalIndexHdr>((@unsafe.Pointer)_walIndexHdr(ref (tls).DerefOrNull(), pWal))).Value.FmxFrame) {
+                        szDb = libc.Int64FromUint32((@unsafe.Pointer.To<TWal>((@unsafe.Pointer)pWal)).Value.Fhdr.FnPage) * (int64)szPage;
+                        rc = _sqlite3OsTruncate(tls, (@unsafe.Pointer.To<TWal>((@unsafe.Pointer)pWal)).Value.FpDbFd, szDb);
+                        if (rc == SQLITE_OK) {
+                            rc = _sqlite3OsSync(tls, (@unsafe.Pointer.To<TWal>((@unsafe.Pointer)pWal)).Value.FpDbFd, sync_flags >> (int)((int32)2) & (int32)0x03);
+                        }
+                    }
+                    if (rc == SQLITE_OK) {
+                        libc.AtomicStoreNUint32(pInfo, mxSafeFrame, libc.Int32FromInt32(__ATOMIC_RELAXED));
+                        _modernc_seh_inject(ref (tls).DerefOrNull(), pWal);
+                    }
+                }
+            }
+            _walUnlockExclusive(tls, pWal, libc.Int32FromInt32(3) + libc.Int32FromInt32(0), (int32)1);
+        }
+        if (rc == (int32)SQLITE_BUSY) {
+            rc = SQLITE_OK;
+        }
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-    ᒐdone: return r;
-}
+    if (rc == SQLITE_OK && eMode != SQLITE_CHECKPOINT_PASSIVE) {
+        _modernc_seh_inject(ref (tls).DerefOrNull(), pWal);
+        if ((@unsafe.Pointer.To<TWalCkptInfo>((@unsafe.Pointer)pInfo)).Value.FnBackfill < (@unsafe.Pointer.To<TWal>((@unsafe.Pointer)pWal)).Value.Fhdr.FmxFrame) {
+            rc = (int32)SQLITE_BUSY;
+        } else {
+            if (eMode >= (int32)SQLITE_CHECKPOINT_RESTART) {
+                Xsqlite3_randomness(tls, (int32)4, bp + 16);
+                rc = _walBusyLock(tls, pWal, __ccgo_fp_xBusy, pBusyArg, libc.Int32FromInt32(3) + libc.Int32FromInt32(1), libc.Int32FromInt32(SQLITE_SHM_NLOCK) - libc.Int32FromInt32(3) - libc.Int32FromInt32(1));
+                if (rc == SQLITE_OK) {
+                    if (eMode == (int32)SQLITE_CHECKPOINT_TRUNCATE) {
+                        _walRestartHdr(tls, pWal, ~@unsafe.Pointer.To<Tu32>(__ccgo_ptr(bp + 16)));
+                        rc = _sqlite3OsTruncate(tls, (@unsafe.Pointer.To<TWal>((@unsafe.Pointer)pWal)).Value.FpWalFd, 0);
+                    }
+                    _walUnlockExclusive(tls, pWal, libc.Int32FromInt32(3) + libc.Int32FromInt32(1), libc.Int32FromInt32(SQLITE_SHM_NLOCK) - libc.Int32FromInt32(3) - libc.Int32FromInt32(1));
+                }
+            }
+        }
+    }
+    goto walcheckpoint_out;
+walcheckpoint_out:;
+    (@unsafe.Pointer.To<TWal>((@unsafe.Pointer)pWal)).Value.FpFree = (uintptr)0;
+    _walIteratorFree(tls, pIter);
+    r = rc;
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } return r; }
+
+internal static int32 /*r*/ _walFindFrame(ж<libc.TLS> tls, uintptr pWal, TPgno pgno, @unsafe.Pointer piRead) { int32 r = default; GoFrame ᒐ = default; try {
+    var bp = tls.Alloc(32);
+    defer(tls.Free, (nint)32, ref ᒐ);
+    Tu32 iFrame = default, iH = default, iLast = default, iRead = default, v2 = default;
+    int32 iHash = default, iKey = default, iMinHash = default, nCollide = default, rc = default, v3 = default;
+    TWalHashLoc _ᴛ1 = default;
+    _ = iFrame;
+    _ = iH;
+    _ = iHash;
+    _ = iKey;
+    _ = iLast;
+    _ = iMinHash;
+    _ = iRead;
+    _ = nCollide;
+    _ = rc;
+    _ = v2;
+    _ = v3;
+    iRead = (uint32)0;
+    iLast = (@unsafe.Pointer.To<TWal>((@unsafe.Pointer)pWal)).Value.Fhdr.FmxFrame;
+    if (iLast == (uint32)0 || (int32)(@unsafe.Pointer.To<TWal>((@unsafe.Pointer)pWal)).Value.FreadLock == 0 && libc.Int32FromUint8((@unsafe.Pointer.To<TWal>((@unsafe.Pointer)pWal)).Value.FbShmUnreliable) == 0) {
+        (@unsafe.Pointer.To<Tu32>(piRead)).Value = (uint32)0;
+        r = SQLITE_OK; goto ᒐdone;
+    }
+    iMinHash = _walFramePage(ref (tls).DerefOrNull(), (@unsafe.Pointer.To<TWal>((@unsafe.Pointer)pWal)).Value.FminFrame);
+    iHash = _walFramePage(ref (tls).DerefOrNull(), iLast);
+    for (;;) {
+        if (!(iHash >= iMinHash)) {
+            break;
+        }
+        rc = _walHashGet(tls, pWal, iHash, bp);
+        if (rc != SQLITE_OK) {
+            r = rc; goto ᒐdone;
+        }
+        nCollide = libc.Int32FromInt32(HASHTABLE_NPAGE) * libc.Int32FromInt32(2);
+        iKey = _walHash(ref (tls).DerefOrNull(), pgno);
+        _modernc_seh_inject(ref (tls).DerefOrNull(), pWal);
+        for (;;) {
+            var evalᴛ1 = __ccgo_ptr(bp);
+            var evalᴛ2 = libc.Int32FromInt32(__ATOMIC_RELAXED);
+            v2 = (uint32)libc.AtomicLoadNUint16((@unsafe.Pointer.To<TWalHashLoc>(evalᴛ1)).Value.FaHash + (uintptr)iKey * 2, evalᴛ2);
+            iH = v2;
+            if (!(v2 != (uint32)0)) {
+                break;
+            }
+            iFrame = iH + (@unsafe.Pointer.To<TWalHashLoc>(__ccgo_ptr(bp))).Value.FiZero;
+            if (iFrame <= iLast && iFrame >= (@unsafe.Pointer.To<TWal>((@unsafe.Pointer)pWal)).Value.FminFrame && ~@unsafe.Pointer.To<Tu32>(__ccgo_ptr((@unsafe.Pointer.To<TWalHashLoc>(__ccgo_ptr(bp))).Value.FaPgno + (uintptr)((Tu32)((iH - (uint32)1) & libc.Uint32FromInt32(libc.Int32FromInt32(HASHTABLE_NPAGE) - libc.Int32FromInt32(1)))) * 4)) == pgno) {
+                iRead = iFrame;
+            }
+            v3 = nCollide;
+            nCollide = nCollide - 1;
+            if (v3 == 0) {
+                (@unsafe.Pointer.To<Tu32>(piRead)).Value = (uint32)0;
+                r = _sqlite3CorruptError(tls, (int32)70782); goto ᒐdone;
+            }
+            iKey = _walNextHash(ref (tls).DerefOrNull(), iKey);
+        }
+        if (iRead != 0) {
+            break;
+        }
+        goto _1;
+_1:;
+        iHash = iHash - 1;
+    }
+    (@unsafe.Pointer.To<Tu32>(piRead)).Value = iRead;
+    r = SQLITE_OK;
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } ᒐdone: return r; }
 
 internal static int32 /*r*/ _walFramePage(ref libc.TLS tls, Tu32 iFrame) {
     int32 iHash = default;
@@ -19590,7 +19187,11 @@ internal static int32 /*r*/ _walHashGet(ж<libc.TLS> tls, uintptr pWal, int32 iH
     if ((@unsafe.Pointer.To<TWalHashLoc>((@unsafe.Pointer)pLoc)).Value.FaPgno != 0) {
         (@unsafe.Pointer.To<TWalHashLoc>((@unsafe.Pointer)pLoc)).Value.FaHash = (@unsafe.Pointer.To<TWalHashLoc>((@unsafe.Pointer)pLoc)).Value.FaPgno + 4096 * 4;
         if (iHash == 0) {
-            (@unsafe.Pointer.To<TWalHashLoc>((@unsafe.Pointer)pLoc)).Value.FaPgno = (@unsafe.Pointer.To<TWalHashLoc>((@unsafe.Pointer)pLoc)).Value.FaPgno + (uintptr)((libc.Uint64FromInt64(48) * libc.Uint64FromInt32(2) + libc.Uint64FromInt64(40)) / libc.Uint64FromInt64(4)) * 4;
+            var evalᴛ1 = libc.Uint64FromInt64(48);
+            var evalᴛ2 = libc.Uint64FromInt32(2);
+            var evalᴛ3 = libc.Uint64FromInt64(40);
+            var evalᴛ4 = libc.Uint64FromInt64(4);
+            (@unsafe.Pointer.To<TWalHashLoc>((@unsafe.Pointer)pLoc)).Value.FaPgno = (@unsafe.Pointer.To<TWalHashLoc>((@unsafe.Pointer)pLoc)).Value.FaPgno + (uintptr)((evalᴛ1 * evalᴛ2 + evalᴛ3) / evalᴛ4) * 4;
             (@unsafe.Pointer.To<TWalHashLoc>((@unsafe.Pointer)pLoc)).Value.FiZero = (uint32)0;
         } else {
             (@unsafe.Pointer.To<TWalHashLoc>((@unsafe.Pointer)pLoc)).Value.FiZero = (uint32)(libc.Uint64FromInt32(HASHTABLE_NPAGE) - (libc.Uint64FromInt64(48) * libc.Uint64FromInt32(2) + libc.Uint64FromInt64(40)) / libc.Uint64FromInt64(4) + libc.Uint64FromInt32((iHash - (int32)1) * (int32)HASHTABLE_NPAGE));
@@ -19626,10 +19227,7 @@ _1:;
 
 internal static int32 /*r*/ _walIteratorNext(ref libc.TLS tls, uintptr p, @unsafe.Pointer piPage, @unsafe.Pointer piFrame) {
     int32 i = default;
-    Tu32 iMin = default;
-    Tu32 iPg = default;
-    Tu32 iRet = default;
-    Tu32 v2 = default;
+    Tu32 iMin = default, iPg = default, iRet = default, v2 = default;
     uintptr pSegment = default;
     _ = i;
     _ = iMin;
@@ -19656,11 +19254,14 @@ internal static int32 /*r*/ _walIteratorNext(ref libc.TLS tls, uintptr p, @unsaf
             }
             pSegment = p + 16 + (uintptr)i * 32;
             while ((@unsafe.Pointer.To<TWalSegment>((@unsafe.Pointer)pSegment)).Value.FiNext < (@unsafe.Pointer.To<TWalSegment>((@unsafe.Pointer)pSegment)).Value.FnEntry) {
-                iPg = ~@unsafe.Pointer.To<Tu32>(__ccgo_ptr((@unsafe.Pointer.To<TWalSegment>((@unsafe.Pointer)pSegment)).Value.FaPgno + (uintptr)(~@unsafe.Pointer.To<Tht_slot>(__ccgo_ptr((@unsafe.Pointer.To<TWalSegment>((@unsafe.Pointer)pSegment)).Value.FaIndex + (uintptr)(@unsafe.Pointer.To<TWalSegment>((@unsafe.Pointer)pSegment)).Value.FiNext * 2))) * 4));
+                var evalᴛ1 = __ccgo_ptr((@unsafe.Pointer.To<TWalSegment>((@unsafe.Pointer)pSegment)).Value.FaIndex + (uintptr)(@unsafe.Pointer.To<TWalSegment>((@unsafe.Pointer)pSegment)).Value.FiNext * 2);
+                iPg = ~@unsafe.Pointer.To<Tu32>(__ccgo_ptr((@unsafe.Pointer.To<TWalSegment>((@unsafe.Pointer)pSegment)).Value.FaPgno + (uintptr)(~@unsafe.Pointer.To<Tht_slot>(evalᴛ1)) * 4));
                 if (iPg > iMin) {
                     if (iPg < iRet) {
                         iRet = iPg;
-                        (@unsafe.Pointer.To<Tu32>(piFrame)).Value = libc.Uint32FromInt32((@unsafe.Pointer.To<TWalSegment>((@unsafe.Pointer)pSegment)).Value.FiZero + libc.Int32FromUint16(~@unsafe.Pointer.To<Tht_slot>(__ccgo_ptr((@unsafe.Pointer.To<TWalSegment>((@unsafe.Pointer)pSegment)).Value.FaIndex + (uintptr)(@unsafe.Pointer.To<TWalSegment>((@unsafe.Pointer)pSegment)).Value.FiNext * 2))));
+                        var evalᴛ2 = __ccgo_ptr((@unsafe.Pointer.To<TWalSegment>((@unsafe.Pointer)pSegment)).Value.FaIndex + (uintptr)(@unsafe.Pointer.To<TWalSegment>((@unsafe.Pointer)pSegment)).Value.FiNext * 2);
+                        var evalᴛ3 = libc.Int32FromUint16(~@unsafe.Pointer.To<Tht_slot>(evalᴛ2));
+                        (@unsafe.Pointer.To<Tu32>(piFrame)).Value = libc.Uint32FromInt32((@unsafe.Pointer.To<TWalSegment>((@unsafe.Pointer)pSegment)).Value.FiZero + evalᴛ3);
                     }
                     break;
                 }
@@ -19683,9 +19284,16 @@ internal static int32 /*r*/ _walLockExclusive(ж<libc.TLS> tls, uintptr pWal, in
     if ((@unsafe.Pointer.To<TWal>((@unsafe.Pointer)pWal)).Value.FexclusiveMode != 0) {
         return SQLITE_OK;
     }
-    rc = _sqlite3OsShmLock(tls, (@unsafe.Pointer.To<TWal>((@unsafe.Pointer)pWal)).Value.FpDbFd, lockIdx, n, libc.Int32FromInt32(SQLITE_SHM_LOCK) | libc.Int32FromInt32(SQLITE_SHM_EXCLUSIVE));
+    var evalᴛ1 = libc.Int32FromInt32(SQLITE_SHM_LOCK);
+    var evalᴛ2 = libc.Int32FromInt32(SQLITE_SHM_EXCLUSIVE);
+    rc = _sqlite3OsShmLock(tls, (@unsafe.Pointer.To<TWal>((@unsafe.Pointer)pWal)).Value.FpDbFd, lockIdx, n, evalᴛ1 | evalᴛ2);
     if (rc == SQLITE_OK) {
-        (@unsafe.Pointer.To<Tu32>(__ccgo_ptr(pWal + 140))).Value |= libc.Uint32FromInt32((libc.Int32FromInt32(1).Lsh((int64)(n)) - libc.Int32FromInt32(1)).Lsh((int64)(libc.Int32FromInt32(SQLITE_SHM_NLOCK) + lockIdx)));
+        var evalᴛ3 = __ccgo_ptr(pWal + 140);
+        var evalᴛ4 = libc.Int32FromInt32(1);
+        var evalᴛ5 = libc.Int32FromInt32(1);
+        var evalᴛ6 = libc.Int32FromInt32(SQLITE_SHM_NLOCK);
+        var evalᴛ7 = libc.Uint32FromInt32((evalᴛ4.Lsh((int64)(n)) - evalᴛ5).Lsh((int64)(evalᴛ6 + lockIdx)));
+        (@unsafe.Pointer.To<Tu32>(evalᴛ3)).Value |= evalᴛ7;
     }
     return rc;
 }
@@ -19696,84 +19304,74 @@ internal static int32 /*r*/ _walLockShared(ж<libc.TLS> tls, uintptr pWal, int32
     if ((@unsafe.Pointer.To<TWal>((@unsafe.Pointer)pWal)).Value.FexclusiveMode != 0) {
         return SQLITE_OK;
     }
-    rc = _sqlite3OsShmLock(tls, (@unsafe.Pointer.To<TWal>((@unsafe.Pointer)pWal)).Value.FpDbFd, lockIdx, (int32)1, libc.Int32FromInt32(SQLITE_SHM_LOCK) | libc.Int32FromInt32(SQLITE_SHM_SHARED));
+    var evalᴛ1 = libc.Int32FromInt32(SQLITE_SHM_LOCK);
+    var evalᴛ2 = libc.Int32FromInt32(SQLITE_SHM_SHARED);
+    rc = _sqlite3OsShmLock(tls, (@unsafe.Pointer.To<TWal>((@unsafe.Pointer)pWal)).Value.FpDbFd, lockIdx, (int32)1, evalᴛ1 | evalᴛ2);
     if (rc == SQLITE_OK) {
-        (@unsafe.Pointer.To<Tu32>(__ccgo_ptr(pWal + 140))).Value |= libc.Uint32FromInt32(libc.Int32FromInt32(1).Lsh((int64)(lockIdx)));
+        var evalᴛ3 = __ccgo_ptr(pWal + 140);
+        var evalᴛ4 = libc.Int32FromInt32(1);
+        var evalᴛ5 = libc.Uint32FromInt32(evalᴛ4.Lsh((int64)(lockIdx)));
+        (@unsafe.Pointer.To<Tu32>(evalᴛ3)).Value |= evalᴛ5;
     }
     return rc;
 }
 
-internal static int32 /*r*/ _walSnapshotRecover(ж<libc.TLS> tls, uintptr pWal, uintptr pBuf1, uintptr pBuf2) {
-    int32 r = default;
-    GoFrame ᒐ = default;
-    try {
-        var bp = tls.Alloc(32);
-        defer(tls.Free, (nint)32, ref ᒐ);
-        Tu32 i = default;
-        Tu32 pgno = default;
-        Ti64 iDbOff = default;
-        Ti64 iWalOff = default;
-        uintptr pInfo = default;
-        int32 rc = default;
-        int32 szPage = default;
-        TWalHashLoc _ᴛ1 = default;
-        Ti64 _ᴛ2 = default;
-        _ = i;
-        _ = iDbOff;
-        _ = iWalOff;
-        _ = pInfo;
-        _ = pgno;
-        _ = rc;
-        _ = szPage;
-        szPage = libc.Int32FromUint32((@unsafe.Pointer.To<TWal>((@unsafe.Pointer)pWal)).Value.FszPage);
-        rc = _sqlite3OsFileSize(tls, (@unsafe.Pointer.To<TWal>((@unsafe.Pointer)pWal)).Value.FpDbFd, bp);
-        if (rc == SQLITE_OK) {
-            pInfo = _walCkptInfo(ref (tls).DerefOrNull(), pWal);
-            i = (@unsafe.Pointer.To<TWalCkptInfo>((@unsafe.Pointer)pInfo)).Value.FnBackfillAttempted;
-            i = (@unsafe.Pointer.To<TWalCkptInfo>((@unsafe.Pointer)pInfo)).Value.FnBackfillAttempted;
-            for (;;) {
-                if (!(i > libc.AtomicLoadNUint32(pInfo, libc.Int32FromInt32(__ATOMIC_RELAXED)))) {
-                    break;
-                }
-                rc = _walHashGet(tls, pWal, _walFramePage(ref (tls).DerefOrNull(), i), bp + 8);
-                if (rc != SQLITE_OK) {
-                    break;
-                }
-                pgno = ~@unsafe.Pointer.To<Tu32>(__ccgo_ptr((@unsafe.Pointer.To<TWalHashLoc>(__ccgo_ptr(bp + 8))).Value.FaPgno + (uintptr)(i - (@unsafe.Pointer.To<TWalHashLoc>(__ccgo_ptr(bp + 8))).Value.FiZero - (uint32)1) * 4));
-                iDbOff = libc.Int64FromUint32(pgno - libc.Uint32FromInt32(1)) * (int64)szPage;
-                if (iDbOff + (int64)szPage <= ~@unsafe.Pointer.To<Ti64>(__ccgo_ptr(bp))) {
-                    iWalOff = (int64)WAL_HDRSIZE + libc.Int64FromUint32(i - libc.Uint32FromInt32(1)) * (int64)(szPage + libc.Int32FromInt32(WAL_FRAME_HDRSIZE)) + (int64)WAL_FRAME_HDRSIZE;
-                    rc = _sqlite3OsRead(tls, (@unsafe.Pointer.To<TWal>((@unsafe.Pointer)pWal)).Value.FpWalFd, pBuf1, szPage, iWalOff);
-                    if (rc == SQLITE_OK) {
-                        rc = _sqlite3OsRead(tls, (@unsafe.Pointer.To<TWal>((@unsafe.Pointer)pWal)).Value.FpDbFd, pBuf2, szPage, iDbOff);
-                    }
-                    if (rc != SQLITE_OK || 0 == libc.Xmemcmp(tls, pBuf1, pBuf2, libc.Uint64FromInt32(szPage))) {
-                        break;
-                    }
-                }
-                (@unsafe.Pointer.To<TWalCkptInfo>((@unsafe.Pointer)pInfo)).Value.FnBackfillAttempted = i - (uint32)1;
-                goto _1;
-_1:;
-                i = i - 1;
+internal static int32 /*r*/ _walSnapshotRecover(ж<libc.TLS> tls, uintptr pWal, uintptr pBuf1, uintptr pBuf2) { int32 r = default; GoFrame ᒐ = default; try {
+    var bp = tls.Alloc(32);
+    defer(tls.Free, (nint)32, ref ᒐ);
+    Tu32 i = default, pgno = default;
+    Ti64 iDbOff = default, iWalOff = default;
+    uintptr pInfo = default;
+    int32 rc = default, szPage = default;
+    TWalHashLoc _ᴛ1 = default;
+    Ti64 _ᴛ2 = default;
+    _ = i;
+    _ = iDbOff;
+    _ = iWalOff;
+    _ = pInfo;
+    _ = pgno;
+    _ = rc;
+    _ = szPage;
+    szPage = libc.Int32FromUint32((@unsafe.Pointer.To<TWal>((@unsafe.Pointer)pWal)).Value.FszPage);
+    rc = _sqlite3OsFileSize(tls, (@unsafe.Pointer.To<TWal>((@unsafe.Pointer)pWal)).Value.FpDbFd, bp);
+    if (rc == SQLITE_OK) {
+        pInfo = _walCkptInfo(ref (tls).DerefOrNull(), pWal);
+        i = (@unsafe.Pointer.To<TWalCkptInfo>((@unsafe.Pointer)pInfo)).Value.FnBackfillAttempted;
+        i = (@unsafe.Pointer.To<TWalCkptInfo>((@unsafe.Pointer)pInfo)).Value.FnBackfillAttempted;
+        for (;;) {
+            if (!(i > libc.AtomicLoadNUint32(pInfo, libc.Int32FromInt32(__ATOMIC_RELAXED)))) {
+                break;
             }
+            rc = _walHashGet(tls, pWal, _walFramePage(ref (tls).DerefOrNull(), i), bp + 8);
+            if (rc != SQLITE_OK) {
+                break;
+            }
+            var evalᴛ1 = __ccgo_ptr(bp + 8);
+            var evalᴛ2 = __ccgo_ptr(bp + 8);
+            pgno = ~@unsafe.Pointer.To<Tu32>(__ccgo_ptr((@unsafe.Pointer.To<TWalHashLoc>(evalᴛ1)).Value.FaPgno + (uintptr)(i - (@unsafe.Pointer.To<TWalHashLoc>(evalᴛ2)).Value.FiZero - (uint32)1) * 4));
+            iDbOff = libc.Int64FromUint32(pgno - libc.Uint32FromInt32(1)) * (int64)szPage;
+            if (iDbOff + (int64)szPage <= ~@unsafe.Pointer.To<Ti64>(__ccgo_ptr(bp))) {
+                iWalOff = (int64)WAL_HDRSIZE + libc.Int64FromUint32(i - libc.Uint32FromInt32(1)) * (int64)(szPage + libc.Int32FromInt32(WAL_FRAME_HDRSIZE)) + (int64)WAL_FRAME_HDRSIZE;
+                rc = _sqlite3OsRead(tls, (@unsafe.Pointer.To<TWal>((@unsafe.Pointer)pWal)).Value.FpWalFd, pBuf1, szPage, iWalOff);
+                if (rc == SQLITE_OK) {
+                    rc = _sqlite3OsRead(tls, (@unsafe.Pointer.To<TWal>((@unsafe.Pointer)pWal)).Value.FpDbFd, pBuf2, szPage, iDbOff);
+                }
+                if (rc != SQLITE_OK || 0 == libc.Xmemcmp(tls, pBuf1, pBuf2, libc.Uint64FromInt32(szPage))) {
+                    break;
+                }
+            }
+            (@unsafe.Pointer.To<TWalCkptInfo>((@unsafe.Pointer)pInfo)).Value.FnBackfillAttempted = i - (uint32)1;
+            goto _1;
+_1:;
+            i = i - 1;
         }
-        r = rc;
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-    return r;
-}
+    r = rc;
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } return r; }
 
 internal static int32 /*r*/ _walTryBeginRead(ж<libc.TLS> tls, uintptr pWal, @unsafe.Pointer pChanged, int32 useWal, @unsafe.Pointer pCnt) {
-    int32 cnt = default;
-    int32 i = default;
-    int32 mxI = default;
-    int32 nDelay = default;
-    int32 rc = default;
-    int32 v1 = default;
-    Tu32 mxFrame = default;
-    Tu32 mxReadMark = default;
-    Tu32 thisMark = default;
+    int32 cnt = default, i = default, mxI = default, nDelay = default, rc = default, v1 = default;
+    Tu32 mxFrame = default, mxReadMark = default, thisMark = default;
     uintptr pInfo = default;
     _ = cnt;
     _ = i;
@@ -19789,7 +19387,8 @@ internal static int32 /*r*/ _walTryBeginRead(ж<libc.TLS> tls, uintptr pWal, @un
     (@unsafe.Pointer.To<int32>(pCnt)).Value = ~@unsafe.Pointer.To<int32>(pCnt) + 1;
     if (~@unsafe.Pointer.To<int32>(pCnt) > (int32)5) {
         nDelay = (int32)1;
-        cnt = ~@unsafe.Pointer.To<int32>(pCnt) & ~libc.Int32FromInt32(WAL_RETRY_BLOCKED_MASK);
+        var evalᴛ1 = libc.Int32FromInt32(WAL_RETRY_BLOCKED_MASK);
+        cnt = ~@unsafe.Pointer.To<int32>(pCnt) & ~evalᴛ1;
         if (cnt > (int32)WAL_RETRY_PROTOCOL_LIMIT) {
             return (int32)SQLITE_PROTOCOL;
         }
@@ -19797,7 +19396,8 @@ internal static int32 /*r*/ _walTryBeginRead(ж<libc.TLS> tls, uintptr pWal, @un
             nDelay = (cnt - (int32)9) * (cnt - (int32)9) * (int32)39;
         }
         _sqlite3OsSleep(tls, (@unsafe.Pointer.To<TWal>((@unsafe.Pointer)pWal)).Value.FpVfs, nDelay);
-        (@unsafe.Pointer.To<int32>(pCnt)).Value &= ~libc.Int32FromInt32(WAL_RETRY_BLOCKED_MASK);
+        var evalᴛ2 = libc.Int32FromInt32(WAL_RETRY_BLOCKED_MASK);
+        (@unsafe.Pointer.To<int32>(pCnt)).Value &= ~evalᴛ2;
     }
     if (!(useWal != 0)) {
         if (libc.Int32FromUint8((@unsafe.Pointer.To<TWal>((@unsafe.Pointer)pWal)).Value.FbShmUnreliable) == 0) {
@@ -19922,50 +19522,53 @@ internal static void _walUnlockExclusive(ж<libc.TLS> tls, uintptr pWal, int32 l
     if ((@unsafe.Pointer.To<TWal>((@unsafe.Pointer)pWal)).Value.FexclusiveMode != 0) {
         return;
     }
-    _sqlite3OsShmLock(tls, (@unsafe.Pointer.To<TWal>((@unsafe.Pointer)pWal)).Value.FpDbFd, lockIdx, n, libc.Int32FromInt32(SQLITE_SHM_UNLOCK) | libc.Int32FromInt32(SQLITE_SHM_EXCLUSIVE));
-    (@unsafe.Pointer.To<Tu32>(__ccgo_ptr(pWal + 140))).Value &= libc.Uint32FromInt32(~((libc.Int32FromInt32(1).Lsh((int64)(n)) - libc.Int32FromInt32(1)).Lsh((int64)(libc.Int32FromInt32(SQLITE_SHM_NLOCK) + lockIdx))));
+    var evalᴛ1 = libc.Int32FromInt32(SQLITE_SHM_UNLOCK);
+    var evalᴛ2 = libc.Int32FromInt32(SQLITE_SHM_EXCLUSIVE);
+    _sqlite3OsShmLock(tls, (@unsafe.Pointer.To<TWal>((@unsafe.Pointer)pWal)).Value.FpDbFd, lockIdx, n, evalᴛ1 | evalᴛ2);
+    var evalᴛ3 = __ccgo_ptr(pWal + 140);
+    var evalᴛ4 = libc.Int32FromInt32(1);
+    var evalᴛ5 = libc.Int32FromInt32(1);
+    var evalᴛ6 = libc.Int32FromInt32(SQLITE_SHM_NLOCK);
+    var evalᴛ7 = libc.Uint32FromInt32(~((evalᴛ4.Lsh((int64)(n)) - evalᴛ5).Lsh((int64)(evalᴛ6 + lockIdx))));
+    (@unsafe.Pointer.To<Tu32>(evalᴛ3)).Value &= evalᴛ7;
 }
 
 internal static void _walUnlockShared(ж<libc.TLS> tls, uintptr pWal, int32 lockIdx) {
     if ((@unsafe.Pointer.To<TWal>((@unsafe.Pointer)pWal)).Value.FexclusiveMode != 0) {
         return;
     }
-    _sqlite3OsShmLock(tls, (@unsafe.Pointer.To<TWal>((@unsafe.Pointer)pWal)).Value.FpDbFd, lockIdx, (int32)1, libc.Int32FromInt32(SQLITE_SHM_UNLOCK) | libc.Int32FromInt32(SQLITE_SHM_SHARED));
-    (@unsafe.Pointer.To<Tu32>(__ccgo_ptr(pWal + 140))).Value &= libc.Uint32FromInt32(~(libc.Int32FromInt32(1).Lsh((int64)(lockIdx))));
+    var evalᴛ1 = libc.Int32FromInt32(SQLITE_SHM_UNLOCK);
+    var evalᴛ2 = libc.Int32FromInt32(SQLITE_SHM_SHARED);
+    _sqlite3OsShmLock(tls, (@unsafe.Pointer.To<TWal>((@unsafe.Pointer)pWal)).Value.FpDbFd, lockIdx, (int32)1, evalᴛ1 | evalᴛ2);
+    var evalᴛ3 = __ccgo_ptr(pWal + 140);
+    var evalᴛ4 = libc.Int32FromInt32(1);
+    var evalᴛ5 = libc.Uint32FromInt32(~(evalᴛ4.Lsh((int64)(lockIdx))));
+    (@unsafe.Pointer.To<Tu32>(evalᴛ3)).Value &= evalᴛ5;
 }
 
-internal static int32 /*r*/ _walWriteOneFrame(ж<libc.TLS> tls, @unsafe.Pointer p, uintptr pPage, int32 nTruncate, Tsqlite3_int64 iOffset) {
-    int32 r = default;
-    GoFrame ᒐ = default;
-    try {
-        var bp = tls.Alloc(32);
-        defer(tls.Free, (nint)32, ref ᒐ);
-        uintptr pData = default;
-        int32 rc = default;
-        array<Tu8> _ᴛ1 = new(24);
-        _ = pData;
-        _ = rc;
-        pData = (@unsafe.Pointer.To<TPgHdr>((@unsafe.Pointer)pPage)).Value.FpData;
-        _walEncodeFrame(tls, ~@unsafe.Pointer.To<uintptr>(p), (@unsafe.Pointer.To<TPgHdr>((@unsafe.Pointer)pPage)).Value.Fpgno, libc.Uint32FromInt32(nTruncate), pData, bp);
-        rc = _walWriteToLog(tls, p, bp, (int32)24, iOffset);
-        if (rc != 0) {
-            r = rc; goto ᒐdone;
-        }
-        rc = _walWriteToLog(tls, p, pData, ~@unsafe.Pointer.To<int32>(@unsafe.Add(p, 28)), libc.Int64FromUint64(libc.Uint64FromInt64(iOffset) + (uint64)24));
-        r = rc;
+internal static int32 /*r*/ _walWriteOneFrame(ж<libc.TLS> tls, @unsafe.Pointer p, uintptr pPage, int32 nTruncate, Tsqlite3_int64 iOffset) { int32 r = default; GoFrame ᒐ = default; try {
+    var bp = tls.Alloc(32);
+    defer(tls.Free, (nint)32, ref ᒐ);
+    uintptr pData = default;
+    int32 rc = default;
+    array<Tu8> _ᴛ1 = new(24);
+    _ = pData;
+    _ = rc;
+    pData = (@unsafe.Pointer.To<TPgHdr>((@unsafe.Pointer)pPage)).Value.FpData;
+    var evalᴛ1 = libc.Uint32FromInt32(nTruncate);
+    _walEncodeFrame(tls, ~@unsafe.Pointer.To<uintptr>(p), (@unsafe.Pointer.To<TPgHdr>((@unsafe.Pointer)pPage)).Value.Fpgno, evalᴛ1, pData, bp);
+    rc = _walWriteToLog(tls, p, bp, (int32)24, iOffset);
+    if (rc != 0) {
+        r = rc; goto ᒐdone;
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-    ᒐdone: return r;
-}
+    var evalᴛ2 = libc.Uint64FromInt64(iOffset);
+    var evalᴛ3 = libc.Int64FromUint64(evalᴛ2 + (uint64)24);
+    rc = _walWriteToLog(tls, p, pData, ~@unsafe.Pointer.To<int32>(@unsafe.Add(p, 28)), evalᴛ3);
+    r = rc;
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } ᒐdone: return r; }
 
 internal static void _whereAddLimitExpr(ж<libc.TLS> tls, uintptr pWC, int32 iReg, uintptr pExpr, int32 iCsr, int32 eMatchOp) {
-    uintptr db = default;
-    uintptr pNew = default;
-    uintptr pParse = default;
-    uintptr pTerm = default;
-    uintptr pVal = default;
-    uintptr pVal1 = default;
+    uintptr db = default, pNew = default, pParse = default, pTerm = default, pVal = default, pVal1 = default;
     ref var iVal = ref heap(new int32(), out var ᏑiVal);
     int32 idx = default;
     _ = db;
@@ -20004,9 +19607,7 @@ internal static void _whereAddLimitExpr(ж<libc.TLS> tls, uintptr pWC, int32 iRe
 
 internal static void _whereApplyPartialIndexConstraints(ж<libc.TLS> tls, uintptr pTruth, int32 iTabCur, uintptr pWC) {
     int32 i = default;
-    uintptr pExpr = default;
-    uintptr pTerm = default;
-    uintptr v2 = default;
+    uintptr pExpr = default, pTerm = default, v2 = default;
     _ = i;
     _ = pExpr;
     _ = pTerm;
@@ -20027,7 +19628,8 @@ internal static void _whereApplyPartialIndexConstraints(ж<libc.TLS> tls, uintpt
         pExpr = (@unsafe.Pointer.To<TWhereTerm>((@unsafe.Pointer)pTerm)).Value.FpExpr;
         if (_sqlite3ExprCompare(tls, (uintptr)0, pExpr, pTruth, iTabCur) == 0) {
             v2 = pTerm + 18;
-            (@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v2)).Value = (Tu16)((int32)(~@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v2)) | libc.Int32FromInt32(TERM_CODED));
+            var evalᴛ1 = libc.Int32FromInt32(TERM_CODED);
+            (@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v2)).Value = (Tu16)((int32)(~@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v2)) | evalᴛ1);
         }
         goto _1;
 _1:;
@@ -20039,9 +19641,7 @@ _1:;
 internal static void _whereCheckIfBloomFilterIsUseful(ref libc.TLS tls, uintptr pWInfo) {
     int32 i = default;
     TLogEst nSearch = default;
-    uintptr pItem = default;
-    uintptr pLoop = default;
-    uintptr pTab = default;
+    uintptr pItem = default, pLoop = default, pTab = default;
     uint32 reqFlags = default;
     _ = i;
     _ = nSearch;
@@ -20065,7 +19665,10 @@ internal static void _whereCheckIfBloomFilterIsUseful(ref libc.TLS tls, uintptr 
         (@unsafe.Pointer.To<Tu32>(__ccgo_ptr(pTab + 48))).Value |= (uint32)TF_MaybeReanalyze;
         if (i >= (int32)1 && (Tu32)((@unsafe.Pointer.To<TWhereLoop>((@unsafe.Pointer)pLoop)).Value.FwsFlags & reqFlags) == reqFlags && _sqlite3WhereLoopBloomable(ref tls, pLoop) != 0 && (int32)nSearch > (int32)(@unsafe.Pointer.To<TTable>((@unsafe.Pointer)pTab)).Value.FnRowLogEst) {
             (@unsafe.Pointer.To<Tu32>(__ccgo_ptr(pLoop + 48))).Value |= (uint32)WHERE_BLOOMFILTER;
-            (@unsafe.Pointer.To<Tu32>(__ccgo_ptr(pLoop + 48))).Value &= libc.Uint32FromInt32(~libc.Int32FromInt32(WHERE_IDX_ONLY));
+            var evalᴛ1 = __ccgo_ptr(pLoop + 48);
+            var evalᴛ2 = libc.Int32FromInt32(WHERE_IDX_ONLY);
+            var evalᴛ3 = libc.Uint32FromInt32(~evalᴛ2);
+            (@unsafe.Pointer.To<Tu32>(evalᴛ1)).Value &= evalᴛ3;
         }
         nSearch = (int16)((int32)nSearch + (int32)(@unsafe.Pointer.To<TWhereLoop>((@unsafe.Pointer)pLoop)).Value.FnOut);
         goto _1;
@@ -20074,50 +19677,42 @@ _1:;
     }
 }
 
-internal static int32 /*r*/ _whereEqualScanEst(ж<libc.TLS> tls, uintptr pParse, @unsafe.Pointer pBuilder, uintptr pExpr, @unsafe.Pointer pnRow) {
-    int32 r = default;
-    GoFrame ᒐ = default;
-    try {
-        var bp = tls.Alloc(16);
-        defer(tls.Free, (nint)16, ref ᒐ);
-        ref var a = ref heap(new array<TtRowcnt>(2), out var Ꮡa);
-        ref var bOk = ref heap(new int32(), out var ᏑbOk);
-        int32 nEq = default;
-        int32 rc = default;
-        uintptr p = default;
-        uintptr _ᴛ1 = default;
-        _ = a;
-        _ = bOk;
-        _ = nEq;
-        _ = p;
-        _ = rc;
-        p = (@unsafe.Pointer.To<_whereLoopIsNoBetter_type>((@unsafe.Pointer)(~@unsafe.Pointer.To<uintptr>(@unsafe.Add(pBuilder, 16)) + 24))).Value.FpIndex;
-        nEq = libc.Int32FromUint16((@unsafe.Pointer.To<_whereLoopIsNoBetter_type>((@unsafe.Pointer)(~@unsafe.Pointer.To<uintptr>(@unsafe.Add(pBuilder, 16)) + 24))).Value.FnEq);
-        (@unsafe.Pointer.To<uintptr>(__ccgo_ptr(bp))).Value = (@unsafe.Pointer.To<uintptr>(@unsafe.Add(pBuilder, 32))).Value;
-        if (~@unsafe.Pointer.To<int32>(@unsafe.Add(pBuilder, 40)) < nEq - (int32)1) {
-            r = (int32)SQLITE_NOTFOUND; goto ᒐdone;
-        }
-        if (nEq >= libc.Int32FromUint16((@unsafe.Pointer.To<TIndex>((@unsafe.Pointer)p)).Value.FnColumn)) {
-            (@unsafe.Pointer.To<TtRowcnt>(pnRow)).Value = (uint64)1;
-            r = SQLITE_OK; goto ᒐdone;
-        }
-        rc = _sqlite3Stat4ProbeSetValue(tls, pParse, p, bp, pExpr, (int32)1, nEq - (int32)1, @unsafe.Pointer.FromPinnedBox(ᏑbOk));
-        (@unsafe.Pointer.To<uintptr>(@unsafe.Add(pBuilder, 32))).Value = (@unsafe.Pointer.To<uintptr>(__ccgo_ptr(bp))).Value;
-        if (rc != SQLITE_OK) {
-            r = rc; goto ᒐdone;
-        }
-        if (bOk == 0) {
-            r = (int32)SQLITE_NOTFOUND; goto ᒐdone;
-        }
-        (@unsafe.Pointer.To<int32>(@unsafe.Add(pBuilder, 40))).Value = nEq;
-        _whereKeyStats(tls, pParse, p, ~@unsafe.Pointer.To<uintptr>(__ccgo_ptr(bp)), 0, @unsafe.Pointer.FromPinnedBox(Ꮡa));
-        (@unsafe.Pointer.To<TtRowcnt>(pnRow)).Value = a[(int32)1];
-        r = rc;
+internal static int32 /*r*/ _whereEqualScanEst(ж<libc.TLS> tls, uintptr pParse, @unsafe.Pointer pBuilder, uintptr pExpr, @unsafe.Pointer pnRow) { int32 r = default; GoFrame ᒐ = default; try {
+    var bp = tls.Alloc(16);
+    defer(tls.Free, (nint)16, ref ᒐ);
+    ref var a = ref heap(new array<TtRowcnt>(2), out var Ꮡa);
+    ref var bOk = ref heap(new int32(), out var ᏑbOk);
+    int32 nEq = default, rc = default;
+    uintptr p = default;
+    uintptr _ᴛ1 = default;
+    _ = a;
+    _ = bOk;
+    _ = nEq;
+    _ = p;
+    _ = rc;
+    p = (@unsafe.Pointer.To<_whereLoopIsNoBetter_type>((@unsafe.Pointer)(~@unsafe.Pointer.To<uintptr>(@unsafe.Add(pBuilder, 16)) + 24))).Value.FpIndex;
+    nEq = libc.Int32FromUint16((@unsafe.Pointer.To<_whereLoopIsNoBetter_type>((@unsafe.Pointer)(~@unsafe.Pointer.To<uintptr>(@unsafe.Add(pBuilder, 16)) + 24))).Value.FnEq);
+    (@unsafe.Pointer.To<uintptr>(__ccgo_ptr(bp))).Value = (@unsafe.Pointer.To<uintptr>(@unsafe.Add(pBuilder, 32))).Value;
+    if (~@unsafe.Pointer.To<int32>(@unsafe.Add(pBuilder, 40)) < nEq - (int32)1) {
+        r = (int32)SQLITE_NOTFOUND; goto ᒐdone;
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-    ᒐdone: return r;
-}
+    if (nEq >= libc.Int32FromUint16((@unsafe.Pointer.To<TIndex>((@unsafe.Pointer)p)).Value.FnColumn)) {
+        (@unsafe.Pointer.To<TtRowcnt>(pnRow)).Value = (uint64)1;
+        r = SQLITE_OK; goto ᒐdone;
+    }
+    rc = _sqlite3Stat4ProbeSetValue(tls, pParse, p, bp, pExpr, (int32)1, nEq - (int32)1, @unsafe.Pointer.FromPinnedBox(ᏑbOk));
+    (@unsafe.Pointer.To<uintptr>(@unsafe.Add(pBuilder, 32))).Value = (@unsafe.Pointer.To<uintptr>(__ccgo_ptr(bp))).Value;
+    if (rc != SQLITE_OK) {
+        r = rc; goto ᒐdone;
+    }
+    if (bOk == 0) {
+        r = (int32)SQLITE_NOTFOUND; goto ᒐdone;
+    }
+    (@unsafe.Pointer.To<int32>(@unsafe.Add(pBuilder, 40))).Value = nEq;
+    _whereKeyStats(tls, pParse, p, ~@unsafe.Pointer.To<uintptr>(__ccgo_ptr(bp)), 0, @unsafe.Pointer.FromPinnedBox(Ꮡa));
+    (@unsafe.Pointer.To<TtRowcnt>(pnRow)).Value = a[(int32)1];
+    r = rc;
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } ᒐdone: return r; }
 
 internal static int32 /*r*/ _whereExprIsReady(ref libc.TLS tls, uintptr pWInfo, uintptr pLevel, uintptr pTabItem, uintptr pE) {
     Tu8 jtype = default;
@@ -20126,7 +19721,11 @@ internal static int32 /*r*/ _whereExprIsReady(ref libc.TLS tls, uintptr pWInfo, 
     _ = m;
     jtype = (@unsafe.Pointer.To<TSrcItem>((@unsafe.Pointer)pTabItem)).Value.Ffg.Fjointype;
     if ((libc.Int32FromUint8(jtype) & (libc.Int32FromInt32(JT_LEFT) | libc.Int32FromInt32(JT_LTORJ) | libc.Int32FromInt32(JT_RIGHT))) != 0) {
-        if (!((Tu32)((@unsafe.Pointer.To<TExpr>((@unsafe.Pointer)pE)).Value.Fflags & libc.Uint32FromInt32(libc.Int32FromInt32(EP_OuterON) | libc.Int32FromInt32(EP_InnerON))) != libc.Uint32FromInt32(0))) {
+        var evalᴛ1 = libc.Int32FromInt32(EP_OuterON);
+        var evalᴛ2 = libc.Int32FromInt32(EP_InnerON);
+        var evalᴛ3 = libc.Uint32FromInt32(evalᴛ1 | evalᴛ2);
+        var evalᴛ4 = libc.Uint32FromInt32(0);
+        if (!((Tu32)((@unsafe.Pointer.To<TExpr>((@unsafe.Pointer)pE)).Value.Fflags & evalᴛ3) != evalᴛ4)) {
             return 0;
         } else {
             if ((libc.Int32FromUint8(jtype) & (int32)JT_LEFT) != 0 && !((Tu32)((@unsafe.Pointer.To<TExpr>((@unsafe.Pointer)pE)).Value.Fflags & libc.Uint32FromInt32(libc.Int32FromInt32(EP_OuterON))) != libc.Uint32FromInt32(0))) {
@@ -20143,9 +19742,7 @@ internal static int32 /*r*/ _whereExprIsReady(ref libc.TLS tls, uintptr pWInfo, 
 }
 
 internal static int32 /*r*/ _whereInScanEst(ж<libc.TLS> tls, uintptr pParse, @unsafe.Pointer pBuilder, uintptr pList, @unsafe.Pointer pnRow) {
-    int32 i = default;
-    int32 nRecValid = default;
-    int32 rc = default;
+    int32 i = default, nRecValid = default, rc = default;
     ref var nEst = ref heap(new TtRowcnt(), out var ᏑnEst);
     TtRowcnt nRowEst = default;
     Ti64 nRow0 = default;
@@ -20187,8 +19784,7 @@ _1:;
 internal static void _whereInterstageHeuristic(ref libc.TLS tls, uintptr pWInfo) {
     int32 i = default;
     Tu8 iTab = default;
-    uintptr p = default;
-    uintptr pLoop = default;
+    uintptr p = default, pLoop = default;
     _ = i;
     _ = iTab;
     _ = p;
@@ -20205,7 +19801,11 @@ internal static void _whereInterstageHeuristic(ref libc.TLS tls, uintptr pWInfo)
         if ((Tu32)((@unsafe.Pointer.To<TWhereLoop>((@unsafe.Pointer)p)).Value.FwsFlags & (uint32)WHERE_VIRTUALTABLE) != (uint32)0) {
             break;
         }
-        if ((Tu32)((@unsafe.Pointer.To<TWhereLoop>((@unsafe.Pointer)p)).Value.FwsFlags & libc.Uint32FromInt32(libc.Int32FromInt32(WHERE_COLUMN_EQ) | libc.Int32FromInt32(WHERE_COLUMN_NULL) | libc.Int32FromInt32(WHERE_COLUMN_IN))) != (uint32)0) {
+        var evalᴛ1 = libc.Int32FromInt32(WHERE_COLUMN_EQ);
+        var evalᴛ2 = libc.Int32FromInt32(WHERE_COLUMN_NULL);
+        var evalᴛ3 = libc.Int32FromInt32(WHERE_COLUMN_IN);
+        var evalᴛ4 = libc.Uint32FromInt32(evalᴛ1 | evalᴛ2 | evalᴛ3);
+        if ((Tu32)((@unsafe.Pointer.To<TWhereLoop>((@unsafe.Pointer)p)).Value.FwsFlags & evalᴛ4) != (uint32)0) {
             iTab = (@unsafe.Pointer.To<TWhereLoop>((@unsafe.Pointer)p)).Value.FiTab;
             pLoop = (@unsafe.Pointer.To<TWhereInfo>((@unsafe.Pointer)pWInfo)).Value.FpLoops;
             for (;;) {
@@ -20215,7 +19815,10 @@ internal static void _whereInterstageHeuristic(ref libc.TLS tls, uintptr pWInfo)
                 if (libc.Int32FromUint8((@unsafe.Pointer.To<TWhereLoop>((@unsafe.Pointer)pLoop)).Value.FiTab) != libc.Int32FromUint8(iTab)) {
                     goto _2;
                 }
-                if ((Tu32)((@unsafe.Pointer.To<TWhereLoop>((@unsafe.Pointer)pLoop)).Value.FwsFlags & libc.Uint32FromInt32(libc.Int32FromInt32(WHERE_CONSTRAINT) | libc.Int32FromInt32(WHERE_AUTO_INDEX))) != (uint32)0) {
+                var evalᴛ5 = libc.Int32FromInt32(WHERE_CONSTRAINT);
+                var evalᴛ6 = libc.Int32FromInt32(WHERE_AUTO_INDEX);
+                var evalᴛ7 = libc.Uint32FromInt32(evalᴛ5 | evalᴛ6);
+                if ((Tu32)((@unsafe.Pointer.To<TWhereLoop>((@unsafe.Pointer)pLoop)).Value.FwsFlags & evalᴛ7) != (uint32)0) {
                     goto _2;
                 }
                 (@unsafe.Pointer.To<TWhereLoop>((@unsafe.Pointer)pLoop)).Value.Fprereq = libc.Uint64FromInt32(-libc.Int32FromInt32(1));
@@ -20233,8 +19836,7 @@ _1:;
 }
 
 internal static int32 /*r*/ _whereLoopCheaperProperSubset(ref libc.TLS tls, uintptr pX, uintptr pY) {
-    int32 i = default;
-    int32 j = default;
+    int32 i = default, j = default;
     _ = i;
     _ = j;
     if ((int32)(@unsafe.Pointer.To<TWhereLoop>((@unsafe.Pointer)pX)).Value.FrRun > (int32)(@unsafe.Pointer.To<TWhereLoop>((@unsafe.Pointer)pY)).Value.FrRun && (int32)(@unsafe.Pointer.To<TWhereLoop>((@unsafe.Pointer)pX)).Value.FnOut > (int32)(@unsafe.Pointer.To<TWhereLoop>((@unsafe.Pointer)pY)).Value.FnOut) {
@@ -20262,7 +19864,9 @@ internal static int32 /*r*/ _whereLoopCheaperProperSubset(ref libc.TLS tls, uint
             if (!(j >= 0)) {
                 break;
             }
-            if (~@unsafe.Pointer.To<uintptr>(__ccgo_ptr((@unsafe.Pointer.To<TWhereLoop>((@unsafe.Pointer)pY)).Value.FaLTerm + (uintptr)j * 8)) == ~@unsafe.Pointer.To<uintptr>(__ccgo_ptr((@unsafe.Pointer.To<TWhereLoop>((@unsafe.Pointer)pX)).Value.FaLTerm + (uintptr)i * 8))) {
+            var evalᴛ1 = __ccgo_ptr((@unsafe.Pointer.To<TWhereLoop>((@unsafe.Pointer)pY)).Value.FaLTerm + (uintptr)j * 8);
+            var evalᴛ2 = __ccgo_ptr((@unsafe.Pointer.To<TWhereLoop>((@unsafe.Pointer)pX)).Value.FaLTerm + (uintptr)i * 8);
+            if (~@unsafe.Pointer.To<uintptr>(evalᴛ1) == ~@unsafe.Pointer.To<uintptr>(evalᴛ2)) {
                 break;
             }
             goto _2;
@@ -20350,20 +19954,12 @@ _1:;
 }
 
 internal static void _whereLoopOutputAdjust(ж<libc.TLS> tls, uintptr pWC, uintptr pLoop, TLogEst nRow) {
-    int32 eOp = default;
-    int32 i = default;
-    int32 j = default;
+    int32 eOp = default, i = default, j = default;
     ref var k = ref heap(new int32(), out var Ꮡk);
     int32 szPattern = default;
     TLogEst iReduce = default;
     TBitmask notAllowed = default;
-    uintptr pOpExpr = default;
-    uintptr pParse = default;
-    uintptr pRHS = default;
-    uintptr pRight = default;
-    uintptr pTerm = default;
-    uintptr pX = default;
-    uintptr v3 = default;
+    uintptr pOpExpr = default, pParse = default, pRHS = default, pRight = default, pTerm = default, pX = default, v3 = default;
     _ = eOp;
     _ = i;
     _ = iReduce;
@@ -20441,7 +20037,8 @@ _2:;
                     }
                     if ((int32)iReduce < k) {
                         v3 = pTerm + 18;
-                        (@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v3)).Value = (Tu16)((int32)(~@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v3)) | libc.Int32FromInt32(TERM_HEURTRUTH));
+                        var evalᴛ1 = libc.Int32FromInt32(TERM_HEURTRUTH);
+                        (@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v3)).Value = (Tu16)((int32)(~@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v3)) | evalᴛ1);
                         iReduce = (int16)k;
                     }
                 } else {
@@ -20453,7 +20050,8 @@ _2:;
                             szPattern = _estLikePatternLength(tls, pRHS, libc.Uint16FromInt32(eOp));
                             if (szPattern > 0) {
                                 v3 = pLoop + 22;
-                                (@unsafe.Pointer.To<TLogEst>((@unsafe.Pointer)v3)).Value = (TLogEst)((int32)(~@unsafe.Pointer.To<TLogEst>((@unsafe.Pointer)v3)) - szPattern * libc.Int32FromInt32(2));
+                                var evalᴛ2 = libc.Int32FromInt32(2);
+                                (@unsafe.Pointer.To<TLogEst>((@unsafe.Pointer)v3)).Value = (TLogEst)((int32)(~@unsafe.Pointer.To<TLogEst>((@unsafe.Pointer)v3)) - szPattern * evalᴛ2);
                             }
                         }
                     }
@@ -20488,14 +20086,9 @@ internal static uintptr /*r*/ _whereNthSubterm(ref libc.TLS tls, uintptr pTerm, 
 }
 
 internal static int32 /*r*/ _wherePathMatchSubqueryOB(ref libc.TLS tls, uintptr pLoop, int32 iLoop, int32 iCur, uintptr pOrderBy, @unsafe.Pointer pRevMask, @unsafe.Pointer pOBSat, Tu16 wctrlFlags) {
-    int32 iOB = default;
-    int32 jSub = default;
-    uintptr pOBExpr = default;
-    uintptr pSubOB = default;
-    Tu8 rev = default;
-    Tu8 revIdx = default;
-    Tu8 sfOB = default;
-    Tu8 sfSub = default;
+    int32 iOB = default, jSub = default;
+    uintptr pOBExpr = default, pSubOB = default;
+    Tu8 rev = default, revIdx = default, sfOB = default, sfSub = default;
     _ = iOB;
     _ = jSub;
     _ = pOBExpr;
@@ -20531,7 +20124,8 @@ _1:;
         if ((@unsafe.Pointer.To<TExpr>((@unsafe.Pointer)pOBExpr)).Value.FiTable != iCur) {
             break;
         }
-        if ((int32)(@unsafe.Pointer.To<TExpr>((@unsafe.Pointer)pOBExpr)).Value.FiColumn != libc.Int32FromUint16(~@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)(pSubOB + 8 + (uintptr)jSub * 32 + 24))) - (int32)1) {
+        var evalᴛ1 = libc.Int32FromUint16(~@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)(pSubOB + 8 + (uintptr)jSub * 32 + 24)));
+        if ((int32)(@unsafe.Pointer.To<TExpr>((@unsafe.Pointer)pOBExpr)).Value.FiColumn != evalᴛ1 - (int32)1) {
             break;
         }
         if ((libc.Int32FromUint16(wctrlFlags) & (int32)WHERE_GROUPBY) == 0) {
@@ -20551,11 +20145,13 @@ _1:;
                     if ((Tu32)((@unsafe.Pointer.To<TWhereLoop>((@unsafe.Pointer)pLoop)).Value.FwsFlags & (uint32)WHERE_COROUTINE) != (uint32)0) {
                         break;
                     }
-                    (@unsafe.Pointer.To<TBitmask>(pRevMask)).Value |= libc.Uint64FromInt32(1).Lsh((int64)(iLoop));
+                    var evalᴛ2 = libc.Uint64FromInt32(1);
+                    (@unsafe.Pointer.To<TBitmask>(pRevMask)).Value |= evalᴛ2.Lsh((int64)(iLoop));
                 }
             }
         }
-        (@unsafe.Pointer.To<TBitmask>(pOBSat)).Value |= libc.Uint64FromInt32(1).Lsh((int64)(iOB));
+        var evalᴛ3 = libc.Uint64FromInt32(1);
+        (@unsafe.Pointer.To<TBitmask>(pOBSat)).Value |= evalᴛ3.Lsh((int64)(iOB));
         goto _2;
 _2:;
         jSub = jSub + 1;
@@ -20564,182 +20160,162 @@ _2:;
     return libc.BoolInt32(jSub > 0);
 }
 
-internal static int32 /*r*/ _whereRangeScanEst(ж<libc.TLS> tls, uintptr pParse, @unsafe.Pointer pBuilder, uintptr pLower, uintptr pUpper, uintptr pLoop) {
-    int32 r = default;
-    GoFrame ᒐ = default;
-    try {
-        var bp = tls.Alloc(16);
-        defer(tls.Free, (nint)16, ref ᒐ);
-        ref var a = ref heap(new array<TtRowcnt>(2), out var Ꮡa);
-        ref var bDone = ref heap(new int32(), out var ᏑbDone);
-        int32 iLwrIdx = default;
-        int32 iUprIdx = default;
-        ref var n = ref heap(new int32(), out var Ꮡn);
-        ref var n1 = ref heap(new int32(), out var Ꮡn1);
-        int32 nBtm = default;
-        int32 nEq = default;
-        int32 nOut = default;
-        int32 nTop = default;
-        int32 rc = default;
-        int32 t1 = default;
-        TtRowcnt iLower = default;
-        TtRowcnt iNew = default;
-        TtRowcnt iNew1 = default;
-        TtRowcnt iUpper = default;
-        Tu16 mask = default;
-        Tu16 mask1 = default;
-        TLogEst nNew = default;
-        uintptr p = default;
-        uintptr pExpr = default;
-        uintptr pExpr1 = default;
-        uintptr t = default;
-        uint64 v1 = default;
-        uintptr _ᴛ1 = default;
-        _ = a;
-        _ = bDone;
-        _ = iLower;
-        _ = iLwrIdx;
-        _ = iNew;
-        _ = iNew1;
-        _ = iUpper;
-        _ = iUprIdx;
-        _ = mask;
-        _ = mask1;
-        _ = n;
-        _ = n1;
-        _ = nBtm;
-        _ = nEq;
-        _ = nNew;
-        _ = nOut;
-        _ = nTop;
-        _ = p;
-        _ = pExpr;
-        _ = pExpr1;
-        _ = rc;
-        _ = t;
-        _ = t1;
-        _ = v1;
-        rc = SQLITE_OK;
-        nOut = (int32)(@unsafe.Pointer.To<TWhereLoop>((@unsafe.Pointer)pLoop)).Value.FnOut;
-        p = (@unsafe.Pointer.To<_whereLoopIsNoBetter_type>((@unsafe.Pointer)(pLoop + 24))).Value.FpIndex;
-        nEq = libc.Int32FromUint16((@unsafe.Pointer.To<_whereLoopIsNoBetter_type>((@unsafe.Pointer)(pLoop + 24))).Value.FnEq);
-        if ((@unsafe.Pointer.To<TIndex>((@unsafe.Pointer)p)).Value.FnSample > 0 && nEq < (@unsafe.Pointer.To<TIndex>((@unsafe.Pointer)p)).Value.FnSampleCol && (Tu32)((@unsafe.Pointer.To<Tsqlite3>((@unsafe.Pointer)(@unsafe.Pointer.To<TParse>((@unsafe.Pointer)pParse)).Value.Fdb)).Value.FdbOptFlags & libc.Uint32FromInt32(libc.Int32FromInt32(SQLITE_Stat4))) == (uint32)0) {
-            if (nEq == ~@unsafe.Pointer.To<int32>(@unsafe.Add(pBuilder, 40))) {
-                (@unsafe.Pointer.To<uintptr>(__ccgo_ptr(bp))).Value = (@unsafe.Pointer.To<uintptr>(@unsafe.Add(pBuilder, 32))).Value;
-                nBtm = libc.Int32FromUint16((@unsafe.Pointer.To<_whereLoopIsNoBetter_type>((@unsafe.Pointer)(pLoop + 24))).Value.FnBtm);
-                nTop = libc.Int32FromUint16((@unsafe.Pointer.To<_whereLoopIsNoBetter_type>((@unsafe.Pointer)(pLoop + 24))).Value.FnTop);
-                iLwrIdx = -(int32)2;
-                iUprIdx = -(int32)1;
-                if (~@unsafe.Pointer.To<uintptr>(__ccgo_ptr(bp)) != 0) {
-                    (@unsafe.Pointer.To<TUnpackedRecord>((@unsafe.Pointer)(~@unsafe.Pointer.To<uintptr>(__ccgo_ptr(bp))))).Value.FnField = libc.Uint16FromInt32(~@unsafe.Pointer.To<int32>(@unsafe.Add(pBuilder, 40)));
-                }
-                if (nEq == 0) {
-                    iLower = (uint64)0;
-                    iUpper = (@unsafe.Pointer.To<TIndex>((@unsafe.Pointer)p)).Value.FnRowEst0;
-                } else {
-                    _whereKeyStats(tls, pParse, p, ~@unsafe.Pointer.To<uintptr>(__ccgo_ptr(bp)), 0, @unsafe.Pointer.FromPinnedBox(Ꮡa));
-                    iLower = a[0];
-                    iUpper = a[0] + a[(int32)1];
-                }
-                if (~@unsafe.Pointer.To<Tu8>(__ccgo_ptr((@unsafe.Pointer.To<TIndex>((@unsafe.Pointer)p)).Value.FaSortOrder + (uintptr)nEq)) != 0) {
-                    t = pLower;
-                    pLower = pUpper;
-                    pUpper = t;
-                    t1 = nBtm;
-                    nBtm = nTop;
-                    nTop = t1;
-                }
-                if (pLower != 0) {
-                    pExpr = (@unsafe.Pointer.To<TExpr>((@unsafe.Pointer)(@unsafe.Pointer.To<TWhereTerm>((@unsafe.Pointer)pLower)).Value.FpExpr)).Value.FpRight;
-                    rc = _sqlite3Stat4ProbeSetValue(tls, pParse, p, bp, pExpr, nBtm, nEq, @unsafe.Pointer.FromPinnedBox(Ꮡn));
-                    if (rc == SQLITE_OK && n != 0) {
-                        mask = libc.Uint16FromInt32(libc.Int32FromInt32(WO_EQ).Lsh((int64)(libc.Int32FromInt32(TK_GT) - libc.Int32FromInt32(TK_EQ))) | libc.Int32FromInt32(WO_EQ).Lsh((int64)(libc.Int32FromInt32(TK_LE) - libc.Int32FromInt32(TK_EQ))));
-                        if (_sqlite3ExprVectorSize(ref (tls).DerefOrNull(), pExpr) > n) {
-                            mask = libc.Uint16FromInt32(libc.Int32FromInt32(WO_EQ).Lsh((int64)(libc.Int32FromInt32(TK_LE) - libc.Int32FromInt32(TK_EQ))) | libc.Int32FromInt32(WO_EQ).Lsh((int64)(libc.Int32FromInt32(TK_LT) - libc.Int32FromInt32(TK_EQ))));
-                        }
-                        iLwrIdx = _whereKeyStats(tls, pParse, p, ~@unsafe.Pointer.To<uintptr>(__ccgo_ptr(bp)), 0, @unsafe.Pointer.FromPinnedBox(Ꮡa));
-                        if ((libc.Int32FromUint16((@unsafe.Pointer.To<TWhereTerm>((@unsafe.Pointer)pLower)).Value.FeOperator) & libc.Int32FromUint16(mask)) != 0) {
-                            v1 = a[(int32)1];
-                        } else {
-                            v1 = (uint64)0;
-                        }
-                        iNew = a[0] + v1;
-                        if (iNew > iLower) {
-                            iLower = iNew;
-                        }
-                        nOut = nOut - 1;
-                        pLower = (uintptr)0;
-                    }
-                }
-                if (pUpper != 0) {
-                    pExpr1 = (@unsafe.Pointer.To<TExpr>((@unsafe.Pointer)(@unsafe.Pointer.To<TWhereTerm>((@unsafe.Pointer)pUpper)).Value.FpExpr)).Value.FpRight;
-                    rc = _sqlite3Stat4ProbeSetValue(tls, pParse, p, bp, pExpr1, nTop, nEq, @unsafe.Pointer.FromPinnedBox(Ꮡn1));
-                    if (rc == SQLITE_OK && n1 != 0) {
-                        mask1 = libc.Uint16FromInt32(libc.Int32FromInt32(WO_EQ).Lsh((int64)(libc.Int32FromInt32(TK_GT) - libc.Int32FromInt32(TK_EQ))) | libc.Int32FromInt32(WO_EQ).Lsh((int64)(libc.Int32FromInt32(TK_LE) - libc.Int32FromInt32(TK_EQ))));
-                        if (_sqlite3ExprVectorSize(ref (tls).DerefOrNull(), pExpr1) > n1) {
-                            mask1 = libc.Uint16FromInt32(libc.Int32FromInt32(WO_EQ).Lsh((int64)(libc.Int32FromInt32(TK_LE) - libc.Int32FromInt32(TK_EQ))) | libc.Int32FromInt32(WO_EQ).Lsh((int64)(libc.Int32FromInt32(TK_LT) - libc.Int32FromInt32(TK_EQ))));
-                        }
-                        iUprIdx = _whereKeyStats(tls, pParse, p, ~@unsafe.Pointer.To<uintptr>(__ccgo_ptr(bp)), (int32)1, @unsafe.Pointer.FromPinnedBox(Ꮡa));
-                        if ((libc.Int32FromUint16((@unsafe.Pointer.To<TWhereTerm>((@unsafe.Pointer)pUpper)).Value.FeOperator) & libc.Int32FromUint16(mask1)) != 0) {
-                            v1 = a[(int32)1];
-                        } else {
-                            v1 = (uint64)0;
-                        }
-                        iNew1 = a[0] + v1;
-                        if (iNew1 < iUpper) {
-                            iUpper = iNew1;
-                        }
-                        nOut = nOut - 1;
-                        pUpper = (uintptr)0;
-                    }
-                }
-                (@unsafe.Pointer.To<uintptr>(@unsafe.Add(pBuilder, 32))).Value = (@unsafe.Pointer.To<uintptr>(__ccgo_ptr(bp))).Value;
-                if (rc == SQLITE_OK) {
-                    if (iUpper > iLower) {
-                        nNew = _sqlite3LogEst(ref (tls).DerefOrNull(), iUpper - iLower);
-                        if (iLwrIdx == iUprIdx) {
-                            nNew = (int16)((int32)nNew - libc.Int32FromInt32(20));
-                        }
-                    } else {
-                        nNew = (int16)10;
-                    }
-                    if ((int32)nNew < nOut) {
-                        nOut = (int32)nNew;
-                    }
-                }
+internal static int32 /*r*/ _whereRangeScanEst(ж<libc.TLS> tls, uintptr pParse, @unsafe.Pointer pBuilder, uintptr pLower, uintptr pUpper, uintptr pLoop) { int32 r = default; GoFrame ᒐ = default; try {
+    var bp = tls.Alloc(16);
+    defer(tls.Free, (nint)16, ref ᒐ);
+    ref var a = ref heap(new array<TtRowcnt>(2), out var Ꮡa);
+    ref var bDone = ref heap(new int32(), out var ᏑbDone);
+    int32 iLwrIdx = default, iUprIdx = default;
+    ref var n = ref heap(new int32(), out var Ꮡn);
+    ref var n1 = ref heap(new int32(), out var Ꮡn1);
+    int32 nBtm = default, nEq = default, nOut = default, nTop = default, rc = default, t1 = default;
+    TtRowcnt iLower = default, iNew = default, iNew1 = default, iUpper = default;
+    Tu16 mask = default, mask1 = default;
+    TLogEst nNew = default;
+    uintptr p = default, pExpr = default, pExpr1 = default, t = default;
+    uint64 v1 = default;
+    uintptr _ᴛ1 = default;
+    _ = a;
+    _ = bDone;
+    _ = iLower;
+    _ = iLwrIdx;
+    _ = iNew;
+    _ = iNew1;
+    _ = iUpper;
+    _ = iUprIdx;
+    _ = mask;
+    _ = mask1;
+    _ = n;
+    _ = n1;
+    _ = nBtm;
+    _ = nEq;
+    _ = nNew;
+    _ = nOut;
+    _ = nTop;
+    _ = p;
+    _ = pExpr;
+    _ = pExpr1;
+    _ = rc;
+    _ = t;
+    _ = t1;
+    _ = v1;
+    rc = SQLITE_OK;
+    nOut = (int32)(@unsafe.Pointer.To<TWhereLoop>((@unsafe.Pointer)pLoop)).Value.FnOut;
+    p = (@unsafe.Pointer.To<_whereLoopIsNoBetter_type>((@unsafe.Pointer)(pLoop + 24))).Value.FpIndex;
+    nEq = libc.Int32FromUint16((@unsafe.Pointer.To<_whereLoopIsNoBetter_type>((@unsafe.Pointer)(pLoop + 24))).Value.FnEq);
+    if ((@unsafe.Pointer.To<TIndex>((@unsafe.Pointer)p)).Value.FnSample > 0 && nEq < (@unsafe.Pointer.To<TIndex>((@unsafe.Pointer)p)).Value.FnSampleCol && (Tu32)((@unsafe.Pointer.To<Tsqlite3>((@unsafe.Pointer)(@unsafe.Pointer.To<TParse>((@unsafe.Pointer)pParse)).Value.Fdb)).Value.FdbOptFlags & libc.Uint32FromInt32(libc.Int32FromInt32(SQLITE_Stat4))) == (uint32)0) {
+        if (nEq == ~@unsafe.Pointer.To<int32>(@unsafe.Add(pBuilder, 40))) {
+            (@unsafe.Pointer.To<uintptr>(__ccgo_ptr(bp))).Value = (@unsafe.Pointer.To<uintptr>(@unsafe.Add(pBuilder, 32))).Value;
+            nBtm = libc.Int32FromUint16((@unsafe.Pointer.To<_whereLoopIsNoBetter_type>((@unsafe.Pointer)(pLoop + 24))).Value.FnBtm);
+            nTop = libc.Int32FromUint16((@unsafe.Pointer.To<_whereLoopIsNoBetter_type>((@unsafe.Pointer)(pLoop + 24))).Value.FnTop);
+            iLwrIdx = -(int32)2;
+            iUprIdx = -(int32)1;
+            if (~@unsafe.Pointer.To<uintptr>(__ccgo_ptr(bp)) != 0) {
+                var evalᴛ1 = __ccgo_ptr(bp);
+                var evalᴛ2 = libc.Uint16FromInt32(~@unsafe.Pointer.To<int32>(@unsafe.Add(pBuilder, 40)));
+                (@unsafe.Pointer.To<TUnpackedRecord>((@unsafe.Pointer)(~@unsafe.Pointer.To<uintptr>(evalᴛ1)))).Value.FnField = evalᴛ2;
+            }
+            if (nEq == 0) {
+                iLower = (uint64)0;
+                iUpper = (@unsafe.Pointer.To<TIndex>((@unsafe.Pointer)p)).Value.FnRowEst0;
             } else {
-                bDone = 0;
-                rc = _whereRangeSkipScanEst(tls, pParse, pLower, pUpper, pLoop, @unsafe.Pointer.FromPinnedBox(ᏑbDone));
-                if (bDone != 0) {
-                    r = rc; goto ᒐdone;
+                _whereKeyStats(tls, pParse, p, ~@unsafe.Pointer.To<uintptr>(__ccgo_ptr(bp)), 0, @unsafe.Pointer.FromPinnedBox(Ꮡa));
+                iLower = a[0];
+                iUpper = a[0] + a[(int32)1];
+            }
+            if (~@unsafe.Pointer.To<Tu8>(__ccgo_ptr((@unsafe.Pointer.To<TIndex>((@unsafe.Pointer)p)).Value.FaSortOrder + (uintptr)nEq)) != 0) {
+                t = pLower;
+                pLower = pUpper;
+                pUpper = t;
+                t1 = nBtm;
+                nBtm = nTop;
+                nTop = t1;
+            }
+            if (pLower != 0) {
+                pExpr = (@unsafe.Pointer.To<TExpr>((@unsafe.Pointer)(@unsafe.Pointer.To<TWhereTerm>((@unsafe.Pointer)pLower)).Value.FpExpr)).Value.FpRight;
+                rc = _sqlite3Stat4ProbeSetValue(tls, pParse, p, bp, pExpr, nBtm, nEq, @unsafe.Pointer.FromPinnedBox(Ꮡn));
+                if (rc == SQLITE_OK && n != 0) {
+                    mask = libc.Uint16FromInt32(libc.Int32FromInt32(WO_EQ).Lsh((int64)(libc.Int32FromInt32(TK_GT) - libc.Int32FromInt32(TK_EQ))) | libc.Int32FromInt32(WO_EQ).Lsh((int64)(libc.Int32FromInt32(TK_LE) - libc.Int32FromInt32(TK_EQ))));
+                    if (_sqlite3ExprVectorSize(ref (tls).DerefOrNull(), pExpr) > n) {
+                        mask = libc.Uint16FromInt32(libc.Int32FromInt32(WO_EQ).Lsh((int64)(libc.Int32FromInt32(TK_LE) - libc.Int32FromInt32(TK_EQ))) | libc.Int32FromInt32(WO_EQ).Lsh((int64)(libc.Int32FromInt32(TK_LT) - libc.Int32FromInt32(TK_EQ))));
+                    }
+                    iLwrIdx = _whereKeyStats(tls, pParse, p, ~@unsafe.Pointer.To<uintptr>(__ccgo_ptr(bp)), 0, @unsafe.Pointer.FromPinnedBox(Ꮡa));
+                    if ((libc.Int32FromUint16((@unsafe.Pointer.To<TWhereTerm>((@unsafe.Pointer)pLower)).Value.FeOperator) & libc.Int32FromUint16(mask)) != 0) {
+                        v1 = a[(int32)1];
+                    } else {
+                        v1 = (uint64)0;
+                    }
+                    iNew = a[0] + v1;
+                    if (iNew > iLower) {
+                        iLower = iNew;
+                    }
+                    nOut = nOut - 1;
+                    pLower = (uintptr)0;
                 }
             }
+            if (pUpper != 0) {
+                pExpr1 = (@unsafe.Pointer.To<TExpr>((@unsafe.Pointer)(@unsafe.Pointer.To<TWhereTerm>((@unsafe.Pointer)pUpper)).Value.FpExpr)).Value.FpRight;
+                rc = _sqlite3Stat4ProbeSetValue(tls, pParse, p, bp, pExpr1, nTop, nEq, @unsafe.Pointer.FromPinnedBox(Ꮡn1));
+                if (rc == SQLITE_OK && n1 != 0) {
+                    mask1 = libc.Uint16FromInt32(libc.Int32FromInt32(WO_EQ).Lsh((int64)(libc.Int32FromInt32(TK_GT) - libc.Int32FromInt32(TK_EQ))) | libc.Int32FromInt32(WO_EQ).Lsh((int64)(libc.Int32FromInt32(TK_LE) - libc.Int32FromInt32(TK_EQ))));
+                    if (_sqlite3ExprVectorSize(ref (tls).DerefOrNull(), pExpr1) > n1) {
+                        mask1 = libc.Uint16FromInt32(libc.Int32FromInt32(WO_EQ).Lsh((int64)(libc.Int32FromInt32(TK_LE) - libc.Int32FromInt32(TK_EQ))) | libc.Int32FromInt32(WO_EQ).Lsh((int64)(libc.Int32FromInt32(TK_LT) - libc.Int32FromInt32(TK_EQ))));
+                    }
+                    iUprIdx = _whereKeyStats(tls, pParse, p, ~@unsafe.Pointer.To<uintptr>(__ccgo_ptr(bp)), (int32)1, @unsafe.Pointer.FromPinnedBox(Ꮡa));
+                    if ((libc.Int32FromUint16((@unsafe.Pointer.To<TWhereTerm>((@unsafe.Pointer)pUpper)).Value.FeOperator) & libc.Int32FromUint16(mask1)) != 0) {
+                        v1 = a[(int32)1];
+                    } else {
+                        v1 = (uint64)0;
+                    }
+                    iNew1 = a[0] + v1;
+                    if (iNew1 < iUpper) {
+                        iUpper = iNew1;
+                    }
+                    nOut = nOut - 1;
+                    pUpper = (uintptr)0;
+                }
+            }
+            (@unsafe.Pointer.To<uintptr>(@unsafe.Add(pBuilder, 32))).Value = (@unsafe.Pointer.To<uintptr>(__ccgo_ptr(bp))).Value;
+            if (rc == SQLITE_OK) {
+                if (iUpper > iLower) {
+                    nNew = _sqlite3LogEst(ref (tls).DerefOrNull(), iUpper - iLower);
+                    if (iLwrIdx == iUprIdx) {
+                        nNew = (int16)((int32)nNew - libc.Int32FromInt32(20));
+                    }
+                } else {
+                    nNew = (int16)10;
+                }
+                if ((int32)nNew < nOut) {
+                    nOut = (int32)nNew;
+                }
+            }
+        } else {
+            bDone = 0;
+            rc = _whereRangeSkipScanEst(tls, pParse, pLower, pUpper, pLoop, @unsafe.Pointer.FromPinnedBox(ᏑbDone));
+            if (bDone != 0) {
+                r = rc; goto ᒐdone;
+            }
         }
-        nNew = _whereRangeAdjust(ref (tls).DerefOrNull(), pLower, (int16)nOut);
-        nNew = _whereRangeAdjust(ref (tls).DerefOrNull(), pUpper, nNew);
-        if (pLower != 0 && (int32)(@unsafe.Pointer.To<TWhereTerm>((@unsafe.Pointer)pLower)).Value.FtruthProb > 0 && pUpper != 0 && (int32)(@unsafe.Pointer.To<TWhereTerm>((@unsafe.Pointer)pUpper)).Value.FtruthProb > 0) {
-            nNew = (int16)((int32)nNew - libc.Int32FromInt32(20));
-        }
-        nOut = nOut - (libc.BoolInt32(pLower != (uintptr)0) + libc.BoolInt32(pUpper != (uintptr)0));
-        if ((int32)nNew < (int32)10) {
-            nNew = (int16)10;
-        }
-        if ((int32)nNew < nOut) {
-            nOut = (int32)nNew;
-        }
-        (@unsafe.Pointer.To<TWhereLoop>((@unsafe.Pointer)pLoop)).Value.FnOut = (int16)nOut;
-        r = rc;
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-    ᒐdone: return r;
-}
+    nNew = _whereRangeAdjust(ref (tls).DerefOrNull(), pLower, (int16)nOut);
+    nNew = _whereRangeAdjust(ref (tls).DerefOrNull(), pUpper, nNew);
+    if (pLower != 0 && (int32)(@unsafe.Pointer.To<TWhereTerm>((@unsafe.Pointer)pLower)).Value.FtruthProb > 0 && pUpper != 0 && (int32)(@unsafe.Pointer.To<TWhereTerm>((@unsafe.Pointer)pUpper)).Value.FtruthProb > 0) {
+        nNew = (int16)((int32)nNew - libc.Int32FromInt32(20));
+    }
+    nOut = nOut - (libc.BoolInt32(pLower != (uintptr)0) + libc.BoolInt32(pUpper != (uintptr)0));
+    if ((int32)nNew < (int32)10) {
+        nNew = (int16)10;
+    }
+    if ((int32)nNew < nOut) {
+        nOut = (int32)nNew;
+    }
+    (@unsafe.Pointer.To<TWhereLoop>((@unsafe.Pointer)pLoop)).Value.FnOut = (int16)nOut;
+    r = rc;
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } ᒐdone: return r; }
 
 internal static int32 /*r*/ _whereUsablePartialIndex(ж<libc.TLS> tls, int32 iTab, Tu8 jointype, uintptr pWC, uintptr pWhere) {
     int32 i = default;
-    uintptr pExpr = default;
-    uintptr pParse = default;
-    uintptr pTerm = default;
+    uintptr pExpr = default, pParse = default, pTerm = default;
     _ = i;
     _ = pExpr;
     _ = pParse;
@@ -20774,10 +20350,7 @@ _1:;
 
 internal static void _windowAggFinal(ж<libc.TLS> tls, @unsafe.Pointer p, int32 bFin) {
     int32 nArg = default;
-    uintptr pMWin = default;
-    uintptr pParse = default;
-    uintptr pWin = default;
-    uintptr v = default;
+    uintptr pMWin = default, pParse = default, pWin = default, v = default;
     _ = nArg;
     _ = pMWin;
     _ = pParse;
@@ -20818,21 +20391,8 @@ _1:;
 }
 
 internal static void _windowAggStep(ж<libc.TLS> tls, @unsafe.Pointer p, uintptr pMWin, int32 csr, int32 bInverse, int32 reg) {
-    int32 addrIf = default;
-    int32 addrIsNull = default;
-    int32 i = default;
-    int32 iEnd = default;
-    int32 iOp = default;
-    int32 nArg = default;
-    int32 regArg = default;
-    int32 regTmp = default;
-    int32 v2 = default;
-    uintptr pColl = default;
-    uintptr pFunc = default;
-    uintptr pOp = default;
-    uintptr pParse = default;
-    uintptr pWin = default;
-    uintptr v = default;
+    int32 addrIf = default, addrIsNull = default, i = default, iEnd = default, iOp = default, nArg = default, regArg = default, regTmp = default, v2 = default;
+    uintptr pColl = default, pFunc = default, pOp = default, pParse = default, pWin = default, v = default;
     _ = addrIf;
     _ = addrIsNull;
     _ = i;
@@ -20901,7 +20461,8 @@ _3:;
             if ((@unsafe.Pointer.To<TWindow>((@unsafe.Pointer)pWin)).Value.FregApp != 0) {
                 _sqlite3VdbeAddOp2(tls, v, (int32)OP_AddImm, (@unsafe.Pointer.To<TWindow>((@unsafe.Pointer)pWin)).Value.FregApp + (int32)1 - bInverse, (int32)1);
             } else {
-                if ((@unsafe.Pointer.To<TFuncDef>((@unsafe.Pointer)pFunc)).Value.FxSFunc != __ccgo_fp(_noopStepFunc)) {
+                var evalᴛ1 = __ccgo_fp(_noopStepFunc);
+                if ((@unsafe.Pointer.To<TFuncDef>((@unsafe.Pointer)pFunc)).Value.FxSFunc != evalᴛ1) {
                     if ((@unsafe.Pointer.To<TWindow>((@unsafe.Pointer)pWin)).Value.FbExprArgs != 0) {
                         iOp = _sqlite3VdbeCurrentAddr(ref (tls).DerefOrNull(), v);
                         nArg = (@unsafe.Pointer.To<TExprList>((@unsafe.Pointer)(~@unsafe.Pointer.To<uintptr>((@unsafe.Pointer)((@unsafe.Pointer.To<TWindow>((@unsafe.Pointer)pWin)).Value.FpOwner + 32))))).Value.FnExpr;
@@ -20949,22 +20510,8 @@ _1:;
 }
 
 internal static int32 /*r*/ _windowCodeOp(ж<libc.TLS> tls, @unsafe.Pointer p, int32 op, int32 regCountdown, int32 jumpOnEof) {
-    int32 addrContinue = default;
-    int32 addrNextRange = default;
-    int32 bPeer = default;
-    int32 csr = default;
-    int32 lblDone = default;
-    int32 nReg = default;
-    int32 reg = default;
-    int32 regRowid1 = default;
-    int32 regRowid2 = default;
-    int32 regTmp = default;
-    int32 ret = default;
-    int32 v1 = default;
-    int32 v2 = default;
-    uintptr pMWin = default;
-    uintptr pParse = default;
-    uintptr v = default;
+    int32 addrContinue = default, addrNextRange = default, bPeer = default, csr = default, lblDone = default, nReg = default, reg = default, regRowid1 = default, regRowid2 = default, regTmp = default, ret = default, v1 = default, v2 = default;
+    uintptr pMWin = default, pParse = default, v = default;
     _ = addrContinue;
     _ = addrNextRange;
     _ = bPeer;
@@ -21095,23 +20642,8 @@ internal static int32 /*r*/ _windowCodeOp(ж<libc.TLS> tls, @unsafe.Pointer p, i
 }
 
 internal static void _windowFullScan(ж<libc.TLS> tls, @unsafe.Pointer p) {
-    int32 addr = default;
-    int32 addrEq = default;
-    int32 addrNext = default;
-    int32 csr = default;
-    int32 lblBrk = default;
-    int32 lblNext = default;
-    int32 nPeer = default;
-    int32 regCPeer = default;
-    int32 regCRowid = default;
-    int32 regPeer = default;
-    int32 regRowid = default;
-    int32 v1 = default;
-    uintptr pKeyInfo = default;
-    uintptr pMWin = default;
-    uintptr pParse = default;
-    uintptr pWin = default;
-    uintptr v = default;
+    int32 addr = default, addrEq = default, addrNext = default, csr = default, lblBrk = default, lblNext = default, nPeer = default, regCPeer = default, regCRowid = default, regPeer = default, regRowid = default, v1 = default;
+    uintptr pKeyInfo = default, pMWin = default, pParse = default, pWin = default, v = default;
     _ = addr;
     _ = addrEq;
     _ = addrNext;
@@ -21221,7 +20753,9 @@ internal static int32 /*r*/ _xferCompatibleIndex(ж<libc.TLS> tls, uintptr pDest
         if (!(i < libc.Int32FromUint16((@unsafe.Pointer.To<TIndex>((@unsafe.Pointer)pSrc)).Value.FnKeyCol))) {
             break;
         }
-        if ((int32)(~@unsafe.Pointer.To<Ti16>(__ccgo_ptr((@unsafe.Pointer.To<TIndex>((@unsafe.Pointer)pSrc)).Value.FaiColumn + (uintptr)i * 2))) != (int32)(~@unsafe.Pointer.To<Ti16>(__ccgo_ptr((@unsafe.Pointer.To<TIndex>((@unsafe.Pointer)pDest)).Value.FaiColumn + (uintptr)i * 2)))) {
+        var evalᴛ1 = __ccgo_ptr((@unsafe.Pointer.To<TIndex>((@unsafe.Pointer)pSrc)).Value.FaiColumn + (uintptr)i * 2);
+        var evalᴛ2 = __ccgo_ptr((@unsafe.Pointer.To<TIndex>((@unsafe.Pointer)pDest)).Value.FaiColumn + (uintptr)i * 2);
+        if ((int32)(~@unsafe.Pointer.To<Ti16>(evalᴛ1)) != (int32)(~@unsafe.Pointer.To<Ti16>(evalᴛ2))) {
             return 0;
         }
         if ((int32)(~@unsafe.Pointer.To<Ti16>(__ccgo_ptr((@unsafe.Pointer.To<TIndex>((@unsafe.Pointer)pSrc)).Value.FaiColumn + (uintptr)i * 2))) == -(int32)2) {
@@ -21232,7 +20766,9 @@ internal static int32 /*r*/ _xferCompatibleIndex(ж<libc.TLS> tls, uintptr pDest
         if (libc.Int32FromUint8(~@unsafe.Pointer.To<Tu8>(__ccgo_ptr((@unsafe.Pointer.To<TIndex>((@unsafe.Pointer)pSrc)).Value.FaSortOrder + (uintptr)i))) != libc.Int32FromUint8(~@unsafe.Pointer.To<Tu8>(__ccgo_ptr((@unsafe.Pointer.To<TIndex>((@unsafe.Pointer)pDest)).Value.FaSortOrder + (uintptr)i)))) {
             return 0;
         }
-        if (Xsqlite3_stricmp(tls, ~@unsafe.Pointer.To<uintptr>(__ccgo_ptr((@unsafe.Pointer.To<TIndex>((@unsafe.Pointer)pSrc)).Value.FazColl + (uintptr)i * 8)), ~@unsafe.Pointer.To<uintptr>(__ccgo_ptr((@unsafe.Pointer.To<TIndex>((@unsafe.Pointer)pDest)).Value.FazColl + (uintptr)i * 8))) != 0) {
+        var evalᴛ3 = __ccgo_ptr((@unsafe.Pointer.To<TIndex>((@unsafe.Pointer)pSrc)).Value.FazColl + (uintptr)i * 8);
+        var evalᴛ4 = __ccgo_ptr((@unsafe.Pointer.To<TIndex>((@unsafe.Pointer)pDest)).Value.FazColl + (uintptr)i * 8);
+        if (Xsqlite3_stricmp(tls, ~@unsafe.Pointer.To<uintptr>(evalᴛ3), ~@unsafe.Pointer.To<uintptr>(evalᴛ4)) != 0) {
             return 0;
         }
         goto _1;
@@ -21434,7 +20970,7 @@ internal static void _yy_shift(ж<libc.TLS> tls, uintptr yypParser, uint16 yyNew
     (@unsafe.Pointer.To<TToken>((@unsafe.Pointer)(yytos + 8))).Value = yyMinor;
 }
 
-[GoInit] internal static void initΔ3() {
+internal static void initΔ3() {
     @unsafe.Pointer p = @unsafe.Pointer.FromPinnedBox(Ꮡ_dotlockIoMethods);
     (@unsafe.Pointer.To<uintptr>(@unsafe.Add(p, 8))).Value = __ccgo_fp(_dotlockClose);
     (@unsafe.Pointer.To<uintptr>(@unsafe.Add(p, 16))).Value = __ccgo_fp(_unixRead);
@@ -21455,7 +20991,7 @@ internal static void _yy_shift(ж<libc.TLS> tls, uintptr yypParser, uint16 yyNew
     (@unsafe.Pointer.To<uintptr>(@unsafe.Add(p, 144))).Value = __ccgo_fp(_unixUnfetch);
 }
 
-[GoInit] internal static void initΔ4() {
+internal static void initΔ4() {
     @unsafe.Pointer p = @unsafe.Pointer.FromPinnedBox(Ꮡ_posixIoMethods);
     (@unsafe.Pointer.To<uintptr>(@unsafe.Add(p, 8))).Value = __ccgo_fp(_unixClose);
     (@unsafe.Pointer.To<uintptr>(@unsafe.Add(p, 16))).Value = __ccgo_fp(_unixRead);
@@ -21477,7 +21013,7 @@ internal static void _yy_shift(ж<libc.TLS> tls, uintptr yypParser, uint16 yyNew
     (@unsafe.Pointer.To<uintptr>(@unsafe.Add(p, 144))).Value = __ccgo_fp(_unixUnfetch);
 }
 
-[GoInit] internal static void initΔ5() {
+internal static void initΔ5() {
     @unsafe.Pointer p = @unsafe.Pointer.FromPinnedBox(Ꮡ_nolockIoMethods);
     (@unsafe.Pointer.To<uintptr>(@unsafe.Add(p, 8))).Value = __ccgo_fp(_nolockClose);
     (@unsafe.Pointer.To<uintptr>(@unsafe.Add(p, 16))).Value = __ccgo_fp(_unixRead);

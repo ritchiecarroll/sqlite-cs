@@ -372,7 +372,7 @@ public static complex64 AssignDivComplex64(ж<complex64> Ꮡp, complex64 v) {
 public static complex128 AssignDivComplex128(ж<complex128> Ꮡp, complex128 v) {
     ref var p = ref Ꮡp.DerefOrNull();
 
-    p /= v;
+    p.QuoAssign(v);
     return p;
 }
 
@@ -938,7 +938,7 @@ public static complex64 AssignDivPtrComplex64(uintptr p, complex64 v) {
 }
 
 public static complex128 AssignDivPtrComplex128(uintptr p, complex128 v) {
-    (@unsafe.Pointer.To<complex128>((@unsafe.Pointer)p)).Value /= v;
+    (@unsafe.Pointer.To<complex128>((@unsafe.Pointer)p)).Value.QuoAssign(v);
     return ~@unsafe.Pointer.To<complex128>((@unsafe.Pointer)p);
 }
 

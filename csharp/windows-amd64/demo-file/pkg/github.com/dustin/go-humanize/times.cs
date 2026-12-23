@@ -49,8 +49,6 @@ public static @string RelTime(time.Time a, time.Time b, @string albl, @string bl
 }
 
 public static @string CustomRelTime(time.Time a, time.Time b, @string albl, @string blbl, slice<RelTimeMagnitude> magnitudes) {
-    var argsᴷ = new stackAppend<any>();
-
     @string lbl = albl;
     var diff = b.Sub(a);
 
@@ -60,7 +58,7 @@ public static @string CustomRelTime(time.Time a, time.Time b, @string albl, @str
     }
 
     var magnitudesʗ1 = magnitudes;
-    nint n = sort.Search(len(magnitudes), (nint i) => magnitudesʗ1[i].D > diff);
+    nint n = sort.Search(len(magnitudes), [GoFunc("CustomRelTime.func1")] (nint i) => magnitudesʗ1[i].D > diff);
 
     if (n >= len(magnitudes)) {
         n = len(magnitudes) - 1;
@@ -72,7 +70,7 @@ public static @string CustomRelTime(time.Time a, time.Time b, @string albl, @str
         if (escaped) {
             switch (ch) {
             case 's': {
-                args = append(argsᴷ, args, (any)(lbl));
+                args = append(args, (any)(lbl));
                 break;
             }
             case 'd': {

@@ -7,9 +7,7 @@ using go.modernc.org;
 partial class sqlite3_package {
 
 public static Tsqlite3_int64 /*r*/ Xsqlite3_soft_heap_limit64(ж<libc.TLS> tls, Tsqlite3_int64 n) {
-    Tsqlite3_int64 excess = default;
-    Tsqlite3_int64 nUsed = default;
-    Tsqlite3_int64 priorLimit = default;
+    Tsqlite3_int64 excess = default, nUsed = default, priorLimit = default;
     int32 rc = default;
     _ = excess;
     _ = nUsed;
@@ -113,7 +111,14 @@ internal static void _fts5WriteDlidxClear(ж<libc.TLS> tls, uintptr p, uintptr p
             break;
         }
         if (bFlush != 0) {
-            _fts5DataWrite(tls, p, ((int64)(@unsafe.Pointer.To<TFts5SegWriter>((@unsafe.Pointer)pWriter)).Value.FiSegid).Lsh((int64)(libc.Int32FromInt32(FTS5_DATA_PAGE_B) + libc.Int32FromInt32(FTS5_DATA_HEIGHT_B) + libc.Int32FromInt32(FTS5_DATA_DLI_B))) + ((int64)libc.Int32FromInt32(1)).Lsh((int64)(libc.Int32FromInt32(FTS5_DATA_PAGE_B) + libc.Int32FromInt32(FTS5_DATA_HEIGHT_B))) + ((int64)i).Lsh((int64)(libc.Int32FromInt32(FTS5_DATA_PAGE_B))) + (int64)(@unsafe.Pointer.To<TFts5DlidxWriter>((@unsafe.Pointer)pDlidx)).Value.Fpgno, (@unsafe.Pointer.To<TFts5DlidxWriter>((@unsafe.Pointer)pDlidx)).Value.Fbuf.Fp, (@unsafe.Pointer.To<TFts5DlidxWriter>((@unsafe.Pointer)pDlidx)).Value.Fbuf.Fn);
+            var evalᴛ1 = libc.Int32FromInt32(FTS5_DATA_PAGE_B);
+            var evalᴛ2 = libc.Int32FromInt32(FTS5_DATA_HEIGHT_B);
+            var evalᴛ3 = libc.Int32FromInt32(FTS5_DATA_DLI_B);
+            var evalᴛ4 = libc.Int32FromInt32(1);
+            var evalᴛ5 = libc.Int32FromInt32(FTS5_DATA_PAGE_B);
+            var evalᴛ6 = libc.Int32FromInt32(FTS5_DATA_HEIGHT_B);
+            var evalᴛ7 = libc.Int32FromInt32(FTS5_DATA_PAGE_B);
+            _fts5DataWrite(tls, p, ((int64)(@unsafe.Pointer.To<TFts5SegWriter>((@unsafe.Pointer)pWriter)).Value.FiSegid).Lsh((int64)(evalᴛ1 + evalᴛ2 + evalᴛ3)) + ((int64)evalᴛ4).Lsh((int64)(evalᴛ5 + evalᴛ6)) + ((int64)i).Lsh((int64)(evalᴛ7)) + (int64)(@unsafe.Pointer.To<TFts5DlidxWriter>((@unsafe.Pointer)pDlidx)).Value.Fpgno, (@unsafe.Pointer.To<TFts5DlidxWriter>((@unsafe.Pointer)pDlidx)).Value.Fbuf.Fp, (@unsafe.Pointer.To<TFts5DlidxWriter>((@unsafe.Pointer)pDlidx)).Value.Fbuf.Fn);
         }
         _sqlite3Fts5BufferZero(ref (tls).DerefOrNull(), (@unsafe.Pointer)(pDlidx + 16));
         (@unsafe.Pointer.To<TFts5DlidxWriter>((@unsafe.Pointer)pDlidx)).Value.FbPrevValid = 0;
@@ -123,7 +128,7 @@ _1:;
     }
 }
 
-internal static void _mallocWithAlarm(ж<libc.TLS> tls, int32 n, @unsafe.Pointer pp) {
+internal static partial void _mallocWithAlarm(ж<libc.TLS> tls, int32 n, @unsafe.Pointer pp) {
     int32 nFull = default;
     Tsqlite3_int64 nUsed = default;
     uintptr p = default;

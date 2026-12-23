@@ -34,7 +34,9 @@ partial class humanize_package {
 internal static map<@string, float64> revSIPrefixTable;
 internal static void initᴛrevSIPrefixTable() { revSIPrefixTable = revfmap(siPrefixTable); }
 
-internal static (float64, float64) tupleᴛ1ʗ = func((float64, float64) () => {
+internal static float64 minSIExponent;
+internal static float64 maxSIExponent;
+internal static void initᴛminSIExponent() { var tupleᴛ1ʗ = func([GoFunc("init.func1")] (float64, float64) () => {
     var (min, max) = (math.Inf(1), math.Inf(-1));
     foreach (var (k, _) in siPrefixTable) {
         if (k < min) {
@@ -45,9 +47,7 @@ internal static (float64, float64) tupleᴛ1ʗ = func((float64, float64) () => {
         }
     }
     return (min, max);
-})();
-internal static float64 minSIExponent = tupleᴛ1ʗ.Item1;
-internal static float64 maxSIExponent = tupleᴛ1ʗ.Item2;
+})(); minSIExponent = tupleᴛ1ʗ.Item1; maxSIExponent = tupleᴛ1ʗ.Item2; }
 
 internal static map<@string, float64> siParseAliases = new map<@string, float64>{
     ["μ"] = 1e-6D
@@ -66,7 +66,7 @@ internal static map<@string, float64> revfmap(map<float64, @string> @in) {
 
 internal static ж<regexp.Regexp> riParseRegex;
 
-[GoInit] internal static void init() {
+internal static void init() {
     @string ri = @"^([\-0-9.]+)\s?([";
     foreach (var (_, v) in siPrefixTable) {
         ri += v;

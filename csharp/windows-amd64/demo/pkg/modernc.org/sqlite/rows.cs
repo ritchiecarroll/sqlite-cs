@@ -15,7 +15,6 @@ using time = time_package;
 using sqlite3 = go.modernc.org.sqlite.lib.sqlite3_package;
 using database.sql;
 using Δlibc = go.modernc.org.libc_package;
-using static sqlite_package;
 
 partial class sqlite_package {
 
@@ -32,55 +31,47 @@ partial struct rows {
     internal bool reuseStmt;
 }
 
-internal static (ж<rows> r, error err) newRows(context.Context ctx, ж<conn> Ꮡc, uintptr pstmt, ж<slice<cBinding>> Ꮡallocs, bool empty) {
-    ж<rows> r = default;
-    heap<error>(out var Ꮡerr);
-    GoFrame ᒐ = default;
-    try {
-        ref var c = ref Ꮡc.DerefOrNull();
-        ref var allocs = ref Ꮡallocs.DerefOrNull();
-        ref var err = ref Ꮡerr.ValueSlot;
+internal static (ж<rows> r, error err) newRows(context.Context ctx, ж<conn> Ꮡc, uintptr pstmt, ж<slice<cBinding>> Ꮡallocs, bool empty) { ж<rows> r = default; heap<error>(out var Ꮡerr); GoFrame ᒐ = default; try {
+    ref var c = ref Ꮡc.DerefOrNull();
+    ref var allocs = ref Ꮡallocs.DerefOrNull();
+    ref var err = ref Ꮡerr.ValueSlot;
 
-        slice<cBinding> a = default;
-        if (Ꮡallocs != nil) {
-            a = allocs;
-            allocs = default;
+    slice<cBinding> a = default;
+    if (Ꮡallocs != nil) {
+        a = allocs;
+        allocs = default;
+    }
+    r = Ꮡ(new rows(c: Ꮡc, pstmt: pstmt, allocs: a, empty: empty, ctx: ctx));
+
+    defer([GoFunc("newRows.func1")] () => {
+        if (Ꮡerr.ValueSlot != nil) {
+            r.Close();
+            r = default;
         }
-        r = Ꮡ(new rows(c: Ꮡc, pstmt: pstmt, allocs: a, empty: empty, ctx: ctx));
+    }, ref ᒐ);
 
-        defer(() => {
-            if (Ꮡerr.ValueSlot != nil) {
-                r.Close();
-                r = default;
-            }
-        }, ref ᒐ);
+    (var n, err) = c.columnCount(pstmt);
+    if (err != nil) {
+        (r, err) = (default, err); goto ᒐdone;
+    }
 
-        (var n, err) = c.columnCount(pstmt);
-        if (err != nil) {
+    r.columns = new slice<@string>(n);
+    r.decltypes = new slice<@string>(n);
+    r.parseFmtIdx = new slice<int8>(n);
+    foreach (var i in range(len(r.columns))) {
+        (r.columns[i], err) = r.c.columnName(pstmt, i); if (err != nil) {
             (r, err) = (default, err); goto ᒐdone;
         }
-
-        r.columns = new slice<@string>(n);
-        r.decltypes = new slice<@string>(n);
-        r.parseFmtIdx = new slice<int8>(n);
-        foreach (var i in range(len(r.columns))) {
-            (r.columns[i], err) = r.c.columnName(pstmt, i); if (err != nil) {
-                (r, err) = (default, err); goto ᒐdone;
-            }
-            r.decltypes[i] = strings.ToUpper(r.c.columnDeclType(pstmt, i));
-            r.parseFmtIdx[i] = (int8)(-1);
-        }
-
-        (r, err) = (r, default);
+        var evalᴛ1 = r.c.columnDeclType(pstmt, i);
+        var evalᴛ2 = strings.ToUpper(evalᴛ1);
+        r.decltypes[i] = evalᴛ2;
+        r.parseFmtIdx[i] = (int8)(-1);
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-    ᒐdone: return (r, Ꮡerr.ValueSlot);
-}
 
-} partial class sqliteᴛrows {
+    (r, err) = (r, default);
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } ᒐdone: return (r, Ꮡerr.ValueSlot); }
 
-internal static error /*err*/ Close(this ж<rows> Ꮡr) {
+internal static error /*err*/ Close⁔(/*this*/ ж<rows> Ꮡr) {
     ref var r = ref Ꮡr.DerefOrNull();
 
     var allocs = r.allocs;
@@ -88,7 +79,7 @@ internal static error /*err*/ Close(this ж<rows> Ꮡr) {
     r.c.freeAllocs(allocs);
 
     var allocsʗ1 = allocs;
-    return r.c.withWaitCtx(r.ctx, () => {
+    return r.c.withWaitCtx(r.ctx, [GoFunc("(*rows).Close.func1")] () => {
         if (Ꮡr.Value.reuseStmt) {
             var e = Ꮡr.Value.c.reset(Ꮡr.Value.pstmt); if (e != nil) {
                 return e;
@@ -100,11 +91,11 @@ internal static error /*err*/ Close(this ж<rows> Ꮡr) {
     });
 }
 
-internal static slice<@string> /*c*/ Columns(this ref rows r) {
+internal static slice<@string> /*c*/ Columns⁔(/*this*/ ref rows r) {
     return r.columns;
 }
 
-internal static error /*err*/ Next(this ж<rows> Ꮡr, slice<driverꓸValue> dest) {
+internal static error /*err*/ Next⁔(/*this*/ ж<rows> Ꮡr, slice<driverꓸValue> dest) {
     error err = default;
     ref var r = ref Ꮡr.DerefOrNull();
 
@@ -149,20 +140,28 @@ internal static error /*err*/ Next(this ж<rows> Ꮡr, slice<driverꓸValue> des
                         var exprᴛ4 = r.c.integerTimeFormat;
                         switch (ᐧ) {
                         case {} when exprᴛ4 == "unix_micro"u8: {
-                            dest[i] = r.c.applyTimezone(time.UnixMicro(v).UTC());
+                            var evalᴛ1 = time.UnixMicro(v);
+                            var evalᴛ2 = evalᴛ1.UTC();
+                            dest[i] = r.c.applyTimezone(evalᴛ2);
                             continue;
                             break;
                         }
                         case {} when exprᴛ4 == "unix_nano"u8: {
-                            dest[i] = r.c.applyTimezone(time.Unix(0, v).UTC());
+                            var evalᴛ3 = time.Unix(0, v);
+                            var evalᴛ4 = evalᴛ3.UTC();
+                            dest[i] = r.c.applyTimezone(evalᴛ4);
                             continue;
                             break;
                         }}
 
                         if (v > 1000000000000 || v < -1000000000000) {
-                            dest[i] = r.c.applyTimezone(time.UnixMilli(v).UTC());
+                            var evalᴛ5 = time.UnixMilli(v);
+                            var evalᴛ6 = evalᴛ5.UTC();
+                            dest[i] = r.c.applyTimezone(evalᴛ6);
                         } else {
-                            dest[i] = r.c.applyTimezone(time.Unix(v, 0).UTC());
+                            var evalᴛ7 = time.Unix(v, 0);
+                            var evalᴛ8 = evalᴛ7.UTC();
+                            dest[i] = r.c.applyTimezone(evalᴛ8);
                         }
                         break;
                     }
@@ -244,7 +243,7 @@ internal static error /*err*/ Next(this ж<rows> Ꮡr, slice<driverꓸValue> des
 
 }
 
-internal static (nint rc, error err) step(this ж<rows> Ꮡr) {
+internal static (nint rc, error err) step⁔(/*this*/ ж<rows> Ꮡr) {
     nint rc = default;
     error err = default;
     ref var r = ref Ꮡr.DerefOrNull();
@@ -253,7 +252,7 @@ internal static (nint rc, error err) step(this ж<rows> Ꮡr) {
         return r.c.step(r.pstmt);
     }
 
-    err = r.c.withWaitCtx(r.ctx, () => {
+    err = r.c.withWaitCtx(r.ctx, [GoFunc("(*rows).step.func1")] () => {
         error errΔ1 = default;
         (rc, errΔ1) = Ꮡr.Value.c.step(Ꮡr.Value.pstmt);
         return errΔ1;
@@ -261,11 +260,11 @@ internal static (nint rc, error err) step(this ж<rows> Ꮡr) {
     return (rc, err);
 }
 
-internal static @string ColumnTypeDatabaseTypeName(this ref rows r, nint index) {
+internal static @string ColumnTypeDatabaseTypeName⁔(/*this*/ ref rows r, nint index) {
     return r.decltypes[index];
 }
 
-internal static (int64 length, bool ok) ColumnTypeLength(this ref rows r, nint index) {
+internal static (int64 length, bool ok) ColumnTypeLength⁔(/*this*/ ref rows r, nint index) {
     var (t, err) = r.c.columnType(r.pstmt, index);
     if (err != nil) {
         return (0, false);
@@ -293,15 +292,15 @@ internal static (int64 length, bool ok) ColumnTypeLength(this ref rows r, nint i
 
 }
 
-internal static (bool nullable, bool ok) ColumnTypeNullable(this ref rows r, nint index) {
+internal static (bool nullable, bool ok) ColumnTypeNullable⁔(/*this*/ ref rows r, nint index) {
     return (true, true);
 }
 
-internal static (int64 precision, int64 scale, bool ok) ColumnTypePrecisionScale(this ref rows r, nint index) {
+internal static (int64 precision, int64 scale, bool ok) ColumnTypePrecisionScale⁔(/*this*/ ref rows r, nint index) {
     return (0, 0, false);
 }
 
-internal static reflect.Type ColumnTypeScanType(this ref rows r, nint index) {
+internal static reflect.Type ColumnTypeScanType⁔(/*this*/ ref rows r, nint index) {
     var (t, err) = r.c.columnType(r.pstmt, index);
     if (err != nil) {
         return reflect.TypeOf("");
@@ -349,13 +348,11 @@ internal static reflect.Type ColumnTypeScanType(this ref rows r, nint index) {
 
 }
 
-} partial class sqliteᴛconn {
-
-internal static error reset(this ref conn c, uintptr pstmt) {
+internal static error reset⁔(/*this*/ ref conn c, uintptr pstmt) {
     var rc = sqlite3.Xsqlite3_reset(c.tls, pstmt); if (rc != sqlite3.SQLITE_OK) {
         return c.errstr(rc);
     }
     return default;
 }
 
-} // end sqliteᴛconn
+} // end sqlite_package

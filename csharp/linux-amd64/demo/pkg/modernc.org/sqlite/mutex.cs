@@ -12,7 +12,6 @@ using types = go.modernc.org.libc.sys.types_package;
 using go.modernc.org;
 using go.modernc.org.libc.sys;
 using go.sync;
-using static sqlite_package;
 
 partial class sqlite_package {
 
@@ -21,9 +20,7 @@ partial struct mutex {
     internal int32 woken;
 }
 
-} partial class sqliteᴛmutex {
-
-internal static bool wake(this ж<mutex> Ꮡm) {
+internal static bool wake⁔(/*this*/ ж<mutex> Ꮡm) {
     if (!atomic.CompareAndSwapInt32(Ꮡm.Ꮡwoken, 0, 1)) {
         return false;
     }
@@ -32,12 +29,10 @@ internal static bool wake(this ж<mutex> Ꮡm) {
     return true;
 }
 
-} partial class sqlite_package {
-
-internal static uintptr mutexAlloc(ж<Δlibc.TLS> tls) {
+internal static partial uintptr mutexAlloc(ж<Δlibc.TLS> tls) {
     return Δlibc.Xcalloc(tls, 1, (typesꓸSize_t)/* unsafe.Sizeof(mutex{}) */ (uintptr)12);
 }
 
-internal static void mutexFree(ж<Δlibc.TLS> tls, uintptr m) { Δlibc.Xfree(tls, m); }
+internal static partial void mutexFree(ж<Δlibc.TLS> tls, uintptr m) { Δlibc.Xfree(tls, m); }
 
 } // end sqlite_package

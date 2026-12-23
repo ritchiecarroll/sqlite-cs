@@ -14,6 +14,9 @@
 
 using go;
 using static go.golang.org.x.sys.cpu_package;
+using System.ComponentModel;
+using System.Diagnostics;
+using System.Runtime.CompilerServices;
 
 // For encountered type alias declarations, e.g., `type Table = map[string]int`,
 // go2cs code converter will generate a `global using` statement for the alias in
@@ -59,11 +62,11 @@ using static go.golang.org.x.sys.cpu_package;
 // or has none - golib, the BCL and hand-written conversions - and reports its own C# position.
 
 // <GoSourcePositionMaps>
-[assembly: GoPositionMap("golang.org/x/sys@v0.49.0/cpu/byteorder.go", "byteorder.cs", "ABcogoKmgoLIgoKmgoLMggACFAACEKQ=")]
+[assembly: GoPositionMap("golang.org/x/sys@v0.49.0/cpu/byteorder.go", "byteorder.cs", "ABQogoKmgoKogoKmgoKsggACFAACEKQ=")]
 [assembly: GoPositionMap("golang.org/x/sys@v0.49.0/cpu/cpu.go", "cpu.cs", "AO8BkgSCgoKCggANJoKCgoKCgoKUlIKUgoKClKSClLS0graCgoKUpoKCgoK4xoKCpoKCpoKCpg==")]
 [assembly: GoPositionMap("golang.org/x/sys@v0.49.0/cpu/cpu_gc_x86.go", "cpu_gc_x86.cs", "AAgWyA==")]
 [assembly: GoPositionMap("golang.org/x/sys@v0.49.0/cpu/cpu_other_x86.go", "cpu_other_x86.cs", "AAgSgg==")]
-[assembly: GoPositionMap("golang.org/x/sys@v0.49.0/cpu/cpu_x86.go", "cpu_x86.cs", "AAwaggA2cIYAKG4ADzCUlIKmgpSCgoKCgoKCgoKCgoKCmoKCgqaUgoSUhJa4lIKmgoKCgoKClIKCgoKCgoKCgoKCgoKCgoKCgoKmgoKWgoKClIKCgsqC")]
+[assembly: GoPositionMap("golang.org/x/sys@v0.49.0/cpu/cpu_x86.go", "cpu_x86.cs", "AAwaggA2cIYAKG4ADzCUlIKmgpSCgoKCgoKCgoKCgoKCmoKCgqaEgoSUhJa4lIKmgoKCgoKClIKCgoKCgoKCgoKCgoKCgoKCgoKmgoKWgoKClIKCgsqC")]
 [assembly: GoPositionMap("golang.org/x/sys@v0.49.0/cpu/parse.go", "parse.cs", "AAoi3JKCgpSClIKClIKClIKmgoKUgpSClII=", "23-41:1")]
 [assembly: GoPositionMap("golang.org/x/sys@v0.49.0/cpu/runtime_auxv.go", "runtime_auxv.cs", "AAoWgoKU")]
 [assembly: GoPositionMap("golang.org/x/sys@v0.49.0/cpu/runtime_auxv_go121.go", "runtime_auxv_go121.cs", "AAoclII=")]
@@ -71,6 +74,8 @@ using static go.golang.org.x.sys.cpu_package;
 // </GoSourcePositionMaps>
 
 namespace go.golang.org.x.sys;
+
+using static go.golang.org.x.sys.cpu_package;
 
 [GoPackage("cpu", ImportPath = "golang.org/x/sys/cpu")]
 public static partial class cpu_package
@@ -94,8 +99,15 @@ public static partial class cpu_package
     public partial struct PPC64ᴛ1 {}
     public partial struct RISCV64ᴛ1 {}
     public partial struct S390Xᴛ1 {}
-    public partial struct X86ᴛ1 {}
+    [GoBoxViews] public partial struct X86ᴛ1 {}
     // </TypeAccessibility>
+
+    // This package initializes from ᴛᴛinit (package_init.cs). A program's entry point runs
+    // it before main; with no Go main to do that (a library used from C#, a test host), this runs it.
+
+    // <PackageInitializers>
+    [GoInit] internal static void initᴛᴛpackage() => builtin.initLibrary(ᴛᴛinit);
+    // </PackageInitializers>
 
     // Go initializes an imported package before the importing package, for every import
     // form - not only the blank one. .NET would never load an assembly nothing has touched
@@ -119,6 +131,21 @@ public static partial class cpu_package
 // in Go's declaration order.
 
 // <MethodHolders>
-[GoMethodHost(typeof(cpu_package.bigEndian)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class cpuᴛbigEndian;
-[GoMethodHost(typeof(cpu_package.littleEndian)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class cpuᴛlittleEndian;
+[GoMethodHost(typeof(cpu_package.bigEndian)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class cpuᴛbigEndian;
+[GoMethodHost(typeof(cpu_package.littleEndian)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class cpuᴛlittleEndian;
 // </MethodHolders>
+
+// A Go method's body sits in its package class beside its type, named with a trailing U+2054 (`String⁔`),
+// which no Go identifier can spell. The Go-named extension method its holder declares is a one-line
+// forwarder to that body: every call, interface and method set reads the forwarder, and the runtime names
+// the body's frame as the Go method.
+// <MethodForwarders>
+partial class cpuᴛbigEndian {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static uint32 Uint32(this bigEndian _Δp0, slice<byte> b) => cpu_package.Uint32⁔(_Δp0, b);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static uint64 Uint64(this bigEndian _Δp0, slice<byte> b) => cpu_package.Uint64⁔(_Δp0, b);
+}
+partial class cpuᴛlittleEndian {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static uint32 Uint32(this littleEndian _Δp0, slice<byte> b) => cpu_package.Uint32⁔(_Δp0, b);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static uint64 Uint64(this littleEndian _Δp0, slice<byte> b) => cpu_package.Uint64⁔(_Δp0, b);
+}
+// </MethodForwarders>

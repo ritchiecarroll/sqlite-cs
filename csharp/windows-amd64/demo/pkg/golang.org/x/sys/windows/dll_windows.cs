@@ -9,8 +9,7 @@ using atomic = go.sync.atomic_package;
 using syscall = syscall_package;
 using @unsafe = unsafe_package;
 using go.sync;
-using ꓸꓸꓸuintptr = Span<uintptr>;
-using static windows_package;
+using ꓸꓸꓸuintptr = variadic<uintptr>;
 
 partial class windows_package {
 
@@ -30,13 +29,9 @@ partial struct DLLError {
     public @string Msg;
 }
 
-} partial class windowsᴛDLLError {
+internal static @string Error⁔(/*this*/ ref DLLError e) { return e.Msg; }
 
-public static @string Error(this ref DLLError e) { return e.Msg; }
-
-public static error Unwrap(this ref DLLError e) { return e.Err; }
-
-} partial class windows_package {
+internal static error Unwrap⁔(/*this*/ ref DLLError e) { return e.Err; }
 
 partial struct DLL {
     public @string Name;
@@ -75,9 +70,7 @@ public static ж<DLL> MustLoadDLL(@string name) {
     return d;
 }
 
-} partial class windowsᴛDLL {
-
-public static (ж<Proc> proc, error err) FindProc(this ж<DLL> Ꮡd, @string name) {
+internal static (ж<Proc> proc, error err) FindProc⁔(/*this*/ ж<DLL> Ꮡd, @string name) {
     error err = default;
     ref var d = ref Ꮡd.DerefOrNull();
 
@@ -89,10 +82,11 @@ public static (ж<Proc> proc, error err) FindProc(this ж<DLL> Ꮡd, @string nam
     ref var e = ref heap<Errno>(out var Ꮡe);
     (a, e) = syscall_getprocaddress(d.Handle, namep);
     if (e != 0) {
+        var evalᴛ1 = e.Error();
         return (default, new DLLErrorжerror(Ꮡ(new DLLError(
             Err: e,
             ObjName: name,
-            Msg: "Failed to find "u8 + name + " procedure in "u8 + d.Name + ": "u8 + e.Error()
+            Msg: "Failed to find "u8 + name + " procedure in "u8 + d.Name + ": "u8 + evalᴛ1
         ))));
     }
     var p = Ꮡ(new Proc(
@@ -103,7 +97,7 @@ public static (ж<Proc> proc, error err) FindProc(this ж<DLL> Ꮡd, @string nam
     return (p, default);
 }
 
-public static ж<Proc> MustFindProc(this ж<DLL> Ꮡd, @string name) {
+internal static ж<Proc> MustFindProc⁔(/*this*/ ж<DLL> Ꮡd, @string name) {
     var (p, e) = Ꮡd.FindProc(name);
     if (e != nil) {
         throw panic(e);
@@ -111,17 +105,18 @@ public static ж<Proc> MustFindProc(this ж<DLL> Ꮡd, @string name) {
     return p;
 }
 
-public static (ж<Proc> proc, error err) FindProcByOrdinal(this ж<DLL> Ꮡd, uintptr ordinal) {
+internal static partial (ж<Proc> proc, error err) FindProcByOrdinal⁔(/*this*/ ж<DLL> Ꮡd, uintptr ordinal) {
     ref var d = ref Ꮡd.DerefOrNull();
 
     ref var a = ref heap<uintptr>(out var Ꮡa);
     (a, var e) = GetProcAddressByOrdinal(d.Handle, ordinal);
     ref var name = ref heap<@string>("#"u8 + itoa((nint)ordinal), out var Ꮡname);
     if (e != nil) {
+        var evalᴛ1 = e.Error();
         return (default, new DLLErrorжerror(Ꮡ(new DLLError(
             Err: e,
             ObjName: name,
-            Msg: "Failed to find "u8 + name + " procedure in "u8 + d.Name + ": "u8 + e.Error()
+            Msg: "Failed to find "u8 + name + " procedure in "u8 + d.Name + ": "u8 + evalᴛ1
         ))));
     }
     var p = Ꮡ(new Proc(
@@ -132,7 +127,7 @@ public static (ж<Proc> proc, error err) FindProcByOrdinal(this ж<DLL> Ꮡd, ui
     return (p, default);
 }
 
-public static ж<Proc> MustFindProcByOrdinal(this ж<DLL> Ꮡd, uintptr ordinal) {
+internal static ж<Proc> MustFindProcByOrdinal⁔(/*this*/ ж<DLL> Ꮡd, uintptr ordinal) {
     var (p, e) = Ꮡd.FindProcByOrdinal(ordinal);
     if (e != nil) {
         throw panic(e);
@@ -140,11 +135,9 @@ public static ж<Proc> MustFindProcByOrdinal(this ж<DLL> Ꮡd, uintptr ordinal)
     return p;
 }
 
-public static error /*err*/ Release(this ref DLL d) {
+internal static error /*err*/ Release⁔(/*this*/ ref DLL d) {
     return FreeLibrary(d.Handle);
 }
-
-} partial class windows_package {
 
 partial struct Proc {
     public ж<DLL> Dll;
@@ -152,20 +145,16 @@ partial struct Proc {
     internal uintptr addr;
 }
 
-} partial class windowsᴛProc {
-
-public static uintptr Addr(this ref Proc p) {
+internal static uintptr Addr⁔(/*this*/ ref Proc p) {
     return p.addr;
 }
 
-public static (uintptr r1, uintptr r2, error lastErr) Call(this ref Proc p, params ꓸꓸꓸuintptr aʗp) {
-    var a = aʗp.sslice();
+internal static (uintptr r1, uintptr r2, error lastErr) Call⁔(/*this*/ ref Proc p, params ꓸꓸꓸuintptr aʗp) {
+    var a = aʗp;
 
-    var (ᴛ1, ᴛ2, ᴛ3) = syscall.SyscallN(p.Addr(), a);
+    var (ᴛ1, ᴛ2, ᴛ3) = syscall.SyscallN(p.Addr(), a.ꓸꓸꓸ);
     return (ᴛ1, ᴛ2, ᴛ3);
 }
-
-} partial class windows_package {
 
 partial struct LazyDLL {
     public @string Name;
@@ -174,60 +163,50 @@ partial struct LazyDLL {
     internal ж<DLL> dll;
 }
 
-} partial class windowsᴛLazyDLL {
+internal static error Load⁔(/*this*/ ж<LazyDLL> Ꮡd) { GoFrame ᒐ = default; bool ᒐd1 = false; try {
+    ref var d = ref Ꮡd.DerefOrNull();
 
-public static error Load(this ж<LazyDLL> Ꮡd) {
-    GoFrame ᒐ = default;
-    bool ᒐd1 = false;
-    try {
-        ref var d = ref Ꮡd.DerefOrNull();
-
-        if (atomic.LoadPointer(Ꮡd.Ꮡdll) != nil) {
-            return default;
-        }
-        d.mu.Lock();
-        ᒐd1 = true;
-        if (d.dll != nil) {
-            return default;
-        }
-
-        ж<DLL> dll = default;
-        error err = default;
-        if (d.Name == "kernel32.dll"u8) {
-            (dll, err) = LoadDLL(d.Name);
-        } else {
-            (dll, err) = loadLibraryEx(d.Name, d.System);
-        }
-        if (err != nil) {
-            return err;
-        }
-
-        atomic.StorePointer(Ꮡd.Ꮡdll, dll);
+    if (atomic.LoadPointer(Ꮡd.Ꮡdll) != nil) {
         return default;
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); return default; }
-    finally { if (ᒐd1) Ꮡd.DerefOrNull().mu.Unlock(); ᒐ.Run(); }
-}
+    d.mu.Lock();
+    /* defer d.mu.Unlock() */ ᒐd1 = true;
+    if (d.dll != nil) {
+        return default;
+    }
 
-internal static void mustLoad(this ж<LazyDLL> Ꮡd) {
+    ж<DLL> dll = default;
+    error err = default;
+    if (d.Name == "kernel32.dll"u8) {
+        (dll, err) = LoadDLL(d.Name);
+    } else {
+        (dll, err) = loadLibraryEx(d.Name, d.System);
+    }
+    if (err != nil) {
+        return err;
+    }
+
+    atomic.StorePointer(Ꮡd.Ꮡdll, dll);
+    return default;
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); return default; } finally { if (ᒐd1) Ꮡd.DerefOrNull().mu.Unlock(); ᒐ.Run(); } }
+
+internal static void mustLoad⁔(/*this*/ ж<LazyDLL> Ꮡd) {
     var e = Ꮡd.Load();
     if (e != nil) {
         throw panic(e);
     }
 }
 
-public static uintptr Handle(this ж<LazyDLL> Ꮡd) {
+internal static uintptr Handle⁔(/*this*/ ж<LazyDLL> Ꮡd) {
     ref var d = ref Ꮡd.DerefOrNull();
 
     Ꮡd.mustLoad();
     return (uintptr)d.dll.Handle;
 }
 
-public static ж<LazyProc> NewProc(this ж<LazyDLL> Ꮡd, @string name) {
+internal static ж<LazyProc> NewProc⁔(/*this*/ ж<LazyDLL> Ꮡd, @string name) {
     return Ꮡ(new LazyProc(l: Ꮡd, Name: name));
 }
-
-} partial class windows_package {
 
 public static ж<LazyDLL> NewLazyDLL(@string name) {
     return Ꮡ(new LazyDLL(Name: name));
@@ -244,58 +223,48 @@ partial struct LazyProc {
     internal ж<Proc> proc;
 }
 
-} partial class windowsᴛLazyProc {
+internal static error Find⁔(/*this*/ ж<LazyProc> Ꮡp) { GoFrame ᒐ = default; bool ᒐd1 = false; try {
+    ref var p = ref Ꮡp.DerefOrNull();
 
-public static error Find(this ж<LazyProc> Ꮡp) {
-    GoFrame ᒐ = default;
-    bool ᒐd1 = false;
-    try {
-        ref var p = ref Ꮡp.DerefOrNull();
-
-        if (atomic.LoadPointer(Ꮡp.Ꮡproc) == nil) {
-            p.mu.Lock();
-            ᒐd1 = true;
-            if (p.proc == nil) {
-                var e = p.l.Load();
-                if (e != nil) {
-                    return e;
-                }
-                (var proc, e) = p.l.dll.FindProc(p.Name);
-                if (e != nil) {
-                    return e;
-                }
-                atomic.StorePointer(Ꮡp.Ꮡproc, proc);
+    if (atomic.LoadPointer(Ꮡp.Ꮡproc) == nil) {
+        p.mu.Lock();
+        /* defer p.mu.Unlock() */ ᒐd1 = true;
+        if (p.proc == nil) {
+            var e = p.l.Load();
+            if (e != nil) {
+                return e;
             }
+            (var proc, e) = p.l.dll.FindProc(p.Name);
+            if (e != nil) {
+                return e;
+            }
+            atomic.StorePointer(Ꮡp.Ꮡproc, proc);
         }
-        return default;
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); return default; }
-    finally { if (ᒐd1) Ꮡp.DerefOrNull().mu.Unlock(); ᒐ.Run(); }
-}
+    return default;
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); return default; } finally { if (ᒐd1) Ꮡp.DerefOrNull().mu.Unlock(); ᒐ.Run(); } }
 
-internal static void mustFind(this ж<LazyProc> Ꮡp) {
+internal static void mustFind⁔(/*this*/ ж<LazyProc> Ꮡp) {
     var e = Ꮡp.Find();
     if (e != nil) {
         throw panic(e);
     }
 }
 
-public static uintptr Addr(this ж<LazyProc> Ꮡp) {
+internal static uintptr Addr⁔(/*this*/ ж<LazyProc> Ꮡp) {
     ref var p = ref Ꮡp.DerefOrNull();
 
     Ꮡp.mustFind();
     return p.proc.Addr();
 }
 
-public static (uintptr r1, uintptr r2, error lastErr) Call(this ж<LazyProc> Ꮡp, params ꓸꓸꓸuintptr aʗp) {
-    var a = aʗp.sslice();
+internal static (uintptr r1, uintptr r2, error lastErr) Call⁔(/*this*/ ж<LazyProc> Ꮡp, params ꓸꓸꓸuintptr aʗp) {
+    var a = aʗp;
     ref var p = ref Ꮡp.DerefOrNull();
 
     Ꮡp.mustFind();
     return p.proc.Call(a.ꓸꓸꓸ);
 }
-
-} partial class windows_package {
 
 
 partial struct canDoSearchSystem32Onceᴛ1 /*dyn*/ {

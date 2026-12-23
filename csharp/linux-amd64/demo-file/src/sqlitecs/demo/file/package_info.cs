@@ -49,7 +49,7 @@ using static go.sqlitecs.demo.main_package;
 // or has none - golib, the BCL and hand-written conversions - and reports its own C# position.
 
 // <GoSourcePositionMaps>
-[assembly: GoPositionMap("sqlitecs/demo/file@/main.go", "main.cs", "AA4ggoKqgoKClIKogoKCgoKUlMqCpoKUgoKUqIKCkpKClIKUgpSClIKCgpSCgoKCgpSUgpSCgoKUgoK4ooKClJSCgoKUgpSCgoKCgoKmgrQ=")]
+[assembly: GoPositionMap("sqlitecs/demo/file@/main.go", "main.cs", "AA4ggoKqgoKClIKogoKCgoKUlMqCpoKUgoKUqIKCkpKClIKUgpSClIKCgpSCgoKCgpSUgpSCgoKUgoK4goKClJSCgoKUgpSCgoKCgoKmgpQ=")]
 // </GoSourcePositionMaps>
 
 namespace go.sqlitecs.demo;
@@ -65,6 +65,14 @@ public static partial class main_package
 
     // <TypeAccessibility>
     // </TypeAccessibility>
+
+    // Go initializes the packages of a program, then runs main. This program's packages initialize from
+    // ᴛᴛinit (package_init.cs), which the entry point runs before main, outside every
+    // module initializer. Registering it here, first, tells the imported packages that it will.
+
+    // <PackageInitializers>
+    [GoInit] internal static void initᴛᴛprogram() => builtin.initProgram(ᴛᴛinit);
+    // </PackageInitializers>
 
     // Go initializes an imported package before the importing package, for every import
     // form - not only the blank one. .NET would never load an assembly nothing has touched

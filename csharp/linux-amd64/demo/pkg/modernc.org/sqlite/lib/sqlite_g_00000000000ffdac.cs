@@ -1,4 +1,4 @@
-global using Titimerspec = go.modernc.org.libc_package.Titimerspecᴛ1;
+global using Titimerspec = go.modernc.org.libc.uuid.uuid_package.Itimerspecᴛ1;
 
 namespace go.modernc.org.sqlite.lib;
 

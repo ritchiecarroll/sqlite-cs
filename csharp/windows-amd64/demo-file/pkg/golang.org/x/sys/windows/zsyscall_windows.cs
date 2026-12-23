@@ -315,235 +315,464 @@ internal static ж<LazyProc> procIsProcessorFeaturePresent = modkernel32.NewProc
 internal static ж<LazyProc> procIsWow64Process = modkernel32.NewProc("IsWow64Process");
 internal static ж<LazyProc> procIsWow64Process2 = modkernel32.NewProc("IsWow64Process2");
 internal static ж<LazyProc> procLoadLibraryExW = modkernel32.NewProc("LoadLibraryExW");
-internal static ж<LazyProc> procLoadLibraryW = modkernel32.NewProc("LoadLibraryW");
-internal static ж<LazyProc> procLoadResource = modkernel32.NewProc("LoadResource");
-internal static ж<LazyProc> procLocalAlloc = modkernel32.NewProc("LocalAlloc");
-internal static ж<LazyProc> procLocalFree = modkernel32.NewProc("LocalFree");
-internal static ж<LazyProc> procLockFileEx = modkernel32.NewProc("LockFileEx");
-internal static ж<LazyProc> procLockResource = modkernel32.NewProc("LockResource");
-internal static ж<LazyProc> procMapViewOfFile = modkernel32.NewProc("MapViewOfFile");
-internal static ж<LazyProc> procModule32FirstW = modkernel32.NewProc("Module32FirstW");
-internal static ж<LazyProc> procModule32NextW = modkernel32.NewProc("Module32NextW");
-internal static ж<LazyProc> procMoveFileExW = modkernel32.NewProc("MoveFileExW");
-internal static ж<LazyProc> procMoveFileW = modkernel32.NewProc("MoveFileW");
-internal static ж<LazyProc> procMultiByteToWideChar = modkernel32.NewProc("MultiByteToWideChar");
-internal static ж<LazyProc> procOpenEventW = modkernel32.NewProc("OpenEventW");
-internal static ж<LazyProc> procOpenMutexW = modkernel32.NewProc("OpenMutexW");
-internal static ж<LazyProc> procOpenProcess = modkernel32.NewProc("OpenProcess");
-internal static ж<LazyProc> procOpenThread = modkernel32.NewProc("OpenThread");
-internal static ж<LazyProc> procPostQueuedCompletionStatus = modkernel32.NewProc("PostQueuedCompletionStatus");
-internal static ж<LazyProc> procProcess32FirstW = modkernel32.NewProc("Process32FirstW");
-internal static ж<LazyProc> procProcess32NextW = modkernel32.NewProc("Process32NextW");
-internal static ж<LazyProc> procProcessIdToSessionId = modkernel32.NewProc("ProcessIdToSessionId");
-internal static ж<LazyProc> procPulseEvent = modkernel32.NewProc("PulseEvent");
-internal static ж<LazyProc> procPurgeComm = modkernel32.NewProc("PurgeComm");
-internal static ж<LazyProc> procQueryDosDeviceW = modkernel32.NewProc("QueryDosDeviceW");
-internal static ж<LazyProc> procQueryFullProcessImageNameW = modkernel32.NewProc("QueryFullProcessImageNameW");
-internal static ж<LazyProc> procQueryInformationJobObject = modkernel32.NewProc("QueryInformationJobObject");
-internal static ж<LazyProc> procReadConsoleW = modkernel32.NewProc("ReadConsoleW");
-internal static ж<LazyProc> procReadDirectoryChangesW = modkernel32.NewProc("ReadDirectoryChangesW");
-internal static ж<LazyProc> procReadFile = modkernel32.NewProc("ReadFile");
-internal static ж<LazyProc> procReadProcessMemory = modkernel32.NewProc("ReadProcessMemory");
-internal static ж<LazyProc> procReleaseMutex = modkernel32.NewProc("ReleaseMutex");
-internal static ж<LazyProc> procRemoveDirectoryW = modkernel32.NewProc("RemoveDirectoryW");
-internal static ж<LazyProc> procRemoveDllDirectory = modkernel32.NewProc("RemoveDllDirectory");
-internal static ж<LazyProc> procResetEvent = modkernel32.NewProc("ResetEvent");
-internal static ж<LazyProc> procResizePseudoConsole = modkernel32.NewProc("ResizePseudoConsole");
-internal static ж<LazyProc> procResumeThread = modkernel32.NewProc("ResumeThread");
-internal static ж<LazyProc> procSetCommBreak = modkernel32.NewProc("SetCommBreak");
-internal static ж<LazyProc> procSetCommMask = modkernel32.NewProc("SetCommMask");
-internal static ж<LazyProc> procSetCommState = modkernel32.NewProc("SetCommState");
-internal static ж<LazyProc> procSetCommTimeouts = modkernel32.NewProc("SetCommTimeouts");
-internal static ж<LazyProc> procSetConsoleCP = modkernel32.NewProc("SetConsoleCP");
-internal static ж<LazyProc> procSetConsoleCursorPosition = modkernel32.NewProc("SetConsoleCursorPosition");
-internal static ж<LazyProc> procSetConsoleMode = modkernel32.NewProc("SetConsoleMode");
-internal static ж<LazyProc> procSetConsoleOutputCP = modkernel32.NewProc("SetConsoleOutputCP");
-internal static ж<LazyProc> procSetCurrentDirectoryW = modkernel32.NewProc("SetCurrentDirectoryW");
-internal static ж<LazyProc> procSetDefaultDllDirectories = modkernel32.NewProc("SetDefaultDllDirectories");
-internal static ж<LazyProc> procSetDllDirectoryW = modkernel32.NewProc("SetDllDirectoryW");
-internal static ж<LazyProc> procSetEndOfFile = modkernel32.NewProc("SetEndOfFile");
-internal static ж<LazyProc> procSetEnvironmentVariableW = modkernel32.NewProc("SetEnvironmentVariableW");
-internal static ж<LazyProc> procSetErrorMode = modkernel32.NewProc("SetErrorMode");
-internal static ж<LazyProc> procSetEvent = modkernel32.NewProc("SetEvent");
-internal static ж<LazyProc> procSetFileAttributesW = modkernel32.NewProc("SetFileAttributesW");
-internal static ж<LazyProc> procSetFileCompletionNotificationModes = modkernel32.NewProc("SetFileCompletionNotificationModes");
-internal static ж<LazyProc> procSetFileInformationByHandle = modkernel32.NewProc("SetFileInformationByHandle");
-internal static ж<LazyProc> procSetFilePointer = modkernel32.NewProc("SetFilePointer");
-internal static ж<LazyProc> procSetFileTime = modkernel32.NewProc("SetFileTime");
-internal static ж<LazyProc> procSetFileValidData = modkernel32.NewProc("SetFileValidData");
-internal static ж<LazyProc> procSetHandleInformation = modkernel32.NewProc("SetHandleInformation");
-internal static ж<LazyProc> procSetInformationJobObject = modkernel32.NewProc("SetInformationJobObject");
-internal static ж<LazyProc> procSetNamedPipeHandleState = modkernel32.NewProc("SetNamedPipeHandleState");
-internal static ж<LazyProc> procSetPriorityClass = modkernel32.NewProc("SetPriorityClass");
-internal static ж<LazyProc> procSetProcessPriorityBoost = modkernel32.NewProc("SetProcessPriorityBoost");
-internal static ж<LazyProc> procSetProcessShutdownParameters = modkernel32.NewProc("SetProcessShutdownParameters");
-internal static ж<LazyProc> procSetProcessWorkingSetSizeEx = modkernel32.NewProc("SetProcessWorkingSetSizeEx");
-internal static ж<LazyProc> procSetStdHandle = modkernel32.NewProc("SetStdHandle");
-internal static ж<LazyProc> procSetVolumeLabelW = modkernel32.NewProc("SetVolumeLabelW");
-internal static ж<LazyProc> procSetVolumeMountPointW = modkernel32.NewProc("SetVolumeMountPointW");
-internal static ж<LazyProc> procSetupComm = modkernel32.NewProc("SetupComm");
-internal static ж<LazyProc> procSizeofResource = modkernel32.NewProc("SizeofResource");
-internal static ж<LazyProc> procSleepEx = modkernel32.NewProc("SleepEx");
-internal static ж<LazyProc> procTerminateJobObject = modkernel32.NewProc("TerminateJobObject");
-internal static ж<LazyProc> procTerminateProcess = modkernel32.NewProc("TerminateProcess");
-internal static ж<LazyProc> procThread32First = modkernel32.NewProc("Thread32First");
-internal static ж<LazyProc> procThread32Next = modkernel32.NewProc("Thread32Next");
-internal static ж<LazyProc> procUnlockFileEx = modkernel32.NewProc("UnlockFileEx");
-internal static ж<LazyProc> procUnmapViewOfFile = modkernel32.NewProc("UnmapViewOfFile");
-internal static ж<LazyProc> procUpdateProcThreadAttribute = modkernel32.NewProc("UpdateProcThreadAttribute");
-internal static ж<LazyProc> procVirtualAlloc = modkernel32.NewProc("VirtualAlloc");
-internal static ж<LazyProc> procVirtualFree = modkernel32.NewProc("VirtualFree");
-internal static ж<LazyProc> procVirtualLock = modkernel32.NewProc("VirtualLock");
-internal static ж<LazyProc> procVirtualProtect = modkernel32.NewProc("VirtualProtect");
-internal static ж<LazyProc> procVirtualProtectEx = modkernel32.NewProc("VirtualProtectEx");
-internal static ж<LazyProc> procVirtualQuery = modkernel32.NewProc("VirtualQuery");
-internal static ж<LazyProc> procVirtualQueryEx = modkernel32.NewProc("VirtualQueryEx");
-internal static ж<LazyProc> procVirtualUnlock = modkernel32.NewProc("VirtualUnlock");
-internal static ж<LazyProc> procWTSGetActiveConsoleSessionId = modkernel32.NewProc("WTSGetActiveConsoleSessionId");
-internal static ж<LazyProc> procWaitCommEvent = modkernel32.NewProc("WaitCommEvent");
-internal static ж<LazyProc> procWaitForMultipleObjects = modkernel32.NewProc("WaitForMultipleObjects");
-internal static ж<LazyProc> procWaitForSingleObject = modkernel32.NewProc("WaitForSingleObject");
-internal static ж<LazyProc> procWriteConsoleW = modkernel32.NewProc("WriteConsoleW");
-internal static ж<LazyProc> procWriteFile = modkernel32.NewProc("WriteFile");
-internal static ж<LazyProc> procWriteProcessMemory = modkernel32.NewProc("WriteProcessMemory");
-internal static ж<LazyProc> procAcceptEx = modmswsock.NewProc("AcceptEx");
-internal static ж<LazyProc> procGetAcceptExSockaddrs = modmswsock.NewProc("GetAcceptExSockaddrs");
-internal static ж<LazyProc> procTransmitFile = modmswsock.NewProc("TransmitFile");
-internal static ж<LazyProc> procNetApiBufferFree = modnetapi32.NewProc("NetApiBufferFree");
-internal static ж<LazyProc> procNetGetJoinInformation = modnetapi32.NewProc("NetGetJoinInformation");
-internal static ж<LazyProc> procNetUserEnum = modnetapi32.NewProc("NetUserEnum");
-internal static ж<LazyProc> procNetUserGetInfo = modnetapi32.NewProc("NetUserGetInfo");
-internal static ж<LazyProc> procNtCreateFile = modntdll.NewProc("NtCreateFile");
-internal static ж<LazyProc> procNtCreateNamedPipeFile = modntdll.NewProc("NtCreateNamedPipeFile");
-internal static ж<LazyProc> procNtQueryEaFile = modntdll.NewProc("NtQueryEaFile");
-internal static ж<LazyProc> procNtQueryInformationFile = modntdll.NewProc("NtQueryInformationFile");
-internal static ж<LazyProc> procNtQueryInformationProcess = modntdll.NewProc("NtQueryInformationProcess");
-internal static ж<LazyProc> procNtQuerySystemInformation = modntdll.NewProc("NtQuerySystemInformation");
-internal static ж<LazyProc> procNtSetEaFile = modntdll.NewProc("NtSetEaFile");
-internal static ж<LazyProc> procNtSetInformationFile = modntdll.NewProc("NtSetInformationFile");
-internal static ж<LazyProc> procNtSetInformationProcess = modntdll.NewProc("NtSetInformationProcess");
-internal static ж<LazyProc> procNtSetSystemInformation = modntdll.NewProc("NtSetSystemInformation");
-internal static ж<LazyProc> procRtlAddFunctionTable = modntdll.NewProc("RtlAddFunctionTable");
-internal static ж<LazyProc> procRtlDefaultNpAcl = modntdll.NewProc("RtlDefaultNpAcl");
-internal static ж<LazyProc> procRtlDeleteFunctionTable = modntdll.NewProc("RtlDeleteFunctionTable");
-internal static ж<LazyProc> procRtlDosPathNameToNtPathName_U_WithStatus = modntdll.NewProc("RtlDosPathNameToNtPathName_U_WithStatus");
-internal static ж<LazyProc> procRtlDosPathNameToRelativeNtPathName_U_WithStatus = modntdll.NewProc("RtlDosPathNameToRelativeNtPathName_U_WithStatus");
-internal static ж<LazyProc> procRtlGetCurrentPeb = modntdll.NewProc("RtlGetCurrentPeb");
-internal static ж<LazyProc> procRtlGetNtVersionNumbers = modntdll.NewProc("RtlGetNtVersionNumbers");
-internal static ж<LazyProc> procRtlGetVersion = modntdll.NewProc("RtlGetVersion");
-internal static ж<LazyProc> procRtlInitString = modntdll.NewProc("RtlInitString");
-internal static ж<LazyProc> procRtlInitUnicodeString = modntdll.NewProc("RtlInitUnicodeString");
-internal static ж<LazyProc> procRtlNtStatusToDosErrorNoTeb = modntdll.NewProc("RtlNtStatusToDosErrorNoTeb");
-internal static ж<LazyProc> procCLSIDFromString = modole32.NewProc("CLSIDFromString");
-internal static ж<LazyProc> procCoCreateGuid = modole32.NewProc("CoCreateGuid");
-internal static ж<LazyProc> procCoGetObject = modole32.NewProc("CoGetObject");
-internal static ж<LazyProc> procCoInitializeEx = modole32.NewProc("CoInitializeEx");
-internal static ж<LazyProc> procCoTaskMemFree = modole32.NewProc("CoTaskMemFree");
-internal static ж<LazyProc> procCoUninitialize = modole32.NewProc("CoUninitialize");
-internal static ж<LazyProc> procStringFromGUID2 = modole32.NewProc("StringFromGUID2");
-internal static ж<LazyProc> procEnumProcessModules = modpsapi.NewProc("EnumProcessModules");
-internal static ж<LazyProc> procEnumProcessModulesEx = modpsapi.NewProc("EnumProcessModulesEx");
-internal static ж<LazyProc> procEnumProcesses = modpsapi.NewProc("EnumProcesses");
-internal static ж<LazyProc> procGetModuleBaseNameW = modpsapi.NewProc("GetModuleBaseNameW");
-internal static ж<LazyProc> procGetModuleFileNameExW = modpsapi.NewProc("GetModuleFileNameExW");
-internal static ж<LazyProc> procGetModuleInformation = modpsapi.NewProc("GetModuleInformation");
-internal static ж<LazyProc> procQueryWorkingSetEx = modpsapi.NewProc("QueryWorkingSetEx");
-internal static ж<LazyProc> procSubscribeServiceChangeNotifications = modsechost.NewProc("SubscribeServiceChangeNotifications");
-internal static ж<LazyProc> procUnsubscribeServiceChangeNotifications = modsechost.NewProc("UnsubscribeServiceChangeNotifications");
-internal static ж<LazyProc> procGetUserNameExW = modsecur32.NewProc("GetUserNameExW");
-internal static ж<LazyProc> procTranslateNameW = modsecur32.NewProc("TranslateNameW");
-internal static ж<LazyProc> procSetupDiBuildDriverInfoList = modsetupapi.NewProc("SetupDiBuildDriverInfoList");
-internal static ж<LazyProc> procSetupDiCallClassInstaller = modsetupapi.NewProc("SetupDiCallClassInstaller");
-internal static ж<LazyProc> procSetupDiCancelDriverInfoSearch = modsetupapi.NewProc("SetupDiCancelDriverInfoSearch");
-internal static ж<LazyProc> procSetupDiClassGuidsFromNameExW = modsetupapi.NewProc("SetupDiClassGuidsFromNameExW");
-internal static ж<LazyProc> procSetupDiClassNameFromGuidExW = modsetupapi.NewProc("SetupDiClassNameFromGuidExW");
-internal static ж<LazyProc> procSetupDiCreateDeviceInfoListExW = modsetupapi.NewProc("SetupDiCreateDeviceInfoListExW");
-internal static ж<LazyProc> procSetupDiCreateDeviceInfoW = modsetupapi.NewProc("SetupDiCreateDeviceInfoW");
-internal static ж<LazyProc> procSetupDiDestroyDeviceInfoList = modsetupapi.NewProc("SetupDiDestroyDeviceInfoList");
-internal static ж<LazyProc> procSetupDiDestroyDriverInfoList = modsetupapi.NewProc("SetupDiDestroyDriverInfoList");
-internal static ж<LazyProc> procSetupDiEnumDeviceInfo = modsetupapi.NewProc("SetupDiEnumDeviceInfo");
-internal static ж<LazyProc> procSetupDiEnumDriverInfoW = modsetupapi.NewProc("SetupDiEnumDriverInfoW");
-internal static ж<LazyProc> procSetupDiGetClassDevsExW = modsetupapi.NewProc("SetupDiGetClassDevsExW");
-internal static ж<LazyProc> procSetupDiGetClassInstallParamsW = modsetupapi.NewProc("SetupDiGetClassInstallParamsW");
-internal static ж<LazyProc> procSetupDiGetDeviceInfoListDetailW = modsetupapi.NewProc("SetupDiGetDeviceInfoListDetailW");
-internal static ж<LazyProc> procSetupDiGetDeviceInstallParamsW = modsetupapi.NewProc("SetupDiGetDeviceInstallParamsW");
-internal static ж<LazyProc> procSetupDiGetDeviceInstanceIdW = modsetupapi.NewProc("SetupDiGetDeviceInstanceIdW");
-internal static ж<LazyProc> procSetupDiGetDevicePropertyW = modsetupapi.NewProc("SetupDiGetDevicePropertyW");
-internal static ж<LazyProc> procSetupDiGetDeviceRegistryPropertyW = modsetupapi.NewProc("SetupDiGetDeviceRegistryPropertyW");
-internal static ж<LazyProc> procSetupDiGetDriverInfoDetailW = modsetupapi.NewProc("SetupDiGetDriverInfoDetailW");
-internal static ж<LazyProc> procSetupDiGetSelectedDevice = modsetupapi.NewProc("SetupDiGetSelectedDevice");
-internal static ж<LazyProc> procSetupDiGetSelectedDriverW = modsetupapi.NewProc("SetupDiGetSelectedDriverW");
-internal static ж<LazyProc> procSetupDiOpenDevRegKey = modsetupapi.NewProc("SetupDiOpenDevRegKey");
-internal static ж<LazyProc> procSetupDiSetClassInstallParamsW = modsetupapi.NewProc("SetupDiSetClassInstallParamsW");
-internal static ж<LazyProc> procSetupDiSetDeviceInstallParamsW = modsetupapi.NewProc("SetupDiSetDeviceInstallParamsW");
-internal static ж<LazyProc> procSetupDiSetDeviceRegistryPropertyW = modsetupapi.NewProc("SetupDiSetDeviceRegistryPropertyW");
-internal static ж<LazyProc> procSetupDiSetSelectedDevice = modsetupapi.NewProc("SetupDiSetSelectedDevice");
-internal static ж<LazyProc> procSetupDiSetSelectedDriverW = modsetupapi.NewProc("SetupDiSetSelectedDriverW");
-internal static ж<LazyProc> procSetupUninstallOEMInfW = modsetupapi.NewProc("SetupUninstallOEMInfW");
-internal static ж<LazyProc> procCommandLineToArgvW = modshell32.NewProc("CommandLineToArgvW");
-internal static ж<LazyProc> procSHGetKnownFolderPath = modshell32.NewProc("SHGetKnownFolderPath");
-internal static ж<LazyProc> procShellExecuteW = modshell32.NewProc("ShellExecuteW");
-internal static ж<LazyProc> procEnumChildWindows = moduser32.NewProc("EnumChildWindows");
-internal static ж<LazyProc> procEnumWindows = moduser32.NewProc("EnumWindows");
-internal static ж<LazyProc> procExitWindowsEx = moduser32.NewProc("ExitWindowsEx");
-internal static ж<LazyProc> procGetClassNameW = moduser32.NewProc("GetClassNameW");
-internal static ж<LazyProc> procGetDesktopWindow = moduser32.NewProc("GetDesktopWindow");
-internal static ж<LazyProc> procGetForegroundWindow = moduser32.NewProc("GetForegroundWindow");
-internal static ж<LazyProc> procGetGUIThreadInfo = moduser32.NewProc("GetGUIThreadInfo");
-internal static ж<LazyProc> procGetKeyboardLayout = moduser32.NewProc("GetKeyboardLayout");
-internal static ж<LazyProc> procGetShellWindow = moduser32.NewProc("GetShellWindow");
-internal static ж<LazyProc> procGetWindowThreadProcessId = moduser32.NewProc("GetWindowThreadProcessId");
-internal static ж<LazyProc> procIsWindow = moduser32.NewProc("IsWindow");
-internal static ж<LazyProc> procIsWindowUnicode = moduser32.NewProc("IsWindowUnicode");
-internal static ж<LazyProc> procIsWindowVisible = moduser32.NewProc("IsWindowVisible");
-internal static ж<LazyProc> procLoadKeyboardLayoutW = moduser32.NewProc("LoadKeyboardLayoutW");
-internal static ж<LazyProc> procMessageBoxW = moduser32.NewProc("MessageBoxW");
-internal static ж<LazyProc> procToUnicodeEx = moduser32.NewProc("ToUnicodeEx");
-internal static ж<LazyProc> procUnloadKeyboardLayout = moduser32.NewProc("UnloadKeyboardLayout");
-internal static ж<LazyProc> procCreateEnvironmentBlock = moduserenv.NewProc("CreateEnvironmentBlock");
-internal static ж<LazyProc> procDestroyEnvironmentBlock = moduserenv.NewProc("DestroyEnvironmentBlock");
-internal static ж<LazyProc> procGetUserProfileDirectoryW = moduserenv.NewProc("GetUserProfileDirectoryW");
-internal static ж<LazyProc> procGetFileVersionInfoSizeW = modversion.NewProc("GetFileVersionInfoSizeW");
-internal static ж<LazyProc> procGetFileVersionInfoW = modversion.NewProc("GetFileVersionInfoW");
-internal static ж<LazyProc> procVerQueryValueW = modversion.NewProc("VerQueryValueW");
-internal static ж<LazyProc> proctimeBeginPeriod = modwinmm.NewProc("timeBeginPeriod");
-internal static ж<LazyProc> proctimeEndPeriod = modwinmm.NewProc("timeEndPeriod");
-internal static ж<LazyProc> procWinVerifyTrustEx = modwintrust.NewProc("WinVerifyTrustEx");
-internal static ж<LazyProc> procFreeAddrInfoW = modws2_32.NewProc("FreeAddrInfoW");
-internal static ж<LazyProc> procGetAddrInfoW = modws2_32.NewProc("GetAddrInfoW");
-internal static ж<LazyProc> procWSACleanup = modws2_32.NewProc("WSACleanup");
-internal static ж<LazyProc> procWSADuplicateSocketW = modws2_32.NewProc("WSADuplicateSocketW");
-internal static ж<LazyProc> procWSAEnumProtocolsW = modws2_32.NewProc("WSAEnumProtocolsW");
-internal static ж<LazyProc> procWSAGetOverlappedResult = modws2_32.NewProc("WSAGetOverlappedResult");
-internal static ж<LazyProc> procWSAIoctl = modws2_32.NewProc("WSAIoctl");
-internal static ж<LazyProc> procWSALookupServiceBeginW = modws2_32.NewProc("WSALookupServiceBeginW");
-internal static ж<LazyProc> procWSALookupServiceEnd = modws2_32.NewProc("WSALookupServiceEnd");
-internal static ж<LazyProc> procWSALookupServiceNextW = modws2_32.NewProc("WSALookupServiceNextW");
-internal static ж<LazyProc> procWSARecv = modws2_32.NewProc("WSARecv");
-internal static ж<LazyProc> procWSARecvFrom = modws2_32.NewProc("WSARecvFrom");
-internal static ж<LazyProc> procWSASend = modws2_32.NewProc("WSASend");
-internal static ж<LazyProc> procWSASendTo = modws2_32.NewProc("WSASendTo");
-internal static ж<LazyProc> procWSASocketW = modws2_32.NewProc("WSASocketW");
-internal static ж<LazyProc> procWSAStartup = modws2_32.NewProc("WSAStartup");
-internal static ж<LazyProc> procbind = modws2_32.NewProc("bind");
-internal static ж<LazyProc> procclosesocket = modws2_32.NewProc("closesocket");
-internal static ж<LazyProc> procconnect = modws2_32.NewProc("connect");
-internal static ж<LazyProc> procgethostbyname = modws2_32.NewProc("gethostbyname");
-internal static ж<LazyProc> procgetpeername = modws2_32.NewProc("getpeername");
-internal static ж<LazyProc> procgetprotobyname = modws2_32.NewProc("getprotobyname");
-internal static ж<LazyProc> procgetservbyname = modws2_32.NewProc("getservbyname");
-internal static ж<LazyProc> procgetsockname = modws2_32.NewProc("getsockname");
-internal static ж<LazyProc> procgetsockopt = modws2_32.NewProc("getsockopt");
-internal static ж<LazyProc> proclisten = modws2_32.NewProc("listen");
-internal static ж<LazyProc> procntohs = modws2_32.NewProc("ntohs");
-internal static ж<LazyProc> procrecvfrom = modws2_32.NewProc("recvfrom");
-internal static ж<LazyProc> procsendto = modws2_32.NewProc("sendto");
-internal static ж<LazyProc> procsetsockopt = modws2_32.NewProc("setsockopt");
-internal static ж<LazyProc> procshutdown = modws2_32.NewProc("shutdown");
-internal static ж<LazyProc> procsocket = modws2_32.NewProc("socket");
-internal static ж<LazyProc> procWTSEnumerateSessionsW = modwtsapi32.NewProc("WTSEnumerateSessionsW");
-internal static ж<LazyProc> procWTSFreeMemory = modwtsapi32.NewProc("WTSFreeMemory");
-internal static ж<LazyProc> procWTSQueryUserToken = modwtsapi32.NewProc("WTSQueryUserToken");
+internal static ж<LazyProc> procLoadLibraryW;
+internal static void initᴛprocLoadLibraryW() { procLoadLibraryW = modkernel32.NewProc("LoadLibraryW"); }
+internal static ж<LazyProc> procLoadResource;
+internal static void initᴛprocLoadResource() { procLoadResource = modkernel32.NewProc("LoadResource"); }
+internal static ж<LazyProc> procLocalAlloc;
+internal static void initᴛprocLocalAlloc() { procLocalAlloc = modkernel32.NewProc("LocalAlloc"); }
+internal static ж<LazyProc> procLocalFree;
+internal static void initᴛprocLocalFree() { procLocalFree = modkernel32.NewProc("LocalFree"); }
+internal static ж<LazyProc> procLockFileEx;
+internal static void initᴛprocLockFileEx() { procLockFileEx = modkernel32.NewProc("LockFileEx"); }
+internal static ж<LazyProc> procLockResource;
+internal static void initᴛprocLockResource() { procLockResource = modkernel32.NewProc("LockResource"); }
+internal static ж<LazyProc> procMapViewOfFile;
+internal static void initᴛprocMapViewOfFile() { procMapViewOfFile = modkernel32.NewProc("MapViewOfFile"); }
+internal static ж<LazyProc> procModule32FirstW;
+internal static void initᴛprocModule32FirstW() { procModule32FirstW = modkernel32.NewProc("Module32FirstW"); }
+internal static ж<LazyProc> procModule32NextW;
+internal static void initᴛprocModule32NextW() { procModule32NextW = modkernel32.NewProc("Module32NextW"); }
+internal static ж<LazyProc> procMoveFileExW;
+internal static void initᴛprocMoveFileExW() { procMoveFileExW = modkernel32.NewProc("MoveFileExW"); }
+internal static ж<LazyProc> procMoveFileW;
+internal static void initᴛprocMoveFileW() { procMoveFileW = modkernel32.NewProc("MoveFileW"); }
+internal static ж<LazyProc> procMultiByteToWideChar;
+internal static void initᴛprocMultiByteToWideChar() { procMultiByteToWideChar = modkernel32.NewProc("MultiByteToWideChar"); }
+internal static ж<LazyProc> procOpenEventW;
+internal static void initᴛprocOpenEventW() { procOpenEventW = modkernel32.NewProc("OpenEventW"); }
+internal static ж<LazyProc> procOpenMutexW;
+internal static void initᴛprocOpenMutexW() { procOpenMutexW = modkernel32.NewProc("OpenMutexW"); }
+internal static ж<LazyProc> procOpenProcess;
+internal static void initᴛprocOpenProcess() { procOpenProcess = modkernel32.NewProc("OpenProcess"); }
+internal static ж<LazyProc> procOpenThread;
+internal static void initᴛprocOpenThread() { procOpenThread = modkernel32.NewProc("OpenThread"); }
+internal static ж<LazyProc> procPostQueuedCompletionStatus;
+internal static void initᴛprocPostQueuedCompletionStatus() { procPostQueuedCompletionStatus = modkernel32.NewProc("PostQueuedCompletionStatus"); }
+internal static ж<LazyProc> procProcess32FirstW;
+internal static void initᴛprocProcess32FirstW() { procProcess32FirstW = modkernel32.NewProc("Process32FirstW"); }
+internal static ж<LazyProc> procProcess32NextW;
+internal static void initᴛprocProcess32NextW() { procProcess32NextW = modkernel32.NewProc("Process32NextW"); }
+internal static ж<LazyProc> procProcessIdToSessionId;
+internal static void initᴛprocProcessIdToSessionId() { procProcessIdToSessionId = modkernel32.NewProc("ProcessIdToSessionId"); }
+internal static ж<LazyProc> procPulseEvent;
+internal static void initᴛprocPulseEvent() { procPulseEvent = modkernel32.NewProc("PulseEvent"); }
+internal static ж<LazyProc> procPurgeComm;
+internal static void initᴛprocPurgeComm() { procPurgeComm = modkernel32.NewProc("PurgeComm"); }
+internal static ж<LazyProc> procQueryDosDeviceW;
+internal static void initᴛprocQueryDosDeviceW() { procQueryDosDeviceW = modkernel32.NewProc("QueryDosDeviceW"); }
+internal static ж<LazyProc> procQueryFullProcessImageNameW;
+internal static void initᴛprocQueryFullProcessImageNameW() { procQueryFullProcessImageNameW = modkernel32.NewProc("QueryFullProcessImageNameW"); }
+internal static ж<LazyProc> procQueryInformationJobObject;
+internal static void initᴛprocQueryInformationJobObject() { procQueryInformationJobObject = modkernel32.NewProc("QueryInformationJobObject"); }
+internal static ж<LazyProc> procReadConsoleW;
+internal static void initᴛprocReadConsoleW() { procReadConsoleW = modkernel32.NewProc("ReadConsoleW"); }
+internal static ж<LazyProc> procReadDirectoryChangesW;
+internal static void initᴛprocReadDirectoryChangesW() { procReadDirectoryChangesW = modkernel32.NewProc("ReadDirectoryChangesW"); }
+internal static ж<LazyProc> procReadFile;
+internal static void initᴛprocReadFile() { procReadFile = modkernel32.NewProc("ReadFile"); }
+internal static ж<LazyProc> procReadProcessMemory;
+internal static void initᴛprocReadProcessMemory() { procReadProcessMemory = modkernel32.NewProc("ReadProcessMemory"); }
+internal static ж<LazyProc> procReleaseMutex;
+internal static void initᴛprocReleaseMutex() { procReleaseMutex = modkernel32.NewProc("ReleaseMutex"); }
+internal static ж<LazyProc> procRemoveDirectoryW;
+internal static void initᴛprocRemoveDirectoryW() { procRemoveDirectoryW = modkernel32.NewProc("RemoveDirectoryW"); }
+internal static ж<LazyProc> procRemoveDllDirectory;
+internal static void initᴛprocRemoveDllDirectory() { procRemoveDllDirectory = modkernel32.NewProc("RemoveDllDirectory"); }
+internal static ж<LazyProc> procResetEvent;
+internal static void initᴛprocResetEvent() { procResetEvent = modkernel32.NewProc("ResetEvent"); }
+internal static ж<LazyProc> procResizePseudoConsole;
+internal static void initᴛprocResizePseudoConsole() { procResizePseudoConsole = modkernel32.NewProc("ResizePseudoConsole"); }
+internal static ж<LazyProc> procResumeThread;
+internal static void initᴛprocResumeThread() { procResumeThread = modkernel32.NewProc("ResumeThread"); }
+internal static ж<LazyProc> procSetCommBreak;
+internal static void initᴛprocSetCommBreak() { procSetCommBreak = modkernel32.NewProc("SetCommBreak"); }
+internal static ж<LazyProc> procSetCommMask;
+internal static void initᴛprocSetCommMask() { procSetCommMask = modkernel32.NewProc("SetCommMask"); }
+internal static ж<LazyProc> procSetCommState;
+internal static void initᴛprocSetCommState() { procSetCommState = modkernel32.NewProc("SetCommState"); }
+internal static ж<LazyProc> procSetCommTimeouts;
+internal static void initᴛprocSetCommTimeouts() { procSetCommTimeouts = modkernel32.NewProc("SetCommTimeouts"); }
+internal static ж<LazyProc> procSetConsoleCP;
+internal static void initᴛprocSetConsoleCP() { procSetConsoleCP = modkernel32.NewProc("SetConsoleCP"); }
+internal static ж<LazyProc> procSetConsoleCursorPosition;
+internal static void initᴛprocSetConsoleCursorPosition() { procSetConsoleCursorPosition = modkernel32.NewProc("SetConsoleCursorPosition"); }
+internal static ж<LazyProc> procSetConsoleMode;
+internal static void initᴛprocSetConsoleMode() { procSetConsoleMode = modkernel32.NewProc("SetConsoleMode"); }
+internal static ж<LazyProc> procSetConsoleOutputCP;
+internal static void initᴛprocSetConsoleOutputCP() { procSetConsoleOutputCP = modkernel32.NewProc("SetConsoleOutputCP"); }
+internal static ж<LazyProc> procSetCurrentDirectoryW;
+internal static void initᴛprocSetCurrentDirectoryW() { procSetCurrentDirectoryW = modkernel32.NewProc("SetCurrentDirectoryW"); }
+internal static ж<LazyProc> procSetDefaultDllDirectories;
+internal static void initᴛprocSetDefaultDllDirectories() { procSetDefaultDllDirectories = modkernel32.NewProc("SetDefaultDllDirectories"); }
+internal static ж<LazyProc> procSetDllDirectoryW;
+internal static void initᴛprocSetDllDirectoryW() { procSetDllDirectoryW = modkernel32.NewProc("SetDllDirectoryW"); }
+internal static ж<LazyProc> procSetEndOfFile;
+internal static void initᴛprocSetEndOfFile() { procSetEndOfFile = modkernel32.NewProc("SetEndOfFile"); }
+internal static ж<LazyProc> procSetEnvironmentVariableW;
+internal static void initᴛprocSetEnvironmentVariableW() { procSetEnvironmentVariableW = modkernel32.NewProc("SetEnvironmentVariableW"); }
+internal static ж<LazyProc> procSetErrorMode;
+internal static void initᴛprocSetErrorMode() { procSetErrorMode = modkernel32.NewProc("SetErrorMode"); }
+internal static ж<LazyProc> procSetEvent;
+internal static void initᴛprocSetEvent() { procSetEvent = modkernel32.NewProc("SetEvent"); }
+internal static ж<LazyProc> procSetFileAttributesW;
+internal static void initᴛprocSetFileAttributesW() { procSetFileAttributesW = modkernel32.NewProc("SetFileAttributesW"); }
+internal static ж<LazyProc> procSetFileCompletionNotificationModes;
+internal static void initᴛprocSetFileCompletionNotificationModes() { procSetFileCompletionNotificationModes = modkernel32.NewProc("SetFileCompletionNotificationModes"); }
+internal static ж<LazyProc> procSetFileInformationByHandle;
+internal static void initᴛprocSetFileInformationByHandle() { procSetFileInformationByHandle = modkernel32.NewProc("SetFileInformationByHandle"); }
+internal static ж<LazyProc> procSetFilePointer;
+internal static void initᴛprocSetFilePointer() { procSetFilePointer = modkernel32.NewProc("SetFilePointer"); }
+internal static ж<LazyProc> procSetFileTime;
+internal static void initᴛprocSetFileTime() { procSetFileTime = modkernel32.NewProc("SetFileTime"); }
+internal static ж<LazyProc> procSetFileValidData;
+internal static void initᴛprocSetFileValidData() { procSetFileValidData = modkernel32.NewProc("SetFileValidData"); }
+internal static ж<LazyProc> procSetHandleInformation;
+internal static void initᴛprocSetHandleInformation() { procSetHandleInformation = modkernel32.NewProc("SetHandleInformation"); }
+internal static ж<LazyProc> procSetInformationJobObject;
+internal static void initᴛprocSetInformationJobObject() { procSetInformationJobObject = modkernel32.NewProc("SetInformationJobObject"); }
+internal static ж<LazyProc> procSetNamedPipeHandleState;
+internal static void initᴛprocSetNamedPipeHandleState() { procSetNamedPipeHandleState = modkernel32.NewProc("SetNamedPipeHandleState"); }
+internal static ж<LazyProc> procSetPriorityClass;
+internal static void initᴛprocSetPriorityClass() { procSetPriorityClass = modkernel32.NewProc("SetPriorityClass"); }
+internal static ж<LazyProc> procSetProcessPriorityBoost;
+internal static void initᴛprocSetProcessPriorityBoost() { procSetProcessPriorityBoost = modkernel32.NewProc("SetProcessPriorityBoost"); }
+internal static ж<LazyProc> procSetProcessShutdownParameters;
+internal static void initᴛprocSetProcessShutdownParameters() { procSetProcessShutdownParameters = modkernel32.NewProc("SetProcessShutdownParameters"); }
+internal static ж<LazyProc> procSetProcessWorkingSetSizeEx;
+internal static void initᴛprocSetProcessWorkingSetSizeEx() { procSetProcessWorkingSetSizeEx = modkernel32.NewProc("SetProcessWorkingSetSizeEx"); }
+internal static ж<LazyProc> procSetStdHandle;
+internal static void initᴛprocSetStdHandle() { procSetStdHandle = modkernel32.NewProc("SetStdHandle"); }
+internal static ж<LazyProc> procSetVolumeLabelW;
+internal static void initᴛprocSetVolumeLabelW() { procSetVolumeLabelW = modkernel32.NewProc("SetVolumeLabelW"); }
+internal static ж<LazyProc> procSetVolumeMountPointW;
+internal static void initᴛprocSetVolumeMountPointW() { procSetVolumeMountPointW = modkernel32.NewProc("SetVolumeMountPointW"); }
+internal static ж<LazyProc> procSetupComm;
+internal static void initᴛprocSetupComm() { procSetupComm = modkernel32.NewProc("SetupComm"); }
+internal static ж<LazyProc> procSizeofResource;
+internal static void initᴛprocSizeofResource() { procSizeofResource = modkernel32.NewProc("SizeofResource"); }
+internal static ж<LazyProc> procSleepEx;
+internal static void initᴛprocSleepEx() { procSleepEx = modkernel32.NewProc("SleepEx"); }
+internal static ж<LazyProc> procTerminateJobObject;
+internal static void initᴛprocTerminateJobObject() { procTerminateJobObject = modkernel32.NewProc("TerminateJobObject"); }
+internal static ж<LazyProc> procTerminateProcess;
+internal static void initᴛprocTerminateProcess() { procTerminateProcess = modkernel32.NewProc("TerminateProcess"); }
+internal static ж<LazyProc> procThread32First;
+internal static void initᴛprocThread32First() { procThread32First = modkernel32.NewProc("Thread32First"); }
+internal static ж<LazyProc> procThread32Next;
+internal static void initᴛprocThread32Next() { procThread32Next = modkernel32.NewProc("Thread32Next"); }
+internal static ж<LazyProc> procUnlockFileEx;
+internal static void initᴛprocUnlockFileEx() { procUnlockFileEx = modkernel32.NewProc("UnlockFileEx"); }
+internal static ж<LazyProc> procUnmapViewOfFile;
+internal static void initᴛprocUnmapViewOfFile() { procUnmapViewOfFile = modkernel32.NewProc("UnmapViewOfFile"); }
+internal static ж<LazyProc> procUpdateProcThreadAttribute;
+internal static void initᴛprocUpdateProcThreadAttribute() { procUpdateProcThreadAttribute = modkernel32.NewProc("UpdateProcThreadAttribute"); }
+internal static ж<LazyProc> procVirtualAlloc;
+internal static void initᴛprocVirtualAlloc() { procVirtualAlloc = modkernel32.NewProc("VirtualAlloc"); }
+internal static ж<LazyProc> procVirtualFree;
+internal static void initᴛprocVirtualFree() { procVirtualFree = modkernel32.NewProc("VirtualFree"); }
+internal static ж<LazyProc> procVirtualLock;
+internal static void initᴛprocVirtualLock() { procVirtualLock = modkernel32.NewProc("VirtualLock"); }
+internal static ж<LazyProc> procVirtualProtect;
+internal static void initᴛprocVirtualProtect() { procVirtualProtect = modkernel32.NewProc("VirtualProtect"); }
+internal static ж<LazyProc> procVirtualProtectEx;
+internal static void initᴛprocVirtualProtectEx() { procVirtualProtectEx = modkernel32.NewProc("VirtualProtectEx"); }
+internal static ж<LazyProc> procVirtualQuery;
+internal static void initᴛprocVirtualQuery() { procVirtualQuery = modkernel32.NewProc("VirtualQuery"); }
+internal static ж<LazyProc> procVirtualQueryEx;
+internal static void initᴛprocVirtualQueryEx() { procVirtualQueryEx = modkernel32.NewProc("VirtualQueryEx"); }
+internal static ж<LazyProc> procVirtualUnlock;
+internal static void initᴛprocVirtualUnlock() { procVirtualUnlock = modkernel32.NewProc("VirtualUnlock"); }
+internal static ж<LazyProc> procWTSGetActiveConsoleSessionId;
+internal static void initᴛprocWTSGetActiveConsoleSessionId() { procWTSGetActiveConsoleSessionId = modkernel32.NewProc("WTSGetActiveConsoleSessionId"); }
+internal static ж<LazyProc> procWaitCommEvent;
+internal static void initᴛprocWaitCommEvent() { procWaitCommEvent = modkernel32.NewProc("WaitCommEvent"); }
+internal static ж<LazyProc> procWaitForMultipleObjects;
+internal static void initᴛprocWaitForMultipleObjects() { procWaitForMultipleObjects = modkernel32.NewProc("WaitForMultipleObjects"); }
+internal static ж<LazyProc> procWaitForSingleObject;
+internal static void initᴛprocWaitForSingleObject() { procWaitForSingleObject = modkernel32.NewProc("WaitForSingleObject"); }
+internal static ж<LazyProc> procWriteConsoleW;
+internal static void initᴛprocWriteConsoleW() { procWriteConsoleW = modkernel32.NewProc("WriteConsoleW"); }
+internal static ж<LazyProc> procWriteFile;
+internal static void initᴛprocWriteFile() { procWriteFile = modkernel32.NewProc("WriteFile"); }
+internal static ж<LazyProc> procWriteProcessMemory;
+internal static void initᴛprocWriteProcessMemory() { procWriteProcessMemory = modkernel32.NewProc("WriteProcessMemory"); }
+internal static ж<LazyProc> procAcceptEx;
+internal static void initᴛprocAcceptEx() { procAcceptEx = modmswsock.NewProc("AcceptEx"); }
+internal static ж<LazyProc> procGetAcceptExSockaddrs;
+internal static void initᴛprocGetAcceptExSockaddrs() { procGetAcceptExSockaddrs = modmswsock.NewProc("GetAcceptExSockaddrs"); }
+internal static ж<LazyProc> procTransmitFile;
+internal static void initᴛprocTransmitFile() { procTransmitFile = modmswsock.NewProc("TransmitFile"); }
+internal static ж<LazyProc> procNetApiBufferFree;
+internal static void initᴛprocNetApiBufferFree() { procNetApiBufferFree = modnetapi32.NewProc("NetApiBufferFree"); }
+internal static ж<LazyProc> procNetGetJoinInformation;
+internal static void initᴛprocNetGetJoinInformation() { procNetGetJoinInformation = modnetapi32.NewProc("NetGetJoinInformation"); }
+internal static ж<LazyProc> procNetUserEnum;
+internal static void initᴛprocNetUserEnum() { procNetUserEnum = modnetapi32.NewProc("NetUserEnum"); }
+internal static ж<LazyProc> procNetUserGetInfo;
+internal static void initᴛprocNetUserGetInfo() { procNetUserGetInfo = modnetapi32.NewProc("NetUserGetInfo"); }
+internal static ж<LazyProc> procNtCreateFile;
+internal static void initᴛprocNtCreateFile() { procNtCreateFile = modntdll.NewProc("NtCreateFile"); }
+internal static ж<LazyProc> procNtCreateNamedPipeFile;
+internal static void initᴛprocNtCreateNamedPipeFile() { procNtCreateNamedPipeFile = modntdll.NewProc("NtCreateNamedPipeFile"); }
+internal static ж<LazyProc> procNtQueryEaFile;
+internal static void initᴛprocNtQueryEaFile() { procNtQueryEaFile = modntdll.NewProc("NtQueryEaFile"); }
+internal static ж<LazyProc> procNtQueryInformationFile;
+internal static void initᴛprocNtQueryInformationFile() { procNtQueryInformationFile = modntdll.NewProc("NtQueryInformationFile"); }
+internal static ж<LazyProc> procNtQueryInformationProcess;
+internal static void initᴛprocNtQueryInformationProcess() { procNtQueryInformationProcess = modntdll.NewProc("NtQueryInformationProcess"); }
+internal static ж<LazyProc> procNtQuerySystemInformation;
+internal static void initᴛprocNtQuerySystemInformation() { procNtQuerySystemInformation = modntdll.NewProc("NtQuerySystemInformation"); }
+internal static ж<LazyProc> procNtSetEaFile;
+internal static void initᴛprocNtSetEaFile() { procNtSetEaFile = modntdll.NewProc("NtSetEaFile"); }
+internal static ж<LazyProc> procNtSetInformationFile;
+internal static void initᴛprocNtSetInformationFile() { procNtSetInformationFile = modntdll.NewProc("NtSetInformationFile"); }
+internal static ж<LazyProc> procNtSetInformationProcess;
+internal static void initᴛprocNtSetInformationProcess() { procNtSetInformationProcess = modntdll.NewProc("NtSetInformationProcess"); }
+internal static ж<LazyProc> procNtSetSystemInformation;
+internal static void initᴛprocNtSetSystemInformation() { procNtSetSystemInformation = modntdll.NewProc("NtSetSystemInformation"); }
+internal static ж<LazyProc> procRtlAddFunctionTable;
+internal static void initᴛprocRtlAddFunctionTable() { procRtlAddFunctionTable = modntdll.NewProc("RtlAddFunctionTable"); }
+internal static ж<LazyProc> procRtlDefaultNpAcl;
+internal static void initᴛprocRtlDefaultNpAcl() { procRtlDefaultNpAcl = modntdll.NewProc("RtlDefaultNpAcl"); }
+internal static ж<LazyProc> procRtlDeleteFunctionTable;
+internal static void initᴛprocRtlDeleteFunctionTable() { procRtlDeleteFunctionTable = modntdll.NewProc("RtlDeleteFunctionTable"); }
+internal static ж<LazyProc> procRtlDosPathNameToNtPathName_U_WithStatus;
+internal static void initᴛprocRtlDosPathNameToNtPathName_U_WithStatus() { procRtlDosPathNameToNtPathName_U_WithStatus = modntdll.NewProc("RtlDosPathNameToNtPathName_U_WithStatus"); }
+internal static ж<LazyProc> procRtlDosPathNameToRelativeNtPathName_U_WithStatus;
+internal static void initᴛprocRtlDosPathNameToRelativeNtPathName_U_WithStatus() { procRtlDosPathNameToRelativeNtPathName_U_WithStatus = modntdll.NewProc("RtlDosPathNameToRelativeNtPathName_U_WithStatus"); }
+internal static ж<LazyProc> procRtlGetCurrentPeb;
+internal static void initᴛprocRtlGetCurrentPeb() { procRtlGetCurrentPeb = modntdll.NewProc("RtlGetCurrentPeb"); }
+internal static ж<LazyProc> procRtlGetNtVersionNumbers;
+internal static void initᴛprocRtlGetNtVersionNumbers() { procRtlGetNtVersionNumbers = modntdll.NewProc("RtlGetNtVersionNumbers"); }
+internal static ж<LazyProc> procRtlGetVersion;
+internal static void initᴛprocRtlGetVersion() { procRtlGetVersion = modntdll.NewProc("RtlGetVersion"); }
+internal static ж<LazyProc> procRtlInitString;
+internal static void initᴛprocRtlInitString() { procRtlInitString = modntdll.NewProc("RtlInitString"); }
+internal static ж<LazyProc> procRtlInitUnicodeString;
+internal static void initᴛprocRtlInitUnicodeString() { procRtlInitUnicodeString = modntdll.NewProc("RtlInitUnicodeString"); }
+internal static ж<LazyProc> procRtlNtStatusToDosErrorNoTeb;
+internal static void initᴛprocRtlNtStatusToDosErrorNoTeb() { procRtlNtStatusToDosErrorNoTeb = modntdll.NewProc("RtlNtStatusToDosErrorNoTeb"); }
+internal static ж<LazyProc> procCLSIDFromString;
+internal static void initᴛprocCLSIDFromString() { procCLSIDFromString = modole32.NewProc("CLSIDFromString"); }
+internal static ж<LazyProc> procCoCreateGuid;
+internal static void initᴛprocCoCreateGuid() { procCoCreateGuid = modole32.NewProc("CoCreateGuid"); }
+internal static ж<LazyProc> procCoGetObject;
+internal static void initᴛprocCoGetObject() { procCoGetObject = modole32.NewProc("CoGetObject"); }
+internal static ж<LazyProc> procCoInitializeEx;
+internal static void initᴛprocCoInitializeEx() { procCoInitializeEx = modole32.NewProc("CoInitializeEx"); }
+internal static ж<LazyProc> procCoTaskMemFree;
+internal static void initᴛprocCoTaskMemFree() { procCoTaskMemFree = modole32.NewProc("CoTaskMemFree"); }
+internal static ж<LazyProc> procCoUninitialize;
+internal static void initᴛprocCoUninitialize() { procCoUninitialize = modole32.NewProc("CoUninitialize"); }
+internal static ж<LazyProc> procStringFromGUID2;
+internal static void initᴛprocStringFromGUID2() { procStringFromGUID2 = modole32.NewProc("StringFromGUID2"); }
+internal static ж<LazyProc> procEnumProcessModules;
+internal static void initᴛprocEnumProcessModules() { procEnumProcessModules = modpsapi.NewProc("EnumProcessModules"); }
+internal static ж<LazyProc> procEnumProcessModulesEx;
+internal static void initᴛprocEnumProcessModulesEx() { procEnumProcessModulesEx = modpsapi.NewProc("EnumProcessModulesEx"); }
+internal static ж<LazyProc> procEnumProcesses;
+internal static void initᴛprocEnumProcesses() { procEnumProcesses = modpsapi.NewProc("EnumProcesses"); }
+internal static ж<LazyProc> procGetModuleBaseNameW;
+internal static void initᴛprocGetModuleBaseNameW() { procGetModuleBaseNameW = modpsapi.NewProc("GetModuleBaseNameW"); }
+internal static ж<LazyProc> procGetModuleFileNameExW;
+internal static void initᴛprocGetModuleFileNameExW() { procGetModuleFileNameExW = modpsapi.NewProc("GetModuleFileNameExW"); }
+internal static ж<LazyProc> procGetModuleInformation;
+internal static void initᴛprocGetModuleInformation() { procGetModuleInformation = modpsapi.NewProc("GetModuleInformation"); }
+internal static ж<LazyProc> procQueryWorkingSetEx;
+internal static void initᴛprocQueryWorkingSetEx() { procQueryWorkingSetEx = modpsapi.NewProc("QueryWorkingSetEx"); }
+internal static ж<LazyProc> procSubscribeServiceChangeNotifications;
+internal static void initᴛprocSubscribeServiceChangeNotifications() { procSubscribeServiceChangeNotifications = modsechost.NewProc("SubscribeServiceChangeNotifications"); }
+internal static ж<LazyProc> procUnsubscribeServiceChangeNotifications;
+internal static void initᴛprocUnsubscribeServiceChangeNotifications() { procUnsubscribeServiceChangeNotifications = modsechost.NewProc("UnsubscribeServiceChangeNotifications"); }
+internal static ж<LazyProc> procGetUserNameExW;
+internal static void initᴛprocGetUserNameExW() { procGetUserNameExW = modsecur32.NewProc("GetUserNameExW"); }
+internal static ж<LazyProc> procTranslateNameW;
+internal static void initᴛprocTranslateNameW() { procTranslateNameW = modsecur32.NewProc("TranslateNameW"); }
+internal static ж<LazyProc> procSetupDiBuildDriverInfoList;
+internal static void initᴛprocSetupDiBuildDriverInfoList() { procSetupDiBuildDriverInfoList = modsetupapi.NewProc("SetupDiBuildDriverInfoList"); }
+internal static ж<LazyProc> procSetupDiCallClassInstaller;
+internal static void initᴛprocSetupDiCallClassInstaller() { procSetupDiCallClassInstaller = modsetupapi.NewProc("SetupDiCallClassInstaller"); }
+internal static ж<LazyProc> procSetupDiCancelDriverInfoSearch;
+internal static void initᴛprocSetupDiCancelDriverInfoSearch() { procSetupDiCancelDriverInfoSearch = modsetupapi.NewProc("SetupDiCancelDriverInfoSearch"); }
+internal static ж<LazyProc> procSetupDiClassGuidsFromNameExW;
+internal static void initᴛprocSetupDiClassGuidsFromNameExW() { procSetupDiClassGuidsFromNameExW = modsetupapi.NewProc("SetupDiClassGuidsFromNameExW"); }
+internal static ж<LazyProc> procSetupDiClassNameFromGuidExW;
+internal static void initᴛprocSetupDiClassNameFromGuidExW() { procSetupDiClassNameFromGuidExW = modsetupapi.NewProc("SetupDiClassNameFromGuidExW"); }
+internal static ж<LazyProc> procSetupDiCreateDeviceInfoListExW;
+internal static void initᴛprocSetupDiCreateDeviceInfoListExW() { procSetupDiCreateDeviceInfoListExW = modsetupapi.NewProc("SetupDiCreateDeviceInfoListExW"); }
+internal static ж<LazyProc> procSetupDiCreateDeviceInfoW;
+internal static void initᴛprocSetupDiCreateDeviceInfoW() { procSetupDiCreateDeviceInfoW = modsetupapi.NewProc("SetupDiCreateDeviceInfoW"); }
+internal static ж<LazyProc> procSetupDiDestroyDeviceInfoList;
+internal static void initᴛprocSetupDiDestroyDeviceInfoList() { procSetupDiDestroyDeviceInfoList = modsetupapi.NewProc("SetupDiDestroyDeviceInfoList"); }
+internal static ж<LazyProc> procSetupDiDestroyDriverInfoList;
+internal static void initᴛprocSetupDiDestroyDriverInfoList() { procSetupDiDestroyDriverInfoList = modsetupapi.NewProc("SetupDiDestroyDriverInfoList"); }
+internal static ж<LazyProc> procSetupDiEnumDeviceInfo;
+internal static void initᴛprocSetupDiEnumDeviceInfo() { procSetupDiEnumDeviceInfo = modsetupapi.NewProc("SetupDiEnumDeviceInfo"); }
+internal static ж<LazyProc> procSetupDiEnumDriverInfoW;
+internal static void initᴛprocSetupDiEnumDriverInfoW() { procSetupDiEnumDriverInfoW = modsetupapi.NewProc("SetupDiEnumDriverInfoW"); }
+internal static ж<LazyProc> procSetupDiGetClassDevsExW;
+internal static void initᴛprocSetupDiGetClassDevsExW() { procSetupDiGetClassDevsExW = modsetupapi.NewProc("SetupDiGetClassDevsExW"); }
+internal static ж<LazyProc> procSetupDiGetClassInstallParamsW;
+internal static void initᴛprocSetupDiGetClassInstallParamsW() { procSetupDiGetClassInstallParamsW = modsetupapi.NewProc("SetupDiGetClassInstallParamsW"); }
+internal static ж<LazyProc> procSetupDiGetDeviceInfoListDetailW;
+internal static void initᴛprocSetupDiGetDeviceInfoListDetailW() { procSetupDiGetDeviceInfoListDetailW = modsetupapi.NewProc("SetupDiGetDeviceInfoListDetailW"); }
+internal static ж<LazyProc> procSetupDiGetDeviceInstallParamsW;
+internal static void initᴛprocSetupDiGetDeviceInstallParamsW() { procSetupDiGetDeviceInstallParamsW = modsetupapi.NewProc("SetupDiGetDeviceInstallParamsW"); }
+internal static ж<LazyProc> procSetupDiGetDeviceInstanceIdW;
+internal static void initᴛprocSetupDiGetDeviceInstanceIdW() { procSetupDiGetDeviceInstanceIdW = modsetupapi.NewProc("SetupDiGetDeviceInstanceIdW"); }
+internal static ж<LazyProc> procSetupDiGetDevicePropertyW;
+internal static void initᴛprocSetupDiGetDevicePropertyW() { procSetupDiGetDevicePropertyW = modsetupapi.NewProc("SetupDiGetDevicePropertyW"); }
+internal static ж<LazyProc> procSetupDiGetDeviceRegistryPropertyW;
+internal static void initᴛprocSetupDiGetDeviceRegistryPropertyW() { procSetupDiGetDeviceRegistryPropertyW = modsetupapi.NewProc("SetupDiGetDeviceRegistryPropertyW"); }
+internal static ж<LazyProc> procSetupDiGetDriverInfoDetailW;
+internal static void initᴛprocSetupDiGetDriverInfoDetailW() { procSetupDiGetDriverInfoDetailW = modsetupapi.NewProc("SetupDiGetDriverInfoDetailW"); }
+internal static ж<LazyProc> procSetupDiGetSelectedDevice;
+internal static void initᴛprocSetupDiGetSelectedDevice() { procSetupDiGetSelectedDevice = modsetupapi.NewProc("SetupDiGetSelectedDevice"); }
+internal static ж<LazyProc> procSetupDiGetSelectedDriverW;
+internal static void initᴛprocSetupDiGetSelectedDriverW() { procSetupDiGetSelectedDriverW = modsetupapi.NewProc("SetupDiGetSelectedDriverW"); }
+internal static ж<LazyProc> procSetupDiOpenDevRegKey;
+internal static void initᴛprocSetupDiOpenDevRegKey() { procSetupDiOpenDevRegKey = modsetupapi.NewProc("SetupDiOpenDevRegKey"); }
+internal static ж<LazyProc> procSetupDiSetClassInstallParamsW;
+internal static void initᴛprocSetupDiSetClassInstallParamsW() { procSetupDiSetClassInstallParamsW = modsetupapi.NewProc("SetupDiSetClassInstallParamsW"); }
+internal static ж<LazyProc> procSetupDiSetDeviceInstallParamsW;
+internal static void initᴛprocSetupDiSetDeviceInstallParamsW() { procSetupDiSetDeviceInstallParamsW = modsetupapi.NewProc("SetupDiSetDeviceInstallParamsW"); }
+internal static ж<LazyProc> procSetupDiSetDeviceRegistryPropertyW;
+internal static void initᴛprocSetupDiSetDeviceRegistryPropertyW() { procSetupDiSetDeviceRegistryPropertyW = modsetupapi.NewProc("SetupDiSetDeviceRegistryPropertyW"); }
+internal static ж<LazyProc> procSetupDiSetSelectedDevice;
+internal static void initᴛprocSetupDiSetSelectedDevice() { procSetupDiSetSelectedDevice = modsetupapi.NewProc("SetupDiSetSelectedDevice"); }
+internal static ж<LazyProc> procSetupDiSetSelectedDriverW;
+internal static void initᴛprocSetupDiSetSelectedDriverW() { procSetupDiSetSelectedDriverW = modsetupapi.NewProc("SetupDiSetSelectedDriverW"); }
+internal static ж<LazyProc> procSetupUninstallOEMInfW;
+internal static void initᴛprocSetupUninstallOEMInfW() { procSetupUninstallOEMInfW = modsetupapi.NewProc("SetupUninstallOEMInfW"); }
+internal static ж<LazyProc> procCommandLineToArgvW;
+internal static void initᴛprocCommandLineToArgvW() { procCommandLineToArgvW = modshell32.NewProc("CommandLineToArgvW"); }
+internal static ж<LazyProc> procSHGetKnownFolderPath;
+internal static void initᴛprocSHGetKnownFolderPath() { procSHGetKnownFolderPath = modshell32.NewProc("SHGetKnownFolderPath"); }
+internal static ж<LazyProc> procShellExecuteW;
+internal static void initᴛprocShellExecuteW() { procShellExecuteW = modshell32.NewProc("ShellExecuteW"); }
+internal static ж<LazyProc> procEnumChildWindows;
+internal static void initᴛprocEnumChildWindows() { procEnumChildWindows = moduser32.NewProc("EnumChildWindows"); }
+internal static ж<LazyProc> procEnumWindows;
+internal static void initᴛprocEnumWindows() { procEnumWindows = moduser32.NewProc("EnumWindows"); }
+internal static ж<LazyProc> procExitWindowsEx;
+internal static void initᴛprocExitWindowsEx() { procExitWindowsEx = moduser32.NewProc("ExitWindowsEx"); }
+internal static ж<LazyProc> procGetClassNameW;
+internal static void initᴛprocGetClassNameW() { procGetClassNameW = moduser32.NewProc("GetClassNameW"); }
+internal static ж<LazyProc> procGetDesktopWindow;
+internal static void initᴛprocGetDesktopWindow() { procGetDesktopWindow = moduser32.NewProc("GetDesktopWindow"); }
+internal static ж<LazyProc> procGetForegroundWindow;
+internal static void initᴛprocGetForegroundWindow() { procGetForegroundWindow = moduser32.NewProc("GetForegroundWindow"); }
+internal static ж<LazyProc> procGetGUIThreadInfo;
+internal static void initᴛprocGetGUIThreadInfo() { procGetGUIThreadInfo = moduser32.NewProc("GetGUIThreadInfo"); }
+internal static ж<LazyProc> procGetKeyboardLayout;
+internal static void initᴛprocGetKeyboardLayout() { procGetKeyboardLayout = moduser32.NewProc("GetKeyboardLayout"); }
+internal static ж<LazyProc> procGetShellWindow;
+internal static void initᴛprocGetShellWindow() { procGetShellWindow = moduser32.NewProc("GetShellWindow"); }
+internal static ж<LazyProc> procGetWindowThreadProcessId;
+internal static void initᴛprocGetWindowThreadProcessId() { procGetWindowThreadProcessId = moduser32.NewProc("GetWindowThreadProcessId"); }
+internal static ж<LazyProc> procIsWindow;
+internal static void initᴛprocIsWindow() { procIsWindow = moduser32.NewProc("IsWindow"); }
+internal static ж<LazyProc> procIsWindowUnicode;
+internal static void initᴛprocIsWindowUnicode() { procIsWindowUnicode = moduser32.NewProc("IsWindowUnicode"); }
+internal static ж<LazyProc> procIsWindowVisible;
+internal static void initᴛprocIsWindowVisible() { procIsWindowVisible = moduser32.NewProc("IsWindowVisible"); }
+internal static ж<LazyProc> procLoadKeyboardLayoutW;
+internal static void initᴛprocLoadKeyboardLayoutW() { procLoadKeyboardLayoutW = moduser32.NewProc("LoadKeyboardLayoutW"); }
+internal static ж<LazyProc> procMessageBoxW;
+internal static void initᴛprocMessageBoxW() { procMessageBoxW = moduser32.NewProc("MessageBoxW"); }
+internal static ж<LazyProc> procToUnicodeEx;
+internal static void initᴛprocToUnicodeEx() { procToUnicodeEx = moduser32.NewProc("ToUnicodeEx"); }
+internal static ж<LazyProc> procUnloadKeyboardLayout;
+internal static void initᴛprocUnloadKeyboardLayout() { procUnloadKeyboardLayout = moduser32.NewProc("UnloadKeyboardLayout"); }
+internal static ж<LazyProc> procCreateEnvironmentBlock;
+internal static void initᴛprocCreateEnvironmentBlock() { procCreateEnvironmentBlock = moduserenv.NewProc("CreateEnvironmentBlock"); }
+internal static ж<LazyProc> procDestroyEnvironmentBlock;
+internal static void initᴛprocDestroyEnvironmentBlock() { procDestroyEnvironmentBlock = moduserenv.NewProc("DestroyEnvironmentBlock"); }
+internal static ж<LazyProc> procGetUserProfileDirectoryW;
+internal static void initᴛprocGetUserProfileDirectoryW() { procGetUserProfileDirectoryW = moduserenv.NewProc("GetUserProfileDirectoryW"); }
+internal static ж<LazyProc> procGetFileVersionInfoSizeW;
+internal static void initᴛprocGetFileVersionInfoSizeW() { procGetFileVersionInfoSizeW = modversion.NewProc("GetFileVersionInfoSizeW"); }
+internal static ж<LazyProc> procGetFileVersionInfoW;
+internal static void initᴛprocGetFileVersionInfoW() { procGetFileVersionInfoW = modversion.NewProc("GetFileVersionInfoW"); }
+internal static ж<LazyProc> procVerQueryValueW;
+internal static void initᴛprocVerQueryValueW() { procVerQueryValueW = modversion.NewProc("VerQueryValueW"); }
+internal static ж<LazyProc> proctimeBeginPeriod;
+internal static void initᴛproctimeBeginPeriod() { proctimeBeginPeriod = modwinmm.NewProc("timeBeginPeriod"); }
+internal static ж<LazyProc> proctimeEndPeriod;
+internal static void initᴛproctimeEndPeriod() { proctimeEndPeriod = modwinmm.NewProc("timeEndPeriod"); }
+internal static ж<LazyProc> procWinVerifyTrustEx;
+internal static void initᴛprocWinVerifyTrustEx() { procWinVerifyTrustEx = modwintrust.NewProc("WinVerifyTrustEx"); }
+internal static ж<LazyProc> procFreeAddrInfoW;
+internal static void initᴛprocFreeAddrInfoW() { procFreeAddrInfoW = modws2_32.NewProc("FreeAddrInfoW"); }
+internal static ж<LazyProc> procGetAddrInfoW;
+internal static void initᴛprocGetAddrInfoW() { procGetAddrInfoW = modws2_32.NewProc("GetAddrInfoW"); }
+internal static ж<LazyProc> procWSACleanup;
+internal static void initᴛprocWSACleanup() { procWSACleanup = modws2_32.NewProc("WSACleanup"); }
+internal static ж<LazyProc> procWSADuplicateSocketW;
+internal static void initᴛprocWSADuplicateSocketW() { procWSADuplicateSocketW = modws2_32.NewProc("WSADuplicateSocketW"); }
+internal static ж<LazyProc> procWSAEnumProtocolsW;
+internal static void initᴛprocWSAEnumProtocolsW() { procWSAEnumProtocolsW = modws2_32.NewProc("WSAEnumProtocolsW"); }
+internal static ж<LazyProc> procWSAGetOverlappedResult;
+internal static void initᴛprocWSAGetOverlappedResult() { procWSAGetOverlappedResult = modws2_32.NewProc("WSAGetOverlappedResult"); }
+internal static ж<LazyProc> procWSAIoctl;
+internal static void initᴛprocWSAIoctl() { procWSAIoctl = modws2_32.NewProc("WSAIoctl"); }
+internal static ж<LazyProc> procWSALookupServiceBeginW;
+internal static void initᴛprocWSALookupServiceBeginW() { procWSALookupServiceBeginW = modws2_32.NewProc("WSALookupServiceBeginW"); }
+internal static ж<LazyProc> procWSALookupServiceEnd;
+internal static void initᴛprocWSALookupServiceEnd() { procWSALookupServiceEnd = modws2_32.NewProc("WSALookupServiceEnd"); }
+internal static ж<LazyProc> procWSALookupServiceNextW;
+internal static void initᴛprocWSALookupServiceNextW() { procWSALookupServiceNextW = modws2_32.NewProc("WSALookupServiceNextW"); }
+internal static ж<LazyProc> procWSARecv;
+internal static void initᴛprocWSARecv() { procWSARecv = modws2_32.NewProc("WSARecv"); }
+internal static ж<LazyProc> procWSARecvFrom;
+internal static void initᴛprocWSARecvFrom() { procWSARecvFrom = modws2_32.NewProc("WSARecvFrom"); }
+internal static ж<LazyProc> procWSASend;
+internal static void initᴛprocWSASend() { procWSASend = modws2_32.NewProc("WSASend"); }
+internal static ж<LazyProc> procWSASendTo;
+internal static void initᴛprocWSASendTo() { procWSASendTo = modws2_32.NewProc("WSASendTo"); }
+internal static ж<LazyProc> procWSASocketW;
+internal static void initᴛprocWSASocketW() { procWSASocketW = modws2_32.NewProc("WSASocketW"); }
+internal static ж<LazyProc> procWSAStartup;
+internal static void initᴛprocWSAStartup() { procWSAStartup = modws2_32.NewProc("WSAStartup"); }
+internal static ж<LazyProc> procbind;
+internal static void initᴛprocbind() { procbind = modws2_32.NewProc("bind"); }
+internal static ж<LazyProc> procclosesocket;
+internal static void initᴛprocclosesocket() { procclosesocket = modws2_32.NewProc("closesocket"); }
+internal static ж<LazyProc> procconnect;
+internal static void initᴛprocconnect() { procconnect = modws2_32.NewProc("connect"); }
+internal static ж<LazyProc> procgethostbyname;
+internal static void initᴛprocgethostbyname() { procgethostbyname = modws2_32.NewProc("gethostbyname"); }
+internal static ж<LazyProc> procgetpeername;
+internal static void initᴛprocgetpeername() { procgetpeername = modws2_32.NewProc("getpeername"); }
+internal static ж<LazyProc> procgetprotobyname;
+internal static void initᴛprocgetprotobyname() { procgetprotobyname = modws2_32.NewProc("getprotobyname"); }
+internal static ж<LazyProc> procgetservbyname;
+internal static void initᴛprocgetservbyname() { procgetservbyname = modws2_32.NewProc("getservbyname"); }
+internal static ж<LazyProc> procgetsockname;
+internal static void initᴛprocgetsockname() { procgetsockname = modws2_32.NewProc("getsockname"); }
+internal static ж<LazyProc> procgetsockopt;
+internal static void initᴛprocgetsockopt() { procgetsockopt = modws2_32.NewProc("getsockopt"); }
+internal static ж<LazyProc> proclisten;
+internal static void initᴛproclisten() { proclisten = modws2_32.NewProc("listen"); }
+internal static ж<LazyProc> procntohs;
+internal static void initᴛprocntohs() { procntohs = modws2_32.NewProc("ntohs"); }
+internal static ж<LazyProc> procrecvfrom;
+internal static void initᴛprocrecvfrom() { procrecvfrom = modws2_32.NewProc("recvfrom"); }
+internal static ж<LazyProc> procsendto;
+internal static void initᴛprocsendto() { procsendto = modws2_32.NewProc("sendto"); }
+internal static ж<LazyProc> procsetsockopt;
+internal static void initᴛprocsetsockopt() { procsetsockopt = modws2_32.NewProc("setsockopt"); }
+internal static ж<LazyProc> procshutdown;
+internal static void initᴛprocshutdown() { procshutdown = modws2_32.NewProc("shutdown"); }
+internal static ж<LazyProc> procsocket;
+internal static void initᴛprocsocket() { procsocket = modws2_32.NewProc("socket"); }
+internal static ж<LazyProc> procWTSEnumerateSessionsW;
+internal static void initᴛprocWTSEnumerateSessionsW() { procWTSEnumerateSessionsW = modwtsapi32.NewProc("WTSEnumerateSessionsW"); }
+internal static ж<LazyProc> procWTSFreeMemory;
+internal static void initᴛprocWTSFreeMemory() { procWTSFreeMemory = modwtsapi32.NewProc("WTSFreeMemory"); }
+internal static ж<LazyProc> procWTSQueryUserToken;
+internal static void initᴛprocWTSQueryUserToken() { procWTSQueryUserToken = modwtsapi32.NewProc("WTSQueryUserToken"); }
 
 internal static CONFIGRET /*ret*/ cm_Get_DevNode_Status(ж<uint32> status, ж<uint32> problemNumber, DEVINST devInst, uint32 flags) {
     CONFIGRET ret = default;
@@ -2719,7 +2948,7 @@ public static error /*err*/ CancelIoEx(Handle s, ж<Overlapped> o) {
     error err = default;
 
     var ᴋ317 = o;
-        var (r1, _, e1) = syscall.SyscallN(procCancelIoEx.Addr(), (uintptr)s, (uintptr)ᴋ317);
+        var (r1, _, e1) = syscall.SyscallN(procCancelIoEx.Addr(), (uintptr)s, global::go.golib.GoOverlapped.Lookup(ᴋ317, (uintptr)s));
     System.GC.KeepAlive(ᴋ317);
     if (r1 == 0) {
         err = errnoErr(e1);
@@ -2754,7 +2983,8 @@ public static error /*err*/ ClearCommError(Handle handle, ж<uint32> lpErrors, �
 public static error /*err*/ CloseHandle(Handle handle) {
     error err = default;
 
-    var (r1, _, e1) = syscall.SyscallN(procCloseHandle.Addr(), (uintptr)handle);
+        var (r1, _, e1) = syscall.SyscallN(procCloseHandle.Addr(), (uintptr)handle);
+    global::go.golib.GoOverlapped.NoteClosed((uintptr)handle);
     if (r1 == 0) {
         err = errnoErr(e1);
     }
@@ -2770,8 +3000,9 @@ public static error /*err*/ ConnectNamedPipe(Handle pipe, ж<Overlapped> overlap
     error err = default;
 
     var ᴋ320 = overlapped;
-        var (r1, _, e1) = syscall.SyscallN(procConnectNamedPipe.Addr(), (uintptr)pipe, (uintptr)ᴋ320);
+        var (r1, _, e1) = syscall.SyscallN(procConnectNamedPipe.Addr(), (uintptr)pipe, global::go.golib.GoOverlapped.Submit(ᴋ320, (uintptr)pipe, default));
     System.GC.KeepAlive(ᴋ320);
+    global::go.golib.GoOverlapped.Submitted(ᴋ320);
     if (r1 == 0) {
         err = errnoErr(e1);
     }
@@ -2874,7 +3105,8 @@ public static (Handle handle, error err) CreateIoCompletionPort(Handle filehandl
     Handle handle = default;
     error err = default;
 
-    var (r0, _, e1) = syscall.SyscallN(procCreateIoCompletionPort.Addr(), (uintptr)filehandle, (uintptr)cphandle, (uintptr)key, (uintptr)threadcnt);
+        var (r0, _, e1) = syscall.SyscallN(procCreateIoCompletionPort.Addr(), (uintptr)filehandle, (uintptr)cphandle, (uintptr)key, (uintptr)threadcnt);
+    global::go.golib.GoOverlapped.NoteAssociated((uintptr)filehandle);
     handle = (Handle)r0;
     if (handle == 0) {
         err = errnoErr(e1);
@@ -3086,11 +3318,12 @@ public static error /*err*/ DeviceIoControl(Handle handle, uint32 ioControlCode,
     var ᴋ361 = outBuffer;
     var ᴋ362 = bytesReturned;
     var ᴋ363 = overlapped;
-        var (r1, _, e1) = syscall.SyscallN(procDeviceIoControl.Addr(), (uintptr)handle, (uintptr)ioControlCode, (uintptr)ᴋ360, (uintptr)inBufferSize, (uintptr)ᴋ361, (uintptr)outBufferSize, (uintptr)ᴋ362, (uintptr)ᴋ363);
+        var (r1, _, e1) = syscall.SyscallN(procDeviceIoControl.Addr(), (uintptr)handle, (uintptr)ioControlCode, (uintptr)ᴋ360, (uintptr)inBufferSize, (uintptr)ᴋ361, (uintptr)outBufferSize, (uintptr)ᴋ362, global::go.golib.GoOverlapped.Submit(ᴋ363, (uintptr)handle, default, ᴋ360, ᴋ361, ᴋ362));
     System.GC.KeepAlive(ᴋ360);
     System.GC.KeepAlive(ᴋ361);
     System.GC.KeepAlive(ᴋ362);
     System.GC.KeepAlive(ᴋ363);
+    global::go.golib.GoOverlapped.Submitted(ᴋ363);
     if (r1 == 0) {
         err = errnoErr(e1);
     }
@@ -3935,9 +4168,10 @@ public static error /*err*/ GetOverlappedResult(Handle handle, ж<Overlapped> ov
     }
     var ᴋ427 = overlapped;
     var ᴋ428 = done;
-        var (r1, _, e1) = syscall.SyscallN(procGetOverlappedResult.Addr(), (uintptr)handle, (uintptr)ᴋ427, (uintptr)ᴋ428, (uintptr)_p0);
+        var (r1, _, e1) = syscall.SyscallN(procGetOverlappedResult.Addr(), (uintptr)handle, global::go.golib.GoOverlapped.Lookup(ᴋ427, (uintptr)handle), (uintptr)ᴋ428, (uintptr)_p0);
     System.GC.KeepAlive(ᴋ427);
     System.GC.KeepAlive(ᴋ428);
+    global::go.golib.GoOverlapped.Harvested(ᴋ427);
     if (r1 == 0) {
         err = errnoErr(e1);
     }
@@ -4063,6 +4297,7 @@ public static error /*err*/ GetQueuedCompletionStatus(Handle cphandle, ж<uint32
     System.GC.KeepAlive(ᴋ442);
     System.GC.KeepAlive(ᴋ443);
     System.GC.KeepAlive(ᴋ444);
+    global::go.golib.GoOverlapped.Dequeue(ᴋ444);
     if (r1 == 0) {
         err = errnoErr(e1);
     }
@@ -4492,8 +4727,9 @@ public static error /*err*/ LockFileEx(Handle @file, uint32 flags, uint32 reserv
     error err = default;
 
     var ᴋ489 = overlapped;
-        var (r1, _, e1) = syscall.SyscallN(procLockFileEx.Addr(), (uintptr)@file, (uintptr)flags, (uintptr)reserved, (uintptr)bytesLow, (uintptr)bytesHigh, (uintptr)ᴋ489);
+        var (r1, _, e1) = syscall.SyscallN(procLockFileEx.Addr(), (uintptr)@file, (uintptr)flags, (uintptr)reserved, (uintptr)bytesLow, (uintptr)bytesHigh, global::go.golib.GoOverlapped.Submit(ᴋ489, (uintptr)@file, default));
     System.GC.KeepAlive(ᴋ489);
+    global::go.golib.GoOverlapped.Submitted(ᴋ489);
     if (r1 == 0) {
         err = errnoErr(e1);
     }
@@ -4664,8 +4900,9 @@ public static error /*err*/ PostQueuedCompletionStatus(Handle cphandle, uint32 q
     error err = default;
 
     var ᴋ500 = overlapped;
-        var (r1, _, e1) = syscall.SyscallN(procPostQueuedCompletionStatus.Addr(), (uintptr)cphandle, (uintptr)qty, (uintptr)key, (uintptr)ᴋ500);
+        var (r1, _, e1) = syscall.SyscallN(procPostQueuedCompletionStatus.Addr(), (uintptr)cphandle, (uintptr)qty, (uintptr)key, global::go.golib.GoOverlapped.Post(ᴋ500));
     System.GC.KeepAlive(ᴋ500);
+    global::go.golib.GoOverlapped.Submitted(ᴋ500);
     if (r1 == 0) {
         err = errnoErr(e1);
     }
@@ -4796,10 +5033,11 @@ public static error /*err*/ ReadDirectoryChanges(Handle handle, ж<byte> buf, ui
     var ᴋ512 = buf;
     var ᴋ513 = retlen;
     var ᴋ514 = overlapped;
-        var (r1, _, e1) = syscall.SyscallN(procReadDirectoryChangesW.Addr(), (uintptr)handle, (uintptr)ᴋ512, (uintptr)buflen, (uintptr)_p0, (uintptr)mask, (uintptr)ᴋ513, (uintptr)ᴋ514, (uintptr)completionRoutine);
+        var (r1, _, e1) = syscall.SyscallN(procReadDirectoryChangesW.Addr(), (uintptr)handle, (uintptr)ᴋ512, (uintptr)buflen, (uintptr)_p0, (uintptr)mask, (uintptr)ᴋ513, global::go.golib.GoOverlapped.Submit(ᴋ514, (uintptr)handle, (uintptr)completionRoutine, ᴋ512, ᴋ513), (uintptr)completionRoutine);
     System.GC.KeepAlive(ᴋ512);
     System.GC.KeepAlive(ᴋ513);
     System.GC.KeepAlive(ᴋ514);
+    global::go.golib.GoOverlapped.Submitted(ᴋ514);
     if (r1 == 0) {
         err = errnoErr(e1);
     }
@@ -4816,10 +5054,11 @@ internal static error /*err*/ readFile(Handle handle, slice<byte> buf, ж<uint32
     var ᴋ515 = _p0;
     var ᴋ516 = done;
     var ᴋ517 = overlapped;
-        var (r1, _, e1) = syscall.SyscallN(procReadFile.Addr(), (uintptr)handle, (uintptr)ᴋ515, (uintptr)len(buf), (uintptr)ᴋ516, (uintptr)ᴋ517);
+        var (r1, _, e1) = syscall.SyscallN(procReadFile.Addr(), (uintptr)handle, (uintptr)ᴋ515, (uintptr)len(buf), (uintptr)ᴋ516, global::go.golib.GoOverlapped.Submit(ᴋ517, (uintptr)handle, default, ᴋ515, ᴋ516));
     System.GC.KeepAlive(ᴋ515);
     System.GC.KeepAlive(ᴋ516);
     System.GC.KeepAlive(ᴋ517);
+    global::go.golib.GoOverlapped.Submitted(ᴋ517);
     if (r1 == 0) {
         err = errnoErr(e1);
     }
@@ -5090,7 +5329,8 @@ public static error /*err*/ SetFileAttributes(ж<uint16> name, uint32 attrs) {
 public static error /*err*/ SetFileCompletionNotificationModes(Handle handle, uint8 flags) {
     error err = default;
 
-    var (r1, _, e1) = syscall.SyscallN(procSetFileCompletionNotificationModes.Addr(), (uintptr)handle, (uintptr)flags);
+        var (r1, _, e1) = syscall.SyscallN(procSetFileCompletionNotificationModes.Addr(), (uintptr)handle, (uintptr)flags);
+    global::go.golib.GoOverlapped.NoteCompletionModes((uintptr)handle, (byte)(nuint)((uintptr)flags));
     if (r1 == 0) {
         err = errnoErr(e1);
     }
@@ -5351,8 +5591,9 @@ public static error /*err*/ UnlockFileEx(Handle @file, uint32 reserved, uint32 b
     error err = default;
 
     var ᴋ542 = overlapped;
-        var (r1, _, e1) = syscall.SyscallN(procUnlockFileEx.Addr(), (uintptr)@file, (uintptr)reserved, (uintptr)bytesLow, (uintptr)bytesHigh, (uintptr)ᴋ542);
+        var (r1, _, e1) = syscall.SyscallN(procUnlockFileEx.Addr(), (uintptr)@file, (uintptr)reserved, (uintptr)bytesLow, (uintptr)bytesHigh, global::go.golib.GoOverlapped.Submit(ᴋ542, (uintptr)@file, default));
     System.GC.KeepAlive(ᴋ542);
+    global::go.golib.GoOverlapped.Submitted(ᴋ542);
     if (r1 == 0) {
         err = errnoErr(e1);
     }
@@ -5490,9 +5731,10 @@ public static error /*err*/ WaitCommEvent(Handle handle, ж<uint32> lpEvtMask, �
 
     var ᴋ551 = lpEvtMask;
     var ᴋ552 = lpOverlapped;
-        var (r1, _, e1) = syscall.SyscallN(procWaitCommEvent.Addr(), (uintptr)handle, (uintptr)ᴋ551, (uintptr)ᴋ552);
+        var (r1, _, e1) = syscall.SyscallN(procWaitCommEvent.Addr(), (uintptr)handle, (uintptr)ᴋ551, global::go.golib.GoOverlapped.Submit(ᴋ552, (uintptr)handle, default, ᴋ551));
     System.GC.KeepAlive(ᴋ551);
     System.GC.KeepAlive(ᴋ552);
+    global::go.golib.GoOverlapped.Submitted(ᴋ552);
     if (r1 == 0) {
         err = errnoErr(e1);
     }
@@ -5553,10 +5795,11 @@ internal static error /*err*/ writeFile(Handle handle, slice<byte> buf, ж<uint3
     var ᴋ556 = _p0;
     var ᴋ557 = done;
     var ᴋ558 = overlapped;
-        var (r1, _, e1) = syscall.SyscallN(procWriteFile.Addr(), (uintptr)handle, (uintptr)ᴋ556, (uintptr)len(buf), (uintptr)ᴋ557, (uintptr)ᴋ558);
+        var (r1, _, e1) = syscall.SyscallN(procWriteFile.Addr(), (uintptr)handle, (uintptr)ᴋ556, (uintptr)len(buf), (uintptr)ᴋ557, global::go.golib.GoOverlapped.Submit(ᴋ558, (uintptr)handle, default, ᴋ556, ᴋ557));
     System.GC.KeepAlive(ᴋ556);
     System.GC.KeepAlive(ᴋ557);
     System.GC.KeepAlive(ᴋ558);
+    global::go.golib.GoOverlapped.Submitted(ᴋ558);
     if (r1 == 0) {
         err = errnoErr(e1);
     }
@@ -5583,10 +5826,11 @@ public static error /*err*/ AcceptEx(Handle ls, Handle @as, ж<byte> buf, uint32
     var ᴋ561 = buf;
     var ᴋ562 = recvd;
     var ᴋ563 = overlapped;
-        var (r1, _, e1) = syscall.SyscallN(procAcceptEx.Addr(), (uintptr)ls, (uintptr)@as, (uintptr)ᴋ561, (uintptr)rxdatalen, (uintptr)laddrlen, (uintptr)raddrlen, (uintptr)ᴋ562, (uintptr)ᴋ563);
+        var (r1, _, e1) = syscall.SyscallN(procAcceptEx.Addr(), (uintptr)ls, (uintptr)@as, (uintptr)ᴋ561, (uintptr)rxdatalen, (uintptr)laddrlen, (uintptr)raddrlen, (uintptr)ᴋ562, global::go.golib.GoOverlapped.Submit(ᴋ563, (uintptr)ls, default, ᴋ561, ᴋ562));
     System.GC.KeepAlive(ᴋ561);
     System.GC.KeepAlive(ᴋ562);
     System.GC.KeepAlive(ᴋ563);
+    global::go.golib.GoOverlapped.Submitted(ᴋ563);
     if (r1 == 0) {
         err = errnoErr(e1);
     }
@@ -5613,9 +5857,10 @@ public static error /*err*/ TransmitFile(Handle s, Handle handle, uint32 bytesTo
 
     var ᴋ569 = overlapped;
     var ᴋ570 = transmitFileBuf;
-        var (r1, _, e1) = syscall.SyscallN(procTransmitFile.Addr(), (uintptr)s, (uintptr)handle, (uintptr)bytesToWrite, (uintptr)bytsPerSend, (uintptr)ᴋ569, (uintptr)ᴋ570, (uintptr)flags);
+        var (r1, _, e1) = syscall.SyscallN(procTransmitFile.Addr(), (uintptr)s, (uintptr)handle, (uintptr)bytesToWrite, (uintptr)bytsPerSend, global::go.golib.GoOverlapped.Submit(ᴋ569, (uintptr)s, default, ᴋ570), (uintptr)ᴋ570, (uintptr)flags);
     System.GC.KeepAlive(ᴋ569);
     System.GC.KeepAlive(ᴋ570);
+    global::go.golib.GoOverlapped.Submitted(ᴋ569);
     if (r1 == 0) {
         err = errnoErr(e1);
     }
@@ -7052,10 +7297,11 @@ public static error /*err*/ WSAGetOverlappedResult(Handle h, ж<Overlapped> o, �
     var ᴋ751 = o;
     var ᴋ752 = bytes;
     var ᴋ753 = flags;
-        var (r1, _, e1) = syscall.SyscallN(procWSAGetOverlappedResult.Addr(), (uintptr)h, (uintptr)ᴋ751, (uintptr)ᴋ752, (uintptr)_p0, (uintptr)ᴋ753);
+        var (r1, _, e1) = syscall.SyscallN(procWSAGetOverlappedResult.Addr(), (uintptr)h, global::go.golib.GoOverlapped.Lookup(ᴋ751, (uintptr)h), (uintptr)ᴋ752, (uintptr)_p0, (uintptr)ᴋ753);
     System.GC.KeepAlive(ᴋ751);
     System.GC.KeepAlive(ᴋ752);
     System.GC.KeepAlive(ᴋ753);
+    global::go.golib.GoOverlapped.Harvested(ᴋ751);
     if (r1 == 0) {
         err = errnoErr(e1);
     }
@@ -7069,11 +7315,12 @@ public static error /*err*/ WSAIoctl(Handle s, uint32 iocc, ж<byte> inbuf, uint
     var ᴋ755 = outbuf;
     var ᴋ756 = cbbr;
     var ᴋ757 = overlapped;
-        var (r1, _, e1) = syscall.SyscallN(procWSAIoctl.Addr(), (uintptr)s, (uintptr)iocc, (uintptr)ᴋ754, (uintptr)cbif, (uintptr)ᴋ755, (uintptr)cbob, (uintptr)ᴋ756, (uintptr)ᴋ757, (uintptr)completionRoutine);
+        var (r1, _, e1) = syscall.SyscallN(procWSAIoctl.Addr(), (uintptr)s, (uintptr)iocc, (uintptr)ᴋ754, (uintptr)cbif, (uintptr)ᴋ755, (uintptr)cbob, (uintptr)ᴋ756, global::go.golib.GoOverlapped.Submit(ᴋ757, (uintptr)s, (uintptr)completionRoutine, ᴋ754, ᴋ755, ᴋ756), (uintptr)completionRoutine);
     System.GC.KeepAlive(ᴋ754);
     System.GC.KeepAlive(ᴋ755);
     System.GC.KeepAlive(ᴋ756);
     System.GC.KeepAlive(ᴋ757);
+    global::go.golib.GoOverlapped.Submitted(ᴋ757);
     if (r1 == socket_error) {
         err = errnoErr(e1);
     }
@@ -7126,12 +7373,13 @@ public static error /*err*/ WSARecv(Handle s, ж<WSABuf> bufs, uint32 bufcnt, ж
     var ᴋ764 = flags;
     var ᴋ765 = overlapped;
     var ᴋ766 = croutine;
-        var (r1, _, e1) = syscall.SyscallN(procWSARecv.Addr(), (uintptr)s, (uintptr)ᴋ762, (uintptr)bufcnt, (uintptr)ᴋ763, (uintptr)ᴋ764, (uintptr)ᴋ765, (uintptr)ᴋ766);
+        var (r1, _, e1) = syscall.SyscallN(procWSARecv.Addr(), (uintptr)s, (uintptr)ᴋ762, (uintptr)bufcnt, (uintptr)ᴋ763, (uintptr)ᴋ764, global::go.golib.GoOverlapped.Submit(ᴋ765, (uintptr)s, (uintptr)ᴋ766, ᴋ762, ᴋ763, ᴋ764), (uintptr)ᴋ766);
     System.GC.KeepAlive(ᴋ762);
     System.GC.KeepAlive(ᴋ763);
     System.GC.KeepAlive(ᴋ764);
     System.GC.KeepAlive(ᴋ765);
     System.GC.KeepAlive(ᴋ766);
+    global::go.golib.GoOverlapped.Submitted(ᴋ765);
     if (r1 == socket_error) {
         err = errnoErr(e1);
     }
@@ -7148,7 +7396,7 @@ public static error /*err*/ WSARecvFrom(Handle s, ж<WSABuf> bufs, uint32 bufcnt
     var ᴋ771 = fromlen;
     var ᴋ772 = overlapped;
     var ᴋ773 = croutine;
-        var (r1, _, e1) = syscall.SyscallN(procWSARecvFrom.Addr(), (uintptr)s, (uintptr)ᴋ767, (uintptr)bufcnt, (uintptr)ᴋ768, (uintptr)ᴋ769, (uintptr)ᴋ770, (uintptr)ᴋ771, (uintptr)ᴋ772, (uintptr)ᴋ773);
+        var (r1, _, e1) = syscall.SyscallN(procWSARecvFrom.Addr(), (uintptr)s, (uintptr)ᴋ767, (uintptr)bufcnt, (uintptr)ᴋ768, (uintptr)ᴋ769, (uintptr)ᴋ770, (uintptr)ᴋ771, global::go.golib.GoOverlapped.Submit(ᴋ772, (uintptr)s, (uintptr)ᴋ773, ᴋ767, ᴋ768, ᴋ769, ᴋ770, ᴋ771), (uintptr)ᴋ773);
     System.GC.KeepAlive(ᴋ767);
     System.GC.KeepAlive(ᴋ768);
     System.GC.KeepAlive(ᴋ769);
@@ -7156,6 +7404,7 @@ public static error /*err*/ WSARecvFrom(Handle s, ж<WSABuf> bufs, uint32 bufcnt
     System.GC.KeepAlive(ᴋ771);
     System.GC.KeepAlive(ᴋ772);
     System.GC.KeepAlive(ᴋ773);
+    global::go.golib.GoOverlapped.Submitted(ᴋ772);
     if (r1 == socket_error) {
         err = errnoErr(e1);
     }
@@ -7169,11 +7418,12 @@ public static error /*err*/ WSASend(Handle s, ж<WSABuf> bufs, uint32 bufcnt, ж
     var ᴋ775 = sent;
     var ᴋ776 = overlapped;
     var ᴋ777 = croutine;
-        var (r1, _, e1) = syscall.SyscallN(procWSASend.Addr(), (uintptr)s, (uintptr)ᴋ774, (uintptr)bufcnt, (uintptr)ᴋ775, (uintptr)flags, (uintptr)ᴋ776, (uintptr)ᴋ777);
+        var (r1, _, e1) = syscall.SyscallN(procWSASend.Addr(), (uintptr)s, (uintptr)ᴋ774, (uintptr)bufcnt, (uintptr)ᴋ775, (uintptr)flags, global::go.golib.GoOverlapped.Submit(ᴋ776, (uintptr)s, (uintptr)ᴋ777, ᴋ774, ᴋ775), (uintptr)ᴋ777);
     System.GC.KeepAlive(ᴋ774);
     System.GC.KeepAlive(ᴋ775);
     System.GC.KeepAlive(ᴋ776);
     System.GC.KeepAlive(ᴋ777);
+    global::go.golib.GoOverlapped.Submitted(ᴋ776);
     if (r1 == socket_error) {
         err = errnoErr(e1);
     }
@@ -7188,12 +7438,13 @@ public static error /*err*/ WSASendTo(Handle s, ж<WSABuf> bufs, uint32 bufcnt, 
     var ᴋ780 = to;
     var ᴋ781 = overlapped;
     var ᴋ782 = croutine;
-        var (r1, _, e1) = syscall.SyscallN(procWSASendTo.Addr(), (uintptr)s, (uintptr)ᴋ778, (uintptr)bufcnt, (uintptr)ᴋ779, (uintptr)flags, (uintptr)ᴋ780, (uintptr)tolen, (uintptr)ᴋ781, (uintptr)ᴋ782);
+        var (r1, _, e1) = syscall.SyscallN(procWSASendTo.Addr(), (uintptr)s, (uintptr)ᴋ778, (uintptr)bufcnt, (uintptr)ᴋ779, (uintptr)flags, (uintptr)ᴋ780, (uintptr)tolen, global::go.golib.GoOverlapped.Submit(ᴋ781, (uintptr)s, (uintptr)ᴋ782, ᴋ778, ᴋ779, ᴋ780), (uintptr)ᴋ782);
     System.GC.KeepAlive(ᴋ778);
     System.GC.KeepAlive(ᴋ779);
     System.GC.KeepAlive(ᴋ780);
     System.GC.KeepAlive(ᴋ781);
     System.GC.KeepAlive(ᴋ782);
+    global::go.golib.GoOverlapped.Submitted(ᴋ781);
     if (r1 == socket_error) {
         err = errnoErr(e1);
     }

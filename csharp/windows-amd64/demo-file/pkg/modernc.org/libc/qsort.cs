@@ -6,7 +6,6 @@ namespace go.modernc.org;
 
 using sort = sort_package;
 using @unsafe = unsafe_package;
-using static libc_package;
 
 partial class libc_package {
 
@@ -48,15 +47,13 @@ partial struct sorter {
     internal ж<TLS> t;
 }
 
-} partial class libcᴛsorter {
+internal static nint Len⁔(/*this*/ ref sorter s) { return s.len; }
 
-internal static nint Len(this ref sorter s) { return s.len; }
-
-internal static bool Less(this ref sorter s, nint i, nint j) {
+internal static partial bool Less⁔(/*this*/ ref sorter s, nint i, nint j) {
     return s.f(s.t, s.@base + (uintptr)i * s.sz, s.@base + (uintptr)j * s.sz) < 0;
 }
 
-internal static void Swap(this ref sorter s, nint i, nint j) {
+internal static void Swap⁔(/*this*/ ref sorter s, nint i, nint j) {
     var p = s.@base + (uintptr)i * s.sz;
     var q = s.@base + (uintptr)j * s.sz;
     var n = s.sz;
@@ -85,4 +82,4 @@ internal static void Swap(this ref sorter s, nint i, nint j) {
     }
 }
 
-} // end libcᴛsorter
+} // end libc_package

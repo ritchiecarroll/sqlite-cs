@@ -696,7 +696,7 @@ partial struct errorListᴛ1 /*dyn*/ {
     internal @string name;
     internal @string desc;
 }
-[GoLazy] partial class lazyᴛerrorList { internal static array<errorListᴛ1> errorList = new errorListᴛ1[]{
+[GoLazy] partial class lazyᴛerrorList { internal static array<errorListᴛ1> errorList = array<errorListᴛ1>([
     new(1, "EPERM", "operation not permitted"),
     new(2, "ENOENT", "no such file or directory"),
     new(3, "ESRCH", "no such process"),
@@ -829,7 +829,7 @@ partial struct errorListᴛ1 /*dyn*/ {
     new(132, "ERFKILL", "operation not possible due to RF-kill"),
     new(133, "EHWPOISON", "memory page has hardware error"),
     new(134, "EFTYPE", "unknown error 134")
-}.array(); }
+]); }
 
 
 partial struct signalListᴛ1 /*dyn*/ {
@@ -837,7 +837,7 @@ partial struct signalListᴛ1 /*dyn*/ {
     internal @string name;
     internal @string desc;
 }
-[GoLazy] partial class lazyᴛsignalList { internal static array<signalListᴛ1> signalList = new signalListᴛ1[]{
+[GoLazy] partial class lazyᴛsignalList { internal static array<signalListᴛ1> signalList = array<signalListᴛ1>([
     new(1, "SIGHUP", "hangup"),
     new(2, "SIGINT", "interrupt"),
     new(3, "SIGQUIT", "quit"),
@@ -869,6 +869,6 @@ partial struct signalListᴛ1 /*dyn*/ {
     new(29, "SIGIO", "I/O possible"),
     new(30, "SIGPWR", "power failure"),
     new(31, "SIGSYS", "bad system call")
-}.array(); }
+]); }
 
 } // end unix_package

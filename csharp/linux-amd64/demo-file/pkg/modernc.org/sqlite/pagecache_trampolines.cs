@@ -14,7 +14,6 @@ using sqlite3 = go.modernc.org.sqlite.lib.sqlite3_package;
 using go.math;
 using go.modernc.org;
 using go.modernc.org.libc.sys;
-using static sqlite_package;
 
 partial class sqlite_package {
 
@@ -46,49 +45,32 @@ partial struct pcacheBindingsᴛ1 /*dyn*/ {
 )); }
 internal static ref pcacheBindingsᴛ1 pcacheBindings => ref ((StaticBox<pcacheBindingsᴛ1>)ᏑpcacheBindings).ValueSlot;
 
-internal static ж<pcacheBinding> lookupPcacheBinding(uintptr h) {
-    GoFrame ᒐ = default;
-    try {
-        ᏑpcacheBindings.of(pcacheBindingsᴛ1.Ꮡmu).RLock();
-        defer(ᏑpcacheBindings.of(pcacheBindingsᴛ1.Ꮡmu).RUnlock, ref ᒐ);
-        return pcacheBindings.m[h];
-    }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); return default; }
-    finally { ᒐ.Run(); }
-}
+internal static ж<pcacheBinding> lookupPcacheBinding(uintptr h) { GoFrame ᒐ = default; try {
+    ᏑpcacheBindings.of(pcacheBindingsᴛ1.Ꮡmu).RLock();
+    defer(ᏑpcacheBindings.of(pcacheBindingsᴛ1.Ꮡmu).RUnlock, ref ᒐ);
+    return pcacheBindings.m[h];
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); return default; } finally { ᒐ.Run(); } }
 
-internal static uintptr registerPcacheBinding(ж<pcacheBinding> b) {
-    GoFrame ᒐ = default;
-    try {
-        ᏑpcacheBindings.of(pcacheBindingsᴛ1.Ꮡmu).Lock();
-        defer(ᏑpcacheBindings.of(pcacheBindingsᴛ1.Ꮡmu).Unlock, ref ᒐ);
-        var h = ᏑpcacheBindings.of(pcacheBindingsᴛ1.Ꮡgen).next();
-        pcacheBindings.m[h] = b;
-        return h;
-    }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); return default; }
-    finally { ᒐ.Run(); }
-}
+internal static uintptr registerPcacheBinding(ж<pcacheBinding> b) { GoFrame ᒐ = default; try {
+    ᏑpcacheBindings.of(pcacheBindingsᴛ1.Ꮡmu).Lock();
+    defer(ᏑpcacheBindings.of(pcacheBindingsᴛ1.Ꮡmu).Unlock, ref ᒐ);
+    var h = ᏑpcacheBindings.of(pcacheBindingsᴛ1.Ꮡgen).next();
+    pcacheBindings.m[h] = b;
+    return h;
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); return default; } finally { ᒐ.Run(); } }
 
-internal static void unregisterPcacheBinding(uintptr h) {
-    GoFrame ᒐ = default;
-    try {
-        ᏑpcacheBindings.of(pcacheBindingsᴛ1.Ꮡmu).Lock();
-        defer(ᏑpcacheBindings.of(pcacheBindingsᴛ1.Ꮡmu).Unlock, ref ᒐ);
-        delete(pcacheBindings.m, h);
-        ᏑpcacheBindings.of(pcacheBindingsᴛ1.Ꮡgen).reclaim(h);
-    }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-}
+internal static void unregisterPcacheBinding(uintptr h) { GoFrame ᒐ = default; try {
+    ᏑpcacheBindings.of(pcacheBindingsᴛ1.Ꮡmu).Lock();
+    defer(ᏑpcacheBindings.of(pcacheBindingsᴛ1.Ꮡmu).Unlock, ref ᒐ);
+    delete(pcacheBindings.m, h);
+    ᏑpcacheBindings.of(pcacheBindingsᴛ1.Ꮡgen).reclaim(h);
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } }
 
 partial struct pcacheIDGen {
     internal slice<uint64> bitset;
 }
 
-} partial class sqliteᴛpcacheIDGen {
-
-internal static uintptr next(this ref pcacheIDGen g) {
+internal static uintptr next⁔(/*this*/ ref pcacheIDGen g) {
     var @base = (uintptr)1;
     for (nint i = 0; i < len(g.bitset); (i, @base) = (i + 1, @base + 64)) {
         var b = g.bitset[i];
@@ -102,12 +84,10 @@ internal static uintptr next(this ref pcacheIDGen g) {
     return @base;
 }
 
-internal static void reclaim(this ref pcacheIDGen g, uintptr id) {
+internal static void reclaim⁔(/*this*/ ref pcacheIDGen g, uintptr id) {
     var bit = id - 1;
     g.bitset[bit / 64] &= unchecked((uint64)~(uint64)(((uint64)1 << (int)(bit % 64))));
 }
-
-} partial class sqlite_package {
 
 internal static uintptr pcacheNullStub => 0;
 
@@ -119,7 +99,7 @@ internal static int32 pcacheTrampolineInit(ж<Δlibc.TLS> tls, uintptr arg) {
 
 internal static void pcacheTrampolineShutdown(ж<Δlibc.TLS> tls, uintptr arg) { }
 
-internal static uintptr pcacheTrampolineCreate(ж<Δlibc.TLS> tls, int32 szPage, int32 szExtra, int32 bPurgeable) {
+internal static partial uintptr pcacheTrampolineCreate(ж<Δlibc.TLS> tls, int32 szPage, int32 szExtra, int32 bPurgeable) {
     var module = pcacheState.registered;
     if (module == nil) {
         return pcacheNullStub;
@@ -136,7 +116,7 @@ internal static uintptr pcacheTrampolineCreate(ж<Δlibc.TLS> tls, int32 szPage,
     return registerPcacheBinding(b);
 }
 
-internal static void pcacheTrampolineCachesize(ж<Δlibc.TLS> tls, uintptr pCache, int32 nCachesize) {
+internal static partial void pcacheTrampolineCachesize(ж<Δlibc.TLS> tls, uintptr pCache, int32 nCachesize) {
     var b = lookupPcacheBinding(pCache);
     if (b == nil) {
         return;
@@ -144,7 +124,7 @@ internal static void pcacheTrampolineCachesize(ж<Δlibc.TLS> tls, uintptr pCach
     b.cache.SetSize((nint)nCachesize);
 }
 
-internal static int32 pcacheTrampolinePagecount(ж<Δlibc.TLS> tls, uintptr pCache) {
+internal static partial int32 pcacheTrampolinePagecount(ж<Δlibc.TLS> tls, uintptr pCache) {
     var b = lookupPcacheBinding(pCache);
     if (b == nil) {
         return 0;
@@ -152,63 +132,58 @@ internal static int32 pcacheTrampolinePagecount(ж<Δlibc.TLS> tls, uintptr pCac
     return (int32)b.cache.PageCount();
 }
 
-internal static uintptr pcacheTrampolineFetch(ж<Δlibc.TLS> tls, uintptr pCache, uint32 key, int32 createFlag) {
-    GoFrame ᒐ = default;
-    try {
-        var b = lookupPcacheBinding(pCache);
-        if (b == nil) {
-            return pcacheNullStub;
-        }
-        var page = b.cache.Fetch(key, (FetchMode)createFlag);
+internal static uintptr pcacheTrampolineFetch(ж<Δlibc.TLS> tls, uintptr pCache, uint32 key, int32 createFlag) { GoFrame ᒐ = default; try {
+    var b = lookupPcacheBinding(pCache);
+    if (b == nil) {
+        return pcacheNullStub;
+    }
+    var page = b.cache.Fetch(key, (FetchMode)createFlag);
 
-        b.Ꮡmu.Lock();
-        var bʗ1 = b;
-        defer(bʗ1.Ꮡmu.Unlock, ref ᒐ);
-        var (old, had) = b.byKey[key, ꟷ];
-        pcacheEntry held = default;
-        if (had) {
-            held = b.byStub[old];
-        }
+    b.Ꮡmu.Lock();
+    var bʗ1 = b;
+    defer(bʗ1.Ꮡmu.Unlock, ref ᒐ);
+    var (old, had) = b.byKey[key, ꟷ];
+    pcacheEntry held = default;
+    if (had) {
+        held = b.byStub[old];
+    }
 
-        if (page == nil) {
-            if (had) {
-                if (held.pinned) {
-                    pcacheContractViolation(key, "nil");
-                }
-                delete(b.byKey, key);
-                delete(b.byStub, old);
-                Δlibc.Xfree(tls, old);
-            }
-            return pcacheNullStub;
-        }
-        if (had && AreEqual(held.page, page)) {
-            held.pinned = true;
-            b.byStub[old] = held;
-            return old;
-        }
+    if (page == nil) {
         if (had) {
             if (held.pinned) {
-                pcacheContractViolation(key, "a different Page");
+                pcacheContractViolation(key, "nil");
             }
+            delete(b.byKey, key);
             delete(b.byStub, old);
             Δlibc.Xfree(tls, old);
         }
-        var stub = Δlibc.Xcalloc(tls, 1, pcacheStubSize);
-        if (stub == 0) {
-            delete(b.byKey, key);
-            return pcacheNullStub;
-        }
-        var f = @unsafe.Pointer.To<array<uintptr>>((@unsafe.Pointer)stub);
-        (f.Value[0], f.Value[1]) = ((uintptr)page.Buf(), (uintptr)page.Extra());
-        b.byKey[key] = stub;
-        b.byStub[stub] = new pcacheEntry(page: page, key: key, pinned: true);
-        return stub;
+        return pcacheNullStub;
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); return default; }
-    finally { ᒐ.Run(); }
-}
+    if (had && AreEqual(held.page, page)) {
+        held.pinned = true;
+        b.byStub[old] = held;
+        return old;
+    }
+    if (had) {
+        if (held.pinned) {
+            pcacheContractViolation(key, "a different Page");
+        }
+        delete(b.byStub, old);
+        Δlibc.Xfree(tls, old);
+    }
+    var stub = Δlibc.Xcalloc(tls, 1, pcacheStubSize);
+    if (stub == 0) {
+        delete(b.byKey, key);
+        return pcacheNullStub;
+    }
+    var f = @unsafe.Pointer.ToArray<uintptr>((@unsafe.Pointer)stub, 2);
+    (f.ElementRef(0), f.ElementRef(1)) = ((uintptr)page.Buf(), (uintptr)page.Extra());
+    b.byKey[key] = stub;
+    b.byStub[stub] = new pcacheEntry(page: page, key: key, pinned: true);
+    return stub;
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); return default; } finally { ᒐ.Run(); } }
 
-internal static void pcacheTrampolineUnpin(ж<Δlibc.TLS> tls, uintptr pCache, uintptr pPage, int32 discard) {
+internal static partial void pcacheTrampolineUnpin(ж<Δlibc.TLS> tls, uintptr pCache, uintptr pPage, int32 discard) {
     var b = lookupPcacheBinding(pCache);
     if (b == nil) {
         return;
@@ -236,36 +211,31 @@ internal static void pcacheTrampolineUnpin(ж<Δlibc.TLS> tls, uintptr pCache, u
     Δlibc.Xfree(tls, pPage);
 }
 
-internal static void pcacheTrampolineRekey(ж<Δlibc.TLS> tls, uintptr pCache, uintptr pPage, uint32 oldKey, uint32 newKey) {
-    GoFrame ᒐ = default;
-    try {
-        var b = lookupPcacheBinding(pCache);
-        if (b == nil) {
-            return;
-        }
-        b.Ꮡmu.Lock();
-        var (entry, ok) = b.byStub[pPage, ꟷ];
-        b.Ꮡmu.Unlock();
-        if (!ok) {
-            return;
-        }
-        b.cache.Rekey(entry.page, oldKey, newKey);
-        b.Ꮡmu.Lock();
-        var bʗ1 = b;
-        defer(bʗ1.Ꮡmu.Unlock, ref ᒐ);
-        var (collider, okΔ1) = b.byKey[newKey, ꟷ]; if (okΔ1 && collider != pPage) {
-            delete(b.byKey, newKey);
-            delete(b.byStub, collider);
-            Δlibc.Xfree(tls, collider);
-        }
-        delete(b.byKey, oldKey);
-        b.byKey[newKey] = pPage;
-        entry.key = newKey;
-        b.byStub[pPage] = entry;
+internal static void pcacheTrampolineRekey(ж<Δlibc.TLS> tls, uintptr pCache, uintptr pPage, uint32 oldKey, uint32 newKey) { GoFrame ᒐ = default; try {
+    var b = lookupPcacheBinding(pCache);
+    if (b == nil) {
+        return;
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-}
+    b.Ꮡmu.Lock();
+    var (entry, ok) = b.byStub[pPage, ꟷ];
+    b.Ꮡmu.Unlock();
+    if (!ok) {
+        return;
+    }
+    b.cache.Rekey(entry.page, oldKey, newKey);
+    b.Ꮡmu.Lock();
+    var bʗ1 = b;
+    defer(bʗ1.Ꮡmu.Unlock, ref ᒐ);
+    var (collider, okΔ1) = b.byKey[newKey, ꟷ]; if (okΔ1 && collider != pPage) {
+        delete(b.byKey, newKey);
+        delete(b.byStub, collider);
+        Δlibc.Xfree(tls, collider);
+    }
+    delete(b.byKey, oldKey);
+    b.byKey[newKey] = pPage;
+    entry.key = newKey;
+    b.byStub[pPage] = entry;
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } }
 
 internal static void pcacheTrampolineTruncate(ж<Δlibc.TLS> tls, uintptr pCache, uint32 iLimit) {
     var b = lookupPcacheBinding(pCache);
@@ -300,7 +270,7 @@ internal static void pcacheTrampolineDestroy(ж<Δlibc.TLS> tls, uintptr pCache)
     unregisterPcacheBinding(pCache);
 }
 
-internal static void pcacheTrampolineShrink(ж<Δlibc.TLS> tls, uintptr pCache) {
+internal static partial void pcacheTrampolineShrink(ж<Δlibc.TLS> tls, uintptr pCache) {
     var b = lookupPcacheBinding(pCache);
     if (b == nil) {
         return;

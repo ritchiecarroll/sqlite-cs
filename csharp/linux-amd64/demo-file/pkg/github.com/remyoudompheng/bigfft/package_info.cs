@@ -10,10 +10,14 @@
 // importing type aliases at a namespace level.
 
 // <ImportedTypeAliases>
+using big = go.math.big_package;
 // </ImportedTypeAliases>
 
 using go;
 using static go.github.com.remyoudompheng.bigfft_package;
+using System.ComponentModel;
+using System.Diagnostics;
+using System.Runtime.CompilerServices;
 
 // For encountered type alias declarations, e.g., `type Table = map[string]int`,
 // go2cs code converter will generate a `global using` statement for the alias in
@@ -51,12 +55,15 @@ using static go.github.com.remyoudompheng.bigfft_package;
 
 // <GoSourcePositionMaps>
 [assembly: GoPositionMap("github.com/remyoudompheng/bigfft@v0.0.0-20230129092748-24d4a6f8daec/arith_decl.go", "arith_decl.cs", "AA4elpaWlpaW")]
-[assembly: GoPositionMap("github.com/remyoudompheng/bigfft@v0.0.0-20230129092748-24d4a6f8daec/fermat.go", "fermat.cs", "AAwclIKCgoKUgoKCloKCgpaCgpS6goKUhIKClIKCgqakgoKCmoKCgpSmgpaCgpaCgoKUloKsgoKCgpSCgoKCgqiCgpSCgqiCgpSCgoSCgpSUgqaCgpSCgoKClKKCgoKChIKClJSWgpyCgpSCgpSCgpqCgoKClILOhIKUgoI=")]
-[assembly: GoPositionMap("github.com/remyoudompheng/bigfft@v0.0.0-20230129092748-24d4a6f8daec/fft.go", "fft.cs", "AA8ggoKCAAYasoKCgpSmspKCgoKClKyCgoKCgqoABRKygoKCgoKCqoIAAhCGgoKClIIACB6CgoKCgoKCgpSClMiCgoKUgoKCgoKCgpSUlILGgoKCpsqolKKCgoIADBqCgoKEgoKCgoKUlILKgqaCgoKUhIKCgoKClMyCgoKWjIKCgoKCgoKUgrqCgoKUgsyCgoKWgoKClJaCgoKCgpTMgoKCnKKCgoKogpSUgqSCggACEoKEgpyCgoKmyLKCgoKCgoKCgpQ=", "311-353:1")]
-[assembly: GoPositionMap("github.com/remyoudompheng/bigfft@v0.0.0-20230129092748-24d4a6f8daec/scan.go", "scan.cs", "AAgWgoKCggAIEIKClIKClqaCgoKCgpSUlJSmgoKClISEhII=")]
+[assembly: GoPositionMap("github.com/remyoudompheng/bigfft@v0.0.0-20230129092748-24d4a6f8daec/fermat.go", "fermat.cs", "AAkclIKCgoKUgoKCloKCgpaCgpS6goKUhIKClIKCgqakgoKCmoKCgpSmgpaCgpaCgoKUloKsgoKCgpSCgoKCgqiCgpSCgqiCgpSCgoSCgpSUgqaCgpSCgoKClKKCgoKChIKClJSWgpyCgpSCgpSCgpqCgoKClIKuhIKUgoI=")]
+[assembly: GoPositionMap("github.com/remyoudompheng/bigfft@v0.0.0-20230129092748-24d4a6f8daec/fft.go", "fft.cs", "AAwggoKCAAQasoKCgpSmsoKCgoKClKyCgoKCgqoABRKygoKCgoKCqoIAAhCGgoKClIIACB6CgoKCgoKCgpSClKiCgoKUgoKCgoKCgpSUlIKmgoKCpqqolKKCgoIACBqCgoKEgoKCgoKUlIKqgqaCgoKUhIKCgoKClKyCgoKWjIKCgoKCgoKUgrqCgoKUgqyCgoKWgoKClJaCgoKCgpSsgoKCnKKCgoKogpSUgqSCggACEoKEgpyCgoKmqLKCgoKCgoKCgpQ=", "311-353:1")]
+[assembly: GoPositionMap("github.com/remyoudompheng/bigfft@v0.0.0-20230129092748-24d4a6f8daec/scan.go", "scan.cs", "AAcWgoKCggAGEIKClIKClqaCgoKCgpSUlJSmgoKClISEhII=")]
 // </GoSourcePositionMaps>
 
 namespace go.github.com.remyoudompheng;
+
+using static go.github.com.remyoudompheng.bigfft_package;
+using big = go.math.big_package;
 
 [GoPackage("bigfft", ImportPath = "github.com/remyoudompheng/bigfft")]
 public static partial class bigfft_package
@@ -93,9 +100,44 @@ public static partial class bigfft_package
 // in Go's declaration order.
 
 // <MethodHolders>
-[GoMethodHost(typeof(bigfft_package.fermat)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class bigfftᴛfermat;
-[GoMethodHost(typeof(bigfft_package.nat)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class bigfftᴛnat;
-[GoMethodHost(typeof(bigfft_package.polValues)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class bigfftᴛpolValues;
-[GoMethodHost(typeof(bigfft_package.poly)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class bigfftᴛpoly;
-[GoMethodHost(typeof(bigfft_package.scanner)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class bigfftᴛscanner;
+[GoMethodHost(typeof(bigfft_package.fermat)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class bigfftᴛfermat;
+[GoMethodHost(typeof(bigfft_package.nat)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class bigfftᴛnat;
+[GoMethodHost(typeof(bigfft_package.polValues)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class bigfftᴛpolValues;
+[GoMethodHost(typeof(bigfft_package.poly)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class bigfftᴛpoly;
+[GoMethodHost(typeof(bigfft_package.scanner)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class bigfftᴛscanner;
 // </MethodHolders>
+
+// A Go method's body sits in its package class beside its type, named with a trailing U+2054 (`String⁔`),
+// which no Go identifier can spell. The Go-named extension method its holder declares is a one-line
+// forwarder to that body: every call, interface and method set reads the forwarder, and the runtime names
+// the body's frame as the Go method.
+// <MethodForwarders>
+partial class bigfftᴛfermat {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static @string String(this fermat n) => bigfft_package.String⁔(n);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static void norm(this fermat z) => bigfft_package.norm⁔(z);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static void Shift(this fermat z, fermat x, nint k) => bigfft_package.Shift⁔(z, x, k);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static void ShiftHalf(this fermat z, fermat x, nint k, fermat tmp) => bigfft_package.ShiftHalf⁔(z, x, k, tmp);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static fermat Add(this fermat z, fermat x, fermat y) => bigfft_package.Add⁔(z, x, y);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static fermat Sub(this fermat z, fermat x, fermat y) => bigfft_package.Sub⁔(z, x, y);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static fermat Mul(this fermat z, fermat x, fermat y) => bigfft_package.Mul⁔(z, x, y);
+}
+partial class bigfftᴛnat {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static @string String(this nat n) => bigfft_package.String⁔(n);
+}
+partial class bigfftᴛpolValues {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static poly InvTransform(this ref polValues v) => bigfft_package.InvTransform⁔(ref v);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static poly InvNTransform(this ref polValues v) => bigfft_package.InvNTransform⁔(ref v);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static polValues /*r*/ Mul(this ref polValues p, ж<polValues> Ꮡq) => bigfft_package.Mul⁔(ref p, Ꮡq);
+}
+partial class bigfftᴛpoly {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static nat Int(this ref poly p) => bigfft_package.Int⁔(ref p);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static poly Mul(this ref poly p, ж<poly> Ꮡq) => bigfft_package.Mul⁔(ref p, Ꮡq);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static polValues Transform(this ref poly p, nint n) => bigfft_package.Transform⁔(ref p, n);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static polValues NTransform(this ref poly p, nint n) => bigfft_package.NTransform⁔(ref p, n);
+}
+partial class bigfftᴛscanner {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static (nint, ж<big.Int>) chunkSize(this ref scanner s, nint size) => bigfft_package.chunkSize⁔(ref s, size);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static ж<big.Int> power(this ref scanner s, nuint k) => bigfft_package.power⁔(ref s, k);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static void scan(this ref scanner s, ж<big.Int> Ꮡz, @string str) => bigfft_package.scan⁔(ref s, Ꮡz, str);
+}
+// </MethodForwarders>

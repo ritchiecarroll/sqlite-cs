@@ -8,13 +8,9 @@ partial class sqlite3_package {
 
 public static int32 /*r*/ Xsqlite3_config(ж<libc.TLS> tls, int32 op, uintptr va) {
     ref var ap = ref heap(new Tva_list(), out var Ꮡap);
-    int32 bOpenUri = default;
-    int32 rc = default;
-    Tsqlite3_int64 mxMmap = default;
-    Tsqlite3_int64 szMmap = default;
-    uintptr pLogArg = default;
-    uintptr pVal = default;
-    uintptr xLog = default;
+    int32 bOpenUri = default, rc = default;
+    Tsqlite3_int64 mxMmap = default, szMmap = default;
+    uintptr pLogArg = default, pVal = default, xLog = default;
     _ = ap;
     _ = bOpenUri;
     _ = mxMmap;
@@ -154,62 +150,59 @@ public static int32 /*r*/ Xsqlite3_config(ж<libc.TLS> tls, int32 op, uintptr va
     return rc;
 }
 
-internal static int32 /*r*/ _getPageMMap(ж<libc.TLS> tls, uintptr pPager, TPgno pgno, uintptr ppPage, int32 flags) {
-    int32 r = default;
-    GoFrame ᒐ = default;
-    try {
-        var bp = tls.Alloc(16);
-        defer(tls.Free, (nint)16, ref ᒐ);
-        int32 bMmapOk = default;
-        int32 rc = default;
-        ref var pPg = ref heap(new uintptr(), out var ᏑpPg);
-        Tu32 _ᴛ1 = default;
-        uintptr _ᴛ2 = default;
-        _ = bMmapOk;
-        _ = pPg;
-        _ = rc;
-        rc = SQLITE_OK;
-        pPg = (uintptr)0;
-        (@unsafe.Pointer.To<Tu32>(__ccgo_ptr(bp))).Value = (uint32)0;
-        bMmapOk = libc.BoolInt32(pgno > (uint32)1 && (libc.Int32FromUint8((@unsafe.Pointer.To<TPager>((@unsafe.Pointer)pPager)).Value.FeState) == (int32)PAGER_READER || (flags & (int32)PAGER_GET_READONLY) != 0));
-        if (pgno <= (uint32)1 && pgno == (uint32)0) {
-            r = _sqlite3CorruptError(tls, (int32)64841); goto ᒐdone;
-        }
-        if (bMmapOk != 0 && (@unsafe.Pointer.To<TPager>((@unsafe.Pointer)pPager)).Value.FpWal != (uintptr)0) {
-            rc = _sqlite3WalFindFrame(tls, (@unsafe.Pointer.To<TPager>((@unsafe.Pointer)pPager)).Value.FpWal, pgno, bp);
-            if (rc != SQLITE_OK) {
-                (@unsafe.Pointer.To<uintptr>(__ccgo_ptr(ppPage))).Value = (uintptr)0;
-                r = rc; goto ᒐdone;
-            }
-        }
-        if (bMmapOk != 0 && ~@unsafe.Pointer.To<Tu32>(__ccgo_ptr(bp)) == (uint32)0) {
-            (@unsafe.Pointer.To<uintptr>(__ccgo_ptr(bp + 8))).Value = (uintptr)0;
-            rc = _sqlite3OsFetch(tls, (@unsafe.Pointer.To<TPager>((@unsafe.Pointer)pPager)).Value.Ffd, libc.Int64FromUint32(pgno - libc.Uint32FromInt32(1)) * (@unsafe.Pointer.To<TPager>((@unsafe.Pointer)pPager)).Value.FpageSize, (int32)(@unsafe.Pointer.To<TPager>((@unsafe.Pointer)pPager)).Value.FpageSize, bp + 8);
-            if (rc == SQLITE_OK && ~@unsafe.Pointer.To<uintptr>(__ccgo_ptr(bp + 8)) != 0) {
-                if (libc.Int32FromUint8((@unsafe.Pointer.To<TPager>((@unsafe.Pointer)pPager)).Value.FeState) > (int32)PAGER_READER || (@unsafe.Pointer.To<TPager>((@unsafe.Pointer)pPager)).Value.FtempFile != 0) {
-                    pPg = _sqlite3PagerLookup(tls, pPager, pgno);
-                }
-                if (pPg == (uintptr)0) {
-                    rc = _pagerAcquireMapPage(tls, pPager, pgno, ~@unsafe.Pointer.To<uintptr>(__ccgo_ptr(bp + 8)), @unsafe.Pointer.FromBox(ᏑpPg));
-                } else {
-                    _sqlite3OsUnfetch(tls, (@unsafe.Pointer.To<TPager>((@unsafe.Pointer)pPager)).Value.Ffd, libc.Int64FromUint32(pgno - libc.Uint32FromInt32(1)) * (@unsafe.Pointer.To<TPager>((@unsafe.Pointer)pPager)).Value.FpageSize, ~@unsafe.Pointer.To<uintptr>(__ccgo_ptr(bp + 8)));
-                }
-                if (pPg != 0) {
-                    (@unsafe.Pointer.To<uintptr>(__ccgo_ptr(ppPage))).Value = pPg;
-                    r = SQLITE_OK; goto ᒐdone;
-                }
-            }
-            if (rc != SQLITE_OK) {
-                (@unsafe.Pointer.To<uintptr>(__ccgo_ptr(ppPage))).Value = (uintptr)0;
-                r = rc; goto ᒐdone;
-            }
-        }
-        r = _getPageNormal(tls, pPager, pgno, ppPage, flags);
+internal static int32 /*r*/ _getPageMMap(ж<libc.TLS> tls, uintptr pPager, TPgno pgno, uintptr ppPage, int32 flags) { int32 r = default; GoFrame ᒐ = default; try {
+    var bp = tls.Alloc(16);
+    defer(tls.Free, (nint)16, ref ᒐ);
+    int32 bMmapOk = default, rc = default;
+    ref var pPg = ref heap(new uintptr(), out var ᏑpPg);
+    Tu32 _ᴛ1 = default;
+    uintptr _ᴛ2 = default;
+    _ = bMmapOk;
+    _ = pPg;
+    _ = rc;
+    rc = SQLITE_OK;
+    pPg = (uintptr)0;
+    (@unsafe.Pointer.To<Tu32>(__ccgo_ptr(bp))).Value = (uint32)0;
+    bMmapOk = libc.BoolInt32(pgno > (uint32)1 && (libc.Int32FromUint8((@unsafe.Pointer.To<TPager>((@unsafe.Pointer)pPager)).Value.FeState) == (int32)PAGER_READER || (flags & (int32)PAGER_GET_READONLY) != 0));
+    if (pgno <= (uint32)1 && pgno == (uint32)0) {
+        r = _sqlite3CorruptError(tls, (int32)64841); goto ᒐdone;
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-    ᒐdone: return r;
-}
+    if (bMmapOk != 0 && (@unsafe.Pointer.To<TPager>((@unsafe.Pointer)pPager)).Value.FpWal != (uintptr)0) {
+        rc = _sqlite3WalFindFrame(tls, (@unsafe.Pointer.To<TPager>((@unsafe.Pointer)pPager)).Value.FpWal, pgno, bp);
+        if (rc != SQLITE_OK) {
+            (@unsafe.Pointer.To<uintptr>(__ccgo_ptr(ppPage))).Value = (uintptr)0;
+            r = rc; goto ᒐdone;
+        }
+    }
+    if (bMmapOk != 0 && ~@unsafe.Pointer.To<Tu32>(__ccgo_ptr(bp)) == (uint32)0) {
+        (@unsafe.Pointer.To<uintptr>(__ccgo_ptr(bp + 8))).Value = (uintptr)0;
+        var evalᴛ1 = libc.Uint32FromInt32(1);
+        var evalᴛ2 = libc.Int64FromUint32(pgno - evalᴛ1);
+        rc = _sqlite3OsFetch(tls, (@unsafe.Pointer.To<TPager>((@unsafe.Pointer)pPager)).Value.Ffd, evalᴛ2 * (@unsafe.Pointer.To<TPager>((@unsafe.Pointer)pPager)).Value.FpageSize, (int32)(@unsafe.Pointer.To<TPager>((@unsafe.Pointer)pPager)).Value.FpageSize, bp + 8);
+        if (rc == SQLITE_OK && ~@unsafe.Pointer.To<uintptr>(__ccgo_ptr(bp + 8)) != 0) {
+            if (libc.Int32FromUint8((@unsafe.Pointer.To<TPager>((@unsafe.Pointer)pPager)).Value.FeState) > (int32)PAGER_READER || (@unsafe.Pointer.To<TPager>((@unsafe.Pointer)pPager)).Value.FtempFile != 0) {
+                pPg = _sqlite3PagerLookup(tls, pPager, pgno);
+            }
+            if (pPg == (uintptr)0) {
+                rc = _pagerAcquireMapPage(tls, pPager, pgno, ~@unsafe.Pointer.To<uintptr>(__ccgo_ptr(bp + 8)), @unsafe.Pointer.FromBox(ᏑpPg));
+            } else {
+                var evalᴛ3 = libc.Uint32FromInt32(1);
+                var evalᴛ4 = libc.Int64FromUint32(pgno - evalᴛ3);
+                var evalᴛ5 = __ccgo_ptr(bp + 8);
+                _sqlite3OsUnfetch(tls, (@unsafe.Pointer.To<TPager>((@unsafe.Pointer)pPager)).Value.Ffd, evalᴛ4 * (@unsafe.Pointer.To<TPager>((@unsafe.Pointer)pPager)).Value.FpageSize, ~@unsafe.Pointer.To<uintptr>(evalᴛ5));
+            }
+            if (pPg != 0) {
+                (@unsafe.Pointer.To<uintptr>(__ccgo_ptr(ppPage))).Value = pPg;
+                r = SQLITE_OK; goto ᒐdone;
+            }
+        }
+        if (rc != SQLITE_OK) {
+            (@unsafe.Pointer.To<uintptr>(__ccgo_ptr(ppPage))).Value = (uintptr)0;
+            r = rc; goto ᒐdone;
+        }
+    }
+    r = _getPageNormal(tls, pPager, pgno, ppPage, flags);
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } ᒐdone: return r; }
 
 internal static void _setDeviceCharacteristics(ref libc.TLS tls, uintptr pFd) {
     if ((@unsafe.Pointer.To<TunixFile>((@unsafe.Pointer)pFd)).Value.FsectorSize == 0) {
@@ -221,9 +214,10 @@ internal static void _setDeviceCharacteristics(ref libc.TLS tls, uintptr pFd) {
     }
 }
 
-internal static void _unixUnmapfile(ж<libc.TLS> tls, uintptr pFd) {
+internal static partial void _unixUnmapfile(ж<libc.TLS> tls, uintptr pFd) {
     if ((@unsafe.Pointer.To<TunixFile>((@unsafe.Pointer)pFd)).Value.FpMapRegion != 0) {
-        GoFuncCookie.Func<Func<ж<libc.TLS>, uintptr, Tsize_t, int32>>(_aSyscall[(int32)23].FpCurrent)(tls, (@unsafe.Pointer.To<TunixFile>((@unsafe.Pointer)pFd)).Value.FpMapRegion, libc.Uint64FromInt64((@unsafe.Pointer.To<TunixFile>((@unsafe.Pointer)pFd)).Value.FmmapSizeActual));
+        var evalᴛ1 = libc.Uint64FromInt64((@unsafe.Pointer.To<TunixFile>((@unsafe.Pointer)pFd)).Value.FmmapSizeActual);
+        GoFuncCookie.Func<Func<ж<libc.TLS>, uintptr, Tsize_t, int32>>(_aSyscall[(int32)23].FpCurrent)(tls, (@unsafe.Pointer.To<TunixFile>((@unsafe.Pointer)pFd)).Value.FpMapRegion, evalᴛ1);
         (@unsafe.Pointer.To<TunixFile>((@unsafe.Pointer)pFd)).Value.FpMapRegion = (uintptr)0;
         (@unsafe.Pointer.To<TunixFile>((@unsafe.Pointer)pFd)).Value.FmmapSize = 0;
         (@unsafe.Pointer.To<TunixFile>((@unsafe.Pointer)pFd)).Value.FmmapSizeActual = 0;

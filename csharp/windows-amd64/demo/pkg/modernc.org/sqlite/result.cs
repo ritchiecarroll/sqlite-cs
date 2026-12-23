@@ -4,8 +4,6 @@
 
 namespace go.modernc.org;
 
-using static sqlite_package;
-
 partial class sqlite_package {
 
 partial struct result {
@@ -29,9 +27,7 @@ internal static (ж<result>, error err) newResult(ж<conn> Ꮡc) {
     return (r, default);
 }
 
-} partial class sqliteᴛresult {
-
-internal static (int64, error) LastInsertId(this ж<result> Ꮡr) {
+internal static (int64, error) LastInsertId⁔(/*this*/ ж<result> Ꮡr) {
     ref var r = ref Ꮡr.DerefOrNull();
 
     if (Ꮡr == nil) {
@@ -41,7 +37,7 @@ internal static (int64, error) LastInsertId(this ж<result> Ꮡr) {
     return (r.lastInsertID, default);
 }
 
-internal static (int64, error) RowsAffected(this ж<result> Ꮡr) {
+internal static (int64, error) RowsAffected⁔(/*this*/ ж<result> Ꮡr) {
     ref var r = ref Ꮡr.DerefOrNull();
 
     if (Ꮡr == nil) {
@@ -51,4 +47,4 @@ internal static (int64, error) RowsAffected(this ж<result> Ꮡr) {
     return ((int64)r.rowsAffected, default);
 }
 
-} // end sqliteᴛresult
+} // end sqlite_package

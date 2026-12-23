@@ -12,7 +12,7 @@ using go.modernc.org;
 
 partial class sqlite3_package {
 
-internal static int32 /*r*/ _robustFchown(ж<libc.TLS> tls, int32 fd, Tuid_t uid, Tgid_t gid) {
+internal static partial int32 /*r*/ _robustFchown(ж<libc.TLS> tls, int32 fd, Tuid_t uid, Tgid_t gid) {
     int32 v1 = default;
     _ = v1;
     if (GoFuncCookie.Func<Func<ж<libc.TLS>, Tuid_t>>(_aSyscall[(int32)21].FpCurrent)(tls) != 0) {

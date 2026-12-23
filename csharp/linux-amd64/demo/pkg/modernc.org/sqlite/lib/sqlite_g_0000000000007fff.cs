@@ -9,9 +9,7 @@ using go.modernc.org;
 partial class sqlite3_package {
 
 internal static void _pager_unlock(ж<libc.TLS> tls, uintptr pPager) {
-    int32 iDc = default;
-    int32 rc = default;
-    int32 v1 = default;
+    int32 iDc = default, rc = default, v1 = default;
     _ = iDc;
     _ = rc;
     _ = v1;
@@ -67,8 +65,7 @@ internal static void _pager_unlock(ж<libc.TLS> tls, uintptr pPager) {
 }
 
 internal static int32 /*r*/ _unixFetch(ж<libc.TLS> tls, uintptr fd, Ti64 iOff, int32 nAmt, uintptr pp) {
-    int32 nEofBuffer = default;
-    int32 rc = default;
+    int32 nEofBuffer = default, rc = default;
     uintptr pFd = default;
     _ = nEofBuffer;
     _ = pFd;

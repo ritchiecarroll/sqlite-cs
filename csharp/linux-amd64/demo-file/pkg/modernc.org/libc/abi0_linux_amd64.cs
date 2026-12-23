@@ -545,7 +545,7 @@ public static partial int32 /*r1*/ Y__dns_parse(ж<TLS> tls, uintptr r, int32 rl
 internal static partial int32 /*_7*/ __ccgo_abi0___dns_parse_2(ж<TLS> _0, uintptr _1, int32 _2, uintptr _3, int32 _4, uintptr _5, int32 _6, uintptr __ccgo_fp);
 
 internal static void __ccgo_abiInternal___dns_parse_2(ref TLS tls, uintptr dest, uintptr abi0CodePtr) {
-    ref var f = ref heap<Func<ж<TLS>, uintptr, int32, uintptr, int32, uintptr, int32, int32>>((ж<TLS> _0, uintptr _1, int32 _2, uintptr _3, int32 _4, uintptr _5, int32 _6) => {
+    ref var f = ref heap<Func<ж<TLS>, uintptr, int32, uintptr, int32, uintptr, int32, int32>>([GoFunc("__ccgo_abiInternal___dns_parse_2.func1")] (ж<TLS> _0, uintptr _1, int32 _2, uintptr _3, int32 _4, uintptr _5, int32 _6) => {
         return __ccgo_abi0___dns_parse_2(_0, _1, _2, _3, _4, _5, _6, abi0CodePtr);
     }, out var Ꮡf);
     @unsafe.Pointer.StoreArray<uintptr>((@unsafe.Pointer)dest, 2, @unsafe.Pointer.LoadArray<uintptr>((@unsafe.Pointer)((uintptr)GoFuncCookie.Of(f)), 2));
@@ -870,7 +870,7 @@ public static partial void Y__qsort_r(ж<TLS> tls, uintptr @base, Tsize_t nel, T
 internal static partial int32 /*_4*/ __ccgo_abi0___qsort_r_3(ж<TLS> _0, uintptr _1, uintptr _2, uintptr _3, uintptr __ccgo_fp);
 
 internal static void __ccgo_abiInternal___qsort_r_3(ref TLS tls, uintptr dest, uintptr abi0CodePtr) {
-    ref var f = ref heap<Func<ж<TLS>, uintptr, uintptr, uintptr, int32>>((ж<TLS> _0, uintptr _1, uintptr _2, uintptr _3) => {
+    ref var f = ref heap<Func<ж<TLS>, uintptr, uintptr, uintptr, int32>>([GoFunc("__ccgo_abiInternal___qsort_r_3.func1")] (ж<TLS> _0, uintptr _1, uintptr _2, uintptr _3) => {
         return __ccgo_abi0___qsort_r_3(_0, _1, _2, _3, abi0CodePtr);
     }, out var Ꮡf);
     @unsafe.Pointer.StoreArray<uintptr>((@unsafe.Pointer)dest, 2, @unsafe.Pointer.LoadArray<uintptr>((@unsafe.Pointer)((uintptr)GoFuncCookie.Of(f)), 2));
@@ -909,7 +909,7 @@ public static partial int32 /*r1*/ Y__rtnetlink_enumerate(ж<TLS> tls, int32 lin
 internal static partial int32 /*_3*/ __ccgo_abi0___rtnetlink_enumerate_2(ж<TLS> _0, uintptr _1, uintptr _2, uintptr __ccgo_fp);
 
 internal static void __ccgo_abiInternal___rtnetlink_enumerate_2(ref TLS tls, uintptr dest, uintptr abi0CodePtr) {
-    ref var f = ref heap<Func<ж<TLS>, uintptr, uintptr, int32>>((ж<TLS> _0, uintptr _1, uintptr _2) => {
+    ref var f = ref heap<Func<ж<TLS>, uintptr, uintptr, int32>>([GoFunc("__ccgo_abiInternal___rtnetlink_enumerate_2.func1")] (ж<TLS> _0, uintptr _1, uintptr _2) => {
         return __ccgo_abi0___rtnetlink_enumerate_2(_0, _1, _2, abi0CodePtr);
     }, out var Ꮡf);
     @unsafe.Pointer.StoreArray<uintptr>((@unsafe.Pointer)dest, 2, @unsafe.Pointer.LoadArray<uintptr>((@unsafe.Pointer)((uintptr)GoFuncCookie.Of(f)), 2));
@@ -1176,7 +1176,7 @@ public static partial int32 /*r1*/ Yat_quick_exit(ж<TLS> tls, uintptr __ccgo_fp
 internal static partial void __ccgo_abi0_at_quick_exit_0(ж<TLS> _0, uintptr __ccgo_fp);
 
 internal static void __ccgo_abiInternal_at_quick_exit_0(ref TLS tls, uintptr dest, uintptr abi0CodePtr) {
-    ref var f = ref heap<Action<ж<TLS>>>((ж<TLS> _0) => {
+    ref var f = ref heap<Action<ж<TLS>>>([GoFunc("__ccgo_abiInternal_at_quick_exit_0.func1")] (ж<TLS> _0) => {
         __ccgo_abi0_at_quick_exit_0(_0, abi0CodePtr);
     }, out var Ꮡf);
     @unsafe.Pointer.StoreArray<uintptr>((@unsafe.Pointer)dest, 2, @unsafe.Pointer.LoadArray<uintptr>((@unsafe.Pointer)((uintptr)GoFuncCookie.Of(f)), 2));
@@ -1233,7 +1233,7 @@ public static partial uintptr /*r*/ Ybsearch(ж<TLS> tls, uintptr key, uintptr @
 internal static partial int32 /*_3*/ __ccgo_abi0_bsearch_4(ж<TLS> _0, uintptr _1, uintptr _2, uintptr __ccgo_fp);
 
 internal static void __ccgo_abiInternal_bsearch_4(ref TLS tls, uintptr dest, uintptr abi0CodePtr) {
-    ref var f = ref heap<Func<ж<TLS>, uintptr, uintptr, int32>>((ж<TLS> _0, uintptr _1, uintptr _2) => {
+    ref var f = ref heap<Func<ж<TLS>, uintptr, uintptr, int32>>([GoFunc("__ccgo_abiInternal_bsearch_4.func1")] (ж<TLS> _0, uintptr _1, uintptr _2) => {
         return __ccgo_abi0_bsearch_4(_0, _1, _2, abi0CodePtr);
     }, out var Ꮡf);
     @unsafe.Pointer.StoreArray<uintptr>((@unsafe.Pointer)dest, 2, @unsafe.Pointer.LoadArray<uintptr>((@unsafe.Pointer)((uintptr)GoFuncCookie.Of(f)), 2));
@@ -1910,7 +1910,7 @@ public static partial int32 /*r*/ Yftw(ж<TLS> tls, uintptr path, uintptr __ccgo
 internal static partial int32 /*_4*/ __ccgo_abi0_ftw_1(ж<TLS> _0, uintptr _1, uintptr _2, int32 _3, uintptr __ccgo_fp);
 
 internal static void __ccgo_abiInternal_ftw_1(ref TLS tls, uintptr dest, uintptr abi0CodePtr) {
-    ref var f = ref heap<Func<ж<TLS>, uintptr, uintptr, int32, int32>>((ж<TLS> _0, uintptr _1, uintptr _2, int32 _3) => {
+    ref var f = ref heap<Func<ж<TLS>, uintptr, uintptr, int32, int32>>([GoFunc("__ccgo_abiInternal_ftw_1.func1")] (ж<TLS> _0, uintptr _1, uintptr _2, int32 _3) => {
         return __ccgo_abi0_ftw_1(_0, _1, _2, _3, abi0CodePtr);
     }, out var Ꮡf);
     @unsafe.Pointer.StoreArray<uintptr>((@unsafe.Pointer)dest, 2, @unsafe.Pointer.LoadArray<uintptr>((@unsafe.Pointer)((uintptr)GoFuncCookie.Of(f)), 2));
@@ -2143,7 +2143,7 @@ public static partial int32 /*r*/ Yglob(ж<TLS> tls, uintptr pat, int32 flags, u
 internal static partial int32 /*_3*/ __ccgo_abi0_glob_2(ж<TLS> _0, uintptr _1, int32 _2, uintptr __ccgo_fp);
 
 internal static void __ccgo_abiInternal_glob_2(ref TLS tls, uintptr dest, uintptr abi0CodePtr) {
-    ref var f = ref heap<Func<ж<TLS>, uintptr, int32, int32>>((ж<TLS> _0, uintptr _1, int32 _2) => {
+    ref var f = ref heap<Func<ж<TLS>, uintptr, int32, int32>>([GoFunc("__ccgo_abiInternal_glob_2.func1")] (ж<TLS> _0, uintptr _1, int32 _2) => {
         return __ccgo_abi0_glob_2(_0, _1, _2, abi0CodePtr);
     }, out var Ꮡf);
     @unsafe.Pointer.StoreArray<uintptr>((@unsafe.Pointer)dest, 2, @unsafe.Pointer.LoadArray<uintptr>((@unsafe.Pointer)((uintptr)GoFuncCookie.Of(f)), 2));
@@ -2404,7 +2404,7 @@ public static partial uintptr /*r*/ Ylfind(ж<TLS> tls, uintptr key, uintptr @ba
 internal static partial int32 /*_3*/ __ccgo_abi0_lfind_4(ж<TLS> _0, uintptr _1, uintptr _2, uintptr __ccgo_fp);
 
 internal static void __ccgo_abiInternal_lfind_4(ref TLS tls, uintptr dest, uintptr abi0CodePtr) {
-    ref var f = ref heap<Func<ж<TLS>, uintptr, uintptr, int32>>((ж<TLS> _0, uintptr _1, uintptr _2) => {
+    ref var f = ref heap<Func<ж<TLS>, uintptr, uintptr, int32>>([GoFunc("__ccgo_abiInternal_lfind_4.func1")] (ж<TLS> _0, uintptr _1, uintptr _2) => {
         return __ccgo_abi0_lfind_4(_0, _1, _2, abi0CodePtr);
     }, out var Ꮡf);
     @unsafe.Pointer.StoreArray<uintptr>((@unsafe.Pointer)dest, 2, @unsafe.Pointer.LoadArray<uintptr>((@unsafe.Pointer)((uintptr)GoFuncCookie.Of(f)), 2));
@@ -2513,7 +2513,7 @@ public static partial uintptr /*r*/ Ylsearch(ж<TLS> tls, uintptr key, uintptr @
 internal static partial int32 /*_3*/ __ccgo_abi0_lsearch_4(ж<TLS> _0, uintptr _1, uintptr _2, uintptr __ccgo_fp);
 
 internal static void __ccgo_abiInternal_lsearch_4(ref TLS tls, uintptr dest, uintptr abi0CodePtr) {
-    ref var f = ref heap<Func<ж<TLS>, uintptr, uintptr, int32>>((ж<TLS> _0, uintptr _1, uintptr _2) => {
+    ref var f = ref heap<Func<ж<TLS>, uintptr, uintptr, int32>>([GoFunc("__ccgo_abiInternal_lsearch_4.func1")] (ж<TLS> _0, uintptr _1, uintptr _2) => {
         return __ccgo_abi0_lsearch_4(_0, _1, _2, abi0CodePtr);
     }, out var Ꮡf);
     @unsafe.Pointer.StoreArray<uintptr>((@unsafe.Pointer)dest, 2, @unsafe.Pointer.LoadArray<uintptr>((@unsafe.Pointer)((uintptr)GoFuncCookie.Of(f)), 2));
@@ -2678,7 +2678,7 @@ public static partial int32 /*r1*/ Ynftw(ж<TLS> tls, uintptr path, uintptr __cc
 internal static partial int32 /*_5*/ __ccgo_abi0_nftw_1(ж<TLS> _0, uintptr _1, uintptr _2, int32 _3, uintptr _4, uintptr __ccgo_fp);
 
 internal static void __ccgo_abiInternal_nftw_1(ref TLS tls, uintptr dest, uintptr abi0CodePtr) {
-    ref var f = ref heap<Func<ж<TLS>, uintptr, uintptr, int32, uintptr, int32>>((ж<TLS> _0, uintptr _1, uintptr _2, int32 _3, uintptr _4) => {
+    ref var f = ref heap<Func<ж<TLS>, uintptr, uintptr, int32, uintptr, int32>>([GoFunc("__ccgo_abiInternal_nftw_1.func1")] (ж<TLS> _0, uintptr _1, uintptr _2, int32 _3, uintptr _4) => {
         return __ccgo_abi0_nftw_1(_0, _1, _2, _3, _4, abi0CodePtr);
     }, out var Ꮡf);
     @unsafe.Pointer.StoreArray<uintptr>((@unsafe.Pointer)dest, 2, @unsafe.Pointer.LoadArray<uintptr>((@unsafe.Pointer)((uintptr)GoFuncCookie.Of(f)), 2));
@@ -2963,7 +2963,7 @@ public static partial void Yqsort(ж<TLS> tls, uintptr @base, Tsize_t nel, Tsize
 internal static partial int32 /*_3*/ __ccgo_abi0_qsort_3(ж<TLS> _0, uintptr _1, uintptr _2, uintptr __ccgo_fp);
 
 internal static void __ccgo_abiInternal_qsort_3(ref TLS tls, uintptr dest, uintptr abi0CodePtr) {
-    ref var f = ref heap<Func<ж<TLS>, uintptr, uintptr, int32>>((ж<TLS> _0, uintptr _1, uintptr _2) => {
+    ref var f = ref heap<Func<ж<TLS>, uintptr, uintptr, int32>>([GoFunc("__ccgo_abiInternal_qsort_3.func1")] (ж<TLS> _0, uintptr _1, uintptr _2) => {
         return __ccgo_abi0_qsort_3(_0, _1, _2, abi0CodePtr);
     }, out var Ꮡf);
     @unsafe.Pointer.StoreArray<uintptr>((@unsafe.Pointer)dest, 2, @unsafe.Pointer.LoadArray<uintptr>((@unsafe.Pointer)((uintptr)GoFuncCookie.Of(f)), 2));
@@ -2974,7 +2974,7 @@ public static partial void Yqsort_r(ж<TLS> tls, uintptr @base, Tsize_t nel, Tsi
 internal static partial int32 /*_4*/ __ccgo_abi0_qsort_r_3(ж<TLS> _0, uintptr _1, uintptr _2, uintptr _3, uintptr __ccgo_fp);
 
 internal static void __ccgo_abiInternal_qsort_r_3(ref TLS tls, uintptr dest, uintptr abi0CodePtr) {
-    ref var f = ref heap<Func<ж<TLS>, uintptr, uintptr, uintptr, int32>>((ж<TLS> _0, uintptr _1, uintptr _2, uintptr _3) => {
+    ref var f = ref heap<Func<ж<TLS>, uintptr, uintptr, uintptr, int32>>([GoFunc("__ccgo_abiInternal_qsort_r_3.func1")] (ж<TLS> _0, uintptr _1, uintptr _2, uintptr _3) => {
         return __ccgo_abi0_qsort_r_3(_0, _1, _2, _3, abi0CodePtr);
     }, out var Ꮡf);
     @unsafe.Pointer.StoreArray<uintptr>((@unsafe.Pointer)dest, 2, @unsafe.Pointer.LoadArray<uintptr>((@unsafe.Pointer)((uintptr)GoFuncCookie.Of(f)), 2));
@@ -3109,7 +3109,7 @@ public static partial int32 /*r*/ Yscandir(ж<TLS> tls, uintptr path, uintptr re
 internal static partial int32 /*_2*/ __ccgo_abi0_scandir_2(ж<TLS> _0, uintptr _1, uintptr __ccgo_fp);
 
 internal static void __ccgo_abiInternal_scandir_2(ref TLS tls, uintptr dest, uintptr abi0CodePtr) {
-    ref var f = ref heap<Func<ж<TLS>, uintptr, int32>>((ж<TLS> _0, uintptr _1) => {
+    ref var f = ref heap<Func<ж<TLS>, uintptr, int32>>([GoFunc("__ccgo_abiInternal_scandir_2.func1")] (ж<TLS> _0, uintptr _1) => {
         return __ccgo_abi0_scandir_2(_0, _1, abi0CodePtr);
     }, out var Ꮡf);
     @unsafe.Pointer.StoreArray<uintptr>((@unsafe.Pointer)dest, 2, @unsafe.Pointer.LoadArray<uintptr>((@unsafe.Pointer)((uintptr)GoFuncCookie.Of(f)), 2));
@@ -3118,7 +3118,7 @@ internal static void __ccgo_abiInternal_scandir_2(ref TLS tls, uintptr dest, uin
 internal static partial int32 /*_3*/ __ccgo_abi0_scandir_3(ж<TLS> _0, uintptr _1, uintptr _2, uintptr __ccgo_fp);
 
 internal static void __ccgo_abiInternal_scandir_3(ref TLS tls, uintptr dest, uintptr abi0CodePtr) {
-    ref var f = ref heap<Func<ж<TLS>, uintptr, uintptr, int32>>((ж<TLS> _0, uintptr _1, uintptr _2) => {
+    ref var f = ref heap<Func<ж<TLS>, uintptr, uintptr, int32>>([GoFunc("__ccgo_abiInternal_scandir_3.func1")] (ж<TLS> _0, uintptr _1, uintptr _2) => {
         return __ccgo_abi0_scandir_3(_0, _1, _2, abi0CodePtr);
     }, out var Ꮡf);
     @unsafe.Pointer.StoreArray<uintptr>((@unsafe.Pointer)dest, 2, @unsafe.Pointer.LoadArray<uintptr>((@unsafe.Pointer)((uintptr)GoFuncCookie.Of(f)), 2));
@@ -3523,7 +3523,7 @@ public static partial uintptr /*r*/ Ytdelete(ж<TLS> tls, uintptr key, uintptr r
 internal static partial int32 /*_3*/ __ccgo_abi0_tdelete_2(ж<TLS> _0, uintptr _1, uintptr _2, uintptr __ccgo_fp);
 
 internal static void __ccgo_abiInternal_tdelete_2(ref TLS tls, uintptr dest, uintptr abi0CodePtr) {
-    ref var f = ref heap<Func<ж<TLS>, uintptr, uintptr, int32>>((ж<TLS> _0, uintptr _1, uintptr _2) => {
+    ref var f = ref heap<Func<ж<TLS>, uintptr, uintptr, int32>>([GoFunc("__ccgo_abiInternal_tdelete_2.func1")] (ж<TLS> _0, uintptr _1, uintptr _2) => {
         return __ccgo_abi0_tdelete_2(_0, _1, _2, abi0CodePtr);
     }, out var Ꮡf);
     @unsafe.Pointer.StoreArray<uintptr>((@unsafe.Pointer)dest, 2, @unsafe.Pointer.LoadArray<uintptr>((@unsafe.Pointer)((uintptr)GoFuncCookie.Of(f)), 2));
@@ -3534,7 +3534,7 @@ public static partial void Ytdestroy(ж<TLS> tls, uintptr root, uintptr __ccgo_f
 internal static partial void __ccgo_abi0_tdestroy_1(ж<TLS> _0, uintptr _1, uintptr __ccgo_fp);
 
 internal static void __ccgo_abiInternal_tdestroy_1(ref TLS tls, uintptr dest, uintptr abi0CodePtr) {
-    ref var f = ref heap<Action<ж<TLS>, uintptr>>((ж<TLS> _0, uintptr _1) => {
+    ref var f = ref heap<Action<ж<TLS>, uintptr>>([GoFunc("__ccgo_abiInternal_tdestroy_1.func1")] (ж<TLS> _0, uintptr _1) => {
         __ccgo_abi0_tdestroy_1(_0, _1, abi0CodePtr);
     }, out var Ꮡf);
     @unsafe.Pointer.StoreArray<uintptr>((@unsafe.Pointer)dest, 2, @unsafe.Pointer.LoadArray<uintptr>((@unsafe.Pointer)((uintptr)GoFuncCookie.Of(f)), 2));
@@ -3553,7 +3553,7 @@ public static partial uintptr /*r*/ Ytfind(ж<TLS> tls, uintptr key, uintptr roo
 internal static partial int32 /*_3*/ __ccgo_abi0_tfind_2(ж<TLS> _0, uintptr _1, uintptr _2, uintptr __ccgo_fp);
 
 internal static void __ccgo_abiInternal_tfind_2(ref TLS tls, uintptr dest, uintptr abi0CodePtr) {
-    ref var f = ref heap<Func<ж<TLS>, uintptr, uintptr, int32>>((ж<TLS> _0, uintptr _1, uintptr _2) => {
+    ref var f = ref heap<Func<ж<TLS>, uintptr, uintptr, int32>>([GoFunc("__ccgo_abiInternal_tfind_2.func1")] (ж<TLS> _0, uintptr _1, uintptr _2) => {
         return __ccgo_abi0_tfind_2(_0, _1, _2, abi0CodePtr);
     }, out var Ꮡf);
     @unsafe.Pointer.StoreArray<uintptr>((@unsafe.Pointer)dest, 2, @unsafe.Pointer.LoadArray<uintptr>((@unsafe.Pointer)((uintptr)GoFuncCookie.Of(f)), 2));
@@ -3626,7 +3626,7 @@ public static partial uintptr /*r1*/ Ytsearch(ж<TLS> tls, uintptr key, uintptr 
 internal static partial int32 /*_3*/ __ccgo_abi0_tsearch_2(ж<TLS> _0, uintptr _1, uintptr _2, uintptr __ccgo_fp);
 
 internal static void __ccgo_abiInternal_tsearch_2(ref TLS tls, uintptr dest, uintptr abi0CodePtr) {
-    ref var f = ref heap<Func<ж<TLS>, uintptr, uintptr, int32>>((ж<TLS> _0, uintptr _1, uintptr _2) => {
+    ref var f = ref heap<Func<ж<TLS>, uintptr, uintptr, int32>>([GoFunc("__ccgo_abiInternal_tsearch_2.func1")] (ж<TLS> _0, uintptr _1, uintptr _2) => {
         return __ccgo_abi0_tsearch_2(_0, _1, _2, abi0CodePtr);
     }, out var Ꮡf);
     @unsafe.Pointer.StoreArray<uintptr>((@unsafe.Pointer)dest, 2, @unsafe.Pointer.LoadArray<uintptr>((@unsafe.Pointer)((uintptr)GoFuncCookie.Of(f)), 2));
@@ -3641,7 +3641,7 @@ public static partial void Ytwalk(ж<TLS> tls, uintptr root, uintptr __ccgo_fp_a
 internal static partial void __ccgo_abi0_twalk_1(ж<TLS> _0, uintptr _1, int32 _2, int32 _3, uintptr __ccgo_fp);
 
 internal static void __ccgo_abiInternal_twalk_1(ref TLS tls, uintptr dest, uintptr abi0CodePtr) {
-    ref var f = ref heap<Action<ж<TLS>, uintptr, int32, int32>>((ж<TLS> _0, uintptr _1, int32 _2, int32 _3) => {
+    ref var f = ref heap<Action<ж<TLS>, uintptr, int32, int32>>([GoFunc("__ccgo_abiInternal_twalk_1.func1")] (ж<TLS> _0, uintptr _1, int32 _2, int32 _3) => {
         __ccgo_abi0_twalk_1(_0, _1, _2, _3, abi0CodePtr);
     }, out var Ꮡf);
     @unsafe.Pointer.StoreArray<uintptr>((@unsafe.Pointer)dest, 2, @unsafe.Pointer.LoadArray<uintptr>((@unsafe.Pointer)((uintptr)GoFuncCookie.Of(f)), 2));

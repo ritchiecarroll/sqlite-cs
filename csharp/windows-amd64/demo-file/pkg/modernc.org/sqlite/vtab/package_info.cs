@@ -15,6 +15,9 @@ global using driverꓸValue = object;
 
 using go;
 using static go.modernc.org.sqlite.vtab_package;
+using System.ComponentModel;
+using System.Diagnostics;
+using System.Runtime.CompilerServices;
 
 // For encountered type alias declarations, e.g., `type Table = map[string]int`,
 // go2cs code converter will generate a `global using` statement for the alias in
@@ -51,10 +54,13 @@ using static go.modernc.org.sqlite.vtab_package;
 // or has none - golib, the BCL and hand-written conversions - and reports its own C# position.
 
 // <GoSourcePositionMaps>
-[assembly: GoPositionMap("modernc.org/sqlite@v1.62.0/vtab/vtab.go", "vtab.cs", "ABZAgoKUqoKClKqigpTKmIKqggBfvAMAAxoAATaigpSClIKCpoKU")]
+[assembly: GoPositionMap("modernc.org/sqlite@v1.62.0/vtab/vtab.go", "vtab.cs", "ABNAgoKUqoKClKqigpSqmIKqggBfvAMAAxoAATaigpSClIKCpoKU")]
 // </GoSourcePositionMaps>
 
 namespace go.modernc.org.sqlite;
+
+using static go.modernc.org.sqlite.vtab_package;
+using ꓸꓸꓸint32 = variadic<int32>;
 
 [GoPackage("vtab", ImportPath = "modernc.org/sqlite/vtab")]
 public static partial class vtab_package
@@ -101,5 +107,17 @@ public static partial class vtab_package
 // in Go's declaration order.
 
 // <MethodHolders>
-[GoMethodHost(typeof(vtab_package.Context)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class vtabᴛContext;
+[GoMethodHost(typeof(vtab_package.Context)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class vtabᴛContext;
 // </MethodHolders>
+
+// A Go method's body sits in its package class beside its type, named with a trailing U+2054 (`String⁔`),
+// which no Go identifier can spell. The Go-named extension method its holder declares is a one-line
+// forwarder to that body: every call, interface and method set reads the forwarder, and the runtime names
+// the body's frame as the Go method.
+// <MethodForwarders>
+partial class vtabᴛContext {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static error Declare(this Context c, @string schema) => vtab_package.Declare⁔(c, schema);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static error EnableConstraintSupport(this Context c) => vtab_package.EnableConstraintSupport⁔(c);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static error Config(this Context c, int32 op, params ꓸꓸꓸint32 argsʗp) => vtab_package.Config⁔(c, op, argsʗp);
+}
+// </MethodForwarders>

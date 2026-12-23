@@ -6,7 +6,6 @@ namespace go.golang.org.x.sys;
 
 using errorspkg = errors_package;
 using @unsafe = unsafe_package;
-using static windows_package;
 
 partial class windows_package {
 
@@ -79,8 +78,6 @@ public static @string EscapeArg(@string s) {
 }
 
 public static @string ComposeCommandLine(slice<@string> args) {
-    var commandLineᴷ = new stackAppend<byte>();
-
     if (len(args) == 0) {
         return "";
     }
@@ -97,7 +94,7 @@ public static @string ComposeCommandLine(slice<@string> args) {
     slice<byte> commandLine = default;
     if (mustQuote) {
         commandLine = new slice<byte>(0, len(prog) + 2);
-        commandLine = append(commandLineᴷ, commandLine, (byte)'"');
+        commandLine = append(commandLine, (byte)'"');
         for (nint i = 0; i < len(prog); i++) {
             var c = prog[i];
             if (c == '"') {
@@ -120,42 +117,34 @@ public static @string ComposeCommandLine(slice<@string> args) {
     return (@string)commandLine;
 }
 
-public static (slice<@string>, error) DecomposeCommandLine(@string commandLine) {
-    GoFrame ᒐ = default;
-    try {
-        var argsᴷ = new stackAppend<@string>(moves: true);
-
-        if (len(commandLine) == 0) {
-            return (slice<@string>([]), default);
-        }
-        var (utf16CommandLine, err) = UTF16FromString(commandLine);
-        if (err != nil) {
-            return (default, errorspkg.New("string with NUL passed to DecomposeCommandLine"));
-        }
-        ref var argc = ref heap(new int32(), out var Ꮡargc);
-        (var argv, err) = commandLineToArgv(Ꮡ(utf16CommandLine, 0), Ꮡargc);
-        if (err != nil) {
-            return (default, err);
-        }
-        defer(LocalFree, (Handle)(uintptr)@unsafe.Pointer.FromBox(argv), ref ᒐ);
-
-        slice<@string> args = default;
-        foreach (var (_, p) in range(@unsafe.Slice(argv, argc))) {
-            args = append(argsᴷ, args, UTF16PtrToString(p));
-        }
-        args = move2heap(argsᴷ, args);
-        return (args, default);
+public static (slice<@string>, error) DecomposeCommandLine(@string commandLine) { GoFrame ᒐ = default; try {
+    if (len(commandLine) == 0) {
+        return (slice<@string>([]), default);
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); return default; }
-    finally { ᒐ.Run(); }
-}
+    var (utf16CommandLine, err) = UTF16FromString(commandLine);
+    if (err != nil) {
+        return (default, errorspkg.New("string with NUL passed to DecomposeCommandLine"));
+    }
+    ref var argc = ref heap(new int32(), out var Ꮡargc);
+    (var argv, err) = commandLineToArgv(Ꮡ(utf16CommandLine, 0), Ꮡargc);
+    if (err != nil) {
+        return (default, err);
+    }
+    defer(LocalFree, (Handle)(uintptr)@unsafe.Pointer.FromBox(argv), ref ᒐ);
 
-public static (ж<array<ж<array<uint16>>>> argv, error err) CommandLineToArgv(ж<uint16> cmd, ж<int32> argc) {
-    ж<array<ж<array<uint16>>>> argv = default;
+    slice<@string> args = default;
+    foreach (var (_, p) in range(@unsafe.Slice(argv, argc))) {
+        args = append(args, UTF16PtrToString(p));
+    }
+    return (args, default);
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); return default; } finally { ᒐ.Run(); } }
+
+public static (/*[8192][8192]*/ ж<array<ж<array<uint16>>>> argv, error err) CommandLineToArgv(ж<uint16> cmd, ж<int32> argc) {
+    ж<array<ж<array<uint16>>>> argv = ж<array<ж<array<uint16>>>>.NilBoxOfDims(8192L, 8192L);
     error err = default;
 
     (var argp, err) = commandLineToArgv(cmd, argc);
-    argv = @unsafe.Pointer.To<array<ж<array<uint16>>>>(@unsafe.Pointer.FromBox(argp));
+    argv = @unsafe.Pointer.ToArrayOf<ж<array<uint16>>>(@unsafe.Pointer.FromBox(argp), 8192);
     return (argv, err);
 }
 
@@ -204,22 +193,20 @@ public static (ж<ProcThreadAttributeListContainer>, error) NewProcThreadAttribu
     return (al, err);
 }
 
-} partial class windowsᴛProcThreadAttributeListContainer {
-
-public static error Update(this ref ProcThreadAttributeListContainer al, uintptr attribute, @unsafe.Pointer value, uintptr size) {
+internal static error Update⁔(/*this*/ ref ProcThreadAttributeListContainer al, uintptr attribute, @unsafe.Pointer value, uintptr size) {
     al.pointers = append(al.pointers, value);
     return updateProcThreadAttribute(al.data, 0, attribute, value, size, nil, nil);
 }
 
-public static void Delete(this ref ProcThreadAttributeListContainer al) {
+internal static void Delete⁔(/*this*/ ref ProcThreadAttributeListContainer al) {
     deleteProcThreadAttributeList(al.data);
     LocalFree((Handle)(uintptr)al.data);
     al.data = default;
     al.pointers = default;
 }
 
-public static ж<ProcThreadAttributeList> List(this ref ProcThreadAttributeListContainer al) {
+internal static ж<ProcThreadAttributeList> List⁔(/*this*/ ref ProcThreadAttributeListContainer al) {
     return al.data;
 }
 
-} // end windowsᴛProcThreadAttributeListContainer
+} // end windows_package

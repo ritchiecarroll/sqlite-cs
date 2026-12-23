@@ -2,7 +2,6 @@ namespace go.github.com.remyoudompheng;
 
 using big = math.big_package;
 using math;
-using static bigfft_package;
 
 partial class bigfft_package {
 
@@ -17,9 +16,7 @@ partial struct scanner {
     internal slice<ж<big.Int>> powers;
 }
 
-} partial class bigfftᴛscanner {
-
-internal static (nint, ж<big.Int>) chunkSize(this ref scanner s, nint size) {
+internal static (nint, ж<big.Int>) chunkSize⁔(/*this*/ ref scanner s, nint size) {
     if (size <= quadraticScanThreshold) {
         throw panic("size < quadraticScanThreshold");
     }
@@ -30,7 +27,7 @@ internal static (nint, ж<big.Int>) chunkSize(this ref scanner s, nint size) {
     return (((nint)quadraticScanThreshold).Lsh((pow - 1)), s.power(pow - 1));
 }
 
-internal static ж<big.Int> power(this ref scanner s, nuint k) {
+internal static ж<big.Int> power⁔(/*this*/ ref scanner s, nuint k) {
     for (nint i = len(s.powers); i <= (nint)k; i++) {
         var z = @new<big.Int>();
         if (i == 0) {
@@ -46,7 +43,7 @@ internal static ж<big.Int> power(this ref scanner s, nuint k) {
     return s.powers[k];
 }
 
-internal static void scan(this ref scanner s, ж<big.Int> z, @string str) {
+internal static void scan⁔(/*this*/ ref scanner s, ж<big.Int> z, @string str) {
     if (len(str) <= quadraticScanThreshold) {
         z.SetString(str, 10);
         return;
@@ -57,8 +54,6 @@ internal static void scan(this ref scanner s, ж<big.Int> z, @string str) {
     s.scan(z, str.slice(len(str) - sz));
     z.Add(z, left);
 }
-
-} partial class bigfft_package {
 
 internal static UntypedInt quadraticScanThreshold => 1232;
 

@@ -11,7 +11,7 @@ using runtime = runtime_package;
 using strings = strings_package;
 using io = io_package;
 using path;
-using ꓸꓸꓸany = Span<any>;
+using ꓸꓸꓸany = variadic<any>;
 
 partial class libc_package {
 
@@ -41,7 +41,7 @@ internal static partial @string origin(nint skip) {
 }
 
 internal static partial @string todo(@string s, params ꓸꓸꓸany argsʗp) {
-    var args = argsʗp.sslice();
+    var args = argsʗp.slice();
 
     switch (ᐧ) {
     case {} when s == ""u8: {
@@ -58,7 +58,7 @@ internal static partial @string todo(@string s, params ꓸꓸꓸany argsʗp) {
 }
 
 internal static partial @string trc(@string s, params ꓸꓸꓸany argsʗp) {
-    var args = argsʗp.sslice();
+    var args = argsʗp.slice();
 
     switch (ᐧ) {
     case {} when s == ""u8: {

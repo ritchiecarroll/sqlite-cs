@@ -28,8 +28,10 @@ internal static ж<syscall.LazyDLL> modkernel32 = syscall.NewLazySystemDLL("kern
 internal static nint osPageMask;
 internal static void initᴛosPageMask() { osPageMask = osPageSize - 1; }
 internal static nint osPageSize = os.Getpagesize();
-internal static ж<syscall.LazyProc> procVirtualAlloc = modkernel32.NewProc("VirtualAlloc");
-internal static ж<syscall.LazyProc> procVirtualFree = modkernel32.NewProc("VirtualFree");
+internal static ж<syscall.LazyProc> procVirtualAlloc;
+internal static void initᴛprocVirtualAlloc() { procVirtualAlloc = modkernel32.NewProc("VirtualAlloc"); }
+internal static ж<syscall.LazyProc> procVirtualFree;
+internal static void initᴛprocVirtualFree() { procVirtualFree = modkernel32.NewProc("VirtualFree"); }
 
 internal static (uintptr, nint, error) mmap(nint size) {
     size = roundup(size, pageSize);

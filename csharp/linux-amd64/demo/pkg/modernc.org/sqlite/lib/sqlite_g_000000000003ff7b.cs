@@ -9,8 +9,7 @@ partial class sqlite3_package {
 internal static void _fts5DoclistIterNext(ref libc.TLS tls, uintptr pIter) {
     ref var iDelta = ref heap(new Tu64(), out var ᏑiDelta);
     ref var nPos = ref heap(new int32(), out var ᏑnPos);
-    uintptr p = default;
-    uintptr v1 = default;
+    uintptr p = default, v1 = default;
     _ = iDelta;
     _ = nPos;
     _ = p;
@@ -37,8 +36,7 @@ internal static void _fts5DoclistIterNext(ref libc.TLS tls, uintptr pIter) {
 }
 
 internal static void _fts5IndexAutomerge(ж<libc.TLS> tls, uintptr p, @unsafe.Pointer ppStruct, int32 nLeaf) {
-    int32 nRem = default;
-    int32 nWork = default;
+    int32 nRem = default, nWork = default;
     Tu64 nWrite = default;
     uintptr pStruct = default;
     _ = nRem;
@@ -49,7 +47,9 @@ internal static void _fts5IndexAutomerge(ж<libc.TLS> tls, uintptr p, @unsafe.Po
         pStruct = ~@unsafe.Pointer.To<uintptr>(ppStruct);
         nWrite = (@unsafe.Pointer.To<TFts5Structure>((@unsafe.Pointer)pStruct)).Value.FnWriteCounter;
         nWork = libc.Int32FromUint64((nWrite + libc.Uint64FromInt32(nLeaf)) / libc.Uint64FromInt32((@unsafe.Pointer.To<TFts5Index>((@unsafe.Pointer)p)).Value.FnWorkUnit) - nWrite / libc.Uint64FromInt32((@unsafe.Pointer.To<TFts5Index>((@unsafe.Pointer)p)).Value.FnWorkUnit));
-        (@unsafe.Pointer.To<Tu64>(__ccgo_ptr(pStruct + 8))).Value += libc.Uint64FromInt32(nLeaf);
+        var evalᴛ1 = __ccgo_ptr(pStruct + 8);
+        var evalᴛ2 = libc.Uint64FromInt32(nLeaf);
+        (@unsafe.Pointer.To<Tu64>(evalᴛ1)).Value += evalᴛ2;
         nRem = (@unsafe.Pointer.To<TFts5Index>((@unsafe.Pointer)p)).Value.FnWorkUnit * nWork * (@unsafe.Pointer.To<TFts5Structure>((@unsafe.Pointer)pStruct)).Value.FnLevel;
         _fts5IndexMerge(tls, p, ppStruct, nRem, (@unsafe.Pointer.To<TFts5Config>((@unsafe.Pointer)(@unsafe.Pointer.To<TFts5Index>((@unsafe.Pointer)p)).Value.FpConfig)).Value.FnAutomerge);
     }
@@ -95,10 +95,8 @@ internal static void _sumStep(ж<libc.TLS> tls, uintptr context, int32 argc, uin
 }
 
 internal static int32 /*r*/ _whereOrInsert(ref libc.TLS tls, @unsafe.Pointer pSet, TBitmask prereq, TLogEst rRun, TLogEst nOut) {
-    Tu16 i = default;
-    Tu16 v2 = default;
-    @unsafe.Pointer p = default;
-    @unsafe.Pointer v3 = default;
+    Tu16 i = default, v2 = default;
+    @unsafe.Pointer p = default, v3 = default;
     _ = i;
     _ = p;
     _ = v2;

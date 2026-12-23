@@ -6,7 +6,6 @@ namespace go.modernc.org;
 
 using big = go.math.big_package;
 using go.math;
-using static mathutil_package;
 
 partial class mathutil_package {
 
@@ -22,9 +21,7 @@ internal static @float newFloat(ж<big.Int> n, nint fracBits, nint maxFracBits) 
     return f;
 }
 
-} partial class mathutilᴛfloat {
-
-internal static void normalize(this ref @float f) {
+internal static void normalize⁔(/*this*/ ref @float f) {
     nint n = f.n.BitLen();
     if (n == 0) {
         return;
@@ -49,15 +46,13 @@ internal static void normalize(this ref @float f) {
     }
 }
 
-internal static bool eq1(this ref @float f) { return f.fracBits == 0 && f.n.BitLen() == 1; }
-internal static bool ge2(this ref @float f) { return f.n.BitLen() > f.fracBits + 1; }
+internal static bool eq1⁔(/*this*/ ref @float f) { return f.fracBits == 0 && f.n.BitLen() == 1; }
+internal static bool ge2⁔(/*this*/ ref @float f) { return f.n.BitLen() > f.fracBits + 1; }
 
-internal static void div2(this ref @float f) {
+internal static void div2⁔(/*this*/ ref @float f) {
     f.fracBits++;
     f.normalize();
 }
-
-} partial class mathutil_package {
 
 public static (nint characteristic, ж<big.Int> mantissa) BinaryLog(ж<big.Int> Ꮡn, nint mantissaBits) {
     nint characteristic = default;

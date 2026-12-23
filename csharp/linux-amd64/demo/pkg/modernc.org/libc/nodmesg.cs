@@ -4,7 +4,7 @@
 
 namespace go.modernc.org;
 
-using ꓸꓸꓸany = Span<any>;
+using ꓸꓸꓸany = variadic<any>;
 
 partial class libc_package {
 

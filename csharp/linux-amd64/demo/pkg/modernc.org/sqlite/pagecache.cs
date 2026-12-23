@@ -68,94 +68,79 @@ internal static void markConnectionOpened() {
     ᏑpcacheState.of(pcacheStateᴛ1.Ꮡopened).Store(true);
 }
 
-internal static error withOpenGate(Func<error> fn) {
-    GoFrame ᒐ = default;
-    try {
-        ᏑpcacheState.of(pcacheStateᴛ1.ᏑopenGate).RLock();
-        defer(ᏑpcacheState.of(pcacheStateᴛ1.ᏑopenGate).RUnlock, ref ᒐ);
-        markConnectionOpened();
-        return fn();
+internal static error withOpenGate(Func<error> fn) { GoFrame ᒐ = default; try {
+    ᏑpcacheState.of(pcacheStateᴛ1.ᏑopenGate).RLock();
+    defer(ᏑpcacheState.of(pcacheStateᴛ1.ᏑopenGate).RUnlock, ref ᒐ);
+    markConnectionOpened();
+    return fn();
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); return default; } finally { ᒐ.Run(); } }
+
+public static error RegisterPageCache(PageCache m) { GoFrame ᒐ = default; try {
+    if (m == nil) {
+        return errors.New("sqlite: RegisterPageCache(nil)");
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); return default; }
-    finally { ᒐ.Run(); }
-}
 
-public static error RegisterPageCache(PageCache m) {
-    GoFrame ᒐ = default;
-    try {
-        if (m == nil) {
-            return errors.New("sqlite: RegisterPageCache(nil)");
-        }
+    ᏑpcacheState.of(pcacheStateᴛ1.ᏑopenGate).Lock();
+    defer(ᏑpcacheState.of(pcacheStateᴛ1.ᏑopenGate).Unlock, ref ᒐ);
 
-        ᏑpcacheState.of(pcacheStateᴛ1.ᏑopenGate).Lock();
-        defer(ᏑpcacheState.of(pcacheStateᴛ1.ᏑopenGate).Unlock, ref ᒐ);
-
-        if (pcacheState.registered != nil) {
-            if (AreEqual(pcacheState.registered, m)) {
-                return default;
-            }
-            if (ᏑpcacheState.of(pcacheStateᴛ1.Ꮡopened).Load()) {
-                return ErrPageCacheTooLate;
-            }
-            return ErrPageCacheConflict;
+    if (pcacheState.registered != nil) {
+        if (AreEqual(pcacheState.registered, m)) {
+            return default;
         }
         if (ᏑpcacheState.of(pcacheStateᴛ1.Ꮡopened).Load()) {
             return ErrPageCacheTooLate;
         }
-
-        ᏑpcacheState.of(pcacheStateᴛ1.ᏑconfigOnce).Do(() => {
-            GoFrame ᒐ = default;
-            try {
-                defer(() => {
-                    var r = recover(); if (r != nil) {
-                        pcacheState.configErr = fmt.Errorf(
-                            "sqlite: panic during PCACHE2 install: %v"u8, r);
-                        pcacheState.registered = default;
-                        pcacheState.cMethods = 0;
-                    }
-                }, ref ᒐ);
-
-                var tls = Δlibc.NewTLS();
-                var tlsʗ1 = tls;
-                defer(tlsʗ1.Close, ref ᒐ);
-
-                var methodsPtr = Δlibc.Xcalloc(tls, 1, (typesꓸSize_t)/* unsafe.Sizeof(pcacheMethods2{}) */ (uintptr)104);
-                if (methodsPtr == 0) {
-                    pcacheState.configErr = errors.New("sqlite: out of memory allocating pcache_methods2");
-                    return;
-                }
-                populateCMethods(methodsPtr);
-
-                var varArgs = Δlibc.Xmalloc(tls, (typesꓸSize_t)/* unsafe.Sizeof(uintptr(0)) */ (uintptr)8);
-                if (varArgs == 0) {
-                    Δlibc.Xfree(tls, methodsPtr);
-                    pcacheState.configErr = errors.New("sqlite: out of memory allocating va_list");
-                    return;
-                }
-                defer(Δlibc.Xfree, tls, varArgs, ref ᒐ);
-
-                var rc = sqlite3.Xsqlite3_config(tls,
-                    (int32)sqlite3.SQLITE_CONFIG_PCACHE2,
-                    Δlibc.VaList(varArgs, methodsPtr));
-                if (rc != sqlite3.SQLITE_OK) {
-                    Δlibc.Xfree(tls, methodsPtr);
-                    pcacheState.configErr = fmt.Errorf(
-                        "sqlite: Xsqlite3_config(SQLITE_CONFIG_PCACHE2) returned %d"u8, rc);
-                    return;
-                }
-
-                pcacheState.cMethods = methodsPtr;
-                pcacheState.registered = m;
-            }
-            catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-            finally { ᒐ.Run(); }
-        });
-
-        return pcacheState.configErr;
+        return ErrPageCacheConflict;
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); return default; }
-    finally { ᒐ.Run(); }
-}
+    if (ᏑpcacheState.of(pcacheStateᴛ1.Ꮡopened).Load()) {
+        return ErrPageCacheTooLate;
+    }
+
+    ᏑpcacheState.of(pcacheStateᴛ1.ᏑconfigOnce).Do([GoFunc("RegisterPageCache.func1")] () => { GoFrame ᒐ = default; try {
+        defer([GoFunc("RegisterPageCache.func1.1")] () => {
+            var r = recover(); if (r != nil) {
+                pcacheState.configErr = fmt.Errorf(
+                    "sqlite: panic during PCACHE2 install: %v"u8, r);
+                pcacheState.registered = default;
+                pcacheState.cMethods = 0;
+            }
+        }, ref ᒐ);
+
+        var tls = Δlibc.NewTLS();
+        var tlsʗ1 = tls;
+        defer(tlsʗ1.Close, ref ᒐ);
+
+        var methodsPtr = Δlibc.Xcalloc(tls, 1, (typesꓸSize_t)/* unsafe.Sizeof(pcacheMethods2{}) */ (uintptr)104);
+        if (methodsPtr == 0) {
+            pcacheState.configErr = errors.New("sqlite: out of memory allocating pcache_methods2");
+            return;
+        }
+        populateCMethods(methodsPtr);
+
+        var varArgs = Δlibc.Xmalloc(tls, (typesꓸSize_t)/* unsafe.Sizeof(uintptr(0)) */ (uintptr)8);
+        if (varArgs == 0) {
+            Δlibc.Xfree(tls, methodsPtr);
+            pcacheState.configErr = errors.New("sqlite: out of memory allocating va_list");
+            return;
+        }
+        defer(Δlibc.Xfree, tls, varArgs, ref ᒐ);
+
+        var rc = sqlite3.Xsqlite3_config(tls,
+            (int32)sqlite3.SQLITE_CONFIG_PCACHE2,
+            Δlibc.VaList(varArgs, methodsPtr));
+        if (rc != sqlite3.SQLITE_OK) {
+            Δlibc.Xfree(tls, methodsPtr);
+            pcacheState.configErr = fmt.Errorf(
+                "sqlite: Xsqlite3_config(SQLITE_CONFIG_PCACHE2) returned %d"u8, rc);
+            return;
+        }
+
+        pcacheState.cMethods = methodsPtr;
+        pcacheState.registered = m;
+    } catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } });
+
+    return pcacheState.configErr;
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); return default; } finally { ᒐ.Run(); } }
 
 public static void MustRegisterPageCache(PageCache m) {
     var err = RegisterPageCache(m); if (err != nil) {

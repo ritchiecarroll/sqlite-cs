@@ -11,7 +11,6 @@ using syscall = syscall_package;
 using time = time_package;
 using @unsafe = unsafe_package;
 using encoding;
-using static unix_package;
 
 partial class unix_package {
 
@@ -264,47 +263,43 @@ internal static UntypedInt exited => 0x00;
 internal static UntypedInt stopped => 0x7F;
 internal static UntypedInt shift => 8;
 
-} partial class unixᴛWaitStatus {
+internal static bool Exited⁔(/*this*/ WaitStatus w) { return (WaitStatus)(w & (uint32)mask) == exited; }
 
-public static bool Exited(this WaitStatus w) { return (WaitStatus)(w & (uint32)mask) == exited; }
+internal static bool Signaled⁔(/*this*/ WaitStatus w) { return (WaitStatus)(w & (uint32)mask) != stopped && (WaitStatus)(w & (uint32)mask) != exited; }
 
-public static bool Signaled(this WaitStatus w) { return (WaitStatus)(w & (uint32)mask) != stopped && (WaitStatus)(w & (uint32)mask) != exited; }
+internal static bool Stopped⁔(/*this*/ WaitStatus w) { return (WaitStatus)(w & 0xFF) == stopped; }
 
-public static bool Stopped(this WaitStatus w) { return (WaitStatus)(w & 0xFF) == stopped; }
+internal static bool Continued⁔(/*this*/ WaitStatus w) { return w == 0xFFFF; }
 
-public static bool Continued(this WaitStatus w) { return w == 0xFFFF; }
+internal static bool CoreDump⁔(/*this*/ WaitStatus w) { return w.Signaled() && (WaitStatus)(w & (uint32)core) != 0; }
 
-public static bool CoreDump(this WaitStatus w) { return w.Signaled() && (WaitStatus)(w & (uint32)core) != 0; }
-
-public static nint ExitStatus(this WaitStatus w) {
+internal static nint ExitStatus⁔(/*this*/ WaitStatus w) {
     if (!w.Exited()) {
         return -1;
     }
     return (nint)(w >> (int)(shift)) & 0xFF;
 }
 
-public static syscall.Signal Signal(this WaitStatus w) {
+internal static syscall.Signal Signal⁔(/*this*/ WaitStatus w) {
     if (!w.Signaled()) {
         return -1;
     }
     return (syscall.Signal)(nint)((WaitStatus)(w & (uint32)mask));
 }
 
-public static syscall.Signal StopSignal(this WaitStatus w) {
+internal static syscall.Signal StopSignal⁔(/*this*/ WaitStatus w) {
     if (!w.Stopped()) {
         return -1;
     }
     return (syscall.Signal)(((syscall.Signal)(nint)((w >> (int)(shift)))) & 0xFF);
 }
 
-public static nint TrapCause(this WaitStatus w) {
+internal static nint TrapCause⁔(/*this*/ WaitStatus w) {
     if (w.StopSignal() != SIGTRAP) {
         return -1;
     }
     return (nint)(w >> (int)(shift)) >> 8;
 }
-
-} partial class unix_package {
 
 public static (nint wpid, error err) Wait4(nint pid, ж<WaitStatus> Ꮡwstatus, nint options, ж<Rusage> rusage) {
     nint wpid = default;
@@ -327,9 +322,7 @@ public static error Mkfifoat(nint dirfd, @string path, uint32 mode) {
     return Mknodat(dirfd, path, mode | (uint32)S_IFIFO, 0);
 }
 
-} partial class unixᴛSockaddrInet4 {
-
-internal static (@unsafe.Pointer, _Socklen, error) sockaddr(this ж<SockaddrInet4> Ꮡsa) {
+internal static (@unsafe.Pointer, _Socklen, error) sockaddr⁔(/*this*/ ж<SockaddrInet4> Ꮡsa) {
     ref var sa = ref Ꮡsa.DerefOrNull();
 
     if (sa.Port < 0 || sa.Port > 0xFFFF) {
@@ -343,9 +336,7 @@ internal static (@unsafe.Pointer, _Socklen, error) sockaddr(this ж<SockaddrInet
     return (@unsafe.Pointer.FromPinnedBox(Ꮡsa.Ꮡraw), SizeofSockaddrInet4, default);
 }
 
-} partial class unixᴛSockaddrInet6 {
-
-internal static (@unsafe.Pointer, _Socklen, error) sockaddr(this ж<SockaddrInet6> Ꮡsa) {
+internal static (@unsafe.Pointer, _Socklen, error) sockaddr⁔(/*this*/ ж<SockaddrInet6> Ꮡsa) {
     ref var sa = ref Ꮡsa.DerefOrNull();
 
     if (sa.Port < 0 || sa.Port > 0xFFFF) {
@@ -360,9 +351,7 @@ internal static (@unsafe.Pointer, _Socklen, error) sockaddr(this ж<SockaddrInet
     return (@unsafe.Pointer.FromPinnedBox(Ꮡsa.Ꮡraw), SizeofSockaddrInet6, default);
 }
 
-} partial class unixᴛSockaddrUnix {
-
-internal static (@unsafe.Pointer, _Socklen, error) sockaddr(this ж<SockaddrUnix> Ꮡsa) {
+internal static (@unsafe.Pointer, _Socklen, error) sockaddr⁔(/*this*/ ж<SockaddrUnix> Ꮡsa) {
     ref var sa = ref Ꮡsa.DerefOrNull();
 
     @string name = sa.Name;
@@ -386,8 +375,6 @@ internal static (@unsafe.Pointer, _Socklen, error) sockaddr(this ж<SockaddrUnix
     return (@unsafe.Pointer.FromPinnedBox(Ꮡsa.Ꮡraw), sl, default);
 }
 
-} partial class unix_package {
-
 partial struct SockaddrLinklayer {
     public uint16 Protocol;
     public nint Ifindex;
@@ -398,9 +385,7 @@ partial struct SockaddrLinklayer {
     internal RawSockaddrLinklayer raw;
 }
 
-} partial class unixᴛSockaddrLinklayer {
-
-internal static (@unsafe.Pointer, _Socklen, error) sockaddr(this ж<SockaddrLinklayer> Ꮡsa) {
+internal static (@unsafe.Pointer, _Socklen, error) sockaddr⁔(/*this*/ ж<SockaddrLinklayer> Ꮡsa) {
     ref var sa = ref Ꮡsa.DerefOrNull();
 
     if (sa.Ifindex < 0 || sa.Ifindex > 0x7fffffff) {
@@ -416,8 +401,6 @@ internal static (@unsafe.Pointer, _Socklen, error) sockaddr(this ж<SockaddrLink
     return (@unsafe.Pointer.FromPinnedBox(Ꮡsa.Ꮡraw), SizeofSockaddrLinklayer, default);
 }
 
-} partial class unix_package {
-
 partial struct SockaddrNetlink {
     public uint16 Family;
     public uint16 Pad;
@@ -426,9 +409,7 @@ partial struct SockaddrNetlink {
     internal RawSockaddrNetlink raw;
 }
 
-} partial class unixᴛSockaddrNetlink {
-
-internal static (@unsafe.Pointer, _Socklen, error) sockaddr(this ж<SockaddrNetlink> Ꮡsa) {
+internal static (@unsafe.Pointer, _Socklen, error) sockaddr⁔(/*this*/ ж<SockaddrNetlink> Ꮡsa) {
     ref var sa = ref Ꮡsa.DerefOrNull();
 
     sa.raw.Family = AF_NETLINK;
@@ -438,17 +419,13 @@ internal static (@unsafe.Pointer, _Socklen, error) sockaddr(this ж<SockaddrNetl
     return (@unsafe.Pointer.FromPinnedBox(Ꮡsa.Ꮡraw), SizeofSockaddrNetlink, default);
 }
 
-} partial class unix_package {
-
 partial struct SockaddrHCI {
     public uint16 Dev;
     public uint16 Channel;
     internal RawSockaddrHCI raw;
 }
 
-} partial class unixᴛSockaddrHCI {
-
-internal static (@unsafe.Pointer, _Socklen, error) sockaddr(this ж<SockaddrHCI> Ꮡsa) {
+internal static (@unsafe.Pointer, _Socklen, error) sockaddr⁔(/*this*/ ж<SockaddrHCI> Ꮡsa) {
     ref var sa = ref Ꮡsa.DerefOrNull();
 
     sa.raw.Family = AF_BLUETOOTH;
@@ -456,8 +433,6 @@ internal static (@unsafe.Pointer, _Socklen, error) sockaddr(this ж<SockaddrHCI>
     sa.raw.Channel = sa.Channel;
     return (@unsafe.Pointer.FromPinnedBox(Ꮡsa.Ꮡraw), SizeofSockaddrHCI, default);
 }
-
-} partial class unix_package {
 
 partial struct SockaddrL2 {
     public uint16 PSM;
@@ -467,9 +442,7 @@ partial struct SockaddrL2 {
     internal RawSockaddrL2 raw;
 }
 
-} partial class unixᴛSockaddrL2 {
-
-internal static (@unsafe.Pointer, _Socklen, error) sockaddr(this ж<SockaddrL2> Ꮡsa) {
+internal static (@unsafe.Pointer, _Socklen, error) sockaddr⁔(/*this*/ ж<SockaddrL2> Ꮡsa) {
     ref var sa = ref Ꮡsa.DerefOrNull();
 
     sa.raw.Family = AF_BLUETOOTH;
@@ -486,17 +459,13 @@ internal static (@unsafe.Pointer, _Socklen, error) sockaddr(this ж<SockaddrL2> 
     return (@unsafe.Pointer.FromPinnedBox(Ꮡsa.Ꮡraw), SizeofSockaddrL2, default);
 }
 
-} partial class unix_package {
-
 partial struct SockaddrRFCOMM {
     public array<uint8> Addr = new(6);
     public uint8 Channel;
     internal RawSockaddrRFCOMM raw;
 }
 
-} partial class unixᴛSockaddrRFCOMM {
-
-internal static (@unsafe.Pointer, _Socklen, error) sockaddr(this ж<SockaddrRFCOMM> Ꮡsa) {
+internal static (@unsafe.Pointer, _Socklen, error) sockaddr⁔(/*this*/ ж<SockaddrRFCOMM> Ꮡsa) {
     ref var sa = ref Ꮡsa.DerefOrNull();
 
     sa.raw.Family = AF_BLUETOOTH;
@@ -505,8 +474,6 @@ internal static (@unsafe.Pointer, _Socklen, error) sockaddr(this ж<SockaddrRFCO
     return (@unsafe.Pointer.FromPinnedBox(Ꮡsa.Ꮡraw), SizeofSockaddrRFCOMM, default);
 }
 
-} partial class unix_package {
-
 partial struct SockaddrCAN {
     public nint Ifindex;
     public uint32 RxID;
@@ -514,9 +481,7 @@ partial struct SockaddrCAN {
     internal RawSockaddrCAN raw;
 }
 
-} partial class unixᴛSockaddrCAN {
-
-internal static (@unsafe.Pointer, _Socklen, error) sockaddr(this ж<SockaddrCAN> Ꮡsa) {
+internal static (@unsafe.Pointer, _Socklen, error) sockaddr⁔(/*this*/ ж<SockaddrCAN> Ꮡsa) {
     ref var sa = ref Ꮡsa.DerefOrNull();
 
     if (sa.Ifindex < 0 || sa.Ifindex > 0x7fffffff) {
@@ -535,8 +500,6 @@ internal static (@unsafe.Pointer, _Socklen, error) sockaddr(this ж<SockaddrCAN>
     return (@unsafe.Pointer.FromPinnedBox(Ꮡsa.Ꮡraw), SizeofSockaddrCAN, default);
 }
 
-} partial class unix_package {
-
 partial struct SockaddrCANJ1939 {
     public nint Ifindex;
     public uint64 Name;
@@ -545,9 +508,7 @@ partial struct SockaddrCANJ1939 {
     internal RawSockaddrCAN raw;
 }
 
-} partial class unixᴛSockaddrCANJ1939 {
-
-internal static (@unsafe.Pointer, _Socklen, error) sockaddr(this ж<SockaddrCANJ1939> Ꮡsa) {
+internal static (@unsafe.Pointer, _Socklen, error) sockaddr⁔(/*this*/ ж<SockaddrCANJ1939> Ꮡsa) {
     ref var sa = ref Ꮡsa.DerefOrNull();
 
     if (sa.Ifindex < 0 || sa.Ifindex > 0x7fffffff) {
@@ -567,8 +528,6 @@ internal static (@unsafe.Pointer, _Socklen, error) sockaddr(this ж<SockaddrCANJ
     return (@unsafe.Pointer.FromPinnedBox(Ꮡsa.Ꮡraw), SizeofSockaddrCAN, default);
 }
 
-} partial class unix_package {
-
 partial struct SockaddrALG {
     public @string Type;
     public @string Name;
@@ -577,9 +536,7 @@ partial struct SockaddrALG {
     internal RawSockaddrALG raw;
 }
 
-} partial class unixᴛSockaddrALG {
-
-internal static (@unsafe.Pointer, _Socklen, error) sockaddr(this ж<SockaddrALG> Ꮡsa) {
+internal static (@unsafe.Pointer, _Socklen, error) sockaddr⁔(/*this*/ ж<SockaddrALG> Ꮡsa) {
     ref var sa = ref Ꮡsa.DerefOrNull();
 
     if (len(sa.Type) > len(sa.raw.Type) - 1) {
@@ -599,8 +556,6 @@ internal static (@unsafe.Pointer, _Socklen, error) sockaddr(this ж<SockaddrALG>
     return (@unsafe.Pointer.FromPinnedBox(Ꮡsa.Ꮡraw), SizeofSockaddrALG, default);
 }
 
-} partial class unix_package {
-
 partial struct SockaddrVM {
     public uint32 CID;
     public uint32 Port;
@@ -608,9 +563,7 @@ partial struct SockaddrVM {
     internal RawSockaddrVM raw;
 }
 
-} partial class unixᴛSockaddrVM {
-
-internal static (@unsafe.Pointer, _Socklen, error) sockaddr(this ж<SockaddrVM> Ꮡsa) {
+internal static (@unsafe.Pointer, _Socklen, error) sockaddr⁔(/*this*/ ж<SockaddrVM> Ꮡsa) {
     ref var sa = ref Ꮡsa.DerefOrNull();
 
     sa.raw.Family = AF_VSOCK;
@@ -621,8 +574,6 @@ internal static (@unsafe.Pointer, _Socklen, error) sockaddr(this ж<SockaddrVM> 
     return (@unsafe.Pointer.FromPinnedBox(Ꮡsa.Ꮡraw), SizeofSockaddrVM, default);
 }
 
-} partial class unix_package {
-
 partial struct SockaddrXDP {
     public uint16 Flags;
     public uint32 Ifindex;
@@ -631,9 +582,7 @@ partial struct SockaddrXDP {
     internal RawSockaddrXDP raw;
 }
 
-} partial class unixᴛSockaddrXDP {
-
-internal static (@unsafe.Pointer, _Socklen, error) sockaddr(this ж<SockaddrXDP> Ꮡsa) {
+internal static (@unsafe.Pointer, _Socklen, error) sockaddr⁔(/*this*/ ж<SockaddrXDP> Ꮡsa) {
     ref var sa = ref Ꮡsa.DerefOrNull();
 
     sa.raw.Family = AF_XDP;
@@ -645,8 +594,6 @@ internal static (@unsafe.Pointer, _Socklen, error) sockaddr(this ж<SockaddrXDP>
     return (@unsafe.Pointer.FromPinnedBox(Ꮡsa.Ꮡraw), SizeofSockaddrXDP, default);
 }
 
-} partial class unix_package {
-
 internal static UntypedInt px_proto_oe => 0;
 
 partial struct SockaddrPPPoE {
@@ -656,9 +603,7 @@ partial struct SockaddrPPPoE {
     internal RawSockaddrPPPoX raw;
 }
 
-} partial class unixᴛSockaddrPPPoE {
-
-internal static (@unsafe.Pointer, _Socklen, error) sockaddr(this ж<SockaddrPPPoE> Ꮡsa) {
+internal static (@unsafe.Pointer, _Socklen, error) sockaddr⁔(/*this*/ ж<SockaddrPPPoE> Ꮡsa) {
     ref var sa = ref Ꮡsa.DerefOrNull();
 
     if (len(sa.Remote) != 6) {
@@ -677,8 +622,6 @@ internal static (@unsafe.Pointer, _Socklen, error) sockaddr(this ж<SockaddrPPPo
     return (@unsafe.Pointer.FromPinnedBox(Ꮡsa.Ꮡraw), SizeofSockaddrPPPoX, default);
 }
 
-} partial class unix_package {
-
 partial struct SockaddrTIPC {
     public nint Scope;
     public TIPCAddr Addr;
@@ -687,48 +630,34 @@ partial struct SockaddrTIPC {
 
 partial interface TIPCAddr {
     uint8 tipcAddrtype();
-    array<byte> tipcAddr();
+    [return: GoSigDims("func()([12])")] array<byte> tipcAddr();
 }
 
-} partial class unixᴛTIPCSocketAddr {
-
-internal static array<byte> tipcAddr(this ж<TIPCSocketAddr> Ꮡsa) {
-    ref var sa = ref Ꮡsa.DerefOrNull();
-
+internal static /*[12]*/ array<byte> tipcAddr⁔(/*this*/ ж<TIPCSocketAddr> Ꮡsa) {
     array<byte> @out = new(12);
-    copy(@out[..], (~@unsafe.Pointer.To<array<byte>>(@unsafe.Pointer.FromRef(ref sa)))[..]);
+    @unsafe.Pointer.CopyFrom<byte>(@out[..], @unsafe.Pointer.FromPinnedBox(Ꮡsa), 0, 8);
     return @out.Clone();
 }
 
-internal static uint8 tipcAddrtype(this ref TIPCSocketAddr sa) { return TIPC_SOCKET_ADDR; }
+internal static uint8 tipcAddrtype⁔(/*this*/ ref TIPCSocketAddr sa) { return TIPC_SOCKET_ADDR; }
 
-} partial class unixᴛTIPCServiceRange {
-
-internal static array<byte> tipcAddr(this ж<TIPCServiceRange> Ꮡsa) {
-    ref var sa = ref Ꮡsa.DerefOrNull();
-
+internal static /*[12]*/ array<byte> tipcAddr⁔(/*this*/ ж<TIPCServiceRange> Ꮡsa) {
     array<byte> @out = new(12);
-    copy(@out[..], (~@unsafe.Pointer.To<array<byte>>(@unsafe.Pointer.FromRef(ref sa)))[..]);
+    @unsafe.Pointer.CopyFrom<byte>(@out[..], @unsafe.Pointer.FromPinnedBox(Ꮡsa), 0, 12);
     return @out.Clone();
 }
 
-internal static uint8 tipcAddrtype(this ref TIPCServiceRange sa) { return TIPC_SERVICE_RANGE; }
+internal static uint8 tipcAddrtype⁔(/*this*/ ref TIPCServiceRange sa) { return TIPC_SERVICE_RANGE; }
 
-} partial class unixᴛTIPCServiceName {
-
-internal static array<byte> tipcAddr(this ж<TIPCServiceName> Ꮡsa) {
-    ref var sa = ref Ꮡsa.DerefOrNull();
-
+internal static /*[12]*/ array<byte> tipcAddr⁔(/*this*/ ж<TIPCServiceName> Ꮡsa) {
     array<byte> @out = new(12);
-    copy(@out[..], (~@unsafe.Pointer.To<array<byte>>(@unsafe.Pointer.FromRef(ref sa)))[..]);
+    @unsafe.Pointer.CopyFrom<byte>(@out[..], @unsafe.Pointer.FromPinnedBox(Ꮡsa), 0, 12);
     return @out.Clone();
 }
 
-internal static uint8 tipcAddrtype(this ref TIPCServiceName sa) { return TIPC_SERVICE_ADDR; }
+internal static uint8 tipcAddrtype⁔(/*this*/ ref TIPCServiceName sa) { return TIPC_SERVICE_ADDR; }
 
-} partial class unixᴛSockaddrTIPC {
-
-internal static (@unsafe.Pointer, _Socklen, error) sockaddr(this ж<SockaddrTIPC> Ꮡsa) {
+internal static partial (@unsafe.Pointer, _Socklen, error) sockaddr⁔(/*this*/ ж<SockaddrTIPC> Ꮡsa) {
     ref var sa = ref Ꮡsa.DerefOrNull();
 
     if (sa.Addr == nil) {
@@ -741,17 +670,13 @@ internal static (@unsafe.Pointer, _Socklen, error) sockaddr(this ж<SockaddrTIPC
     return (@unsafe.Pointer.FromPinnedBox(Ꮡsa.Ꮡraw), SizeofSockaddrTIPC, default);
 }
 
-} partial class unix_package {
-
 partial struct SockaddrL2TPIP {
     public array<byte> Addr = new(4);
     public uint32 ConnId;
     internal RawSockaddrL2TPIP raw;
 }
 
-} partial class unixᴛSockaddrL2TPIP {
-
-internal static (@unsafe.Pointer, _Socklen, error) sockaddr(this ж<SockaddrL2TPIP> Ꮡsa) {
+internal static (@unsafe.Pointer, _Socklen, error) sockaddr⁔(/*this*/ ж<SockaddrL2TPIP> Ꮡsa) {
     ref var sa = ref Ꮡsa.DerefOrNull();
 
     sa.raw.Family = AF_INET;
@@ -760,8 +685,6 @@ internal static (@unsafe.Pointer, _Socklen, error) sockaddr(this ж<SockaddrL2TP
     return (@unsafe.Pointer.FromPinnedBox(Ꮡsa.Ꮡraw), SizeofSockaddrL2TPIP, default);
 }
 
-} partial class unix_package {
-
 partial struct SockaddrL2TPIP6 {
     public array<byte> Addr = new(16);
     public uint32 ZoneId;
@@ -769,9 +692,7 @@ partial struct SockaddrL2TPIP6 {
     internal RawSockaddrL2TPIP6 raw;
 }
 
-} partial class unixᴛSockaddrL2TPIP6 {
-
-internal static (@unsafe.Pointer, _Socklen, error) sockaddr(this ж<SockaddrL2TPIP6> Ꮡsa) {
+internal static (@unsafe.Pointer, _Socklen, error) sockaddr⁔(/*this*/ ж<SockaddrL2TPIP6> Ꮡsa) {
     ref var sa = ref Ꮡsa.DerefOrNull();
 
     sa.raw.Family = AF_INET6;
@@ -781,17 +702,13 @@ internal static (@unsafe.Pointer, _Socklen, error) sockaddr(this ж<SockaddrL2TP
     return (@unsafe.Pointer.FromPinnedBox(Ꮡsa.Ꮡraw), SizeofSockaddrL2TPIP6, default);
 }
 
-} partial class unix_package {
-
 partial struct SockaddrIUCV {
     public @string UserID;
     public @string Name;
     internal RawSockaddrIUCV raw;
 }
 
-} partial class unixᴛSockaddrIUCV {
-
-internal static (@unsafe.Pointer, _Socklen, error) sockaddr(this ж<SockaddrIUCV> Ꮡsa) {
+internal static (@unsafe.Pointer, _Socklen, error) sockaddr⁔(/*this*/ ж<SockaddrIUCV> Ꮡsa) {
     ref var sa = ref Ꮡsa.DerefOrNull();
 
     sa.raw.Family = AF_IUCV;
@@ -812,8 +729,6 @@ internal static (@unsafe.Pointer, _Socklen, error) sockaddr(this ж<SockaddrIUCV
     return (@unsafe.Pointer.FromPinnedBox(Ꮡsa.Ꮡraw), SizeofSockaddrIUCV, default);
 }
 
-} partial class unix_package {
-
 partial struct SockaddrNFC {
     public uint32 DeviceIdx;
     public uint32 TargetIdx;
@@ -821,9 +736,7 @@ partial struct SockaddrNFC {
     internal RawSockaddrNFC raw;
 }
 
-} partial class unixᴛSockaddrNFC {
-
-internal static (@unsafe.Pointer, _Socklen, error) sockaddr(this ж<SockaddrNFC> Ꮡsa) {
+internal static (@unsafe.Pointer, _Socklen, error) sockaddr⁔(/*this*/ ж<SockaddrNFC> Ꮡsa) {
     ref var sa = ref Ꮡsa.DerefOrNull();
 
     sa.raw.Sa_family = AF_NFC;
@@ -832,8 +745,6 @@ internal static (@unsafe.Pointer, _Socklen, error) sockaddr(this ж<SockaddrNFC>
     sa.raw.Nfc_protocol = sa.NFCProtocol;
     return (@unsafe.Pointer.FromPinnedBox(Ꮡsa.Ꮡraw), SizeofSockaddrNFC, default);
 }
-
-} partial class unix_package {
 
 partial struct SockaddrNFCLLCP {
     public uint32 DeviceIdx;
@@ -845,9 +756,7 @@ partial struct SockaddrNFCLLCP {
     internal RawSockaddrNFCLLCP raw;
 }
 
-} partial class unixᴛSockaddrNFCLLCP {
-
-internal static (@unsafe.Pointer, _Socklen, error) sockaddr(this ж<SockaddrNFCLLCP> Ꮡsa) {
+internal static (@unsafe.Pointer, _Socklen, error) sockaddr⁔(/*this*/ ж<SockaddrNFCLLCP> Ꮡsa) {
     ref var sa = ref Ꮡsa.DerefOrNull();
 
     sa.raw.Sa_family = AF_NFC;
@@ -864,10 +773,8 @@ internal static (@unsafe.Pointer, _Socklen, error) sockaddr(this ж<SockaddrNFCL
     return (@unsafe.Pointer.FromPinnedBox(Ꮡsa.Ꮡraw), SizeofSockaddrNFCLLCP, default);
 }
 
-} partial class unix_package {
-
 internal static Func<nint, (nint, error)> socketProtocol;
-internal static void initᴛsocketProtocol() { socketProtocol = (nint fd) => GetsockoptInt(fd, SOL_SOCKET, SO_PROTOCOL); }
+internal static void initᴛsocketProtocol() { socketProtocol = [GoFunc("init.func1")] (nint fd) => GetsockoptInt(fd, SOL_SOCKET, SO_PROTOCOL); }
 
 internal static (Sockaddr, error) anyToSockaddr(nint fd, ж<RawSockaddrAny> Ꮡrsa) {
     ref var rsa = ref Ꮡrsa.DerefOrNull();
@@ -1086,8 +993,8 @@ internal static (Sockaddr, error) anyToSockaddr(nint fd, ж<RawSockaddrAny> Ꮡr
             foreach (var i in range(4)) {
                 pgn.ElementRef(i) = pp.of(RawSockaddrCAN.ᏑAddr).ElementRef(i + 8);
             }
-            var addr = array<byte>.AliasPointer(sa.ᏑAddr, 1);
-            addr.Value[0] = pp.of(RawSockaddrCAN.ᏑAddr).ElementRef(12);
+            var addr = @unsafe.ArrayPointer<byte>.Of(sa.ᏑAddr, 1);
+            addr.ElementRef(0) = pp.of(RawSockaddrCAN.ᏑAddr).ElementRef(12);
             return (new SockaddrCANJ1939жSockaddr(sa), default);
         }
         default: {
@@ -1978,19 +1885,15 @@ public static FileHandle NewFileHandle(int32 handleType, slice<byte> handle) {
     return new FileHandle(fh);
 }
 
-} partial class unixᴛFileHandle {
-
-public static nint Size(this ref FileHandle fh) { return (nint)fh.fileHandle.Bytes; }
-public static int32 Type(this ref FileHandle fh) { return fh.fileHandle.Type; }
-public static slice<byte> Bytes(this ref FileHandle fh) {
+internal static nint Size⁔(/*this*/ ref FileHandle fh) { return (nint)fh.fileHandle.Bytes; }
+internal static int32 Type⁔(/*this*/ ref FileHandle fh) { return fh.fileHandle.Type; }
+internal static slice<byte> Bytes⁔(/*this*/ ref FileHandle fh) {
     nint n = fh.Size();
     if (n == 0) {
         return default;
     }
     return @unsafe.Slice(@unsafe.Pointer.To<byte>(@unsafe.Add(@unsafe.Pointer.FromPinnedBox(fh.fileHandle.ᏑType), 4)), n);
 }
-
-} partial class unix_package {
 
 public static (FileHandle handle, nint mountID, error err) NameToHandleAt(nint dirfd, @string path, nint flags) {
     FileHandle handle = new(nil);

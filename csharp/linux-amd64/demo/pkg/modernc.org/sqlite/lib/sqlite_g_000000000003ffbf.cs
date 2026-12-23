@@ -95,9 +95,7 @@ internal static UntypedInt _IONBF => 2;
 
 internal static int32 /*r*/ _walAssertLockmask(ref libc.TLS tls, uintptr pWal) {
     Tu32 mExpect = default;
-    int32 v1 = default;
-    int32 v2 = default;
-    int32 v3 = default;
+    int32 v1 = default, v2 = default, v3 = default;
     uint32 v4 = default;
     _ = mExpect;
     _ = v1;
@@ -108,20 +106,26 @@ internal static int32 /*r*/ _walAssertLockmask(ref libc.TLS tls, uintptr pWal) {
         if ((int32)(@unsafe.Pointer.To<TWal>((@unsafe.Pointer)pWal)).Value.FreadLock < 0) {
             v1 = 0;
         } else {
-            v1 = _S1.Lsh((int64)(libc.Int32FromInt32(3) + (int32)(@unsafe.Pointer.To<TWal>((@unsafe.Pointer)pWal)).Value.FreadLock));
+            var evalᴛ1 = libc.Int32FromInt32(3);
+            v1 = _S1.Lsh((int64)(evalᴛ1 + (int32)(@unsafe.Pointer.To<TWal>((@unsafe.Pointer)pWal)).Value.FreadLock));
         }
         if ((@unsafe.Pointer.To<TWal>((@unsafe.Pointer)pWal)).Value.FwriteLock != 0) {
-            v2 = _E1.Lsh((int64)(libc.Int32FromInt32(WAL_WRITE_LOCK)));
+            var evalᴛ2 = libc.Int32FromInt32(WAL_WRITE_LOCK);
+            v2 = _E1.Lsh((int64)(evalᴛ2));
         } else {
             v2 = 0;
         }
         if ((@unsafe.Pointer.To<TWal>((@unsafe.Pointer)pWal)).Value.FckptLock != 0) {
-            v3 = _E1.Lsh((int64)(libc.Int32FromInt32(WAL_CKPT_LOCK)));
+            var evalᴛ3 = libc.Int32FromInt32(WAL_CKPT_LOCK);
+            v3 = _E1.Lsh((int64)(evalᴛ3));
         } else {
             v3 = 0;
         }
         if ((@unsafe.Pointer.To<TWal>((@unsafe.Pointer)pWal)).Value.FpSnapshot != 0) {
-            v4 = (Tu32)((@unsafe.Pointer.To<TWal>((@unsafe.Pointer)pWal)).Value.FlockMask & libc.Uint32FromInt32(libc.Int32FromInt32(1).Lsh((int64)(libc.Int32FromInt32(WAL_CKPT_LOCK)))));
+            var evalᴛ4 = libc.Int32FromInt32(1);
+            var evalᴛ5 = libc.Int32FromInt32(WAL_CKPT_LOCK);
+            var evalᴛ6 = libc.Uint32FromInt32(evalᴛ4.Lsh((int64)(evalᴛ5)));
+            v4 = (Tu32)((@unsafe.Pointer.To<TWal>((@unsafe.Pointer)pWal)).Value.FlockMask & evalᴛ6);
         } else {
             v4 = (uint32)0;
         }

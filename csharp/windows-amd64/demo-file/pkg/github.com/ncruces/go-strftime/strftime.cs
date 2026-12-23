@@ -14,40 +14,51 @@ public static @string Format(@string fmt, time.Time t) {
 public static slice<byte> AppendFormat(slice<byte> dst, @string fmt, time.Time t) {
     parser parser = default;
 
-    parser.literal = error (byte b) => {
+    parser.literal = [GoFunc("AppendFormat.func1")] error (byte b) => {
         dst = append(dst, b);
         return default;
     };
 
     var tʗ1 = t;
-    parser.format = error (byte spec, byte flag) => {
+    parser.format = [GoFunc("AppendFormat.func2")] error (byte spec, byte flag) => {
         switch (spec) {
         case (byte)'A': {
-            dst = append(dst, tʗ1.Weekday().String().ꓸꓸꓸ);
+            var evalᴛ1 = tʗ1.Weekday();
+            var evalᴛ2 = evalᴛ1.String();
+            dst = append(dst, evalᴛ2.ꓸꓸꓸ);
             return default;
         }
         case (byte)'a': {
-            dst = append(dst, tʗ1.Weekday().String()[..3].ꓸꓸꓸ);
+            var evalᴛ3 = tʗ1.Weekday();
+            var evalᴛ4 = evalᴛ3.String();
+            dst = append(dst, evalᴛ4[..3].ꓸꓸꓸ);
             return default;
         }
         case (byte)'B': {
-            dst = append(dst, tʗ1.Month().String().ꓸꓸꓸ);
+            var evalᴛ5 = tʗ1.Month();
+            var evalᴛ6 = evalᴛ5.String();
+            dst = append(dst, evalᴛ6.ꓸꓸꓸ);
             return default;
         }
         case (byte)'b' or (byte)'h': {
-            dst = append(dst, tʗ1.Month().String()[..3].ꓸꓸꓸ);
+            var evalᴛ7 = tʗ1.Month();
+            var evalᴛ8 = evalᴛ7.String();
+            dst = append(dst, evalᴛ8[..3].ꓸꓸꓸ);
             return default;
         }
         case (byte)'m': {
-            dst = appendInt2(dst, (nint)tʗ1.Month(), flag);
+            var evalᴛ9 = tʗ1.Month();
+            dst = appendInt2(dst, (nint)evalᴛ9, flag);
             return default;
         }
         case (byte)'d': {
-            dst = appendInt2(dst, (nint)tʗ1.Day(), flag);
+            var evalᴛ10 = tʗ1.Day();
+            dst = appendInt2(dst, (nint)evalᴛ10, flag);
             return default;
         }
         case (byte)'e': {
-            dst = appendInt2(dst, (nint)tʗ1.Day(), (byte)' ');
+            var evalᴛ11 = tʗ1.Day();
+            dst = appendInt2(dst, (nint)evalᴛ11, (byte)' ');
             return default;
         }
         case (byte)'I': {
@@ -59,31 +70,38 @@ public static slice<byte> AppendFormat(slice<byte> dst, @string fmt, time.Time t
             return default;
         }
         case (byte)'H': {
-            dst = appendInt2(dst, tʗ1.Hour(), flag);
+            var evalᴛ12 = tʗ1.Hour();
+            dst = appendInt2(dst, evalᴛ12, flag);
             return default;
         }
         case (byte)'k': {
-            dst = appendInt2(dst, tʗ1.Hour(), (byte)' ');
+            var evalᴛ13 = tʗ1.Hour();
+            dst = appendInt2(dst, evalᴛ13, (byte)' ');
             return default;
         }
         case (byte)'M': {
-            dst = appendInt2(dst, tʗ1.Minute(), flag);
+            var evalᴛ14 = tʗ1.Minute();
+            dst = appendInt2(dst, evalᴛ14, flag);
             return default;
         }
         case (byte)'S': {
-            dst = appendInt2(dst, tʗ1.Second(), flag);
+            var evalᴛ15 = tʗ1.Second();
+            dst = appendInt2(dst, evalᴛ15, flag);
             return default;
         }
         case (byte)'L': {
-            dst = append(dst, tʗ1.Format(".000")[1..].ꓸꓸꓸ);
+            var evalᴛ16 = tʗ1.Format(".000");
+            dst = append(dst, evalᴛ16[1..].ꓸꓸꓸ);
             return default;
         }
         case (byte)'f': {
-            dst = append(dst, tʗ1.Format(".000000")[1..].ꓸꓸꓸ);
+            var evalᴛ17 = tʗ1.Format(".000000");
+            dst = append(dst, evalᴛ17[1..].ꓸꓸꓸ);
             return default;
         }
         case (byte)'N': {
-            dst = append(dst, tʗ1.Format(".000000000")[1..].ꓸꓸꓸ);
+            var evalᴛ18 = tʗ1.Format(".000000000");
+            dst = append(dst, evalᴛ18[1..].ꓸꓸꓸ);
             return default;
         }
         case (byte)'y': {
@@ -126,11 +144,13 @@ public static slice<byte> AppendFormat(slice<byte> dst, @string fmt, time.Time t
             return default;
         }
         case (byte)'s': {
-            dst = strconv.AppendInt(dst, tʗ1.Unix(), 10);
+            var evalᴛ19 = tʗ1.Unix();
+            dst = strconv.AppendInt(dst, evalᴛ19, 10);
             return default;
         }
         case (byte)'Q': {
-            dst = strconv.AppendInt(dst, tʗ1.UnixMilli(), 10);
+            var evalᴛ20 = tʗ1.UnixMilli();
+            dst = strconv.AppendInt(dst, evalᴛ20, 10);
             return default;
         }
         case (byte)'w': {
@@ -150,7 +170,8 @@ public static slice<byte> AppendFormat(slice<byte> dst, @string fmt, time.Time t
         }
         case (byte)'j': {
             if (flag == '-') {
-                dst = strconv.AppendInt(dst, (int64)tʗ1.YearDay(), 10);
+                var evalᴛ21 = tʗ1.YearDay();
+                dst = strconv.AppendInt(dst, (int64)evalᴛ21, 10);
             } else {
                 dst = tʗ1.AppendFormat(dst, "002");
             }
@@ -195,7 +216,7 @@ internal static (@string, error) layout(@string fmt, bool parsing) {
     ref var dst = ref heap<slice<byte>>(buffer(fmt), out var Ꮡdst);
     parser parser = default;
 
-    parser.literal = error (byte b) => {
+    parser.literal = [GoFunc("layout.func1")] error (byte b) => {
         if ('0' <= b && b <= '9') {
             return ((literalErr)(@string)b);
         }
@@ -222,7 +243,7 @@ internal static (@string, error) layout(@string fmt, bool parsing) {
         return default;
     };
 
-    parser.format = error (byte spec, byte flag) => {
+    parser.format = [GoFunc("layout.func2")] error (byte spec, byte flag) => {
         @string layout = goLayout(spec, flag, parsing); if (layout != ""u8) {
             Ꮡdst.ValueSlot = append(Ꮡdst.ValueSlot, layout.ꓸꓸꓸ);
             return default;
@@ -268,7 +289,7 @@ public static (@string, error) UTS35(@string fmt) {
 
     parser parser = default;
 
-    parser.literal = error (byte b) => {
+    parser.literal = [GoFunc("UTS35.func1")] error (byte b) => {
         if (b == quote) {
             Ꮡdst.ValueSlot = append(Ꮡdst.ValueSlot, quote, quote);
             return default;
@@ -281,7 +302,7 @@ public static (@string, error) UTS35(@string fmt) {
         return default;
     };
 
-    parser.format = error (byte spec, byte flag) => {
+    parser.format = [GoFunc("UTS35.func2")] error (byte spec, byte flag) => {
         if (quoted) {
             Ꮡdst.ValueSlot = append(Ꮡdst.ValueSlot, quote);
             quoted = false;

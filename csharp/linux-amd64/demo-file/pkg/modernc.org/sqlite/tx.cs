@@ -11,7 +11,6 @@ using sqlite3 = go.modernc.org.sqlite.lib.sqlite3_package;
 using database.sql;
 using go.sync;
 using Δlibc = go.modernc.org.libc_package;
-using static sqlite_package;
 
 partial class sqlite_package {
 
@@ -37,9 +36,7 @@ internal static (ж<tx>, error) newTx(context.Context ctx, ж<conn> Ꮡc, driver
     return (r, default);
 }
 
-} partial class sqliteᴛtx {
-
-internal static error /*err*/ Commit(this ж<tx> Ꮡt) {
+internal static error /*err*/ Commit⁔(/*this*/ ж<tx> Ꮡt) {
     error err = default;
     ref var t = ref Ꮡt.DerefOrNull();
 
@@ -55,49 +52,42 @@ internal static error /*err*/ Commit(this ж<tx> Ꮡt) {
     return err;
 }
 
-internal static error /*err*/ Rollback(this ж<tx> Ꮡt) {
+internal static error /*err*/ Rollback⁔(/*this*/ ж<tx> Ꮡt) {
     return Ꮡt.exec(context.Background(), "rollback");
 }
 
-internal static error /*err*/ exec(this ж<tx> Ꮡt, context.Context ctx, @string sql) {
-    heap<error>(out var Ꮡerr);
-    GoFrame ᒐ = default;
-    try {
-        ref var t = ref Ꮡt.DerefOrNull();
-        ref var err = ref Ꮡerr.ValueSlot;
+internal static error /*err*/ exec⁔(/*this*/ ж<tx> Ꮡt, context.Context ctx, @string sql) { heap<error>(out var Ꮡerr); GoFrame ᒐ = default; try {
+    ref var t = ref Ꮡt.DerefOrNull();
+    ref var err = ref Ꮡerr.ValueSlot;
 
-        (var s, err) = t.c.newStmtContext(ctx, sql);
-        if (err != nil) {
-            goto ᒐdone;
+    (var s, err) = t.c.newStmtContext(ctx, sql);
+    if (err != nil) {
+        goto ᒐdone;
+    }
+
+    var sʗ1 = s;
+    defer([GoFunc("(*tx).exec.func1")] () => {
+        var err2 = sʗ1.Close(); if (err2 != nil && Ꮡerr.ValueSlot == nil) {
+            Ꮡerr.ValueSlot = err2;
         }
+    }, ref ᒐ);
 
-        var sʗ1 = s;
-        defer(() => {
-            var err2 = sʗ1.Close(); if (err2 != nil && Ꮡerr.ValueSlot == nil) {
-                Ꮡerr.ValueSlot = err2;
+    if (s.pstmt == 0) {
+        (_, err) = s.exec(ctx, default);
+        goto ᒐdone;
+    }
+
+    if (ctx != nil && ctx.Done() != nil) {
+        ref var done = ref heap(new int32(), out var Ꮡdone);
+        defer(interruptOnDone(ctx, Ꮡt.Value.c, Ꮡdone), ref ᒐ);
+        defer([GoFunc("(*tx).exec.func2")] () => {
+            if (Ꮡerr.ValueSlot != nil && (atomic.LoadInt32(Ꮡdone) != 0 || Ꮡt.Value.c.Ꮡcanceled.Load() != 0)) {
+                Ꮡerr.ValueSlot = ctx.Err();
             }
         }, ref ᒐ);
-
-        if (s.pstmt == 0) {
-            (_, err) = s.exec(ctx, default);
-            goto ᒐdone;
-        }
-
-        if (ctx != nil && ctx.Done() != nil) {
-            ref var done = ref heap(new int32(), out var Ꮡdone);
-            defer(interruptOnDone(ctx, Ꮡt.Value.c, Ꮡdone), ref ᒐ);
-            defer(() => {
-                if (Ꮡerr.ValueSlot != nil && (atomic.LoadInt32(Ꮡdone) != 0 || Ꮡt.Value.c.Ꮡcanceled.Load() != 0)) {
-                    Ꮡerr.ValueSlot = ctx.Err();
-                }
-            }, ref ᒐ);
-        }
-
-        (_, err) = t.c.step(s.pstmt);
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-    ᒐdone: return Ꮡerr.ValueSlot;
-}
 
-} // end sqliteᴛtx
+    (_, err) = t.c.step(s.pstmt);
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } ᒐdone: return Ꮡerr.ValueSlot; }
+
+} // end sqlite_package

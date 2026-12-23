@@ -14,13 +14,11 @@ using errno = go.modernc.org.libc.errno_package;
 using pthread = go.modernc.org.libc.pthread_package;
 using types = go.modernc.org.libc.sys.types_package;
 using ctime = go.modernc.org.libc.time_package;
-using MethodImplAttribute = global::System.Runtime.CompilerServices.MethodImplAttribute;
-using MethodImplOptions = global::System.Runtime.CompilerServices.MethodImplOptions;
+using System.Runtime.CompilerServices;
 using go.modernc.org.libc;
 using go.modernc.org.libc.sys;
 using go.sync;
 using golang.org.x.sys;
-using static libc_package;
 
 partial class libc_package {
 
@@ -68,13 +66,11 @@ internal static ж<TLS> newTLS(bool detached) {
     return t;
 }
 
-} partial class libcᴛTLS {
-
-public static nint StackSlots(this ref TLS tls) {
+internal static nint StackSlots⁔(/*this*/ ref TLS tls) {
     return tls.sp;
 }
 
-internal static partial uintptr /*r*/ alloca(this ж<TLS> Ꮡt, size_t n) {
+internal static partial uintptr /*r*/ alloca⁔(/*this*/ ж<TLS> Ꮡt, size_t n) {
     uintptr r = default;
     ref var t = ref Ꮡt.DerefOrNull();
 
@@ -83,12 +79,12 @@ internal static partial uintptr /*r*/ alloca(this ж<TLS> Ꮡt, size_t n) {
     return r;
 }
 
-public static Action FreeAlloca(this ж<TLS> Ꮡt) {
+internal static Action FreeAlloca⁔(/*this*/ ж<TLS> Ꮡt) {
     ref var t = ref Ꮡt.DerefOrNull();
 
     t.allocaStack = append(t.allocaStack, t.allocas);
     t.allocas = default;
-    return () => {
+    return [GoFunc("(*TLS).FreeAlloca.func1")] () => {
         foreach (var (_, v) in range(Ꮡt.Value.allocas)) {
             Xfree(Ꮡt, v);
         }
@@ -98,20 +94,16 @@ public static Action FreeAlloca(this ж<TLS> Ꮡt) {
     };
 }
 
-public static void PushJumpBuffer(this ref TLS tls, uintptr jb) {
+internal static void PushJumpBuffer⁔(/*this*/ ref TLS tls, uintptr jb) {
     tls.jumpBuffers = append(tls.jumpBuffers, jb);
 }
-
-} partial class libc_package {
 
 partial struct LongjmpRetval {
     public uintptr JumpBuffer;
     public int32 Val;
 }
 
-} partial class libcᴛTLS {
-
-public static void PopJumpBuffer(this ref TLS tls, uintptr jb) {
+internal static void PopJumpBuffer⁔(/*this*/ ref TLS tls, uintptr jb) {
     nint n = len(tls.jumpBuffers);
     if (n == 0 || tls.jumpBuffers[n - 1] != jb) {
         throw panic(todo("unsupported setjmp/longjmp usage"));
@@ -120,7 +112,7 @@ public static void PopJumpBuffer(this ref TLS tls, uintptr jb) {
     tls.jumpBuffers = tls.jumpBuffers.slice(0, n - 1);
 }
 
-public static void Longjmp(this ref TLS tls, uintptr jb, int32 val) {
+internal static void Longjmp⁔(/*this*/ ref TLS tls, uintptr jb, int32 val) {
     nint i = len(tls.jumpBuffers) - 1;
     for (; i >= 0 && tls.jumpBuffers[i] != jb; i--) {
     }
@@ -134,8 +126,6 @@ public static void Longjmp(this ref TLS tls, uintptr jb, int32 val) {
     }
     throw panic(new LongjmpRetval(JumpBuffer: jb, Val: val));
 }
-
-} partial class libc_package {
 
 public static partial uintptr Xalloca(ж<TLS> tls, size_t size) {
     if (__ccgo_strace) {
@@ -159,48 +149,34 @@ partial struct pthreadData {
     internal bool detached;
 }
 
-} partial class libcᴛpthreadData {
+internal static void init⁔(/*this*/ ж<pthreadData> Ꮡd, ж<TLS> Ꮡt, bool detached) { GoFrame ᒐ = default; try {
+    ref var d = ref Ꮡd.DerefOrNull();
+    ref var t = ref Ꮡt.DerefOrNull();
 
-internal static void init(this ж<pthreadData> Ꮡd, ж<TLS> Ꮡt, bool detached) {
-    GoFrame ᒐ = default;
-    try {
-        ref var d = ref Ꮡd.DerefOrNull();
-        ref var t = ref Ꮡt.DerefOrNull();
-
-        d.detached = detached;
-        d.wait = new channel<EmptyStruct>(1);
-        if (detached) {
-            return;
-        }
-
-        d.done = new channel<EmptyStruct>(0);
-
-        ᏑthreadsMu.Lock();
-
-        defer(ᏑthreadsMu.Unlock, ref ᒐ);
-
-        threads[t.ID] = Ꮡt;
+    d.detached = detached;
+    d.wait = new channel<EmptyStruct>(1);
+    if (detached) {
+        return;
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-}
 
-internal static void close(this ref pthreadData d, ж<TLS> Ꮡt) {
-    GoFrame ᒐ = default;
-    try {
-        ref var t = ref Ꮡt.DerefOrNull();
+    d.done = new channel<EmptyStruct>(0);
 
-        ᏑthreadsMu.Lock();
+    ᏑthreadsMu.Lock();
 
-        defer(ᏑthreadsMu.Unlock, ref ᒐ);
+    defer(ᏑthreadsMu.Unlock, ref ᒐ);
 
-        delete(threads, t.ID);
-    }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-}
+    threads[t.ID] = Ꮡt;
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } }
 
-} partial class libc_package {
+internal static void close⁔(/*this*/ ref pthreadData d, ж<TLS> Ꮡt) { GoFrame ᒐ = default; try {
+    ref var t = ref Ꮡt.DerefOrNull();
+
+    ᏑthreadsMu.Lock();
+
+    defer(ᏑthreadsMu.Unlock, ref ᒐ);
+
+    delete(threads, t.ID);
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } }
 
 public static partial int32 Xpthread_attr_destroy(ж<TLS> t, uintptr pAttr) {
     if (__ccgo_strace) {
@@ -242,96 +218,77 @@ internal static ж<cond> newCond() {
     ));
 }
 
-} partial class libcᴛcond {
+internal static int32 signal⁔(/*this*/ ж<cond> Ꮡc, bool all) { GoFrame ᒐ = default; bool ᒐd1 = false; try {
+    ref var c = ref Ꮡc.DerefOrNull();
 
-internal static int32 signal(this ж<cond> Ꮡc, bool all) {
-    GoFrame ᒐ = default;
-    bool ᒐd1 = false;
-    try {
-        ref var c = ref Ꮡc.DerefOrNull();
-
-        if (Ꮡc == nil) {
-            return errno.EINVAL;
-        }
-
-        Ꮡc.of(cond.ᏑMutex).Lock();
-
-        ᒐd1 = true;
-
-        foreach (var (tls, _) in c.waiters) {
-            tls.wait.ᐸꟷ(new EmptyStruct());
-            delete(c.waiters, tls);
-            if (!all) {
-                break;
-            }
-        }
-        return 0;
+    if (Ꮡc == nil) {
+        return errno.EINVAL;
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); return default; }
-    finally { if (ᒐd1) Ꮡc.of(cond.ᏑMutex).Unlock(); ᒐ.Run(); }
-}
 
-} partial class libc_package {
+    Ꮡc.of(cond.ᏑMutex).Lock();
 
-public static partial int32 Xpthread_cond_init(ж<TLS> t, uintptr pCond, uintptr pAttr) {
-    GoFrame ᒐ = default;
-    try {
-        if (__ccgo_strace) {
-            trc("t=%v pAttr=%v, (%v:)", t.OrTypedNil(), pAttr, origin(2));
+    /* defer c.Unlock() */ ᒐd1 = true;
+
+    foreach (var (tls, _) in c.waiters) {
+        tls.wait.ᐸꟷ(new EmptyStruct());
+        delete(c.waiters, tls);
+        if (!all) {
+            break;
         }
-        if (pCond == 0) {
-            return errno.EINVAL;
-        }
-
-        if (pAttr != 0) {
-            throw panic(todo("%#x %#x", pCond, pAttr));
-        }
-
-        ᏑcondsMu.Lock();
-
-        defer(ᏑcondsMu.Unlock, ref ᒐ);
-
-        conds[pCond] = newCond();
-        return 0;
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); return default; }
-    finally { ᒐ.Run(); }
-}
+    return 0;
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); return default; } finally { if (ᒐd1) Ꮡc.of(cond.ᏑMutex).Unlock(); ᒐ.Run(); } }
 
-public static partial int32 Xpthread_cond_destroy(ж<TLS> t, uintptr pCond) {
-    GoFrame ᒐ = default;
-    try {
-        if (__ccgo_strace) {
-            trc("t=%v pCond=%v, (%v:)", t.OrTypedNil(), pCond, origin(2));
-        }
-        if (pCond == 0) {
-            return errno.EINVAL;
-        }
-
-        ᏑcondsMu.Lock();
-
-        defer(ᏑcondsMu.Unlock, ref ᒐ);
-
-        var cond = conds[pCond];
-        if (cond == nil) {
-            return errno.EINVAL;
-        }
-
-        cond.of(libc_package.cond.ᏑMutex).Lock();
-
-        var condʗ1 = cond;
-        defer(condʗ1.of(libc_package.cond.ᏑMutex).Unlock, ref ᒐ);
-
-        if (len(cond.waiters) != 0) {
-            return errno.EBUSY;
-        }
-
-        delete(conds, pCond);
-        return 0;
+public static partial int32 Xpthread_cond_init(ж<TLS> t, uintptr pCond, uintptr pAttr) { GoFrame ᒐ = default; try {
+    if (__ccgo_strace) {
+        trc("t=%v pAttr=%v, (%v:)", t.OrTypedNil(), pAttr, origin(2));
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); return default; }
-    finally { ᒐ.Run(); }
-}
+    if (pCond == 0) {
+        return errno.EINVAL;
+    }
+
+    if (pAttr != 0) {
+        throw panic(todo("%#x %#x", pCond, pAttr));
+    }
+
+    ᏑcondsMu.Lock();
+
+    defer(ᏑcondsMu.Unlock, ref ᒐ);
+
+    var evalᴛ1 = newCond();
+    conds[pCond] = evalᴛ1;
+    return 0;
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); return default; } finally { ᒐ.Run(); } }
+
+public static partial int32 Xpthread_cond_destroy(ж<TLS> t, uintptr pCond) { GoFrame ᒐ = default; try {
+    if (__ccgo_strace) {
+        trc("t=%v pCond=%v, (%v:)", t.OrTypedNil(), pCond, origin(2));
+    }
+    if (pCond == 0) {
+        return errno.EINVAL;
+    }
+
+    ᏑcondsMu.Lock();
+
+    defer(ᏑcondsMu.Unlock, ref ᒐ);
+
+    var cond = conds[pCond];
+    if (cond == nil) {
+        return errno.EINVAL;
+    }
+
+    cond.of(libc_package.cond.ᏑMutex).Lock();
+
+    var condʗ1 = cond;
+    defer(condʗ1.of(libc_package.cond.ᏑMutex).Unlock, ref ᒐ);
+
+    if (len(cond.waiters) != 0) {
+        return errno.EBUSY;
+    }
+
+    delete(conds, pCond);
+    return 0;
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); return default; } finally { ᒐ.Run(); } }
 
 public static partial int32 Xpthread_cond_signal(ж<TLS> t, uintptr pCond) {
     if (__ccgo_strace) {
@@ -390,75 +347,70 @@ public static partial int32 Xpthread_cond_wait(ж<TLS> Ꮡt, uintptr pCond, uint
     return 0;
 }
 
-public static partial int32 Xpthread_cond_timedwait(ж<TLS> Ꮡt, uintptr pCond, uintptr pMutex, uintptr pAbsTime) {
-    GoFrame ᒐ = default;
-    try {
-        ref var t = ref Ꮡt.DerefOrNull();
+public static partial int32 Xpthread_cond_timedwait(ж<TLS> Ꮡt, uintptr pCond, uintptr pMutex, uintptr pAbsTime) { GoFrame ᒐ = default; try {
+    ref var t = ref Ꮡt.DerefOrNull();
 
-        if (__ccgo_strace) {
-            trc("t=%v pAbsTime=%v, (%v:)", Ꮡt.OrTypedNil(), pAbsTime, origin(2));
-        }
-        if (pCond == 0) {
-            return errno.EINVAL;
-        }
-
-        var deadlineSecs = (@unsafe.Pointer.To<timeꓸTimespec>((@unsafe.Pointer)pAbsTime)).Value.Ftv_sec;
-        var deadlineNsecs = (@unsafe.Pointer.To<timeꓸTimespec>((@unsafe.Pointer)pAbsTime)).Value.Ftv_nsec;
-        var deadline = time.Unix((int64)deadlineSecs, (int64)deadlineNsecs);
-        var d = deadline.Sub(time.Now());
-        if (d <= 0) {
-            return errno.ETIMEDOUT;
-        }
-
-        ᏑcondsMu.Lock();
-        var cond = conds[pCond];
-        if (cond == nil) {
-            cond = newCond();
-            conds[pCond] = cond;
-        }
-
-        cond.of(libc_package.cond.ᏑMutex).Lock();
-        cond.waiters[Ꮡt] = new EmptyStruct();
-        cond.of(libc_package.cond.ᏑMutex).Unlock();
-
-        ᏑcondsMu.Unlock();
-
-        var mu = lookupMutex(pMutex);
-
-        var to = time.After(d);
-        mu.unlock();
-
-        var muʗ1 = mu;
-        defer(muʗ1.@lock, t.ID, ref ᒐ);
-
-        var selᴛ1 = t.wait;
-        var toᴛ1 = to;
-        switch (select(ᐸꟷ(selᴛ1, ꓸꓸꓸ), ᐸꟷ(toᴛ1, ꓸꓸꓸ))) {
-        case 0 when selᴛ1.ꟷᐳ(out _): {
-            return 0;
-        }
-        case 1 when toᴛ1.ꟷᐳ(out _): {
-            cond.of(libc_package.cond.ᏑMutex).Lock();
-
-            var condʗ1 = cond;
-            defer(condʗ1.of(libc_package.cond.ᏑMutex).Unlock, ref ᒐ);
-
-            delete(cond.waiters, Ꮡt);
-            var selᴛ3 = t.wait;
-            switch (trySelect(ᐸꟷ(selᴛ3, ꓸꓸꓸ))) {
-            case 0 when selᴛ3.ꟷᐳ(out _): {
-                break;
-            }
-            default: {
-                break;
-            }}
-            return errno.ETIMEDOUT;
-        }}
-        return default;
+    if (__ccgo_strace) {
+        trc("t=%v pAbsTime=%v, (%v:)", Ꮡt.OrTypedNil(), pAbsTime, origin(2));
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); return default; }
-    finally { ᒐ.Run(); }
-}
+    if (pCond == 0) {
+        return errno.EINVAL;
+    }
+
+    var deadlineSecs = (@unsafe.Pointer.To<timeꓸTimespec>((@unsafe.Pointer)pAbsTime)).Value.Ftv_sec;
+    var deadlineNsecs = (@unsafe.Pointer.To<timeꓸTimespec>((@unsafe.Pointer)pAbsTime)).Value.Ftv_nsec;
+    var deadline = time.Unix((int64)deadlineSecs, (int64)deadlineNsecs);
+    var d = deadline.Sub(time.Now());
+    if (d <= 0) {
+        return errno.ETIMEDOUT;
+    }
+
+    ᏑcondsMu.Lock();
+    var cond = conds[pCond];
+    if (cond == nil) {
+        cond = newCond();
+        conds[pCond] = cond;
+    }
+
+    cond.of(libc_package.cond.ᏑMutex).Lock();
+    cond.waiters[Ꮡt] = new EmptyStruct();
+    cond.of(libc_package.cond.ᏑMutex).Unlock();
+
+    ᏑcondsMu.Unlock();
+
+    var mu = lookupMutex(pMutex);
+
+    var to = time.After(d);
+    mu.unlock();
+
+    var muʗ1 = mu;
+    defer(muʗ1.@lock, t.ID, ref ᒐ);
+
+    var selᴛ1 = t.wait;
+    var toᴛ1 = to;
+    switch (select(ᐸꟷ(selᴛ1, ꓸꓸꓸ), ᐸꟷ(toᴛ1, ꓸꓸꓸ))) {
+    case 0 when selᴛ1.ꟷᐳ(out _): {
+        return 0;
+    }
+    case 1 when toᴛ1.ꟷᐳ(out _): {
+        cond.of(libc_package.cond.ᏑMutex).Lock();
+
+        var condʗ1 = cond;
+        defer(condʗ1.of(libc_package.cond.ᏑMutex).Unlock, ref ᒐ);
+
+        delete(cond.waiters, Ꮡt);
+        var selᴛ3 = t.wait;
+        switch (builtin.trySelect(ᐸꟷ(selᴛ3, ꓸꓸꓸ))) {
+        case 0 when selᴛ3.ꟷᐳ(out _): {
+            break;
+        }
+        default: {
+            break;
+        }}
+        return errno.ETIMEDOUT;
+    }}
+    return default;
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); return default; } finally { ᒐ.Run(); } }
 
 internal static readonly ж<array<mutexShard>> ᏑmutexShards = new StaticBox<array<mutexShard>>(new array<mutexShard>(64, () => new(nil)));
 internal static ref array<mutexShard> mutexShards => ref ((StaticBox<array<mutexShard>>)ᏑmutexShards).ValueSlot;
@@ -469,7 +421,7 @@ partial struct mutexShard {
     internal cpu.CacheLinePad _;
 }
 
-[GoInit] internal static void initΔ3() {
+internal static void initΔ3() {
     foreach (var i in range(len(mutexShards))) {
         mutexShards[i].m = new map<uintptr, ж<mutex>>{};
     }
@@ -513,9 +465,7 @@ internal static ж<mutex> newMutex(nint typ) {
     ));
 }
 
-} partial class libcᴛmutex {
-
-internal static int32 @lock(this ж<mutex> Ꮡm, int32 id) {
+internal static int32 lock⁔(/*this*/ ж<mutex> Ꮡm, int32 id) {
     ref var m = ref Ꮡm.DerefOrNull();
 
     if (m.robust) {
@@ -559,7 +509,7 @@ internal static int32 @lock(this ж<mutex> Ꮡm, int32 id) {
 
 }
 
-internal static int32 tryLock(this ж<mutex> Ꮡm, int32 id) {
+internal static int32 tryLock⁔(/*this*/ ж<mutex> Ꮡm, int32 id) {
     ref var m = ref Ꮡm.DerefOrNull();
 
     if (m.robust) {
@@ -603,7 +553,7 @@ internal static int32 tryLock(this ж<mutex> Ꮡm, int32 id) {
 
 }
 
-internal static int32 unlock(this ж<mutex> Ꮡm) {
+internal static int32 unlock⁔(/*this*/ ж<mutex> Ꮡm) {
     ref var m = ref Ꮡm.DerefOrNull();
 
     if (m.robust) {
@@ -634,8 +584,6 @@ internal static int32 unlock(this ж<mutex> Ꮡm) {
     return default;
 
 }
-
-} partial class libc_package {
 
 public static partial int32 Xpthread_mutex_destroy(ж<TLS> t, uintptr pMutex) {
     if (__ccgo_strace) {
@@ -686,24 +634,19 @@ public static partial int32 Xpthread_mutex_unlock(ж<TLS> t, uintptr pMutex) {
     return lookupMutex(pMutex).unlock();
 }
 
-public static int32 Xpthread_key_create(ж<TLS> t, uintptr pKey, uintptr destructor) {
-    GoFrame ᒐ = default;
-    try {
-        ᏑthreadsKeysMu.Lock();
+public static int32 Xpthread_key_create(ж<TLS> t, uintptr pKey, uintptr destructor) { GoFrame ᒐ = default; try {
+    ᏑthreadsKeysMu.Lock();
 
-        defer(ᏑthreadsKeysMu.Unlock, ref ᒐ);
+    defer(ᏑthreadsKeysMu.Unlock, ref ᒐ);
 
-        threadKey++;
-        var r = threadKey;
-        if (destructor != 0) {
-            threadKeyDestructors[r] = append(threadKeyDestructors[r], destructor);
-        }
-        (@unsafe.Pointer.To<pthreadꓸPthread_key_t>((@unsafe.Pointer)pKey)).Value = (pthreadꓸPthread_key_t)r;
-        return 0;
+    threadKey++;
+    var r = threadKey;
+    if (destructor != 0) {
+        threadKeyDestructors[r] = append(threadKeyDestructors[r], destructor);
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); return default; }
-    finally { ᒐ.Run(); }
-}
+    (@unsafe.Pointer.To<pthreadꓸPthread_key_t>((@unsafe.Pointer)pKey)).Value = (pthreadꓸPthread_key_t)r;
+    return 0;
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); return default; } finally { ᒐ.Run(); } }
 
 public static partial int32 Xpthread_key_delete(ж<TLS> Ꮡt, pthreadꓸPthread_key_t key) {
     ref var t = ref Ꮡt.DerefOrNull();
@@ -752,7 +695,7 @@ public static partial int32 Xpthread_create(ж<TLS> t, uintptr pThread, uintptr 
 
     var fnʗ1 = fn;
     var tlsʗ1 = tls;
-    goǃ([MethodImpl(MethodImplOptions.NoInlining)] () => {
+    goǃ([MethodImpl(MethodImplOptions.NoInlining), GoFunc("Xpthread_create.func1")] () => {
         Xpthread_exit(tlsʗ1, fnʗ1(tlsʗ1, arg));
     });
 

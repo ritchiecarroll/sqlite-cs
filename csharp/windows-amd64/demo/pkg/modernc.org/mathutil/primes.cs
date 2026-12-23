@@ -208,8 +208,7 @@ public static (uint32 p, bool ok) NextPrime(uint32 n) {
     }}
 
     n++;
-    uint32 d0 = default;
-    uint32 d = default;
+    uint32 d0 = default, d = default;
     var mod = n % 6;
     switch (mod) {
     case 0: {
@@ -264,8 +263,7 @@ public static (uint64 p, bool ok) NextPrimeUint64(uint64 n) {
     }}
 
     n++;
-    uint64 d0 = default;
-    uint64 d = default;
+    uint64 d0 = default, d = default;
     var mod = n % 6;
     switch (mod) {
     case 0: {
@@ -360,7 +358,7 @@ public static slice<uint32> /*r*/ PrimorialProductsUint32(uint32 lo, uint32 hi, 
     }
 
     ref var f = ref heap<Action<int64, int64, uint32>>(out var Ꮡf);
-    f = (int64 n, int64 p, uint32 emax) => {
+    f = [GoFunc("PrimorialProductsUint32.func1")] (int64 n, int64 p, uint32 emax) => {
         var e = (uint32)1;
         while (n <= hi64 && e <= emax) {
             n *= p;

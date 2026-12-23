@@ -11,8 +11,6 @@ partial class unix_package {
 internal static UntypedInt minIovec => 8;
 
 internal static slice<Iovec> appendBytes(slice<Iovec> vecs, slice<slice<byte>> bs) {
-    var vecsᴷ = new stackAppend<Iovec>(moves: true);
-
     foreach (var (_, b) in range(bs)) {
         Iovec v = default;
         v.SetLen(len(b));
@@ -21,9 +19,8 @@ internal static slice<Iovec> appendBytes(slice<Iovec> vecs, slice<slice<byte>> b
         } else {
             v.Base = Ꮡ_zero.Reinterpret<uintptr, byte>();
         }
-        vecs = append(vecsᴷ, vecs, v);
+        vecs = append(vecs, v);
     }
-    vecs = move2heap(vecsᴷ, vecs);
     return vecs;
 }
 

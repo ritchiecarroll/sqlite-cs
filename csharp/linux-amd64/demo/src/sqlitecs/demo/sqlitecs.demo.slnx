@@ -9,6 +9,7 @@
   </Folder>
   <Folder Name="/pkg/">
     <Project Path="../../../pkg/github.com/dustin/go-humanize/github.com.dustin.go-humanize.csproj" />
+    <Project Path="../../../pkg/github.com/google/uuid/github.com.google.uuid.csproj" />
     <Project Path="../../../pkg/github.com/remyoudompheng/bigfft/github.com.remyoudompheng.bigfft.csproj" />
     <Project Path="../../../pkg/golang.org/x/sys/unix/golang.org.x.sys.unix.csproj" />
     <Project Path="../../../pkg/modernc.org/libc/modernc.org.libc.csproj" />

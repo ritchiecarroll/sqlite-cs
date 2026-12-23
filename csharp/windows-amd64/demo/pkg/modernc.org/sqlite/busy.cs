@@ -12,19 +12,16 @@ using Δlibc = go.modernc.org.libc_package;
 using sqlite3 = go.modernc.org.sqlite.lib.sqlite3_package;
 using go.modernc.org;
 using go.sync;
-using static sqlite_package;
 
 partial class sqlite_package {
 
 internal static readonly ж<sync.Map> ᏑbusyConns = new StaticBox<sync.Map>(default(sync.Map));
 internal static ref sync.Map busyConns => ref ((StaticBox<sync.Map>)ᏑbusyConns).ValueSlot;
 
-internal static array<int32> busyDelays = new int32[]{1, 2, 5, 10, 15, 20, 25, 25, 25, 50, 50, 100}.array();
-internal static array<int32> busyTotals = new int32[]{0, 1, 3, 8, 18, 33, 53, 78, 103, 128, 178, 228}.array();
+internal static array<int32> busyDelays = array<int32>([1, 2, 5, 10, 15, 20, 25, 25, 25, 50, 50, 100]);
+internal static array<int32> busyTotals = array<int32>([0, 1, 3, 8, 18, 33, 53, 78, 103, 128, 178, 228]);
 
-} partial class sqliteᴛconn {
-
-internal static void ensureBusyHandler(this ж<conn> Ꮡc) {
+internal static void ensureBusyHandler⁔(/*this*/ ж<conn> Ꮡc) {
     ref var c = ref Ꮡc.DerefOrNull();
 
     var db = @unsafe.Pointer.To<sqlite3ꓸTsqlite3>((@unsafe.Pointer)c.db);
@@ -34,18 +31,16 @@ internal static void ensureBusyHandler(this ж<conn> Ꮡc) {
 
     var tmout = db.FbusyTimeout;
     ᏑbusyConns.Store(c.db, Ꮡc.OrTypedNil());
-    sqlite3.Xsqlite3_busy_handler(c.tls, c.db, cFuncPointer<Func<ж<Δlibc.TLS>, uintptr, int32, int32>>(busyHandler), c.db);
+    var evalᴛ1 = cFuncPointer<Func<ж<Δlibc.TLS>, uintptr, int32, int32>>(busyHandler);
+    sqlite3.Xsqlite3_busy_handler(c.tls, c.db, evalᴛ1, c.db);
     db.FbusyTimeout = tmout;
 }
-
-} partial class sqlite_package {
 
 internal static int32 busyHandler(ж<Δlibc.TLS> _Δp0, uintptr pArg, int32 count) {
     var db = @unsafe.Pointer.To<sqlite3ꓸTsqlite3>((@unsafe.Pointer)pArg);
     var tmout = db.FbusyTimeout;
     var n = (int32)len(busyDelays);
-    int32 delay = default;
-    int32 prior = default;
+    int32 delay = default, prior = default;
     if (count < n) {
         (delay, prior) = (busyDelays[count], busyTotals[count]);
     } else {

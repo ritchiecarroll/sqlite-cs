@@ -8,7 +8,6 @@ using driver = database.sql.driver_package;
 using sqlite3 = go.modernc.org.sqlite.lib.sqlite3_package;
 using database.sql;
 using Δlibc = go.modernc.org.libc_package;
-using static sqlite_package;
 
 partial class sqlite_package {
 
@@ -18,9 +17,7 @@ partial struct Backup {
     internal uintptr pBackup;
 }
 
-} partial class sqliteᴛBackup {
-
-public static (bool, error) Step(this ref Backup b, int32 n) {
+internal static (bool, error) Step⁔(/*this*/ ref Backup b, int32 n) {
     var rc = sqlite3.Xsqlite3_backup_step(b.srcConn.tls, b.pBackup, n);
     if (rc == sqlite3.SQLITE_OK) {
         return (true, default);
@@ -31,7 +28,7 @@ public static (bool, error) Step(this ref Backup b, int32 n) {
     }
 }
 
-public static error Finish(this ref Backup b) {
+internal static error Finish⁔(/*this*/ ref Backup b) {
     var rc = sqlite3.Xsqlite3_backup_finish(b.srcConn.tls, b.pBackup);
     b.dstConn.Close();
     if (rc == sqlite3.SQLITE_OK) {
@@ -41,15 +38,15 @@ public static error Finish(this ref Backup b) {
     }
 }
 
-public static nint Remaining(this ref Backup b) {
+internal static nint Remaining⁔(/*this*/ ref Backup b) {
     return (nint)sqlite3.Xsqlite3_backup_remaining(b.srcConn.tls, b.pBackup);
 }
 
-public static nint PageCount(this ref Backup b) {
+internal static nint PageCount⁔(/*this*/ ref Backup b) {
     return (nint)sqlite3.Xsqlite3_backup_pagecount(b.srcConn.tls, b.pBackup);
 }
 
-public static (driver.Conn, error) Commit(this ref Backup b) {
+internal static (driver.Conn, error) Commit⁔(/*this*/ ref Backup b) {
     var rc = sqlite3.Xsqlite3_backup_finish(b.srcConn.tls, b.pBackup);
 
     if (rc == sqlite3.SQLITE_OK) {
@@ -60,4 +57,4 @@ public static (driver.Conn, error) Commit(this ref Backup b) {
     }
 }
 
-} // end sqliteᴛBackup
+} // end sqlite_package

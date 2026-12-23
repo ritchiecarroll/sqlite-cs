@@ -16,7 +16,7 @@ using go.sync;
 
 partial class sqlite3_package {
 
-[GoInit] internal static void init() {
+internal static void init() {
     var tls = libc.NewTLS();
     if (Xsqlite3_threadsafe(tls) == 0) {
         throw panic(fmt.Errorf("sqlite: thread safety configuration error"u8));
@@ -108,7 +108,7 @@ internal static uintptr /*r*/ mutexAlloc(ж<libc.TLS> tls, int32 typ) {
     }
     case var ᴛ when ᴛ == SQLITE_MUTEX_RECURSIVE: {
         r = libc.Xcalloc(tls, 1, (typesꓸSize_t)/* unsafe.Sizeof(mutex{}) */ (uintptr)20);
-        (@unsafe.Pointer.To<mutex>((@unsafe.Pointer)r)).Value.recursive = true;
+        (@unsafe.Pointer.To<mutex>((@unsafe.Pointer)r)).recursive = true;
         return r;
     }
     case var ᴛ when ᴛ == SQLITE_MUTEX_STATIC_MASTER: {
@@ -153,7 +153,7 @@ internal static uintptr /*r*/ mutexAlloc(ж<libc.TLS> tls, int32 typ) {
 
 }
 
-internal static void mutexFree(ж<libc.TLS> tls, uintptr m) {
+internal static partial void mutexFree(ж<libc.TLS> tls, uintptr m) {
     libc.Xfree(tls, m);
 }
 
@@ -164,21 +164,21 @@ internal static void mutexEnter(ж<libc.TLS> Ꮡtls, uintptr m) {
         return;
     }
 
-    if (!(@unsafe.Pointer.To<mutex>((@unsafe.Pointer)m)).Value.recursive) {
+    if (!(@unsafe.Pointer.To<mutex>((@unsafe.Pointer)m)).recursive) {
         (@unsafe.Pointer.To<mutex>((@unsafe.Pointer)m)).Lock();
         atomic.StoreInt32(@unsafe.Pointer.To<mutex>((@unsafe.Pointer)m).Ꮡid, tls.ID);
         return;
     }
 
     if (atomic.LoadInt32(@unsafe.Pointer.To<mutex>((@unsafe.Pointer)m).Ꮡid) == tls.ID) {
-        (@unsafe.Pointer.To<mutex>((@unsafe.Pointer)m)).Value.cnt++;
+        (@unsafe.Pointer.To<mutex>((@unsafe.Pointer)m)).cnt++;
         return;
     }
 
     (@unsafe.Pointer.To<mutex>((@unsafe.Pointer)m)).Lock();
 
     atomic.StoreInt32(@unsafe.Pointer.To<mutex>((@unsafe.Pointer)m).Ꮡid, tls.ID);
-    (@unsafe.Pointer.To<mutex>((@unsafe.Pointer)m)).Value.cnt = 1;
+    (@unsafe.Pointer.To<mutex>((@unsafe.Pointer)m)).cnt = 1;
 }
 
 internal static int32 mutexTry(ж<libc.TLS> Ꮡtls, uintptr m) {
@@ -188,7 +188,7 @@ internal static int32 mutexTry(ж<libc.TLS> Ꮡtls, uintptr m) {
         return SQLITE_OK;
     }
 
-    if (!(@unsafe.Pointer.To<mutex>((@unsafe.Pointer)m)).Value.recursive) {
+    if (!(@unsafe.Pointer.To<mutex>((@unsafe.Pointer)m)).recursive) {
         if ((@unsafe.Pointer.To<mutex>((@unsafe.Pointer)m)).TryLock()) {
             atomic.StoreInt32(@unsafe.Pointer.To<mutex>((@unsafe.Pointer)m).Ꮡid, tls.ID);
             return SQLITE_OK;
@@ -198,13 +198,13 @@ internal static int32 mutexTry(ж<libc.TLS> Ꮡtls, uintptr m) {
     }
 
     if (atomic.LoadInt32(@unsafe.Pointer.To<mutex>((@unsafe.Pointer)m).Ꮡid) == tls.ID) {
-        (@unsafe.Pointer.To<mutex>((@unsafe.Pointer)m)).Value.cnt++;
+        (@unsafe.Pointer.To<mutex>((@unsafe.Pointer)m)).cnt++;
         return SQLITE_OK;
     }
 
     if ((@unsafe.Pointer.To<mutex>((@unsafe.Pointer)m)).TryLock()) {
         atomic.StoreInt32(@unsafe.Pointer.To<mutex>((@unsafe.Pointer)m).Ꮡid, tls.ID);
-        (@unsafe.Pointer.To<mutex>((@unsafe.Pointer)m)).Value.cnt = 1;
+        (@unsafe.Pointer.To<mutex>((@unsafe.Pointer)m)).cnt = 1;
         return SQLITE_OK;
     }
 
@@ -216,15 +216,15 @@ internal static void mutexLeave(ж<libc.TLS> tls, uintptr m) {
         return;
     }
 
-    if (!(@unsafe.Pointer.To<mutex>((@unsafe.Pointer)m)).Value.recursive) {
+    if (!(@unsafe.Pointer.To<mutex>((@unsafe.Pointer)m)).recursive) {
         atomic.StoreInt32(@unsafe.Pointer.To<mutex>((@unsafe.Pointer)m).Ꮡid, 0);
         (@unsafe.Pointer.To<mutex>((@unsafe.Pointer)m)).Unlock();
         return;
     }
 
-    (@unsafe.Pointer.To<mutex>((@unsafe.Pointer)m)).Value.cnt--;
+    (@unsafe.Pointer.To<mutex>((@unsafe.Pointer)m)).cnt--;
 
-    if ((@unsafe.Pointer.To<mutex>((@unsafe.Pointer)m)).Value.cnt == 0) {
+    if ((@unsafe.Pointer.To<mutex>((@unsafe.Pointer)m)).cnt == 0) {
         atomic.StoreInt32(@unsafe.Pointer.To<mutex>((@unsafe.Pointer)m).Ꮡid, 0);
         (@unsafe.Pointer.To<mutex>((@unsafe.Pointer)m)).Unlock();
     }

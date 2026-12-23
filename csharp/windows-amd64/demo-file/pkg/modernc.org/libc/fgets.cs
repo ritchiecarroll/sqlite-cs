@@ -11,8 +11,6 @@ using go.modernc.org.libc;
 partial class libc_package {
 
 public static partial uintptr Xfgets(ж<TLS> t, uintptr s, int32 size, uintptr stream) {
-    var bᴷ = new stackAppend<byte>();
-
     if (__ccgo_strace) {
         trc("t=%v s=%v size=%v stream=%v, (%v:)", t.OrTypedNil(), s, size, stream, origin(2));
     }
@@ -29,7 +27,7 @@ public static partial uintptr Xfgets(ж<TLS> t, uintptr s, int32 size, uintptr s
         var c = Xfgetc(t, stream);
         switch (c) {
         case '\n': {
-            b = append(bᴷ, b, (byte)c);
+            b = append(b, (byte)c);
             goto break_out;
             break;
         }

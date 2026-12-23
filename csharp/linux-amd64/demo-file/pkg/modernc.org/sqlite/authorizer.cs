@@ -8,7 +8,6 @@ using sync = sync_package;
 using Δlibc = go.modernc.org.libc_package;
 using sqlite3 = go.modernc.org.sqlite.lib.sqlite3_package;
 using go.modernc.org;
-using static sqlite_package;
 
 partial class sqlite_package {
 
@@ -54,25 +53,23 @@ public static AuthorizerReturnCode AuthorizerOK => /* sqlite3.SQLITE_OK */ 0;
 public static AuthorizerReturnCode AuthorizerDeny => /* sqlite3.SQLITE_DENY */ 1;
 public static AuthorizerReturnCode AuthorizerIgnore => /* sqlite3.SQLITE_IGNORE */ 2;
 
-// type AuthorizerFn is a methodless func type — rendered inline as its base delegate
+public delegate AuthorizerReturnCode AuthorizerFn(AuthorizerActionCode action, @string arg1, @string arg2, @string databaseName, @string triggerOrView);
 
 partial interface AuthorizerRegisterer {
-    error RegisterAuthorizer(Func<AuthorizerActionCode, @string, @string, @string, @string, AuthorizerReturnCode> _);
+    error RegisterAuthorizer(AuthorizerFn _);
 }
 
 
 partial struct xAuthorizersᴛ1 /*dyn*/ {
     internal sync.RWMutex mu;
-    internal map<uintptr, Func<AuthorizerActionCode, @string, @string, @string, @string, AuthorizerReturnCode>> m;
+    internal map<uintptr, AuthorizerFn> m;
 }
-internal static readonly ж<xAuthorizersᴛ1> ᏑxAuthorizers = new StaticBox<xAuthorizersᴛ1>(new xAuthorizersᴛ1(m: new map<uintptr, Func<AuthorizerActionCode, @string, @string, @string, @string, AuthorizerReturnCode>>()));
+internal static readonly ж<xAuthorizersᴛ1> ᏑxAuthorizers = new StaticBox<xAuthorizersᴛ1>(new xAuthorizersᴛ1(m: new map<uintptr, AuthorizerFn>()));
 internal static ref xAuthorizersᴛ1 xAuthorizers => ref ((StaticBox<xAuthorizersᴛ1>)ᏑxAuthorizers).ValueSlot;
 
 internal static AuthorizerRegisterer _ᴛ1ʗ = new connжAuthorizerRegisterer(((ж<conn>)nil));
 
-} partial class sqliteᴛconn {
-
-internal static error RegisterAuthorizer(this ref conn c, Func<AuthorizerActionCode, @string, @string, @string, @string, AuthorizerReturnCode> fn) {
+internal static error RegisterAuthorizer⁔(/*this*/ ref conn c, AuthorizerFn fn) {
     if (fn == nil) {
         ᏑxAuthorizers.of(xAuthorizersᴛ1.Ꮡmu).Lock();
         delete(xAuthorizers.m, c.db);
@@ -87,7 +84,8 @@ internal static error RegisterAuthorizer(this ref conn c, Func<AuthorizerActionC
     xAuthorizers.m[c.db] = fn;
     ᏑxAuthorizers.of(xAuthorizersᴛ1.Ꮡmu).Unlock();
     {
-        var rc = sqlite3.Xsqlite3_set_authorizer(c.tls, c.db, cFuncPointer<Func<ж<Δlibc.TLS>, uintptr, int32, uintptr, uintptr, uintptr, uintptr, int32>>(authorizerTrampoline), c.db); if (rc != sqlite3.SQLITE_OK) {
+        var evalᴛ1 = cFuncPointer<Func<ж<Δlibc.TLS>, uintptr, int32, uintptr, uintptr, uintptr, uintptr, int32>>(authorizerTrampoline);
+        var rc = sqlite3.Xsqlite3_set_authorizer(c.tls, c.db, evalᴛ1, c.db); if (rc != sqlite3.SQLITE_OK) {
             ᏑxAuthorizers.of(xAuthorizersᴛ1.Ꮡmu).Lock();
             delete(xAuthorizers.m, c.db);
             ᏑxAuthorizers.of(xAuthorizersᴛ1.Ꮡmu).Unlock();
@@ -96,8 +94,6 @@ internal static error RegisterAuthorizer(this ref conn c, Func<AuthorizerActionC
     }
     return default;
 }
-
-} partial class sqlite_package {
 
 internal static void unregisterAuthorizer(uintptr db) {
     ᏑxAuthorizers.of(xAuthorizersᴛ1.Ꮡmu).Lock();
@@ -113,7 +109,7 @@ internal static int32 authorizerTrampoline(ж<Δlibc.TLS> _, uintptr db, int32 a
         return sqlite3.SQLITE_DENY;
     }
 
-    @string toString(uintptr p) {
+    [GoFunc("authorizerTrampoline.func1")] @string toString(uintptr p) {
         if (p == 0) {
             return "";
         }

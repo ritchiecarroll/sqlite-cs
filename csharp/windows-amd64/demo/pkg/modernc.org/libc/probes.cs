@@ -17,7 +17,6 @@ using github.com.dustin.go_humanize;
 using go.runtime;
 using go.sync;
 using io = io_package;
-using static libc_package;
 
 partial class libc_package {
 
@@ -35,55 +34,47 @@ public static ж<PerfCounter> NewPerfCounter(slice<@string> labels) {
     ));
 }
 
-} partial class libcᴛPerfCounter {
+internal static void Disable⁔(/*this*/ ref PerfCounter c) { c.enabled = false; }
+internal static void Enable⁔(/*this*/ ref PerfCounter c) { c.enabled = true; }
 
-public static void Disable(this ref PerfCounter c) { c.enabled = false; }
-public static void Enable(this ref PerfCounter c) { c.enabled = true; }
-
-public static void Clear(this ref PerfCounter c) {
+internal static void Clear⁔(/*this*/ ref PerfCounter c) {
     foreach (var i in range(len(c.a))) {
         c.a[i] = 0;
     }
 }
 
-public static void Inc(this ref PerfCounter c, nint n) {
+internal static void Inc⁔(/*this*/ ref PerfCounter c, nint n) {
     if (c.enabled) {
         atomic.AddInt32(Ꮡ(c.a, n), 1);
     }
 }
 
-public static void IncN(this ref PerfCounter c, nint n, nint m) {
+internal static void IncN⁔(/*this*/ ref PerfCounter c, nint n, nint m) {
     if (c.enabled) {
         atomic.AddInt32(Ꮡ(c.a, n), (int32)m);
     }
 }
 
-public static @string String(this ж<PerfCounter> Ꮡc) {
-    GoFrame ᒐ = default;
-    try {
-        ref var c = ref Ꮡc.DerefOrNull();
+internal static @string String⁔(/*this*/ ж<PerfCounter> Ꮡc) { GoFrame ᒐ = default; try {
+    ref var c = ref Ꮡc.DerefOrNull();
 
-        var sv = c.enabled;
+    var sv = c.enabled;
 
-        defer(() => {
-            Ꮡc.Value.enabled = sv;
-        }, ref ᒐ);
+    defer([GoFunc("(*PerfCounter).String.func1")] () => {
+        Ꮡc.Value.enabled = sv;
+    }, ref ᒐ);
 
-        c.enabled = false;
+    c.enabled = false;
 
-        slice<@string> a = default;
-        foreach (var (i, v) in range(c.a)) {
-            if (v != 0) {
-                a = append(a, fmt.Sprintf("%q: %s"u8, c.labels[i], h(v)));
-            }
+    slice<@string> a = default;
+    foreach (var (i, v) in range(c.a)) {
+        if (v != 0) {
+            var evalᴛ1 = h(v);
+            a = append(a, fmt.Sprintf("%q: %s"u8, c.labels[i], evalᴛ1));
         }
-        return fmt.Sprint(a);
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); return default; }
-    finally { ᒐ.Run(); }
-}
-
-} partial class libc_package {
+    return fmt.Sprint(a);
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); return default; } finally { ᒐ.Run(); } }
 
 internal static @string h(any v) {
     switch (v.type()) {
@@ -124,96 +115,74 @@ public static ж<StackCapture> NewStackCapture(nint depth) {
     ));
 }
 
-} partial class libcᴛStackCapture {
+internal static void Disable⁔(/*this*/ ref StackCapture c) { c.enabled = false; }
+internal static void Enable⁔(/*this*/ ref StackCapture c) { c.enabled = true; }
 
-public static void Disable(this ref StackCapture c) { c.enabled = false; }
-public static void Enable(this ref StackCapture c) { c.enabled = true; }
+internal static void Clear⁔(/*this*/ ж<StackCapture> Ꮡc) { GoFrame ᒐ = default; bool ᒐd1 = false; try {
+    ref var c = ref Ꮡc.DerefOrNull();
 
-public static void Clear(this ж<StackCapture> Ꮡc) {
-    GoFrame ᒐ = default;
-    bool ᒐd1 = false;
-    try {
-        ref var c = ref Ꮡc.DerefOrNull();
+    Ꮡc.of(StackCapture.ᏑMutex).Lock();
 
-        Ꮡc.of(StackCapture.ᏑMutex).Lock();
-
-        ᒐd1 = true;
-        c.m = new map<@string, nint>{};
-    }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { if (ᒐd1) Ꮡc.of(StackCapture.ᏑMutex).Unlock(); ᒐ.Run(); }
-}
-
-} partial class libc_package {
+    /* defer c.Unlock() */ ᒐd1 = true;
+    c.m = new map<@string, nint>{};
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { if (ᒐd1) Ꮡc.of(StackCapture.ᏑMutex).Unlock(); ᒐ.Run(); } }
 
 internal static slice<byte> stackCapturePrefix = slice<byte>("\n\t"u8);
 
-} partial class libcᴛStackCapture {
+internal static partial void Record⁔(/*this*/ ж<StackCapture> Ꮡc) { GoFrame ᒐ = default; try {
+    ref var c = ref Ꮡc.DerefOrNull();
 
-public static partial void Record(this ж<StackCapture> Ꮡc) {
-    GoFrame ᒐ = default;
-    try {
-        ref var c = ref Ꮡc.DerefOrNull();
+    if (!c.enabled) {
+        return;
+    }
 
-        if (!c.enabled) {
-            return;
-        }
-
-        var b = debug.Stack();
-        ref var s = ref heap(new strings.Builder(), out var Ꮡs);
+    var b = debug.Stack();
+    ref var s = ref heap(new strings.Builder(), out var Ꮡs);
 @out:
-        for (nint i = 0; len(b) > 0 && i < c.depth + 2; i++) {
-            nint l = bytes.Index(b, stackCapturePrefix);
-            if (l < 0) {
-                goto break_out;
-            }
+    for (nint i = 0; len(b) > 0 && i < c.depth + 2; i++) {
+        nint l = bytes.Index(b, stackCapturePrefix);
+        if (l < 0) {
+            goto break_out;
+        }
 
-            b = b.slice(l + len(stackCapturePrefix));
-            nint h = bytes.IndexByte(b, (byte)'\n');
-            if (h < 0) {
-                h = len(b);
-            }
-            if (i > 1) {
-                fmt.Fprintf(new strings_BuilderжWriter(Ꮡs), "\n\t%s"u8, b.slice(0, h));
-            }
-            b = b.slice(h);
+        b = b.slice(l + len(stackCapturePrefix));
+        nint h = bytes.IndexByte(b, (byte)'\n');
+        if (h < 0) {
+            h = len(b);
+        }
+        if (i > 1) {
+            fmt.Fprintf(new strings_BuilderжWriter(Ꮡs), "\n\t%s"u8, b.slice(0, h));
+        }
+        b = b.slice(h);
 continue_out:;
-        }
+    }
 break_out:;
-        Ꮡc.of(StackCapture.ᏑMutex).Lock();
+    Ꮡc.of(StackCapture.ᏑMutex).Lock();
 
-        defer(Ꮡc.of(StackCapture.ᏑMutex).Unlock, ref ᒐ);
+    defer(Ꮡc.of(StackCapture.ᏑMutex).Unlock, ref ᒐ);
 
-        c.m[s.String()]++;
+    var evalᴛ1 = s.String();
+    c.m[evalᴛ1]++;
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } }
+
+internal static @string String⁔(/*this*/ ж<StackCapture> Ꮡc) { GoFrame ᒐ = default; bool ᒐd1 = false; try {
+    ref var c = ref Ꮡc.DerefOrNull();
+
+    Ꮡc.of(StackCapture.ᏑMutex).Lock();
+
+    /* defer c.Unlock() */ ᒐd1 = true;
+
+    ref var b = ref heap(new strings.Builder(), out var Ꮡb);
+    slice<@string> a = default;
+    foreach (var (k, _) in c.m) {
+        a = append(a, k);
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-}
-
-public static @string String(this ж<StackCapture> Ꮡc) {
-    GoFrame ᒐ = default;
-    bool ᒐd1 = false;
-    try {
-        ref var c = ref Ꮡc.DerefOrNull();
-
-        Ꮡc.of(StackCapture.ᏑMutex).Lock();
-
-        ᒐd1 = true;
-
-        ref var b = ref heap(new strings.Builder(), out var Ꮡb);
-        slice<@string> a = default;
-        foreach (var (k, _) in c.m) {
-            a = append(a, k);
-        }
-        var aʗ1 = a;
-        sort.Slice(a, (nint i, nint j) => Ꮡc.Value.m[aʗ1[i]] < Ꮡc.Value.m[aʗ1[j]]);
-        foreach (var (_, k) in range(a)) {
-            fmt.Fprintf(new strings_BuilderжWriter(Ꮡb), "%d%s\n"u8, c.m[k], k);
-        }
-        return b.String();
+    var aʗ1 = a;
+    sort.Slice(a, [GoFunc("(*StackCapture).String.func1")] (nint i, nint j) => Ꮡc.Value.m[aʗ1[i]] < Ꮡc.Value.m[aʗ1[j]]);
+    foreach (var (_, k) in range(a)) {
+        fmt.Fprintf(new strings_BuilderжWriter(Ꮡb), "%d%s\n"u8, c.m[k], k);
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); return default; }
-    finally { if (ᒐd1) Ꮡc.of(StackCapture.ᏑMutex).Unlock(); ᒐ.Run(); }
-}
+    return b.String();
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); return default; } finally { if (ᒐd1) Ꮡc.of(StackCapture.ᏑMutex).Unlock(); ᒐ.Run(); } }
 
-} // end libcᴛStackCapture
+} // end libc_package

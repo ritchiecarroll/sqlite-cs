@@ -4,13 +4,13 @@
 
 namespace go.golang.org.x.sys;
 
-// blank import: unsafe_package (side effects only; no using emitted — a `using _` alias hijacks C# discards)
+// import _ "unsafe" (nothing to initialize)
 
 partial class cpu_package {
 
 internal static partial slice<uintptr> runtime_getAuxv();
 
-[GoInit] internal static void initΔ1() {
+internal static void initΔ1() {
     getAuxvFn = runtime_getAuxv;
 }
 

@@ -8,7 +8,6 @@ using fmt = fmt_package;
 using math = math_package;
 using big = go.math.big_package;
 using go.math;
-using static mathutil_package;
 
 partial class mathutil_package {
 
@@ -16,7 +15,7 @@ public static ж<big.Int> MaxInt128;
 public static ж<big.Int> MinInt128;
 public static ж<big.Int> MaxUint128;
 
-[GoInit] internal static void init() {
+internal static void init() {
     bool ok = default;
     (MaxInt128, ok) = big.NewInt(0).SetString("0x7fffffff_ffffffff_ffffffff_ffffffff", 0);
     if (!ok) {
@@ -45,9 +44,7 @@ partial struct Int128 {
     public int64 Hi;
 }
 
-} partial class mathutilᴛInt128 {
-
-public static (Int128 r, bool cy) Add(this Int128 x, Int128 y) {
+internal static (Int128 r, bool cy) Add⁔(/*this*/ Int128 x, Int128 y) {
     Int128 r = default;
 
     r.Lo = x.Lo + y.Lo;
@@ -58,7 +55,7 @@ public static (Int128 r, bool cy) Add(this Int128 x, Int128 y) {
     return (r, (r.Cmp(x) < 0) == (y.Sign() >= 0));
 }
 
-public static ж<big.Int> BigInt(this Int128 x) {
+internal static ж<big.Int> BigInt⁔(/*this*/ Int128 x) {
     var r = big.NewInt(x.Hi);
     r.Lsh(r, 64);
     var lo = big.NewInt(0);
@@ -66,7 +63,7 @@ public static ж<big.Int> BigInt(this Int128 x) {
     return r.Add(r, lo);
 }
 
-public static nint Cmp(this Int128 x, Int128 y) {
+internal static nint Cmp⁔(/*this*/ Int128 x, Int128 y) {
     if (x.Hi > y.Hi) {
         return 1;
     }
@@ -86,7 +83,7 @@ public static nint Cmp(this Int128 x, Int128 y) {
     return 0;
 }
 
-public static (Int128 r, bool ok) Neg(this Int128 x) {
+internal static (Int128 r, bool ok) Neg⁔(/*this*/ Int128 x) {
     Int128 r = default;
 
     if (x == (new Int128(Hi: math.MinInt64))) {
@@ -99,18 +96,18 @@ public static (Int128 r, bool ok) Neg(this Int128 x) {
     return (r, true);
 }
 
-public static (Int128 r, error err) SetBigInt(this ж<Int128> Ꮡx, ж<big.Int> Ꮡy) {
+internal static (Int128 r, error err) SetBigInt⁔(/*this*/ ж<Int128> Ꮡx, ж<big.Int> Ꮡy) {
     Int128 r = default;
     ref var x = ref Ꮡx.DerefOrNull();
     ref var y = ref Ꮡy.DerefOrNull();
 
     if (Ꮡy.Cmp(MaxInt128) > 0) {
-        var ᴛ1 = fmt.Errorf("%T.SetInt: overflow"u8, Ꮡx.OrTypedNil());
-        return (x, ᴛ1);
+        var evalᴛ1 = fmt.Errorf("%T.SetInt: overflow"u8, Ꮡx.OrTypedNil());
+        return (x, evalᴛ1);
     }
     if (Ꮡy.Cmp(MinInt128) < 0) {
-        var ᴛ2 = fmt.Errorf("%T.SetInt: underflow"u8, Ꮡx.OrTypedNil());
-        return (x, ᴛ2);
+        var evalᴛ2 = fmt.Errorf("%T.SetInt: underflow"u8, Ꮡx.OrTypedNil());
+        return (x, evalᴛ2);
     }
     var neg = y.Sign() < 0;
     ref var z = ref heap(new big.Int(), out var Ꮡz);
@@ -128,7 +125,7 @@ public static (Int128 r, error err) SetBigInt(this ж<Int128> Ꮡx, ж<big.Int> 
     return (r, default);
 }
 
-public static Int128 /*r*/ SetInt64(this ref Int128 x, int64 y) {
+internal static Int128 /*r*/ SetInt64⁔(/*this*/ ref Int128 x, int64 y) {
     Int128 r = default;
 
     r.Lo = y;
@@ -143,7 +140,7 @@ public static Int128 /*r*/ SetInt64(this ref Int128 x, int64 y) {
     return r;
 }
 
-public static Int128 /*r*/ SetUint64(this ref Int128 x, uint64 y) {
+internal static Int128 /*r*/ SetUint64⁔(/*this*/ ref Int128 x, uint64 y) {
     Int128 r = default;
 
     r = new Int128(Lo: (int64)y);
@@ -151,7 +148,7 @@ public static Int128 /*r*/ SetUint64(this ref Int128 x, uint64 y) {
     return r;
 }
 
-public static nint Sign(this Int128 x) {
+internal static nint Sign⁔(/*this*/ Int128 x) {
     if (x.Hi < 0) {
         return -1;
     }
@@ -163,9 +160,7 @@ public static nint Sign(this Int128 x) {
     return 0;
 }
 
-public static @string String(this Int128 x) { return x.BigInt().String(); }
-
-} partial class mathutil_package {
+internal static @string String⁔(/*this*/ Int128 x) { return x.BigInt().String(); }
 
 public static Int128 /*r*/ NewInt128FromInt64(int64 n) {
     Int128 r = default;
@@ -182,9 +177,9 @@ public static Int128 /*r*/ NewInt128FromUint64(uint64 n) { return new Int128(Lo:
 public static Int128 /*r*/ NewInt128FromFloat32(float32 n) {
     ref var r = ref heap(new Int128(), out var Ꮡr);
 
-    if (n >= (float32)minInt128 && n <= (float32)maxInt128) {
-        if (n >= math.MinInt64 && n <= math.MaxInt64) {
-            return NewInt128FromInt64((int64)n);
+    if (n >= /* minInt128 */ -1.7014118e+38F && n <= /* maxInt128 */ 1.7014118e+38F) {
+        if (n >= math.MinInt64 && n <= /* math.MaxInt64 */ 9.223372e+18F) {
+            return r = NewInt128FromInt64((int64)n);
         }
 
         var f = big.NewFloat((float64)n);
@@ -197,9 +192,9 @@ public static Int128 /*r*/ NewInt128FromFloat32(float32 n) {
 public static Int128 /*r*/ NewInt128FromFloat64(float64 n) {
     ref var r = ref heap(new Int128(), out var Ꮡr);
 
-    if (n >= (float64)minInt128 && n <= (float64)maxInt128) {
+    if (n >= (float64)minInt128 && n <= /* maxInt128 */ 1.7014118346046923e+38D) {
         if (n >= math.MinInt64 && n <= math.MaxInt64) {
-            return NewInt128FromInt64((int64)n);
+            return r = NewInt128FromInt64((int64)n);
         }
 
         var f = big.NewFloat(n);
@@ -230,8 +225,8 @@ public static Uint128 /*r*/ NewUint128FromFloat32(float32 n) {
     ref var r = ref heap(new Uint128(), out var Ꮡr);
 
     if (n >= 0F) {
-        if (n <= math.MaxUint64) {
-            return NewUint128FromUint64((uint64)n);
+        if (n <= /* math.MaxUint64 */ 1.8446744e+19F) {
+            return r = NewUint128FromUint64((uint64)n);
         }
 
         var f = big.NewFloat((float64)n);
@@ -244,9 +239,9 @@ public static Uint128 /*r*/ NewUint128FromFloat32(float32 n) {
 public static Uint128 /*r*/ NewUint128FromFloat64(float64 n) {
     ref var r = ref heap(new Uint128(), out var Ꮡr);
 
-    if (n >= 0D && n <= (float64)maxUint128) {
+    if (n >= 0D && n <= /* maxUint128 */ 3.402823669209385e+38D) {
         if (n <= math.MaxUint64) {
-            return NewUint128FromUint64((uint64)n);
+            return r = NewUint128FromUint64((uint64)n);
         }
 
         var f = big.NewFloat(n);
@@ -256,16 +251,14 @@ public static Uint128 /*r*/ NewUint128FromFloat64(float64 n) {
     return r;
 }
 
-} partial class mathutilᴛUint128 {
-
-public static (Uint128 r, error err) SetBigInt(this ж<Uint128> Ꮡx, ж<big.Int> Ꮡy) {
+internal static (Uint128 r, error err) SetBigInt⁔(/*this*/ ж<Uint128> Ꮡx, ж<big.Int> Ꮡy) {
     Uint128 r = default;
     ref var x = ref Ꮡx.DerefOrNull();
     ref var y = ref Ꮡy.DerefOrNull();
 
     if (y.Sign() < 0 || Ꮡy.Cmp(MaxUint128) > 0) {
-        var ᴛ3 = fmt.Errorf("%T.SetInt: overflow"u8, Ꮡx.OrTypedNil());
-        return (x, ᴛ3);
+        var evalᴛ1 = fmt.Errorf("%T.SetInt: overflow"u8, Ꮡx.OrTypedNil());
+        return (x, evalᴛ1);
     }
 
     ref var z = ref heap(new big.Int(), out var Ꮡz);
@@ -277,4 +270,4 @@ public static (Uint128 r, error err) SetBigInt(this ж<Uint128> Ꮡx, ж<big.Int
     return (r, default);
 }
 
-} // end mathutilᴛUint128
+} // end mathutil_package

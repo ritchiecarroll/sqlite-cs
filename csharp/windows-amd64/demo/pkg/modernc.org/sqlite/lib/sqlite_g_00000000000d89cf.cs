@@ -95,29 +95,22 @@ public static uintptr /*r*/ Xsqlite3_filename_journal(ж<libc.TLS> tls, uintptr 
     return zFilename + (uintptr)1;
 }
 
-public static uintptr /*r*/ Xsqlite3_snprintf(ж<libc.TLS> tls, int32 n, uintptr zBuf, uintptr zFormat, uintptr va) {
-    uintptr r = default;
-    GoFrame ᒐ = default;
-    try {
-        var bp = tls.Alloc(32);
-        defer(tls.Free, (nint)32, ref ᒐ);
-        Tva_list ap = default;
-        TStrAccum _ᴛ1 = default;
-        _ = ap;
-        if (n <= 0) {
-            r = zBuf; goto ᒐdone;
-        }
-        _sqlite3StrAccumInit(ref (tls).DerefOrNull(), __ccgo_ptr(bp), (uintptr)0, zBuf, n, 0);
-        ap = va;
-        Xsqlite3_str_vappendf(tls, bp, zFormat, ap);
-        _ = ap;
-        (@unsafe.Pointer.To<int8>(__ccgo_ptr(zBuf + (uintptr)(@unsafe.Pointer.To<TStrAccum>(__ccgo_ptr(bp))).Value.FnChar))).Value = 0;
-        r = zBuf;
+public static uintptr /*r*/ Xsqlite3_snprintf(ж<libc.TLS> tls, int32 n, uintptr zBuf, uintptr zFormat, uintptr va) { uintptr r = default; GoFrame ᒐ = default; try {
+    var bp = tls.Alloc(32);
+    defer(tls.Free, (nint)32, ref ᒐ);
+    Tva_list ap = default;
+    TStrAccum _ᴛ1 = default;
+    _ = ap;
+    if (n <= 0) {
+        r = zBuf; goto ᒐdone;
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-    ᒐdone: return r;
-}
+    _sqlite3StrAccumInit(ref (tls).DerefOrNull(), __ccgo_ptr(bp), (uintptr)0, zBuf, n, 0);
+    ap = va;
+    Xsqlite3_str_vappendf(tls, bp, zFormat, ap);
+    _ = ap;
+    (@unsafe.Pointer.To<int8>(__ccgo_ptr(zBuf + (uintptr)(@unsafe.Pointer.To<TStrAccum>(__ccgo_ptr(bp))).Value.FnChar))).Value = 0;
+    r = zBuf;
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } ᒐdone: return r; }
 
 public static uintptr /*r*/ Xsqlite3_str_value(ж<libc.TLS> tls, uintptr p) {
     if (p == (uintptr)0 || (@unsafe.Pointer.To<Tsqlite3_str>((@unsafe.Pointer)p)).Value.FnChar == (uint32)0) {
@@ -158,35 +151,28 @@ public static uintptr /*r*/ Xsqlite3_uri_key(ж<libc.TLS> tls, uintptr zFilename
     return v3;
 }
 
-public static readonly ж<array<int8>> ᏑXsqlite3_version = new StaticBox<array<int8>>(new int8[]{(int8)'3', (int8)'.', (int8)'5', (int8)'4', (int8)'.', (int8)'1'}.array(7));
+public static readonly ж<array<int8>> ᏑXsqlite3_version = new StaticBox<array<int8>>(array<int8>(7, [(int8)'3', (int8)'.', (int8)'5', (int8)'4', (int8)'.', (int8)'1']));
 public static ref array<int8> Xsqlite3_version => ref ((StaticBox<array<int8>>)ᏑXsqlite3_version).ValueSlot;
 
-public static uintptr /*r*/ Xsqlite3_vsnprintf(ж<libc.TLS> tls, int32 n, uintptr zBuf, uintptr zFormat, Tva_list ap) {
-    uintptr r = default;
-    GoFrame ᒐ = default;
-    try {
-        var bp = tls.Alloc(32);
-        defer(tls.Free, (nint)32, ref ᒐ);
-        TStrAccum _ᴛ1 = default;
-        if (n <= 0) {
-            r = zBuf; goto ᒐdone;
-        }
-        _sqlite3StrAccumInit(ref (tls).DerefOrNull(), __ccgo_ptr(bp), (uintptr)0, zBuf, n, 0);
-        Xsqlite3_str_vappendf(tls, bp, zFormat, ap);
-        (@unsafe.Pointer.To<int8>(__ccgo_ptr(zBuf + (uintptr)(@unsafe.Pointer.To<TStrAccum>(__ccgo_ptr(bp))).Value.FnChar))).Value = 0;
-        r = zBuf;
+public static uintptr /*r*/ Xsqlite3_vsnprintf(ж<libc.TLS> tls, int32 n, uintptr zBuf, uintptr zFormat, Tva_list ap) { uintptr r = default; GoFrame ᒐ = default; try {
+    var bp = tls.Alloc(32);
+    defer(tls.Free, (nint)32, ref ᒐ);
+    TStrAccum _ᴛ1 = default;
+    if (n <= 0) {
+        r = zBuf; goto ᒐdone;
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-    ᒐdone: return r;
-}
+    _sqlite3StrAccumInit(ref (tls).DerefOrNull(), __ccgo_ptr(bp), (uintptr)0, zBuf, n, 0);
+    Xsqlite3_str_vappendf(tls, bp, zFormat, ap);
+    (@unsafe.Pointer.To<int8>(__ccgo_ptr(zBuf + (uintptr)(@unsafe.Pointer.To<TStrAccum>(__ccgo_ptr(bp))).Value.FnChar))).Value = 0;
+    r = zBuf;
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } ᒐdone: return r; }
 
-[GoLazy] partial class lazyᴛ_aDigits { internal static readonly ж<array<int8>> Ꮡ_aDigits = new StaticBox<array<int8>>(new int8[]{(int8)'0', (int8)'1', (int8)'2', (int8)'3', (int8)'4', (int8)'5', (int8)'6', (int8)'7', (int8)'8', (int8)'9', (int8)'A', (int8)'B', (int8)'C', (int8)'D', (int8)'E', (int8)'F', (int8)'0', (int8)'1', (int8)'2', (int8)'3', (int8)'4', (int8)'5', (int8)'6', (int8)'7', (int8)'8', (int8)'9', (int8)'a', (int8)'b', (int8)'c', (int8)'d', (int8)'e', (int8)'f'}.array(33)); }
+[GoLazy] partial class lazyᴛ_aDigits { internal static readonly ж<array<int8>> Ꮡ_aDigits = new StaticBox<array<int8>>(array<int8>(33, [(int8)'0', (int8)'1', (int8)'2', (int8)'3', (int8)'4', (int8)'5', (int8)'6', (int8)'7', (int8)'8', (int8)'9', (int8)'A', (int8)'B', (int8)'C', (int8)'D', (int8)'E', (int8)'F', (int8)'0', (int8)'1', (int8)'2', (int8)'3', (int8)'4', (int8)'5', (int8)'6', (int8)'7', (int8)'8', (int8)'9', (int8)'a', (int8)'b', (int8)'c', (int8)'d', (int8)'e', (int8)'f'])); }
 internal static ref array<int8> _aDigits => ref ((StaticBox<array<int8>>)Ꮡ_aDigits).ValueSlot;
 
-[GoLazy] partial class lazyᴛ_aHex { internal static array<int8> _aHex = new int8[]{(int8)'0', (int8)'1', (int8)'2', (int8)'3', (int8)'4', (int8)'5', (int8)'6', (int8)'7', (int8)'8', (int8)'9', (int8)'a', (int8)'b', (int8)'c', (int8)'d', (int8)'e', (int8)'f'}.array(17); }
+[GoLazy] partial class lazyᴛ_aHex { internal static array<int8> _aHex = array<int8>(17, [(int8)'0', (int8)'1', (int8)'2', (int8)'3', (int8)'4', (int8)'5', (int8)'6', (int8)'7', (int8)'8', (int8)'9', (int8)'a', (int8)'b', (int8)'c', (int8)'d', (int8)'e', (int8)'f']); }
 
-internal static readonly ж<array<int8>> Ꮡ_aPrefix = new StaticBox<array<int8>>(new int8[]{(int8)'-', (int8)'x', (int8)'0', 0, (int8)'X', (int8)'0'}.array(7));
+internal static readonly ж<array<int8>> Ꮡ_aPrefix = new StaticBox<array<int8>>(array<int8>(7, [(int8)'-', (int8)'x', (int8)'0', 0, (int8)'X', (int8)'0']));
 internal static ref array<int8> _aPrefix => ref ((StaticBox<array<int8>>)Ꮡ_aPrefix).ValueSlot;
 
 [GoLazy] partial class lazyᴛ_aSpecial { internal static array<int8> _aSpecial = new array<int8>(32){
@@ -308,8 +294,7 @@ internal static void _codeApplyAffinity(ж<libc.TLS> tls, uintptr pParse, int32 
 }
 
 internal static void _computeFloor(ref libc.TLS tls, uintptr p) {
-    int32 mxD = default;
-    int32 v1 = default;
+    int32 mxD = default, v1 = default;
     _ = mxD;
     _ = v1;
     mxD = _daysOfMonth(ref tls, (@unsafe.Pointer.To<TDateTime>((@unsafe.Pointer)p)).Value.FY, (@unsafe.Pointer.To<TDateTime>((@unsafe.Pointer)p)).Value.FM);
@@ -322,15 +307,16 @@ internal static void _computeFloor(ref libc.TLS tls, uintptr p) {
 }
 
 internal static void _computeHMS(ж<libc.TLS> tls, uintptr p) {
-    int32 day_min = default;
-    int32 day_ms = default;
+    int32 day_min = default, day_ms = default;
     _ = day_min;
     _ = day_ms;
     if ((@unsafe.Pointer.To<TDateTime>((@unsafe.Pointer)p)).Value.FvalidHMS != 0) {
         return;
     }
     _computeJD(tls, p);
-    day_ms = (int32)(rem(((@unsafe.Pointer.To<TDateTime>((@unsafe.Pointer)p)).Value.FiJD + libc.Int64FromInt32(43200000)), libc.Int64FromInt32(86400000)));
+    var evalᴛ1 = libc.Int64FromInt32(43200000);
+    var evalᴛ2 = libc.Int64FromInt32(86400000);
+    day_ms = (int32)(rem(((@unsafe.Pointer.To<TDateTime>((@unsafe.Pointer)p)).Value.FiJD + evalᴛ1), evalᴛ2));
     (@unsafe.Pointer.To<TDateTime>((@unsafe.Pointer)p)).Value.Fs = (float64)(rem(day_ms, libc.Int32FromInt32(60000))) / (float64)1000D;
     day_min = day_ms / (int32)60000;
     (@unsafe.Pointer.To<TDateTime>((@unsafe.Pointer)p)).Value.Fm = day_min % (int32)60;
@@ -340,13 +326,7 @@ internal static void _computeHMS(ж<libc.TLS> tls, uintptr p) {
 }
 
 internal static void _computeJD(ж<libc.TLS> tls, uintptr p) {
-    int32 A = default;
-    int32 B = default;
-    int32 D = default;
-    int32 M = default;
-    int32 X1 = default;
-    int32 X2 = default;
-    int32 Y = default;
+    int32 A = default, B = default, D = default, M = default, X1 = default, X2 = default, Y = default;
     _ = A;
     _ = B;
     _ = D;
@@ -385,7 +365,10 @@ internal static void _computeJD(ж<libc.TLS> tls, uintptr p) {
     (@unsafe.Pointer.To<TDateTime>((@unsafe.Pointer)p)).Value.FiJD = (int64)(float64)(((float64)(X1 + X2 + D + B) - libc.Float64FromFloat64(1524.5D)) * libc.Float64FromInt32(86400000));
     (@unsafe.Pointer.To<TDateTime>((@unsafe.Pointer)p)).Value.FvalidJD = (int8)1;
     if ((@unsafe.Pointer.To<TDateTime>((@unsafe.Pointer)p)).Value.FvalidHMS != 0) {
-        (@unsafe.Pointer.To<Tsqlite3_int64>(__ccgo_ptr(p))).Value += (int64)((@unsafe.Pointer.To<TDateTime>((@unsafe.Pointer)p)).Value.Fh * (int32)3600000 + (@unsafe.Pointer.To<TDateTime>((@unsafe.Pointer)p)).Value.Fm * (int32)60000) + (int64)((float64)((@unsafe.Pointer.To<TDateTime>((@unsafe.Pointer)p)).Value.Fs * libc.Float64FromInt32(1000)) + libc.Float64FromFloat64(0.5D));
+        var evalᴛ1 = __ccgo_ptr(p);
+        var evalᴛ2 = libc.Float64FromInt32(1000);
+        var evalᴛ3 = libc.Float64FromFloat64(0.5D);
+        (@unsafe.Pointer.To<Tsqlite3_int64>(evalᴛ1)).Value += (int64)((@unsafe.Pointer.To<TDateTime>((@unsafe.Pointer)p)).Value.Fh * (int32)3600000 + (@unsafe.Pointer.To<TDateTime>((@unsafe.Pointer)p)).Value.Fm * (int32)60000) + (int64)((float64)((@unsafe.Pointer.To<TDateTime>((@unsafe.Pointer)p)).Value.Fs * evalᴛ2) + evalᴛ3);
         if ((@unsafe.Pointer.To<TDateTime>((@unsafe.Pointer)p)).Value.Ftz != 0) {
             (@unsafe.Pointer.To<Tsqlite3_int64>(__ccgo_ptr(p))).Value -= (int64)((@unsafe.Pointer.To<TDateTime>((@unsafe.Pointer)p)).Value.Ftz * (int32)60000);
             (@unsafe.Pointer.To<TDateTime>((@unsafe.Pointer)p)).Value.FvalidYMD = 0;
@@ -398,15 +381,7 @@ internal static void _computeJD(ж<libc.TLS> tls, uintptr p) {
 }
 
 internal static void _computeYMD(ж<libc.TLS> tls, uintptr p) {
-    int32 A = default;
-    int32 B = default;
-    int32 C = default;
-    int32 D = default;
-    int32 E = default;
-    int32 X1 = default;
-    int32 Z = default;
-    int32 alpha = default;
-    int32 v1 = default;
+    int32 A = default, B = default, C = default, D = default, E = default, X1 = default, Z = default, alpha = default, v1 = default;
     _ = A;
     _ = B;
     _ = C;
@@ -428,7 +403,9 @@ internal static void _computeYMD(ж<libc.TLS> tls, uintptr p) {
             _datetimeError(tls, p);
             return;
         } else {
-            Z = (int32)(quo(((@unsafe.Pointer.To<TDateTime>((@unsafe.Pointer)p)).Value.FiJD + libc.Int64FromInt32(43200000)), libc.Int64FromInt32(86400000)));
+            var evalᴛ1 = libc.Int64FromInt32(43200000);
+            var evalᴛ2 = libc.Int64FromInt32(86400000);
+            Z = (int32)(quo(((@unsafe.Pointer.To<TDateTime>((@unsafe.Pointer)p)).Value.FiJD + evalᴛ1), evalᴛ2));
             alpha = (int32)(((float64)Z + libc.Float64FromFloat64(32044.75D)) / libc.Float64FromFloat64(36524.25D)) - (int32)52;
             A = Z + (int32)1 + alpha - (alpha + (int32)100) / (int32)4 + (int32)25;
             B = A + (int32)1524;
@@ -454,7 +431,7 @@ internal static void _computeYMD(ж<libc.TLS> tls, uintptr p) {
     (@unsafe.Pointer.To<TDateTime>((@unsafe.Pointer)p)).Value.FvalidYMD = (int8)1;
 }
 
-internal static readonly ж<array<int8>> Ꮡ_cume_distName = new StaticBox<array<int8>>(new int8[]{(int8)'c', (int8)'u', (int8)'m', (int8)'e', (int8)'_', (int8)'d', (int8)'i', (int8)'s', (int8)'t'}.array(10));
+internal static readonly ж<array<int8>> Ꮡ_cume_distName = new StaticBox<array<int8>>(array<int8>(10, [(int8)'c', (int8)'u', (int8)'m', (int8)'e', (int8)'_', (int8)'d', (int8)'i', (int8)'s', (int8)'t']));
 internal static ref array<int8> _cume_distName => ref ((StaticBox<array<int8>>)Ꮡ_cume_distName).ValueSlot;
 
 internal static uintptr /*r*/ _databaseName(ref libc.TLS tls, uintptr zName) {
@@ -464,134 +441,120 @@ internal static uintptr /*r*/ _databaseName(ref libc.TLS tls, uintptr zName) {
     return zName;
 }
 
-internal static void _dateFunc(ж<libc.TLS> tls, uintptr context, int32 argc, uintptr argv) {
-    GoFrame ᒐ = default;
-    try {
-        var bp = tls.Alloc(64);
-        defer(tls.Free, (nint)64, ref ᒐ);
-        int32 Y = default;
-        TDateTime _ᴛ1 = default;
-        array<int8> _ᴛ2 = new(16);
-        _ = Y;
-        if (_isDate(tls, context, argc, argv, bp) == 0) {
-            _computeYMD(tls, bp);
-            Y = (@unsafe.Pointer.To<TDateTime>(__ccgo_ptr(bp))).Value.FY;
-            if (Y < 0) {
-                Y = -Y;
-            }
-            @unsafe.Pointer.ElementRef<int8>(__ccgo_ptr(bp + 48), (int32)1, 16) = (int8)((int32)'0' + Y / (int32)1000 % (int32)10);
-            @unsafe.Pointer.ElementRef<int8>(__ccgo_ptr(bp + 48), (int32)2, 16) = (int8)((int32)'0' + Y / (int32)100 % (int32)10);
-            @unsafe.Pointer.ElementRef<int8>(__ccgo_ptr(bp + 48), (int32)3, 16) = (int8)((int32)'0' + Y / (int32)10 % (int32)10);
-            @unsafe.Pointer.ElementRef<int8>(__ccgo_ptr(bp + 48), (int32)4, 16) = (int8)((int32)'0' + Y % (int32)10);
-            @unsafe.Pointer.ElementRef<int8>(__ccgo_ptr(bp + 48), (int32)5, 16) = (int8)'-';
-            @unsafe.Pointer.ElementRef<int8>(__ccgo_ptr(bp + 48), (int32)6, 16) = (int8)((int32)'0' + (@unsafe.Pointer.To<TDateTime>(__ccgo_ptr(bp))).Value.FM / (int32)10 % (int32)10);
-            @unsafe.Pointer.ElementRef<int8>(__ccgo_ptr(bp + 48), (int32)7, 16) = (int8)((int32)'0' + (@unsafe.Pointer.To<TDateTime>(__ccgo_ptr(bp))).Value.FM % (int32)10);
-            @unsafe.Pointer.ElementRef<int8>(__ccgo_ptr(bp + 48), (int32)8, 16) = (int8)'-';
-            @unsafe.Pointer.ElementRef<int8>(__ccgo_ptr(bp + 48), (int32)9, 16) = (int8)((int32)'0' + (@unsafe.Pointer.To<TDateTime>(__ccgo_ptr(bp))).Value.FD / (int32)10 % (int32)10);
-            @unsafe.Pointer.ElementRef<int8>(__ccgo_ptr(bp + 48), (int32)10, 16) = (int8)((int32)'0' + (@unsafe.Pointer.To<TDateTime>(__ccgo_ptr(bp))).Value.FD % (int32)10);
-            @unsafe.Pointer.ElementRef<int8>(__ccgo_ptr(bp + 48), (int32)11, 16) = 0;
-            if ((@unsafe.Pointer.To<TDateTime>(__ccgo_ptr(bp))).Value.FY < 0) {
-                @unsafe.Pointer.ElementRef<int8>(__ccgo_ptr(bp + 48), 0, 16) = (int8)'-';
-                Xsqlite3_result_text(tls, context, bp + 48, (int32)11, (uintptr)(-libc.Int32FromInt32(1)));
-            } else {
-                Xsqlite3_result_text(tls, context, bp + 48 + 1, (int32)10, (uintptr)(-libc.Int32FromInt32(1)));
-            }
+internal static void _dateFunc(ж<libc.TLS> tls, uintptr context, int32 argc, uintptr argv) { GoFrame ᒐ = default; try {
+    var bp = tls.Alloc(64);
+    defer(tls.Free, (nint)64, ref ᒐ);
+    int32 Y = default;
+    TDateTime _ᴛ1 = default;
+    array<int8> _ᴛ2 = new(16);
+    _ = Y;
+    if (_isDate(tls, context, argc, argv, bp) == 0) {
+        _computeYMD(tls, bp);
+        Y = (@unsafe.Pointer.To<TDateTime>(__ccgo_ptr(bp))).Value.FY;
+        if (Y < 0) {
+            Y = -Y;
+        }
+        @unsafe.Pointer.ElementRef<int8>(__ccgo_ptr(bp + 48), (int32)1, 16) = (int8)((int32)'0' + Y / (int32)1000 % (int32)10);
+        @unsafe.Pointer.ElementRef<int8>(__ccgo_ptr(bp + 48), (int32)2, 16) = (int8)((int32)'0' + Y / (int32)100 % (int32)10);
+        @unsafe.Pointer.ElementRef<int8>(__ccgo_ptr(bp + 48), (int32)3, 16) = (int8)((int32)'0' + Y / (int32)10 % (int32)10);
+        @unsafe.Pointer.ElementRef<int8>(__ccgo_ptr(bp + 48), (int32)4, 16) = (int8)((int32)'0' + Y % (int32)10);
+        @unsafe.Pointer.ElementRef<int8>(__ccgo_ptr(bp + 48), (int32)5, 16) = (int8)'-';
+        @unsafe.Pointer.ElementRef<int8>(__ccgo_ptr(bp + 48), (int32)6, 16) = (int8)((int32)'0' + (@unsafe.Pointer.To<TDateTime>(__ccgo_ptr(bp))).Value.FM / (int32)10 % (int32)10);
+        @unsafe.Pointer.ElementRef<int8>(__ccgo_ptr(bp + 48), (int32)7, 16) = (int8)((int32)'0' + (@unsafe.Pointer.To<TDateTime>(__ccgo_ptr(bp))).Value.FM % (int32)10);
+        @unsafe.Pointer.ElementRef<int8>(__ccgo_ptr(bp + 48), (int32)8, 16) = (int8)'-';
+        @unsafe.Pointer.ElementRef<int8>(__ccgo_ptr(bp + 48), (int32)9, 16) = (int8)((int32)'0' + (@unsafe.Pointer.To<TDateTime>(__ccgo_ptr(bp))).Value.FD / (int32)10 % (int32)10);
+        @unsafe.Pointer.ElementRef<int8>(__ccgo_ptr(bp + 48), (int32)10, 16) = (int8)((int32)'0' + (@unsafe.Pointer.To<TDateTime>(__ccgo_ptr(bp))).Value.FD % (int32)10);
+        @unsafe.Pointer.ElementRef<int8>(__ccgo_ptr(bp + 48), (int32)11, 16) = 0;
+        if ((@unsafe.Pointer.To<TDateTime>(__ccgo_ptr(bp))).Value.FY < 0) {
+            @unsafe.Pointer.ElementRef<int8>(__ccgo_ptr(bp + 48), 0, 16) = (int8)'-';
+            Xsqlite3_result_text(tls, context, bp + 48, (int32)11, (uintptr)(-libc.Int32FromInt32(1)));
+        } else {
+            Xsqlite3_result_text(tls, context, bp + 48 + 1, (int32)10, (uintptr)(-libc.Int32FromInt32(1)));
         }
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-}
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } }
 
-internal static void _datetimeFunc(ж<libc.TLS> tls, uintptr context, int32 argc, uintptr argv) {
-    GoFrame ᒐ = default;
-    try {
-        var bp = tls.Alloc(80);
-        defer(tls.Free, (nint)80, ref ᒐ);
-        int32 Y = default;
-        int32 n = default;
-        int32 s = default;
-        TDateTime _ᴛ1 = default;
-        array<int8> _ᴛ2 = new(32);
-        _ = Y;
-        _ = n;
-        _ = s;
-        if (_isDate(tls, context, argc, argv, bp) == 0) {
-            _computeYMD_HMS(tls, bp);
-            Y = (@unsafe.Pointer.To<TDateTime>(__ccgo_ptr(bp))).Value.FY;
-            if (Y < 0) {
-                Y = -Y;
-            }
-            @unsafe.Pointer.ElementRef<int8>(__ccgo_ptr(bp + 48), (int32)1, 32) = (int8)((int32)'0' + Y / (int32)1000 % (int32)10);
-            @unsafe.Pointer.ElementRef<int8>(__ccgo_ptr(bp + 48), (int32)2, 32) = (int8)((int32)'0' + Y / (int32)100 % (int32)10);
-            @unsafe.Pointer.ElementRef<int8>(__ccgo_ptr(bp + 48), (int32)3, 32) = (int8)((int32)'0' + Y / (int32)10 % (int32)10);
-            @unsafe.Pointer.ElementRef<int8>(__ccgo_ptr(bp + 48), (int32)4, 32) = (int8)((int32)'0' + Y % (int32)10);
-            @unsafe.Pointer.ElementRef<int8>(__ccgo_ptr(bp + 48), (int32)5, 32) = (int8)'-';
-            @unsafe.Pointer.ElementRef<int8>(__ccgo_ptr(bp + 48), (int32)6, 32) = (int8)((int32)'0' + (@unsafe.Pointer.To<TDateTime>(__ccgo_ptr(bp))).Value.FM / (int32)10 % (int32)10);
-            @unsafe.Pointer.ElementRef<int8>(__ccgo_ptr(bp + 48), (int32)7, 32) = (int8)((int32)'0' + (@unsafe.Pointer.To<TDateTime>(__ccgo_ptr(bp))).Value.FM % (int32)10);
-            @unsafe.Pointer.ElementRef<int8>(__ccgo_ptr(bp + 48), (int32)8, 32) = (int8)'-';
-            @unsafe.Pointer.ElementRef<int8>(__ccgo_ptr(bp + 48), (int32)9, 32) = (int8)((int32)'0' + (@unsafe.Pointer.To<TDateTime>(__ccgo_ptr(bp))).Value.FD / (int32)10 % (int32)10);
-            @unsafe.Pointer.ElementRef<int8>(__ccgo_ptr(bp + 48), (int32)10, 32) = (int8)((int32)'0' + (@unsafe.Pointer.To<TDateTime>(__ccgo_ptr(bp))).Value.FD % (int32)10);
-            @unsafe.Pointer.ElementRef<int8>(__ccgo_ptr(bp + 48), (int32)11, 32) = (int8)' ';
-            @unsafe.Pointer.ElementRef<int8>(__ccgo_ptr(bp + 48), (int32)12, 32) = (int8)((int32)'0' + (@unsafe.Pointer.To<TDateTime>(__ccgo_ptr(bp))).Value.Fh / (int32)10 % (int32)10);
-            @unsafe.Pointer.ElementRef<int8>(__ccgo_ptr(bp + 48), (int32)13, 32) = (int8)((int32)'0' + (@unsafe.Pointer.To<TDateTime>(__ccgo_ptr(bp))).Value.Fh % (int32)10);
-            @unsafe.Pointer.ElementRef<int8>(__ccgo_ptr(bp + 48), (int32)14, 32) = (int8)':';
-            @unsafe.Pointer.ElementRef<int8>(__ccgo_ptr(bp + 48), (int32)15, 32) = (int8)((int32)'0' + (@unsafe.Pointer.To<TDateTime>(__ccgo_ptr(bp))).Value.Fm / (int32)10 % (int32)10);
-            @unsafe.Pointer.ElementRef<int8>(__ccgo_ptr(bp + 48), (int32)16, 32) = (int8)((int32)'0' + (@unsafe.Pointer.To<TDateTime>(__ccgo_ptr(bp))).Value.Fm % (int32)10);
-            @unsafe.Pointer.ElementRef<int8>(__ccgo_ptr(bp + 48), (int32)17, 32) = (int8)':';
-            if ((int32)(uint32)((uint8)(~@unsafe.Pointer.To<uint8>((@unsafe.Pointer)(bp + 44)) & 0x4) >> 2) != 0) {
-                s = (int32)((float64)(libc.Float64FromFloat64(1000D) * (@unsafe.Pointer.To<TDateTime>(__ccgo_ptr(bp))).Value.Fs) + libc.Float64FromFloat64(0.5D));
-                @unsafe.Pointer.ElementRef<int8>(__ccgo_ptr(bp + 48), (int32)18, 32) = (int8)((int32)'0' + s / (int32)10000 % (int32)10);
-                @unsafe.Pointer.ElementRef<int8>(__ccgo_ptr(bp + 48), (int32)19, 32) = (int8)((int32)'0' + s / (int32)1000 % (int32)10);
-                @unsafe.Pointer.ElementRef<int8>(__ccgo_ptr(bp + 48), (int32)20, 32) = (int8)'.';
-                @unsafe.Pointer.ElementRef<int8>(__ccgo_ptr(bp + 48), (int32)21, 32) = (int8)((int32)'0' + s / (int32)100 % (int32)10);
-                @unsafe.Pointer.ElementRef<int8>(__ccgo_ptr(bp + 48), (int32)22, 32) = (int8)((int32)'0' + s / (int32)10 % (int32)10);
-                @unsafe.Pointer.ElementRef<int8>(__ccgo_ptr(bp + 48), (int32)23, 32) = (int8)((int32)'0' + s % (int32)10);
-                @unsafe.Pointer.ElementRef<int8>(__ccgo_ptr(bp + 48), (int32)24, 32) = 0;
-                n = (int32)24;
-            } else {
-                s = (int32)(@unsafe.Pointer.To<TDateTime>(__ccgo_ptr(bp))).Value.Fs;
-                @unsafe.Pointer.ElementRef<int8>(__ccgo_ptr(bp + 48), (int32)18, 32) = (int8)((int32)'0' + s / (int32)10 % (int32)10);
-                @unsafe.Pointer.ElementRef<int8>(__ccgo_ptr(bp + 48), (int32)19, 32) = (int8)((int32)'0' + s % (int32)10);
-                @unsafe.Pointer.ElementRef<int8>(__ccgo_ptr(bp + 48), (int32)20, 32) = 0;
-                n = (int32)20;
-            }
-            if ((@unsafe.Pointer.To<TDateTime>(__ccgo_ptr(bp))).Value.FY < 0) {
-                @unsafe.Pointer.ElementRef<int8>(__ccgo_ptr(bp + 48), 0, 32) = (int8)'-';
-                Xsqlite3_result_text(tls, context, bp + 48, n, (uintptr)(-libc.Int32FromInt32(1)));
-            } else {
-                Xsqlite3_result_text(tls, context, bp + 48 + 1, n - (int32)1, (uintptr)(-libc.Int32FromInt32(1)));
-            }
+internal static void _datetimeFunc(ж<libc.TLS> tls, uintptr context, int32 argc, uintptr argv) { GoFrame ᒐ = default; try {
+    var bp = tls.Alloc(80);
+    defer(tls.Free, (nint)80, ref ᒐ);
+    int32 Y = default, n = default, s = default;
+    TDateTime _ᴛ1 = default;
+    array<int8> _ᴛ2 = new(32);
+    _ = Y;
+    _ = n;
+    _ = s;
+    if (_isDate(tls, context, argc, argv, bp) == 0) {
+        _computeYMD_HMS(tls, bp);
+        Y = (@unsafe.Pointer.To<TDateTime>(__ccgo_ptr(bp))).Value.FY;
+        if (Y < 0) {
+            Y = -Y;
+        }
+        @unsafe.Pointer.ElementRef<int8>(__ccgo_ptr(bp + 48), (int32)1, 32) = (int8)((int32)'0' + Y / (int32)1000 % (int32)10);
+        @unsafe.Pointer.ElementRef<int8>(__ccgo_ptr(bp + 48), (int32)2, 32) = (int8)((int32)'0' + Y / (int32)100 % (int32)10);
+        @unsafe.Pointer.ElementRef<int8>(__ccgo_ptr(bp + 48), (int32)3, 32) = (int8)((int32)'0' + Y / (int32)10 % (int32)10);
+        @unsafe.Pointer.ElementRef<int8>(__ccgo_ptr(bp + 48), (int32)4, 32) = (int8)((int32)'0' + Y % (int32)10);
+        @unsafe.Pointer.ElementRef<int8>(__ccgo_ptr(bp + 48), (int32)5, 32) = (int8)'-';
+        @unsafe.Pointer.ElementRef<int8>(__ccgo_ptr(bp + 48), (int32)6, 32) = (int8)((int32)'0' + (@unsafe.Pointer.To<TDateTime>(__ccgo_ptr(bp))).Value.FM / (int32)10 % (int32)10);
+        @unsafe.Pointer.ElementRef<int8>(__ccgo_ptr(bp + 48), (int32)7, 32) = (int8)((int32)'0' + (@unsafe.Pointer.To<TDateTime>(__ccgo_ptr(bp))).Value.FM % (int32)10);
+        @unsafe.Pointer.ElementRef<int8>(__ccgo_ptr(bp + 48), (int32)8, 32) = (int8)'-';
+        @unsafe.Pointer.ElementRef<int8>(__ccgo_ptr(bp + 48), (int32)9, 32) = (int8)((int32)'0' + (@unsafe.Pointer.To<TDateTime>(__ccgo_ptr(bp))).Value.FD / (int32)10 % (int32)10);
+        @unsafe.Pointer.ElementRef<int8>(__ccgo_ptr(bp + 48), (int32)10, 32) = (int8)((int32)'0' + (@unsafe.Pointer.To<TDateTime>(__ccgo_ptr(bp))).Value.FD % (int32)10);
+        @unsafe.Pointer.ElementRef<int8>(__ccgo_ptr(bp + 48), (int32)11, 32) = (int8)' ';
+        @unsafe.Pointer.ElementRef<int8>(__ccgo_ptr(bp + 48), (int32)12, 32) = (int8)((int32)'0' + (@unsafe.Pointer.To<TDateTime>(__ccgo_ptr(bp))).Value.Fh / (int32)10 % (int32)10);
+        @unsafe.Pointer.ElementRef<int8>(__ccgo_ptr(bp + 48), (int32)13, 32) = (int8)((int32)'0' + (@unsafe.Pointer.To<TDateTime>(__ccgo_ptr(bp))).Value.Fh % (int32)10);
+        @unsafe.Pointer.ElementRef<int8>(__ccgo_ptr(bp + 48), (int32)14, 32) = (int8)':';
+        @unsafe.Pointer.ElementRef<int8>(__ccgo_ptr(bp + 48), (int32)15, 32) = (int8)((int32)'0' + (@unsafe.Pointer.To<TDateTime>(__ccgo_ptr(bp))).Value.Fm / (int32)10 % (int32)10);
+        @unsafe.Pointer.ElementRef<int8>(__ccgo_ptr(bp + 48), (int32)16, 32) = (int8)((int32)'0' + (@unsafe.Pointer.To<TDateTime>(__ccgo_ptr(bp))).Value.Fm % (int32)10);
+        @unsafe.Pointer.ElementRef<int8>(__ccgo_ptr(bp + 48), (int32)17, 32) = (int8)':';
+        if ((int32)(uint32)((uint8)(~@unsafe.Pointer.To<uint8>((@unsafe.Pointer)(bp + 44)) & 0x4) >> 2) != 0) {
+            var evalᴛ1 = libc.Float64FromFloat64(1000D);
+            var evalᴛ2 = __ccgo_ptr(bp);
+            var evalᴛ3 = libc.Float64FromFloat64(0.5D);
+            s = (int32)((float64)(evalᴛ1 * (@unsafe.Pointer.To<TDateTime>(evalᴛ2)).Value.Fs) + evalᴛ3);
+            @unsafe.Pointer.ElementRef<int8>(__ccgo_ptr(bp + 48), (int32)18, 32) = (int8)((int32)'0' + s / (int32)10000 % (int32)10);
+            @unsafe.Pointer.ElementRef<int8>(__ccgo_ptr(bp + 48), (int32)19, 32) = (int8)((int32)'0' + s / (int32)1000 % (int32)10);
+            @unsafe.Pointer.ElementRef<int8>(__ccgo_ptr(bp + 48), (int32)20, 32) = (int8)'.';
+            @unsafe.Pointer.ElementRef<int8>(__ccgo_ptr(bp + 48), (int32)21, 32) = (int8)((int32)'0' + s / (int32)100 % (int32)10);
+            @unsafe.Pointer.ElementRef<int8>(__ccgo_ptr(bp + 48), (int32)22, 32) = (int8)((int32)'0' + s / (int32)10 % (int32)10);
+            @unsafe.Pointer.ElementRef<int8>(__ccgo_ptr(bp + 48), (int32)23, 32) = (int8)((int32)'0' + s % (int32)10);
+            @unsafe.Pointer.ElementRef<int8>(__ccgo_ptr(bp + 48), (int32)24, 32) = 0;
+            n = (int32)24;
+        } else {
+            s = (int32)(@unsafe.Pointer.To<TDateTime>(__ccgo_ptr(bp))).Value.Fs;
+            @unsafe.Pointer.ElementRef<int8>(__ccgo_ptr(bp + 48), (int32)18, 32) = (int8)((int32)'0' + s / (int32)10 % (int32)10);
+            @unsafe.Pointer.ElementRef<int8>(__ccgo_ptr(bp + 48), (int32)19, 32) = (int8)((int32)'0' + s % (int32)10);
+            @unsafe.Pointer.ElementRef<int8>(__ccgo_ptr(bp + 48), (int32)20, 32) = 0;
+            n = (int32)20;
+        }
+        if ((@unsafe.Pointer.To<TDateTime>(__ccgo_ptr(bp))).Value.FY < 0) {
+            @unsafe.Pointer.ElementRef<int8>(__ccgo_ptr(bp + 48), 0, 32) = (int8)'-';
+            Xsqlite3_result_text(tls, context, bp + 48, n, (uintptr)(-libc.Int32FromInt32(1)));
+        } else {
+            Xsqlite3_result_text(tls, context, bp + 48 + 1, n - (int32)1, (uintptr)(-libc.Int32FromInt32(1)));
         }
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-}
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } }
 
-internal static int32 /*r*/ _daysAfterJan01(ж<libc.TLS> tls, @unsafe.Pointer pDate) {
-    int32 r = default;
-    GoFrame ᒐ = default;
-    try {
-        var bp = tls.Alloc(48);
-        defer(tls.Free, (nint)48, ref ᒐ);
-        TDateTime _ᴛ1 = default;
-        (@unsafe.Pointer.To<TDateTime>(__ccgo_ptr(bp))).Value = (@unsafe.Pointer.To<TDateTime>(pDate)).Value;
-        (@unsafe.Pointer.To<TDateTime>(__ccgo_ptr(bp))).Value.FvalidJD = 0;
-        (@unsafe.Pointer.To<TDateTime>(__ccgo_ptr(bp))).Value.FM = (int32)1;
-        (@unsafe.Pointer.To<TDateTime>(__ccgo_ptr(bp))).Value.FD = (int32)1;
-        _computeJD(tls, bp);
-        r = (int32)(quo((~@unsafe.Pointer.To<Tsqlite3_int64>(pDate) - (@unsafe.Pointer.To<TDateTime>(__ccgo_ptr(bp))).Value.FiJD + libc.Int64FromInt32(43200000)), libc.Int64FromInt32(86400000)));
-    }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-    return r;
-}
+internal static int32 /*r*/ _daysAfterJan01(ж<libc.TLS> tls, @unsafe.Pointer pDate) { int32 r = default; GoFrame ᒐ = default; try {
+    var bp = tls.Alloc(48);
+    defer(tls.Free, (nint)48, ref ᒐ);
+    TDateTime _ᴛ1 = default;
+    (@unsafe.Pointer.To<TDateTime>(__ccgo_ptr(bp))).Value = (@unsafe.Pointer.To<TDateTime>(pDate)).Value;
+    (@unsafe.Pointer.To<TDateTime>(__ccgo_ptr(bp))).Value.FvalidJD = 0;
+    (@unsafe.Pointer.To<TDateTime>(__ccgo_ptr(bp))).Value.FM = (int32)1;
+    (@unsafe.Pointer.To<TDateTime>(__ccgo_ptr(bp))).Value.FD = (int32)1;
+    _computeJD(tls, bp);
+    var evalᴛ1 = __ccgo_ptr(bp);
+    var evalᴛ2 = libc.Int64FromInt32(43200000);
+    var evalᴛ3 = libc.Int64FromInt32(86400000);
+    r = (int32)(quo((~@unsafe.Pointer.To<Tsqlite3_int64>(pDate) - (@unsafe.Pointer.To<TDateTime>(evalᴛ1)).Value.FiJD + evalᴛ2), evalᴛ3));
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } return r; }
 
-internal static readonly ж<array<int8>> Ꮡ_dense_rankName = new StaticBox<array<int8>>(new int8[]{(int8)'d', (int8)'e', (int8)'n', (int8)'s', (int8)'e', (int8)'_', (int8)'r', (int8)'a', (int8)'n', (int8)'k'}.array(11));
+internal static readonly ж<array<int8>> Ꮡ_dense_rankName = new StaticBox<array<int8>>(array<int8>(11, [(int8)'d', (int8)'e', (int8)'n', (int8)'s', (int8)'e', (int8)'_', (int8)'r', (int8)'a', (int8)'n', (int8)'k']));
 internal static ref array<int8> _dense_rankName => ref ((StaticBox<array<int8>>)Ꮡ_dense_rankName).ValueSlot;
 
 internal static Ti64 /*r*/ _findNextHostParameter(ref libc.TLS tls, uintptr zSql, @unsafe.Pointer pnToken) {
-    Ti64 n = default;
-    Ti64 nTotal = default;
+    Ti64 n = default, nTotal = default;
     ref var tokenType = ref heap(new int32(), out var ᏑtokenType);
     _ = n;
     _ = nTotal;
@@ -610,7 +573,7 @@ internal static Ti64 /*r*/ _findNextHostParameter(ref libc.TLS tls, uintptr zSql
     return nTotal;
 }
 
-internal static readonly ж<array<int8>> Ꮡ_first_valueName = new StaticBox<array<int8>>(new int8[]{(int8)'f', (int8)'i', (int8)'r', (int8)'s', (int8)'t', (int8)'_', (int8)'v', (int8)'a', (int8)'l', (int8)'u', (int8)'e'}.array(12));
+internal static readonly ж<array<int8>> Ꮡ_first_valueName = new StaticBox<array<int8>>(array<int8>(12, [(int8)'f', (int8)'i', (int8)'r', (int8)'s', (int8)'t', (int8)'_', (int8)'v', (int8)'a', (int8)'l', (int8)'u', (int8)'e']));
 internal static ref array<int8> _first_valueName => ref ((StaticBox<array<int8>>)Ꮡ_first_valueName).ValueSlot;
 
 [GoLazy] partial class lazyᴛ_fmtinfo { internal static readonly ж<array<Tet_info>> Ꮡ_fmtinfo = new StaticBox<array<Tet_info>>(new array<Tet_info>(25){
@@ -795,10 +758,7 @@ internal static uintptr /*r*/ _fts5ConfigSkipWhitespace(ref libc.TLS tls, uintpt
 }
 
 internal static int32 /*r*/ _fts5Dequote(ref libc.TLS tls, uintptr z) {
-    int32 iIn = default;
-    int32 iOut = default;
-    int32 v1 = default;
-    int32 v2 = default;
+    int32 iIn = default, iOut = default, v1 = default, v2 = default;
     int8 q = default;
     _ = iIn;
     _ = iOut;
@@ -835,8 +795,7 @@ internal static int32 /*r*/ _fts5Dequote(ref libc.TLS tls, uintptr z) {
 }
 
 internal static int32 /*r*/ _fts5ExprCountChar(ref libc.TLS tls, uintptr z, int32 nByte) {
-    int32 ii = default;
-    int32 nRet = default;
+    int32 ii = default, nRet = default;
     _ = ii;
     _ = nRet;
     nRet = 0;
@@ -860,9 +819,7 @@ internal static int32 /*r*/ _fts5ExprIsspace(ref libc.TLS tls, int8 t) {
 }
 
 internal static int32 /*r*/ _fts5PorterGobbleVC(ref libc.TLS tls, uintptr zStem, int32 nStem, int32 bPrevCons) {
-    int32 bCons = default;
-    int32 i = default;
-    int32 v2 = default;
+    int32 bCons = default, i = default, v2 = default;
     _ = bCons;
     _ = i;
     _ = v2;
@@ -928,9 +885,7 @@ internal static int32 /*r*/ _fts5Porter_MGt1_and_S_or_T(ref libc.TLS tls, uintpt
 internal static int32 /*r*/ _fts5Porter_Ostar(ref libc.TLS tls, uintptr zStem, int32 nStem) {
     int32 r = default;
 
-    int32 bCons = default;
-    int32 i = default;
-    int32 mask = default;
+    int32 bCons = default, i = default, mask = default;
     _ = bCons;
     _ = i;
     _ = mask;
@@ -963,7 +918,9 @@ internal static int32 /*r*/ _fts5Porter_Vowel(ref libc.TLS tls, uintptr zStem, i
         if (!(i < nStem)) {
             break;
         }
-        if (_fts5PorterIsVowel(ref tls, ~@unsafe.Pointer.To<int8>(__ccgo_ptr(zStem + (uintptr)i)), libc.BoolInt32(i > 0)) != 0) {
+        var evalᴛ1 = __ccgo_ptr(zStem + (uintptr)i);
+        var evalᴛ2 = libc.BoolInt32(i > 0);
+        if (_fts5PorterIsVowel(ref tls, ~@unsafe.Pointer.To<int8>(evalᴛ1), evalᴛ2) != 0) {
             return (int32)1;
         }
         goto _1;
@@ -990,8 +947,7 @@ _1:;
 
 internal static int32 /*r*/ _fts5SentenceFinderCb(ж<libc.TLS> tls, uintptr pContext, int32 tflags, uintptr pToken, int32 nToken, int32 iStartOff, int32 iEndOff) {
     int8 c = default;
-    int32 i = default;
-    int32 rc = default;
+    int32 i = default, rc = default;
     uintptr p = default;
     _ = c;
     _ = i;
@@ -1359,22 +1315,22 @@ internal static int32 /*r*/ _jsonIs4HexB(ref libc.TLS tls, uintptr z, @unsafe.Po
     [32] = (int8)1
 }; }
 
-internal static readonly ж<array<int8>> Ꮡ_jsonSpaces = new StaticBox<array<int8>>(new int8[]{9, 10, 13, (int8)' '}.array(5));
+internal static readonly ж<array<int8>> Ꮡ_jsonSpaces = new StaticBox<array<int8>>(array<int8>(5, [9, 10, 13, (int8)' ']));
 internal static ref array<int8> _jsonSpaces => ref ((StaticBox<array<int8>>)Ꮡ_jsonSpaces).ValueSlot;
 
-internal static readonly ж<array<int8>> Ꮡ_lagName = new StaticBox<array<int8>>(new int8[]{(int8)'l', (int8)'a', (int8)'g'}.array(4));
+internal static readonly ж<array<int8>> Ꮡ_lagName = new StaticBox<array<int8>>(array<int8>(4, [(int8)'l', (int8)'a', (int8)'g']));
 internal static ref array<int8> _lagName => ref ((StaticBox<array<int8>>)Ꮡ_lagName).ValueSlot;
 
-internal static readonly ж<array<int8>> Ꮡ_last_valueName = new StaticBox<array<int8>>(new int8[]{(int8)'l', (int8)'a', (int8)'s', (int8)'t', (int8)'_', (int8)'v', (int8)'a', (int8)'l', (int8)'u', (int8)'e'}.array(11));
+internal static readonly ж<array<int8>> Ꮡ_last_valueName = new StaticBox<array<int8>>(array<int8>(11, [(int8)'l', (int8)'a', (int8)'s', (int8)'t', (int8)'_', (int8)'v', (int8)'a', (int8)'l', (int8)'u', (int8)'e']));
 internal static ref array<int8> _last_valueName => ref ((StaticBox<array<int8>>)Ꮡ_last_valueName).ValueSlot;
 
-internal static readonly ж<array<int8>> Ꮡ_leadName = new StaticBox<array<int8>>(new int8[]{(int8)'l', (int8)'e', (int8)'a', (int8)'d'}.array(5));
+internal static readonly ж<array<int8>> Ꮡ_leadName = new StaticBox<array<int8>>(array<int8>(5, [(int8)'l', (int8)'e', (int8)'a', (int8)'d']));
 internal static ref array<int8> _leadName => ref ((StaticBox<array<int8>>)Ꮡ_leadName).ValueSlot;
 
-internal static readonly ж<array<int8>> Ꮡ_nth_valueName = new StaticBox<array<int8>>(new int8[]{(int8)'n', (int8)'t', (int8)'h', (int8)'_', (int8)'v', (int8)'a', (int8)'l', (int8)'u', (int8)'e'}.array(10));
+internal static readonly ж<array<int8>> Ꮡ_nth_valueName = new StaticBox<array<int8>>(array<int8>(10, [(int8)'n', (int8)'t', (int8)'h', (int8)'_', (int8)'v', (int8)'a', (int8)'l', (int8)'u', (int8)'e']));
 internal static ref array<int8> _nth_valueName => ref ((StaticBox<array<int8>>)Ꮡ_nth_valueName).ValueSlot;
 
-internal static readonly ж<array<int8>> Ꮡ_ntileName = new StaticBox<array<int8>>(new int8[]{(int8)'n', (int8)'t', (int8)'i', (int8)'l', (int8)'e'}.array(6));
+internal static readonly ж<array<int8>> Ꮡ_ntileName = new StaticBox<array<int8>>(array<int8>(6, [(int8)'n', (int8)'t', (int8)'i', (int8)'l', (int8)'e']));
 internal static ref array<int8> _ntileName => ref ((StaticBox<array<int8>>)Ꮡ_ntileName).ValueSlot;
 
 internal static readonly ж<array<int8>> Ꮡ_nullRow = new StaticBox<array<int8>>(new array<int8>(6){
@@ -1382,15 +1338,14 @@ internal static readonly ж<array<int8>> Ꮡ_nullRow = new StaticBox<array<int8>
 });
 internal static ref array<int8> _nullRow => ref ((StaticBox<array<int8>>)Ꮡ_nullRow).ValueSlot;
 
-internal static readonly ж<array<int8>> Ꮡ_percent_rankName = new StaticBox<array<int8>>(new int8[]{(int8)'p', (int8)'e', (int8)'r', (int8)'c', (int8)'e', (int8)'n', (int8)'t', (int8)'_', (int8)'r', (int8)'a', (int8)'n', (int8)'k'}.array(13));
+internal static readonly ж<array<int8>> Ꮡ_percent_rankName = new StaticBox<array<int8>>(array<int8>(13, [(int8)'p', (int8)'e', (int8)'r', (int8)'c', (int8)'e', (int8)'n', (int8)'t', (int8)'_', (int8)'r', (int8)'a', (int8)'n', (int8)'k']));
 internal static ref array<int8> _percent_rankName => ref ((StaticBox<array<int8>>)Ꮡ_percent_rankName).ValueSlot;
 
-internal static readonly ж<array<int8>> Ꮡ_rankName = new StaticBox<array<int8>>(new int8[]{(int8)'r', (int8)'a', (int8)'n', (int8)'k'}.array(5));
+internal static readonly ж<array<int8>> Ꮡ_rankName = new StaticBox<array<int8>>(array<int8>(5, [(int8)'r', (int8)'a', (int8)'n', (int8)'k']));
 internal static ref array<int8> _rankName => ref ((StaticBox<array<int8>>)Ꮡ_rankName).ValueSlot;
 
 internal static uintptr /*r*/ _rbuObjIterGetBindlist(ж<libc.TLS> tls, uintptr p, int32 nBind) {
-    int32 i = default;
-    int32 v2 = default;
+    int32 i = default, v2 = default;
     Tsqlite3_int64 nByte = default;
     uintptr zRet = default;
     _ = i;
@@ -1421,7 +1376,7 @@ _1:;
     return zRet;
 }
 
-internal static readonly ж<array<int8>> Ꮡ_row_numberName = new StaticBox<array<int8>>(new int8[]{(int8)'r', (int8)'o', (int8)'w', (int8)'_', (int8)'n', (int8)'u', (int8)'m', (int8)'b', (int8)'e', (int8)'r'}.array(11));
+internal static readonly ж<array<int8>> Ꮡ_row_numberName = new StaticBox<array<int8>>(array<int8>(11, [(int8)'r', (int8)'o', (int8)'w', (int8)'_', (int8)'n', (int8)'u', (int8)'m', (int8)'b', (int8)'e', (int8)'r']));
 internal static ref array<int8> _row_numberName => ref ((StaticBox<array<int8>>)Ꮡ_row_numberName).ValueSlot;
 
 internal static int32 /*r*/ _setDateTimeToCurrent(ж<libc.TLS> tls, uintptr context, uintptr p) {
@@ -1485,8 +1440,9 @@ internal static int8 /*r*/ _sqlite3CompareAffinity(ж<libc.TLS> tls, uintptr pEx
     [FieldOffset(0)] internal array201<int8> f;
     [FieldOffset(201)] internal array1<byte> _;
 }
-internal static readonly ж<Δtype> Ꮡ_sqlite3DigitPairs = new StaticBox<Δtype>((Ꮡ(new Δtypeᴛ1(f: new array201<int8>((int8)'0', (int8)'0', (int8)'0', (int8)'1', (int8)'0', (int8)'2', (int8)'0', (int8)'3', (int8)'0', (int8)'4', (int8)'0', (int8)'5', (int8)'0', (int8)'6', (int8)'0', (int8)'7', (int8)'0', (int8)'8', (int8)'0', (int8)'9', (int8)'1', (int8)'0', (int8)'1', (int8)'1', (int8)'1', (int8)'2', (int8)'1', (int8)'3', (int8)'1', (int8)'4', (int8)'1', (int8)'5', (int8)'1', (int8)'6', (int8)'1', (int8)'7', (int8)'1', (int8)'8', (int8)'1', (int8)'9', (int8)'2', (int8)'0', (int8)'2', (int8)'1', (int8)'2', (int8)'2', (int8)'2', (int8)'3', (int8)'2', (int8)'4', (int8)'2', (int8)'5', (int8)'2', (int8)'6', (int8)'2', (int8)'7', (int8)'2', (int8)'8', (int8)'2', (int8)'9', (int8)'3', (int8)'0', (int8)'3', (int8)'1', (int8)'3', (int8)'2', (int8)'3', (int8)'3', (int8)'3', (int8)'4', (int8)'3', (int8)'5', (int8)'3', (int8)'6', (int8)'3', (int8)'7', (int8)'3', (int8)'8', (int8)'3', (int8)'9', (int8)'4', (int8)'0', (int8)'4', (int8)'1', (int8)'4', (int8)'2', (int8)'4', (int8)'3', (int8)'4', (int8)'4', (int8)'4', (int8)'5', (int8)'4', (int8)'6', (int8)'4', (int8)'7', (int8)'4', (int8)'8', (int8)'4', (int8)'9', (int8)'5', (int8)'0', (int8)'5', (int8)'1', (int8)'5', (int8)'2', (int8)'5', (int8)'3', (int8)'5', (int8)'4', (int8)'5', (int8)'5', (int8)'5', (int8)'6', (int8)'5', (int8)'7', (int8)'5', (int8)'8', (int8)'5', (int8)'9', (int8)'6', (int8)'0', (int8)'6', (int8)'1', (int8)'6', (int8)'2', (int8)'6', (int8)'3', (int8)'6', (int8)'4', (int8)'6', (int8)'5', (int8)'6', (int8)'6', (int8)'6', (int8)'7', (int8)'6', (int8)'8', (int8)'6', (int8)'9', (int8)'7', (int8)'0', (int8)'7', (int8)'1', (int8)'7', (int8)'2', (int8)'7', (int8)'3', (int8)'7', (int8)'4', (int8)'7', (int8)'5', (int8)'7', (int8)'6', (int8)'7', (int8)'7', (int8)'7', (int8)'8', (int8)'7', (int8)'9', (int8)'8', (int8)'0', (int8)'8', (int8)'1', (int8)'8', (int8)'2', (int8)'8', (int8)'3', (int8)'8', (int8)'4', (int8)'8', (int8)'5', (int8)'8', (int8)'6', (int8)'8', (int8)'7', (int8)'8', (int8)'8', (int8)'8', (int8)'9', (int8)'9', (int8)'0', (int8)'9', (int8)'1', (int8)'9', (int8)'2', (int8)'9', (int8)'3', (int8)'9', (int8)'4', (int8)'9', (int8)'5', (int8)'9', (int8)'6', (int8)'9', (int8)'7', (int8)'9', (int8)'8', (int8)'9', (int8)'9'))).Reinterpret<Δtypeᴛ1, Δtype>()).Value);
+internal static readonly ж<Δtype> Ꮡ_sqlite3DigitPairs = new StaticBox<Δtype>(default(Δtype));
 internal static ref Δtype _sqlite3DigitPairs => ref ((StaticBox<Δtype>)Ꮡ_sqlite3DigitPairs).ValueSlot;
+internal static void initᴛ_sqlite3DigitPairs() { _sqlite3DigitPairs = (Ꮡ(new Δtypeᴛ1(f: new array201<int8>((int8)'0', (int8)'0', (int8)'0', (int8)'1', (int8)'0', (int8)'2', (int8)'0', (int8)'3', (int8)'0', (int8)'4', (int8)'0', (int8)'5', (int8)'0', (int8)'6', (int8)'0', (int8)'7', (int8)'0', (int8)'8', (int8)'0', (int8)'9', (int8)'1', (int8)'0', (int8)'1', (int8)'1', (int8)'1', (int8)'2', (int8)'1', (int8)'3', (int8)'1', (int8)'4', (int8)'1', (int8)'5', (int8)'1', (int8)'6', (int8)'1', (int8)'7', (int8)'1', (int8)'8', (int8)'1', (int8)'9', (int8)'2', (int8)'0', (int8)'2', (int8)'1', (int8)'2', (int8)'2', (int8)'2', (int8)'3', (int8)'2', (int8)'4', (int8)'2', (int8)'5', (int8)'2', (int8)'6', (int8)'2', (int8)'7', (int8)'2', (int8)'8', (int8)'2', (int8)'9', (int8)'3', (int8)'0', (int8)'3', (int8)'1', (int8)'3', (int8)'2', (int8)'3', (int8)'3', (int8)'3', (int8)'4', (int8)'3', (int8)'5', (int8)'3', (int8)'6', (int8)'3', (int8)'7', (int8)'3', (int8)'8', (int8)'3', (int8)'9', (int8)'4', (int8)'0', (int8)'4', (int8)'1', (int8)'4', (int8)'2', (int8)'4', (int8)'3', (int8)'4', (int8)'4', (int8)'4', (int8)'5', (int8)'4', (int8)'6', (int8)'4', (int8)'7', (int8)'4', (int8)'8', (int8)'4', (int8)'9', (int8)'5', (int8)'0', (int8)'5', (int8)'1', (int8)'5', (int8)'2', (int8)'5', (int8)'3', (int8)'5', (int8)'4', (int8)'5', (int8)'5', (int8)'5', (int8)'6', (int8)'5', (int8)'7', (int8)'5', (int8)'8', (int8)'5', (int8)'9', (int8)'6', (int8)'0', (int8)'6', (int8)'1', (int8)'6', (int8)'2', (int8)'6', (int8)'3', (int8)'6', (int8)'4', (int8)'6', (int8)'5', (int8)'6', (int8)'6', (int8)'6', (int8)'7', (int8)'6', (int8)'8', (int8)'6', (int8)'9', (int8)'7', (int8)'0', (int8)'7', (int8)'1', (int8)'7', (int8)'2', (int8)'7', (int8)'3', (int8)'7', (int8)'4', (int8)'7', (int8)'5', (int8)'7', (int8)'6', (int8)'7', (int8)'7', (int8)'7', (int8)'8', (int8)'7', (int8)'9', (int8)'8', (int8)'0', (int8)'8', (int8)'1', (int8)'8', (int8)'2', (int8)'8', (int8)'3', (int8)'8', (int8)'4', (int8)'8', (int8)'5', (int8)'8', (int8)'6', (int8)'8', (int8)'7', (int8)'8', (int8)'8', (int8)'8', (int8)'9', (int8)'9', (int8)'0', (int8)'9', (int8)'1', (int8)'9', (int8)'2', (int8)'9', (int8)'3', (int8)'9', (int8)'4', (int8)'9', (int8)'5', (int8)'9', (int8)'6', (int8)'9', (int8)'7', (int8)'9', (int8)'8', (int8)'9', (int8)'9'))).Reinterpret<Δtypeᴛ1, Δtype>()).Value; }
 
 internal static int32 /*r*/ _sqlite3ExprTruthValue(ref libc.TLS tls, uintptr pExpr) {
     pExpr = _sqlite3ExprSkipCollateAndLikely(ref tls, pExpr);
@@ -1494,8 +1450,7 @@ internal static int32 /*r*/ _sqlite3ExprTruthValue(ref libc.TLS tls, uintptr pEx
 }
 
 internal static int32 /*r*/ _sqlite3Fts5DecodeLocaleValue(ж<libc.TLS> tls, uintptr pVal, @unsafe.Pointer ppText, @unsafe.Pointer pnText, @unsafe.Pointer ppLoc, @unsafe.Pointer pnLoc) {
-    int32 n = default;
-    int32 nLoc = default;
+    int32 n = default, nLoc = default;
     uintptr p = default;
     _ = n;
     _ = nLoc;
@@ -1532,10 +1487,7 @@ internal static void _sqlite3Fts5Dequote(ref libc.TLS tls, uintptr z) {
 }
 
 internal static int32 /*r*/ _sqlite3Fts5IndexWrite(ж<libc.TLS> tls, uintptr p, int32 iCol, int32 iPos, uintptr pToken, int32 nToken) {
-    int32 i = default;
-    int32 nByte = default;
-    int32 nChar = default;
-    int32 rc = default;
+    int32 i = default, nByte = default, nChar = default, rc = default;
     uintptr pConfig = default;
     _ = i;
     _ = nByte;
@@ -1553,7 +1505,9 @@ internal static int32 /*r*/ _sqlite3Fts5IndexWrite(ж<libc.TLS> tls, uintptr p, 
         nChar = ~@unsafe.Pointer.To<int32>(__ccgo_ptr((@unsafe.Pointer.To<TFts5Config>((@unsafe.Pointer)pConfig)).Value.FaPrefix + (uintptr)i * 4));
         nByte = _sqlite3Fts5IndexCharlenToBytelen(ref (tls).DerefOrNull(), pToken, nToken, nChar);
         if (nByte != 0) {
-            rc = _sqlite3Fts5HashWrite(tls, (@unsafe.Pointer.To<TFts5Index>((@unsafe.Pointer)p)).Value.FpHash, (@unsafe.Pointer.To<TFts5Index>((@unsafe.Pointer)p)).Value.FiWriteRowid, iCol, iPos, (int8)(libc.Int32FromUint8((uint8)'0') + i + libc.Int32FromInt32(1)), pToken, nByte);
+            var evalᴛ1 = libc.Int32FromUint8((uint8)'0');
+            var evalᴛ2 = libc.Int32FromInt32(1);
+            rc = _sqlite3Fts5HashWrite(tls, (@unsafe.Pointer.To<TFts5Index>((@unsafe.Pointer)p)).Value.FpHash, (@unsafe.Pointer.To<TFts5Index>((@unsafe.Pointer)p)).Value.FiWriteRowid, iCol, iPos, (int8)(evalᴛ1 + i + evalᴛ2), pToken, nByte);
         }
         goto _1;
 _1:;
@@ -1898,7 +1852,7 @@ internal static int8 /*r*/ _sqlite3IndexColumnAffinity(ж<libc.TLS> tls, uintptr
     return ~@unsafe.Pointer.To<int8>(__ccgo_ptr((@unsafe.Pointer.To<TIndex>((@unsafe.Pointer)pIdx)).Value.FzColAff + (uintptr)iCol));
 }
 
-internal static int32 /*r*/ _sqlite3OsFullPathname(ж<libc.TLS> tls, uintptr pVfs, uintptr zPath, int32 nPathOut, uintptr zPathOut) {
+internal static partial int32 /*r*/ _sqlite3OsFullPathname(ж<libc.TLS> tls, uintptr pVfs, uintptr zPath, int32 nPathOut, uintptr zPathOut) {
     (@unsafe.Pointer.To<int8>(__ccgo_ptr(zPathOut))).Value = 0;
     return GoFuncCookie.Func<Func<ж<libc.TLS>, uintptr, uintptr, int32, uintptr, int32>>((@unsafe.Pointer.To<Tsqlite3_vfs>((@unsafe.Pointer)pVfs)).Value.FxFullPathname)(tls, pVfs, zPath, nPathOut, zPathOut);
 }
@@ -1912,15 +1866,13 @@ internal static int32 /*r*/ _sqlite3OsFullPathname(ж<libc.TLS> tls, uintptr pVf
     [5] = (int8)SQLITE_AFF_TEXT
 }; }
 
-internal static readonly ж<array<int8>> Ꮡ_sqlite3StrBINARY = new StaticBox<array<int8>>(new int8[]{(int8)'B', (int8)'I', (int8)'N', (int8)'A', (int8)'R', (int8)'Y'}.array(7));
+internal static readonly ж<array<int8>> Ꮡ_sqlite3StrBINARY = new StaticBox<array<int8>>(array<int8>(7, [(int8)'B', (int8)'I', (int8)'N', (int8)'A', (int8)'R', (int8)'Y']));
 internal static ref array<int8> _sqlite3StrBINARY => ref ((StaticBox<array<int8>>)Ꮡ_sqlite3StrBINARY).ValueSlot;
 
 internal static void _sqlite3VdbeMultiLoad(ж<libc.TLS> tls, uintptr p, int32 iDest, uintptr zTypes, uintptr va) {
     ref var ap = ref heap(new Tva_list(), out var Ꮡap);
-    int8 c = default;
-    int8 v2 = default;
-    int32 i = default;
-    int32 v3 = default;
+    int8 c = default, v2 = default;
+    int32 i = default, v3 = default;
     uintptr z = default;
     _ = ap;
     _ = c;
@@ -1967,48 +1919,45 @@ internal static array<int8> _statMutex = new array<int8>(10){
     [7] = (int8)1
 };
 
-internal static void _timeFunc(ж<libc.TLS> tls, uintptr context, int32 argc, uintptr argv) {
-    GoFrame ᒐ = default;
-    try {
-        var bp = tls.Alloc(64);
-        defer(tls.Free, (nint)64, ref ᒐ);
-        int32 n = default;
-        int32 s = default;
-        TDateTime _ᴛ1 = default;
-        array<int8> _ᴛ2 = new(16);
-        _ = n;
-        _ = s;
-        if (_isDate(tls, context, argc, argv, bp) == 0) {
-            _computeHMS(tls, bp);
-            @unsafe.Pointer.ElementRef<int8>(__ccgo_ptr(bp + 48), 0, 16) = (int8)((int32)'0' + (@unsafe.Pointer.To<TDateTime>(__ccgo_ptr(bp))).Value.Fh / (int32)10 % (int32)10);
-            @unsafe.Pointer.ElementRef<int8>(__ccgo_ptr(bp + 48), (int32)1, 16) = (int8)((int32)'0' + (@unsafe.Pointer.To<TDateTime>(__ccgo_ptr(bp))).Value.Fh % (int32)10);
-            @unsafe.Pointer.ElementRef<int8>(__ccgo_ptr(bp + 48), (int32)2, 16) = (int8)':';
-            @unsafe.Pointer.ElementRef<int8>(__ccgo_ptr(bp + 48), (int32)3, 16) = (int8)((int32)'0' + (@unsafe.Pointer.To<TDateTime>(__ccgo_ptr(bp))).Value.Fm / (int32)10 % (int32)10);
-            @unsafe.Pointer.ElementRef<int8>(__ccgo_ptr(bp + 48), (int32)4, 16) = (int8)((int32)'0' + (@unsafe.Pointer.To<TDateTime>(__ccgo_ptr(bp))).Value.Fm % (int32)10);
-            @unsafe.Pointer.ElementRef<int8>(__ccgo_ptr(bp + 48), (int32)5, 16) = (int8)':';
-            if ((int32)(uint32)((uint8)(~@unsafe.Pointer.To<uint8>((@unsafe.Pointer)(bp + 44)) & 0x4) >> 2) != 0) {
-                s = (int32)((float64)(libc.Float64FromFloat64(1000D) * (@unsafe.Pointer.To<TDateTime>(__ccgo_ptr(bp))).Value.Fs) + libc.Float64FromFloat64(0.5D));
-                @unsafe.Pointer.ElementRef<int8>(__ccgo_ptr(bp + 48), (int32)6, 16) = (int8)((int32)'0' + s / (int32)10000 % (int32)10);
-                @unsafe.Pointer.ElementRef<int8>(__ccgo_ptr(bp + 48), (int32)7, 16) = (int8)((int32)'0' + s / (int32)1000 % (int32)10);
-                @unsafe.Pointer.ElementRef<int8>(__ccgo_ptr(bp + 48), (int32)8, 16) = (int8)'.';
-                @unsafe.Pointer.ElementRef<int8>(__ccgo_ptr(bp + 48), (int32)9, 16) = (int8)((int32)'0' + s / (int32)100 % (int32)10);
-                @unsafe.Pointer.ElementRef<int8>(__ccgo_ptr(bp + 48), (int32)10, 16) = (int8)((int32)'0' + s / (int32)10 % (int32)10);
-                @unsafe.Pointer.ElementRef<int8>(__ccgo_ptr(bp + 48), (int32)11, 16) = (int8)((int32)'0' + s % (int32)10);
-                @unsafe.Pointer.ElementRef<int8>(__ccgo_ptr(bp + 48), (int32)12, 16) = 0;
-                n = (int32)12;
-            } else {
-                s = (int32)(@unsafe.Pointer.To<TDateTime>(__ccgo_ptr(bp))).Value.Fs;
-                @unsafe.Pointer.ElementRef<int8>(__ccgo_ptr(bp + 48), (int32)6, 16) = (int8)((int32)'0' + s / (int32)10 % (int32)10);
-                @unsafe.Pointer.ElementRef<int8>(__ccgo_ptr(bp + 48), (int32)7, 16) = (int8)((int32)'0' + s % (int32)10);
-                @unsafe.Pointer.ElementRef<int8>(__ccgo_ptr(bp + 48), (int32)8, 16) = 0;
-                n = (int32)8;
-            }
-            Xsqlite3_result_text(tls, context, bp + 48, n, (uintptr)(-libc.Int32FromInt32(1)));
+internal static void _timeFunc(ж<libc.TLS> tls, uintptr context, int32 argc, uintptr argv) { GoFrame ᒐ = default; try {
+    var bp = tls.Alloc(64);
+    defer(tls.Free, (nint)64, ref ᒐ);
+    int32 n = default, s = default;
+    TDateTime _ᴛ1 = default;
+    array<int8> _ᴛ2 = new(16);
+    _ = n;
+    _ = s;
+    if (_isDate(tls, context, argc, argv, bp) == 0) {
+        _computeHMS(tls, bp);
+        @unsafe.Pointer.ElementRef<int8>(__ccgo_ptr(bp + 48), 0, 16) = (int8)((int32)'0' + (@unsafe.Pointer.To<TDateTime>(__ccgo_ptr(bp))).Value.Fh / (int32)10 % (int32)10);
+        @unsafe.Pointer.ElementRef<int8>(__ccgo_ptr(bp + 48), (int32)1, 16) = (int8)((int32)'0' + (@unsafe.Pointer.To<TDateTime>(__ccgo_ptr(bp))).Value.Fh % (int32)10);
+        @unsafe.Pointer.ElementRef<int8>(__ccgo_ptr(bp + 48), (int32)2, 16) = (int8)':';
+        @unsafe.Pointer.ElementRef<int8>(__ccgo_ptr(bp + 48), (int32)3, 16) = (int8)((int32)'0' + (@unsafe.Pointer.To<TDateTime>(__ccgo_ptr(bp))).Value.Fm / (int32)10 % (int32)10);
+        @unsafe.Pointer.ElementRef<int8>(__ccgo_ptr(bp + 48), (int32)4, 16) = (int8)((int32)'0' + (@unsafe.Pointer.To<TDateTime>(__ccgo_ptr(bp))).Value.Fm % (int32)10);
+        @unsafe.Pointer.ElementRef<int8>(__ccgo_ptr(bp + 48), (int32)5, 16) = (int8)':';
+        if ((int32)(uint32)((uint8)(~@unsafe.Pointer.To<uint8>((@unsafe.Pointer)(bp + 44)) & 0x4) >> 2) != 0) {
+            var evalᴛ1 = libc.Float64FromFloat64(1000D);
+            var evalᴛ2 = __ccgo_ptr(bp);
+            var evalᴛ3 = libc.Float64FromFloat64(0.5D);
+            s = (int32)((float64)(evalᴛ1 * (@unsafe.Pointer.To<TDateTime>(evalᴛ2)).Value.Fs) + evalᴛ3);
+            @unsafe.Pointer.ElementRef<int8>(__ccgo_ptr(bp + 48), (int32)6, 16) = (int8)((int32)'0' + s / (int32)10000 % (int32)10);
+            @unsafe.Pointer.ElementRef<int8>(__ccgo_ptr(bp + 48), (int32)7, 16) = (int8)((int32)'0' + s / (int32)1000 % (int32)10);
+            @unsafe.Pointer.ElementRef<int8>(__ccgo_ptr(bp + 48), (int32)8, 16) = (int8)'.';
+            @unsafe.Pointer.ElementRef<int8>(__ccgo_ptr(bp + 48), (int32)9, 16) = (int8)((int32)'0' + s / (int32)100 % (int32)10);
+            @unsafe.Pointer.ElementRef<int8>(__ccgo_ptr(bp + 48), (int32)10, 16) = (int8)((int32)'0' + s / (int32)10 % (int32)10);
+            @unsafe.Pointer.ElementRef<int8>(__ccgo_ptr(bp + 48), (int32)11, 16) = (int8)((int32)'0' + s % (int32)10);
+            @unsafe.Pointer.ElementRef<int8>(__ccgo_ptr(bp + 48), (int32)12, 16) = 0;
+            n = (int32)12;
+        } else {
+            s = (int32)(@unsafe.Pointer.To<TDateTime>(__ccgo_ptr(bp))).Value.Fs;
+            @unsafe.Pointer.ElementRef<int8>(__ccgo_ptr(bp + 48), (int32)6, 16) = (int8)((int32)'0' + s / (int32)10 % (int32)10);
+            @unsafe.Pointer.ElementRef<int8>(__ccgo_ptr(bp + 48), (int32)7, 16) = (int8)((int32)'0' + s % (int32)10);
+            @unsafe.Pointer.ElementRef<int8>(__ccgo_ptr(bp + 48), (int32)8, 16) = 0;
+            n = (int32)8;
         }
+        Xsqlite3_result_text(tls, context, bp + 48, n, (uintptr)(-libc.Int32FromInt32(1)));
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-}
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } }
 
 internal static void _updateRangeAffinityStr(ж<libc.TLS> tls, uintptr pRight, int32 n, uintptr zAff) {
     int32 i = default;
@@ -2045,25 +1994,18 @@ internal static uintptr /*r*/ _uriParameter(ж<libc.TLS> tls, uintptr zFilename,
     return (uintptr)0;
 }
 
-internal static int32 /*r*/ _write32bits(ж<libc.TLS> tls, uintptr fd, Ti64 offset, Tu32 val) {
-    int32 r = default;
-    GoFrame ᒐ = default;
-    try {
-        var bp = tls.Alloc(16);
-        defer(tls.Free, (nint)16, ref ᒐ);
-        array<int8> _ᴛ1 = new(4);
-        _sqlite3Put4byte(ref (tls).DerefOrNull(), __ccgo_ptr(bp), val);
-        r = _sqlite3OsWrite(tls, fd, bp, (int32)4, offset);
-    }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-    return r;
-}
+internal static int32 /*r*/ _write32bits(ж<libc.TLS> tls, uintptr fd, Ti64 offset, Tu32 val) { int32 r = default; GoFrame ᒐ = default; try {
+    var bp = tls.Alloc(16);
+    defer(tls.Free, (nint)16, ref ᒐ);
+    array<int8> _ᴛ1 = new(4);
+    _sqlite3Put4byte(ref (tls).DerefOrNull(), __ccgo_ptr(bp), val);
+    r = _sqlite3OsWrite(tls, fd, bp, (int32)4, offset);
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } return r; }
 
-internal static readonly ж<array<int8>> Ꮡ_zAff = new StaticBox<array<int8>>(new int8[]{(int8)'B', 0, (int8)'C', 0, (int8)'D', 0, (int8)'E', 0, (int8)'F'}.array(10));
+internal static readonly ж<array<int8>> Ꮡ_zAff = new StaticBox<array<int8>>(array<int8>(10, [(int8)'B', 0, (int8)'C', 0, (int8)'D', 0, (int8)'E', 0, (int8)'F']));
 internal static ref array<int8> _zAff => ref ((StaticBox<array<int8>>)Ꮡ_zAff).ValueSlot;
 
-[GoLazy] partial class lazyᴛ_zDbstatSchema { internal static readonly ж<array<int8>> Ꮡ_zDbstatSchema = new StaticBox<array<int8>>(new int8[]{(int8)'C', (int8)'R', (int8)'E', (int8)'A', (int8)'T', (int8)'E', (int8)' ', (int8)'T', (int8)'A', (int8)'B', (int8)'L', (int8)'E', (int8)' ', (int8)'x', (int8)'(', (int8)' ', (int8)'n', (int8)'a', (int8)'m', (int8)'e', (int8)' ', (int8)' ', (int8)' ', (int8)' ', (int8)' ', (int8)' ', (int8)' ', (int8)'T', (int8)'E', (int8)'X', (int8)'T', (int8)',', (int8)' ', (int8)'p', (int8)'a', (int8)'t', (int8)'h', (int8)' ', (int8)' ', (int8)' ', (int8)' ', (int8)' ', (int8)' ', (int8)' ', (int8)'T', (int8)'E', (int8)'X', (int8)'T', (int8)',', (int8)' ', (int8)'p', (int8)'a', (int8)'g', (int8)'e', (int8)'n', (int8)'o', (int8)' ', (int8)' ', (int8)' ', (int8)' ', (int8)' ', (int8)'I', (int8)'N', (int8)'T', (int8)'E', (int8)'G', (int8)'E', (int8)'R', (int8)',', (int8)' ', (int8)'p', (int8)'a', (int8)'g', (int8)'e', (int8)'t', (int8)'y', (int8)'p', (int8)'e', (int8)' ', (int8)' ', (int8)' ', (int8)'T', (int8)'E', (int8)'X', (int8)'T', (int8)',', (int8)' ', (int8)'n', (int8)'c', (int8)'e', (int8)'l', (int8)'l', (int8)' ', (int8)' ', (int8)' ', (int8)' ', (int8)' ', (int8)' ', (int8)'I', (int8)'N', (int8)'T', (int8)'E', (int8)'G', (int8)'E', (int8)'R', (int8)',', (int8)' ', (int8)'p', (int8)'a', (int8)'y', (int8)'l', (int8)'o', (int8)'a', (int8)'d', (int8)' ', (int8)' ', (int8)' ', (int8)' ', (int8)'I', (int8)'N', (int8)'T', (int8)'E', (int8)'G', (int8)'E', (int8)'R', (int8)',', (int8)' ', (int8)'u', (int8)'n', (int8)'u', (int8)'s', (int8)'e', (int8)'d', (int8)' ', (int8)' ', (int8)' ', (int8)' ', (int8)' ', (int8)'I', (int8)'N', (int8)'T', (int8)'E', (int8)'G', (int8)'E', (int8)'R', (int8)',', (int8)' ', (int8)'m', (int8)'x', (int8)'_', (int8)'p', (int8)'a', (int8)'y', (int8)'l', (int8)'o', (int8)'a', (int8)'d', (int8)' ', (int8)'I', (int8)'N', (int8)'T', (int8)'E', (int8)'G', (int8)'E', (int8)'R', (int8)',', (int8)' ', (int8)'p', (int8)'g', (int8)'o', (int8)'f', (int8)'f', (int8)'s', (int8)'e', (int8)'t', (int8)' ', (int8)' ', (int8)' ', (int8)'I', (int8)'N', (int8)'T', (int8)'E', (int8)'G', (int8)'E', (int8)'R', (int8)',', (int8)' ', (int8)'p', (int8)'g', (int8)'s', (int8)'i', (int8)'z', (int8)'e', (int8)' ', (int8)' ', (int8)' ', (int8)' ', (int8)' ', (int8)'I', (int8)'N', (int8)'T', (int8)'E', (int8)'G', (int8)'E', (int8)'R', (int8)',', (int8)' ', (int8)'s', (int8)'c', (int8)'h', (int8)'e', (int8)'m', (int8)'a', (int8)' ', (int8)' ', (int8)' ', (int8)' ', (int8)' ', (int8)'T', (int8)'E', (int8)'X', (int8)'T', (int8)' ', (int8)'H', (int8)'I', (int8)'D', (int8)'D', (int8)'E', (int8)'N', (int8)',', (int8)' ', (int8)'a', (int8)'g', (int8)'g', (int8)'r', (int8)'e', (int8)'g', (int8)'a', (int8)'t', (int8)'e', (int8)' ', (int8)' ', (int8)'B', (int8)'O', (int8)'O', (int8)'L', (int8)'E', (int8)'A', (int8)'N', (int8)' ', (int8)'H', (int8)'I', (int8)'D', (int8)'D', (int8)'E', (int8)'N', (int8)')'}.array(258)); }
+[GoLazy] partial class lazyᴛ_zDbstatSchema { internal static readonly ж<array<int8>> Ꮡ_zDbstatSchema = new StaticBox<array<int8>>(array<int8>(258, [(int8)'C', (int8)'R', (int8)'E', (int8)'A', (int8)'T', (int8)'E', (int8)' ', (int8)'T', (int8)'A', (int8)'B', (int8)'L', (int8)'E', (int8)' ', (int8)'x', (int8)'(', (int8)' ', (int8)'n', (int8)'a', (int8)'m', (int8)'e', (int8)' ', (int8)' ', (int8)' ', (int8)' ', (int8)' ', (int8)' ', (int8)' ', (int8)'T', (int8)'E', (int8)'X', (int8)'T', (int8)',', (int8)' ', (int8)'p', (int8)'a', (int8)'t', (int8)'h', (int8)' ', (int8)' ', (int8)' ', (int8)' ', (int8)' ', (int8)' ', (int8)' ', (int8)'T', (int8)'E', (int8)'X', (int8)'T', (int8)',', (int8)' ', (int8)'p', (int8)'a', (int8)'g', (int8)'e', (int8)'n', (int8)'o', (int8)' ', (int8)' ', (int8)' ', (int8)' ', (int8)' ', (int8)'I', (int8)'N', (int8)'T', (int8)'E', (int8)'G', (int8)'E', (int8)'R', (int8)',', (int8)' ', (int8)'p', (int8)'a', (int8)'g', (int8)'e', (int8)'t', (int8)'y', (int8)'p', (int8)'e', (int8)' ', (int8)' ', (int8)' ', (int8)'T', (int8)'E', (int8)'X', (int8)'T', (int8)',', (int8)' ', (int8)'n', (int8)'c', (int8)'e', (int8)'l', (int8)'l', (int8)' ', (int8)' ', (int8)' ', (int8)' ', (int8)' ', (int8)' ', (int8)'I', (int8)'N', (int8)'T', (int8)'E', (int8)'G', (int8)'E', (int8)'R', (int8)',', (int8)' ', (int8)'p', (int8)'a', (int8)'y', (int8)'l', (int8)'o', (int8)'a', (int8)'d', (int8)' ', (int8)' ', (int8)' ', (int8)' ', (int8)'I', (int8)'N', (int8)'T', (int8)'E', (int8)'G', (int8)'E', (int8)'R', (int8)',', (int8)' ', (int8)'u', (int8)'n', (int8)'u', (int8)'s', (int8)'e', (int8)'d', (int8)' ', (int8)' ', (int8)' ', (int8)' ', (int8)' ', (int8)'I', (int8)'N', (int8)'T', (int8)'E', (int8)'G', (int8)'E', (int8)'R', (int8)',', (int8)' ', (int8)'m', (int8)'x', (int8)'_', (int8)'p', (int8)'a', (int8)'y', (int8)'l', (int8)'o', (int8)'a', (int8)'d', (int8)' ', (int8)'I', (int8)'N', (int8)'T', (int8)'E', (int8)'G', (int8)'E', (int8)'R', (int8)',', (int8)' ', (int8)'p', (int8)'g', (int8)'o', (int8)'f', (int8)'f', (int8)'s', (int8)'e', (int8)'t', (int8)' ', (int8)' ', (int8)' ', (int8)'I', (int8)'N', (int8)'T', (int8)'E', (int8)'G', (int8)'E', (int8)'R', (int8)',', (int8)' ', (int8)'p', (int8)'g', (int8)'s', (int8)'i', (int8)'z', (int8)'e', (int8)' ', (int8)' ', (int8)' ', (int8)' ', (int8)' ', (int8)'I', (int8)'N', (int8)'T', (int8)'E', (int8)'G', (int8)'E', (int8)'R', (int8)',', (int8)' ', (int8)'s', (int8)'c', (int8)'h', (int8)'e', (int8)'m', (int8)'a', (int8)' ', (int8)' ', (int8)' ', (int8)' ', (int8)' ', (int8)'T', (int8)'E', (int8)'X', (int8)'T', (int8)' ', (int8)'H', (int8)'I', (int8)'D', (int8)'D', (int8)'E', (int8)'N', (int8)',', (int8)' ', (int8)'a', (int8)'g', (int8)'g', (int8)'r', (int8)'e', (int8)'g', (int8)'a', (int8)'t', (int8)'e', (int8)' ', (int8)' ', (int8)'B', (int8)'O', (int8)'O', (int8)'L', (int8)'E', (int8)'A', (int8)'N', (int8)' ', (int8)'H', (int8)'I', (int8)'D', (int8)'D', (int8)'E', (int8)'N', (int8)')'])); }
 internal static ref array<int8> _zDbstatSchema => ref ((StaticBox<array<int8>>)Ꮡ_zDbstatSchema).ValueSlot;
 
 internal static readonly ж<array<int8>> Ꮡ_zFake = new StaticBox<array<int8>>(new int8[]{}.array(8));
@@ -2739,15 +2681,15 @@ internal static ref array<int8> _zFake => ref ((StaticBox<array<int8>>)Ꮡ_zFake
 }); }
 internal static ref array<int8> _zKWText => ref ((StaticBox<array<int8>>)Ꮡ_zKWText).ValueSlot;
 
-[GoLazy] partial class lazyᴛ_zKeyText { internal static readonly ж<array<int8>> Ꮡ_zKeyText = new StaticBox<array<int8>>(new int8[]{(int8)'n', (int8)'a', (int8)'t', (int8)'u', (int8)'r', (int8)'a', (int8)'l', (int8)'e', (int8)'f', (int8)'t', (int8)'o', (int8)'u', (int8)'t', (int8)'e', (int8)'r', (int8)'i', (int8)'g', (int8)'h', (int8)'t', (int8)'f', (int8)'u', (int8)'l', (int8)'l', (int8)'i', (int8)'n', (int8)'n', (int8)'e', (int8)'r', (int8)'c', (int8)'r', (int8)'o', (int8)'s', (int8)'s'}.array(34)); }
+[GoLazy] partial class lazyᴛ_zKeyText { internal static readonly ж<array<int8>> Ꮡ_zKeyText = new StaticBox<array<int8>>(array<int8>(34, [(int8)'n', (int8)'a', (int8)'t', (int8)'u', (int8)'r', (int8)'a', (int8)'l', (int8)'e', (int8)'f', (int8)'t', (int8)'o', (int8)'u', (int8)'t', (int8)'e', (int8)'r', (int8)'i', (int8)'g', (int8)'h', (int8)'t', (int8)'f', (int8)'u', (int8)'l', (int8)'l', (int8)'i', (int8)'n', (int8)'n', (int8)'e', (int8)'r', (int8)'c', (int8)'r', (int8)'o', (int8)'s', (int8)'s'])); }
 internal static ref array<int8> _zKeyText => ref ((StaticBox<array<int8>>)Ꮡ_zKeyText).ValueSlot;
 
-internal static readonly ж<array<int8>> Ꮡ_zMagicHeader = new StaticBox<array<int8>>(new int8[]{(int8)'S', (int8)'Q', (int8)'L', (int8)'i', (int8)'t', (int8)'e', (int8)' ', (int8)'f', (int8)'o', (int8)'r', (int8)'m', (int8)'a', (int8)'t', (int8)' ', (int8)'3'}.array(16));
+internal static readonly ж<array<int8>> Ꮡ_zMagicHeader = new StaticBox<array<int8>>(array<int8>(16, [(int8)'S', (int8)'Q', (int8)'L', (int8)'i', (int8)'t', (int8)'e', (int8)' ', (int8)'f', (int8)'o', (int8)'r', (int8)'m', (int8)'a', (int8)'t', (int8)' ', (int8)'3']));
 internal static ref array<int8> _zMagicHeader => ref ((StaticBox<array<int8>>)Ꮡ_zMagicHeader).ValueSlot;
 
-internal static array<int8> _zOrd = new int8[]{(int8)'t', (int8)'h', (int8)'s', (int8)'t', (int8)'n', (int8)'d', (int8)'r', (int8)'d'}.array(9);
+internal static array<int8> _zOrd = array<int8>(9, [(int8)'t', (int8)'h', (int8)'s', (int8)'t', (int8)'n', (int8)'d', (int8)'r', (int8)'d']);
 
-[GoLazy] partial class lazyᴛ_zText { internal static readonly ж<array<int8>> Ꮡ_zText = new StaticBox<array<int8>>(new int8[]{(int8)'o', (int8)'n', (int8)'o', (int8)'f', (int8)'f', (int8)'a', (int8)'l', (int8)'s', (int8)'e', (int8)'y', (int8)'e', (int8)'s', (int8)'t', (int8)'r', (int8)'u', (int8)'e', (int8)'x', (int8)'t', (int8)'r', (int8)'a', (int8)'f', (int8)'u', (int8)'l', (int8)'l'}.array(25)); }
+[GoLazy] partial class lazyᴛ_zText { internal static readonly ж<array<int8>> Ꮡ_zText = new StaticBox<array<int8>>(array<int8>(25, [(int8)'o', (int8)'n', (int8)'o', (int8)'f', (int8)'f', (int8)'a', (int8)'l', (int8)'s', (int8)'e', (int8)'y', (int8)'e', (int8)'s', (int8)'t', (int8)'r', (int8)'u', (int8)'e', (int8)'x', (int8)'t', (int8)'r', (int8)'a', (int8)'f', (int8)'u', (int8)'l', (int8)'l'])); }
 internal static ref array<int8> _zText => ref ((StaticBox<array<int8>>)Ꮡ_zText).ValueSlot;
 
 internal static readonly ж<array<int8>> Ꮡ_zeroHdr = new StaticBox<array<int8>>(new int8[]{}.array(28));

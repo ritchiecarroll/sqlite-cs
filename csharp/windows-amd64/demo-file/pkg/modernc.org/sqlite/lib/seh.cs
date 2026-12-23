@@ -45,38 +45,31 @@ internal static void _modernc_seh_inject(ref libc.TLS tls, uintptr pWal) {
     }
 }
 
-internal static int32 /*rc*/ _modernc_seh_try(ж<libc.TLS> tls, uintptr pWal, uintptr xBody, uintptr pArg, uintptr xOnFault) {
-    int32 rc = default;
-    GoFrame ᒐ = default;
-    try {
-        var prev = debug.SetPanicOnFault(true);
-        defer(() => {
-            debug.SetPanicOnFault(prev);
-            var e = recover();
-            if (e == nil) {
-                return;
-            }
+internal static int32 /*rc*/ _modernc_seh_try(ж<libc.TLS> tls, uintptr pWal, uintptr xBody, uintptr pArg, uintptr xOnFault) { int32 rc = default; GoFrame ᒐ = default; try {
+    var prev = debug.SetPanicOnFault(true);
+    defer([GoFunc("_modernc_seh_try.func1")] () => {
+        debug.SetPanicOnFault(prev);
+        var e = recover();
+        if (e == nil) {
+            return;
+        }
 
-            var (addr, ok) = sehCaught(pWal, e);
-            if (!ok) {
-                throw panic(e);
-            }
+        var (addr, ok) = sehCaught(pWal, e);
+        if (!ok) {
+            throw panic(e);
+        }
 
-            sehLog(tls, addr);
-            if (xOnFault != 0) {
-                rc = GoFuncCookie.Func<Func<ж<libc.TLS>, uintptr, int32>>(xOnFault)(tls, pWal);
-                return;
-            }
+        sehLog(tls, addr);
+        if (xOnFault != 0) {
+            rc = GoFuncCookie.Func<Func<ж<libc.TLS>, uintptr, int32>>(xOnFault)(tls, pWal);
+            return;
+        }
 
-            rc = SQLITE_IOERR_IN_PAGE;
-        }, ref ᒐ);
+        rc = SQLITE_IOERR_IN_PAGE;
+    }, ref ᒐ);
 
-        rc = GoFuncCookie.Func<Func<ж<libc.TLS>, uintptr, uintptr, int32>>(xBody)(tls, pWal, pArg);
-    }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-    return rc;
-}
+    rc = GoFuncCookie.Func<Func<ж<libc.TLS>, uintptr, uintptr, int32>>(xBody)(tls, pWal, pArg);
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } return rc; }
 
 internal static (uintptr addr, bool ok) sehCaught(uintptr pWal, any e) {
     uintptr addr = default;
@@ -116,7 +109,7 @@ internal static readonly ж<sehLogFmtᴛ1> ᏑsehLogFmt = new StaticBox<sehLogFm
 internal static ref sehLogFmtᴛ1 sehLogFmt => ref ((StaticBox<sehLogFmtᴛ1>)ᏑsehLogFmt).ValueSlot;
 
 internal static void sehLog(ж<libc.TLS> tls, uintptr addr) {
-    ᏑsehLogFmt.of(sehLogFmtᴛ1.Ꮡonce).Do(() => {
+    ᏑsehLogFmt.of(sehLogFmtᴛ1.Ꮡonce).Do([GoFunc("sehLog.func1")] () => {
         (sehLogFmt.z, _) = libc.CString("SEH emulation: memory fault at %p in the wal-index mapping, returning SQLITE_IOERR_IN_PAGE");
     });
     if (sehLogFmt.z == 0) {

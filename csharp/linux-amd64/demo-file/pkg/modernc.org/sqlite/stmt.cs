@@ -13,7 +13,6 @@ using sqlite3 = go.modernc.org.sqlite.lib.sqlite3_package;
 using database.sql;
 using go.modernc.org;
 using go.sync;
-using static sqlite_package;
 
 partial class sqlite_package {
 
@@ -56,9 +55,7 @@ internal static (ж<stmt>, error) newStmt(ж<conn> Ꮡc, @string sql) {
     return (s, default);
 }
 
-} partial class sqliteᴛstmt {
-
-internal static error /*err*/ Close(this ref stmt s) {
+internal static error /*err*/ Close⁔(/*this*/ ref stmt s) {
     error err = default;
 
     if (s.pstmt != 0) {
@@ -74,11 +71,9 @@ internal static error /*err*/ Close(this ref stmt s) {
     return err;
 }
 
-internal static (driver.Result, error) Exec(this ж<stmt> Ꮡs, slice<driverꓸValue> args) {
+internal static (driver.Result, error) Exec⁔(/*this*/ ж<stmt> Ꮡs, slice<driverꓸValue> args) {
     return Ꮡs.exec(context.Background(), toNamedValues(args));
 }
-
-} partial class sqlite_package {
 
 internal static slice<driver.NamedValue> /*r*/ toNamedValues(slice<driverꓸValue> vals) {
     slice<driver.NamedValue> r = default;
@@ -90,454 +85,400 @@ internal static slice<driver.NamedValue> /*r*/ toNamedValues(slice<driverꓸValu
     return r;
 }
 
-} partial class sqliteᴛstmt {
+internal static (driver.Result r, error err) exec⁔(/*this*/ ж<stmt> Ꮡs, context.Context ctx, slice<driver.NamedValue> args) { driver.Result r = default; error err = default; GoFrame ᒐ = default; try {
+    ref var s = ref Ꮡs.DerefOrNull();
 
-internal static (driver.Result r, error err) exec(this ж<stmt> Ꮡs, context.Context ctx, slice<driver.NamedValue> args) {
-    driver.Result r = default;
-    error err = default;
-    GoFrame ᒐ = default;
-    try {
-        ref var s = ref Ꮡs.DerefOrNull();
-
-        uintptr pstmt = default;
-        ref var done = ref heap(new int32(), out var Ꮡdone);
-        if (ctx != nil) {
-            {
-                var ctxDone = ctx.Done(); if (ctxDone != nil) {
-                    var ctxDoneᴛ1 = ctxDone;
-                    switch (trySelect(ᐸꟷ(ctxDoneᴛ1, ꓸꓸꓸ))) {
-                    case 0 when ctxDoneᴛ1.ꟷᐳ(out _): {
-                        (r, err) = (default, ctx.Err()); goto ᒐdone;
-                    }
-                    default: {
-                        break;
-                    }}
-                    defer(interruptOnDone(ctx, Ꮡs.Value.c, Ꮡdone), ref ᒐ);
+    uintptr pstmt = default;
+    ref var done = ref heap(new int32(), out var Ꮡdone);
+    if (ctx != nil) {
+        {
+            var ctxDone = ctx.Done(); if (ctxDone != nil) {
+                var ctxDoneᴛ1 = ctxDone;
+                switch (builtin.trySelect(ᐸꟷ(ctxDoneᴛ1, ꓸꓸꓸ))) {
+                case 0 when ctxDoneᴛ1.ꟷᐳ(out _): {
+                    (r, err) = (default, ctx.Err()); goto ᒐdone;
                 }
+                default: {
+                    break;
+                }}
+                defer(interruptOnDone(ctx, Ꮡs.Value.c, Ꮡdone), ref ᒐ);
             }
         }
+    }
 
-        defer(() => {
-            if (ctx != nil && ctx.Done() != nil && (atomic.LoadInt32(Ꮡdone) != 0 || Ꮡs.Value.c.Ꮡcanceled.Load() != 0)) {
-                (r, err) = (default, ctx.Err());
-            }
-            if (pstmt != 0) {
-                var e = Ꮡs.Value.c.finalize(pstmt);
-
-                if (err == nil && e != nil) {
-                    err = e;
-                }
-            }
-        }, ref ᒐ);
-
-        if (s.pstmt != 0) {
-            ref var allocs = ref heap<slice<cBinding>>(out var Ꮡallocs);
-            var argsʗ1 = args;
-            err = func(error () => {
-                GoFrame ᒐ = default;
-                try {
-                    var (n, errΔ1) = Ꮡs.Value.c.bindParameterCount(Ꮡs.Value.pstmt);
-                    if (errΔ1 != nil) {
-                        return errΔ1;
-                    }
-                    if (n != 0) {
-                        (Ꮡallocs.ValueSlot, errΔ1) = Ꮡs.Value.c.bind(Ꮡs.Value.pstmt, n, argsʗ1);
-                        if (errΔ1 != nil) {
-                            return errΔ1;
-                        }
-                        if (len(Ꮡallocs.ValueSlot) != 0) {
-                            defer(() => {
-                                Ꮡs.Value.c.freeAllocs(Ꮡallocs.ValueSlot);
-                            }, ref ᒐ);
-                        }
-                    }
-
-                    (var rc, errΔ1) = Ꮡs.Value.c.step(Ꮡs.Value.pstmt);
-                    if (errΔ1 != nil) {
-                        return errΔ1;
-                    }
-
-                    switch ((rc & 0xff)) {
-                    case var ᴛ when ᴛ == sqlite3.SQLITE_DONE: {
-                        var (ᴛ1, ᴛ2) = newResult(Ꮡs.Value.c);
-                        (r, errΔ1) = (new resultжResult(ᴛ1), ᴛ2);
-                        break;
-                    }
-                    case var ᴛ when ᴛ == sqlite3.SQLITE_ROW: {
-                        while ((rc & 0xff) == sqlite3.SQLITE_ROW) {
-                            if (atomic.LoadInt32(Ꮡdone) != 0) {
-                                return ctx.Err();
-                            }
-                            (rc, errΔ1) = Ꮡs.Value.c.step(Ꮡs.Value.pstmt);
-                            if (errΔ1 != nil) {
-                                return errΔ1;
-                            }
-                        }
-                        if ((rc & 0xff) != sqlite3.SQLITE_DONE) {
-                            return Ꮡs.Value.c.errstr((int32)rc);
-                        }
-                        var (ᴛ1, ᴛ2) = newResult(Ꮡs.Value.c);
-                        (r, errΔ1) = (new resultжResult(ᴛ1), ᴛ2);
-                        break;
-                    }
-                    default: {
-                        return Ꮡs.Value.c.errstr((int32)rc);
-                    }}
-
-                    return errΔ1;
-                }
-                catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); return default; }
-                finally { ᒐ.Run(); }
-            })();
-
-            var resetErr = s.c.reset(s.pstmt); if (resetErr != nil && err == nil) {
-                err = resetErr;
-            }
-            var clearErr = s.c.clearBindings(s.pstmt, allocs); if (clearErr != nil && err == nil) {
-                err = clearErr;
-            }
-            goto ᒐdone;
+    defer([GoFunc("(*stmt).exec.func1")] () => {
+        if (ctx != nil && ctx.Done() != nil && (atomic.LoadInt32(Ꮡdone) != 0 || Ꮡs.Value.c.Ꮡcanceled.Load() != 0)) {
+            (r, err) = (default, ctx.Err());
         }
-
-        for (var psqlᴛ1 = s.psql; ~@unsafe.Pointer.To<byte>((@unsafe.Pointer)psqlᴛ1) != 0 && atomic.LoadInt32(Ꮡdone) == 0; ) {
-            ref var psql = ref heap<uintptr>(out var Ꮡpsql);
-            psql = psqlᴛ1;
-            (pstmt, err) = s.c.prepareV2(Ꮡpsql); if (err != nil) {
-                (r, err) = (default, err); goto ᒐdone;
-            }
-
-            if (pstmt == 0) {
-                psqlᴛ1 = psql;
-                continue;
-            }
-            var argsʗ2 = args;
-            err = func(error () => {
-                GoFrame ᒐ = default;
-                try {
-                    var (n, errΔ2) = Ꮡs.Value.c.bindParameterCount(pstmt);
-                    if (errΔ2 != nil) {
-                        return errΔ2;
-                    }
-
-                    if (n != 0) {
-                        var (allocs, errΔ3) = Ꮡs.Value.c.bind(pstmt, n, argsʗ2);
-                        if (errΔ3 != nil) {
-                            return errΔ3;
-                        }
-
-                        if (len(allocs) != 0) {
-                            var allocsʗ1 = allocs;
-                            defer(() => {
-                                Ꮡs.Value.c.freeAllocs(allocsʗ1);
-                            }, ref ᒐ);
-                        }
-                    }
-
-                    (var rc, errΔ2) = Ꮡs.Value.c.step(pstmt);
-                    if (errΔ2 != nil) {
-                        return errΔ2;
-                    }
-
-                    switch ((rc & 0xff)) {
-                    case var ᴛ when ᴛ == sqlite3.SQLITE_DONE: {
-                        var (ᴛ1, ᴛ2) = newResult(Ꮡs.Value.c);
-                        (r, errΔ2) = (new resultжResult(ᴛ1), ᴛ2);
-                        break;
-                    }
-                    case var ᴛ when ᴛ == sqlite3.SQLITE_ROW: {
-                        while ((rc & 0xff) == sqlite3.SQLITE_ROW) {
-                            if (atomic.LoadInt32(Ꮡdone) != 0) {
-                                return ctx.Err();
-                            }
-                            (rc, errΔ2) = Ꮡs.Value.c.step(pstmt);
-                            if (errΔ2 != nil) {
-                                return errΔ2;
-                            }
-                        }
-                        if ((rc & 0xff) != sqlite3.SQLITE_DONE) {
-                            return Ꮡs.Value.c.errstr((int32)rc);
-                        }
-                        var (ᴛ1, ᴛ2) = newResult(Ꮡs.Value.c);
-                        (r, errΔ2) = (new resultжResult(ᴛ1), ᴛ2);
-                        break;
-                    }
-                    default: {
-                        return Ꮡs.Value.c.errstr((int32)rc);
-                    }}
-
-                    return errΔ2;
-                }
-                catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); return default; }
-                finally { ᒐ.Run(); }
-            })();
-
-            var e = s.c.finalize(pstmt);
-            pstmt = 0;
+        if (pstmt != 0) {
+            var e = Ꮡs.Value.c.finalize(pstmt);
 
             if (err == nil && e != nil) {
                 err = e;
             }
-
-            if (err != nil) {
-                (r, err) = (default, err); goto ᒐdone;
-            }
-            psqlᴛ1 = psql;
         }
-    }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-    ᒐdone: return (r, err);
-}
+    }, ref ᒐ);
 
-internal static nint /*n*/ NumInput(this ref stmt s) {
+    if (s.pstmt != 0) {
+        ref var allocs = ref heap<slice<cBinding>>(out var Ꮡallocs);
+        var argsʗ1 = args;
+        err = func([GoFunc("(*stmt).exec.func2")] error () => { GoFrame ᒐ = default; try {
+            var (n, errΔ1) = Ꮡs.Value.c.bindParameterCount(Ꮡs.Value.pstmt);
+            if (errΔ1 != nil) {
+                return errΔ1;
+            }
+            if (n != 0) {
+                (Ꮡallocs.ValueSlot, errΔ1) = Ꮡs.Value.c.bind(Ꮡs.Value.pstmt, n, argsʗ1);
+                if (errΔ1 != nil) {
+                    return errΔ1;
+                }
+                if (len(Ꮡallocs.ValueSlot) != 0) {
+                    defer([GoFunc("(*stmt).exec.func2.1")] () => {
+                        Ꮡs.Value.c.freeAllocs(Ꮡallocs.ValueSlot);
+                    }, ref ᒐ);
+                }
+            }
+
+            (var rc, errΔ1) = Ꮡs.Value.c.step(Ꮡs.Value.pstmt);
+            if (errΔ1 != nil) {
+                return errΔ1;
+            }
+
+            switch ((rc & 0xff)) {
+            case var ᴛ when ᴛ == sqlite3.SQLITE_DONE: {
+                var (ᴛ1, ᴛ2) = newResult(Ꮡs.Value.c);
+                (r, errΔ1) = (new resultжResult(ᴛ1), ᴛ2);
+                break;
+            }
+            case var ᴛ when ᴛ == sqlite3.SQLITE_ROW: {
+                while ((rc & 0xff) == sqlite3.SQLITE_ROW) {
+                    if (atomic.LoadInt32(Ꮡdone) != 0) {
+                        return ctx.Err();
+                    }
+                    (rc, errΔ1) = Ꮡs.Value.c.step(Ꮡs.Value.pstmt);
+                    if (errΔ1 != nil) {
+                        return errΔ1;
+                    }
+                }
+                if ((rc & 0xff) != sqlite3.SQLITE_DONE) {
+                    return Ꮡs.Value.c.errstr((int32)rc);
+                }
+                var (ᴛ3, ᴛ4) = newResult(Ꮡs.Value.c);
+                (r, errΔ1) = (new resultжResult(ᴛ3), ᴛ4);
+                break;
+            }
+            default: {
+                return Ꮡs.Value.c.errstr((int32)rc);
+            }}
+
+            return errΔ1;
+        } catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); return default; } finally { ᒐ.Run(); } })();
+
+        var resetErr = s.c.reset(s.pstmt); if (resetErr != nil && err == nil) {
+            err = resetErr;
+        }
+        var clearErr = s.c.clearBindings(s.pstmt, allocs); if (clearErr != nil && err == nil) {
+            err = clearErr;
+        }
+        goto ᒐdone;
+    }
+
+    for (var psqlᴛ1 = s.psql; ~@unsafe.Pointer.To<byte>((@unsafe.Pointer)psqlᴛ1) != 0 && atomic.LoadInt32(Ꮡdone) == 0; ) {
+        ref var psql = ref heap<uintptr>(out var Ꮡpsql);
+        psql = psqlᴛ1;
+        (pstmt, err) = s.c.prepareV2(Ꮡpsql); if (err != nil) {
+            (r, err) = (default, err); goto ᒐdone;
+        }
+
+        if (pstmt == 0) {
+            psqlᴛ1 = psql;
+            continue;
+        }
+        var argsʗ2 = args;
+        err = func([GoFunc("(*stmt).exec.func3")] error () => { GoFrame ᒐ = default; try {
+            var (n, errΔ2) = Ꮡs.Value.c.bindParameterCount(pstmt);
+            if (errΔ2 != nil) {
+                return errΔ2;
+            }
+
+            if (n != 0) {
+                var (allocs, errΔ3) = Ꮡs.Value.c.bind(pstmt, n, argsʗ2);
+                if (errΔ3 != nil) {
+                    return errΔ3;
+                }
+
+                if (len(allocs) != 0) {
+                    var allocsʗ1 = allocs;
+                    defer([GoFunc("(*stmt).exec.func3.1")] () => {
+                        Ꮡs.Value.c.freeAllocs(allocsʗ1);
+                    }, ref ᒐ);
+                }
+            }
+
+            (var rc, errΔ2) = Ꮡs.Value.c.step(pstmt);
+            if (errΔ2 != nil) {
+                return errΔ2;
+            }
+
+            switch ((rc & 0xff)) {
+            case var ᴛ when ᴛ == sqlite3.SQLITE_DONE: {
+                var (ᴛ5, ᴛ6) = newResult(Ꮡs.Value.c);
+                (r, errΔ2) = (new resultжResult(ᴛ5), ᴛ6);
+                break;
+            }
+            case var ᴛ when ᴛ == sqlite3.SQLITE_ROW: {
+                while ((rc & 0xff) == sqlite3.SQLITE_ROW) {
+                    if (atomic.LoadInt32(Ꮡdone) != 0) {
+                        return ctx.Err();
+                    }
+                    (rc, errΔ2) = Ꮡs.Value.c.step(pstmt);
+                    if (errΔ2 != nil) {
+                        return errΔ2;
+                    }
+                }
+                if ((rc & 0xff) != sqlite3.SQLITE_DONE) {
+                    return Ꮡs.Value.c.errstr((int32)rc);
+                }
+                var (ᴛ7, ᴛ8) = newResult(Ꮡs.Value.c);
+                (r, errΔ2) = (new resultжResult(ᴛ7), ᴛ8);
+                break;
+            }
+            default: {
+                return Ꮡs.Value.c.errstr((int32)rc);
+            }}
+
+            return errΔ2;
+        } catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); return default; } finally { ᒐ.Run(); } })();
+
+        var e = s.c.finalize(pstmt);
+        pstmt = 0;
+
+        if (err == nil && e != nil) {
+            err = e;
+        }
+
+        if (err != nil) {
+            (r, err) = (default, err); goto ᒐdone;
+        }
+        psqlᴛ1 = psql;
+    }
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } ᒐdone: return (r, err); }
+
+internal static nint /*n*/ NumInput⁔(/*this*/ ref stmt s) {
     return -1;
 }
 
-internal static (driver.Rows, error) Query(this ж<stmt> Ꮡs, slice<driverꓸValue> args) {
+internal static (driver.Rows, error) Query⁔(/*this*/ ж<stmt> Ꮡs, slice<driverꓸValue> args) {
     return Ꮡs.query(context.Background(), toNamedValues(args));
 }
 
-internal static (driver.Rows r, error err) query(this ж<stmt> Ꮡs, context.Context ctx, slice<driver.NamedValue> args) {
-    driver.Rows r = default;
-    error err = default;
-    GoFrame ᒐ = default;
-    try {
-        ref var s = ref Ꮡs.DerefOrNull();
+internal static (driver.Rows r, error err) query⁔(/*this*/ ж<stmt> Ꮡs, context.Context ctx, slice<driver.NamedValue> args) { driver.Rows r = default; error err = default; GoFrame ᒐ = default; try {
+    ref var s = ref Ꮡs.DerefOrNull();
 
-        uintptr pstmt = default;
-        ref var done = ref heap(new int32(), out var Ꮡdone);
-        if (ctx != nil) {
-            {
-                var ctxDone = ctx.Done(); if (ctxDone != nil) {
-                    var ctxDoneᴛ1 = ctxDone;
-                    switch (trySelect(ᐸꟷ(ctxDoneᴛ1, ꓸꓸꓸ))) {
-                    case 0 when ctxDoneᴛ1.ꟷᐳ(out _): {
-                        (r, err) = (default, ctx.Err()); goto ᒐdone;
-                    }
-                    default: {
-                        break;
-                    }}
-                    defer(interruptOnDone(ctx, Ꮡs.Value.c, Ꮡdone), ref ᒐ);
+    uintptr pstmt = default;
+    ref var done = ref heap(new int32(), out var Ꮡdone);
+    if (ctx != nil) {
+        {
+            var ctxDone = ctx.Done(); if (ctxDone != nil) {
+                var ctxDoneᴛ1 = ctxDone;
+                switch (builtin.trySelect(ᐸꟷ(ctxDoneᴛ1, ꓸꓸꓸ))) {
+                case 0 when ctxDoneᴛ1.ꟷᐳ(out _): {
+                    (r, err) = (default, ctx.Err()); goto ᒐdone;
                 }
+                default: {
+                    break;
+                }}
+                defer(interruptOnDone(ctx, Ꮡs.Value.c, Ꮡdone), ref ᒐ);
+            }
+        }
+    }
+
+    defer([GoFunc("(*stmt).query.func1")] () => {
+        if (ctx != nil && ctx.Done() != nil && (atomic.LoadInt32(Ꮡdone) != 0 || Ꮡs.Value.c.Ꮡcanceled.Load() != 0)) {
+            if (r != nil) {
+                r.Close();
+            }
+            (r, err) = (default, ctx.Err());
+        } else if (r == nil && err == nil) {
+            var (ᴛ9, ᴛ10) = newRows(ctx, Ꮡs.Value.c, pstmt, nil, true);
+            (r, err) = (new rowsжRows(ᴛ9), ᴛ10);
+        }
+
+        if (pstmt != 0) {
+            var e = Ꮡs.Value.c.finalize(pstmt);
+
+            if (err == nil && e != nil) {
+                err = e;
+            }
+        }
+    }, ref ᒐ);
+
+    if (s.pstmt != 0) {
+        ref var allocs = ref heap<slice<cBinding>>(out var Ꮡallocs);
+        var (n, errΔ1) = s.c.bindParameterCount(s.pstmt);
+        if (errΔ1 != nil) {
+            (r, err) = (default, errΔ1); goto ᒐdone;
+        }
+        if (n != 0) {
+            (allocs, errΔ1) = s.c.bind(s.pstmt, n, args); if (errΔ1 != nil) {
+                (r, err) = (default, errΔ1); goto ᒐdone;
             }
         }
 
-        defer(() => {
-            if (ctx != nil && ctx.Done() != nil && (atomic.LoadInt32(Ꮡdone) != 0 || Ꮡs.Value.c.Ꮡcanceled.Load() != 0)) {
-                if (r != nil) {
-                    r.Close();
-                }
-                (r, err) = (default, ctx.Err());
-            } else if (r == nil && err == nil) {
-                var (ᴛ1, ᴛ2) = newRows(ctx, Ꮡs.Value.c, pstmt, nil, true);
-                (r, err) = (new rowsжRows(ᴛ1), ᴛ2);
-            }
+        (var rc, errΔ1) = s.c.step(s.pstmt);
+        if (errΔ1 != nil) {
+            s.c.freeAllocs(allocs);
+            s.c.reset(s.pstmt);
+            s.c.clearBindings(s.pstmt, allocs);
+            (r, err) = (default, errΔ1); goto ᒐdone;
+        }
 
-            if (pstmt != 0) {
-                var e = Ꮡs.Value.c.finalize(pstmt);
-
-                if (err == nil && e != nil) {
-                    err = e;
-                }
-            }
-        }, ref ᒐ);
-
-        if (s.pstmt != 0) {
-            ref var allocs = ref heap<slice<cBinding>>(out var Ꮡallocs);
-            var (n, errΔ1) = s.c.bindParameterCount(s.pstmt);
-            if (errΔ1 != nil) {
-                (r, err) = (default, errΔ1); goto ᒐdone;
-            }
-            if (n != 0) {
-                (allocs, errΔ1) = s.c.bind(s.pstmt, n, args); if (errΔ1 != nil) {
-                    (r, err) = (default, errΔ1); goto ᒐdone;
-                }
-            }
-
-            (var rc, errΔ1) = s.c.step(s.pstmt);
-            if (errΔ1 != nil) {
-                s.c.freeAllocs(allocs);
+        switch ((rc & 0xff)) {
+        case var ᴛ when ᴛ == sqlite3.SQLITE_ROW: {
+            var (ᴛ11, ᴛ12) = newRows(ctx, s.c, s.pstmt, Ꮡallocs, false);
+            (r, errΔ1) = (new rowsжRows(ᴛ11), ᴛ12); if (errΔ1 != nil) {
                 s.c.reset(s.pstmt);
                 s.c.clearBindings(s.pstmt, allocs);
                 (r, err) = (default, errΔ1); goto ᒐdone;
+            }
+            r._<ж<rows>>().reuseStmt = true;
+            (r, err) = (r, default); goto ᒐdone;
+        }
+        case var ᴛ when ᴛ == sqlite3.SQLITE_DONE: {
+            var (ᴛ13, ᴛ14) = newRows(ctx, s.c, s.pstmt, Ꮡallocs, true);
+            (r, errΔ1) = (new rowsжRows(ᴛ13), ᴛ14); if (errΔ1 != nil) {
+                s.c.reset(s.pstmt);
+                s.c.clearBindings(s.pstmt, allocs);
+                (r, err) = (default, errΔ1); goto ᒐdone;
+            }
+            r._<ж<rows>>().reuseStmt = true;
+            (r, err) = (r, default); goto ᒐdone;
+        }
+        default: {
+            s.c.freeAllocs(allocs);
+            s.c.reset(s.pstmt);
+            s.c.clearBindings(s.pstmt, allocs);
+            (r, err) = (default, s.c.errstr((int32)rc)); goto ᒐdone;
+        }}
+
+    }
+
+    for (var psqlᴛ1 = s.psql; ~@unsafe.Pointer.To<byte>((@unsafe.Pointer)psqlᴛ1) != 0 && atomic.LoadInt32(Ꮡdone) == 0; ) {
+        ref var psql = ref heap<uintptr>(out var Ꮡpsql);
+        psql = psqlᴛ1;
+        (pstmt, err) = s.c.prepareV2(Ꮡpsql); if (err != nil) {
+            if (r != nil) {
+                r.Close();
+            }
+            (r, err) = (default, err); goto ᒐdone;
+        }
+
+        if (pstmt == 0) {
+            psqlᴛ1 = psql;
+            continue;
+        }
+
+        var argsʗ1 = args;
+        err = func([GoFunc("(*stmt).query.func2")] error () => { error errΔ2 = default; GoFrame ᒐ = default; try {
+            ref var allocs = ref heap<slice<cBinding>>(out var Ꮡallocs);
+            defer([GoFunc("(*stmt).query.func2.1")] () => {
+                Ꮡs.Value.c.freeAllocs(Ꮡallocs.ValueSlot);
+            }, ref ᒐ);
+
+            (var n, errΔ2) = Ꮡs.Value.c.bindParameterCount(pstmt);
+            if (errΔ2 != nil) {
+                goto ᒐdone1;
+            }
+
+            if (n != 0) {
+                (Ꮡallocs.ValueSlot, errΔ2) = Ꮡs.Value.c.bind(pstmt, n, argsʗ1); if (errΔ2 != nil) {
+                    goto ᒐdone1;
+                }
+            }
+
+            (var rc, errΔ2) = Ꮡs.Value.c.step(pstmt);
+            if (errΔ2 != nil) {
+                goto ᒐdone1;
             }
 
             switch ((rc & 0xff)) {
             case var ᴛ when ᴛ == sqlite3.SQLITE_ROW: {
-                var (ᴛ1, ᴛ2) = newRows(ctx, s.c, s.pstmt, Ꮡallocs, false);
-                (r, errΔ1) = (new rowsжRows(ᴛ1), ᴛ2); if (errΔ1 != nil) {
-                    s.c.reset(s.pstmt);
-                    s.c.clearBindings(s.pstmt, allocs);
-                    (r, err) = (default, errΔ1); goto ᒐdone;
+                if (r != nil) {
+                    r.Close();
                 }
-                r._<ж<rows>>().reuseStmt = true;
-                (r, err) = (r, default); goto ᒐdone;
+                var (ᴛ15, ᴛ16) = newRows(ctx, Ꮡs.Value.c, pstmt, Ꮡallocs, false);
+                (r, errΔ2) = (new rowsжRows(ᴛ15), ᴛ16); if (errΔ2 != nil) {
+                    goto ᒐdone1;
+                }
+                pstmt = 0;
+                errΔ2 = default; goto ᒐdone1;
             }
             case var ᴛ when ᴛ == sqlite3.SQLITE_DONE: {
-                var (ᴛ1, ᴛ2) = newRows(ctx, s.c, s.pstmt, Ꮡallocs, true);
-                (r, errΔ1) = (new rowsжRows(ᴛ1), ᴛ2); if (errΔ1 != nil) {
-                    s.c.reset(s.pstmt);
-                    s.c.clearBindings(s.pstmt, allocs);
-                    (r, err) = (default, errΔ1); goto ᒐdone;
-                }
-                r._<ж<rows>>().reuseStmt = true;
-                (r, err) = (r, default); goto ᒐdone;
-            }
-            default: {
-                s.c.freeAllocs(allocs);
-                s.c.reset(s.pstmt);
-                s.c.clearBindings(s.pstmt, allocs);
-                (r, err) = (default, s.c.errstr((int32)rc)); goto ᒐdone;
-            }}
-
-        }
-
-        for (var psqlᴛ1 = s.psql; ~@unsafe.Pointer.To<byte>((@unsafe.Pointer)psqlᴛ1) != 0 && atomic.LoadInt32(Ꮡdone) == 0; ) {
-            ref var psql = ref heap<uintptr>(out var Ꮡpsql);
-            psql = psqlᴛ1;
-            (pstmt, err) = s.c.prepareV2(Ꮡpsql); if (err != nil) {
-                if (r != nil) {
-                    r.Close();
-                }
-                (r, err) = (default, err); goto ᒐdone;
-            }
-
-            if (pstmt == 0) {
-                psqlᴛ1 = psql;
-                continue;
-            }
-
-            var argsʗ1 = args;
-            var psqlʗ1 = psql;
-            err = func(error () => {
-                error errΔ2 = default;
-                GoFrame ᒐ = default;
-                try {
-                    ref var allocs = ref heap<slice<cBinding>>(out var Ꮡallocs);
-                    defer(() => {
-                        Ꮡs.Value.c.freeAllocs(Ꮡallocs.ValueSlot);
-                    }, ref ᒐ);
-
-                    (var n, errΔ2) = Ꮡs.Value.c.bindParameterCount(pstmt);
-                    if (errΔ2 != nil) {
+                if (r == nil) {
+                    var (ᴛ17, ᴛ18) = newRows(ctx, Ꮡs.Value.c, pstmt, Ꮡallocs, true);
+                    (r, errΔ2) = (new rowsжRows(ᴛ17), ᴛ18); if (errΔ2 != nil) {
                         goto ᒐdone1;
                     }
-
-                    if (n != 0) {
-                        (Ꮡallocs.ValueSlot, errΔ2) = Ꮡs.Value.c.bind(pstmt, n, argsʗ1); if (errΔ2 != nil) {
-                            goto ᒐdone1;
-                        }
-                    }
-
-                    (var rc, errΔ2) = Ꮡs.Value.c.step(pstmt);
-                    if (errΔ2 != nil) {
-                        goto ᒐdone1;
-                    }
-
-                    switch ((rc & 0xff)) {
-                    case var ᴛ when ᴛ == sqlite3.SQLITE_ROW: {
-                        if (r != nil) {
-                            r.Close();
-                        }
-                        var (ᴛ1, ᴛ2) = newRows(ctx, Ꮡs.Value.c, pstmt, Ꮡallocs, false);
-                        (r, errΔ2) = (new rowsжRows(ᴛ1), ᴛ2); if (errΔ2 != nil) {
-                            goto ᒐdone1;
-                        }
-                        pstmt = 0;
-                        errΔ2 = default; goto ᒐdone1;
-                    }
-                    case var ᴛ when ᴛ == sqlite3.SQLITE_DONE: {
-                        if (r == nil) {
-                            var (ᴛ1, ᴛ2) = newRows(ctx, Ꮡs.Value.c, pstmt, Ꮡallocs, true);
-                            (r, errΔ2) = (new rowsжRows(ᴛ1), ᴛ2); if (errΔ2 != nil) {
-                                goto ᒐdone1;
-                            }
-                            pstmt = 0;
-                            errΔ2 = default; goto ᒐdone1;
-                        }
-                        break;
-                    }
-                    default: {
-                        errΔ2 = Ꮡs.Value.c.errstr((int32)rc); goto ᒐdone1;
-                    }}
-
-                    if (~@unsafe.Pointer.To<byte>((@unsafe.Pointer)psqlʗ1) == 0) {
-                        if (r != nil) {
-                            r.Close();
-                        }
-                        var (ᴛ1, ᴛ2) = newRows(ctx, Ꮡs.Value.c, pstmt, Ꮡallocs, true);
-                        (r, errΔ2) = (new rowsжRows(ᴛ1), ᴛ2); if (errΔ2 != nil) {
-                            goto ᒐdone1;
-                        }
-                        pstmt = 0;
-                    }
+                    pstmt = 0;
                     errΔ2 = default; goto ᒐdone1;
                 }
-                catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-                finally { ᒐ.Run(); }
-                ᒐdone1: return errΔ2;
-            })();
-
-            var e = s.c.finalize(pstmt);
-            pstmt = 0;
-
-            if (err == nil && e != nil) {
-                err = e;
+                break;
             }
+            default: {
+                errΔ2 = Ꮡs.Value.c.errstr((int32)rc); goto ᒐdone1;
+            }}
 
-            if (err != nil) {
+            if (~@unsafe.Pointer.To<byte>((@unsafe.Pointer)Ꮡpsql.Value) == 0) {
                 if (r != nil) {
                     r.Close();
                 }
-                (r, err) = (default, err); goto ᒐdone;
+                var (ᴛ19, ᴛ20) = newRows(ctx, Ꮡs.Value.c, pstmt, Ꮡallocs, true);
+                (r, errΔ2) = (new rowsжRows(ᴛ19), ᴛ20); if (errΔ2 != nil) {
+                    goto ᒐdone1;
+                }
+                pstmt = 0;
             }
-            psqlᴛ1 = psql;
+            errΔ2 = default; goto ᒐdone1;
+        } catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } ᒐdone1: return errΔ2; })();
+
+        var e = s.c.finalize(pstmt);
+        pstmt = 0;
+
+        if (err == nil && e != nil) {
+            err = e;
         }
-    }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-    ᒐdone: return (r, err);
-}
 
-internal static (driver.Result dr, error err) ExecContext(this ж<stmt> Ꮡs, context.Context ctx, slice<driver.NamedValue> args) {
-    driver.Result dr = default;
-    error err = default;
-    GoFrame ᒐ = default;
-    try {
-        if (dmesgs) {
-            var argsʗ1 = args;
-            defer(() => {
-                dmesg("stmt %p, ctx %p, args %v: (driver.Result %p, err %v)", Ꮡs.OrTypedNil(), ctx, argsʗ1, dr, err);
-            }, ref ᒐ);
+        if (err != nil) {
+            if (r != nil) {
+                r.Close();
+            }
+            (r, err) = (default, err); goto ᒐdone;
         }
-        (dr, err) = Ꮡs.exec(ctx, args);
+        psqlᴛ1 = psql;
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-    return (dr, err);
-}
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } ᒐdone: return (r, err); }
 
-internal static (driver.Rows dr, error err) QueryContext(this ж<stmt> Ꮡs, context.Context ctx, slice<driver.NamedValue> args) {
-    driver.Rows dr = default;
-    error err = default;
-    GoFrame ᒐ = default;
-    try {
-        if (dmesgs) {
-            var argsʗ1 = args;
-            defer(() => {
-                dmesg("stmt %p, ctx %p, args %v: (driver.Rows %p, err %v)", Ꮡs.OrTypedNil(), ctx, argsʗ1, dr, err);
-            }, ref ᒐ);
-        }
-        (dr, err) = Ꮡs.query(ctx, args);
+internal static (driver.Result dr, error err) ExecContext⁔(/*this*/ ж<stmt> Ꮡs, context.Context ctx, slice<driver.NamedValue> args) { driver.Result dr = default; error err = default; GoFrame ᒐ = default; try {
+    if (dmesgs) {
+        var argsʗ1 = args;
+        defer([GoFunc("(*stmt).ExecContext.func1")] () => {
+            dmesg("stmt %p, ctx %p, args %v: (driver.Result %p, err %v)", Ꮡs.OrTypedNil(), ctx, argsʗ1, dr, err);
+        }, ref ᒐ);
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-    return (dr, err);
-}
+    (dr, err) = Ꮡs.exec(ctx, args);
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } return (dr, err); }
 
-} partial class sqliteᴛconn {
+internal static (driver.Rows dr, error err) QueryContext⁔(/*this*/ ж<stmt> Ꮡs, context.Context ctx, slice<driver.NamedValue> args) { driver.Rows dr = default; error err = default; GoFrame ᒐ = default; try {
+    if (dmesgs) {
+        var argsʗ1 = args;
+        defer([GoFunc("(*stmt).QueryContext.func1")] () => {
+            dmesg("stmt %p, ctx %p, args %v: (driver.Rows %p, err %v)", Ꮡs.OrTypedNil(), ctx, argsʗ1, dr, err);
+        }, ref ᒐ);
+    }
+    (dr, err) = Ꮡs.query(ctx, args);
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } return (dr, err); }
 
-internal static error clearBindings(this ref conn c, uintptr pstmt, slice<cBinding> allocs) {
+internal static error clearBindings⁔(/*this*/ ref conn c, uintptr pstmt, slice<cBinding> allocs) {
     foreach (var (_, a) in range(allocs)) {
         var rc = sqlite3.Xsqlite3_bind_null(c.tls, pstmt, a.idx); if (rc != sqlite3.SQLITE_OK) {
             return c.errstr(rc);
@@ -546,4 +487,4 @@ internal static error clearBindings(this ref conn c, uintptr pstmt, slice<cBindi
     return default;
 }
 
-} // end sqliteᴛconn
+} // end sqlite_package

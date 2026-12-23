@@ -82,8 +82,7 @@ using go.sync;
 using golang.org.x.sys;
 using path;
 using syscall = syscall_package;
-using ꓸꓸꓸany = Span<any>;
-using static libc_package;
+using ꓸꓸꓸany = variadic<any>;
 
 partial class libc_package {
 
@@ -106,7 +105,7 @@ public static readonly ж<map<@string, EmptyStruct>> ᏑCoveredC = new StaticBox
 public static ref map<@string, EmptyStruct> CoveredC => ref ((StaticBox<map<@string, EmptyStruct>>)ᏑCoveredC).ValueSlot;
 internal static array<uintptr> coverPCs = new(1);
 
-[GoInit] internal static void initΔ3() {
+internal static void initΔ3() {
     var (nm, err) = os.Executable();
     if (err != nil) {
         return;
@@ -117,7 +116,7 @@ internal static array<uintptr> coverPCs = new(1);
     X__libc.Fpage_size = (Tsize_t)os.Getpagesize();
 }
 
-/* [ unsafe.Sizeof(RawMem{})  (uintptr)1125899906842623 /  unsafe.Sizeof(uint64(0))  (uintptr)8]uint64 */
+/* [unsafe.Sizeof(RawMem{}) / unsafe.Sizeof(uint64(0))]uint64 */
 partial struct RawMem64 /*[140737488355327]uint64*/;
 
 partial struct MemAuditError {
@@ -125,33 +124,24 @@ partial struct MemAuditError {
     public @string Message;
 }
 
-} partial class libcᴛMemAuditError {
-
-public static @string Error(this ref MemAuditError e) {
+internal static @string Error⁔(/*this*/ ref MemAuditError e) {
     return fmt.Sprintf("%s: %s"u8, e.Caller, e.Message);
 }
 
-} partial class libc_package {
-
-public static void Start(Func<ж<TLS>, int32, uintptr, int32> main) {
-    GoFrame ᒐ = default;
-    try {
-        runtime.LockOSThread();
-        if (isMemBrk) {
-            defer(() => {
-                trc("==== PANIC");
-                foreach (var (_, v) in range(MemAudit())) {
-                    trc("", v.Error());
-                }
-            }, ref ᒐ);
-        }
-
-        var tls = NewTLS();
-        Xexit(tls, main(tls, (int32)len(os.Args), mustAllocStrings(os.Args)));
+public static void Start(Func<ж<TLS>, int32, uintptr, int32> main) { GoFrame ᒐ = default; try {
+    runtime.LockOSThread();
+    if (isMemBrk) {
+        defer([GoFunc("Start.func1")] () => {
+            trc("==== PANIC");
+            foreach (var (_, v) in range(MemAudit())) {
+                trc("", v.Error());
+            }
+        }, ref ᒐ);
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-}
+
+    var tls = NewTLS();
+    Xexit(tls, main(tls, (int32)len(os.Args), mustAllocStrings(os.Args)));
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } }
 
 internal static uintptr /*r*/ mustAllocStrings(slice<@string> a) {
     nint nPtrs = len(a) + 1;
@@ -244,7 +234,7 @@ public static ж<TLS> /*r*/ NewTLS() {
     if (id == 0) {
         id = Ꮡtid.Add(1);
     }
-    Ꮡ__ccgo_environOnce.Do(() => {
+    Ꮡ__ccgo_environOnce.Do([GoFunc("NewTLS.func1")] () => {
         Xenviron = mustAllocStrings(os.Environ());
     });
     ref var pthread = ref heap<uintptr>(mustMalloc((Tsize_t)/* unsafe.Sizeof(t__pthread{}) */ (uintptr)208), out var Ꮡpthread);
@@ -271,46 +261,34 @@ internal static ref sync.Mutex tlsRegistryMu => ref ((StaticBox<sync.Mutex>)Ꮡt
 internal static map<int32, ж<TLS>> tlsByTID = new map<int32, ж<TLS>>{};
 internal static map<uintptr, @string> threadNames = new map<uintptr, @string>{};
 
-internal static ж<TLS> tlsByTid(int32 tid) {
-    GoFrame ᒐ = default;
-    try {
-        ᏑtlsRegistryMu.Lock();
+internal static ж<TLS> tlsByTid(int32 tid) { GoFrame ᒐ = default; try {
+    ᏑtlsRegistryMu.Lock();
 
-        defer(ᏑtlsRegistryMu.Unlock, ref ᒐ);
+    defer(ᏑtlsRegistryMu.Unlock, ref ᒐ);
 
-        return tlsByTID[tid];
+    return tlsByTID[tid];
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); return default; } finally { ᒐ.Run(); } }
+
+internal static channel<os.Signal> signalChan⁔(/*this*/ ж<TLS> Ꮡtls) { GoFrame ᒐ = default; try {
+    ref var tls = ref Ꮡtls.DerefOrNull();
+
+    ᏑtlsRegistryMu.Lock();
+
+    defer(ᏑtlsRegistryMu.Unlock, ref ᒐ);
+
+    if (tls.pendingSignals == nil) {
+        tls.pendingSignals = new channel<os.Signal>(3);
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); return default; }
-    finally { ᒐ.Run(); }
-}
+    return tls.pendingSignals;
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); return default; } finally { ᒐ.Run(); } }
 
-} partial class libcᴛTLS {
-
-internal static channel<os.Signal> signalChan(this ж<TLS> Ꮡtls) {
-    GoFrame ᒐ = default;
-    try {
-        ref var tls = ref Ꮡtls.DerefOrNull();
-
-        ᏑtlsRegistryMu.Lock();
-
-        defer(ᏑtlsRegistryMu.Unlock, ref ᒐ);
-
-        if (tls.pendingSignals == nil) {
-            tls.pendingSignals = new channel<os.Signal>(3);
-        }
-        return tls.pendingSignals;
-    }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); return default; }
-    finally { ᒐ.Run(); }
-}
-
-internal static @long killSignal(this ref TLS tls, int32 sig) {
+internal static @long killSignal⁔(/*this*/ ref TLS tls, int32 sig) {
     ᏑtlsRegistryMu.Lock();
     var ch = tls.pendingSignals;
     ᏑtlsRegistryMu.Unlock();
     if (ch != nil) {
         var chᴛ1 = ch.ᐸꟷ(new syscall_SignalᴠSignal(((syscall.Signal)(nint)sig)), ꓸꓸꓸ);
-        switch (trySelect(chᴛ1)) {
+        switch (builtin.trySelect(chᴛ1)) {
         case 0: {
             return 0;
         }
@@ -325,11 +303,9 @@ internal static @long killSignal(this ref TLS tls, int32 sig) {
     return 0;
 }
 
-public static nint StackSlots(this ref TLS tls) {
+internal static nint StackSlots⁔(/*this*/ ref TLS tls) {
     return tls.sp;
 }
-
-} partial class libc_package {
 
 public static uintptr /*r*/ X__errno_location(ж<TLS> Ꮡtls) {
     ref var tls = ref Ꮡtls.DerefOrNull();
@@ -341,9 +317,7 @@ public static uintptr /*r*/ X___errno_location(ж<TLS> tls) {
     return X__errno_location(tls);
 }
 
-} partial class libcᴛTLS {
-
-internal static void setErrno(this ж<TLS> Ꮡtls, int32 n) {
+internal static void setErrno⁔(/*this*/ ж<TLS> Ꮡtls, int32 n) {
     if (Ꮡtls == nil) {
         return;
     }
@@ -351,11 +325,11 @@ internal static void setErrno(this ж<TLS> Ꮡtls, int32 n) {
     (@unsafe.Pointer.To<int32>((@unsafe.Pointer)X__errno_location(Ꮡtls))).Value = n;
 }
 
-public static @string String(this ref TLS tls) {
+internal static @string String⁔(/*this*/ ref TLS tls) {
     return fmt.Sprintf("TLS#%v pthread=%x"u8, tls.ID, tls.pthread);
 }
 
-public static uintptr /*r*/ Alloc(this ж<TLS> Ꮡtls, nint n0) {
+internal static uintptr /*r*/ Alloc⁔(/*this*/ ж<TLS> Ꮡtls, nint n0) {
     ref var tls = ref Ꮡtls.DerefOrNull();
 
     nint sp = tls.sp;
@@ -367,7 +341,7 @@ public static uintptr /*r*/ Alloc(this ж<TLS> Ꮡtls, nint n0) {
     return Ꮡtls.allocSlow(n0);
 }
 
-internal static uintptr /*r*/ allocSlow(this ж<TLS> Ꮡtls, nint n0) {
+internal static uintptr /*r*/ allocSlow⁔(/*this*/ ж<TLS> Ꮡtls, nint n0) {
     uintptr r = default;
     ref var tls = ref Ꮡtls.DerefOrNull();
 
@@ -375,18 +349,20 @@ internal static uintptr /*r*/ allocSlow(this ж<TLS> Ꮡtls, nint n0) {
     if (tls.sp < len(tls.stack)) {
         Xfree(Ꮡtls, tls.stack[tls.sp].p);
         r = mustMalloc(n);
-        tls.stack[tls.sp] = new tlsStackSlot(p: r, sz: Xmalloc_usable_size(Ꮡtls, r));
+        var evalᴛ1 = Xmalloc_usable_size(Ꮡtls, r);
+        tls.stack[tls.sp] = new tlsStackSlot(p: r, sz: evalᴛ1);
         tls.sp++;
         return r;
     }
 
     r = mustMalloc(n);
-    tls.stack = append(tls.stack, new tlsStackSlot(p: r, sz: Xmalloc_usable_size(Ꮡtls, r)));
+    var evalᴛ2 = Xmalloc_usable_size(Ꮡtls, r);
+    tls.stack = append(tls.stack, new tlsStackSlot(p: r, sz: evalᴛ2));
     tls.sp++;
     return r;
 }
 
-public static void Free(this ж<TLS> Ꮡtls, nint n) {
+internal static void Free⁔(/*this*/ ж<TLS> Ꮡtls, nint n) {
     ref var tls = ref Ꮡtls.DerefOrNull();
 
     tls.sp--;
@@ -397,11 +373,11 @@ public static void Free(this ж<TLS> Ꮡtls, nint n) {
     Ꮡtls.checkSignal();
 }
 
-internal static void checkSignal(this ж<TLS> Ꮡtls) {
+internal static void checkSignal⁔(/*this*/ ж<TLS> Ꮡtls) {
     ref var tls = ref Ꮡtls.DerefOrNull();
 
     var selᴛ2 = tls.pendingSignals;
-    switch (trySelect(ᐸꟷ(selᴛ2, ꓸꓸꓸ))) {
+    switch (builtin.trySelect(ᐸꟷ(selᴛ2, ꓸꓸꓸ))) {
     case 0 when selᴛ2.ꟷᐳ(out var sig): {
         Ꮡtls.deliverSignal((int32)(sig._<unixꓸSignal>()));
         break;
@@ -411,7 +387,7 @@ internal static void checkSignal(this ж<TLS> Ꮡtls) {
     }}
 }
 
-internal static void deliverSignal(this ж<TLS> Ꮡtls, int32 signum) {
+internal static void deliverSignal⁔(/*this*/ ж<TLS> Ꮡtls, int32 signum) {
     ref var tls = ref Ꮡtls.DerefOrNull();
 
     ref var h = ref heap<uintptr>(out var Ꮡh);
@@ -447,11 +423,11 @@ internal static void deliverSignal(this ж<TLS> Ꮡtls, int32 signum) {
 
 }
 
-internal static int32 tid(this ref TLS tls) {
+internal static int32 tid⁔(/*this*/ ref TLS tls) {
     return (@unsafe.Pointer.To<t__pthread>((@unsafe.Pointer)tls.pthread)).Value.Ftid;
 }
 
-internal static @long raiseSignal(this ж<TLS> Ꮡtls, int32 sig) {
+internal static @long raiseSignal⁔(/*this*/ ж<TLS> Ꮡtls, int32 sig) {
     ref var tls = ref Ꮡtls.DerefOrNull();
 
     var (h, ok) = tls.sigHandlers[sig, ꟷ];
@@ -471,7 +447,7 @@ internal static @long raiseSignal(this ж<TLS> Ꮡtls, int32 sig) {
     return 0;
 }
 
-internal static partial uintptr /*r*/ alloca(this ref TLS tls, Tsize_t n) {
+internal static partial uintptr /*r*/ alloca⁔(/*this*/ ref TLS tls, Tsize_t n) {
     uintptr r = default;
 
     r = mustMalloc(n);
@@ -479,11 +455,11 @@ internal static partial uintptr /*r*/ alloca(this ref TLS tls, Tsize_t n) {
     return r;
 }
 
-public static void AllocaEntry(this ref TLS tls) {
+internal static void AllocaEntry⁔(/*this*/ ref TLS tls) {
     tls.allocaStack = append(tls.allocaStack, len(tls.allocas));
 }
 
-public static void AllocaExit(this ж<TLS> Ꮡtls) {
+internal static void AllocaExit⁔(/*this*/ ж<TLS> Ꮡtls) {
     ref var tls = ref Ꮡtls.DerefOrNull();
 
     nint n = len(tls.allocaStack);
@@ -495,47 +471,38 @@ public static void AllocaExit(this ж<TLS> Ꮡtls) {
     tls.allocas = tls.allocas.slice(0, x);
 }
 
-public static void Close(this ж<TLS> Ꮡtls) {
-    GoFrame ᒐ = default;
-    try {
-        ref var tls = ref Ꮡtls.DerefOrNull();
+internal static void Close⁔(/*this*/ ж<TLS> Ꮡtls) { GoFrame ᒐ = default; try {
+    ref var tls = ref Ꮡtls.DerefOrNull();
 
-        defer(() => {
-            Ꮡtls.Value = new TLS();
-        }, ref ᒐ);
+    defer([GoFunc("(*TLS).Close.func1")] () => {
+        Ꮡtls.Value = new TLS();
+    }, ref ᒐ);
 
-        ᏑtlsRegistryMu.Lock();
-        delete(tlsByTID, tls.ID);
-        delete(threadNames, tls.pthread);
-        ᏑtlsRegistryMu.Unlock();
-        foreach (var (_, v) in range(tls.allocas)) {
-            Xfree(Ꮡtls, v);
-        }
-        foreach (var (_, v) in range(tls.stack)) {
-            Xfree(Ꮡtls, v.p);
-        }
-        if (tls.ownsPthread) {
-            Xfree(Ꮡtls, tls.pthread);
-        }
+    ᏑtlsRegistryMu.Lock();
+    delete(tlsByTID, tls.ID);
+    delete(threadNames, tls.pthread);
+    ᏑtlsRegistryMu.Unlock();
+    foreach (var (_, v) in range(tls.allocas)) {
+        Xfree(Ꮡtls, v);
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-}
+    foreach (var (_, v) in range(tls.stack)) {
+        Xfree(Ꮡtls, v.p);
+    }
+    if (tls.ownsPthread) {
+        Xfree(Ꮡtls, tls.pthread);
+    }
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } }
 
-public static void PushJumpBuffer(this ref TLS tls, uintptr jb) {
+internal static void PushJumpBuffer⁔(/*this*/ ref TLS tls, uintptr jb) {
     tls.jumpBuffers = append(tls.jumpBuffers, jb);
 }
-
-} partial class libc_package {
 
 partial struct LongjmpRetval {
     public uintptr JumpBuffer;
     public int32 Val;
 }
 
-} partial class libcᴛTLS {
-
-public static void PopJumpBuffer(this ref TLS tls, uintptr jb) {
+internal static void PopJumpBuffer⁔(/*this*/ ref TLS tls, uintptr jb) {
     nint n = len(tls.jumpBuffers);
     if (n == 0 || tls.jumpBuffers[n - 1] != jb) {
         throw panic(todo("unsupported setjmp/longjmp usage"));
@@ -544,7 +511,7 @@ public static void PopJumpBuffer(this ref TLS tls, uintptr jb) {
     tls.jumpBuffers = tls.jumpBuffers.slice(0, n - 1);
 }
 
-public static void Longjmp(this ref TLS tls, uintptr jb, int32 val) {
+internal static void Longjmp⁔(/*this*/ ref TLS tls, uintptr jb, int32 val) {
     nint i = len(tls.jumpBuffers) - 1;
     for (; i >= 0 && tls.jumpBuffers[i] != jb; i--) {
     }
@@ -558,8 +525,6 @@ public static void Longjmp(this ref TLS tls, uintptr jb, int32 val) {
     }
     throw panic(new LongjmpRetval(JumpBuffer: jb, Val: val));
 }
-
-} partial class libc_package {
 
 public static void Xexit(ж<TLS> tls, int32 code) {
     X__stdio_exit(tls);
@@ -622,103 +587,93 @@ internal static void lockWait(uintptr p, int32 val) {
     lockWaitTimeout(p, val, -1);
 }
 
-internal static bool lockWaitTimeout(uintptr p, int32 val, time.Duration timeout) {
-    GoFrame ᒐ = default;
-    try {
-        ᏑlockParkMu.Lock();
-        if (atomic.LoadInt32(@unsafe.Pointer.To<int32>((@unsafe.Pointer)p)) != val) {
-            ᏑlockParkMu.Unlock();
-            return true;
-        }
-
-        var q = lockParked[p];
-        if (q == nil) {
-            q = Ꮡ(new lockPark());
-            lockParked[p] = q;
-        }
-        var ch = new channel<EmptyStruct>(1);
-        q.waiters = append(q.waiters, ch);
+internal static bool lockWaitTimeout(uintptr p, int32 val, time.Duration timeout) { GoFrame ᒐ = default; try {
+    ᏑlockParkMu.Lock();
+    if (atomic.LoadInt32(@unsafe.Pointer.To<int32>((@unsafe.Pointer)p)) != val) {
         ᏑlockParkMu.Unlock();
-
-        if (timeout < 0) {
-            ᐸꟷ(ch);
-            return true;
-        }
-
-        var t = time.NewTimer(timeout);
-
-        var tʗ1 = t;
-        defer(() => tʗ1.Stop(), ref ᒐ);
-
-        var chᴛ1 = ch;
-        var selᴛ4 = t.C;
-        switch (select(ᐸꟷ(chᴛ1, ꓸꓸꓸ), ᐸꟷ(selᴛ4, ꓸꓸꓸ))) {
-        case 0 when chᴛ1.ꟷᐳ(out _): {
-            return true;
-        }
-        case 1 when selᴛ4.ꟷᐳ(out _): {
-            break;
-        }}
-
-        ᏑlockParkMu.Lock();
-
-        defer(ᏑlockParkMu.Unlock, ref ᒐ);
-
-        var chᴛ2 = ch;
-        switch (trySelect(ᐸꟷ(chᴛ2, ꓸꓸꓸ))) {
-        case 0 when chᴛ2.ꟷᐳ(out _): {
-            return true;
-        }
-        default: {
-            break;
-        }}
-
-        var qΔ1 = lockParked[p]; if (qΔ1 != nil) {
-            foreach (var (i, v) in range(qΔ1.waiters)) {
-                if (v == ch) {
-                    qΔ1.waiters = appendꓸꓸꓸ(qΔ1.waiters.slice(0, i), qΔ1.waiters.slice(i + 1));
-                    break;
-                }
-            }
-            if (len(qΔ1.waiters) == 0) {
-                delete(lockParked, p);
-            }
-        }
-        return false;
+        return true;
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); return default; }
-    finally { ᒐ.Run(); }
-}
+
+    var q = lockParked[p];
+    if (q == nil) {
+        q = Ꮡ(new lockPark());
+        lockParked[p] = q;
+    }
+    var ch = new channel<EmptyStruct>(1);
+    q.waiters = append(q.waiters, ch);
+    ᏑlockParkMu.Unlock();
+
+    if (timeout < 0) {
+        ᐸꟷ(ch);
+        return true;
+    }
+
+    var t = time.NewTimer(timeout);
+
+    var tʗ1 = t;
+    defer(() => tʗ1.Stop(), ref ᒐ);
+
+    var chᴛ1 = ch;
+    var selᴛ4 = t.C;
+    switch (select(ᐸꟷ(chᴛ1, ꓸꓸꓸ), ᐸꟷ(selᴛ4, ꓸꓸꓸ))) {
+    case 0 when chᴛ1.ꟷᐳ(out _): {
+        return true;
+    }
+    case 1 when selᴛ4.ꟷᐳ(out _): {
+        break;
+    }}
+
+    ᏑlockParkMu.Lock();
+
+    defer(ᏑlockParkMu.Unlock, ref ᒐ);
+
+    var chᴛ2 = ch;
+    switch (builtin.trySelect(ᐸꟷ(chᴛ2, ꓸꓸꓸ))) {
+    case 0 when chᴛ2.ꟷᐳ(out _): {
+        return true;
+    }
+    default: {
+        break;
+    }}
+
+    var qΔ1 = lockParked[p]; if (qΔ1 != nil) {
+        foreach (var (i, v) in range(qΔ1.waiters)) {
+            if (v == ch) {
+                qΔ1.waiters = appendꓸꓸꓸ(qΔ1.waiters.slice(0, i), qΔ1.waiters.slice(i + 1));
+                break;
+            }
+        }
+        if (len(qΔ1.waiters) == 0) {
+            delete(lockParked, p);
+        }
+    }
+    return false;
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); return default; } finally { ᒐ.Run(); } }
 
 internal static void lockWake(uintptr p) {
     lockWakeN(p, 1);
 }
 
-internal static void lockWakeN(uintptr p, int32 cnt) {
-    GoFrame ᒐ = default;
-    try {
-        ᏑlockParkMu.Lock();
+internal static void lockWakeN(uintptr p, int32 cnt) { GoFrame ᒐ = default; try {
+    ᏑlockParkMu.Lock();
 
-        defer(ᏑlockParkMu.Unlock, ref ᒐ);
+    defer(ᏑlockParkMu.Unlock, ref ᒐ);
 
-        var q = lockParked[p];
-        if (q == nil) {
-            return;
-        }
-
-        while (len(q.waiters) != 0 && cnt != 0) {
-            var ch = q.waiters[0];
-            q.waiters = q.waiters[1..];
-            ch.ᐸꟷ(new EmptyStruct());
-            cnt--;
-        }
-        if (len(q.waiters) == 0) {
-            delete(lockParked, p);
-        }
+    var q = lockParked[p];
+    if (q == nil) {
+        return;
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-}
+
+    while (len(q.waiters) != 0 && cnt != 0) {
+        var ch = q.waiters[0];
+        q.waiters = q.waiters[1..];
+        ch.ᐸꟷ(new EmptyStruct());
+        cnt--;
+    }
+    if (len(q.waiters) == 0) {
+        delete(lockParked, p);
+    }
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } }
 
 internal static int32 casInt32(uintptr p, int32 t, int32 s) {
     var w = @unsafe.Pointer.To<int32>((@unsafe.Pointer)p);
@@ -818,7 +773,7 @@ internal static void ___unlockfile(ref TLS tls, uintptr @file) {
     }
 }
 
-internal static void ___synccall(ж<TLS> tls, uintptr fn, uintptr ctx) {
+internal static partial void ___synccall(ж<TLS> tls, uintptr fn, uintptr ctx) {
     GoFuncCookie.Func<Action<ж<TLS>, uintptr>>(fn)(tls, ctx);
 }
 
@@ -1038,21 +993,21 @@ public static int64 Bool64(bool b) {
 }
 
 public static uintptr Environ() {
-    Ꮡ__ccgo_environOnce.Do(() => {
+    Ꮡ__ccgo_environOnce.Do([GoFunc("Environ.func1")] () => {
         Xenviron = mustAllocStrings(os.Environ());
     });
     return Xenviron;
 }
 
 public static uintptr EnvironP() {
-    Ꮡ__ccgo_environOnce.Do(() => {
+    Ꮡ__ccgo_environOnce.Do([GoFunc("EnvironP.func1")] () => {
         Xenviron = mustAllocStrings(os.Environ());
     });
     return (uintptr)@unsafe.Pointer.FromBox(ᏑXenviron);
 }
 
 public static partial uintptr /*va_list*/ NewVaList(params ꓸꓸꓸany argsʗp) {
-    var args = argsʗp.sslice();
+    var args = argsʗp.slice();
 
     return VaList(NewVaListN(len(args)), args.ꓸꓸꓸ);
 }
@@ -1063,7 +1018,7 @@ public static partial uintptr /*va_list*/ NewVaListN(nint n) {
 
 public static void SetEnviron(ж<TLS> t, slice<@string> env) {
     var envʗ1 = env;
-    Ꮡ__ccgo_environOnce.Do(() => {
+    Ꮡ__ccgo_environOnce.Do([GoFunc("SetEnviron.func1")] () => {
         Xenviron = mustAllocStrings(envʗ1);
     });
 }
@@ -1089,14 +1044,12 @@ public static partial void Cover() {
 }
 
 public static error CoverReport(io.Writer w) {
-    var aᴷ = new stackAppend<@string>();
-
     slice<@string> a = default;
     var pcs = new slice<uintptr>(1);
     foreach (var (pc, _) in Covered) {
         pcs[0] = pc;
         var (frame, _) = runtime.CallersFrames(pcs).Next();
-        a = append(aᴷ, a, fmt.Sprintf("%s:%07d:%s"u8, filepath.Base(frame.File), frame.Line, frame.Func.Name()));
+        a = append(a, fmt.Sprintf("%s:%07d:%s"u8, filepath.Base(frame.File), frame.Line, frame.Func.Name()));
     }
     sort.Strings(a);
     var (_, err) = fmt.Fprintf(w, "%s\n"u8, strings.Join(a, "\n"));
@@ -1108,11 +1061,9 @@ public static void CoverC(@string s) {
 }
 
 public static error CoverCReport(io.Writer w) {
-    var aᴷ = new stackAppend<@string>();
-
     slice<@string> a = default;
     foreach (var (k, _) in CoveredC) {
-        a = append(aᴷ, a, k);
+        a = append(a, k);
     }
     sort.Strings(a);
     var (_, err) = fmt.Fprintf(w, "%s\n"u8, strings.Join(a, "\n"));
@@ -1154,41 +1105,33 @@ internal static map<uintptr, ж<rand.Rand>> randomData = new map<uintptr, ж<ran
 internal static readonly ж<sync.Mutex> ᏑrandomDataMu = new StaticBox<sync.Mutex>(default(sync.Mutex));
 internal static ref sync.Mutex randomDataMu => ref ((StaticBox<sync.Mutex>)ᏑrandomDataMu).ValueSlot;
 
-public static int32 Xinitstate_r(ж<TLS> t, uint32 seed, uintptr statebuf, Tsize_t statelen, uintptr buf) {
-    GoFrame ᒐ = default;
-    try {
-        if (buf == 0) {
-            throw panic(todo(""));
-        }
-
-        ᏑrandomDataMu.Lock();
-
-        defer(ᏑrandomDataMu.Unlock, ref ᒐ);
-
-        randomData[buf] = rand.New(rand.NewSource((int64)seed));
-        return 0;
+public static int32 Xinitstate_r(ж<TLS> t, uint32 seed, uintptr statebuf, Tsize_t statelen, uintptr buf) { GoFrame ᒐ = default; try {
+    if (buf == 0) {
+        throw panic(todo(""));
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); return default; }
-    finally { ᒐ.Run(); }
-}
 
-public static int32 Xrandom_r(ж<TLS> t, uintptr buf, uintptr result) {
-    GoFrame ᒐ = default;
-    try {
-        ᏑrandomDataMu.Lock();
+    ᏑrandomDataMu.Lock();
 
-        defer(ᏑrandomDataMu.Unlock, ref ᒐ);
+    defer(ᏑrandomDataMu.Unlock, ref ᒐ);
 
-        var mr = randomData[buf];
-        if (RAND_MAX != math.MaxInt32) {
-            throw panic(todo(""));
-        }
-        (@unsafe.Pointer.To<int32>((@unsafe.Pointer)result)).Value = mr.Int31();
-        return 0;
+    var evalᴛ1 = rand.NewSource((int64)seed);
+    var evalᴛ2 = rand.New(evalᴛ1);
+    randomData[buf] = evalᴛ2;
+    return 0;
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); return default; } finally { ᒐ.Run(); } }
+
+public static int32 Xrandom_r(ж<TLS> t, uintptr buf, uintptr result) { GoFrame ᒐ = default; try {
+    ᏑrandomDataMu.Lock();
+
+    defer(ᏑrandomDataMu.Unlock, ref ᒐ);
+
+    var mr = randomData[buf];
+    if (RAND_MAX != math.MaxInt32) {
+        throw panic(todo(""));
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); return default; }
-    finally { ᒐ.Run(); }
-}
+    (@unsafe.Pointer.To<int32>((@unsafe.Pointer)result)).Value = mr.Int31();
+    return 0;
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); return default; } finally { ᒐ.Run(); } }
 
 public static partial void Xlongjmp(ж<TLS> t, uintptr env, int32 val) {
     throw panic(todo(""));

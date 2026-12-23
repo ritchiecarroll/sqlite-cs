@@ -8,7 +8,6 @@ using context = context_package;
 using driver = database.sql.driver_package;
 using strings = strings_package;
 using database.sql;
-using static sqlite_package;
 
 partial class sqlite_package {
 
@@ -24,9 +23,7 @@ partial struct connector {
     internal @string dsn;
 }
 
-} partial class sqliteᴛconnector {
-
-internal static (driver.Conn, error) Connect(this ref connector c, context.Context ctx) {
+internal static partial (driver.Conn, error) Connect⁔(/*this*/ ref connector c, context.Context ctx) {
     var err = ctx.Err(); if (err != nil) {
         return (default, err);
     }
@@ -34,9 +31,7 @@ internal static (driver.Conn, error) Connect(this ref connector c, context.Conte
     return d.Open(c.dsn);
 }
 
-internal static driver.Driver Driver(this ref connector c) { return new DriverжDriver(d); }
-
-} partial class sqlite_package {
+internal static driver.Driver Driver⁔(/*this*/ ref connector c) { return new DriverжDriver(d); }
 
 internal static @string dsnQuery(@string dsn) {
     nint pos = strings.IndexRune(dsn, '?'); if (pos >= 1) {

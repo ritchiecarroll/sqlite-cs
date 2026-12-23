@@ -23,10 +23,10 @@ public static T X__sync_add_and_fetch<T>(ж<TLS> t, uintptr p, T v)
 {
     switch (@unsafe.Sizeof(v)) {
     case var ᴛ when ᴛ == 4: {
-        return ConvertToType<T>(atomic.AddInt32(@unsafe.Pointer.To<int32>((@unsafe.Pointer)p), (int32)ConvertToUInt64<T>(v)));
+        return builtin.ConvertToType<T>(atomic.AddInt32(@unsafe.Pointer.To<int32>((@unsafe.Pointer)p), (int32)builtin.ConvertToUInt64<T>(v)));
     }
     case var ᴛ when ᴛ == 8: {
-        return ConvertToType<T>(atomic.AddInt64(@unsafe.Pointer.To<int64>((@unsafe.Pointer)p), (int64)ConvertToUInt64<T>(v)));
+        return builtin.ConvertToType<T>(atomic.AddInt64(@unsafe.Pointer.To<int64>((@unsafe.Pointer)p), (int64)builtin.ConvertToUInt64<T>(v)));
     }
     default: {
         throw panic(todo(""));
@@ -40,10 +40,10 @@ public static T X__sync_sub_and_fetch<T>(ж<TLS> t, uintptr p, T v)
 {
     switch (@unsafe.Sizeof(v)) {
     case var ᴛ when ᴛ == 4: {
-        return ConvertToType<T>(atomic.AddInt32(@unsafe.Pointer.To<int32>((@unsafe.Pointer)p), -(int32)ConvertToUInt64<T>(v)));
+        return builtin.ConvertToType<T>(atomic.AddInt32(@unsafe.Pointer.To<int32>((@unsafe.Pointer)p), -(int32)builtin.ConvertToUInt64<T>(v)));
     }
     case var ᴛ when ᴛ == 8: {
-        return ConvertToType<T>(atomic.AddInt64(@unsafe.Pointer.To<int64>((@unsafe.Pointer)p), -(int64)ConvertToUInt64<T>(v)));
+        return builtin.ConvertToType<T>(atomic.AddInt64(@unsafe.Pointer.To<int64>((@unsafe.Pointer)p), -(int64)builtin.ConvertToUInt64<T>(v)));
     }
     default: {
         throw panic(todo(""));
@@ -105,22 +105,15 @@ internal static Tsize_t /*r*/ strlen(uintptr s) {
     return strlenWords(s);
 }
 
-public static partial Tsize_t /*r*/ Xstrlen(ж<TLS> t, uintptr s) {
-    Tsize_t r = default;
-    GoFrame ᒐ = default;
-    try {
-        if (__ccgo_strace) {
-            trc("t=%v s=%v, (%v:)", t.OrTypedNil(), s, origin(2));
-            defer([MethodImpl(MethodImplOptions.NoInlining)] () => {
-                trc("-> %v", r);
-            }, ref ᒐ);
-        }
-        r = strlen(s);
+public static partial Tsize_t /*r*/ Xstrlen(ж<TLS> t, uintptr s) { Tsize_t r = default; GoFrame ᒐ = default; try {
+    if (__ccgo_strace) {
+        trc("t=%v s=%v, (%v:)", t.OrTypedNil(), s, origin(2));
+        defer([MethodImpl(MethodImplOptions.NoInlining), GoFunc("Xstrlen.func1")] () => {
+            trc("-> %v", r);
+        }, ref ᒐ);
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-    return r;
-}
+    r = strlen(s);
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } return r; }
 
 internal static Tsize_t /*r*/ _strlen(ref TLS t, uintptr s) {
     return strlen(s);
@@ -199,71 +192,57 @@ public static int32 X__builtin_flt_rounds(ж<TLS> t) {
     return 1;
 }
 
-public static partial float32 /*r*/ Xfmaf(ж<TLS> t, float32 x, float32 y, float32 z) {
-    float32 r = default;
-    GoFrame ᒐ = default;
-    try {
-        if (__ccgo_strace) {
-            trc("t=%v x=%v y=%v z=%v, (%v:)", t.OrTypedNil(), x, y, z, origin(2));
-            defer([MethodImpl(MethodImplOptions.NoInlining)] () => {
-                trc("-> %v", r);
-            }, ref ᒐ);
-        }
-        var xy = (float64)x * (float64)y;
-        var fz = (float64)z;
-        var s = xy + fz;
-        if (math.IsNaN(s) || math.IsInf(s, 0)) {
-            r = (float32)s; goto ᒐdone;
-        }
+public static partial float32 /*r*/ Xfmaf(ж<TLS> t, float32 x, float32 y, float32 z) { float32 r = default; GoFrame ᒐ = default; try {
+    if (__ccgo_strace) {
+        trc("t=%v x=%v y=%v z=%v, (%v:)", t.OrTypedNil(), x, y, z, origin(2));
+        defer([MethodImpl(MethodImplOptions.NoInlining), GoFunc("Xfmaf.func1")] () => {
+            trc("-> %v", r);
+        }, ref ᒐ);
+    }
+    var xy = (float64)x * (float64)y;
+    var fz = (float64)z;
+    var s = xy + fz;
+    if (math.IsNaN(s) || math.IsInf(s, 0)) {
+        r = (float32)s; goto ᒐdone;
+    }
 
-        var bb = s - xy;
-        var err = (xy - (s - bb)) + (fz - bb);
-        if (err != 0D) {
-            var u = math.Float64bits(s); if ((u & 1) == 0) {
-                if ((err > 0D) == (s > 0D)) {
-                    u++;
-                } else {
-                    u--;
-                }
-                s = math.Float64frombits(u);
+    var bb = s - xy;
+    var err = (xy - (s - bb)) + (fz - bb);
+    if (err != 0D) {
+        var u = math.Float64bits(s); if ((u & 1) == 0) {
+            if ((err > 0D) == (s > 0D)) {
+                u++;
+            } else {
+                u--;
             }
+            s = math.Float64frombits(u);
         }
-        r = (float32)s;
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-    ᒐdone: return r;
-}
+    r = (float32)s;
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } ᒐdone: return r; }
 
-public static partial uintptr /*r*/ X__builtin___strncat_chk(ж<TLS> t, uintptr dest, uintptr src, Tsize_t n, Tsize_t destlen) {
-    uintptr r = default;
-    GoFrame ᒐ = default;
-    try {
-        if (__ccgo_strace) {
-            trc("t=%v dest=%v src=%v n=%v destlen=%v, (%v:)", t.OrTypedNil(), dest, src, n, destlen, origin(2));
-            defer([MethodImpl(MethodImplOptions.NoInlining)] () => {
-                trc("-> %v", r);
-            }, ref ᒐ);
-        }
-        var dlen = strlen(dest);
-        Tsize_t slen = default;
-        while (slen < n && ~@unsafe.Pointer.To<byte>((@unsafe.Pointer)(src + (uintptr)slen)) != 0) {
-            slen++;
-        }
-        if (destlen != ~((Tsize_t)0) && dlen + slen + 1 > destlen) {
-            Xabort(t);
-        }
-
-        var d = dest + (uintptr)dlen;
-        for (var i = (Tsize_t)0; i < slen; i++) {
-            (@unsafe.Pointer.To<byte>((@unsafe.Pointer)(d + (uintptr)i))).Value = (@unsafe.Pointer.To<byte>((@unsafe.Pointer)(src + (uintptr)i))).Value;
-        }
-        (@unsafe.Pointer.To<byte>((@unsafe.Pointer)(d + (uintptr)slen))).Value = 0;
-        r = dest;
+public static partial uintptr /*r*/ X__builtin___strncat_chk(ж<TLS> t, uintptr dest, uintptr src, Tsize_t n, Tsize_t destlen) { uintptr r = default; GoFrame ᒐ = default; try {
+    if (__ccgo_strace) {
+        trc("t=%v dest=%v src=%v n=%v destlen=%v, (%v:)", t.OrTypedNil(), dest, src, n, destlen, origin(2));
+        defer([MethodImpl(MethodImplOptions.NoInlining), GoFunc("X__builtin___strncat_chk.func1")] () => {
+            trc("-> %v", r);
+        }, ref ᒐ);
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-    return r;
-}
+    var dlen = strlen(dest);
+    Tsize_t slen = default;
+    while (slen < n && ~@unsafe.Pointer.To<byte>((@unsafe.Pointer)(src + (uintptr)slen)) != 0) {
+        slen++;
+    }
+    if (destlen != ~((Tsize_t)0) && dlen + slen + 1 > destlen) {
+        Xabort(t);
+    }
+
+    var d = dest + (uintptr)dlen;
+    for (var i = (Tsize_t)0; i < slen; i++) {
+        (@unsafe.Pointer.To<byte>((@unsafe.Pointer)(d + (uintptr)i))).Value = (@unsafe.Pointer.To<byte>((@unsafe.Pointer)(src + (uintptr)i))).Value;
+    }
+    (@unsafe.Pointer.To<byte>((@unsafe.Pointer)(d + (uintptr)slen))).Value = 0;
+    r = dest;
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } return r; }
 
 } // end libc_package

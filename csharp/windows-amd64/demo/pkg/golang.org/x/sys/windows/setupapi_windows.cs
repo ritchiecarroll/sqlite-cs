@@ -11,11 +11,8 @@ using runtime = runtime_package;
 using strings = strings_package;
 using syscall = syscall_package;
 using @unsafe = unsafe_package;
-using FieldOffsetAttribute = global::System.Runtime.InteropServices.FieldOffsetAttribute;
-using LayoutKind = global::System.Runtime.InteropServices.LayoutKind;
-using StructLayoutAttribute = global::System.Runtime.InteropServices.StructLayoutAttribute;
+using System.Runtime.InteropServices;
 using encoding;
-using static windows_package;
 
 partial class windows_package {
 
@@ -150,20 +147,18 @@ partial struct DevInfoListDetailData {
     internal array<uint16> remoteMachineName = new(SP_MAX_MACHINENAME_LENGTH);
 }
 
-} partial class windowsᴛDevInfoListDetailData {
-
-internal static uint32 unsafeSizeOf(this ref DevInfoListDetailData _) {
+internal static uint32 unsafeSizeOf⁔(/*this*/ ref DevInfoListDetailData _) {
     if (/* unsafe.Sizeof(uintptr(0)) */ (uintptr)8 == 4) {
         return (uint32)(/* unsafe.Offsetof(DevInfoListDetailData{}.remoteMachineName) */ (uintptr)32 + /* unsafe.Sizeof(DevInfoListDetailData{}.remoteMachineName) */ (uintptr)526);
     }
     return (uint32)/* unsafe.Sizeof(DevInfoListDetailData{}) */ (uintptr)560;
 }
 
-public static @string RemoteMachineName(this ref DevInfoListDetailData data) {
+internal static @string RemoteMachineName⁔(/*this*/ ref DevInfoListDetailData data) {
     return UTF16ToString(data.remoteMachineName[..]);
 }
 
-public static error SetRemoteMachineName(this ref DevInfoListDetailData data, @string remoteMachineName) {
+internal static error SetRemoteMachineName⁔(/*this*/ ref DevInfoListDetailData data, @string remoteMachineName) {
     var (str, err) = UTF16FromString(remoteMachineName);
     if (err != nil) {
         return err;
@@ -171,8 +166,6 @@ public static error SetRemoteMachineName(this ref DevInfoListDetailData data, @s
     copy(data.remoteMachineName[..], str);
     return default;
 }
-
-} partial class windows_package {
 
 partial struct DI_FUNCTION /*num:uint32*/;
 
@@ -229,13 +222,11 @@ partial struct DevInstallParams {
     internal array<uint16> driverPath = new(MAX_PATH);
 }
 
-} partial class windowsᴛDevInstallParams {
-
-public static @string DriverPath(this ref DevInstallParams @params) {
+internal static @string DriverPath⁔(/*this*/ ref DevInstallParams @params) {
     return UTF16ToString(@params.driverPath[..]);
 }
 
-public static error SetDriverPath(this ref DevInstallParams @params, @string driverPath) {
+internal static error SetDriverPath⁔(/*this*/ ref DevInstallParams @params, @string driverPath) {
     var (str, err) = UTF16FromString(driverPath);
     if (err != nil) {
         return err;
@@ -243,8 +234,6 @@ public static error SetDriverPath(this ref DevInstallParams @params, @string dri
     copy(@params.driverPath[..], str);
     return default;
 }
-
-} partial class windows_package {
 
 partial struct DI_FLAGS /*num:uint32*/;
 
@@ -366,13 +355,11 @@ partial struct DrvInfoData {
     public uint64 DriverVersion;
 }
 
-} partial class windowsᴛDrvInfoData {
-
-public static @string Description(this ref DrvInfoData data) {
+internal static @string Description⁔(/*this*/ ref DrvInfoData data) {
     return UTF16ToString(data.description[..]);
 }
 
-public static error SetDescription(this ref DrvInfoData data, @string description) {
+internal static error SetDescription⁔(/*this*/ ref DrvInfoData data, @string description) {
     var (str, err) = UTF16FromString(description);
     if (err != nil) {
         return err;
@@ -381,11 +368,11 @@ public static error SetDescription(this ref DrvInfoData data, @string descriptio
     return default;
 }
 
-public static @string MfgName(this ref DrvInfoData data) {
+internal static @string MfgName⁔(/*this*/ ref DrvInfoData data) {
     return UTF16ToString(data.mfgName[..]);
 }
 
-public static error SetMfgName(this ref DrvInfoData data, @string mfgName) {
+internal static error SetMfgName⁔(/*this*/ ref DrvInfoData data, @string mfgName) {
     var (str, err) = UTF16FromString(mfgName);
     if (err != nil) {
         return err;
@@ -394,11 +381,11 @@ public static error SetMfgName(this ref DrvInfoData data, @string mfgName) {
     return default;
 }
 
-public static @string ProviderName(this ref DrvInfoData data) {
+internal static @string ProviderName⁔(/*this*/ ref DrvInfoData data) {
     return UTF16ToString(data.providerName[..]);
 }
 
-public static error SetProviderName(this ref DrvInfoData data, @string providerName) {
+internal static error SetProviderName⁔(/*this*/ ref DrvInfoData data, @string providerName) {
     var (str, err) = UTF16FromString(providerName);
     if (err != nil) {
         return err;
@@ -407,7 +394,7 @@ public static error SetProviderName(this ref DrvInfoData data, @string providerN
     return default;
 }
 
-public static bool IsNewer(this ref DrvInfoData data, Filetime driverDate, uint64 driverVersion) {
+internal static bool IsNewer⁔(/*this*/ ref DrvInfoData data, Filetime driverDate, uint64 driverVersion) {
     if (data.DriverDate.HighDateTime > driverDate.HighDateTime) {
         return true;
     }
@@ -432,8 +419,6 @@ public static bool IsNewer(this ref DrvInfoData data, Filetime driverDate, uint6
     return false;
 }
 
-} partial class windows_package {
-
 partial struct DrvInfoDetailData {
     internal uint32 size;
     public Filetime InfDate;
@@ -446,28 +431,26 @@ partial struct DrvInfoDetailData {
     internal array<uint16> hardwareID = new(1);
 }
 
-} partial class windowsᴛDrvInfoDetailData {
-
-internal static uint32 unsafeSizeOf(this ref DrvInfoDetailData _) {
+internal static uint32 unsafeSizeOf⁔(/*this*/ ref DrvInfoDetailData _) {
     if (/* unsafe.Sizeof(uintptr(0)) */ (uintptr)8 == 4) {
         return (uint32)(/* unsafe.Offsetof(DrvInfoDetailData{}.hardwareID) */ (uintptr)1576 + /* unsafe.Sizeof(DrvInfoDetailData{}.hardwareID) */ (uintptr)2);
     }
     return (uint32)/* unsafe.Sizeof(DrvInfoDetailData{}) */ (uintptr)1584;
 }
 
-public static @string SectionName(this ref DrvInfoDetailData data) {
+internal static @string SectionName⁔(/*this*/ ref DrvInfoDetailData data) {
     return UTF16ToString(data.sectionName[..]);
 }
 
-public static @string InfFileName(this ref DrvInfoDetailData data) {
+internal static @string InfFileName⁔(/*this*/ ref DrvInfoDetailData data) {
     return UTF16ToString(data.infFileName[..]);
 }
 
-public static @string DrvDescription(this ref DrvInfoDetailData data) {
+internal static @string DrvDescription⁔(/*this*/ ref DrvInfoDetailData data) {
     return UTF16ToString(data.drvDescription[..]);
 }
 
-public static @string HardwareID(this ref DrvInfoDetailData data) {
+internal static @string HardwareID⁔(/*this*/ ref DrvInfoDetailData data) {
     if (data.compatIDsOffset > 1) {
         var bufW = data.getBuf();
         return UTF16ToString(bufW.slice(0, wcslen(bufW)));
@@ -476,7 +459,7 @@ public static @string HardwareID(this ref DrvInfoDetailData data) {
     return "";
 }
 
-public static slice<@string> CompatIDs(this ref DrvInfoDetailData data) {
+internal static slice<@string> CompatIDs⁔(/*this*/ ref DrvInfoDetailData data) {
     var a = new slice<@string>(0);
 
     if (data.compatIDsLength > 0) {
@@ -494,23 +477,19 @@ public static slice<@string> CompatIDs(this ref DrvInfoDetailData data) {
     return a;
 }
 
-} partial class windows_package {
-
 internal partial struct getBuf_sl /*dyn*/ {
     internal ж<uint16> addr;
     internal nint len;
     internal nint cap;
 }
 
-} partial class windowsᴛDrvInfoDetailData {
-
-internal static slice<uint16> getBuf(this ref DrvInfoDetailData data) {
+internal static slice<uint16> getBuf⁔(/*this*/ ref DrvInfoDetailData data) {
     var len = (data.size - (uint32)/* unsafe.Offsetof(data.hardwareID) */ (uintptr)1576) / 2;
     ref var sl = ref heap<getBuf_sl>(new getBuf_sl(Ꮡ(data.hardwareID, 0), (nint)len, (nint)len), out var Ꮡsl);
     return ~Ꮡsl.Reinterpret<getBuf_sl, slice<uint16>>();
 }
 
-public static bool IsCompatible(this ref DrvInfoDetailData data, @string hwid) {
+internal static bool IsCompatible⁔(/*this*/ ref DrvInfoDetailData data, @string hwid) {
     @string hwidLC = strings.ToLower(hwid);
     if (strings.ToLower(data.HardwareID()) == hwidLC) {
         return true;
@@ -524,8 +503,6 @@ public static bool IsCompatible(this ref DrvInfoDetailData data, @string hwid) {
 
     return false;
 }
-
-} partial class windows_package {
 
 partial struct DICD /*num:uint32*/;
 
@@ -644,20 +621,18 @@ public static DEVPROPID DEVPROPID_FIRST_USABLE => 2;
 
 partial struct CONFIGRET /*num:uint32*/;
 
-} partial class windowsᴛCONFIGRET {
-
-public static @string Error(this CONFIGRET ret) {
+internal static @string Error⁔(/*this*/ CONFIGRET ret) {
     var (win32Error, ok) = ret.Unwrap()._<Errno>(ᐧ); if (ok) {
         return fmt.Sprintf("%s (CfgMgr error: 0x%08x)"u8, win32Error.Error(), (uint32)ret);
     }
     return fmt.Sprintf("CfgMgr error: 0x%08x"u8, (uint32)ret);
 }
 
-public static Errno Win32Error(this CONFIGRET ret, Errno defaultError) {
+internal static Errno Win32Error⁔(/*this*/ CONFIGRET ret, Errno defaultError) {
     return cm_MapCrToWin32Err(ret, defaultError);
 }
 
-public static error Unwrap(this CONFIGRET ret) {
+internal static error Unwrap⁔(/*this*/ CONFIGRET ret) {
     Errno noMatch = /* Errno(^uintptr(0)) */ unchecked((Errno)18446744073709551615);
     var win32Error = ret.Win32Error(noMatch);
     if (win32Error == noMatch) {
@@ -665,8 +640,6 @@ public static error Unwrap(this CONFIGRET ret) {
     }
     return win32Error;
 }
-
-} partial class windows_package {
 
 public static CONFIGRET CR_SUCCESS => 0x00000000;
 public static CONFIGRET CR_DEFAULT => 0x00000001;
@@ -799,13 +772,9 @@ public static (ж<DevInfoListDetailData> deviceInfoSetDetailData, error err) Set
     return (data, setupDiGetDeviceInfoListDetail(deviceInfoSet, data));
 }
 
-} partial class windowsᴛDevInfo {
-
-public static (ж<DevInfoListDetailData>, error) DeviceInfoListDetail(this DevInfo deviceInfoSet) {
+internal static (ж<DevInfoListDetailData>, error) DeviceInfoListDetail⁔(/*this*/ DevInfo deviceInfoSet) {
     return SetupDiGetDeviceInfoListDetail(deviceInfoSet);
 }
-
-} partial class windows_package {
 
 public static (ж<DevInfoData> deviceInfoData, error err) SetupDiCreateDeviceInfo(DevInfo deviceInfoSet, @string deviceName, ж<GUID> classGUID, @string deviceDescription, uintptr hwndParent, DICD creationFlags) {
     ж<DevInfoData> deviceInfoData = default;
@@ -830,13 +799,9 @@ public static (ж<DevInfoData> deviceInfoData, error err) SetupDiCreateDeviceInf
     return (data, setupDiCreateDeviceInfo(deviceInfoSet, deviceNameUTF16, classGUID, deviceDescriptionUTF16, hwndParent, creationFlags, data));
 }
 
-} partial class windowsᴛDevInfo {
-
-public static (ж<DevInfoData>, error) CreateDeviceInfo(this DevInfo deviceInfoSet, @string deviceName, ж<GUID> classGUID, @string deviceDescription, uintptr hwndParent, DICD creationFlags) {
+internal static (ж<DevInfoData>, error) CreateDeviceInfo⁔(/*this*/ DevInfo deviceInfoSet, @string deviceName, ж<GUID> classGUID, @string deviceDescription, uintptr hwndParent, DICD creationFlags) {
     return SetupDiCreateDeviceInfo(deviceInfoSet, deviceName, classGUID, deviceDescription, hwndParent, creationFlags);
 }
-
-} partial class windows_package {
 
 public static (ж<DevInfoData>, error) SetupDiEnumDeviceInfo(DevInfo deviceInfoSet, nint memberIndex) {
     var data = Ꮡ(new DevInfoData());
@@ -845,25 +810,21 @@ public static (ж<DevInfoData>, error) SetupDiEnumDeviceInfo(DevInfo deviceInfoS
     return (data, setupDiEnumDeviceInfo(deviceInfoSet, (uint32)memberIndex, data));
 }
 
-} partial class windowsᴛDevInfo {
-
-public static (ж<DevInfoData>, error) EnumDeviceInfo(this DevInfo deviceInfoSet, nint memberIndex) {
+internal static (ж<DevInfoData>, error) EnumDeviceInfo⁔(/*this*/ DevInfo deviceInfoSet, nint memberIndex) {
     return SetupDiEnumDeviceInfo(deviceInfoSet, memberIndex);
 }
 
-public static error Close(this DevInfo deviceInfoSet) {
+internal static error Close⁔(/*this*/ DevInfo deviceInfoSet) {
     return SetupDiDestroyDeviceInfoList(deviceInfoSet);
 }
 
-public static error BuildDriverInfoList(this DevInfo deviceInfoSet, ж<DevInfoData> deviceInfoData, SPDIT driverType) {
+internal static error BuildDriverInfoList⁔(/*this*/ DevInfo deviceInfoSet, ж<DevInfoData> deviceInfoData, SPDIT driverType) {
     return SetupDiBuildDriverInfoList(deviceInfoSet, deviceInfoData, driverType);
 }
 
-public static error CancelDriverInfoSearch(this DevInfo deviceInfoSet) {
+internal static error CancelDriverInfoSearch⁔(/*this*/ DevInfo deviceInfoSet) {
     return SetupDiCancelDriverInfoSearch(deviceInfoSet);
 }
-
-} partial class windows_package {
 
 public static (ж<DrvInfoData>, error) SetupDiEnumDriverInfo(DevInfo deviceInfoSet, ж<DevInfoData> deviceInfoData, SPDIT driverType, nint memberIndex) {
     var data = Ꮡ(new DrvInfoData());
@@ -872,13 +833,9 @@ public static (ж<DrvInfoData>, error) SetupDiEnumDriverInfo(DevInfo deviceInfoS
     return (data, setupDiEnumDriverInfo(deviceInfoSet, deviceInfoData, driverType, (uint32)memberIndex, data));
 }
 
-} partial class windowsᴛDevInfo {
-
-public static (ж<DrvInfoData>, error) EnumDriverInfo(this DevInfo deviceInfoSet, ж<DevInfoData> deviceInfoData, SPDIT driverType, nint memberIndex) {
+internal static (ж<DrvInfoData>, error) EnumDriverInfo⁔(/*this*/ DevInfo deviceInfoSet, ж<DevInfoData> deviceInfoData, SPDIT driverType, nint memberIndex) {
     return SetupDiEnumDriverInfo(deviceInfoSet, deviceInfoData, driverType, memberIndex);
 }
-
-} partial class windows_package {
 
 public static (ж<DrvInfoData>, error) SetupDiGetSelectedDriver(DevInfo deviceInfoSet, ж<DevInfoData> deviceInfoData) {
     var data = Ꮡ(new DrvInfoData());
@@ -887,17 +844,13 @@ public static (ж<DrvInfoData>, error) SetupDiGetSelectedDriver(DevInfo deviceIn
     return (data, setupDiGetSelectedDriver(deviceInfoSet, deviceInfoData, data));
 }
 
-} partial class windowsᴛDevInfo {
-
-public static (ж<DrvInfoData>, error) SelectedDriver(this DevInfo deviceInfoSet, ж<DevInfoData> deviceInfoData) {
+internal static (ж<DrvInfoData>, error) SelectedDriver⁔(/*this*/ DevInfo deviceInfoSet, ж<DevInfoData> deviceInfoData) {
     return SetupDiGetSelectedDriver(deviceInfoSet, deviceInfoData);
 }
 
-public static error SetSelectedDriver(this DevInfo deviceInfoSet, ж<DevInfoData> deviceInfoData, ж<DrvInfoData> driverInfoData) {
+internal static error SetSelectedDriver⁔(/*this*/ DevInfo deviceInfoSet, ж<DevInfoData> deviceInfoData, ж<DrvInfoData> driverInfoData) {
     return SetupDiSetSelectedDriver(deviceInfoSet, deviceInfoData, driverInfoData);
 }
-
-} partial class windows_package {
 
 public static (ж<DrvInfoDetailData>, error) SetupDiGetDriverInfoDetail(DevInfo deviceInfoSet, ж<DevInfoData> deviceInfoData, ж<DrvInfoData> driverInfoData) {
     ref var reqSize = ref heap<uint32>((uint32)2048, out var ᏑreqSize);
@@ -917,17 +870,13 @@ public static (ж<DrvInfoDetailData>, error) SetupDiGetDriverInfoDetail(DevInfo 
     }
 }
 
-} partial class windowsᴛDevInfo {
-
-public static (ж<DrvInfoDetailData>, error) DriverInfoDetail(this DevInfo deviceInfoSet, ж<DevInfoData> deviceInfoData, ж<DrvInfoData> driverInfoData) {
+internal static (ж<DrvInfoDetailData>, error) DriverInfoDetail⁔(/*this*/ DevInfo deviceInfoSet, ж<DevInfoData> deviceInfoData, ж<DrvInfoData> driverInfoData) {
     return SetupDiGetDriverInfoDetail(deviceInfoSet, deviceInfoData, driverInfoData);
 }
 
-public static error DestroyDriverInfoList(this DevInfo deviceInfoSet, ж<DevInfoData> deviceInfoData, SPDIT driverType) {
+internal static error DestroyDriverInfoList⁔(/*this*/ DevInfo deviceInfoSet, ж<DevInfoData> deviceInfoData, SPDIT driverType) {
     return SetupDiDestroyDriverInfoList(deviceInfoSet, deviceInfoData, driverType);
 }
-
-} partial class windows_package {
 
 public static (DevInfo handle, error err) SetupDiGetClassDevsEx(ж<GUID> classGUID, @string enumerator, uintptr hwndParent, DIGCF flags, DevInfo deviceInfoSet, @string machineName) {
     DevInfo handle = default;
@@ -950,17 +899,13 @@ public static (DevInfo handle, error err) SetupDiGetClassDevsEx(ж<GUID> classGU
     return setupDiGetClassDevsEx(classGUID, enumeratorUTF16, hwndParent, flags, deviceInfoSet, machineNameUTF16, 0);
 }
 
-} partial class windowsᴛDevInfo {
-
-public static error CallClassInstaller(this DevInfo deviceInfoSet, DI_FUNCTION installFunction, ж<DevInfoData> deviceInfoData) {
+internal static error CallClassInstaller⁔(/*this*/ DevInfo deviceInfoSet, DI_FUNCTION installFunction, ж<DevInfoData> deviceInfoData) {
     return SetupDiCallClassInstaller(installFunction, deviceInfoSet, deviceInfoData);
 }
 
-public static (Handle, error) OpenDevRegKey(this DevInfo deviceInfoSet, ж<DevInfoData> DeviceInfoData, DICS_FLAG Scope, uint32 HwProfile, DIREG KeyType, uint32 samDesired) {
+internal static (Handle, error) OpenDevRegKey⁔(/*this*/ DevInfo deviceInfoSet, ж<DevInfoData> DeviceInfoData, DICS_FLAG Scope, uint32 HwProfile, DIREG KeyType, uint32 samDesired) {
     return SetupDiOpenDevRegKey(deviceInfoSet, DeviceInfoData, Scope, HwProfile, KeyType, samDesired);
 }
-
-} partial class windows_package {
 
 public static (any value, error err) SetupDiGetDeviceProperty(DevInfo deviceInfoSet, ж<DevInfoData> deviceInfoData, ж<DEVPROPKEY> propertyKey) {
     any value = default;
@@ -1098,37 +1043,27 @@ internal static nint wcslen(slice<uint16> str) {
     return len(str);
 }
 
-} partial class windowsᴛDevInfo {
-
-public static (any, error) DeviceRegistryProperty(this DevInfo deviceInfoSet, ж<DevInfoData> deviceInfoData, SPDRP property) {
+internal static (any, error) DeviceRegistryProperty⁔(/*this*/ DevInfo deviceInfoSet, ж<DevInfoData> deviceInfoData, SPDRP property) {
     return SetupDiGetDeviceRegistryProperty(deviceInfoSet, deviceInfoData, property);
 }
-
-} partial class windows_package {
 
 public static error SetupDiSetDeviceRegistryProperty(DevInfo deviceInfoSet, ж<DevInfoData> deviceInfoData, SPDRP property, slice<byte> propertyBuffers) {
     return setupDiSetDeviceRegistryProperty(deviceInfoSet, deviceInfoData, property, Ꮡ(propertyBuffers, 0), (uint32)len(propertyBuffers));
 }
 
-} partial class windowsᴛDevInfo {
-
-public static error SetDeviceRegistryProperty(this DevInfo deviceInfoSet, ж<DevInfoData> deviceInfoData, SPDRP property, slice<byte> propertyBuffers) {
+internal static error SetDeviceRegistryProperty⁔(/*this*/ DevInfo deviceInfoSet, ж<DevInfoData> deviceInfoData, SPDRP property, slice<byte> propertyBuffers) {
     return SetupDiSetDeviceRegistryProperty(deviceInfoSet, deviceInfoData, property, propertyBuffers);
 }
 
-public static error SetDeviceRegistryPropertyString(this DevInfo deviceInfoSet, ж<DevInfoData> deviceInfoData, SPDRP property, @string str) {
-    var str16ᴷ = new stackAppend<uint16>();
-
+internal static error SetDeviceRegistryPropertyString⁔(/*this*/ DevInfo deviceInfoSet, ж<DevInfoData> deviceInfoData, SPDRP property, @string str) {
     var (str16, err) = UTF16FromString(str);
     if (err != nil) {
         return err;
     }
-    err = SetupDiSetDeviceRegistryProperty(deviceInfoSet, deviceInfoData, property, utf16ToBuf(append(str16ᴷ, str16, (uint16)0)));
+    err = SetupDiSetDeviceRegistryProperty(deviceInfoSet, deviceInfoData, property, utf16ToBuf(append(str16, (uint16)0)));
     runtime.KeepAlive(str16);
     return err;
 }
-
-} partial class windows_package {
 
 public static (ж<DevInstallParams>, error) SetupDiGetDeviceInstallParams(DevInfo deviceInfoSet, ж<DevInfoData> deviceInfoData) {
     var @params = Ꮡ(new DevInstallParams());
@@ -1137,13 +1072,9 @@ public static (ж<DevInstallParams>, error) SetupDiGetDeviceInstallParams(DevInf
     return (@params, setupDiGetDeviceInstallParams(deviceInfoSet, deviceInfoData, @params));
 }
 
-} partial class windowsᴛDevInfo {
-
-public static (ж<DevInstallParams>, error) DeviceInstallParams(this DevInfo deviceInfoSet, ж<DevInfoData> deviceInfoData) {
+internal static (ж<DevInstallParams>, error) DeviceInstallParams⁔(/*this*/ DevInfo deviceInfoSet, ж<DevInfoData> deviceInfoData) {
     return SetupDiGetDeviceInstallParams(deviceInfoSet, deviceInfoData);
 }
-
-} partial class windows_package {
 
 public static (@string, error) SetupDiGetDeviceInstanceId(DevInfo deviceInfoSet, ж<DevInfoData> deviceInfoData) {
     ref var reqSize = ref heap<uint32>((uint32)1024, out var ᏑreqSize);
@@ -1160,25 +1091,21 @@ public static (@string, error) SetupDiGetDeviceInstanceId(DevInfo deviceInfoSet,
     }
 }
 
-} partial class windowsᴛDevInfo {
-
-public static (@string, error) DeviceInstanceID(this DevInfo deviceInfoSet, ж<DevInfoData> deviceInfoData) {
+internal static (@string, error) DeviceInstanceID⁔(/*this*/ DevInfo deviceInfoSet, ж<DevInfoData> deviceInfoData) {
     return SetupDiGetDeviceInstanceId(deviceInfoSet, deviceInfoData);
 }
 
-public static error ClassInstallParams(this DevInfo deviceInfoSet, ж<DevInfoData> deviceInfoData, ж<ClassInstallHeader> classInstallParams, uint32 classInstallParamsSize, ж<uint32> requiredSize) {
+internal static error ClassInstallParams⁔(/*this*/ DevInfo deviceInfoSet, ж<DevInfoData> deviceInfoData, ж<ClassInstallHeader> classInstallParams, uint32 classInstallParamsSize, ж<uint32> requiredSize) {
     return SetupDiGetClassInstallParams(deviceInfoSet, deviceInfoData, classInstallParams, classInstallParamsSize, requiredSize);
 }
 
-public static error SetDeviceInstallParams(this DevInfo deviceInfoSet, ж<DevInfoData> deviceInfoData, ж<DevInstallParams> deviceInstallParams) {
+internal static error SetDeviceInstallParams⁔(/*this*/ DevInfo deviceInfoSet, ж<DevInfoData> deviceInfoData, ж<DevInstallParams> deviceInstallParams) {
     return SetupDiSetDeviceInstallParams(deviceInfoSet, deviceInfoData, deviceInstallParams);
 }
 
-public static error SetClassInstallParams(this DevInfo deviceInfoSet, ж<DevInfoData> deviceInfoData, ж<ClassInstallHeader> classInstallParams, uint32 classInstallParamsSize) {
+internal static error SetClassInstallParams⁔(/*this*/ DevInfo deviceInfoSet, ж<DevInfoData> deviceInfoData, ж<ClassInstallHeader> classInstallParams, uint32 classInstallParamsSize) {
     return SetupDiSetClassInstallParams(deviceInfoSet, deviceInfoData, classInstallParams, classInstallParamsSize);
 }
-
-} partial class windows_package {
 
 public static (@string className, error err) SetupDiClassNameFromGuidEx(ж<GUID> classGUID, @string machineName) {
     @string className = default;
@@ -1238,17 +1165,13 @@ public static (ж<DevInfoData>, error) SetupDiGetSelectedDevice(DevInfo deviceIn
     return (data, setupDiGetSelectedDevice(deviceInfoSet, data));
 }
 
-} partial class windowsᴛDevInfo {
-
-public static (ж<DevInfoData>, error) SelectedDevice(this DevInfo deviceInfoSet) {
+internal static (ж<DevInfoData>, error) SelectedDevice⁔(/*this*/ DevInfo deviceInfoSet) {
     return SetupDiGetSelectedDevice(deviceInfoSet);
 }
 
-public static error SetSelectedDevice(this DevInfo deviceInfoSet, ж<DevInfoData> deviceInfoData) {
+internal static error SetSelectedDevice⁔(/*this*/ DevInfo deviceInfoSet, ж<DevInfoData> deviceInfoData) {
     return SetupDiSetSelectedDevice(deviceInfoSet, deviceInfoData);
 }
-
-} partial class windows_package {
 
 public static error SetupUninstallOEMInf(@string infFileName, SUOI flags) {
     var (infFileName16, err) = UTF16PtrFromString(infFileName);

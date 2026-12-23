@@ -10,7 +10,6 @@ using os = os_package;
 using sync = sync_package;
 using @unsafe = unsafe_package;
 using io = io_package;
-using static libc_package;
 
 partial class libc_package {
 
@@ -24,17 +23,13 @@ partial interface watch {
 
 partial struct watcher /*@string*/;
 
-} partial class libcᴛwatcher {
-
-internal static @string msg(this watcher w) {
+internal static @string msg⁔(/*this*/ watcher w) {
     if (w == ""u8) {
         return "";
     }
 
     return fmt.Sprintf(": %s"u8, w);
 }
-
-} partial class libc_package {
 
 partial struct watchInt8 {
     internal int8 val;
@@ -166,7 +161,9 @@ public static partial void Watch() {
             {
                 var val = ~@unsafe.Pointer.To<int8>((@unsafe.Pointer)p); if (val != x.val) {
                     flush = true;
-                    fmt.Fprintf(new os.FileжWriter(os.Stderr), "%v: int8@%#x was %d, new %d%s\n"u8, origin(2), p, x.val, val, x.msg());
+                    var evalᴛ1 = origin(2);
+                    var evalᴛ2 = x.msg();
+                    fmt.Fprintf(new os.FileжWriter(os.Stderr), "%v: int8@%#x was %d, new %d%s\n"u8, evalᴛ1, p, x.val, val, evalᴛ2);
                     x.val = val;
                 }
             }
@@ -176,7 +173,9 @@ public static partial void Watch() {
             {
                 var val = ~@unsafe.Pointer.To<uint8>((@unsafe.Pointer)p); if (val != x.val) {
                     flush = true;
-                    fmt.Fprintf(new os.FileжWriter(os.Stderr), "%v: uint8@%#x was %d, new %d%s\n"u8, origin(2), p, x.val, val, x.msg());
+                    var evalᴛ3 = origin(2);
+                    var evalᴛ4 = x.msg();
+                    fmt.Fprintf(new os.FileжWriter(os.Stderr), "%v: uint8@%#x was %d, new %d%s\n"u8, evalᴛ3, p, x.val, val, evalᴛ4);
                     x.val = val;
                 }
             }
@@ -186,7 +185,9 @@ public static partial void Watch() {
             {
                 var val = ~@unsafe.Pointer.To<int16>((@unsafe.Pointer)p); if (val != x.val) {
                     flush = true;
-                    fmt.Fprintf(new os.FileжWriter(os.Stderr), "%v: int16@%#x was %d, new %d%s\n"u8, origin(2), p, x.val, val, x.msg());
+                    var evalᴛ5 = origin(2);
+                    var evalᴛ6 = x.msg();
+                    fmt.Fprintf(new os.FileжWriter(os.Stderr), "%v: int16@%#x was %d, new %d%s\n"u8, evalᴛ5, p, x.val, val, evalᴛ6);
                     x.val = val;
                 }
             }
@@ -196,7 +197,9 @@ public static partial void Watch() {
             {
                 var val = ~@unsafe.Pointer.To<uint16>((@unsafe.Pointer)p); if (val != x.val) {
                     flush = true;
-                    fmt.Fprintf(new os.FileжWriter(os.Stderr), "%v: uint16@%#x was %d, new %d%s\n"u8, origin(2), p, x.val, val, x.msg());
+                    var evalᴛ7 = origin(2);
+                    var evalᴛ8 = x.msg();
+                    fmt.Fprintf(new os.FileжWriter(os.Stderr), "%v: uint16@%#x was %d, new %d%s\n"u8, evalᴛ7, p, x.val, val, evalᴛ8);
                     x.val = val;
                 }
             }
@@ -206,7 +209,9 @@ public static partial void Watch() {
             {
                 var val = ~@unsafe.Pointer.To<int32>((@unsafe.Pointer)p); if (val != x.val) {
                     flush = true;
-                    fmt.Fprintf(new os.FileжWriter(os.Stderr), "%v: int32@%#x was %d, new %d%s\n"u8, origin(2), p, x.val, val, x.msg());
+                    var evalᴛ9 = origin(2);
+                    var evalᴛ10 = x.msg();
+                    fmt.Fprintf(new os.FileжWriter(os.Stderr), "%v: int32@%#x was %d, new %d%s\n"u8, evalᴛ9, p, x.val, val, evalᴛ10);
                     x.val = val;
                 }
             }
@@ -216,7 +221,9 @@ public static partial void Watch() {
             {
                 var val = ~@unsafe.Pointer.To<uint32>((@unsafe.Pointer)p); if (val != x.val) {
                     flush = true;
-                    fmt.Fprintf(new os.FileжWriter(os.Stderr), "%v: uint32@%#x was %d, new %d%s\n"u8, origin(2), p, x.val, val, x.msg());
+                    var evalᴛ11 = origin(2);
+                    var evalᴛ12 = x.msg();
+                    fmt.Fprintf(new os.FileжWriter(os.Stderr), "%v: uint32@%#x was %d, new %d%s\n"u8, evalᴛ11, p, x.val, val, evalᴛ12);
                     x.val = val;
                 }
             }
@@ -226,7 +233,9 @@ public static partial void Watch() {
             {
                 var val = ~@unsafe.Pointer.To<int64>((@unsafe.Pointer)p); if (val != x.val) {
                     flush = true;
-                    fmt.Fprintf(new os.FileжWriter(os.Stderr), "%v: int64@%#x was %d, new %d%s\n"u8, origin(2), p, x.val, val, x.msg());
+                    var evalᴛ13 = origin(2);
+                    var evalᴛ14 = x.msg();
+                    fmt.Fprintf(new os.FileжWriter(os.Stderr), "%v: int64@%#x was %d, new %d%s\n"u8, evalᴛ13, p, x.val, val, evalᴛ14);
                     x.val = val;
                 }
             }
@@ -236,7 +245,9 @@ public static partial void Watch() {
             {
                 var val = ~@unsafe.Pointer.To<uint64>((@unsafe.Pointer)p); if (val != x.val) {
                     flush = true;
-                    fmt.Fprintf(new os.FileжWriter(os.Stderr), "%v: uint64@%#x was %d, new %d%s\n"u8, origin(2), p, x.val, val, x.msg());
+                    var evalᴛ15 = origin(2);
+                    var evalᴛ16 = x.msg();
+                    fmt.Fprintf(new os.FileжWriter(os.Stderr), "%v: uint64@%#x was %d, new %d%s\n"u8, evalᴛ15, p, x.val, val, evalᴛ16);
                     x.val = val;
                 }
             }
@@ -246,7 +257,11 @@ public static partial void Watch() {
             {
                 var val = ~@unsafe.Pointer.To<float32>((@unsafe.Pointer)p); if (math.Float32bits(val) != math.Float32bits(x.val)) {
                     flush = true;
-                    fmt.Fprintf(new os.FileжWriter(os.Stderr), "%v: float32@%#x was %v(%#x), new %v(%#x)%s\n"u8, origin(2), p, x.val, math.Float32bits(x.val), val, math.Float32bits(val), x.msg());
+                    var evalᴛ17 = origin(2);
+                    var evalᴛ18 = math.Float32bits(x.val);
+                    var evalᴛ19 = math.Float32bits(val);
+                    var evalᴛ20 = x.msg();
+                    fmt.Fprintf(new os.FileжWriter(os.Stderr), "%v: float32@%#x was %v(%#x), new %v(%#x)%s\n"u8, evalᴛ17, p, x.val, evalᴛ18, val, evalᴛ19, evalᴛ20);
                     x.val = val;
                 }
             }
@@ -256,7 +271,11 @@ public static partial void Watch() {
             {
                 var val = ~@unsafe.Pointer.To<float64>((@unsafe.Pointer)p); if (math.Float64bits(val) != math.Float64bits(x.val)) {
                     flush = true;
-                    fmt.Fprintf(new os.FileжWriter(os.Stderr), "%v: float64@%#x was %v(%#x), new %v(%#x)%s\n"u8, origin(2), p, x.val, math.Float64bits(x.val), val, math.Float64bits(val), x.msg());
+                    var evalᴛ21 = origin(2);
+                    var evalᴛ22 = math.Float64bits(x.val);
+                    var evalᴛ23 = math.Float64bits(val);
+                    var evalᴛ24 = x.msg();
+                    fmt.Fprintf(new os.FileжWriter(os.Stderr), "%v: float64@%#x was %v(%#x), new %v(%#x)%s\n"u8, evalᴛ21, p, x.val, evalᴛ22, val, evalᴛ23, evalᴛ24);
                     x.val = val;
                 }
             }
@@ -266,7 +285,9 @@ public static partial void Watch() {
             {
                 var val = ~@unsafe.Pointer.To<uintptr>((@unsafe.Pointer)p); if (val != x.val) {
                     flush = true;
-                    fmt.Fprintf(new os.FileжWriter(os.Stderr), "%v: ptr@%#x was %#x, new %#x%s\n"u8, origin(2), p, x.val, val, x.msg());
+                    var evalᴛ25 = origin(2);
+                    var evalᴛ26 = x.msg();
+                    fmt.Fprintf(new os.FileжWriter(os.Stderr), "%v: ptr@%#x was %#x, new %#x%s\n"u8, evalᴛ25, p, x.val, val, evalᴛ26);
                     x.val = val;
                 }
             }

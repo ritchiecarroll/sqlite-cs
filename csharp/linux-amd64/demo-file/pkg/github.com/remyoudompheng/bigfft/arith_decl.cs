@@ -7,7 +7,7 @@ global using Word = go.math.big_package.Word;
 namespace go.github.com.remyoudompheng;
 
 using big = math.big_package;
-// blank import: unsafe_package (side effects only; no using emitted — a `using _` alias hijacks C# discards)
+// import _ "unsafe" (nothing to initialize)
 using math;
 
 partial class bigfft_package {

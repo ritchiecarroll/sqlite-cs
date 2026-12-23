@@ -20,7 +20,7 @@ internal static ж<syscall.LazyProc> procGetFileInformationByHandleEx = kernel32
 internal static ж<syscall.LazyProc> procGetFileType = kernel32.NewProc("GetFileType");
 internal static ж<syscall.LazyProc> procNtQueryObject = ntdll.NewProc("NtQueryObject");
 
-[GoInit] internal static void init() {
+internal static void init() {
     if (procGetFileInformationByHandleEx.Find() != nil) {
         procGetFileInformationByHandleEx = default;
     }

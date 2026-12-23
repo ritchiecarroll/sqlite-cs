@@ -212,6 +212,23 @@ using static go.modernc.org.libc.uuid.uuid_package;
 // <InterfaceImplementations>
 // </InterfaceImplementations>
 
+// The struct types whose arrays this package holds inline (the go.arrays family), as the converter
+// admitted them: a `GoInlineArrayType` record per named type, a `GoInlineArrayKeys` record with the
+// count and a digest of every admitted type (anonymous ones included), a `GoInlineArrayAnonymous`
+// record per admitted anonymous type, a `GoInlineArraySeed` record per -inline-arrays seed, and a
+// `GoInlineArrays` record naming the rule when it is not the default. A -tests conversion applies the
+// same rule and seeds rather than deciding again, and refuses a production set that admits differently.
+// The section exists only while there is a record to hold.
+// <InlineArrays>
+[assembly: go.golib.GoInlineArrayAnonymous("26ab16eb08ffd8f2")]
+[assembly: go.golib.GoInlineArrayAnonymous("48d01d803444492a")]
+[assembly: go.golib.GoInlineArrayAnonymous("b34215619eb8dbab")]
+[assembly: go.golib.GoInlineArrayKeys(3, "cc449754dcdd628f")]
+[assembly: go.golib.GoInlineArraySeed("Fsid_t")]
+[assembly: go.golib.GoInlineArraySeed("Timespec")]
+[assembly: go.golib.GoInlineArraySeed("Timeval")]
+// </InlineArrays>
+
 // <ImplicitConversions>
 // </ImplicitConversions>
 
@@ -252,7 +269,7 @@ public static partial class uuid_package
     public partial struct Timevalᴛ1 {}
     public partial struct Timezoneᴛ1 {}
     [GoValueClone("F__ccgo_pad1")] public partial struct Tmᴛ1 {}
-    [GoValueClone("F__val")] public partial struct X__fsid_tᴛ1 {}
+    public partial struct X__fsid_tᴛ1 {}
     public partial struct X__int128_tᴛ1 {}
     [GoValueClone("F__locales", "F__names")] public partial struct X__locale_structᴛ1 {}
     [GoValueClone("F__g_refs", "F__g_size", "F__g_signals")] public partial struct X__pthread_cond_sᴛ1 {}

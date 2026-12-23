@@ -1,4 +1,4 @@
-global using Ttimeval = go.modernc.org.libc_package.Ttimevalᴛ1;
+global using Ttimeval = go.modernc.org.libc.uuid.uuid_package.Timevalᴛ1;
 global using TunixInodeInfo = go.modernc.org.sqlite.lib.sqlite3_package.TunixInodeInfoᴛ1;
 
 namespace go.modernc.org.sqlite.lib;

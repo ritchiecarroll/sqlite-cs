@@ -25,8 +25,7 @@ internal static void _concatFunc(ж<libc.TLS> tls, uintptr context, int32 argc, 
 }
 
 internal static uintptr /*r*/ _fts5ValueToText(ж<libc.TLS> tls, uintptr pVal) {
-    uintptr zRet = default;
-    uintptr v1 = default;
+    uintptr zRet = default, v1 = default;
     _ = zRet;
     _ = v1;
     zRet = Xsqlite3_value_text(tls, pVal);
@@ -40,8 +39,7 @@ internal static uintptr /*r*/ _fts5ValueToText(ж<libc.TLS> tls, uintptr pVal) {
 
 internal static void _fts5WriteFlushBtree(ж<libc.TLS> tls, uintptr p, uintptr pWriter) {
     int32 bFlag = default;
-    uintptr z = default;
-    uintptr v1 = default;
+    uintptr z = default, v1 = default;
     _ = bFlag;
     _ = z;
     _ = v1;
@@ -56,8 +54,10 @@ internal static void _fts5WriteFlushBtree(ж<libc.TLS> tls, uintptr p, uintptr p
             v1 = __ccgo_ts + 1730;
         }
         z = v1;
-        Xsqlite3_bind_blob(tls, (@unsafe.Pointer.To<TFts5Index>((@unsafe.Pointer)p)).Value.FpIdxWriter, (int32)2, z, (@unsafe.Pointer.To<TFts5SegWriter>((@unsafe.Pointer)pWriter)).Value.Fbtterm.Fn, libc.UintptrFromInt32(0));
-        Xsqlite3_bind_int64(tls, (@unsafe.Pointer.To<TFts5Index>((@unsafe.Pointer)p)).Value.FpIdxWriter, (int32)3, (int64)bFlag + ((int64)(@unsafe.Pointer.To<TFts5SegWriter>((@unsafe.Pointer)pWriter)).Value.FiBtPage).Lsh((int64)(libc.Int32FromInt32(1))));
+        var evalᴛ1 = libc.UintptrFromInt32(0);
+        Xsqlite3_bind_blob(tls, (@unsafe.Pointer.To<TFts5Index>((@unsafe.Pointer)p)).Value.FpIdxWriter, (int32)2, z, (@unsafe.Pointer.To<TFts5SegWriter>((@unsafe.Pointer)pWriter)).Value.Fbtterm.Fn, evalᴛ1);
+        var evalᴛ2 = libc.Int32FromInt32(1);
+        Xsqlite3_bind_int64(tls, (@unsafe.Pointer.To<TFts5Index>((@unsafe.Pointer)p)).Value.FpIdxWriter, (int32)3, (int64)bFlag + ((int64)(@unsafe.Pointer.To<TFts5SegWriter>((@unsafe.Pointer)pWriter)).Value.FiBtPage).Lsh((int64)(evalᴛ2)));
         Xsqlite3_step(tls, (@unsafe.Pointer.To<TFts5Index>((@unsafe.Pointer)p)).Value.FpIdxWriter);
         (@unsafe.Pointer.To<TFts5Index>((@unsafe.Pointer)p)).Value.Frc = Xsqlite3_reset(tls, (@unsafe.Pointer.To<TFts5Index>((@unsafe.Pointer)p)).Value.FpIdxWriter);
         Xsqlite3_bind_null(tls, (@unsafe.Pointer.To<TFts5Index>((@unsafe.Pointer)p)).Value.FpIdxWriter, (int32)2);
@@ -65,16 +65,12 @@ internal static void _fts5WriteFlushBtree(ж<libc.TLS> tls, uintptr p, uintptr p
     (@unsafe.Pointer.To<TFts5SegWriter>((@unsafe.Pointer)pWriter)).Value.FiBtPage = 0;
 }
 
-internal static void _logBadConnection(ж<libc.TLS> tls, uintptr zType) {
-    GoFrame ᒐ = default;
-    try {
-        var bp = tls.Alloc(16);
-        defer(tls.Free, (nint)16, ref ᒐ);
-        Xsqlite3_log(tls, (int32)SQLITE_MISUSE, __ccgo_ts + 1874, libc.VaList(bp + 8, zType));
-    }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-}
+internal static void _logBadConnection(ж<libc.TLS> tls, uintptr zType) { GoFrame ᒐ = default; try {
+    var bp = tls.Alloc(16);
+    defer(tls.Free, (nint)16, ref ᒐ);
+    var evalᴛ1 = libc.VaList(bp + 8, zType);
+    Xsqlite3_log(tls, (int32)SQLITE_MISUSE, __ccgo_ts + 1874, evalᴛ1);
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } }
 
 internal static int32 /*r1*/ _parseDateOrTime(ж<libc.TLS> tls, uintptr context, uintptr zDate, uintptr p) {
     ref var r = ref heap(new float64(), out var Ꮡr);

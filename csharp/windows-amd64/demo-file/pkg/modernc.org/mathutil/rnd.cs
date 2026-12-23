@@ -8,7 +8,6 @@ using fmt = fmt_package;
 using math = math_package;
 using big = go.math.big_package;
 using go.math;
-using static mathutil_package;
 
 partial class mathutil_package {
 
@@ -79,25 +78,23 @@ public static (ж<FC32> r, error err) NewFC32(nint lo, nint hi, bool hq) {
     return (r, err);
 }
 
-} partial class mathutilᴛFC32 {
-
-public static int64 Cycle(this ref FC32 r) {
+internal static int64 Cycle⁔(/*this*/ ref FC32 r) {
     return r.cycle;
 }
 
-public static nint Next(this ref FC32 r) {
+internal static nint Next⁔(/*this*/ ref FC32 r) {
     return r.step(1);
 }
 
-public static int64 Pos(this ref FC32 r) {
+internal static int64 Pos⁔(/*this*/ ref FC32 r) {
     return r.pos;
 }
 
-public static nint Prev(this ref FC32 r) {
+internal static nint Prev⁔(/*this*/ ref FC32 r) {
     return r.step(-1);
 }
 
-public static void Seed(this ref FC32 r, int64 seed) {
+internal static void Seed⁔(/*this*/ ref FC32 r, int64 seed) {
     var u = (uint64)seed;
     r.set = mix(r.primes, ref u);
     var n = (int64)1;
@@ -109,11 +106,12 @@ public static void Seed(this ref FC32 r, int64 seed) {
             v += n;
         }
         n *= p;
-        r.factors[i] = mix(k, ref u);
+        var evalᴛ1 = mix(k, ref u);
+        r.factors[i] = evalᴛ1;
     }
 }
 
-public static void Seek(this ref FC32 r, int64 pos) {
+internal static void Seek⁔(/*this*/ ref FC32 r, int64 pos) {
     if (pos < 0) {
         pos = -pos;
     }
@@ -124,7 +122,7 @@ public static void Seek(this ref FC32 r, int64 pos) {
     }
 }
 
-internal static nint step(this ref FC32 r, nint dir) {
+internal static nint step⁔(/*this*/ ref FC32 r, nint dir) {
     for (;;) {
         var y = (int64)0;
         var pos = r.pos;
@@ -163,8 +161,6 @@ internal static nint step(this ref FC32 r, nint dir) {
         }
     }
 }
-
-} partial class mathutil_package {
 
 internal static slice<int64> /*y*/ delete(slice<int64> set, nint i) {
     slice<int64> y = default;
@@ -271,25 +267,23 @@ public static (ж<FCBig> r, error err) NewFCBig(ж<big.Int> lo, ж<big.Int> hi, 
     return (r, err);
 }
 
-} partial class mathutilᴛFCBig {
-
-public static ж<big.Int> Cycle(this ref FCBig r) {
+internal static ж<big.Int> Cycle⁔(/*this*/ ref FCBig r) {
     return r.cycle;
 }
 
-public static ж<big.Int> Next(this ref FCBig r) {
+internal static ж<big.Int> Next⁔(/*this*/ ref FCBig r) {
     return r.step(1);
 }
 
-public static ж<big.Int> Pos(this ref FCBig r) {
+internal static ж<big.Int> Pos⁔(/*this*/ ref FCBig r) {
     return r.pos;
 }
 
-public static ж<big.Int> Prev(this ref FCBig r) {
+internal static ж<big.Int> Prev⁔(/*this*/ ref FCBig r) {
     return r.step(-1);
 }
 
-public static void Seed(this ref FCBig r, int64 seed) {
+internal static void Seed⁔(/*this*/ ref FCBig r, int64 seed) {
     var u = (uint64)seed;
     r.set = mix(r.primes, ref u);
     var n = big.NewInt(1);
@@ -305,11 +299,12 @@ public static void Seed(this ref FCBig r, int64 seed) {
         }
         pp.SetInt64(p);
         n.Mul(n, pp);
-        r.factors[i] = mixBig(k, ref u);
+        var evalᴛ1 = mixBig(k, ref u);
+        r.factors[i] = evalᴛ1;
     }
 }
 
-public static void Seek(this ref FCBig r, ж<big.Int> Ꮡpos) {
+internal static void Seek⁔(/*this*/ ref FCBig r, ж<big.Int> Ꮡpos) {
     ref var pos = ref Ꮡpos.DerefOrNull();
 
     r.pos.Set(Ꮡpos);
@@ -319,11 +314,13 @@ public static void Seek(this ref FCBig r, ж<big.Int> Ꮡpos) {
     var pp = big.NewInt(0);
     foreach (var (i, p) in range(r.set)) {
         pp.SetInt64(p);
-        r.mods[i] = (nint)mod.Mod(r.pos, pp).Int64();
+        var evalᴛ1 = mod.Mod(r.pos, pp);
+        var evalᴛ2 = evalᴛ1.Int64();
+        r.mods[i] = (nint)evalᴛ2;
     }
 }
 
-internal static ж<big.Int> /*y*/ step(this ref FCBig r, nint dir) {
+internal static ж<big.Int> /*y*/ step⁔(/*this*/ ref FCBig r, nint dir) {
     ж<big.Int> y = default;
 
     y = big.NewInt(0);
@@ -365,8 +362,6 @@ internal static ж<big.Int> /*y*/ step(this ref FCBig r, nint dir) {
         y.SetInt64(0);
     }
 }
-
-} partial class mathutil_package {
 
 internal static slice<ж<big.Int>> /*y*/ deleteBig(slice<ж<big.Int>> set, nint i) {
     slice<ж<big.Int>> y = default;

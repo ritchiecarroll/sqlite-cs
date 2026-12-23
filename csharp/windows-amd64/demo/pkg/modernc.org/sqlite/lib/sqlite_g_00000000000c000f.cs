@@ -7,8 +7,7 @@ using go.modernc.org;
 partial class sqlite3_package {
 
 internal static int32 /*r*/ _compare2pow63(ref libc.TLS tls, uintptr zNum, int32 incr) {
-    int32 c = default;
-    int32 i = default;
+    int32 c = default, i = default;
     uintptr pow63 = default;
     _ = c;
     _ = i;
@@ -20,7 +19,9 @@ internal static int32 /*r*/ _compare2pow63(ref libc.TLS tls, uintptr zNum, int32
         if (!(c == 0 && i < (int32)18)) {
             break;
         }
-        c = ((int32)(~@unsafe.Pointer.To<int8>(__ccgo_ptr(zNum + (uintptr)(i * incr)))) - (int32)(~@unsafe.Pointer.To<int8>(__ccgo_ptr(pow63 + (uintptr)i)))) * (int32)10;
+        var evalᴛ1 = __ccgo_ptr(zNum + (uintptr)(i * incr));
+        var evalᴛ2 = __ccgo_ptr(pow63 + (uintptr)i);
+        c = ((int32)(~@unsafe.Pointer.To<int8>(evalᴛ1)) - (int32)(~@unsafe.Pointer.To<int8>(evalᴛ2))) * (int32)10;
         goto _1;
 _1:;
         i = i + 1;

@@ -8,7 +8,6 @@ using bytes = bytes_package;
 using strings = strings_package;
 using syscall = syscall_package;
 using @unsafe = unsafe_package;
-using static windows_package;
 
 partial class windows_package {
 
@@ -56,28 +55,20 @@ public static @string BytePtrToString(ж<byte> Ꮡp) {
 
 internal static uintptr _zero;
 
-} partial class windowsᴛTimespec {
-
-public static (int64 sec, int64 nsec) Unix(this ref Timespec ts) {
+internal static (int64 sec, int64 nsec) Unix⁔(/*this*/ ref Timespec ts) {
     return ((int64)ts.Sec, (int64)ts.Nsec);
 }
 
-} partial class windowsᴛTimeval {
-
-public static (int64 sec, int64 nsec) Unix(this ref Timeval tv) {
+internal static (int64 sec, int64 nsec) Unix⁔(/*this*/ ref Timeval tv) {
     return ((int64)tv.Sec, (int64)tv.Usec * 1000);
 }
 
-} partial class windowsᴛTimespec {
-
-public static int64 Nano(this ref Timespec ts) {
+internal static int64 Nano⁔(/*this*/ ref Timespec ts) {
     return (int64)ts.Sec * 1000000000 + (int64)ts.Nsec;
 }
 
-} partial class windowsᴛTimeval {
-
-public static int64 Nano(this ref Timeval tv) {
+internal static int64 Nano⁔(/*this*/ ref Timeval tv) {
     return (int64)tv.Sec * 1000000000 + (int64)tv.Usec * 1000;
 }
 
-} // end windowsᴛTimeval
+} // end windows_package

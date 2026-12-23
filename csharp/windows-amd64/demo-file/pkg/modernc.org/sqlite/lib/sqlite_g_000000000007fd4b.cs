@@ -7,8 +7,7 @@ using go.modernc.org;
 partial class sqlite3_package {
 
 internal static void _geopolyAddOneSegment(ref libc.TLS tls, uintptr p, TGeoCoord x0, TGeoCoord y0, TGeoCoord x1, TGeoCoord y1, uint8 side, uint32 idx) {
-    uintptr pEvent = default;
-    uintptr pSeg = default;
+    uintptr pEvent = default, pSeg = default;
     TGeoCoord t = default;
     _ = pEvent;
     _ = pSeg;
@@ -44,18 +43,10 @@ internal static void _geopolyAddOneSegment(ref libc.TLS tls, uintptr p, TGeoCoor
 }
 
 internal static void _geopolyXformFunc(ж<libc.TLS> tls, uintptr context, int32 argc, uintptr argv) {
-    float64 A = default;
-    float64 B = default;
-    float64 C = default;
-    float64 D = default;
-    float64 E = default;
-    float64 F = default;
+    float64 A = default, B = default, C = default, D = default, E = default, F = default;
     int32 ii = default;
     uintptr p = default;
-    TGeoCoord x0 = default;
-    TGeoCoord x1 = default;
-    TGeoCoord y0 = default;
-    TGeoCoord y1 = default;
+    TGeoCoord x0 = default, x1 = default, y0 = default, y1 = default;
     _ = A;
     _ = B;
     _ = C;
@@ -92,7 +83,8 @@ internal static void _geopolyXformFunc(ж<libc.TLS> tls, uintptr context, int32 
 _1:;
             ii = ii + 1;
         }
-        Xsqlite3_result_blob(tls, context, p + 4, (int32)4 + (int32)8 * (@unsafe.Pointer.To<TGeoPoly>((@unsafe.Pointer)p)).Value.FnVertex, (uintptr)(-libc.Int32FromInt32(1)));
+        var evalᴛ1 = libc.Int32FromInt32(1);
+        Xsqlite3_result_blob(tls, context, p + 4, (int32)4 + (int32)8 * (@unsafe.Pointer.To<TGeoPoly>((@unsafe.Pointer)p)).Value.FnVertex, (uintptr)(-evalᴛ1));
         Xsqlite3_free(tls, p);
     }
 }

@@ -1,6 +1,8 @@
 <!-- sqlite-cs:performance -->
 # Performance
 
+These times were measured with go2cs 1.26.11.1. Times for go2cs 1.26.12.1 will replace them.
+
 The converted SQLite is much slower than native Go today. That is expected for code that was C, then Go, and is now
 C# on a different runtime, and it is improving. The table gives seconds. Each time is split into start-up (the time
 before any SQLite work begins) and work (everything after it), so the work column can be compared directly.

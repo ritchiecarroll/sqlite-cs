@@ -2,17 +2,14 @@ namespace go.github.com.remyoudompheng;
 
 using big = math.big_package;
 using math;
-using static bigfft_package;
 
 partial class bigfft_package {
 
 partial struct fermat /*nat*/;
 
-} partial class bigfftᴛfermat {
+internal static @string String⁔(/*this*/ fermat n) { return ((nat)n).String(); }
 
-internal static @string String(this fermat n) { return ((nat)n).String(); }
-
-internal static void norm(this fermat z) {
+internal static void norm⁔(/*this*/ fermat z) {
     nint n = len(z) - 1;
     big.Word c = z[n];
     if (c == 0) {
@@ -36,7 +33,7 @@ internal static void norm(this fermat z) {
     }
 }
 
-internal static void Shift(this fermat z, fermat x, nint k) {
+internal static void Shift⁔(/*this*/ fermat z, fermat x, nint k) {
     if (len(z) != len(x)) {
         throw panic("len(z) != len(x) in Shift");
     }
@@ -85,7 +82,7 @@ internal static void Shift(this fermat z, fermat x, nint k) {
     z.norm();
 }
 
-internal static void ShiftHalf(this fermat z, fermat x, nint k, fermat tmp) {
+internal static void ShiftHalf⁔(/*this*/ fermat z, fermat x, nint k, fermat tmp) {
     nint n = len(z) - 1;
     if (k % 2 == 0) {
         z.Shift(x, k / 2);
@@ -99,7 +96,7 @@ internal static void ShiftHalf(this fermat z, fermat x, nint k, fermat tmp) {
     z.Sub(z, tmp);
 }
 
-internal static fermat Add(this fermat z, fermat x, fermat y) {
+internal static fermat Add⁔(/*this*/ fermat z, fermat x, fermat y) {
     if (len(z) != len(x)) {
         throw panic("Add: len(z) != len(x)");
     }
@@ -108,7 +105,7 @@ internal static fermat Add(this fermat z, fermat x, fermat y) {
     return z;
 }
 
-internal static fermat Sub(this fermat z, fermat x, fermat y) {
+internal static fermat Sub⁔(/*this*/ fermat z, fermat x, fermat y) {
     if (len(z) != len(x)) {
         throw panic("Add: len(z) != len(x)");
     }
@@ -125,7 +122,7 @@ internal static fermat Sub(this fermat z, fermat x, fermat y) {
     return z;
 }
 
-internal static fermat Mul(this fermat z, fermat x, fermat y) {
+internal static fermat Mul⁔(/*this*/ fermat z, fermat x, fermat y) {
     if (len(x) != len(y)) {
         throw panic("Mul: len(x) != len(y)");
     }
@@ -175,8 +172,6 @@ internal static fermat Mul(this fermat z, fermat x, fermat y) {
     z.norm();
     return z;
 }
-
-} partial class bigfft_package {
 
 internal static void basicMul(fermat z, fermat x, fermat y) {
     for (nint i = 0; i < len(z); i++) {

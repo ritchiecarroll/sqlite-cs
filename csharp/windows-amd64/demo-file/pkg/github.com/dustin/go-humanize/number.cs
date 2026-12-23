@@ -5,7 +5,7 @@ using strconv = strconv_package;
 
 partial class humanize_package {
 
-internal static array<float64> renderFloatPrecisionMultipliers = new float64[]{
+internal static array<float64> renderFloatPrecisionMultipliers = array<float64>([
     1D,
     10D,
     100D,
@@ -16,8 +16,8 @@ internal static array<float64> renderFloatPrecisionMultipliers = new float64[]{
     10000000D,
     100000000D,
     1000000000D
-}.array();
-internal static array<float64> renderFloatPrecisionRounders = new float64[]{
+]);
+internal static array<float64> renderFloatPrecisionRounders = array<float64>([
     0.5D,
     0.05D,
     0.005D,
@@ -28,11 +28,9 @@ internal static array<float64> renderFloatPrecisionRounders = new float64[]{
     0.00000005D,
     0.000000005D,
     0.0000000005D
-}.array();
+]);
 
 public static @string FormatFloat(@string format, float64 n) {
-    var formatIndxᴷ = new stackAppend<nint>();
-
     if (math.IsNaN(n)) {
         return "NaN";
     }
@@ -58,7 +56,7 @@ public static @string FormatFloat(@string format, float64 n) {
         var formatIndx = slice<nint>([]);
         foreach (var (i, @char) in range(formatΔ1)) {
             if (@char != '#' && @char != '0') {
-                formatIndx = append(formatIndxᴷ, formatIndx, i);
+                formatIndx = append(formatIndx, i);
             }
         }
 

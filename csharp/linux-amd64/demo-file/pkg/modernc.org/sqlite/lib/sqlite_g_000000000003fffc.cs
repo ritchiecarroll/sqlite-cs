@@ -32,7 +32,8 @@ public static readonly ж<uintptr> ᏑXsqlite3_temp_directory = new StaticBox<ui
 public static ref uintptr Xsqlite3_temp_directory => ref ((StaticBox<uintptr>)ᏑXsqlite3_temp_directory).ValueSlot;
 
 public static int32 /*r*/ Xsqlite3_vtab_on_conflict(ж<libc.TLS> tls, uintptr db) {
-    return libc.Int32FromUint8(_aMap[libc.Int32FromUint8((@unsafe.Pointer.To<Tsqlite3>((@unsafe.Pointer)db)).Value.FvtabOnConflict) - (int32)1]);
+    var evalᴛ1 = libc.Int32FromUint8((@unsafe.Pointer.To<Tsqlite3>((@unsafe.Pointer)db)).Value.FvtabOnConflict);
+    return libc.Int32FromUint8(_aMap[evalᴛ1 - (int32)1]);
 }
 
 internal static UntypedInt _POSIX_JOB_CONTROL => 1;
@@ -55,8 +56,7 @@ internal static int32 /*r*/ _dotlockClose(ж<libc.TLS> tls, uintptr id) {
 }
 
 internal static int32 /*r*/ _full_fsync(ж<libc.TLS> tls, int32 fd, int32 fullSync, int32 dataOnly) {
-    int32 rc = default;
-    int32 v1 = default;
+    int32 rc = default, v1 = default;
     _ = rc;
     _ = v1;
     _ = fullSync;
@@ -73,7 +73,7 @@ internal static int32 /*r*/ _full_fsync(ж<libc.TLS> tls, int32 fd, int32 fullSy
     return rc;
 }
 
-[GoInit] internal static void initΔ6() {
+internal static void initΔ6() {
     @unsafe.Pointer p = @unsafe.Pointer.FromBox(Ꮡ_dotlockIoFinder);
     (@unsafe.Pointer.To<uintptr>(@unsafe.Add(p, 0))).Value = __ccgo_fp(_dotlockIoFinderImpl);
 }

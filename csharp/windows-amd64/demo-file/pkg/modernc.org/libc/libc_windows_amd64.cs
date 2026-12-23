@@ -18,7 +18,7 @@ using go.golib;
 using go.modernc.org.libc;
 using go.modernc.org.libc.sys;
 using golang.org.x.sys;
-using ꓸꓸꓸany = Span<any>;
+using ꓸꓸꓸany = variadic<any>;
 
 partial class libc_package {
 
@@ -99,14 +99,18 @@ public static partial typesꓸOff_t Xlseek64(ж<TLS> t, int32 fd, typesꓸOff_t 
     var (n, err) = windows.Seek(f.Handle, offset, (nint)whence);
     if (err != nil) {
         if (dmesgs) {
-            dmesg("%v: fd %v, off %#x, whence %v: %v", origin(1), f._fd, offset, whenceStr(whence), n);
+            var evalᴛ1 = origin(1);
+            var evalᴛ2 = whenceStr(whence);
+            dmesg("%v: fd %v, off %#x, whence %v: %v", evalᴛ1, f._fd, offset, evalᴛ2, n);
         }
         t.setErrno(err);
         return -1;
     }
 
     if (dmesgs) {
-        dmesg("%v: fd %v, off %#x, whence %v: ok", origin(1), f._fd, offset, whenceStr(whence));
+        var evalᴛ3 = origin(1);
+        var evalᴛ4 = whenceStr(whence);
+        dmesg("%v: fd %v, off %#x, whence %v: ok", evalᴛ3, f._fd, offset, evalᴛ4);
     }
     return n;
 }
@@ -350,36 +354,31 @@ public static partial int64 XSendMessageTimeoutW(ж<TLS> t, params ꓸꓸꓸany 
     throw panic(todo(""));
 }
 
-public static partial size_t Xstrspn(ж<TLS> tls, uintptr s, uintptr c) {
-    GoFrame ᒐ = default;
-    try {
-        if (__ccgo_strace) {
-            trc("tls=%v s=%v c=%v, (%v:)", tls.OrTypedNil(), s, c, origin(2));
-        }
-        var bp = tls.Alloc(32);
-        defer(tls.Free, (nint)32, ref ᒐ);
+public static partial size_t Xstrspn(ж<TLS> tls, uintptr s, uintptr c) { GoFrame ᒐ = default; try {
+    if (__ccgo_strace) {
+        trc("tls=%v s=%v c=%v, (%v:)", tls.OrTypedNil(), s, c, origin(2));
+    }
+    var bp = tls.Alloc(32);
+    defer(tls.Free, (nint)32, ref ᒐ);
 
-        uintptr a = s;
-        @unsafe.Pointer.StoreArray<size_t>((@unsafe.Pointer)bp, 4, new array<size_t>(4){[0] = (uint64)0});
+    uintptr a = s;
+    @unsafe.Pointer.StoreArray<size_t>((@unsafe.Pointer)bp, 4, new array<size_t>(4){[0] = (uint64)0});
 
-        if (!((int32)(~@unsafe.Pointer.To<int8>((@unsafe.Pointer)c)) != 0)) {
-            return (uint64)0;
-        }
-        if (!((int32)(~@unsafe.Pointer.To<int8>((@unsafe.Pointer)(c + 1))) != 0)) {
-            for (; (int32)(~@unsafe.Pointer.To<int8>((@unsafe.Pointer)s)) == (int32)(~@unsafe.Pointer.To<int8>((@unsafe.Pointer)c)); s++) {
-            }
-            return (size_t)(((int64)s - (int64)a) / 1);
-        }
-
-        for (; ~@unsafe.Pointer.To<int8>((@unsafe.Pointer)c) != 0 && AssignOrPtrUint64(bp + (uintptr)(((size_t)(~@unsafe.Pointer.To<uint8>((@unsafe.Pointer)c))) / ((uint64)8 * (uint64)/* unsafe.Sizeof(size_t(0)) */ (uintptr)8)) * 8, ((size_t)(uint64)1) << (int)(((size_t)(~@unsafe.Pointer.To<uint8>((@unsafe.Pointer)c))) % ((uint64)8 * (uint64)/* unsafe.Sizeof(size_t(0)) */ (uintptr)8))) != 0; c++) {
-        }
-        for (; ~@unsafe.Pointer.To<int8>((@unsafe.Pointer)s) != 0 && (size_t)(~@unsafe.Pointer.To<size_t>((@unsafe.Pointer)(bp + (uintptr)(((size_t)(~@unsafe.Pointer.To<uint8>((@unsafe.Pointer)s))) / ((uint64)8 * (uint64)/* unsafe.Sizeof(size_t(0)) */ (uintptr)8)) * 8)) & (((size_t)(uint64)1) << (int)(((size_t)(~@unsafe.Pointer.To<uint8>((@unsafe.Pointer)s))) % ((uint64)8 * (uint64)/* unsafe.Sizeof(size_t(0)) */ (uintptr)8)))) != 0; s++) {
+    if (!((int32)(~@unsafe.Pointer.To<int8>((@unsafe.Pointer)c)) != 0)) {
+        return (uint64)0;
+    }
+    if (!((int32)(~@unsafe.Pointer.To<int8>((@unsafe.Pointer)(c + 1))) != 0)) {
+        for (; (int32)(~@unsafe.Pointer.To<int8>((@unsafe.Pointer)s)) == (int32)(~@unsafe.Pointer.To<int8>((@unsafe.Pointer)c)); s++) {
         }
         return (size_t)(((int64)s - (int64)a) / 1);
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); return default; }
-    finally { ᒐ.Run(); }
-}
+
+    for (; ~@unsafe.Pointer.To<int8>((@unsafe.Pointer)c) != 0 && AssignOrPtrUint64(bp + (uintptr)(((size_t)(~@unsafe.Pointer.To<uint8>((@unsafe.Pointer)c))) / ((uint64)8 * (uint64)/* unsafe.Sizeof(size_t(0)) */ (uintptr)8)) * 8, ((size_t)(uint64)1) << (int)(((size_t)(~@unsafe.Pointer.To<uint8>((@unsafe.Pointer)c))) % ((uint64)8 * (uint64)/* unsafe.Sizeof(size_t(0)) */ (uintptr)8))) != 0; c++) {
+    }
+    for (; ~@unsafe.Pointer.To<int8>((@unsafe.Pointer)s) != 0 && (size_t)(~@unsafe.Pointer.To<size_t>((@unsafe.Pointer)(bp + (uintptr)(((size_t)(~@unsafe.Pointer.To<uint8>((@unsafe.Pointer)s))) / ((uint64)8 * (uint64)/* unsafe.Sizeof(size_t(0)) */ (uintptr)8)) * 8)) & (((size_t)(uint64)1) << (int)(((size_t)(~@unsafe.Pointer.To<uint8>((@unsafe.Pointer)s))) % ((uint64)8 * (uint64)/* unsafe.Sizeof(size_t(0)) */ (uintptr)8)))) != 0; s++) {
+    }
+    return (size_t)(((int64)s - (int64)a) / 1);
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); return default; } finally { ᒐ.Run(); } }
 
 public static partial float64 Xstrtod(ж<TLS> t, uintptr s, uintptr p) {
     if (__ccgo_strace) {

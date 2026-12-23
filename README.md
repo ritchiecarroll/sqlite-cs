@@ -25,15 +25,15 @@ The status below is measured, and it changes as the work moves. It is stated as 
 |---|---|---|
 | Native Go build and its own tests | **pass**: 432 tests pass, 4 skip, 0 fail (`go test -count=1 .`, Go 1.26.10, 701 s) | **pass**: 438 tests pass, 3 skip, 0 fail (`go test -count=1 .`, Go 1.26.11, 495 s) |
 | Conversion to C# | **completes** (`go2cs -recurse=nuget`) | **completes** (`go2cs -recurse=nuget`) |
-| C# build | **builds**, no stand-ins (go2cs 1.26.11.1, the published standard library) | **builds**, no stand-ins (go2cs 1.26.11.1, the published standard library) |
-| The demo, converted | output **byte-identical** to native Go, no stand-ins | output **byte-identical** to native Go, no stand-ins |
-| The file-backed demo, converted | output **byte-identical** to native Go in both journal modes, no stand-ins | output **byte-identical** to native Go in both journal modes, no stand-ins |
-| [SQLite's own tests, converted](TESTS.md) | **match native** `go test` in three of four test packages; in the root package one test, `TestVec`, **fails** (a known issue, fix in progress), on windows/amd64 at go2cs master | **match native** `go test` in all four test packages, one test disclosed, on linux/amd64 at go2cs master (fixes newer than 1.26.11.1) |
+| C# build | **builds**, 0 errors, no stand-ins (go2cs 1.26.12.1) | **builds**, 0 errors, no stand-ins (go2cs 1.26.12.1) |
+| The demo, converted | output **byte-identical** to native Go (measured with go2cs 1.26.11.1) | output **byte-identical** to native Go (go2cs 1.26.12.1) |
+| The file-backed demo, converted | output **byte-identical** to native Go in both journal modes (measured with go2cs 1.26.11.1) | output **byte-identical** to native Go in both journal modes (go2cs 1.26.12.1) |
+| [SQLite's own tests, converted](TESTS.md) | **match native** `go test` in all four test packages: 461 of 461 results (at go2cs commit `6ff6fd60b1`) | **match native** `go test` in all four test packages, one test disclosed (go2cs 1.26.12.1) |
 
-The demo runs were measured on 2026-11-20 with Go 1.26.11, the .NET 10 SDK and the go2cs 1.26.11.1 release,
-unmodified, comparing the converted program's output with the native program's using `cmp`. The Linux runs are on
-Ubuntu 24.04 (x64). On both operating systems the standard library comes from the `go.*` 1.26.11.1 packages on
-nuget.org, with no local package feed and no go2cs clone.
+The Linux builds and demo runs were measured on 2026-12-23 with go2cs 1.26.12.1, Go 1.26.12 and the .NET 10 SDK,
+comparing the converted program's output with the native program's using `cmp`, with the standard library from the
+`go.*` 1.26.12.1 packages. The Windows trees are built at go2cs 1.26.12.1 too; the Windows demo runs were last
+measured on 2026-11-20 with go2cs 1.26.11.1.
 
 In the file-backed demo's WAL pass on Linux (traced on 2026-11-15), the converted program opens, maps and locks
 SQLite's shared-memory file (`-shm`) exactly as the native program does, call for call, as traced with `strace`:
@@ -63,7 +63,7 @@ pointers kept as numbers (S1), assembly bodies outside the standard library (S21
 arrays read through `unsafe.Pointer` (S22).
 
 With those fixed, the demo was run, and each further failure became a wall, W1-W18 and L1. The go2cs 1.26.11.1 release
-fixes them, except W18 on Windows, which the `-inline-arrays` option under [Reproduce](#reproduce) answers.
+fixes them, except W18 on Windows, which needed the `-inline-arrays` option; go2cs 1.26.12.1 handles it by itself.
 [repros/](repros/README.md#walls-met-running-the-demo) lists them.
 
 ## What is converted
@@ -82,8 +82,9 @@ fixes them, except W18 on Windows, which the `-inline-arrays` option under [Repr
 | github.com/remyoudompheng/bigfft | 2023-01-29 | big-number multiplication |
 
 On windows/amd64 the closure is 23 packages and about 407,000 lines of Go (14 MB); `modernc.org/sqlite/lib` alone is
-331,000 lines. The Go standard library is not converted here: go2cs ships it already converted. On linux/amd64,
-`github.com/google/uuid` is referenced as its published NuGet package rather than converted.
+331,000 lines. The Go standard library is not converted here: go2cs ships it already converted. On linux/amd64 the
+closure also holds `github.com/google/uuid`, which go2cs converts from source until a package built for 1.26.12.1
+is published.
 
 ## What makes this conversion hard
 
@@ -95,7 +96,7 @@ class found here is recorded and fixed in go2cs where it can be.
 
 ## Reproduce
 
-Requirements: Go 1.26.11, the .NET 10 SDK, and the go2cs tool 1.26.11.1 (`dotnet tool install -g go2cs`). No clone of
+Requirements: Go 1.26.12, the .NET 10 SDK, and the go2cs tool 1.26.12.1 (`dotnet tool install -g go2cs`). No clone of
 go2cs is needed.
 
 The demo opens an in-memory database through `database/sql`, creates a table, inserts three rows and queries them. It
@@ -117,12 +118,8 @@ To convert it with its whole module closure, run go2cs from inside the demo's fo
 
 ```
 cd <demo>
-go2cs -recurse=nuget -inline-arrays=modernc.org/libc#largeInteger <demo> <out>
+go2cs -recurse=nuget <demo> <out>
 ```
-
-On Windows, libc's `largeInteger` must be an inline array on both sides of the libc/sqlite3 boundary, which the
-`-inline-arrays` option asks for; a later go2cs derives it by itself. On Linux the converted C# is the same with or
-without it.
 
 Build the converted demo. The standard library is restored from nuget.org. The generated `Directory.Build.props`
 already selects the target the tree was converted for, so the same command builds on Windows and on Linux:
@@ -147,6 +144,13 @@ build and compare it the same way, with `demo/file/` as `<demo>`; its project is
 The trees in [csharp/](csharp/) are the output of this conversion, with the exact command and environment recorded in
 [csharp/PROVENANCE.md](csharp/PROVENANCE.md), so a tree can also be built and run directly without converting it
 yourself.
+
+## Provenance
+
+- **Converted:** with `go2cs -recurse=nuget`, go2cs 1.26.12.1, once per demo and target;
+  [csharp/PROVENANCE.md](csharp/PROVENANCE.md) records the command and the environment.
+- **Built:** against go.* `1.26.12.1` with the .NET 10 SDK.
+- **Compared:** against go1.26.12 building the same Go sources, unmodified.
 
 ## Licenses
 

@@ -20,7 +20,7 @@ internal static void initᴛosPageMask() { osPageMask = osPageSize - 1; }
 internal static nint osPageSize = os.Getpagesize();
 internal static nint mmapGranularity = osPageSize;
 
-internal static error unmap(uintptr addr, nint size) {
+internal static partial error unmap(uintptr addr, nint size) {
     return unix.MunmapPtr((@unsafe.Pointer)addr, (uintptr)size);
 }
 

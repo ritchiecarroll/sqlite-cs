@@ -7,8 +7,7 @@ using go.modernc.org;
 partial class sqlite3_package {
 
 public static int32 /*r*/ Xsqlite3_open16(ж<libc.TLS> tls, uintptr zFilename, uintptr ppDb) {
-    uintptr pVal = default;
-    uintptr zFilename8 = default;
+    uintptr pVal = default, zFilename8 = default;
     int32 rc = default;
     Tu8 v1 = default;
     _ = pVal;
@@ -42,84 +41,79 @@ public static int32 /*r*/ Xsqlite3_open16(ж<libc.TLS> tls, uintptr zFilename, u
 
 internal static UntypedInt __BYTE_ORDER => 1234;
 
-internal static void _checkList(ж<libc.TLS> tls, uintptr pCheck, int32 isFreeList, TPgno iPage, Tu32 N) {
-    GoFrame ᒐ = default;
-    try {
-        var bp = tls.Alloc(48);
-        defer(tls.Free, (nint)48, ref ᒐ);
-        Tu32 expected = default;
-        Tu32 n = default;
-        int32 i = default;
-        int32 nErrAtStart = default;
-        TPgno iFreePage = default;
-        uintptr pOvflData = default;
-        uintptr v2 = default;
-        uintptr _ᴛ1 = default;
-        _ = expected;
-        _ = i;
-        _ = iFreePage;
-        _ = n;
-        _ = nErrAtStart;
-        _ = pOvflData;
-        _ = v2;
-        expected = N;
-        nErrAtStart = (@unsafe.Pointer.To<TIntegrityCk>((@unsafe.Pointer)pCheck)).Value.FnErr;
-        while (iPage != (uint32)0 && (@unsafe.Pointer.To<TIntegrityCk>((@unsafe.Pointer)pCheck)).Value.FmxErr != 0) {
-            if (_checkRef(tls, pCheck, iPage) != 0) {
-                break;
+internal static void _checkList(ж<libc.TLS> tls, uintptr pCheck, int32 isFreeList, TPgno iPage, Tu32 N) { GoFrame ᒐ = default; try {
+    var bp = tls.Alloc(48);
+    defer(tls.Free, (nint)48, ref ᒐ);
+    Tu32 expected = default, n = default;
+    int32 i = default, nErrAtStart = default;
+    TPgno iFreePage = default;
+    uintptr pOvflData = default, v2 = default;
+    uintptr _ᴛ1 = default;
+    _ = expected;
+    _ = i;
+    _ = iFreePage;
+    _ = n;
+    _ = nErrAtStart;
+    _ = pOvflData;
+    _ = v2;
+    expected = N;
+    nErrAtStart = (@unsafe.Pointer.To<TIntegrityCk>((@unsafe.Pointer)pCheck)).Value.FnErr;
+    while (iPage != (uint32)0 && (@unsafe.Pointer.To<TIntegrityCk>((@unsafe.Pointer)pCheck)).Value.FmxErr != 0) {
+        if (_checkRef(tls, pCheck, iPage) != 0) {
+            break;
+        }
+        N = N - 1;
+        if (_sqlite3PagerGet(tls, (@unsafe.Pointer.To<TIntegrityCk>((@unsafe.Pointer)pCheck)).Value.FpPager, iPage, bp, 0) != 0) {
+            var evalᴛ1 = libc.VaList(bp + 16, iPage);
+            _checkAppendMsg(tls, pCheck, __ccgo_ts + 4527, evalᴛ1);
+            break;
+        }
+        pOvflData = _sqlite3PagerGetData(ref (tls).DerefOrNull(), ~@unsafe.Pointer.To<uintptr>(__ccgo_ptr(bp)));
+        if (isFreeList != 0) {
+            n = _sqlite3Get4byte(ref (tls).DerefOrNull(), (@unsafe.Pointer)(pOvflData + 4));
+            if ((@unsafe.Pointer.To<TBtShared>((@unsafe.Pointer)(@unsafe.Pointer.To<TIntegrityCk>((@unsafe.Pointer)pCheck)).Value.FpBt)).Value.FautoVacuum != 0) {
+                _checkPtrmap(tls, pCheck, iPage, (uint8)PTRMAP_FREEPAGE, (uint32)0);
             }
-            N = N - 1;
-            if (_sqlite3PagerGet(tls, (@unsafe.Pointer.To<TIntegrityCk>((@unsafe.Pointer)pCheck)).Value.FpPager, iPage, bp, 0) != 0) {
-                _checkAppendMsg(tls, pCheck, __ccgo_ts + 4527, libc.VaList(bp + 16, iPage));
-                break;
-            }
-            pOvflData = _sqlite3PagerGetData(ref (tls).DerefOrNull(), ~@unsafe.Pointer.To<uintptr>(__ccgo_ptr(bp)));
-            if (isFreeList != 0) {
-                n = _sqlite3Get4byte(ref (tls).DerefOrNull(), (@unsafe.Pointer)(pOvflData + 4));
-                if ((@unsafe.Pointer.To<TBtShared>((@unsafe.Pointer)(@unsafe.Pointer.To<TIntegrityCk>((@unsafe.Pointer)pCheck)).Value.FpBt)).Value.FautoVacuum != 0) {
-                    _checkPtrmap(tls, pCheck, iPage, (uint8)PTRMAP_FREEPAGE, (uint32)0);
-                }
-                if (n > (@unsafe.Pointer.To<TBtShared>((@unsafe.Pointer)(@unsafe.Pointer.To<TIntegrityCk>((@unsafe.Pointer)pCheck)).Value.FpBt)).Value.FusableSize / (uint32)4 - (uint32)2) {
-                    _checkAppendMsg(tls, pCheck, __ccgo_ts + 4549, libc.VaList(bp + 16, iPage));
-                    N = N - 1;
-                } else {
-                    i = 0;
-                    for (;;) {
-                        if (!(i < libc.Int32FromUint32(n))) {
-                            break;
-                        }
-                        iFreePage = _sqlite3Get4byte(ref (tls).DerefOrNull(), (@unsafe.Pointer)(pOvflData + (uintptr)((int32)8 + i * (int32)4)));
-                        if ((@unsafe.Pointer.To<TBtShared>((@unsafe.Pointer)(@unsafe.Pointer.To<TIntegrityCk>((@unsafe.Pointer)pCheck)).Value.FpBt)).Value.FautoVacuum != 0) {
-                            _checkPtrmap(tls, pCheck, iFreePage, (uint8)PTRMAP_FREEPAGE, (uint32)0);
-                        }
-                        _checkRef(tls, pCheck, iFreePage);
-                        goto _1;
-_1:;
-                        i = i + 1;
+            if (n > (@unsafe.Pointer.To<TBtShared>((@unsafe.Pointer)(@unsafe.Pointer.To<TIntegrityCk>((@unsafe.Pointer)pCheck)).Value.FpBt)).Value.FusableSize / (uint32)4 - (uint32)2) {
+                var evalᴛ2 = libc.VaList(bp + 16, iPage);
+                _checkAppendMsg(tls, pCheck, __ccgo_ts + 4549, evalᴛ2);
+                N = N - 1;
+            } else {
+                i = 0;
+                for (;;) {
+                    if (!(i < libc.Int32FromUint32(n))) {
+                        break;
                     }
-                    N = N - n;
+                    iFreePage = _sqlite3Get4byte(ref (tls).DerefOrNull(), (@unsafe.Pointer)(pOvflData + (uintptr)((int32)8 + i * (int32)4)));
+                    if ((@unsafe.Pointer.To<TBtShared>((@unsafe.Pointer)(@unsafe.Pointer.To<TIntegrityCk>((@unsafe.Pointer)pCheck)).Value.FpBt)).Value.FautoVacuum != 0) {
+                        _checkPtrmap(tls, pCheck, iFreePage, (uint8)PTRMAP_FREEPAGE, (uint32)0);
+                    }
+                    _checkRef(tls, pCheck, iFreePage);
+                    goto _1;
+_1:;
+                    i = i + 1;
                 }
-            } else {
-                if ((@unsafe.Pointer.To<TBtShared>((@unsafe.Pointer)(@unsafe.Pointer.To<TIntegrityCk>((@unsafe.Pointer)pCheck)).Value.FpBt)).Value.FautoVacuum != 0 && N > (uint32)0) {
-                    i = libc.Int32FromUint32(_sqlite3Get4byte(ref (tls).DerefOrNull(), (@unsafe.Pointer)pOvflData));
-                    _checkPtrmap(tls, pCheck, libc.Uint32FromInt32(i), (uint8)PTRMAP_OVERFLOW2, iPage);
-                }
+                N = N - n;
             }
-            iPage = _sqlite3Get4byte(ref (tls).DerefOrNull(), (@unsafe.Pointer)pOvflData);
-            _sqlite3PagerUnref(tls, ~@unsafe.Pointer.To<uintptr>(__ccgo_ptr(bp)));
-        }
-        if (N != 0 && nErrAtStart == (@unsafe.Pointer.To<TIntegrityCk>((@unsafe.Pointer)pCheck)).Value.FnErr) {
-            if (isFreeList != 0) {
-                v2 = __ccgo_ts + 4588;
-            } else {
-                v2 = __ccgo_ts + 4593;
+        } else {
+            if ((@unsafe.Pointer.To<TBtShared>((@unsafe.Pointer)(@unsafe.Pointer.To<TIntegrityCk>((@unsafe.Pointer)pCheck)).Value.FpBt)).Value.FautoVacuum != 0 && N > (uint32)0) {
+                i = libc.Int32FromUint32(_sqlite3Get4byte(ref (tls).DerefOrNull(), (@unsafe.Pointer)pOvflData));
+                _checkPtrmap(tls, pCheck, libc.Uint32FromInt32(i), (uint8)PTRMAP_OVERFLOW2, iPage);
             }
-            _checkAppendMsg(tls, pCheck, __ccgo_ts + 4614, libc.VaList(bp + 16, v2, expected - N, expected));
         }
+        iPage = _sqlite3Get4byte(ref (tls).DerefOrNull(), (@unsafe.Pointer)pOvflData);
+        _sqlite3PagerUnref(tls, ~@unsafe.Pointer.To<uintptr>(__ccgo_ptr(bp)));
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-}
+    if (N != 0 && nErrAtStart == (@unsafe.Pointer.To<TIntegrityCk>((@unsafe.Pointer)pCheck)).Value.FnErr) {
+        if (isFreeList != 0) {
+            v2 = __ccgo_ts + 4588;
+        } else {
+            v2 = __ccgo_ts + 4593;
+        }
+        var evalᴛ3 = libc.VaList(bp + 16, v2, expected - N, expected);
+        _checkAppendMsg(tls, pCheck, __ccgo_ts + 4614, evalᴛ3);
+    }
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } }
 
 internal static int32 /*r1*/ _parseDateOrTime(ж<libc.TLS> tls, uintptr context, uintptr zDate, uintptr p) {
     ref var r = ref heap(new float64(), out var Ꮡr);

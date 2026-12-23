@@ -156,8 +156,7 @@ internal static void archInit() {
         X86.HasLZCNT = isSet(ecxExt1, cpuid_LZCNT);
     }
 
-    bool osSupportsAVX = default;
-    bool osSupportsAVX512 = default;
+    bool osSupportsAVX = default, osSupportsAVX512 = default;
     if (X86.HasOSXSAVE) {
         var (eax, _) = xgetbv();
         osSupportsAVX = isSet(eax, (uint32)1 << 1) && isSet(eax, (uint32)1 << 2);

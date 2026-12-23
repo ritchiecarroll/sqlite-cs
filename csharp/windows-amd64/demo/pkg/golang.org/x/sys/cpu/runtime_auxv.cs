@@ -8,7 +8,7 @@ partial class cpu_package {
 
 internal static Func<slice<uintptr>> getAuxvFn;
 
-internal static slice<uintptr> getAuxv() {
+internal static partial slice<uintptr> getAuxv() {
     if (getAuxvFn == nil) {
         return default;
     }

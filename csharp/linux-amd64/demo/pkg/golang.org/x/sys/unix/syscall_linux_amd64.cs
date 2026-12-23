@@ -5,7 +5,6 @@
 namespace go.golang.org.x.sys;
 
 using syscall = syscall_package;
-using static unix_package;
 
 partial class unix_package {
 
@@ -57,41 +56,29 @@ internal static Timeval setTimeval(int64 sec, int64 usec) {
     return new Timeval(Sec: sec, Usec: usec);
 }
 
-} partial class unixᴛPtraceRegs {
+internal static uint64 PC⁔(/*this*/ ref PtraceRegs r) { return r.Rip; }
 
-public static uint64 PC(this ref PtraceRegs r) { return r.Rip; }
+internal static void SetPC⁔(/*this*/ ref PtraceRegs r, uint64 pc) { r.Rip = pc; }
 
-public static void SetPC(this ref PtraceRegs r, uint64 pc) { r.Rip = pc; }
-
-} partial class unixᴛIovec {
-
-public static void SetLen(this ref Iovec iov, nint length) {
+internal static void SetLen⁔(/*this*/ ref Iovec iov, nint length) {
     iov.Len = (uint64)length;
 }
 
-} partial class unixᴛMsghdr {
-
-public static void SetControllen(this ref Msghdr msghdr, nint length) {
+internal static void SetControllen⁔(/*this*/ ref Msghdr msghdr, nint length) {
     msghdr.Controllen = (uint64)length;
 }
 
-public static void SetIovlen(this ref Msghdr msghdr, nint length) {
+internal static void SetIovlen⁔(/*this*/ ref Msghdr msghdr, nint length) {
     msghdr.Iovlen = (uint64)length;
 }
 
-} partial class unixᴛCmsghdr {
-
-public static void SetLen(this ref Cmsghdr cmsg, nint length) {
+internal static void SetLen⁔(/*this*/ ref Cmsghdr cmsg, nint length) {
     cmsg.Len = (uint64)length;
 }
 
-} partial class unixᴛRawSockaddrNFCLLCP {
-
-public static void SetServiceNameLen(this ref RawSockaddrNFCLLCP rsa, nint length) {
+internal static void SetServiceNameLen⁔(/*this*/ ref RawSockaddrNFCLLCP rsa, nint length) {
     rsa.Service_name_len = (uint64)length;
 }
-
-} partial class unix_package {
 
 public static error KexecFileLoad(nint kernelFd, nint initrdFd, @string cmdline, nint flags) {
     nint cmdlineLen = len(cmdline);

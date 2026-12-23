@@ -6,7 +6,7 @@ namespace go.modernc.org;
 
 partial class mathutil_package {
 
-[GoLazy] partial class lazyᴛpopcnt { internal static array<byte> popcnt = new byte[]{
+[GoLazy] partial class lazyᴛpopcnt { internal static array<byte> popcnt = array<byte>([
     0, 1, 1, 2, 1, 2, 2, 3, 1, 2, 2, 3, 2, 3, 3, 4,
     1, 2, 2, 3, 2, 3, 3, 4, 2, 3, 3, 4, 3, 4, 4, 5,
     1, 2, 2, 3, 2, 3, 3, 4, 2, 3, 3, 4, 3, 4, 4, 5,
@@ -23,8 +23,8 @@ partial class mathutil_package {
     3, 4, 4, 5, 4, 5, 5, 6, 4, 5, 5, 6, 5, 6, 6, 7,
     3, 4, 4, 5, 4, 5, 5, 6, 4, 5, 5, 6, 5, 6, 6, 7,
     4, 5, 5, 6, 5, 6, 6, 7, 5, 6, 6, 7, 6, 7, 7, 8
-}.array(); }
-[GoLazy] partial class lazyᴛlog2 { internal static array<nint> log2 = new nint[]{
+]); }
+[GoLazy] partial class lazyᴛlog2 { internal static array<nint> log2 = array<nint>([
     -1, 0, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3,
 
     4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4,
@@ -45,8 +45,8 @@ partial class mathutil_package {
     7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7,
     7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7,
     7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7
-}.array(); }
-[GoLazy] partial class lazyᴛliars { internal static array<uint32> liars = new uint32[]{
+]); }
+[GoLazy] partial class lazyᴛliars { internal static array<uint32> liars = array<uint32>([
     31621, 42799, 49141, 49981, 65077, 65281, 80581, 83333, 88357, 90751,
     104653, 130561, 164737, 188057, 194221, 196093, 215749, 219781, 220729, 253241,
     256999, 271951, 280601, 282133, 357761, 390937, 458989, 486737, 489997, 514447,
@@ -413,8 +413,8 @@ partial class mathutil_package {
     4192060699U, 4195843037U, 4196323561U, 4204344601U, 4206006229U, 4206295433U, 4212105409U, 4215885697U, 4218900001U, 4220122321U,
     4232966251U, 4234224601U, 4237212061U, 4243744201U, 4244022301U, 4244663651U, 4247990917U, 4250920459U, 4251904273U, 4255695013U,
     4257003353U, 4261352869U, 4271267333U, 4275011401U, 4277526901U, 4278305651U, 4282867213U, 4285148981U, 4293088801U, 4294901761U
-}.array(); }
-[GoLazy] partial class lazyᴛprimes16 { internal static array<byte> primes16 = new byte[]{
+]); }
+[GoLazy] partial class lazyᴛprimes16 { internal static array<byte> primes16 = array<byte>([
     2, 1, 1, 2, 1, 2, 1, 4, 3, 2,
     1, 2, 1, 4, 3, 2, 1, 2, 1, 4,
     3, 2, 1, 6, 5, 4, 3, 2, 1, 2,
@@ -6969,7 +6969,7 @@ partial class mathutil_package {
     9, 8, 7, 6, 5, 4, 3, 2, 1, 2,
     1, 0, 0, 0, 0, 0, 0, 0, 0, 0,
     0, 0, 0, 0, 0, 0
-}.array(); }
+]); }
 
 partial struct lohiᴛ1 /*dyn*/ {
     internal nint lo, hi;
@@ -6977,7 +6977,7 @@ partial struct lohiᴛ1 /*dyn*/ {
 internal static readonly ж<array<lohiᴛ1>> Ꮡlohi = new StaticBox<array<lohiᴛ1>>(new array<lohiᴛ1>(256));
 internal static ref array<lohiᴛ1> lohi => ref ((StaticBox<array<lohiᴛ1>>)Ꮡlohi).ValueSlot;
 
-[GoInit] internal static void initΔ3() {
+internal static void initΔ3() {
     foreach (var (i, v) in range(liars.ΔRangeSnapshot())) {
         var blk = v >> 24;
         var x = Ꮡlohi.at<lohiᴛ1>((ulong)(blk));

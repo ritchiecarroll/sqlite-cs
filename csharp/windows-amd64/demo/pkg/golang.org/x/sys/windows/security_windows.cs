@@ -6,12 +6,9 @@ namespace go.golang.org.x.sys;
 
 using syscall = syscall_package;
 using @unsafe = unsafe_package;
-using FieldOffsetAttribute = global::System.Runtime.InteropServices.FieldOffsetAttribute;
-using LayoutKind = global::System.Runtime.InteropServices.LayoutKind;
-using StructLayoutAttribute = global::System.Runtime.InteropServices.StructLayoutAttribute;
+using System.Runtime.InteropServices;
 using go.arrays;
 using go.golib;
-using static windows_package;
 
 partial class windows_package {
 
@@ -143,41 +140,36 @@ public static UntypedInt DOMAIN_ALIAS_RID_CERTSVC_DCOM_ACCESS_GROUP => 0x23e;
 partial struct SID {
 }
 
-public static (ж<SID>, error) StringToSid(@string s) {
-    GoFrame ᒐ = default;
-    try {
-        ref var sid = ref heap<ж<SID>>(out var Ꮡsid);
-        var (p, e) = UTF16PtrFromString(s);
-        if (e != nil) {
-            return (default, e);
-        }
-        e = ConvertStringSidToSid(p, Ꮡsid);
-        if (e != nil) {
-            return (default, e);
-        }
-        defer(LocalFree, (Handle)(uintptr)sid, ref ᒐ);
-        return sid.Copy();
+public static (ж<SID>, error) StringToSid(@string s) { GoFrame ᒐ = default; try {
+    ref var sid = ref heap<ж<SID>>(out var Ꮡsid);
+    var (p, e) = UTF16PtrFromString(s);
+    if (e != nil) {
+        return (default, e);
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); return default; }
-    finally { ᒐ.Run(); }
-}
+    e = ConvertStringSidToSid(p, Ꮡsid);
+    if (e != nil) {
+        return (default, e);
+    }
+    defer(LocalFree, (Handle)(uintptr)sid, ref ᒐ);
+    return sid.Copy();
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); return default; } finally { ᒐ.Run(); } }
 
 public static (ж<SID> sid, @string domain, uint32 accType, error err) LookupSID(@string system, @string account) {
     ж<SID> sid = default;
     ref var accType = ref heap(new uint32(), out var ᏑaccType);
 
     if (len(account) == 0) {
-        return (default, "", 0, syscall.EINVAL);
+        return (default, "", accType = 0, syscall.EINVAL);
     }
     var (acc, e) = UTF16PtrFromString(account);
     if (e != nil) {
-        return (default, "", 0, e);
+        return (default, "", accType = 0, e);
     }
     ж<uint16> sys = default;
     if (len(system) > 0) {
         (sys, e) = UTF16PtrFromString(system);
         if (e != nil) {
-            return (default, "", 0, e);
+            return (default, "", accType = 0, e);
         }
     }
     ref var n = ref heap<uint32>((uint32)50, out var Ꮡn);
@@ -191,36 +183,29 @@ public static (ж<SID> sid, @string domain, uint32 accType, error err) LookupSID
             return (sid, UTF16ToString(db), accType, default);
         }
         if (!AreEqual(e, ERROR_INSUFFICIENT_BUFFER)) {
-            return (default, "", 0, e);
+            return (default, "", accType = 0, e);
         }
         if (n <= (uint32)len(b)) {
-            return (default, "", 0, e);
+            return (default, "", accType = 0, e);
         }
     }
 }
 
-} partial class windowsᴛSID {
-
-public static @string String(this ж<SID> Ꮡsid) {
-    GoFrame ᒐ = default;
-    try {
-        ref var s = ref heap<ж<uint16>>(out var Ꮡs);
-        var e = ConvertSidToStringSid(Ꮡsid, Ꮡs);
-        if (e != nil) {
-            return "";
-        }
-        defer(LocalFree, (Handle)(uintptr)s, ref ᒐ);
-        return UTF16ToString(array<uint16>.AliasPointer(s, 256).slice());
+internal static @string String⁔(/*this*/ ж<SID> Ꮡsid) { GoFrame ᒐ = default; try {
+    ref var s = ref heap<ж<uint16>>(out var Ꮡs);
+    var e = ConvertSidToStringSid(Ꮡsid, Ꮡs);
+    if (e != nil) {
+        return "";
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); return default; }
-    finally { ᒐ.Run(); }
-}
+    defer(LocalFree, (Handle)(uintptr)s, ref ᒐ);
+    return UTF16ToString(array<uint16>.AliasPointer(s, 256).slice());
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); return default; } finally { ᒐ.Run(); } }
 
-public static nint Len(this ж<SID> Ꮡsid) {
+internal static nint Len⁔(/*this*/ ж<SID> Ꮡsid) {
     return (nint)GetLengthSid(Ꮡsid);
 }
 
-public static (ж<SID>, error) Copy(this ж<SID> Ꮡsid) {
+internal static (ж<SID>, error) Copy⁔(/*this*/ ж<SID> Ꮡsid) {
     var b = new slice<byte>(Ꮡsid.Len());
     var sid2 = Ꮡ(b, 0).Reinterpret<byte, SID>();
     var e = CopySid((uint32)len(b), sid2, Ꮡsid);
@@ -230,34 +215,34 @@ public static (ж<SID>, error) Copy(this ж<SID> Ꮡsid) {
     return (sid2, default);
 }
 
-public static SidIdentifierAuthority IdentifierAuthority(this ж<SID> Ꮡsid) {
+internal static SidIdentifierAuthority IdentifierAuthority⁔(/*this*/ ж<SID> Ꮡsid) {
     return getSidIdentifierAuthority(Ꮡsid).Value;
 }
 
-public static uint8 SubAuthorityCount(this ж<SID> Ꮡsid) {
+internal static uint8 SubAuthorityCount⁔(/*this*/ ж<SID> Ꮡsid) {
     return getSidSubAuthorityCount(Ꮡsid).Value;
 }
 
-public static uint32 SubAuthority(this ж<SID> Ꮡsid, uint32 idx) {
+internal static uint32 SubAuthority⁔(/*this*/ ж<SID> Ꮡsid, uint32 idx) {
     if (idx >= (uint32)Ꮡsid.SubAuthorityCount()) {
         throw panic("sub-authority index out of range");
     }
     return getSidSubAuthority(Ꮡsid, idx).Value;
 }
 
-public static bool IsValid(this ж<SID> Ꮡsid) {
+internal static bool IsValid⁔(/*this*/ ж<SID> Ꮡsid) {
     return isValidSid(Ꮡsid);
 }
 
-public static bool ΔEquals(this ж<SID> Ꮡsid, ж<SID> sid2) {
+internal static bool ΔEquals⁔(/*this*/ ж<SID> Ꮡsid, ж<SID> sid2) {
     return EqualSid(Ꮡsid, sid2);
 }
 
-public static bool IsWellKnown(this ж<SID> Ꮡsid, WELL_KNOWN_SID_TYPE sidType) {
+internal static bool IsWellKnown⁔(/*this*/ ж<SID> Ꮡsid, WELL_KNOWN_SID_TYPE sidType) {
     return isWellKnownSid(Ꮡsid, sidType);
 }
 
-public static (@string account, @string domain, uint32 accType, error err) LookupAccount(this ж<SID> Ꮡsid, @string system) {
+internal static (@string account, @string domain, uint32 accType, error err) LookupAccount⁔(/*this*/ ж<SID> Ꮡsid, @string system) {
     ref var accType = ref heap(new uint32(), out var ᏑaccType);
     error err = default;
 
@@ -265,7 +250,7 @@ public static (@string account, @string domain, uint32 accType, error err) Looku
     if (len(system) > 0) {
         (sys, err) = UTF16PtrFromString(system);
         if (err != nil) {
-            return ("", "", 0, err);
+            (@string ᴛ1, @string ᴛ2, accType, error ᴛ3) = ("", "", 0, err); return (ᴛ1, ᴛ2, accType, ᴛ3);
         }
     }
     ref var n = ref heap<uint32>((uint32)50, out var Ꮡn);
@@ -278,15 +263,13 @@ public static (@string account, @string domain, uint32 accType, error err) Looku
             return (UTF16ToString(b), UTF16ToString(db), accType, default);
         }
         if (!AreEqual(e, ERROR_INSUFFICIENT_BUFFER)) {
-            return ("", "", 0, e);
+            return ("", "", accType = 0, e);
         }
         if (n <= (uint32)len(b)) {
-            return ("", "", 0, e);
+            return ("", "", accType = 0, e);
         }
     }
 }
-
-} partial class windows_package {
 
 partial struct WELL_KNOWN_SID_TYPE /*num:uint32*/;
 
@@ -542,38 +525,26 @@ partial struct Tokengroups {
     public array<SIDAndAttributes> Groups = new(1);
 }
 
-} partial class windowsᴛTokengroups {
-
-public static slice<SIDAndAttributes> AllGroups(this ref Tokengroups g) {
+internal static slice<SIDAndAttributes> AllGroups⁔(/*this*/ ref Tokengroups g) {
     return array<SIDAndAttributes>.AliasPointer(Ꮡ(g.Groups, 0), 268435455).slice(0, (nint)(g.GroupCount), (nint)(g.GroupCount));
 }
-
-} partial class windows_package {
 
 partial struct Tokenprivileges {
     public uint32 PrivilegeCount;
     public array<LUIDAndAttributes> Privileges = new(1);
 }
 
-} partial class windowsᴛTokenprivileges {
-
-public static slice<LUIDAndAttributes> AllPrivileges(this ref Tokenprivileges p) {
+internal static slice<LUIDAndAttributes> AllPrivileges⁔(/*this*/ ref Tokenprivileges p) {
     return array<LUIDAndAttributes>.AliasPointer(Ꮡ(p.Privileges, 0), 134217727).slice(0, (nint)(p.PrivilegeCount), (nint)(p.PrivilegeCount));
 }
-
-} partial class windows_package {
 
 partial struct Tokenmandatorylabel {
     public SIDAndAttributes Label;
 }
 
-} partial class windowsᴛTokenmandatorylabel {
-
-public static uint32 Size(this ref Tokenmandatorylabel tml) {
+internal static uint32 Size⁔(/*this*/ ref Tokenmandatorylabel tml) {
     return (uint32)/* unsafe.Sizeof(Tokenmandatorylabel{}) */ (uintptr)16 + GetLengthSid(tml.Label.Sid);
 }
-
-} partial class windows_package {
 
 partial struct Token /*num:uintptr*/;
 
@@ -595,13 +566,11 @@ public static Token GetCurrentThreadEffectiveToken() {
     return (Token)(~(uintptr)(6 - 1));
 }
 
-} partial class windowsᴛToken {
-
-public static error Close(this Token t) {
+internal static error Close⁔(/*this*/ Token t) {
     return CloseHandle((Handle)(uintptr)t);
 }
 
-internal static (@unsafe.Pointer, error) getInfo(this Token t, uint32 @class, nint initSize) {
+internal static (@unsafe.Pointer, error) getInfo⁔(/*this*/ Token t, uint32 @class, nint initSize) {
     ref var n = ref heap<uint32>((uint32)initSize, out var Ꮡn);
     for (;;) {
         var b = new slice<byte>((nint)(n));
@@ -618,7 +587,7 @@ internal static (@unsafe.Pointer, error) getInfo(this Token t, uint32 @class, ni
     }
 }
 
-public static (ж<Tokenuser>, error) GetTokenUser(this Token t) {
+internal static (ж<Tokenuser>, error) GetTokenUser⁔(/*this*/ Token t) {
     var (i, e) = t.getInfo(TokenUser, 50);
     if (e != nil) {
         return (default, e);
@@ -626,7 +595,7 @@ public static (ж<Tokenuser>, error) GetTokenUser(this Token t) {
     return (@unsafe.Pointer.To<Tokenuser>(i), default);
 }
 
-public static (ж<Tokengroups>, error) GetTokenGroups(this Token t) {
+internal static (ж<Tokengroups>, error) GetTokenGroups⁔(/*this*/ Token t) {
     var (i, e) = t.getInfo(TokenGroups, 50);
     if (e != nil) {
         return (default, e);
@@ -634,7 +603,7 @@ public static (ж<Tokengroups>, error) GetTokenGroups(this Token t) {
     return (@unsafe.Pointer.To<Tokengroups>(i), default);
 }
 
-public static (ж<Tokenprimarygroup>, error) GetTokenPrimaryGroup(this Token t) {
+internal static (ж<Tokenprimarygroup>, error) GetTokenPrimaryGroup⁔(/*this*/ Token t) {
     var (i, e) = t.getInfo(TokenPrimaryGroup, 50);
     if (e != nil) {
         return (default, e);
@@ -642,11 +611,11 @@ public static (ж<Tokenprimarygroup>, error) GetTokenPrimaryGroup(this Token t) 
     return (@unsafe.Pointer.To<Tokenprimarygroup>(i), default);
 }
 
-public static (@string, error) GetUserProfileDirectory(this Token t) {
+internal static (@string, error) GetUserProfileDirectory⁔(/*this*/ Token t) {
     ref var n = ref heap<uint32>((uint32)100, out var Ꮡn);
     for (;;) {
         var b = new slice<uint16>((nint)(n));
-        var e = windows_package.GetUserProfileDirectory(t, Ꮡ(b, 0), Ꮡn);
+        var e = GetUserProfileDirectory(t, Ꮡ(b, 0), Ꮡn);
         if (e == nil) {
             return (UTF16ToString(b), default);
         }
@@ -659,7 +628,7 @@ public static (@string, error) GetUserProfileDirectory(this Token t) {
     }
 }
 
-public static bool IsElevated(this Token token) {
+internal static bool IsElevated⁔(/*this*/ Token token) {
     ref var isElevated = ref heap(new uint32(), out var ᏑisElevated);
     ref var outLen = ref heap(new uint32(), out var ᏑoutLen);
     var err = GetTokenInformation(token, TokenElevation, ᏑisElevated.Reinterpret<uint32, byte>(), (uint32)/* unsafe.Sizeof(isElevated) */ (uintptr)4, ᏑoutLen);
@@ -669,7 +638,7 @@ public static bool IsElevated(this Token token) {
     return outLen == (uint32)/* unsafe.Sizeof(isElevated) */ (uintptr)4 && isElevated != 0;
 }
 
-public static (Token, error) GetLinkedToken(this Token token) {
+internal static (Token, error) GetLinkedToken⁔(/*this*/ Token token) {
     ref var linkedToken = ref heap(new Token(), out var ᏑlinkedToken);
     ref var outLen = ref heap(new uint32(), out var ᏑoutLen);
     var err = GetTokenInformation(token, TokenLinkedToken, ᏑlinkedToken.Reinterpret<Token, byte>(), (uint32)/* unsafe.Sizeof(linkedToken) */ (uintptr)8, ᏑoutLen);
@@ -678,8 +647,6 @@ public static (Token, error) GetLinkedToken(this Token token) {
     }
     return (linkedToken, default);
 }
-
-} partial class windows_package {
 
 public static (@string, error) GetSystemDirectory() {
     var n = (uint32)MAX_PATH;
@@ -726,9 +693,7 @@ public static (@string, error) GetSystemWindowsDirectory() {
     }
 }
 
-} partial class windowsᴛToken {
-
-public static (bool, error) IsMember(this Token t, ж<SID> sid) {
+internal static (bool, error) IsMember⁔(/*this*/ Token t, ж<SID> sid) {
     ref var b = ref heap(new int32(), out var Ꮡb);
     var e = checkTokenMembership(t, sid, Ꮡb); if (e != nil) {
         return (false, e);
@@ -736,7 +701,7 @@ public static (bool, error) IsMember(this Token t, ж<SID> sid) {
     return (b != 0, default);
 }
 
-public static (bool isRestricted, error err) IsRestricted(this Token t) {
+internal static (bool isRestricted, error err) IsRestricted⁔(/*this*/ Token t) {
     bool isRestricted = default;
     error err = default;
 
@@ -746,8 +711,6 @@ public static (bool isRestricted, error err) IsRestricted(this Token t) {
     }
     return (isRestricted, err);
 }
-
-} partial class windows_package {
 
 public static UntypedInt WTS_CONSOLE_CONNECT => 0x1;
 public static UntypedInt WTS_CONSOLE_DISCONNECT => 0x2;
@@ -1003,9 +966,7 @@ partial struct OBJECTS_AND_NAME {
     public ж<uint16> Name;
 }
 
-} partial class windowsᴛSECURITY_DESCRIPTOR {
-
-public static (SECURITY_DESCRIPTOR_CONTROL control, uint32 revision, error err) Control(this ж<SECURITY_DESCRIPTOR> Ꮡsd) {
+internal static (SECURITY_DESCRIPTOR_CONTROL control, uint32 revision, error err) Control⁔(/*this*/ ж<SECURITY_DESCRIPTOR> Ꮡsd) {
     ref var control = ref heap(new SECURITY_DESCRIPTOR_CONTROL(), out var Ꮡcontrol);
     ref var revision = ref heap(new uint32(), out var Ꮡrevision);
     error err = default;
@@ -1014,11 +975,11 @@ public static (SECURITY_DESCRIPTOR_CONTROL control, uint32 revision, error err) 
     return (control, revision, err);
 }
 
-public static error SetControl(this ж<SECURITY_DESCRIPTOR> Ꮡsd, SECURITY_DESCRIPTOR_CONTROL controlBitsOfInterest, SECURITY_DESCRIPTOR_CONTROL controlBitsToSet) {
+internal static error SetControl⁔(/*this*/ ж<SECURITY_DESCRIPTOR> Ꮡsd, SECURITY_DESCRIPTOR_CONTROL controlBitsOfInterest, SECURITY_DESCRIPTOR_CONTROL controlBitsToSet) {
     return setSecurityDescriptorControl(Ꮡsd, controlBitsOfInterest, controlBitsToSet);
 }
 
-public static (uint8 control, error err) RMControl(this ж<SECURITY_DESCRIPTOR> Ꮡsd) {
+internal static (uint8 control, error err) RMControl⁔(/*this*/ ж<SECURITY_DESCRIPTOR> Ꮡsd) {
     ref var control = ref heap(new uint8(), out var Ꮡcontrol);
     error err = default;
 
@@ -1026,13 +987,13 @@ public static (uint8 control, error err) RMControl(this ж<SECURITY_DESCRIPTOR> 
     return (control, err);
 }
 
-public static void SetRMControl(this ж<SECURITY_DESCRIPTOR> Ꮡsd, uint8 rmControlʗp) {
+internal static void SetRMControl⁔(/*this*/ ж<SECURITY_DESCRIPTOR> Ꮡsd, uint8 rmControlʗp) {
     ref var rmControl = ref heap(rmControlʗp, out var ᏑrmControl);
 
     setSecurityDescriptorRMControl(Ꮡsd, ᏑrmControl);
 }
 
-public static (ж<ACL> dacl, bool defaulted, error err) DACL(this ж<SECURITY_DESCRIPTOR> Ꮡsd) {
+internal static (ж<ACL> dacl, bool defaulted, error err) DACL⁔(/*this*/ ж<SECURITY_DESCRIPTOR> Ꮡsd) {
     ref var dacl = ref heap<ж<ACL>>(out var Ꮡdacl);
     bool defaulted = default;
     error err = default;
@@ -1045,11 +1006,11 @@ public static (ж<ACL> dacl, bool defaulted, error err) DACL(this ж<SECURITY_DE
     return (dacl, defaulted, err);
 }
 
-public static error SetDACL(this ж<SECURITY_DESCRIPTOR> ᏑabsoluteSD, ж<ACL> dacl, bool present, bool defaulted) {
+internal static error SetDACL⁔(/*this*/ ж<SECURITY_DESCRIPTOR> ᏑabsoluteSD, ж<ACL> dacl, bool present, bool defaulted) {
     return setSecurityDescriptorDacl(ᏑabsoluteSD, present, dacl, defaulted);
 }
 
-public static (ж<ACL> sacl, bool defaulted, error err) SACL(this ж<SECURITY_DESCRIPTOR> Ꮡsd) {
+internal static (ж<ACL> sacl, bool defaulted, error err) SACL⁔(/*this*/ ж<SECURITY_DESCRIPTOR> Ꮡsd) {
     ref var sacl = ref heap<ж<ACL>>(out var Ꮡsacl);
     bool defaulted = default;
     error err = default;
@@ -1062,11 +1023,11 @@ public static (ж<ACL> sacl, bool defaulted, error err) SACL(this ж<SECURITY_DE
     return (sacl, defaulted, err);
 }
 
-public static error SetSACL(this ж<SECURITY_DESCRIPTOR> ᏑabsoluteSD, ж<ACL> sacl, bool present, bool defaulted) {
+internal static error SetSACL⁔(/*this*/ ж<SECURITY_DESCRIPTOR> ᏑabsoluteSD, ж<ACL> sacl, bool present, bool defaulted) {
     return setSecurityDescriptorSacl(ᏑabsoluteSD, present, sacl, defaulted);
 }
 
-public static (ж<SID> owner, bool defaulted, error err) Owner(this ж<SECURITY_DESCRIPTOR> Ꮡsd) {
+internal static (ж<SID> owner, bool defaulted, error err) Owner⁔(/*this*/ ж<SECURITY_DESCRIPTOR> Ꮡsd) {
     ref var owner = ref heap<ж<SID>>(out var Ꮡowner);
     bool defaulted = default;
     error err = default;
@@ -1075,11 +1036,11 @@ public static (ж<SID> owner, bool defaulted, error err) Owner(this ж<SECURITY_
     return (owner, defaulted, err);
 }
 
-public static error SetOwner(this ж<SECURITY_DESCRIPTOR> ᏑabsoluteSD, ж<SID> owner, bool defaulted) {
+internal static error SetOwner⁔(/*this*/ ж<SECURITY_DESCRIPTOR> ᏑabsoluteSD, ж<SID> owner, bool defaulted) {
     return setSecurityDescriptorOwner(ᏑabsoluteSD, owner, defaulted);
 }
 
-public static (ж<SID> group, bool defaulted, error err) Group(this ж<SECURITY_DESCRIPTOR> Ꮡsd) {
+internal static (ж<SID> group, bool defaulted, error err) Group⁔(/*this*/ ж<SECURITY_DESCRIPTOR> Ꮡsd) {
     ref var group = ref heap<ж<SID>>(out var Ꮡgroup);
     bool defaulted = default;
     error err = default;
@@ -1088,34 +1049,29 @@ public static (ж<SID> group, bool defaulted, error err) Group(this ж<SECURITY_
     return (group, defaulted, err);
 }
 
-public static error SetGroup(this ж<SECURITY_DESCRIPTOR> ᏑabsoluteSD, ж<SID> group, bool defaulted) {
+internal static error SetGroup⁔(/*this*/ ж<SECURITY_DESCRIPTOR> ᏑabsoluteSD, ж<SID> group, bool defaulted) {
     return setSecurityDescriptorGroup(ᏑabsoluteSD, group, defaulted);
 }
 
-public static uint32 Length(this ж<SECURITY_DESCRIPTOR> Ꮡsd) {
+internal static uint32 Length⁔(/*this*/ ж<SECURITY_DESCRIPTOR> Ꮡsd) {
     return getSecurityDescriptorLength(Ꮡsd);
 }
 
-public static bool IsValid(this ж<SECURITY_DESCRIPTOR> Ꮡsd) {
+internal static bool IsValid⁔(/*this*/ ж<SECURITY_DESCRIPTOR> Ꮡsd) {
     return isValidSecurityDescriptor(Ꮡsd);
 }
 
-public static @string String(this ж<SECURITY_DESCRIPTOR> Ꮡsd) {
-    GoFrame ᒐ = default;
-    try {
-        ref var sddl = ref heap<ж<uint16>>(out var Ꮡsddl);
-        var err = convertSecurityDescriptorToStringSecurityDescriptor(Ꮡsd, 1, 0xff, Ꮡsddl, nil);
-        if (err != nil) {
-            return "";
-        }
-        defer(LocalFree, (Handle)(uintptr)sddl, ref ᒐ);
-        return UTF16PtrToString(sddl);
+internal static @string String⁔(/*this*/ ж<SECURITY_DESCRIPTOR> Ꮡsd) { GoFrame ᒐ = default; try {
+    ref var sddl = ref heap<ж<uint16>>(out var Ꮡsddl);
+    var err = convertSecurityDescriptorToStringSecurityDescriptor(Ꮡsd, 1, 0xff, Ꮡsddl, nil);
+    if (err != nil) {
+        return "";
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); return default; }
-    finally { ᒐ.Run(); }
-}
+    defer(LocalFree, (Handle)(uintptr)sddl, ref ᒐ);
+    return UTF16PtrToString(sddl);
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); return default; } finally { ᒐ.Run(); } }
 
-public static (ж<SECURITY_DESCRIPTOR> absoluteSD, error err) ToAbsolute(this ж<SECURITY_DESCRIPTOR> ᏑselfRelativeSD) {
+internal static (ж<SECURITY_DESCRIPTOR> absoluteSD, error err) ToAbsolute⁔(/*this*/ ж<SECURITY_DESCRIPTOR> ᏑselfRelativeSD) {
     ж<SECURITY_DESCRIPTOR> absoluteSD = default;
     error err = default;
 
@@ -1199,7 +1155,7 @@ public static (ж<SECURITY_DESCRIPTOR> absoluteSD, error err) ToAbsolute(this ж
     return (absoluteSD, err);
 }
 
-public static (ж<SECURITY_DESCRIPTOR> selfRelativeSD, error err) ToSelfRelative(this ж<SECURITY_DESCRIPTOR> ᏑabsoluteSD) {
+internal static (ж<SECURITY_DESCRIPTOR> selfRelativeSD, error err) ToSelfRelative⁔(/*this*/ ж<SECURITY_DESCRIPTOR> ᏑabsoluteSD) {
     ж<SECURITY_DESCRIPTOR> selfRelativeSD = default;
     error err = default;
 
@@ -1231,7 +1187,7 @@ public static (ж<SECURITY_DESCRIPTOR> selfRelativeSD, error err) ToSelfRelative
     return (selfRelativeSD, err);
 }
 
-internal static ж<SECURITY_DESCRIPTOR> copySelfRelativeSecurityDescriptor(this ж<SECURITY_DESCRIPTOR> ᏑselfRelativeSD) {
+internal static ж<SECURITY_DESCRIPTOR> copySelfRelativeSecurityDescriptor⁔(/*this*/ ж<SECURITY_DESCRIPTOR> ᏑselfRelativeSD) {
     nint sdLen = (nint)ᏑselfRelativeSD.Length();
     const nint min = /* int(unsafe.Sizeof(SECURITY_DESCRIPTOR{})) */ 40;
     if (sdLen < min) {
@@ -1246,91 +1202,57 @@ internal static ж<SECURITY_DESCRIPTOR> copySelfRelativeSecurityDescriptor(this 
     return Ꮡ(dst, 0).Reinterpret<byte, SECURITY_DESCRIPTOR>();
 }
 
-} partial class windows_package {
-
-public static (ж<SECURITY_DESCRIPTOR> sd, error err) SecurityDescriptorFromString(@string sddl) {
-    ж<SECURITY_DESCRIPTOR> sd = default;
-    error err = default;
-    GoFrame ᒐ = default;
-    try {
-        ref var winHeapSD = ref heap<ж<SECURITY_DESCRIPTOR>>(out var ᏑwinHeapSD);
-        err = convertStringSecurityDescriptorToSecurityDescriptor(sddl, 1, ᏑwinHeapSD, nil);
-        if (err != nil) {
-            goto ᒐdone;
-        }
-        defer(LocalFree, (Handle)(uintptr)winHeapSD, ref ᒐ);
-        (sd, err) = (winHeapSD.copySelfRelativeSecurityDescriptor(), default);
+public static (ж<SECURITY_DESCRIPTOR> sd, error err) SecurityDescriptorFromString(@string sddl) { ж<SECURITY_DESCRIPTOR> sd = default; error err = default; GoFrame ᒐ = default; try {
+    ref var winHeapSD = ref heap<ж<SECURITY_DESCRIPTOR>>(out var ᏑwinHeapSD);
+    err = convertStringSecurityDescriptorToSecurityDescriptor(sddl, 1, ᏑwinHeapSD, nil);
+    if (err != nil) {
+        goto ᒐdone;
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-    ᒐdone: return (sd, err);
-}
+    defer(LocalFree, (Handle)(uintptr)winHeapSD, ref ᒐ);
+    (sd, err) = (winHeapSD.copySelfRelativeSecurityDescriptor(), default);
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } ᒐdone: return (sd, err); }
 
-public static (ж<SECURITY_DESCRIPTOR> sd, error err) GetSecurityInfo(Handle handle, SE_OBJECT_TYPE objectType, SECURITY_INFORMATION securityInformation) {
-    ж<SECURITY_DESCRIPTOR> sd = default;
-    error err = default;
-    GoFrame ᒐ = default;
-    try {
-        ref var winHeapSD = ref heap<ж<SECURITY_DESCRIPTOR>>(out var ᏑwinHeapSD);
-        err = getSecurityInfo(handle, objectType, securityInformation, nil, nil, nil, nil, ᏑwinHeapSD);
-        if (err != nil) {
-            goto ᒐdone;
-        }
-        defer(LocalFree, (Handle)(uintptr)winHeapSD, ref ᒐ);
-        (sd, err) = (winHeapSD.copySelfRelativeSecurityDescriptor(), default);
+public static (ж<SECURITY_DESCRIPTOR> sd, error err) GetSecurityInfo(Handle handle, SE_OBJECT_TYPE objectType, SECURITY_INFORMATION securityInformation) { ж<SECURITY_DESCRIPTOR> sd = default; error err = default; GoFrame ᒐ = default; try {
+    ref var winHeapSD = ref heap<ж<SECURITY_DESCRIPTOR>>(out var ᏑwinHeapSD);
+    err = getSecurityInfo(handle, objectType, securityInformation, nil, nil, nil, nil, ᏑwinHeapSD);
+    if (err != nil) {
+        goto ᒐdone;
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-    ᒐdone: return (sd, err);
-}
+    defer(LocalFree, (Handle)(uintptr)winHeapSD, ref ᒐ);
+    (sd, err) = (winHeapSD.copySelfRelativeSecurityDescriptor(), default);
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } ᒐdone: return (sd, err); }
 
-public static (ж<SECURITY_DESCRIPTOR> sd, error err) GetNamedSecurityInfo(@string objectName, SE_OBJECT_TYPE objectType, SECURITY_INFORMATION securityInformation) {
-    ж<SECURITY_DESCRIPTOR> sd = default;
-    error err = default;
-    GoFrame ᒐ = default;
-    try {
-        ref var winHeapSD = ref heap<ж<SECURITY_DESCRIPTOR>>(out var ᏑwinHeapSD);
-        err = getNamedSecurityInfo(objectName, objectType, securityInformation, nil, nil, nil, nil, ᏑwinHeapSD);
-        if (err != nil) {
-            goto ᒐdone;
-        }
-        if (winHeapSD == nil) {
-            (sd, err) = (default, default); goto ᒐdone;
-        }
-        defer(LocalFree, (Handle)(uintptr)winHeapSD, ref ᒐ);
-        (sd, err) = (winHeapSD.copySelfRelativeSecurityDescriptor(), default);
+public static (ж<SECURITY_DESCRIPTOR> sd, error err) GetNamedSecurityInfo(@string objectName, SE_OBJECT_TYPE objectType, SECURITY_INFORMATION securityInformation) { ж<SECURITY_DESCRIPTOR> sd = default; error err = default; GoFrame ᒐ = default; try {
+    ref var winHeapSD = ref heap<ж<SECURITY_DESCRIPTOR>>(out var ᏑwinHeapSD);
+    err = getNamedSecurityInfo(objectName, objectType, securityInformation, nil, nil, nil, nil, ᏑwinHeapSD);
+    if (err != nil) {
+        goto ᒐdone;
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-    ᒐdone: return (sd, err);
-}
+    if (winHeapSD == nil) {
+        (sd, err) = (default, default); goto ᒐdone;
+    }
+    defer(LocalFree, (Handle)(uintptr)winHeapSD, ref ᒐ);
+    (sd, err) = (winHeapSD.copySelfRelativeSecurityDescriptor(), default);
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } ᒐdone: return (sd, err); }
 
-public static (ж<SECURITY_DESCRIPTOR> sd, error err) BuildSecurityDescriptor(ж<TRUSTEE> owner, ж<TRUSTEE> group, slice<EXPLICIT_ACCESS> accessEntries, slice<EXPLICIT_ACCESS> auditEntries, ж<SECURITY_DESCRIPTOR> mergedSecurityDescriptor) {
-    ж<SECURITY_DESCRIPTOR> sd = default;
-    error err = default;
-    GoFrame ᒐ = default;
-    try {
-        ref var winHeapSD = ref heap<ж<SECURITY_DESCRIPTOR>>(out var ᏑwinHeapSD);
-        ref var winHeapSDSize = ref heap(new uint32(), out var ᏑwinHeapSDSize);
-        ж<EXPLICIT_ACCESS> firstAccessEntry = default;
-        if (len(accessEntries) > 0) {
-            firstAccessEntry = Ꮡ(accessEntries, 0);
-        }
-        ж<EXPLICIT_ACCESS> firstAuditEntry = default;
-        if (len(auditEntries) > 0) {
-            firstAuditEntry = Ꮡ(auditEntries, 0);
-        }
-        err = buildSecurityDescriptor(owner, group, (uint32)len(accessEntries), firstAccessEntry, (uint32)len(auditEntries), firstAuditEntry, mergedSecurityDescriptor, ᏑwinHeapSDSize, ᏑwinHeapSD);
-        if (err != nil) {
-            goto ᒐdone;
-        }
-        defer(LocalFree, (Handle)(uintptr)winHeapSD, ref ᒐ);
-        (sd, err) = (winHeapSD.copySelfRelativeSecurityDescriptor(), default);
+public static (ж<SECURITY_DESCRIPTOR> sd, error err) BuildSecurityDescriptor(ж<TRUSTEE> owner, ж<TRUSTEE> group, slice<EXPLICIT_ACCESS> accessEntries, slice<EXPLICIT_ACCESS> auditEntries, ж<SECURITY_DESCRIPTOR> mergedSecurityDescriptor) { ж<SECURITY_DESCRIPTOR> sd = default; error err = default; GoFrame ᒐ = default; try {
+    ref var winHeapSD = ref heap<ж<SECURITY_DESCRIPTOR>>(out var ᏑwinHeapSD);
+    ref var winHeapSDSize = ref heap(new uint32(), out var ᏑwinHeapSDSize);
+    ж<EXPLICIT_ACCESS> firstAccessEntry = default;
+    if (len(accessEntries) > 0) {
+        firstAccessEntry = Ꮡ(accessEntries, 0);
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-    ᒐdone: return (sd, err);
-}
+    ж<EXPLICIT_ACCESS> firstAuditEntry = default;
+    if (len(auditEntries) > 0) {
+        firstAuditEntry = Ꮡ(auditEntries, 0);
+    }
+    err = buildSecurityDescriptor(owner, group, (uint32)len(accessEntries), firstAccessEntry, (uint32)len(auditEntries), firstAuditEntry, mergedSecurityDescriptor, ᏑwinHeapSDSize, ᏑwinHeapSD);
+    if (err != nil) {
+        goto ᒐdone;
+    }
+    defer(LocalFree, (Handle)(uintptr)winHeapSD, ref ᒐ);
+    (sd, err) = (winHeapSD.copySelfRelativeSecurityDescriptor(), default);
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } ᒐdone: return (sd, err); }
 
 public static (ж<SECURITY_DESCRIPTOR> absoluteSD, error err) NewSecurityDescriptor() {
     ж<SECURITY_DESCRIPTOR> absoluteSD = default;
@@ -1341,28 +1263,20 @@ public static (ж<SECURITY_DESCRIPTOR> absoluteSD, error err) NewSecurityDescrip
     return (absoluteSD, err);
 }
 
-public static (ж<ACL> acl, error err) ACLFromEntries(slice<EXPLICIT_ACCESS> explicitEntries, ж<ACL> mergedACL) {
-    ж<ACL> acl = default;
-    error err = default;
-    GoFrame ᒐ = default;
-    try {
-        ж<EXPLICIT_ACCESS> firstExplicitEntry = default;
-        if (len(explicitEntries) > 0) {
-            firstExplicitEntry = Ꮡ(explicitEntries, 0);
-        }
-        ref var winHeapACL = ref heap<ж<ACL>>(out var ᏑwinHeapACL);
-        err = setEntriesInAcl((uint32)len(explicitEntries), firstExplicitEntry, mergedACL, ᏑwinHeapACL);
-        if (err != nil) {
-            goto ᒐdone;
-        }
-        defer(LocalFree, (Handle)(uintptr)winHeapACL, ref ᒐ);
-        var aclBytes = new slice<byte>(winHeapACL.aclSize);
-        copy(aclBytes, @unsafe.Pointer.View<byte>(@unsafe.Pointer.FromPinnedBox(winHeapACL), 0, len(aclBytes), len(aclBytes), 2147483647));
-        (acl, err) = (Ꮡ(aclBytes, 0).Reinterpret<byte, ACL>(), default);
+public static (ж<ACL> acl, error err) ACLFromEntries(slice<EXPLICIT_ACCESS> explicitEntries, ж<ACL> mergedACL) { ж<ACL> acl = default; error err = default; GoFrame ᒐ = default; try {
+    ж<EXPLICIT_ACCESS> firstExplicitEntry = default;
+    if (len(explicitEntries) > 0) {
+        firstExplicitEntry = Ꮡ(explicitEntries, 0);
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-    ᒐdone: return (acl, err);
-}
+    ref var winHeapACL = ref heap<ж<ACL>>(out var ᏑwinHeapACL);
+    err = setEntriesInAcl((uint32)len(explicitEntries), firstExplicitEntry, mergedACL, ᏑwinHeapACL);
+    if (err != nil) {
+        goto ᒐdone;
+    }
+    defer(LocalFree, (Handle)(uintptr)winHeapACL, ref ᒐ);
+    var aclBytes = new slice<byte>(winHeapACL.aclSize);
+    copy(aclBytes, @unsafe.Pointer.View<byte>(@unsafe.Pointer.FromPinnedBox(winHeapACL), 0, len(aclBytes), len(aclBytes), 2147483647));
+    (acl, err) = (Ꮡ(aclBytes, 0).Reinterpret<byte, ACL>(), default);
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } ᒐdone: return (acl, err); }
 
 } // end windows_package

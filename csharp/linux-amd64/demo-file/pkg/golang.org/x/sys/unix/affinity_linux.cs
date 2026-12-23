@@ -8,7 +8,6 @@ using bits = math.bits_package;
 using @unsafe = unsafe_package;
 using math;
 using syscall = syscall_package;
-using static unix_package;
 
 partial class unix_package {
 
@@ -35,17 +34,13 @@ public static error SchedSetaffinity(nint pid, ж<CPUSet> set) {
     return schedAffinity(SYS_SCHED_SETAFFINITY, pid, /* unsafe.Sizeof(*set) */ (uintptr)128, @unsafe.Pointer.FromPinnedBox(set));
 }
 
-} partial class unixᴛCPUSet {
-
-public static void Zero(this ref CPUSet s) {
+internal static void Zero⁔(/*this*/ ref CPUSet s) {
     clear(s.Value[..]);
 }
 
-public static void Fill(this ref CPUSet s) {
+internal static void Fill⁔(/*this*/ ref CPUSet s) {
     cpuMaskFill(s.Value[..]);
 }
-
-} partial class unix_package {
 
 internal static nint cpuBitsIndex(nint cpu) {
     return cpu / (nint)_NCPUBITS;
@@ -64,21 +59,24 @@ internal static void cpuMaskFill(slice<cpuMask> s) {
 internal static void cpuMaskSet(slice<cpuMask> s, nint cpu) {
     nint i = cpuBitsIndex(cpu);
     if (i < len(s)) {
-        s[i] |= (cpuMask)(cpuBitsMask(cpu));
+        var evalᴛ1 = cpuBitsMask(cpu);
+        s[i] |= (cpuMask)(evalᴛ1);
     }
 }
 
 internal static void cpuMaskClear(slice<cpuMask> s, nint cpu) {
     nint i = cpuBitsIndex(cpu);
     if (i < len(s)) {
-        s[i] &= unchecked((cpuMask)~(cpuMask)(cpuBitsMask(cpu)));
+        var evalᴛ1 = cpuBitsMask(cpu);
+        s[i] &= unchecked((cpuMask)~(cpuMask)(evalᴛ1));
     }
 }
 
 internal static bool cpuMaskIsSet(slice<cpuMask> s, nint cpu) {
     nint i = cpuBitsIndex(cpu);
     if (i < len(s)) {
-        return (cpuMask)(s[i] & cpuBitsMask(cpu)) != 0;
+        var evalᴛ1 = cpuBitsMask(cpu);
+        return (cpuMask)(s[i] & evalᴛ1) != 0;
     }
     return false;
 }
@@ -91,25 +89,21 @@ internal static nint cpuMaskCount(slice<cpuMask> s) {
     return c;
 }
 
-} partial class unixᴛCPUSet {
-
-public static void Set(this ref CPUSet s, nint cpu) {
+internal static void Set⁔(/*this*/ ref CPUSet s, nint cpu) {
     cpuMaskSet(s.Value[..], cpu);
 }
 
-public static void Clear(this ref CPUSet s, nint cpu) {
+internal static void Clear⁔(/*this*/ ref CPUSet s, nint cpu) {
     cpuMaskClear(s.Value[..], cpu);
 }
 
-public static bool IsSet(this ref CPUSet s, nint cpu) {
+internal static bool IsSet⁔(/*this*/ ref CPUSet s, nint cpu) {
     return cpuMaskIsSet(s.Value[..], cpu);
 }
 
-public static nint Count(this ref CPUSet s) {
+internal static nint Count⁔(/*this*/ ref CPUSet s) {
     return cpuMaskCount(s.Value[..]);
 }
-
-} partial class unix_package {
 
 public static CPUSetDynamic NewCPUSet(nint maxCPU) {
     nint numMasks = (maxCPU + (nint)_NCPUBITS - 1) / (nint)_NCPUBITS;
@@ -119,44 +113,40 @@ public static CPUSetDynamic NewCPUSet(nint maxCPU) {
     return new CPUSetDynamic(numMasks);
 }
 
-} partial class unixᴛCPUSetDynamic {
-
-public static void Zero(this CPUSetDynamic s) {
+internal static void Zero⁔(/*this*/ CPUSetDynamic s) {
     clear(s);
 }
 
-public static void Fill(this CPUSetDynamic s) {
+internal static void Fill⁔(/*this*/ CPUSetDynamic s) {
     cpuMaskFill(s);
 }
 
-public static void Set(this CPUSetDynamic s, nint cpu) {
+internal static void Set⁔(/*this*/ CPUSetDynamic s, nint cpu) {
     cpuMaskSet(s, cpu);
 }
 
-public static void Clear(this CPUSetDynamic s, nint cpu) {
+internal static void Clear⁔(/*this*/ CPUSetDynamic s, nint cpu) {
     cpuMaskClear(s, cpu);
 }
 
-public static bool IsSet(this CPUSetDynamic s, nint cpu) {
+internal static bool IsSet⁔(/*this*/ CPUSetDynamic s, nint cpu) {
     return cpuMaskIsSet(s, cpu);
 }
 
-public static nint Count(this CPUSetDynamic s) {
+internal static nint Count⁔(/*this*/ CPUSetDynamic s) {
     return cpuMaskCount(s);
 }
 
-internal static uintptr size(this CPUSetDynamic s) {
+internal static uintptr size⁔(/*this*/ CPUSetDynamic s) {
     return (uintptr)len(s) * /* unsafe.Sizeof(cpuMask(0)) */ (uintptr)8;
 }
 
-internal static @unsafe.Pointer pointer(this CPUSetDynamic s) {
+internal static @unsafe.Pointer pointer⁔(/*this*/ CPUSetDynamic s) {
     if (len(s) == 0) {
         return default;
     }
     return @unsafe.Pointer.FromPinnedBox(Ꮡ(s, 0));
 }
-
-} partial class unix_package {
 
 public static error SchedGetaffinityDynamic(nint pid, CPUSetDynamic set) {
     return schedAffinity(SYS_SCHED_GETAFFINITY, pid, set.size(), set.pointer());

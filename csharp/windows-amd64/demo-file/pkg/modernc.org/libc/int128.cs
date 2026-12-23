@@ -35,7 +35,6 @@ namespace go.modernc.org;
 using mbits = go.math.bits_package;
 using mathutil = go.modernc.org.mathutil_package;
 using go.modernc.org;
-using static libc_package;
 
 partial class libc_package {
 
@@ -56,53 +55,51 @@ public static Int128 Int128FromUint64(uint64 n) { return (Int128)mathutil.NewInt
 public static Int128 Int128FromUint8(uint8 n) { return (Int128)mathutil.NewInt128FromInt64((int64)n); }
 public static Int128 Int128FromUint128(Uint128 n) { return new Int128(new mathutil.Int128(Lo: (int64)n.Lo, Hi: (int64)n.Hi)); }
 
-} partial class libcᴛInt128 {
-
-public static void LValueDec(this ж<Int128> Ꮡn) {
+internal static void LValueDec⁔(/*this*/ ж<Int128> Ꮡn) {
     ref var n = ref Ꮡn.DerefOrNull();
 
     n = Ꮡn.Add(int128Minus1);
 }
 
-public static void LValueInc(this ж<Int128> Ꮡn) {
+internal static void LValueInc⁔(/*this*/ ж<Int128> Ꮡn) {
     ref var n = ref Ꮡn.DerefOrNull();
 
     n = Ꮡn.Add(int128Plus1);
 }
 
-public static void LValueShl(this ж<Int128> Ꮡn, int32 c) {
+internal static void LValueShl⁔(/*this*/ ж<Int128> Ꮡn, int32 c) {
     ref var n = ref Ꮡn.DerefOrNull();
 
     n = Ꮡn.Shl(c);
 }
 
-public static void LValueShr(this ж<Int128> Ꮡn, int32 c) {
+internal static void LValueShr⁔(/*this*/ ж<Int128> Ꮡn, int32 c) {
     ref var n = ref Ꮡn.DerefOrNull();
 
     n = Ꮡn.Shr(c);
 }
 
-public static Int128 And(this Int128 n, Int128 v) { return new Int128(new mathutil.Int128(n.Lo & v.Lo, n.Hi & v.Hi)); }
-public static nint Cmp(this Int128 n, Int128 y) { return ((mathutil.Int128)n).Cmp((mathutil.Int128)y); }
-public static int16 Int16(this Int128 n) { return (int16)n.Lo; }
-public static int32 Int32(this Int128 n) { return (int32)n.Lo; }
-public static int64 Int64(this Int128 n) { return n.Lo; }
-public static int8 Int8(this Int128 n) { return (int8)n.Lo; }
-public static Int128 Or(this Int128 n, Int128 v) { return new Int128(new mathutil.Int128(n.Lo | v.Lo, n.Hi | v.Hi)); }
-public static Uint128 /*r*/ Uint128(this Int128 n) { return new Uint128(new mathutil.Uint128((uint64)n.Lo, (uint64)n.Hi)); }
-public static uint16 Uint16(this Int128 n) { return (uint16)n.Lo; }
-public static uint32 Uint32(this Int128 n) { return (uint32)n.Lo; }
-public static uint64 Uint64(this Int128 n) { return (uint64)n.Lo; }
-public static uint8 Uint8(this Int128 n) { return (uint8)n.Lo; }
-public static Int128 Xor(this Int128 n, Int128 v) { return new Int128(new mathutil.Int128(n.Lo ^ v.Lo, n.Hi ^ v.Hi)); }
+internal static Int128 And⁔(/*this*/ Int128 n, Int128 v) { return new Int128(new mathutil.Int128(n.Lo & v.Lo, n.Hi & v.Hi)); }
+internal static nint Cmp⁔(/*this*/ Int128 n, Int128 y) { return ((mathutil.Int128)n).Cmp((mathutil.Int128)y); }
+internal static int16 Int16⁔(/*this*/ Int128 n) { return (int16)n.Lo; }
+internal static int32 Int32⁔(/*this*/ Int128 n) { return (int32)n.Lo; }
+internal static int64 Int64⁔(/*this*/ Int128 n) { return n.Lo; }
+internal static int8 Int8⁔(/*this*/ Int128 n) { return (int8)n.Lo; }
+internal static Int128 Or⁔(/*this*/ Int128 n, Int128 v) { return new Int128(new mathutil.Int128(n.Lo | v.Lo, n.Hi | v.Hi)); }
+internal static Uint128 /*r*/ Uint128⁔(/*this*/ Int128 n) { return new Uint128(new mathutil.Uint128((uint64)n.Lo, (uint64)n.Hi)); }
+internal static uint16 Uint16⁔(/*this*/ Int128 n) { return (uint16)n.Lo; }
+internal static uint32 Uint32⁔(/*this*/ Int128 n) { return (uint32)n.Lo; }
+internal static uint64 Uint64⁔(/*this*/ Int128 n) { return (uint64)n.Lo; }
+internal static uint8 Uint8⁔(/*this*/ Int128 n) { return (uint8)n.Lo; }
+internal static Int128 Xor⁔(/*this*/ Int128 n, Int128 v) { return new Int128(new mathutil.Int128(n.Lo ^ v.Lo, n.Hi ^ v.Hi)); }
 
-public static Int128 Neg(this Int128 n) {
+internal static Int128 Neg⁔(/*this*/ Int128 n) {
     n.Lo ^= (int64)(-1);
     n.Hi ^= (int64)(-1);
     return n.Add(int128Plus1);
 }
 
-public static float32 Float32(this Int128 n) {
+internal static float32 Float32⁔(/*this*/ Int128 n) {
     switch (n.Hi) {
     case 0: {
         return (float32)(uint64)n.Lo;
@@ -119,7 +116,7 @@ public static float32 Float32(this Int128 n) {
     return -(float32)n.Hi * (18446744073709551616F) + (float32)(uint64)n.Lo;
 }
 
-public static float64 Float64(this Int128 n) {
+internal static float64 Float64⁔(/*this*/ Int128 n) {
     switch (n.Hi) {
     case 0: {
         return (float64)(uint64)n.Lo;
@@ -136,7 +133,7 @@ public static float64 Float64(this Int128 n) {
     return (float64)n.Hi * (18446744073709551616D) + (float64)(uint64)n.Lo;
 }
 
-public static Int128 /*r*/ Add(this Int128 n, Int128 m) {
+internal static Int128 /*r*/ Add⁔(/*this*/ Int128 n, Int128 m) {
     Int128 r = default;
 
     r.Lo = n.Lo + m.Lo;
@@ -147,7 +144,7 @@ public static Int128 /*r*/ Add(this Int128 n, Int128 m) {
     return r;
 }
 
-public static Int128 Mul(this Int128 n, Int128 m) {
+internal static Int128 Mul⁔(/*this*/ Int128 n, Int128 m) {
     var (hi, lo) = mbits.Mul64((uint64)n.Lo, (uint64)m.Lo);
     var (_, p1) = mbits.Mul64((uint64)n.Hi, (uint64)m.Lo);
     var (_, p3) = mbits.Mul64((uint64)n.Lo, (uint64)m.Hi);
@@ -156,7 +153,7 @@ public static Int128 Mul(this Int128 n, Int128 m) {
     return new Int128(new mathutil.Int128((int64)lo, (int64)hi));
 }
 
-public static Int128 /*r*/ Shl(this Int128 n, int32 c) {
+internal static Int128 /*r*/ Shl⁔(/*this*/ Int128 n, int32 c) {
     Int128 r = default;
 
     if (c > 64) {
@@ -169,7 +166,7 @@ public static Int128 /*r*/ Shl(this Int128 n, int32 c) {
     return r;
 }
 
-public static Int128 /*r*/ Shr(this Int128 n, int32 c) {
+internal static Int128 /*r*/ Shr⁔(/*this*/ Int128 n, int32 c) {
     Int128 r = default;
 
     if (c > 64) {
@@ -190,8 +187,6 @@ public static Int128 /*r*/ Shr(this Int128 n, int32 c) {
     }
     return r;
 }
-
-} partial class libc_package {
 
 partial struct Uint128 /*global::go.modernc.org.mathutil_package.Uint128*/;
 
@@ -216,34 +211,32 @@ public static Uint128 /*r*/ Uint128FromInt64(int64 n) {
     return r;
 }
 
-} partial class libcᴛUint128 {
-
-public static void LValueShl(this ж<Uint128> Ꮡn, int32 c) {
+internal static void LValueShl⁔(/*this*/ ж<Uint128> Ꮡn, int32 c) {
     ref var n = ref Ꮡn.DerefOrNull();
 
     n = Ꮡn.Shl(c);
 }
 
-public static void LValueShr(this ж<Uint128> Ꮡn, int32 c) {
+internal static void LValueShr⁔(/*this*/ ж<Uint128> Ꮡn, int32 c) {
     ref var n = ref Ꮡn.DerefOrNull();
 
     n = Ꮡn.Shr(c);
 }
 
-public static Uint128 And(this Uint128 n, Uint128 m) { return new Uint128(new mathutil.Uint128(n.Lo & m.Lo, n.Hi & m.Hi)); }
-public static Int128 Int128(this Uint128 n) { return new Int128(new mathutil.Int128((int64)n.Lo, (int64)n.Hi)); }
-public static int16 Int16(this Uint128 n) { return (int16)n.Lo; }
-public static int32 Int32(this Uint128 n) { return (int32)n.Lo; }
-public static int64 Int64(this Uint128 n) { return (int64)n.Lo; }
-public static int8 Int8(this Uint128 n) { return (int8)n.Lo; }
-public static Uint128 Or(this Uint128 n, Uint128 m) { return new Uint128(new mathutil.Uint128(n.Lo | m.Lo, n.Hi | m.Hi)); }
-public static uint16 Uint16(this Uint128 n) { return (uint16)n.Lo; }
-public static uint32 Uint32(this Uint128 n) { return (uint32)n.Lo; }
-public static uint64 Uint64(this Uint128 n) { return n.Lo; }
-public static uint8 Uint8(this Uint128 n) { return (uint8)n.Lo; }
-public static Uint128 Xor(this Uint128 n, Uint128 m) { return new Uint128(new mathutil.Uint128(n.Lo ^ m.Lo, n.Hi ^ m.Hi)); }
+internal static Uint128 And⁔(/*this*/ Uint128 n, Uint128 m) { return new Uint128(new mathutil.Uint128(n.Lo & m.Lo, n.Hi & m.Hi)); }
+internal static Int128 Int128⁔(/*this*/ Uint128 n) { return new Int128(new mathutil.Int128((int64)n.Lo, (int64)n.Hi)); }
+internal static int16 Int16⁔(/*this*/ Uint128 n) { return (int16)n.Lo; }
+internal static int32 Int32⁔(/*this*/ Uint128 n) { return (int32)n.Lo; }
+internal static int64 Int64⁔(/*this*/ Uint128 n) { return (int64)n.Lo; }
+internal static int8 Int8⁔(/*this*/ Uint128 n) { return (int8)n.Lo; }
+internal static Uint128 Or⁔(/*this*/ Uint128 n, Uint128 m) { return new Uint128(new mathutil.Uint128(n.Lo | m.Lo, n.Hi | m.Hi)); }
+internal static uint16 Uint16⁔(/*this*/ Uint128 n) { return (uint16)n.Lo; }
+internal static uint32 Uint32⁔(/*this*/ Uint128 n) { return (uint32)n.Lo; }
+internal static uint64 Uint64⁔(/*this*/ Uint128 n) { return n.Lo; }
+internal static uint8 Uint8⁔(/*this*/ Uint128 n) { return (uint8)n.Lo; }
+internal static Uint128 Xor⁔(/*this*/ Uint128 n, Uint128 m) { return new Uint128(new mathutil.Uint128(n.Lo ^ m.Lo, n.Hi ^ m.Hi)); }
 
-public static Uint128 /*r*/ Add(this Uint128 n, Uint128 m) {
+internal static Uint128 /*r*/ Add⁔(/*this*/ Uint128 n, Uint128 m) {
     Uint128 r = default;
 
     uint64 carry = default;
@@ -252,7 +245,7 @@ public static Uint128 /*r*/ Add(this Uint128 n, Uint128 m) {
     return r;
 }
 
-public static Uint128 Mul(this Uint128 n, Uint128 m) {
+internal static Uint128 Mul⁔(/*this*/ Uint128 n, Uint128 m) {
     var (hi, lo) = mbits.Mul64(n.Lo, m.Lo);
     var (_, p1) = mbits.Mul64(n.Hi, m.Lo);
     var (_, p3) = mbits.Mul64(n.Lo, m.Hi);
@@ -261,7 +254,7 @@ public static Uint128 Mul(this Uint128 n, Uint128 m) {
     return new Uint128(new mathutil.Uint128(lo, hi));
 }
 
-public static Uint128 /*r*/ Shr(this Uint128 n, int32 c) {
+internal static Uint128 /*r*/ Shr⁔(/*this*/ Uint128 n, int32 c) {
     Uint128 r = default;
 
     if (c > 64) {
@@ -274,7 +267,7 @@ public static Uint128 /*r*/ Shr(this Uint128 n, int32 c) {
     return r;
 }
 
-internal static (Uint128, bool ovf) mulOvf(this Uint128 n, Uint128 m) {
+internal static (Uint128, bool ovf) mulOvf⁔(/*this*/ Uint128 n, Uint128 m) {
     bool ovf = default;
 
     var (hi, lo) = mbits.Mul64(n.Lo, m.Lo);
@@ -286,7 +279,7 @@ internal static (Uint128, bool ovf) mulOvf(this Uint128 n, Uint128 m) {
     return (new Uint128(new mathutil.Uint128(lo, hi)), ovf);
 }
 
-internal static (Uint128 q, Uint128 r) quoRem(this Uint128 n, Uint128 m) {
+internal static (Uint128 q, Uint128 r) quoRem⁔(/*this*/ Uint128 n, Uint128 m) {
     Uint128 q = default;
     Uint128 r = default;
 
@@ -313,7 +306,7 @@ internal static (Uint128 q, Uint128 r) quoRem(this Uint128 n, Uint128 m) {
     return (q, r);
 }
 
-internal static (Uint128 q, uint64 r) quoRem64(this Uint128 n, uint64 m) {
+internal static (Uint128 q, uint64 r) quoRem64⁔(/*this*/ Uint128 n, uint64 m) {
     Uint128 q = default;
     uint64 r = default;
 
@@ -326,14 +319,14 @@ internal static (Uint128 q, uint64 r) quoRem64(this Uint128 n, uint64 m) {
     return (q, r);
 }
 
-public static Uint128 /*r*/ Div(this Uint128 n, Uint128 m) {
+internal static Uint128 /*r*/ Div⁔(/*this*/ Uint128 n, Uint128 m) {
     Uint128 r = default;
 
     (r, _) = n.quoRem(m);
     return r;
 }
 
-public static Uint128 /*r*/ Shl(this Uint128 n, int32 c) {
+internal static Uint128 /*r*/ Shl⁔(/*this*/ Uint128 n, int32 c) {
     Uint128 r = default;
 
     if (c > 64) {
@@ -346,20 +339,20 @@ public static Uint128 /*r*/ Shl(this Uint128 n, int32 c) {
     return r;
 }
 
-public static Uint128 Sub(this Uint128 n, Uint128 m) {
+internal static Uint128 Sub⁔(/*this*/ Uint128 n, Uint128 m) {
     var (lo, borrow) = mbits.Sub64(n.Lo, m.Lo, 0);
     var (hi, _) = mbits.Sub64(n.Hi, m.Hi, borrow);
     return new Uint128(new mathutil.Uint128(lo, hi));
 }
 
-internal static Uint128 mul64(this Uint128 n, uint64 m) {
+internal static Uint128 mul64⁔(/*this*/ Uint128 n, uint64 m) {
     var (hi, lo) = mbits.Mul64(n.Lo, m);
     var (_, p1) = mbits.Mul64(n.Hi, m);
     (hi, _) = mbits.Add64(hi, p1, 0);
     return new Uint128(new mathutil.Uint128(lo, hi));
 }
 
-public static nint Cmp(this Uint128 n, Uint128 m) {
+internal static nint Cmp⁔(/*this*/ Uint128 n, Uint128 m) {
     if (n == m) {
         return 0;
     } else if (n.Hi < m.Hi || (n.Hi == m.Hi && n.Lo < m.Lo)) {
@@ -369,13 +362,13 @@ public static nint Cmp(this Uint128 n, Uint128 m) {
     }
 }
 
-internal static Uint128 add64(this Uint128 n, uint64 m) {
+internal static Uint128 add64⁔(/*this*/ Uint128 n, uint64 m) {
     var (lo, carry) = mbits.Add64(n.Lo, m, 0);
     var (hi, _) = mbits.Add64(n.Hi, 0, carry);
     return new Uint128(new mathutil.Uint128(lo, hi));
 }
 
-public static float32 Float32(this Uint128 n) {
+internal static float32 Float32⁔(/*this*/ Uint128 n) {
     if (n.Hi == 0) {
         return (float32)n.Lo;
     }
@@ -383,7 +376,7 @@ public static float32 Float32(this Uint128 n) {
     return (float32)n.Hi * (18446744073709551616F) + (float32)n.Lo;
 }
 
-public static float64 Float64(this Uint128 n) {
+internal static float64 Float64⁔(/*this*/ Uint128 n) {
     if (n.Hi == 0) {
         return (float64)n.Lo;
     }
@@ -391,4 +384,4 @@ public static float64 Float64(this Uint128 n) {
     return (float64)n.Hi * (18446744073709551616D) + (float64)n.Lo;
 }
 
-} // end libcᴛUint128
+} // end libc_package

@@ -24,81 +24,53 @@ public static int8 /*r*/ X__c11_atomic_fetch_addInt8(ж<TLS> t, uintptr ptr, int
     return X__atomic_fetch_addInt8(t, ptr, val, 0);
 }
 
-public static int8 /*r*/ X__atomic_fetch_addInt8(ж<TLS> t, uintptr ptr, int8 val, int32 _) {
-    int8 r = default;
-    GoFrame ᒐ = default;
-    try {
-        Ꮡint8Mu.Lock();
+public static int8 /*r*/ X__atomic_fetch_addInt8(ж<TLS> t, uintptr ptr, int8 val, int32 _) { int8 r = default; GoFrame ᒐ = default; try {
+    Ꮡint8Mu.Lock();
 
-        defer(Ꮡint8Mu.Unlock, ref ᒐ);
+    defer(Ꮡint8Mu.Unlock, ref ᒐ);
 
-        r = ~@unsafe.Pointer.To<int8>((@unsafe.Pointer)ptr);
-        (@unsafe.Pointer.To<int8>((@unsafe.Pointer)ptr)).Value += val;
-    }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-    return r;
-}
+    r = ~@unsafe.Pointer.To<int8>((@unsafe.Pointer)ptr);
+    (@unsafe.Pointer.To<int8>((@unsafe.Pointer)ptr)).Value += val;
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } return r; }
 
 public static uint8 /*r*/ X__c11_atomic_fetch_addUint8(ж<TLS> t, uintptr ptr, uint8 val, int32 _) {
     return X__atomic_fetch_addUint8(t, ptr, val, 0);
 }
 
-public static uint8 /*r*/ X__atomic_fetch_addUint8(ж<TLS> t, uintptr ptr, uint8 val, int32 _) {
-    uint8 r = default;
-    GoFrame ᒐ = default;
-    try {
-        Ꮡint8Mu.Lock();
+public static uint8 /*r*/ X__atomic_fetch_addUint8(ж<TLS> t, uintptr ptr, uint8 val, int32 _) { uint8 r = default; GoFrame ᒐ = default; try {
+    Ꮡint8Mu.Lock();
 
-        defer(Ꮡint8Mu.Unlock, ref ᒐ);
+    defer(Ꮡint8Mu.Unlock, ref ᒐ);
 
-        r = ~@unsafe.Pointer.To<uint8>((@unsafe.Pointer)ptr);
-        (@unsafe.Pointer.To<uint8>((@unsafe.Pointer)ptr)).Value += val;
-    }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-    return r;
-}
+    r = ~@unsafe.Pointer.To<uint8>((@unsafe.Pointer)ptr);
+    (@unsafe.Pointer.To<uint8>((@unsafe.Pointer)ptr)).Value += val;
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } return r; }
 
 public static int16 /*r*/ X__c11_atomic_fetch_addInt16(ж<TLS> t, uintptr ptr, int16 val, int32 _) {
     return X__atomic_fetch_addInt16(t, ptr, val, 0);
 }
 
-public static int16 /*r*/ X__atomic_fetch_addInt16(ж<TLS> t, uintptr ptr, int16 val, int32 _) {
-    int16 r = default;
-    GoFrame ᒐ = default;
-    try {
-        Ꮡint16Mu.Lock();
+public static int16 /*r*/ X__atomic_fetch_addInt16(ж<TLS> t, uintptr ptr, int16 val, int32 _) { int16 r = default; GoFrame ᒐ = default; try {
+    Ꮡint16Mu.Lock();
 
-        defer(Ꮡint16Mu.Unlock, ref ᒐ);
+    defer(Ꮡint16Mu.Unlock, ref ᒐ);
 
-        r = ~@unsafe.Pointer.To<int16>((@unsafe.Pointer)ptr);
-        (@unsafe.Pointer.To<int16>((@unsafe.Pointer)ptr)).Value += val;
-    }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-    return r;
-}
+    r = ~@unsafe.Pointer.To<int16>((@unsafe.Pointer)ptr);
+    (@unsafe.Pointer.To<int16>((@unsafe.Pointer)ptr)).Value += val;
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } return r; }
 
 public static uint16 /*r*/ X__c11_atomic_fetch_addUint16(ж<TLS> t, uintptr ptr, uint16 val, int32 _) {
     return X__atomic_fetch_addUint16(t, ptr, val, 0);
 }
 
-public static uint16 /*r*/ X__atomic_fetch_addUint16(ж<TLS> t, uintptr ptr, uint16 val, int32 _) {
-    uint16 r = default;
-    GoFrame ᒐ = default;
-    try {
-        Ꮡint16Mu.Lock();
+public static uint16 /*r*/ X__atomic_fetch_addUint16(ж<TLS> t, uintptr ptr, uint16 val, int32 _) { uint16 r = default; GoFrame ᒐ = default; try {
+    Ꮡint16Mu.Lock();
 
-        defer(Ꮡint16Mu.Unlock, ref ᒐ);
+    defer(Ꮡint16Mu.Unlock, ref ᒐ);
 
-        r = ~@unsafe.Pointer.To<uint16>((@unsafe.Pointer)ptr);
-        (@unsafe.Pointer.To<uint16>((@unsafe.Pointer)ptr)).Value += val;
-    }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-    return r;
-}
+    r = ~@unsafe.Pointer.To<uint16>((@unsafe.Pointer)ptr);
+    (@unsafe.Pointer.To<uint16>((@unsafe.Pointer)ptr)).Value += val;
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } return r; }
 
 public static int32 /*r*/ X__c11_atomic_fetch_addInt32(ж<TLS> t, uintptr ptr, int32 val, int32 _) {
     return X__atomic_fetch_addInt32(t, ptr, val, 0);
@@ -140,81 +112,53 @@ public static int8 /*r*/ X__c11_atomic_fetch_andInt8(ж<TLS> t, uintptr ptr, int
     return X__atomic_fetch_andInt8(t, ptr, val, 0);
 }
 
-public static int8 /*r*/ X__atomic_fetch_andInt8(ж<TLS> t, uintptr ptr, int8 val, int32 _) {
-    int8 r = default;
-    GoFrame ᒐ = default;
-    try {
-        Ꮡint8Mu.Lock();
+public static int8 /*r*/ X__atomic_fetch_andInt8(ж<TLS> t, uintptr ptr, int8 val, int32 _) { int8 r = default; GoFrame ᒐ = default; try {
+    Ꮡint8Mu.Lock();
 
-        defer(Ꮡint8Mu.Unlock, ref ᒐ);
+    defer(Ꮡint8Mu.Unlock, ref ᒐ);
 
-        r = ~@unsafe.Pointer.To<int8>((@unsafe.Pointer)ptr);
-        (@unsafe.Pointer.To<int8>((@unsafe.Pointer)ptr)).Value &= val;
-    }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-    return r;
-}
+    r = ~@unsafe.Pointer.To<int8>((@unsafe.Pointer)ptr);
+    (@unsafe.Pointer.To<int8>((@unsafe.Pointer)ptr)).Value &= val;
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } return r; }
 
 public static uint8 /*r*/ X__c11_atomic_fetch_andUint8(ж<TLS> t, uintptr ptr, uint8 val, int32 _) {
     return X__atomic_fetch_andUint8(t, ptr, val, 0);
 }
 
-public static uint8 /*r*/ X__atomic_fetch_andUint8(ж<TLS> t, uintptr ptr, uint8 val, int32 _) {
-    uint8 r = default;
-    GoFrame ᒐ = default;
-    try {
-        Ꮡint8Mu.Lock();
+public static uint8 /*r*/ X__atomic_fetch_andUint8(ж<TLS> t, uintptr ptr, uint8 val, int32 _) { uint8 r = default; GoFrame ᒐ = default; try {
+    Ꮡint8Mu.Lock();
 
-        defer(Ꮡint8Mu.Unlock, ref ᒐ);
+    defer(Ꮡint8Mu.Unlock, ref ᒐ);
 
-        r = ~@unsafe.Pointer.To<uint8>((@unsafe.Pointer)ptr);
-        (@unsafe.Pointer.To<uint8>((@unsafe.Pointer)ptr)).Value &= val;
-    }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-    return r;
-}
+    r = ~@unsafe.Pointer.To<uint8>((@unsafe.Pointer)ptr);
+    (@unsafe.Pointer.To<uint8>((@unsafe.Pointer)ptr)).Value &= val;
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } return r; }
 
 public static int16 /*r*/ X__c11_atomic_fetch_andInt16(ж<TLS> t, uintptr ptr, int16 val, int32 _) {
     return X__atomic_fetch_andInt16(t, ptr, val, 0);
 }
 
-public static int16 /*r*/ X__atomic_fetch_andInt16(ж<TLS> t, uintptr ptr, int16 val, int32 _) {
-    int16 r = default;
-    GoFrame ᒐ = default;
-    try {
-        Ꮡint16Mu.Lock();
+public static int16 /*r*/ X__atomic_fetch_andInt16(ж<TLS> t, uintptr ptr, int16 val, int32 _) { int16 r = default; GoFrame ᒐ = default; try {
+    Ꮡint16Mu.Lock();
 
-        defer(Ꮡint16Mu.Unlock, ref ᒐ);
+    defer(Ꮡint16Mu.Unlock, ref ᒐ);
 
-        r = ~@unsafe.Pointer.To<int16>((@unsafe.Pointer)ptr);
-        (@unsafe.Pointer.To<int16>((@unsafe.Pointer)ptr)).Value &= val;
-    }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-    return r;
-}
+    r = ~@unsafe.Pointer.To<int16>((@unsafe.Pointer)ptr);
+    (@unsafe.Pointer.To<int16>((@unsafe.Pointer)ptr)).Value &= val;
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } return r; }
 
 public static uint16 /*r*/ X__c11_atomic_fetch_andUint16(ж<TLS> t, uintptr ptr, uint16 val, int32 _) {
     return X__atomic_fetch_andUint16(t, ptr, val, 0);
 }
 
-public static uint16 /*r*/ X__atomic_fetch_andUint16(ж<TLS> t, uintptr ptr, uint16 val, int32 _) {
-    uint16 r = default;
-    GoFrame ᒐ = default;
-    try {
-        Ꮡint16Mu.Lock();
+public static uint16 /*r*/ X__atomic_fetch_andUint16(ж<TLS> t, uintptr ptr, uint16 val, int32 _) { uint16 r = default; GoFrame ᒐ = default; try {
+    Ꮡint16Mu.Lock();
 
-        defer(Ꮡint16Mu.Unlock, ref ᒐ);
+    defer(Ꮡint16Mu.Unlock, ref ᒐ);
 
-        r = ~@unsafe.Pointer.To<uint16>((@unsafe.Pointer)ptr);
-        (@unsafe.Pointer.To<uint16>((@unsafe.Pointer)ptr)).Value &= val;
-    }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-    return r;
-}
+    r = ~@unsafe.Pointer.To<uint16>((@unsafe.Pointer)ptr);
+    (@unsafe.Pointer.To<uint16>((@unsafe.Pointer)ptr)).Value &= val;
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } return r; }
 
 public static int32 /*r*/ X__c11_atomic_fetch_andInt32(ж<TLS> t, uintptr ptr, int32 val, int32 _) {
     return X__atomic_fetch_andInt32(t, ptr, val, 0);
@@ -284,81 +228,53 @@ public static int8 /*r*/ X__c11_atomic_fetch_orInt8(ж<TLS> t, uintptr ptr, int8
     return X__atomic_fetch_orInt8(t, ptr, val, 0);
 }
 
-public static int8 /*r*/ X__atomic_fetch_orInt8(ж<TLS> t, uintptr ptr, int8 val, int32 _) {
-    int8 r = default;
-    GoFrame ᒐ = default;
-    try {
-        Ꮡint8Mu.Lock();
+public static int8 /*r*/ X__atomic_fetch_orInt8(ж<TLS> t, uintptr ptr, int8 val, int32 _) { int8 r = default; GoFrame ᒐ = default; try {
+    Ꮡint8Mu.Lock();
 
-        defer(Ꮡint8Mu.Unlock, ref ᒐ);
+    defer(Ꮡint8Mu.Unlock, ref ᒐ);
 
-        r = ~@unsafe.Pointer.To<int8>((@unsafe.Pointer)ptr);
-        (@unsafe.Pointer.To<int8>((@unsafe.Pointer)ptr)).Value |= val;
-    }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-    return r;
-}
+    r = ~@unsafe.Pointer.To<int8>((@unsafe.Pointer)ptr);
+    (@unsafe.Pointer.To<int8>((@unsafe.Pointer)ptr)).Value |= val;
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } return r; }
 
 public static uint8 /*r*/ X__c11_atomic_fetch_orUint8(ж<TLS> t, uintptr ptr, uint8 val, int32 _) {
     return X__atomic_fetch_orUint8(t, ptr, val, 0);
 }
 
-public static uint8 /*r*/ X__atomic_fetch_orUint8(ж<TLS> t, uintptr ptr, uint8 val, int32 _) {
-    uint8 r = default;
-    GoFrame ᒐ = default;
-    try {
-        Ꮡint8Mu.Lock();
+public static uint8 /*r*/ X__atomic_fetch_orUint8(ж<TLS> t, uintptr ptr, uint8 val, int32 _) { uint8 r = default; GoFrame ᒐ = default; try {
+    Ꮡint8Mu.Lock();
 
-        defer(Ꮡint8Mu.Unlock, ref ᒐ);
+    defer(Ꮡint8Mu.Unlock, ref ᒐ);
 
-        r = ~@unsafe.Pointer.To<uint8>((@unsafe.Pointer)ptr);
-        (@unsafe.Pointer.To<uint8>((@unsafe.Pointer)ptr)).Value |= val;
-    }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-    return r;
-}
+    r = ~@unsafe.Pointer.To<uint8>((@unsafe.Pointer)ptr);
+    (@unsafe.Pointer.To<uint8>((@unsafe.Pointer)ptr)).Value |= val;
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } return r; }
 
 public static int16 /*r*/ X__c11_atomic_fetch_orInt16(ж<TLS> t, uintptr ptr, int16 val, int32 _) {
     return X__atomic_fetch_orInt16(t, ptr, val, 0);
 }
 
-public static int16 /*r*/ X__atomic_fetch_orInt16(ж<TLS> t, uintptr ptr, int16 val, int32 _) {
-    int16 r = default;
-    GoFrame ᒐ = default;
-    try {
-        Ꮡint16Mu.Lock();
+public static int16 /*r*/ X__atomic_fetch_orInt16(ж<TLS> t, uintptr ptr, int16 val, int32 _) { int16 r = default; GoFrame ᒐ = default; try {
+    Ꮡint16Mu.Lock();
 
-        defer(Ꮡint16Mu.Unlock, ref ᒐ);
+    defer(Ꮡint16Mu.Unlock, ref ᒐ);
 
-        r = ~@unsafe.Pointer.To<int16>((@unsafe.Pointer)ptr);
-        (@unsafe.Pointer.To<int16>((@unsafe.Pointer)ptr)).Value |= val;
-    }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-    return r;
-}
+    r = ~@unsafe.Pointer.To<int16>((@unsafe.Pointer)ptr);
+    (@unsafe.Pointer.To<int16>((@unsafe.Pointer)ptr)).Value |= val;
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } return r; }
 
 public static uint16 /*r*/ X__c11_atomic_fetch_orUint16(ж<TLS> t, uintptr ptr, uint16 val, int32 _) {
     return X__atomic_fetch_orUint16(t, ptr, val, 0);
 }
 
-public static uint16 /*r*/ X__atomic_fetch_orUint16(ж<TLS> t, uintptr ptr, uint16 val, int32 _) {
-    uint16 r = default;
-    GoFrame ᒐ = default;
-    try {
-        Ꮡint16Mu.Lock();
+public static uint16 /*r*/ X__atomic_fetch_orUint16(ж<TLS> t, uintptr ptr, uint16 val, int32 _) { uint16 r = default; GoFrame ᒐ = default; try {
+    Ꮡint16Mu.Lock();
 
-        defer(Ꮡint16Mu.Unlock, ref ᒐ);
+    defer(Ꮡint16Mu.Unlock, ref ᒐ);
 
-        r = ~@unsafe.Pointer.To<uint16>((@unsafe.Pointer)ptr);
-        (@unsafe.Pointer.To<uint16>((@unsafe.Pointer)ptr)).Value |= val;
-    }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-    return r;
-}
+    r = ~@unsafe.Pointer.To<uint16>((@unsafe.Pointer)ptr);
+    (@unsafe.Pointer.To<uint16>((@unsafe.Pointer)ptr)).Value |= val;
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } return r; }
 
 public static int32 /*r*/ X__c11_atomic_fetch_orInt32(ж<TLS> t, uintptr ptr, int32 val, int32 _) {
     return X__atomic_fetch_orInt32(t, ptr, val, 0);
@@ -428,81 +344,53 @@ public static int8 /*r*/ X__c11_atomic_fetch_subInt8(ж<TLS> t, uintptr ptr, int
     return X__atomic_fetch_subInt8(t, ptr, val, 0);
 }
 
-public static int8 /*r*/ X__atomic_fetch_subInt8(ж<TLS> t, uintptr ptr, int8 val, int32 _) {
-    int8 r = default;
-    GoFrame ᒐ = default;
-    try {
-        Ꮡint8Mu.Lock();
+public static int8 /*r*/ X__atomic_fetch_subInt8(ж<TLS> t, uintptr ptr, int8 val, int32 _) { int8 r = default; GoFrame ᒐ = default; try {
+    Ꮡint8Mu.Lock();
 
-        defer(Ꮡint8Mu.Unlock, ref ᒐ);
+    defer(Ꮡint8Mu.Unlock, ref ᒐ);
 
-        r = ~@unsafe.Pointer.To<int8>((@unsafe.Pointer)ptr);
-        (@unsafe.Pointer.To<int8>((@unsafe.Pointer)ptr)).Value -= val;
-    }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-    return r;
-}
+    r = ~@unsafe.Pointer.To<int8>((@unsafe.Pointer)ptr);
+    (@unsafe.Pointer.To<int8>((@unsafe.Pointer)ptr)).Value -= val;
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } return r; }
 
 public static uint8 /*r*/ X__c11_atomic_fetch_subUint8(ж<TLS> t, uintptr ptr, uint8 val, int32 _) {
     return X__atomic_fetch_subUint8(t, ptr, val, 0);
 }
 
-public static uint8 /*r*/ X__atomic_fetch_subUint8(ж<TLS> t, uintptr ptr, uint8 val, int32 _) {
-    uint8 r = default;
-    GoFrame ᒐ = default;
-    try {
-        Ꮡint8Mu.Lock();
+public static uint8 /*r*/ X__atomic_fetch_subUint8(ж<TLS> t, uintptr ptr, uint8 val, int32 _) { uint8 r = default; GoFrame ᒐ = default; try {
+    Ꮡint8Mu.Lock();
 
-        defer(Ꮡint8Mu.Unlock, ref ᒐ);
+    defer(Ꮡint8Mu.Unlock, ref ᒐ);
 
-        r = ~@unsafe.Pointer.To<uint8>((@unsafe.Pointer)ptr);
-        (@unsafe.Pointer.To<uint8>((@unsafe.Pointer)ptr)).Value -= val;
-    }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-    return r;
-}
+    r = ~@unsafe.Pointer.To<uint8>((@unsafe.Pointer)ptr);
+    (@unsafe.Pointer.To<uint8>((@unsafe.Pointer)ptr)).Value -= val;
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } return r; }
 
 public static int16 /*r*/ X__c11_atomic_fetch_subInt16(ж<TLS> t, uintptr ptr, int16 val, int32 _) {
     return X__atomic_fetch_subInt16(t, ptr, val, 0);
 }
 
-public static int16 /*r*/ X__atomic_fetch_subInt16(ж<TLS> t, uintptr ptr, int16 val, int32 _) {
-    int16 r = default;
-    GoFrame ᒐ = default;
-    try {
-        Ꮡint16Mu.Lock();
+public static int16 /*r*/ X__atomic_fetch_subInt16(ж<TLS> t, uintptr ptr, int16 val, int32 _) { int16 r = default; GoFrame ᒐ = default; try {
+    Ꮡint16Mu.Lock();
 
-        defer(Ꮡint16Mu.Unlock, ref ᒐ);
+    defer(Ꮡint16Mu.Unlock, ref ᒐ);
 
-        r = ~@unsafe.Pointer.To<int16>((@unsafe.Pointer)ptr);
-        (@unsafe.Pointer.To<int16>((@unsafe.Pointer)ptr)).Value -= val;
-    }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-    return r;
-}
+    r = ~@unsafe.Pointer.To<int16>((@unsafe.Pointer)ptr);
+    (@unsafe.Pointer.To<int16>((@unsafe.Pointer)ptr)).Value -= val;
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } return r; }
 
 public static uint16 /*r*/ X__c11_atomic_fetch_subUint16(ж<TLS> t, uintptr ptr, uint16 val, int32 _) {
     return X__atomic_fetch_subUint16(t, ptr, val, 0);
 }
 
-public static uint16 /*r*/ X__atomic_fetch_subUint16(ж<TLS> t, uintptr ptr, uint16 val, int32 _) {
-    uint16 r = default;
-    GoFrame ᒐ = default;
-    try {
-        Ꮡint16Mu.Lock();
+public static uint16 /*r*/ X__atomic_fetch_subUint16(ж<TLS> t, uintptr ptr, uint16 val, int32 _) { uint16 r = default; GoFrame ᒐ = default; try {
+    Ꮡint16Mu.Lock();
 
-        defer(Ꮡint16Mu.Unlock, ref ᒐ);
+    defer(Ꮡint16Mu.Unlock, ref ᒐ);
 
-        r = ~@unsafe.Pointer.To<uint16>((@unsafe.Pointer)ptr);
-        (@unsafe.Pointer.To<uint16>((@unsafe.Pointer)ptr)).Value -= val;
-    }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-    return r;
-}
+    r = ~@unsafe.Pointer.To<uint16>((@unsafe.Pointer)ptr);
+    (@unsafe.Pointer.To<uint16>((@unsafe.Pointer)ptr)).Value -= val;
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } return r; }
 
 public static int32 /*r*/ X__c11_atomic_fetch_subInt32(ж<TLS> t, uintptr ptr, int32 val, int32 _) {
     return X__atomic_fetch_subInt32(t, ptr, val, 0);
@@ -544,81 +432,53 @@ public static int8 /*r*/ X__c11_atomic_fetch_xorInt8(ж<TLS> t, uintptr ptr, int
     return X__atomic_fetch_xorInt8(t, ptr, val, 0);
 }
 
-public static int8 /*r*/ X__atomic_fetch_xorInt8(ж<TLS> t, uintptr ptr, int8 val, int32 _) {
-    int8 r = default;
-    GoFrame ᒐ = default;
-    try {
-        Ꮡint8Mu.Lock();
+public static int8 /*r*/ X__atomic_fetch_xorInt8(ж<TLS> t, uintptr ptr, int8 val, int32 _) { int8 r = default; GoFrame ᒐ = default; try {
+    Ꮡint8Mu.Lock();
 
-        defer(Ꮡint8Mu.Unlock, ref ᒐ);
+    defer(Ꮡint8Mu.Unlock, ref ᒐ);
 
-        r = ~@unsafe.Pointer.To<int8>((@unsafe.Pointer)ptr);
-        (@unsafe.Pointer.To<int8>((@unsafe.Pointer)ptr)).Value ^= val;
-    }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-    return r;
-}
+    r = ~@unsafe.Pointer.To<int8>((@unsafe.Pointer)ptr);
+    (@unsafe.Pointer.To<int8>((@unsafe.Pointer)ptr)).Value ^= val;
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } return r; }
 
 public static uint8 /*r*/ X__c11_atomic_fetch_xorUint8(ж<TLS> t, uintptr ptr, uint8 val, int32 _) {
     return X__atomic_fetch_xorUint8(t, ptr, val, 0);
 }
 
-public static uint8 /*r*/ X__atomic_fetch_xorUint8(ж<TLS> t, uintptr ptr, uint8 val, int32 _) {
-    uint8 r = default;
-    GoFrame ᒐ = default;
-    try {
-        Ꮡint8Mu.Lock();
+public static uint8 /*r*/ X__atomic_fetch_xorUint8(ж<TLS> t, uintptr ptr, uint8 val, int32 _) { uint8 r = default; GoFrame ᒐ = default; try {
+    Ꮡint8Mu.Lock();
 
-        defer(Ꮡint8Mu.Unlock, ref ᒐ);
+    defer(Ꮡint8Mu.Unlock, ref ᒐ);
 
-        r = ~@unsafe.Pointer.To<uint8>((@unsafe.Pointer)ptr);
-        (@unsafe.Pointer.To<uint8>((@unsafe.Pointer)ptr)).Value ^= val;
-    }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-    return r;
-}
+    r = ~@unsafe.Pointer.To<uint8>((@unsafe.Pointer)ptr);
+    (@unsafe.Pointer.To<uint8>((@unsafe.Pointer)ptr)).Value ^= val;
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } return r; }
 
 public static int16 /*r*/ X__c11_atomic_fetch_xorInt16(ж<TLS> t, uintptr ptr, int16 val, int32 _) {
     return X__atomic_fetch_xorInt16(t, ptr, val, 0);
 }
 
-public static int16 /*r*/ X__atomic_fetch_xorInt16(ж<TLS> t, uintptr ptr, int16 val, int32 _) {
-    int16 r = default;
-    GoFrame ᒐ = default;
-    try {
-        Ꮡint16Mu.Lock();
+public static int16 /*r*/ X__atomic_fetch_xorInt16(ж<TLS> t, uintptr ptr, int16 val, int32 _) { int16 r = default; GoFrame ᒐ = default; try {
+    Ꮡint16Mu.Lock();
 
-        defer(Ꮡint16Mu.Unlock, ref ᒐ);
+    defer(Ꮡint16Mu.Unlock, ref ᒐ);
 
-        r = ~@unsafe.Pointer.To<int16>((@unsafe.Pointer)ptr);
-        (@unsafe.Pointer.To<int16>((@unsafe.Pointer)ptr)).Value ^= val;
-    }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-    return r;
-}
+    r = ~@unsafe.Pointer.To<int16>((@unsafe.Pointer)ptr);
+    (@unsafe.Pointer.To<int16>((@unsafe.Pointer)ptr)).Value ^= val;
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } return r; }
 
 public static uint16 /*r*/ X__c11_atomic_fetch_xorUint16(ж<TLS> t, uintptr ptr, uint16 val, int32 _) {
     return X__atomic_fetch_xorUint16(t, ptr, val, 0);
 }
 
-public static uint16 /*r*/ X__atomic_fetch_xorUint16(ж<TLS> t, uintptr ptr, uint16 val, int32 _) {
-    uint16 r = default;
-    GoFrame ᒐ = default;
-    try {
-        Ꮡint16Mu.Lock();
+public static uint16 /*r*/ X__atomic_fetch_xorUint16(ж<TLS> t, uintptr ptr, uint16 val, int32 _) { uint16 r = default; GoFrame ᒐ = default; try {
+    Ꮡint16Mu.Lock();
 
-        defer(Ꮡint16Mu.Unlock, ref ᒐ);
+    defer(Ꮡint16Mu.Unlock, ref ᒐ);
 
-        r = ~@unsafe.Pointer.To<uint16>((@unsafe.Pointer)ptr);
-        (@unsafe.Pointer.To<uint16>((@unsafe.Pointer)ptr)).Value ^= val;
-    }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-    return r;
-}
+    r = ~@unsafe.Pointer.To<uint16>((@unsafe.Pointer)ptr);
+    (@unsafe.Pointer.To<uint16>((@unsafe.Pointer)ptr)).Value ^= val;
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } return r; }
 
 public static int32 /*r*/ X__c11_atomic_fetch_xorInt32(ж<TLS> t, uintptr ptr, int32 val, int32 _) {
     return X__atomic_fetch_xorInt32(t, ptr, val, 0);
@@ -684,125 +544,77 @@ public static uint64 /*r*/ X__atomic_fetch_xorUint64(ж<TLS> t, uintptr ptr, uin
     }
 }
 
-public static int8 /*r*/ X__c11_atomic_exchangeInt8(ж<TLS> t, uintptr ptr, int8 val, int32 _) {
-    int8 r = default;
-    GoFrame ᒐ = default;
-    try {
-        Ꮡint8Mu.Lock();
+public static int8 /*r*/ X__c11_atomic_exchangeInt8(ж<TLS> t, uintptr ptr, int8 val, int32 _) { int8 r = default; GoFrame ᒐ = default; try {
+    Ꮡint8Mu.Lock();
 
-        defer(Ꮡint8Mu.Unlock, ref ᒐ);
+    defer(Ꮡint8Mu.Unlock, ref ᒐ);
 
-        r = ~@unsafe.Pointer.To<int8>((@unsafe.Pointer)ptr);
-        (@unsafe.Pointer.To<int8>((@unsafe.Pointer)ptr)).Value = val;
-    }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-    return r;
-}
+    r = ~@unsafe.Pointer.To<int8>((@unsafe.Pointer)ptr);
+    (@unsafe.Pointer.To<int8>((@unsafe.Pointer)ptr)).Value = val;
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } return r; }
 
-public static void X__atomic_exchangeInt8(ж<TLS> t, uintptr ptr, uintptr val, uintptr ret, int32 _) {
-    GoFrame ᒐ = default;
-    try {
-        Ꮡint8Mu.Lock();
+public static void X__atomic_exchangeInt8(ж<TLS> t, uintptr ptr, uintptr val, uintptr ret, int32 _) { GoFrame ᒐ = default; try {
+    Ꮡint8Mu.Lock();
 
-        defer(Ꮡint8Mu.Unlock, ref ᒐ);
+    defer(Ꮡint8Mu.Unlock, ref ᒐ);
 
-        (@unsafe.Pointer.To<int8>((@unsafe.Pointer)ret)).Value = (@unsafe.Pointer.To<int8>((@unsafe.Pointer)ptr)).Value;
-        (@unsafe.Pointer.To<int8>((@unsafe.Pointer)ptr)).Value = (@unsafe.Pointer.To<int8>((@unsafe.Pointer)val)).Value;
-    }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-}
+    (@unsafe.Pointer.To<int8>((@unsafe.Pointer)ret)).Value = (@unsafe.Pointer.To<int8>((@unsafe.Pointer)ptr)).Value;
+    (@unsafe.Pointer.To<int8>((@unsafe.Pointer)ptr)).Value = (@unsafe.Pointer.To<int8>((@unsafe.Pointer)val)).Value;
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } }
 
-public static uint8 /*r*/ X__c11_atomic_exchangeUint8(ж<TLS> t, uintptr ptr, uint8 val, int32 _) {
-    uint8 r = default;
-    GoFrame ᒐ = default;
-    try {
-        Ꮡint8Mu.Lock();
+public static uint8 /*r*/ X__c11_atomic_exchangeUint8(ж<TLS> t, uintptr ptr, uint8 val, int32 _) { uint8 r = default; GoFrame ᒐ = default; try {
+    Ꮡint8Mu.Lock();
 
-        defer(Ꮡint8Mu.Unlock, ref ᒐ);
+    defer(Ꮡint8Mu.Unlock, ref ᒐ);
 
-        r = ~@unsafe.Pointer.To<uint8>((@unsafe.Pointer)ptr);
-        (@unsafe.Pointer.To<uint8>((@unsafe.Pointer)ptr)).Value = val;
-    }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-    return r;
-}
+    r = ~@unsafe.Pointer.To<uint8>((@unsafe.Pointer)ptr);
+    (@unsafe.Pointer.To<uint8>((@unsafe.Pointer)ptr)).Value = val;
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } return r; }
 
-public static void X__atomic_exchangeUint8(ж<TLS> t, uintptr ptr, uintptr val, uintptr ret, int32 _) {
-    GoFrame ᒐ = default;
-    try {
-        Ꮡint8Mu.Lock();
+public static void X__atomic_exchangeUint8(ж<TLS> t, uintptr ptr, uintptr val, uintptr ret, int32 _) { GoFrame ᒐ = default; try {
+    Ꮡint8Mu.Lock();
 
-        defer(Ꮡint8Mu.Unlock, ref ᒐ);
+    defer(Ꮡint8Mu.Unlock, ref ᒐ);
 
-        (@unsafe.Pointer.To<uint8>((@unsafe.Pointer)ret)).Value = (@unsafe.Pointer.To<uint8>((@unsafe.Pointer)ptr)).Value;
-        (@unsafe.Pointer.To<uint8>((@unsafe.Pointer)ptr)).Value = (@unsafe.Pointer.To<uint8>((@unsafe.Pointer)val)).Value;
-    }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-}
+    (@unsafe.Pointer.To<uint8>((@unsafe.Pointer)ret)).Value = (@unsafe.Pointer.To<uint8>((@unsafe.Pointer)ptr)).Value;
+    (@unsafe.Pointer.To<uint8>((@unsafe.Pointer)ptr)).Value = (@unsafe.Pointer.To<uint8>((@unsafe.Pointer)val)).Value;
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } }
 
-public static int16 /*r*/ X__c11_atomic_exchangeInt16(ж<TLS> t, uintptr ptr, int16 val, int32 _) {
-    int16 r = default;
-    GoFrame ᒐ = default;
-    try {
-        Ꮡint16Mu.Lock();
+public static int16 /*r*/ X__c11_atomic_exchangeInt16(ж<TLS> t, uintptr ptr, int16 val, int32 _) { int16 r = default; GoFrame ᒐ = default; try {
+    Ꮡint16Mu.Lock();
 
-        defer(Ꮡint16Mu.Unlock, ref ᒐ);
+    defer(Ꮡint16Mu.Unlock, ref ᒐ);
 
-        r = ~@unsafe.Pointer.To<int16>((@unsafe.Pointer)ptr);
-        (@unsafe.Pointer.To<int16>((@unsafe.Pointer)ptr)).Value = val;
-    }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-    return r;
-}
+    r = ~@unsafe.Pointer.To<int16>((@unsafe.Pointer)ptr);
+    (@unsafe.Pointer.To<int16>((@unsafe.Pointer)ptr)).Value = val;
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } return r; }
 
-public static void X__atomic_exchangeInt16(ж<TLS> t, uintptr ptr, uintptr val, uintptr ret, int32 _) {
-    GoFrame ᒐ = default;
-    try {
-        Ꮡint16Mu.Lock();
+public static void X__atomic_exchangeInt16(ж<TLS> t, uintptr ptr, uintptr val, uintptr ret, int32 _) { GoFrame ᒐ = default; try {
+    Ꮡint16Mu.Lock();
 
-        defer(Ꮡint16Mu.Unlock, ref ᒐ);
+    defer(Ꮡint16Mu.Unlock, ref ᒐ);
 
-        (@unsafe.Pointer.To<int16>((@unsafe.Pointer)ret)).Value = (@unsafe.Pointer.To<int16>((@unsafe.Pointer)ptr)).Value;
-        (@unsafe.Pointer.To<int16>((@unsafe.Pointer)ptr)).Value = (@unsafe.Pointer.To<int16>((@unsafe.Pointer)val)).Value;
-    }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-}
+    (@unsafe.Pointer.To<int16>((@unsafe.Pointer)ret)).Value = (@unsafe.Pointer.To<int16>((@unsafe.Pointer)ptr)).Value;
+    (@unsafe.Pointer.To<int16>((@unsafe.Pointer)ptr)).Value = (@unsafe.Pointer.To<int16>((@unsafe.Pointer)val)).Value;
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } }
 
-public static uint16 /*r*/ X__c11_atomic_exchangeUint16(ж<TLS> t, uintptr ptr, uint16 val, int32 _) {
-    uint16 r = default;
-    GoFrame ᒐ = default;
-    try {
-        Ꮡint16Mu.Lock();
+public static uint16 /*r*/ X__c11_atomic_exchangeUint16(ж<TLS> t, uintptr ptr, uint16 val, int32 _) { uint16 r = default; GoFrame ᒐ = default; try {
+    Ꮡint16Mu.Lock();
 
-        defer(Ꮡint16Mu.Unlock, ref ᒐ);
+    defer(Ꮡint16Mu.Unlock, ref ᒐ);
 
-        r = ~@unsafe.Pointer.To<uint16>((@unsafe.Pointer)ptr);
-        (@unsafe.Pointer.To<uint16>((@unsafe.Pointer)ptr)).Value = val;
-    }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-    return r;
-}
+    r = ~@unsafe.Pointer.To<uint16>((@unsafe.Pointer)ptr);
+    (@unsafe.Pointer.To<uint16>((@unsafe.Pointer)ptr)).Value = val;
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } return r; }
 
-public static void X__atomic_exchangeUint16(ж<TLS> t, uintptr ptr, uintptr val, uintptr ret, int32 _) {
-    GoFrame ᒐ = default;
-    try {
-        Ꮡint16Mu.Lock();
+public static void X__atomic_exchangeUint16(ж<TLS> t, uintptr ptr, uintptr val, uintptr ret, int32 _) { GoFrame ᒐ = default; try {
+    Ꮡint16Mu.Lock();
 
-        defer(Ꮡint16Mu.Unlock, ref ᒐ);
+    defer(Ꮡint16Mu.Unlock, ref ᒐ);
 
-        (@unsafe.Pointer.To<uint16>((@unsafe.Pointer)ret)).Value = (@unsafe.Pointer.To<uint16>((@unsafe.Pointer)ptr)).Value;
-        (@unsafe.Pointer.To<uint16>((@unsafe.Pointer)ptr)).Value = (@unsafe.Pointer.To<uint16>((@unsafe.Pointer)val)).Value;
-    }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-}
+    (@unsafe.Pointer.To<uint16>((@unsafe.Pointer)ret)).Value = (@unsafe.Pointer.To<uint16>((@unsafe.Pointer)ptr)).Value;
+    (@unsafe.Pointer.To<uint16>((@unsafe.Pointer)ptr)).Value = (@unsafe.Pointer.To<uint16>((@unsafe.Pointer)val)).Value;
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } }
 
 public static int32 /*r*/ X__c11_atomic_exchangeInt32(ж<TLS> t, uintptr ptr, int32 val, int32 _) {
     return atomic.SwapInt32(@unsafe.Pointer.To<int32>((@unsafe.Pointer)ptr), val);
@@ -836,49 +648,39 @@ public static void X__atomic_exchangeUint64(ж<TLS> t, uintptr ptr, uintptr val,
     (@unsafe.Pointer.To<uint64>((@unsafe.Pointer)ret)).Value = atomic.SwapUint64(@unsafe.Pointer.To<uint64>((@unsafe.Pointer)ptr), ~@unsafe.Pointer.To<uint64>((@unsafe.Pointer)val));
 }
 
-public static int32 X__atomic_compare_exchangeInt8(ж<TLS> t, uintptr ptr, uintptr expected, uintptr desired, int32 weak, int32 success, int32 failure) {
-    GoFrame ᒐ = default;
-    try {
-        Ꮡint8Mu.Lock();
+public static int32 X__atomic_compare_exchangeInt8(ж<TLS> t, uintptr ptr, uintptr expected, uintptr desired, int32 weak, int32 success, int32 failure) { GoFrame ᒐ = default; try {
+    Ꮡint8Mu.Lock();
 
-        defer(Ꮡint8Mu.Unlock, ref ᒐ);
+    defer(Ꮡint8Mu.Unlock, ref ᒐ);
 
-        var have = ~@unsafe.Pointer.To<int8>((@unsafe.Pointer)ptr);
-        if (have == ~@unsafe.Pointer.To<int8>((@unsafe.Pointer)expected)) {
-            (@unsafe.Pointer.To<int8>((@unsafe.Pointer)ptr)).Value = (@unsafe.Pointer.To<int8>((@unsafe.Pointer)desired)).Value;
-            return 1;
-        }
-
-        (@unsafe.Pointer.To<int8>((@unsafe.Pointer)expected)).Value = have;
-        return 0;
+    var have = ~@unsafe.Pointer.To<int8>((@unsafe.Pointer)ptr);
+    if (have == ~@unsafe.Pointer.To<int8>((@unsafe.Pointer)expected)) {
+        (@unsafe.Pointer.To<int8>((@unsafe.Pointer)ptr)).Value = (@unsafe.Pointer.To<int8>((@unsafe.Pointer)desired)).Value;
+        return 1;
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); return default; }
-    finally { ᒐ.Run(); }
-}
+
+    (@unsafe.Pointer.To<int8>((@unsafe.Pointer)expected)).Value = have;
+    return 0;
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); return default; } finally { ᒐ.Run(); } }
 
 public static int32 X__atomic_compare_exchangeUint8(ж<TLS> t, uintptr ptr, uintptr expected, uintptr desired, int32 weak, int32 success, int32 failure) {
     return X__atomic_compare_exchangeInt8(t, ptr, expected, desired, weak, success, failure);
 }
 
-public static int32 X__atomic_compare_exchangeInt16(ж<TLS> t, uintptr ptr, uintptr expected, uintptr desired, int32 weak, int32 success, int32 failure) {
-    GoFrame ᒐ = default;
-    try {
-        Ꮡint16Mu.Lock();
+public static int32 X__atomic_compare_exchangeInt16(ж<TLS> t, uintptr ptr, uintptr expected, uintptr desired, int32 weak, int32 success, int32 failure) { GoFrame ᒐ = default; try {
+    Ꮡint16Mu.Lock();
 
-        defer(Ꮡint16Mu.Unlock, ref ᒐ);
+    defer(Ꮡint16Mu.Unlock, ref ᒐ);
 
-        var have = ~@unsafe.Pointer.To<int16>((@unsafe.Pointer)ptr);
-        if (have == ~@unsafe.Pointer.To<int16>((@unsafe.Pointer)expected)) {
-            (@unsafe.Pointer.To<int16>((@unsafe.Pointer)ptr)).Value = (@unsafe.Pointer.To<int16>((@unsafe.Pointer)desired)).Value;
-            return 1;
-        }
-
-        (@unsafe.Pointer.To<int16>((@unsafe.Pointer)expected)).Value = have;
-        return 0;
+    var have = ~@unsafe.Pointer.To<int16>((@unsafe.Pointer)ptr);
+    if (have == ~@unsafe.Pointer.To<int16>((@unsafe.Pointer)expected)) {
+        (@unsafe.Pointer.To<int16>((@unsafe.Pointer)ptr)).Value = (@unsafe.Pointer.To<int16>((@unsafe.Pointer)desired)).Value;
+        return 1;
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); return default; }
-    finally { ᒐ.Run(); }
-}
+
+    (@unsafe.Pointer.To<int16>((@unsafe.Pointer)expected)).Value = have;
+    return 0;
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); return default; } finally { ᒐ.Run(); } }
 
 public static int32 X__atomic_compare_exchangeUint16(ж<TLS> t, uintptr ptr, uintptr expected, uintptr desired, int32 weak, int32 success, int32 failure) {
     return X__atomic_compare_exchangeInt16(t, ptr, expected, desired, weak, success, failure);
@@ -952,129 +754,97 @@ public static int32 X__atomic_compare_exchangeUint64(ж<TLS> t, uintptr ptr, uin
     }
 }
 
-public static int32 X__c11_atomic_compare_exchange_strongInt8(ж<TLS> t, uintptr ptr, uintptr expected, int8 desired, int32 success, int32 failure) {
-    GoFrame ᒐ = default;
-    try {
-        Ꮡint8Mu.Lock();
+public static int32 X__c11_atomic_compare_exchange_strongInt8(ж<TLS> t, uintptr ptr, uintptr expected, int8 desired, int32 success, int32 failure) { GoFrame ᒐ = default; try {
+    Ꮡint8Mu.Lock();
 
-        defer(Ꮡint8Mu.Unlock, ref ᒐ);
+    defer(Ꮡint8Mu.Unlock, ref ᒐ);
 
-        var have = ~@unsafe.Pointer.To<int8>((@unsafe.Pointer)ptr);
-        if (have == ~@unsafe.Pointer.To<int8>((@unsafe.Pointer)expected)) {
-            (@unsafe.Pointer.To<int8>((@unsafe.Pointer)ptr)).Value = desired;
-            return 1;
-        }
-
-        (@unsafe.Pointer.To<int8>((@unsafe.Pointer)expected)).Value = have;
-        return 0;
+    var have = ~@unsafe.Pointer.To<int8>((@unsafe.Pointer)ptr);
+    if (have == ~@unsafe.Pointer.To<int8>((@unsafe.Pointer)expected)) {
+        (@unsafe.Pointer.To<int8>((@unsafe.Pointer)ptr)).Value = desired;
+        return 1;
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); return default; }
-    finally { ᒐ.Run(); }
-}
+
+    (@unsafe.Pointer.To<int8>((@unsafe.Pointer)expected)).Value = have;
+    return 0;
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); return default; } finally { ᒐ.Run(); } }
 
 public static int32 X__c11_atomic_compare_exchange_strongUint8(ж<TLS> t, uintptr ptr, uintptr expected, uint8 desired, int32 success, int32 failure) {
     return X__c11_atomic_compare_exchange_strongInt8(t, ptr, expected, (int8)desired, success, failure);
 }
 
-public static int32 X__c11_atomic_compare_exchange_strongInt16(ж<TLS> t, uintptr ptr, uintptr expected, int16 desired, int32 success, int32 failure) {
-    GoFrame ᒐ = default;
-    try {
-        Ꮡint16Mu.Lock();
+public static int32 X__c11_atomic_compare_exchange_strongInt16(ж<TLS> t, uintptr ptr, uintptr expected, int16 desired, int32 success, int32 failure) { GoFrame ᒐ = default; try {
+    Ꮡint16Mu.Lock();
 
-        defer(Ꮡint16Mu.Unlock, ref ᒐ);
+    defer(Ꮡint16Mu.Unlock, ref ᒐ);
 
-        var have = ~@unsafe.Pointer.To<int16>((@unsafe.Pointer)ptr);
-        if (have == ~@unsafe.Pointer.To<int16>((@unsafe.Pointer)expected)) {
-            (@unsafe.Pointer.To<int16>((@unsafe.Pointer)ptr)).Value = desired;
-            return 1;
-        }
-
-        (@unsafe.Pointer.To<int16>((@unsafe.Pointer)expected)).Value = have;
-        return 0;
+    var have = ~@unsafe.Pointer.To<int16>((@unsafe.Pointer)ptr);
+    if (have == ~@unsafe.Pointer.To<int16>((@unsafe.Pointer)expected)) {
+        (@unsafe.Pointer.To<int16>((@unsafe.Pointer)ptr)).Value = desired;
+        return 1;
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); return default; }
-    finally { ᒐ.Run(); }
-}
+
+    (@unsafe.Pointer.To<int16>((@unsafe.Pointer)expected)).Value = have;
+    return 0;
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); return default; } finally { ᒐ.Run(); } }
 
 public static int32 X__c11_atomic_compare_exchange_strongUint16(ж<TLS> t, uintptr ptr, uintptr expected, uint16 desired, int32 success, int32 failure) {
     return X__c11_atomic_compare_exchange_strongInt16(t, ptr, expected, (int16)desired, success, failure);
 }
 
-public static int32 X__c11_atomic_compare_exchange_strongInt32(ж<TLS> t, uintptr ptr, uintptr expected, int32 desired, int32 success, int32 failure) {
-    GoFrame ᒐ = default;
-    try {
-        Ꮡint32Mu.Lock();
+public static int32 X__c11_atomic_compare_exchange_strongInt32(ж<TLS> t, uintptr ptr, uintptr expected, int32 desired, int32 success, int32 failure) { GoFrame ᒐ = default; try {
+    Ꮡint32Mu.Lock();
 
-        defer(Ꮡint32Mu.Unlock, ref ᒐ);
+    defer(Ꮡint32Mu.Unlock, ref ᒐ);
 
-        var have = ~@unsafe.Pointer.To<int32>((@unsafe.Pointer)ptr);
-        if (have == ~@unsafe.Pointer.To<int32>((@unsafe.Pointer)expected)) {
-            (@unsafe.Pointer.To<int32>((@unsafe.Pointer)ptr)).Value = desired;
-            return 1;
-        }
-
-        (@unsafe.Pointer.To<int32>((@unsafe.Pointer)expected)).Value = have;
-        return 0;
+    var have = ~@unsafe.Pointer.To<int32>((@unsafe.Pointer)ptr);
+    if (have == ~@unsafe.Pointer.To<int32>((@unsafe.Pointer)expected)) {
+        (@unsafe.Pointer.To<int32>((@unsafe.Pointer)ptr)).Value = desired;
+        return 1;
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); return default; }
-    finally { ᒐ.Run(); }
-}
+
+    (@unsafe.Pointer.To<int32>((@unsafe.Pointer)expected)).Value = have;
+    return 0;
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); return default; } finally { ᒐ.Run(); } }
 
 public static int32 X__c11_atomic_compare_exchange_strongUint32(ж<TLS> t, uintptr ptr, uintptr expected, uint32 desired, int32 success, int32 failure) {
     return X__c11_atomic_compare_exchange_strongInt32(t, ptr, expected, (int32)desired, success, failure);
 }
 
-public static int32 X__c11_atomic_compare_exchange_strongInt64(ж<TLS> t, uintptr ptr, uintptr expected, int64 desired, int32 success, int32 failure) {
-    GoFrame ᒐ = default;
-    try {
-        Ꮡint64Mu.Lock();
+public static int32 X__c11_atomic_compare_exchange_strongInt64(ж<TLS> t, uintptr ptr, uintptr expected, int64 desired, int32 success, int32 failure) { GoFrame ᒐ = default; try {
+    Ꮡint64Mu.Lock();
 
-        defer(Ꮡint64Mu.Unlock, ref ᒐ);
+    defer(Ꮡint64Mu.Unlock, ref ᒐ);
 
-        var have = ~@unsafe.Pointer.To<int64>((@unsafe.Pointer)ptr);
-        if (have == ~@unsafe.Pointer.To<int64>((@unsafe.Pointer)expected)) {
-            (@unsafe.Pointer.To<int64>((@unsafe.Pointer)ptr)).Value = desired;
-            return 1;
-        }
-
-        (@unsafe.Pointer.To<int64>((@unsafe.Pointer)expected)).Value = have;
-        return 0;
+    var have = ~@unsafe.Pointer.To<int64>((@unsafe.Pointer)ptr);
+    if (have == ~@unsafe.Pointer.To<int64>((@unsafe.Pointer)expected)) {
+        (@unsafe.Pointer.To<int64>((@unsafe.Pointer)ptr)).Value = desired;
+        return 1;
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); return default; }
-    finally { ᒐ.Run(); }
-}
+
+    (@unsafe.Pointer.To<int64>((@unsafe.Pointer)expected)).Value = have;
+    return 0;
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); return default; } finally { ᒐ.Run(); } }
 
 public static int32 X__c11_atomic_compare_exchange_strongUint64(ж<TLS> t, uintptr ptr, uintptr expected, uint64 desired, int32 success, int32 failure) {
     return X__c11_atomic_compare_exchange_strongInt64(t, ptr, expected, (int64)desired, success, failure);
 }
 
-public static int8 /*r*/ X__c11_atomic_loadInt8(ж<TLS> t, uintptr ptr, int32 memorder) {
-    int8 r = default;
-    GoFrame ᒐ = default;
-    try {
-        Ꮡint8Mu.Lock();
+public static int8 /*r*/ X__c11_atomic_loadInt8(ж<TLS> t, uintptr ptr, int32 memorder) { int8 r = default; GoFrame ᒐ = default; try {
+    Ꮡint8Mu.Lock();
 
-        defer(Ꮡint8Mu.Unlock, ref ᒐ);
+    defer(Ꮡint8Mu.Unlock, ref ᒐ);
 
-        r = ~@unsafe.Pointer.To<int8>((@unsafe.Pointer)ptr);
-    }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-    return r;
-}
+    r = ~@unsafe.Pointer.To<int8>((@unsafe.Pointer)ptr);
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } return r; }
 
-public static void X__atomic_loadInt8(ж<TLS> t, uintptr ptr, uintptr ret, int32 memorder) {
-    GoFrame ᒐ = default;
-    try {
-        Ꮡint8Mu.Lock();
+public static void X__atomic_loadInt8(ж<TLS> t, uintptr ptr, uintptr ret, int32 memorder) { GoFrame ᒐ = default; try {
+    Ꮡint8Mu.Lock();
 
-        defer(Ꮡint8Mu.Unlock, ref ᒐ);
+    defer(Ꮡint8Mu.Unlock, ref ᒐ);
 
-        (@unsafe.Pointer.To<int8>((@unsafe.Pointer)ret)).Value = (@unsafe.Pointer.To<int8>((@unsafe.Pointer)ptr)).Value;
-    }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-}
+    (@unsafe.Pointer.To<int8>((@unsafe.Pointer)ret)).Value = (@unsafe.Pointer.To<int8>((@unsafe.Pointer)ptr)).Value;
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } }
 
 public static uint8 /*r*/ X__c11_atomic_loadUint8(ж<TLS> t, uintptr ptr, int32 memorder) {
     return (uint8)X__c11_atomic_loadInt8(t, ptr, memorder);
@@ -1084,33 +854,21 @@ public static void X__atomic_loadUint8(ж<TLS> t, uintptr ptr, uintptr ret, int3
     X__atomic_loadInt8(t, ptr, ret, memorder);
 }
 
-public static int16 /*r*/ X__c11_atomic_loadInt16(ж<TLS> t, uintptr ptr, int32 memorder) {
-    int16 r = default;
-    GoFrame ᒐ = default;
-    try {
-        Ꮡint16Mu.Lock();
+public static int16 /*r*/ X__c11_atomic_loadInt16(ж<TLS> t, uintptr ptr, int32 memorder) { int16 r = default; GoFrame ᒐ = default; try {
+    Ꮡint16Mu.Lock();
 
-        defer(Ꮡint16Mu.Unlock, ref ᒐ);
+    defer(Ꮡint16Mu.Unlock, ref ᒐ);
 
-        r = ~@unsafe.Pointer.To<int16>((@unsafe.Pointer)ptr);
-    }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-    return r;
-}
+    r = ~@unsafe.Pointer.To<int16>((@unsafe.Pointer)ptr);
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } return r; }
 
-public static void X__atomic_loadInt16(ж<TLS> t, uintptr ptr, uintptr ret, int32 memorder) {
-    GoFrame ᒐ = default;
-    try {
-        Ꮡint16Mu.Lock();
+public static void X__atomic_loadInt16(ж<TLS> t, uintptr ptr, uintptr ret, int32 memorder) { GoFrame ᒐ = default; try {
+    Ꮡint16Mu.Lock();
 
-        defer(Ꮡint16Mu.Unlock, ref ᒐ);
+    defer(Ꮡint16Mu.Unlock, ref ᒐ);
 
-        (@unsafe.Pointer.To<int16>((@unsafe.Pointer)ret)).Value = (@unsafe.Pointer.To<int16>((@unsafe.Pointer)ptr)).Value;
-    }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-}
+    (@unsafe.Pointer.To<int16>((@unsafe.Pointer)ret)).Value = (@unsafe.Pointer.To<int16>((@unsafe.Pointer)ptr)).Value;
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } }
 
 public static uint16 /*r*/ X__c11_atomic_loadUint16(ж<TLS> t, uintptr ptr, int32 memorder) {
     return (uint16)X__c11_atomic_loadInt16(t, ptr, memorder);
@@ -1160,31 +918,21 @@ public static void X__atomic_loadFloat64(ж<TLS> t, uintptr ptr, uintptr ret, in
     X__atomic_loadInt64(t, ptr, ret, memorder);
 }
 
-public static void X__c11_atomic_storeInt8(ж<TLS> t, uintptr ptr, int8 val, int32 memorder) {
-    GoFrame ᒐ = default;
-    try {
-        Ꮡint8Mu.Lock();
+public static void X__c11_atomic_storeInt8(ж<TLS> t, uintptr ptr, int8 val, int32 memorder) { GoFrame ᒐ = default; try {
+    Ꮡint8Mu.Lock();
 
-        defer(Ꮡint8Mu.Unlock, ref ᒐ);
+    defer(Ꮡint8Mu.Unlock, ref ᒐ);
 
-        (@unsafe.Pointer.To<int8>((@unsafe.Pointer)ptr)).Value = val;
-    }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-}
+    (@unsafe.Pointer.To<int8>((@unsafe.Pointer)ptr)).Value = val;
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } }
 
-public static void X__atomic_storeInt8(ж<TLS> t, uintptr ptr, uintptr val, int32 memorder) {
-    GoFrame ᒐ = default;
-    try {
-        Ꮡint8Mu.Lock();
+public static void X__atomic_storeInt8(ж<TLS> t, uintptr ptr, uintptr val, int32 memorder) { GoFrame ᒐ = default; try {
+    Ꮡint8Mu.Lock();
 
-        defer(Ꮡint8Mu.Unlock, ref ᒐ);
+    defer(Ꮡint8Mu.Unlock, ref ᒐ);
 
-        (@unsafe.Pointer.To<int8>((@unsafe.Pointer)ptr)).Value = (@unsafe.Pointer.To<int8>((@unsafe.Pointer)val)).Value;
-    }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-}
+    (@unsafe.Pointer.To<int8>((@unsafe.Pointer)ptr)).Value = (@unsafe.Pointer.To<int8>((@unsafe.Pointer)val)).Value;
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } }
 
 public static void X__c11_atomic_storeUint8(ж<TLS> t, uintptr ptr, uint8 val, int32 memorder) {
     X__c11_atomic_storeInt8(t, ptr, (int8)val, memorder);
@@ -1194,31 +942,21 @@ public static void X__atomic_storeUint8(ж<TLS> t, uintptr ptr, uintptr val, int
     X__atomic_storeInt8(t, ptr, val, memorder);
 }
 
-public static void X__c11_atomic_storeInt16(ж<TLS> t, uintptr ptr, int16 val, int32 memorder) {
-    GoFrame ᒐ = default;
-    try {
-        Ꮡint16Mu.Lock();
+public static void X__c11_atomic_storeInt16(ж<TLS> t, uintptr ptr, int16 val, int32 memorder) { GoFrame ᒐ = default; try {
+    Ꮡint16Mu.Lock();
 
-        defer(Ꮡint16Mu.Unlock, ref ᒐ);
+    defer(Ꮡint16Mu.Unlock, ref ᒐ);
 
-        (@unsafe.Pointer.To<int16>((@unsafe.Pointer)ptr)).Value = val;
-    }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-}
+    (@unsafe.Pointer.To<int16>((@unsafe.Pointer)ptr)).Value = val;
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } }
 
-public static void X__atomic_storeInt16(ж<TLS> t, uintptr ptr, uintptr val, int32 memorder) {
-    GoFrame ᒐ = default;
-    try {
-        Ꮡint16Mu.Lock();
+public static void X__atomic_storeInt16(ж<TLS> t, uintptr ptr, uintptr val, int32 memorder) { GoFrame ᒐ = default; try {
+    Ꮡint16Mu.Lock();
 
-        defer(Ꮡint16Mu.Unlock, ref ᒐ);
+    defer(Ꮡint16Mu.Unlock, ref ᒐ);
 
-        (@unsafe.Pointer.To<int16>((@unsafe.Pointer)ptr)).Value = (@unsafe.Pointer.To<int16>((@unsafe.Pointer)val)).Value;
-    }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-}
+    (@unsafe.Pointer.To<int16>((@unsafe.Pointer)ptr)).Value = (@unsafe.Pointer.To<int16>((@unsafe.Pointer)val)).Value;
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } }
 
 public static void X__c11_atomic_storeUint16(ж<TLS> t, uintptr ptr, uint16 val, int32 memorder) {
     X__c11_atomic_storeInt16(t, ptr, (int16)val, memorder);
@@ -1268,140 +1006,84 @@ public static void X__atomic_storeFloat64(ж<TLS> t, uintptr ptr, uintptr val, i
     X__atomic_storeInt64(t, ptr, val, memorder);
 }
 
-public static int8 /*r*/ X__sync_val_compare_and_swapInt8(ж<TLS> t, uintptr ptr, int8 oldval, int8 newval) {
-    int8 r = default;
-    GoFrame ᒐ = default;
-    try {
-        Ꮡint8Mu.Lock();
+public static int8 /*r*/ X__sync_val_compare_and_swapInt8(ж<TLS> t, uintptr ptr, int8 oldval, int8 newval) { int8 r = default; GoFrame ᒐ = default; try {
+    Ꮡint8Mu.Lock();
 
-        defer(Ꮡint8Mu.Unlock, ref ᒐ);
+    defer(Ꮡint8Mu.Unlock, ref ᒐ);
 
-        r = ~@unsafe.Pointer.To<int8>((@unsafe.Pointer)ptr); if (r == oldval) {
-            (@unsafe.Pointer.To<int8>((@unsafe.Pointer)ptr)).Value = newval;
-        }
+    r = ~@unsafe.Pointer.To<int8>((@unsafe.Pointer)ptr); if (r == oldval) {
+        (@unsafe.Pointer.To<int8>((@unsafe.Pointer)ptr)).Value = newval;
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-    return r;
-}
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } return r; }
 
-public static uint8 /*r*/ X__sync_val_compare_and_swapUint8(ж<TLS> t, uintptr ptr, uint8 oldval, uint8 newval) {
-    uint8 r = default;
-    GoFrame ᒐ = default;
-    try {
-        Ꮡint8Mu.Lock();
+public static uint8 /*r*/ X__sync_val_compare_and_swapUint8(ж<TLS> t, uintptr ptr, uint8 oldval, uint8 newval) { uint8 r = default; GoFrame ᒐ = default; try {
+    Ꮡint8Mu.Lock();
 
-        defer(Ꮡint8Mu.Unlock, ref ᒐ);
+    defer(Ꮡint8Mu.Unlock, ref ᒐ);
 
-        r = ~@unsafe.Pointer.To<uint8>((@unsafe.Pointer)ptr); if (r == oldval) {
-            (@unsafe.Pointer.To<uint8>((@unsafe.Pointer)ptr)).Value = newval;
-        }
+    r = ~@unsafe.Pointer.To<uint8>((@unsafe.Pointer)ptr); if (r == oldval) {
+        (@unsafe.Pointer.To<uint8>((@unsafe.Pointer)ptr)).Value = newval;
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-    return r;
-}
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } return r; }
 
-public static int16 /*r*/ X__sync_val_compare_and_swapInt16(ж<TLS> t, uintptr ptr, int16 oldval, int16 newval) {
-    int16 r = default;
-    GoFrame ᒐ = default;
-    try {
-        Ꮡint16Mu.Lock();
+public static int16 /*r*/ X__sync_val_compare_and_swapInt16(ж<TLS> t, uintptr ptr, int16 oldval, int16 newval) { int16 r = default; GoFrame ᒐ = default; try {
+    Ꮡint16Mu.Lock();
 
-        defer(Ꮡint16Mu.Unlock, ref ᒐ);
+    defer(Ꮡint16Mu.Unlock, ref ᒐ);
 
-        r = ~@unsafe.Pointer.To<int16>((@unsafe.Pointer)ptr); if (r == oldval) {
-            (@unsafe.Pointer.To<int16>((@unsafe.Pointer)ptr)).Value = newval;
-        }
+    r = ~@unsafe.Pointer.To<int16>((@unsafe.Pointer)ptr); if (r == oldval) {
+        (@unsafe.Pointer.To<int16>((@unsafe.Pointer)ptr)).Value = newval;
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-    return r;
-}
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } return r; }
 
-public static uint16 /*r*/ X__sync_val_compare_and_swapUint16(ж<TLS> t, uintptr ptr, uint16 oldval, uint16 newval) {
-    uint16 r = default;
-    GoFrame ᒐ = default;
-    try {
-        Ꮡint16Mu.Lock();
+public static uint16 /*r*/ X__sync_val_compare_and_swapUint16(ж<TLS> t, uintptr ptr, uint16 oldval, uint16 newval) { uint16 r = default; GoFrame ᒐ = default; try {
+    Ꮡint16Mu.Lock();
 
-        defer(Ꮡint16Mu.Unlock, ref ᒐ);
+    defer(Ꮡint16Mu.Unlock, ref ᒐ);
 
-        r = ~@unsafe.Pointer.To<uint16>((@unsafe.Pointer)ptr); if (r == oldval) {
-            (@unsafe.Pointer.To<uint16>((@unsafe.Pointer)ptr)).Value = newval;
-        }
+    r = ~@unsafe.Pointer.To<uint16>((@unsafe.Pointer)ptr); if (r == oldval) {
+        (@unsafe.Pointer.To<uint16>((@unsafe.Pointer)ptr)).Value = newval;
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-    return r;
-}
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } return r; }
 
-public static int32 /*r*/ X__sync_val_compare_and_swapInt32(ж<TLS> t, uintptr ptr, int32 oldval, int32 newval) {
-    int32 r = default;
-    GoFrame ᒐ = default;
-    try {
-        Ꮡint32Mu.Lock();
+public static int32 /*r*/ X__sync_val_compare_and_swapInt32(ж<TLS> t, uintptr ptr, int32 oldval, int32 newval) { int32 r = default; GoFrame ᒐ = default; try {
+    Ꮡint32Mu.Lock();
 
-        defer(Ꮡint32Mu.Unlock, ref ᒐ);
+    defer(Ꮡint32Mu.Unlock, ref ᒐ);
 
-        r = ~@unsafe.Pointer.To<int32>((@unsafe.Pointer)ptr); if (r == oldval) {
-            (@unsafe.Pointer.To<int32>((@unsafe.Pointer)ptr)).Value = newval;
-        }
+    r = ~@unsafe.Pointer.To<int32>((@unsafe.Pointer)ptr); if (r == oldval) {
+        (@unsafe.Pointer.To<int32>((@unsafe.Pointer)ptr)).Value = newval;
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-    return r;
-}
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } return r; }
 
-public static uint32 /*r*/ X__sync_val_compare_and_swapUint32(ж<TLS> t, uintptr ptr, uint32 oldval, uint32 newval) {
-    uint32 r = default;
-    GoFrame ᒐ = default;
-    try {
-        Ꮡint32Mu.Lock();
+public static uint32 /*r*/ X__sync_val_compare_and_swapUint32(ж<TLS> t, uintptr ptr, uint32 oldval, uint32 newval) { uint32 r = default; GoFrame ᒐ = default; try {
+    Ꮡint32Mu.Lock();
 
-        defer(Ꮡint32Mu.Unlock, ref ᒐ);
+    defer(Ꮡint32Mu.Unlock, ref ᒐ);
 
-        r = ~@unsafe.Pointer.To<uint32>((@unsafe.Pointer)ptr); if (r == oldval) {
-            (@unsafe.Pointer.To<uint32>((@unsafe.Pointer)ptr)).Value = newval;
-        }
+    r = ~@unsafe.Pointer.To<uint32>((@unsafe.Pointer)ptr); if (r == oldval) {
+        (@unsafe.Pointer.To<uint32>((@unsafe.Pointer)ptr)).Value = newval;
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-    return r;
-}
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } return r; }
 
-public static int64 /*r*/ X__sync_val_compare_and_swapInt64(ж<TLS> t, uintptr ptr, int64 oldval, int64 newval) {
-    int64 r = default;
-    GoFrame ᒐ = default;
-    try {
-        Ꮡint64Mu.Lock();
+public static int64 /*r*/ X__sync_val_compare_and_swapInt64(ж<TLS> t, uintptr ptr, int64 oldval, int64 newval) { int64 r = default; GoFrame ᒐ = default; try {
+    Ꮡint64Mu.Lock();
 
-        defer(Ꮡint64Mu.Unlock, ref ᒐ);
+    defer(Ꮡint64Mu.Unlock, ref ᒐ);
 
-        r = ~@unsafe.Pointer.To<int64>((@unsafe.Pointer)ptr); if (r == oldval) {
-            (@unsafe.Pointer.To<int64>((@unsafe.Pointer)ptr)).Value = newval;
-        }
+    r = ~@unsafe.Pointer.To<int64>((@unsafe.Pointer)ptr); if (r == oldval) {
+        (@unsafe.Pointer.To<int64>((@unsafe.Pointer)ptr)).Value = newval;
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-    return r;
-}
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } return r; }
 
-public static uint64 /*r*/ X__sync_val_compare_and_swapUint64(ж<TLS> t, uintptr ptr, uint64 oldval, uint64 newval) {
-    uint64 r = default;
-    GoFrame ᒐ = default;
-    try {
-        Ꮡint64Mu.Lock();
+public static uint64 /*r*/ X__sync_val_compare_and_swapUint64(ж<TLS> t, uintptr ptr, uint64 oldval, uint64 newval) { uint64 r = default; GoFrame ᒐ = default; try {
+    Ꮡint64Mu.Lock();
 
-        defer(Ꮡint64Mu.Unlock, ref ᒐ);
+    defer(Ꮡint64Mu.Unlock, ref ᒐ);
 
-        r = ~@unsafe.Pointer.To<uint64>((@unsafe.Pointer)ptr); if (r == oldval) {
-            (@unsafe.Pointer.To<uint64>((@unsafe.Pointer)ptr)).Value = newval;
-        }
+    r = ~@unsafe.Pointer.To<uint64>((@unsafe.Pointer)ptr); if (r == oldval) {
+        (@unsafe.Pointer.To<uint64>((@unsafe.Pointer)ptr)).Value = newval;
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-    return r;
-}
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } return r; }
 
 } // end libc_package

@@ -5,7 +5,6 @@
 namespace go.golang.org.x.sys;
 
 using time = time_package;
-using static unix_package;
 
 partial class unix_package {
 
@@ -45,28 +44,20 @@ public static Timeval NsecToTimeval(int64 nsec) {
     return setTimeval(sec, usec);
 }
 
-} partial class unixᴛTimespec {
-
-public static (int64 sec, int64 nsec) Unix(this ref Timespec ts) {
+internal static (int64 sec, int64 nsec) Unix⁔(/*this*/ ref Timespec ts) {
     return ((int64)ts.Sec, (int64)ts.Nsec);
 }
 
-} partial class unixᴛTimeval {
-
-public static (int64 sec, int64 nsec) Unix(this ref Timeval tv) {
+internal static (int64 sec, int64 nsec) Unix⁔(/*this*/ ref Timeval tv) {
     return ((int64)tv.Sec, (int64)tv.Usec * 1000);
 }
 
-} partial class unixᴛTimespec {
-
-public static int64 Nano(this ref Timespec ts) {
+internal static int64 Nano⁔(/*this*/ ref Timespec ts) {
     return (int64)ts.Sec * 1000000000 + (int64)ts.Nsec;
 }
 
-} partial class unixᴛTimeval {
-
-public static int64 Nano(this ref Timeval tv) {
+internal static int64 Nano⁔(/*this*/ ref Timeval tv) {
     return (int64)tv.Sec * 1000000000 + (int64)tv.Usec * 1000;
 }
 
-} // end unixᴛTimeval
+} // end unix_package

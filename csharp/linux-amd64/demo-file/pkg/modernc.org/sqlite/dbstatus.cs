@@ -8,7 +8,6 @@ using @unsafe = unsafe_package;
 using sqlite3 = go.modernc.org.sqlite.lib.sqlite3_package;
 using go.modernc.org;
 using Δlibc = go.modernc.org.libc_package;
-using static sqlite_package;
 
 partial class sqlite_package {
 
@@ -35,33 +34,22 @@ partial interface DBStatus {
 
 internal static DBStatus _ᴛ2ʗ = new connжDBStatus(((ж<conn>)nil));
 
-} partial class sqliteᴛconn {
+internal static (nint current, nint high, error err) Status⁔(/*this*/ ж<conn> Ꮡc, DBStatusOp op, bool reset) { nint current = default; nint high = default; error err = default; GoFrame ᒐ = default; try {
+    ref var c = ref Ꮡc.DerefOrNull();
 
-internal static (nint current, nint high, error err) Status(this ж<conn> Ꮡc, DBStatusOp op, bool reset) {
-    nint current = default;
-    nint high = default;
-    error err = default;
-    GoFrame ᒐ = default;
-    try {
-        ref var c = ref Ꮡc.DerefOrNull();
+    var p = c.tls.Alloc(8);
+    defer(Ꮡc.Value.tls.Free, (nint)8, ref ᒐ);
 
-        var p = c.tls.Alloc(8);
-        defer(Ꮡc.Value.tls.Free, (nint)8, ref ᒐ);
-
-        var (pCur, pHi) = (p, p + 4);
-        var resetFlag = (int32)0;
-        if (reset) {
-            resetFlag = 1;
-        }
-        var rc = sqlite3.Xsqlite3_db_status(c.tls, c.db, (int32)op, pCur, pHi, resetFlag); if (rc != sqlite3.SQLITE_OK) {
-            (current, high, err) = (0, 0, c.errstr(rc)); goto ᒐdone;
-        }
-
-        (current, high, err) = ((nint)(~@unsafe.Pointer.To<int32>((@unsafe.Pointer)pCur)), (nint)(~@unsafe.Pointer.To<int32>((@unsafe.Pointer)pHi)), default);
+    var (pCur, pHi) = (p, p + 4);
+    var resetFlag = (int32)0;
+    if (reset) {
+        resetFlag = 1;
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-    ᒐdone: return (current, high, err);
-}
+    var rc = sqlite3.Xsqlite3_db_status(c.tls, c.db, (int32)op, pCur, pHi, resetFlag); if (rc != sqlite3.SQLITE_OK) {
+        (current, high, err) = (0, 0, c.errstr(rc)); goto ᒐdone;
+    }
 
-} // end sqliteᴛconn
+    (current, high, err) = ((nint)(~@unsafe.Pointer.To<int32>((@unsafe.Pointer)pCur)), (nint)(~@unsafe.Pointer.To<int32>((@unsafe.Pointer)pHi)), default);
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } ᒐdone: return (current, high, err); }
+
+} // end sqlite_package

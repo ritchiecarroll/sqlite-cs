@@ -29,7 +29,6 @@ using go.modernc.org;
 using go.modernc.org.libc.sys;
 using go.sync;
 using net;
-using static sqlite_package;
 
 partial class sqlite_package {
 
@@ -53,7 +52,7 @@ internal static readonly @string driverName = "sqlite"u8;
 internal static uintptr ptrSize => /* unsafe.Sizeof(uintptr(0)) */ 8;
 internal static UntypedInt sqliteLockedSharedcache => /* sqlite3.SQLITE_LOCKED | (1 << 8) */ 262;
 
-[GoInit] internal static void init() {
+internal static void init() {
     sql.Register(driverName, new DriverжDriver(defaultDriver()));
     sqlite3.PatchIssue199();
 }
@@ -84,7 +83,8 @@ internal static partial Action interruptOnDone(context.Context ctx, ж<conn> Ꮡ
         c.canceledRegistered = true;
     }
     Ꮡc.Ꮡcanceled.Store(0);
-    sqlite3.Xsqlite3_progress_handler(c.tls, c.db, 1000, cFuncPointer<Func<ж<Δlibc.TLS>, uintptr, int32>>(canceledProgress), c.db);
+    var evalᴛ1 = cFuncPointer<Func<ж<Δlibc.TLS>, uintptr, int32>>(canceledProgress);
+    sqlite3.Xsqlite3_progress_handler(c.tls, c.db, 1000, evalᴛ1, c.db);
     ref var donemu = ref heap(new sync.Mutex(), out var Ꮡdonemu);
 
     var donech = new channel<EmptyStruct>(0);
@@ -94,7 +94,7 @@ internal static partial Action interruptOnDone(context.Context ctx, ж<conn> Ꮡ
     Ꮡc.ensureBusyHandler();
 
     var donechʗ1 = donech;
-    goǃ(() => {
+    goǃ([GoFunc("interruptOnDone.func1")] () => {
         var selᴛ4 = ctx.Done();
         var donechᴛ1 = donechʗ1;
         switch (select(ᐸꟷ(selᴛ4, ꓸꓸꓸ), ᐸꟷ(donechᴛ1, ꓸꓸꓸ))) {
@@ -114,7 +114,7 @@ internal static partial Action interruptOnDone(context.Context ctx, ж<conn> Ꮡ
 
     var donechʗ2 = donech;
     var prevWaitCtxʗ1 = prevWaitCtx;
-    return () => {
+    return [GoFunc("interruptOnDone.func2")] () => {
         Ꮡdonemu.Lock();
         atomic.StoreInt32(Ꮡdone, 1);
         Ꮡdonemu.Unlock();
@@ -407,7 +407,7 @@ internal static error applyQueryParams(ж<conn> Ꮡc, @string query, bool defens
         a = append(a, v);
     }
     var aʗ1 = a;
-    sort.Slice(a, (nint i, nint j) => {
+    sort.Slice(a, [GoFunc("applyQueryParams.func1")] (nint i, nint j) => {
         @string x = strings.TrimSpace(strings.ToLower(aʗ1[i]));
         @string y = strings.TrimSpace(strings.ToLower(aʗ1[j]));
         if (strings.HasPrefix(x, "busy_timeout")) {
@@ -493,48 +493,38 @@ public static void MustRegisterCollationUtf8(@string zName, Func<@string, @strin
     }
 }
 
-} partial class sqliteᴛDriver {
+internal static error registerCollation⁔(/*this*/ ж<Driver> Ꮡd, @string zName, Func<@string, @string, nint> impl, int32 enc) { GoFrame ᒐ = default; bool ᒐd1 = false; try {
+    ref var d = ref Ꮡd.DerefOrNull();
 
-internal static error registerCollation(this ж<Driver> Ꮡd, @string zName, Func<@string, @string, nint> impl, int32 enc) {
-    GoFrame ᒐ = default;
-    bool ᒐd1 = false;
-    try {
-        ref var d = ref Ꮡd.DerefOrNull();
+    d.mu.Lock();
+    /* defer d.mu.Unlock() */ ᒐd1 = true;
 
-        d.mu.Lock();
-        ᒐd1 = true;
-
-        if (d.collations == nil) {
-            d.collations = new map<@string, ж<collation>>{};
-        }
-        var (_, ok) = d.collations[zName, ꟷ]; if (ok) {
-            return fmt.Errorf("a collation %q is already registered"u8, zName);
-        }
-
-        ref var name = ref heap<uintptr>(out var Ꮡname);
-        (name, var err) = Δlibc.CString(zName);
-        if (err != nil) {
-            return err;
-        }
-
-        ᏑxCollations.of(xCollationsᴛ1.Ꮡmu).Lock();
-        ref var id = ref heap<uintptr>(ᏑxCollations.of(xCollationsᴛ1.Ꮡids).next(), out var Ꮡid);
-        xCollations.m[id] = impl;
-        ᏑxCollations.of(xCollationsᴛ1.Ꮡmu).Unlock();
-
-        d.collations[zName] = Ꮡ(new collation(
-            zName: name,
-            pApp: id,
-            enc: enc
-        ));
-
-        return default;
+    if (d.collations == nil) {
+        d.collations = new map<@string, ж<collation>>{};
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); return default; }
-    finally { if (ᒐd1) Ꮡd.DerefOrNull().mu.Unlock(); ᒐ.Run(); }
-}
+    var (_, ok) = d.collations[zName, ꟷ]; if (ok) {
+        return fmt.Errorf("a collation %q is already registered"u8, zName);
+    }
 
-} partial class sqlite_package {
+    ref var name = ref heap<uintptr>(out var Ꮡname);
+    (name, var err) = Δlibc.CString(zName);
+    if (err != nil) {
+        return err;
+    }
+
+    ᏑxCollations.of(xCollationsᴛ1.Ꮡmu).Lock();
+    ref var id = ref heap<uintptr>(ᏑxCollations.of(xCollationsᴛ1.Ꮡids).next(), out var Ꮡid);
+    xCollations.m[id] = impl;
+    ᏑxCollations.of(xCollationsᴛ1.Ꮡmu).Unlock();
+
+    d.collations[zName] = Ꮡ(new collation(
+        zName: name,
+        pApp: id,
+        enc: enc
+    ));
+
+    return default;
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); return default; } finally { if (ᒐd1) Ꮡd.DerefOrNull().mu.Unlock(); ᒐ.Run(); } }
 
 partial interface ExecQuerierContext :
     driver.ExecerContext,
@@ -543,12 +533,12 @@ partial interface ExecQuerierContext :
 }
 
 partial interface HookRegisterer {
-    void RegisterPreUpdateHook(Action<SQLitePreUpdateData> _Δp0);
-    void RegisterCommitHook(Func<int32> _Δp0);
-    void RegisterRollbackHook(Action _Δp0);
+    void RegisterPreUpdateHook(PreUpdateHookFn _);
+    void RegisterCommitHook(CommitHookFn _);
+    void RegisterRollbackHook(RollbackHookFn _);
 }
 
-// type ConnectionHookFn is a methodless func type — rendered inline as its base delegate
+public delegate error ConnectionHookFn(ExecQuerierContext conn, @string dsn);
 
 partial struct FunctionContext {
     internal ж<Δlibc.TLS> tls;
@@ -567,21 +557,14 @@ public static void MustRegisterFunction(@string zFuncName, ж<FunctionImpl> impl
     }
 }
 
-public static error /*err*/ RegisterScalarFunction(@string zFuncName, int32 nArg, Func<ж<FunctionContext>, slice<driverꓸValue>, (driverꓸValue, error)> xFunc) {
-    error err = default;
-    GoFrame ᒐ = default;
-    try {
-        if (dmesgs) {
-            defer(() => {
-                dmesg("zFuncName %q, nArg %v, xFunc %p: err %v", zFuncName, nArg, (xFunc).OrTypedNilFunc(), err);
-            }, ref ᒐ);
-        }
-        err = d.registerFunction(zFuncName, Ꮡ(new FunctionImpl(NArgs: nArg, Scalar: xFunc, Deterministic: false)));
+public static error /*err*/ RegisterScalarFunction(@string zFuncName, int32 nArg, Func<ж<FunctionContext>, slice<driverꓸValue>, (driverꓸValue, error)> xFunc) { error err = default; GoFrame ᒐ = default; try {
+    if (dmesgs) {
+        defer([GoFunc("RegisterScalarFunction.func1")] () => {
+            dmesg("zFuncName %q, nArg %v, xFunc %p: err %v", zFuncName, nArg, (xFunc).OrTypedNilFunc(), err);
+        }, ref ᒐ);
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-    return err;
-}
+    err = d.registerFunction(zFuncName, Ꮡ(new FunctionImpl(NArgs: nArg, Scalar: xFunc, Deterministic: false)));
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } return err; }
 
 public static void MustRegisterScalarFunction(@string zFuncName, int32 nArg, Func<ж<FunctionContext>, slice<driverꓸValue>, (driverꓸValue, error)> xFunc) {
     if (dmesgs) {
@@ -601,88 +584,71 @@ public static void MustRegisterDeterministicScalarFunction(@string zFuncName, in
     }
 }
 
-public static error /*err*/ RegisterDeterministicScalarFunction(@string zFuncName, int32 nArg, Func<ж<FunctionContext>, slice<driverꓸValue>, (driverꓸValue, error)> xFunc) {
-    error err = default;
-    GoFrame ᒐ = default;
-    try {
-        if (dmesgs) {
-            defer(() => {
-                dmesg("zFuncName %q, nArg %v, xFunc %p: err %v", zFuncName, nArg, (xFunc).OrTypedNilFunc(), err);
-            }, ref ᒐ);
-        }
-        err = d.registerFunction(zFuncName, Ꮡ(new FunctionImpl(NArgs: nArg, Scalar: xFunc, Deterministic: true)));
+public static error /*err*/ RegisterDeterministicScalarFunction(@string zFuncName, int32 nArg, Func<ж<FunctionContext>, slice<driverꓸValue>, (driverꓸValue, error)> xFunc) { error err = default; GoFrame ᒐ = default; try {
+    if (dmesgs) {
+        defer([GoFunc("RegisterDeterministicScalarFunction.func1")] () => {
+            dmesg("zFuncName %q, nArg %v, xFunc %p: err %v", zFuncName, nArg, (xFunc).OrTypedNilFunc(), err);
+        }, ref ᒐ);
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-    return err;
-}
+    err = d.registerFunction(zFuncName, Ꮡ(new FunctionImpl(NArgs: nArg, Scalar: xFunc, Deterministic: true)));
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } return err; }
 
-} partial class sqliteᴛDriver {
+internal static error registerFunction⁔(/*this*/ ж<Driver> Ꮡd, @string zFuncName, ж<FunctionImpl> Ꮡimpl) { GoFrame ᒐ = default; bool ᒐd1 = false; try {
+    ref var d = ref Ꮡd.DerefOrNull();
+    ref var impl = ref Ꮡimpl.DerefOrNull();
 
-internal static error registerFunction(this ж<Driver> Ꮡd, @string zFuncName, ж<FunctionImpl> Ꮡimpl) {
-    GoFrame ᒐ = default;
-    bool ᒐd1 = false;
-    try {
-        ref var d = ref Ꮡd.DerefOrNull();
-        ref var impl = ref Ꮡimpl.DerefOrNull();
+    d.mu.Lock();
+    /* defer d.mu.Unlock() */ ᒐd1 = true;
 
-        d.mu.Lock();
-        ᒐd1 = true;
-
-        if (d.udfs == nil) {
-            d.udfs = new map<@string, ж<userDefinedFunction>>{};
-        }
-        var (_, ok) = d.udfs[zFuncName, ꟷ]; if (ok) {
-            return fmt.Errorf("a function named %q is already registered"u8, zFuncName);
-        }
-
-        ref var name = ref heap<uintptr>(out var Ꮡname);
-        (name, var err) = Δlibc.CString(zFuncName);
-        if (err != nil) {
-            return err;
-        }
-
-        ref var textrep = ref heap(new int32(), out var Ꮡtextrep);
-        textrep = sqlite3.SQLITE_UTF8;
-
-        if (impl.Deterministic) {
-            textrep |= (int32)(sqlite3.SQLITE_DETERMINISTIC);
-        }
-
-        var udf = Ꮡ(new userDefinedFunction(
-            zFuncName: name,
-            nArg: impl.NArgs,
-            eTextRep: textrep
-        ));
-
-        if (impl.Scalar != nil) {
-            ᏑxFuncs.of(xFuncsᴛ1.Ꮡmu).Lock();
-            var id = ᏑxFuncs.of(xFuncsᴛ1.Ꮡids).next();
-            xFuncs.m[id] = new xFuncEntry(fn: impl.Scalar, @volatile: impl.VolatileArgs);
-            ᏑxFuncs.of(xFuncsᴛ1.Ꮡmu).Unlock();
-
-            udf.scalar = true;
-            udf.pApp = id;
-        } else {
-            ᏑxAggregateFactories.of(xAggregateFactoriesᴛ1.Ꮡmu).Lock();
-            var id = ᏑxAggregateFactories.of(xAggregateFactoriesᴛ1.Ꮡids).next();
-            xAggregateFactories.m[id] = new xAggregateFactoryEntry(factory: impl.MakeAggregate, @volatile: impl.VolatileArgs);
-            ᏑxAggregateFactories.of(xAggregateFactoriesᴛ1.Ꮡmu).Unlock();
-
-            udf.pApp = id;
-        }
-
-        d.udfs[zFuncName] = udf;
-
-        return default;
+    if (d.udfs == nil) {
+        d.udfs = new map<@string, ж<userDefinedFunction>>{};
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); return default; }
-    finally { if (ᒐd1) Ꮡd.DerefOrNull().mu.Unlock(); ᒐ.Run(); }
-}
+    var (_, ok) = d.udfs[zFuncName, ꟷ]; if (ok) {
+        return fmt.Errorf("a function named %q is already registered"u8, zFuncName);
+    }
 
-} partial class sqlite_package {
+    ref var name = ref heap<uintptr>(out var Ꮡname);
+    (name, var err) = Δlibc.CString(zFuncName);
+    if (err != nil) {
+        return err;
+    }
 
-public static void RegisterConnectionHook(Func<ExecQuerierContext, @string, error> fn) {
+    ref var textrep = ref heap(new int32(), out var Ꮡtextrep);
+    textrep = sqlite3.SQLITE_UTF8;
+
+    if (impl.Deterministic) {
+        textrep |= (int32)(sqlite3.SQLITE_DETERMINISTIC);
+    }
+
+    var udf = Ꮡ(new userDefinedFunction(
+        zFuncName: name,
+        nArg: impl.NArgs,
+        eTextRep: textrep
+    ));
+
+    if (impl.Scalar != nil) {
+        ᏑxFuncs.of(xFuncsᴛ1.Ꮡmu).Lock();
+        var id = ᏑxFuncs.of(xFuncsᴛ1.Ꮡids).next();
+        xFuncs.m[id] = new xFuncEntry(fn: impl.Scalar, @volatile: impl.VolatileArgs);
+        ᏑxFuncs.of(xFuncsᴛ1.Ꮡmu).Unlock();
+
+        udf.scalar = true;
+        udf.pApp = id;
+    } else {
+        ᏑxAggregateFactories.of(xAggregateFactoriesᴛ1.Ꮡmu).Lock();
+        var id = ᏑxAggregateFactories.of(xAggregateFactoriesᴛ1.Ꮡids).next();
+        xAggregateFactories.m[id] = new xAggregateFactoryEntry(factory: impl.MakeAggregate, @volatile: impl.VolatileArgs);
+        ᏑxAggregateFactories.of(xAggregateFactoriesᴛ1.Ꮡmu).Unlock();
+
+        udf.pApp = id;
+    }
+
+    d.udfs[zFuncName] = udf;
+
+    return default;
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); return default; } finally { if (ᒐd1) Ꮡd.DerefOrNull().mu.Unlock(); ᒐ.Run(); } }
+
+public static void RegisterConnectionHook(ConnectionHookFn fn) {
     d.RegisterConnectionHook(fn);
 }
 
@@ -700,20 +666,15 @@ internal static partial @string origin(nint skip) {
 }
 
 internal static Action<error> errorResultFunction(ж<Δlibc.TLS> tls, uintptr ctx) {
-    return (error res) => {
-        GoFrame ᒐ = default;
-        try {
-            var (errmsg, cerr) = Δlibc.CString(res.Error());
-            if (cerr != nil) {
-                throw panic(cerr);
-            }
-            defer(Δlibc.Xfree, tls, errmsg, ref ᒐ);
-            sqlite3.Xsqlite3_result_error(tls, ctx, errmsg, -1);
-            sqlite3.Xsqlite3_result_error_code(tls, ctx, sqlite3.SQLITE_ERROR);
+    return [GoFunc("errorResultFunction.func1")] (error res) => { GoFrame ᒐ = default; try {
+        var (errmsg, cerr) = Δlibc.CString(res.Error());
+        if (cerr != nil) {
+            throw panic(cerr);
         }
-        catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-        finally { ᒐ.Run(); }
-    };
+        defer(Δlibc.Xfree, tls, errmsg, ref ᒐ);
+        sqlite3.Xsqlite3_result_error(tls, ctx, errmsg, -1);
+        sqlite3.Xsqlite3_result_error_code(tls, ctx, sqlite3.SQLITE_ERROR);
+    } catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } };
 }
 
 partial struct udfCall {
@@ -722,7 +683,7 @@ partial struct udfCall {
 }
 
 [GoLazy] partial class lazyᴛudfCallPool { internal static readonly ж<sync.Pool> ᏑudfCallPool = new StaticBox<sync.Pool>(new sync.Pool(
-    New: () => Ꮡ(new udfCall(args: new slice<driverꓸValue>(0, 8)))
+    New: [GoFunc("init.func1")] () => Ꮡ(new udfCall(args: new slice<driverꓸValue>(0, 8)))
 )); }
 internal static ref sync.Pool udfCallPool => ref ((StaticBox<sync.Pool>)ᏑudfCallPool).ValueSlot;
 
@@ -810,66 +771,61 @@ internal static ж<udfCall> functionArgs(ж<Δlibc.TLS> tls, uintptr ctx, int32 
     return call;
 }
 
-internal static error functionReturnValue(ж<Δlibc.TLS> tls, uintptr ctx, driverꓸValue res) {
-    GoFrame ᒐ = default;
-    try {
-        switch (res.type()) {
-        case null: {
-            sqlite3.Xsqlite3_result_null(tls, ctx);
-            break;
-        }
-        case int64 resTyped: {
-            sqlite3.Xsqlite3_result_int64(tls, ctx, resTyped);
-            break;
-        }
-        case float64 resTyped: {
-            sqlite3.Xsqlite3_result_double(tls, ctx, resTyped);
-            break;
-        }
-        case bool resTyped: {
-            sqlite3.Xsqlite3_result_int(tls, ctx, Δlibc.Bool32(resTyped));
-            break;
-        }
-        case time.Time resTyped: {
-            sqlite3.Xsqlite3_result_int64(tls, ctx, resTyped.Unix());
-            break;
-        }
-        case @string resTyped: {
-            var size = (int32)len(resTyped);
-            var (cstr, err) = Δlibc.CString(resTyped);
-            if (err != nil) {
-                throw panic(err);
-            }
-            defer(Δlibc.Xfree, tls, cstr, ref ᒐ);
-            sqlite3.Xsqlite3_result_text(tls, ctx, cstr, size, sqlite3.SQLITE_TRANSIENT);
-            break;
-        }
-        case slice<byte> resTyped: {
-            var size = (int32)len(resTyped);
-            if (size == 0) {
-                sqlite3.Xsqlite3_result_zeroblob(tls, ctx, 0);
-                return default;
-            }
-            var p = Δlibc.Xmalloc(tls, (typesꓸSize_t)size);
-            if (p == 0) {
-                throw panic(fmt.Sprintf("unable to allocate space for blob: %d"u8, size));
-            }
-            defer(Δlibc.Xfree, tls, p, ref ᒐ);
-            copy(@unsafe.Pointer.View<byte>((@unsafe.Pointer)p, 0, size, size, 1125899906842623), resTyped);
-
-            sqlite3.Xsqlite3_result_blob(tls, ctx, p, size, sqlite3.SQLITE_TRANSIENT);
-            break;
-        }
-        default: {
-            var resTyped = res;
-            return fmt.Errorf("function did not return a valid driver.Value: %T"u8, resTyped);
-        }}
-
-        return default;
+internal static error functionReturnValue(ж<Δlibc.TLS> tls, uintptr ctx, driverꓸValue res) { GoFrame ᒐ = default; try {
+    switch (res.type()) {
+    case null: {
+        sqlite3.Xsqlite3_result_null(tls, ctx);
+        break;
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); return default; }
-    finally { ᒐ.Run(); }
-}
+    case int64 resTyped: {
+        sqlite3.Xsqlite3_result_int64(tls, ctx, resTyped);
+        break;
+    }
+    case float64 resTyped: {
+        sqlite3.Xsqlite3_result_double(tls, ctx, resTyped);
+        break;
+    }
+    case bool resTyped: {
+        sqlite3.Xsqlite3_result_int(tls, ctx, Δlibc.Bool32(resTyped));
+        break;
+    }
+    case time.Time resTyped: {
+        sqlite3.Xsqlite3_result_int64(tls, ctx, resTyped.Unix());
+        break;
+    }
+    case @string resTyped: {
+        var size = (int32)len(resTyped);
+        var (cstr, err) = Δlibc.CString(resTyped);
+        if (err != nil) {
+            throw panic(err);
+        }
+        defer(Δlibc.Xfree, tls, cstr, ref ᒐ);
+        sqlite3.Xsqlite3_result_text(tls, ctx, cstr, size, sqlite3.SQLITE_TRANSIENT);
+        break;
+    }
+    case slice<byte> resTyped: {
+        var size = (int32)len(resTyped);
+        if (size == 0) {
+            sqlite3.Xsqlite3_result_zeroblob(tls, ctx, 0);
+            return default;
+        }
+        var p = Δlibc.Xmalloc(tls, (typesꓸSize_t)size);
+        if (p == 0) {
+            throw panic(fmt.Sprintf("unable to allocate space for blob: %d"u8, size));
+        }
+        defer(Δlibc.Xfree, tls, p, ref ᒐ);
+        copy(@unsafe.Pointer.View<byte>((@unsafe.Pointer)p, 0, size, size, 1125899906842623), resTyped);
+
+        sqlite3.Xsqlite3_result_blob(tls, ctx, p, size, sqlite3.SQLITE_TRANSIENT);
+        break;
+    }
+    default: {
+        var resTyped = res;
+        return fmt.Errorf("function did not return a valid driver.Value: %T"u8, resTyped);
+    }}
+
+    return default;
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); return default; } finally { ᒐ.Run(); } }
 
 
 partial struct xFuncsᴛ1 /*dyn*/ {
@@ -877,40 +833,44 @@ partial struct xFuncsᴛ1 /*dyn*/ {
     internal map<uintptr, xFuncEntry> m;
     internal idGen ids;
 }
-internal static readonly ж<xFuncsᴛ1> ᏑxFuncs = new StaticBox<xFuncsᴛ1>(new xFuncsᴛ1(
-    m: new map<uintptr, xFuncEntry>()
-));
+internal static readonly ж<xFuncsᴛ1> ᏑxFuncs = new StaticBox<xFuncsᴛ1>(default(xFuncsᴛ1));
 internal static ref xFuncsᴛ1 xFuncs => ref ((StaticBox<xFuncsᴛ1>)ᏑxFuncs).ValueSlot;
+internal static void initᴛxFuncs() { xFuncs = new xFuncsᴛ1(
+    m: new map<uintptr, xFuncEntry>()
+); }
 
 partial struct xAggregateFactoriesᴛ1 /*dyn*/ {
     internal sync.RWMutex mu;
     internal map<uintptr, xAggregateFactoryEntry> m;
     internal idGen ids;
 }
-internal static readonly ж<xAggregateFactoriesᴛ1> ᏑxAggregateFactories = new StaticBox<xAggregateFactoriesᴛ1>(new xAggregateFactoriesᴛ1(
-    m: new map<uintptr, xAggregateFactoryEntry>()
-));
+internal static readonly ж<xAggregateFactoriesᴛ1> ᏑxAggregateFactories = new StaticBox<xAggregateFactoriesᴛ1>(default(xAggregateFactoriesᴛ1));
 internal static ref xAggregateFactoriesᴛ1 xAggregateFactories => ref ((StaticBox<xAggregateFactoriesᴛ1>)ᏑxAggregateFactories).ValueSlot;
+internal static void initᴛxAggregateFactories() { xAggregateFactories = new xAggregateFactoriesᴛ1(
+    m: new map<uintptr, xAggregateFactoryEntry>()
+); }
 
 partial struct xAggregateContextᴛ1 /*dyn*/ {
     internal sync.RWMutex mu;
     internal map<uintptr, xAggregateContextEntry> m;
     internal idGen ids;
 }
-internal static readonly ж<xAggregateContextᴛ1> ᏑxAggregateContext = new StaticBox<xAggregateContextᴛ1>(new xAggregateContextᴛ1(
-    m: new map<uintptr, xAggregateContextEntry>()
-));
+internal static readonly ж<xAggregateContextᴛ1> ᏑxAggregateContext = new StaticBox<xAggregateContextᴛ1>(default(xAggregateContextᴛ1));
 internal static ref xAggregateContextᴛ1 xAggregateContext => ref ((StaticBox<xAggregateContextᴛ1>)ᏑxAggregateContext).ValueSlot;
+internal static void initᴛxAggregateContext() { xAggregateContext = new xAggregateContextᴛ1(
+    m: new map<uintptr, xAggregateContextEntry>()
+); }
 
 partial struct xCollationsᴛ1 /*dyn*/ {
     internal sync.RWMutex mu;
     internal map<uintptr, Func<@string, @string, nint>> m;
     internal idGen ids;
 }
-internal static readonly ж<xCollationsᴛ1> ᏑxCollations = new StaticBox<xCollationsᴛ1>(new xCollationsᴛ1(
-    m: new map<uintptr, Func<@string, @string, nint>>()
-));
+internal static readonly ж<xCollationsᴛ1> ᏑxCollations = new StaticBox<xCollationsᴛ1>(default(xCollationsᴛ1));
 internal static ref xCollationsᴛ1 xCollations => ref ((StaticBox<xCollationsᴛ1>)ᏑxCollations).ValueSlot;
+internal static void initᴛxCollations() { xCollations = new xCollationsᴛ1(
+    m: new map<uintptr, Func<@string, @string, nint>>()
+); }
 
 partial struct xFuncEntry {
     internal Func<ж<FunctionContext>, slice<driverꓸValue>, (driverꓸValue, error)> fn;
@@ -931,9 +891,7 @@ partial struct idGen {
     internal slice<uint64> bitset;
 }
 
-} partial class sqliteᴛidGen {
-
-internal static uintptr next(this ref idGen gen) {
+internal static uintptr next⁔(/*this*/ ref idGen gen) {
     var @base = (uintptr)1;
     for (nint i = 0; i < len(gen.bitset); (i, @base) = (i + 1, @base + 64)) {
         var b = gen.bitset[i];
@@ -947,14 +905,12 @@ internal static uintptr next(this ref idGen gen) {
     return @base;
 }
 
-internal static void reclaim(this ref idGen gen, uintptr id) {
+internal static void reclaim⁔(/*this*/ ref idGen gen, uintptr id) {
     var bit = id - 1;
     gen.bitset[bit / 64] &= unchecked((uint64)~(uint64)(((uint64)1 << (int)(bit % 64))));
 }
 
-} partial class sqlite_package {
-
-internal static (AggregateFunction, bool, uintptr) makeAggregate(ж<Δlibc.TLS> tls, uintptr ctx) {
+internal static partial (AggregateFunction, bool, uintptr) makeAggregate(ж<Δlibc.TLS> tls, uintptr ctx) {
     var goCtx = new FunctionContext(tls: tls, ctx: ctx);
     var aggCtx = @unsafe.Pointer.To<uintptr>((@unsafe.Pointer)sqlite3.Xsqlite3_aggregate_context(tls, ctx, (int32)ptrSize));
     var setErrorResult = errorResultFunction(tls, ctx);
@@ -995,32 +951,27 @@ internal static uintptr cFuncPointer<T>(T f) {
     return (uintptr)GoFuncCookie.Of((Delegate?)(object?)f);
 }
 
-internal static void funcTrampoline(ж<Δlibc.TLS> tls, uintptr ctx, int32 argc, uintptr argv) {
-    GoFrame ᒐ = default;
-    try {
-        var id = sqlite3.Xsqlite3_user_data(tls, ctx);
-        ᏑxFuncs.of(xFuncsᴛ1.Ꮡmu).RLock();
-        var entry = xFuncs.m[id];
-        ᏑxFuncs.of(xFuncsᴛ1.Ꮡmu).RUnlock();
+internal static void funcTrampoline(ж<Δlibc.TLS> tls, uintptr ctx, int32 argc, uintptr argv) { GoFrame ᒐ = default; try {
+    var id = sqlite3.Xsqlite3_user_data(tls, ctx);
+    ᏑxFuncs.of(xFuncsᴛ1.Ꮡmu).RLock();
+    var entry = xFuncs.m[id];
+    ᏑxFuncs.of(xFuncsᴛ1.Ꮡmu).RUnlock();
 
-        var setErrorResult = errorResultFunction(tls, ctx);
-        var call = functionArgs(tls, ctx, argc, argv, entry.@volatile);
-        defer(releaseUDFCall, call, ref ᒐ);
-        var (res, err) = entry.fn(call.Ꮡctx, call.args);
+    var setErrorResult = errorResultFunction(tls, ctx);
+    var call = functionArgs(tls, ctx, argc, argv, entry.@volatile);
+    defer(releaseUDFCall, call, ref ᒐ);
+    var (res, err) = entry.fn(call.Ꮡctx, call.args);
 
-        if (err != nil) {
-            setErrorResult(err);
-            return;
-        }
-
-        err = functionReturnValue(tls, ctx, res);
-        if (err != nil) {
-            setErrorResult(err);
-        }
+    if (err != nil) {
+        setErrorResult(err);
+        return;
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-}
+
+    err = functionReturnValue(tls, ctx, res);
+    if (err != nil) {
+        setErrorResult(err);
+    }
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } }
 
 internal static uintptr sqlite3AllocCString(ж<Δlibc.TLS> tls, @string s) {
     nint n = len(s) + 1;
@@ -1034,101 +985,81 @@ internal static uintptr sqlite3AllocCString(ж<Δlibc.TLS> tls, @string s) {
     return p;
 }
 
-internal static void stepTrampoline(ж<Δlibc.TLS> tls, uintptr ctx, int32 argc, uintptr argv) {
-    GoFrame ᒐ = default;
-    try {
-        var (impl, @volatile, _) = makeAggregate(tls, ctx);
-        if (impl == nil) {
-            return;
-        }
+internal static void stepTrampoline(ж<Δlibc.TLS> tls, uintptr ctx, int32 argc, uintptr argv) { GoFrame ᒐ = default; try {
+    var (impl, @volatile, _) = makeAggregate(tls, ctx);
+    if (impl == nil) {
+        return;
+    }
 
-        var setErrorResult = errorResultFunction(tls, ctx);
-        var call = functionArgs(tls, ctx, argc, argv, @volatile);
-        defer(releaseUDFCall, call, ref ᒐ);
-        var err = impl.Step(call.Ꮡctx, call.args);
+    var setErrorResult = errorResultFunction(tls, ctx);
+    var call = functionArgs(tls, ctx, argc, argv, @volatile);
+    defer(releaseUDFCall, call, ref ᒐ);
+    var err = impl.Step(call.Ꮡctx, call.args);
+    if (err != nil) {
+        setErrorResult(err);
+    }
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } }
+
+internal static void inverseTrampoline(ж<Δlibc.TLS> tls, uintptr ctx, int32 argc, uintptr argv) { GoFrame ᒐ = default; try {
+    var (impl, @volatile, _) = makeAggregate(tls, ctx);
+    if (impl == nil) {
+        return;
+    }
+
+    var setErrorResult = errorResultFunction(tls, ctx);
+    var call = functionArgs(tls, ctx, argc, argv, @volatile);
+    defer(releaseUDFCall, call, ref ᒐ);
+    var err = impl.WindowInverse(call.Ꮡctx, call.args);
+    if (err != nil) {
+        setErrorResult(err);
+    }
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } }
+
+internal static void valueTrampoline(ж<Δlibc.TLS> tls, uintptr ctx) { GoFrame ᒐ = default; try {
+    var (impl, _, _) = makeAggregate(tls, ctx);
+    if (impl == nil) {
+        return;
+    }
+
+    var setErrorResult = errorResultFunction(tls, ctx);
+    var call = acquireUDFCall(tls, ctx, 0);
+    defer(releaseUDFCall, call, ref ᒐ);
+    var (res, err) = impl.WindowValue(call.Ꮡctx);
+    if (err != nil) {
+        setErrorResult(err);
+    } else {
+        err = functionReturnValue(tls, ctx, res);
         if (err != nil) {
             setErrorResult(err);
         }
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-}
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } }
 
-internal static void inverseTrampoline(ж<Δlibc.TLS> tls, uintptr ctx, int32 argc, uintptr argv) {
-    GoFrame ᒐ = default;
-    try {
-        var (impl, @volatile, _) = makeAggregate(tls, ctx);
-        if (impl == nil) {
-            return;
-        }
+internal static void finalTrampoline(ж<Δlibc.TLS> tls, uintptr ctx) { GoFrame ᒐ = default; try {
+    var (impl, _, id) = makeAggregate(tls, ctx);
+    if (impl == nil) {
+        return;
+    }
 
-        var setErrorResult = errorResultFunction(tls, ctx);
-        var call = functionArgs(tls, ctx, argc, argv, @volatile);
-        defer(releaseUDFCall, call, ref ᒐ);
-        var err = impl.WindowInverse(call.Ꮡctx, call.args);
+    var setErrorResult = errorResultFunction(tls, ctx);
+    var call = acquireUDFCall(tls, ctx, 0);
+    defer(releaseUDFCall, call, ref ᒐ);
+    var (res, err) = impl.WindowValue(call.Ꮡctx);
+    if (err != nil) {
+        setErrorResult(err);
+    } else {
+        err = functionReturnValue(tls, ctx, res);
         if (err != nil) {
             setErrorResult(err);
         }
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-}
+    impl.Final(call.Ꮡctx);
 
-internal static void valueTrampoline(ж<Δlibc.TLS> tls, uintptr ctx) {
-    GoFrame ᒐ = default;
-    try {
-        var (impl, _, _) = makeAggregate(tls, ctx);
-        if (impl == nil) {
-            return;
-        }
-
-        var setErrorResult = errorResultFunction(tls, ctx);
-        var call = acquireUDFCall(tls, ctx, 0);
-        defer(releaseUDFCall, call, ref ᒐ);
-        var (res, err) = impl.WindowValue(call.Ꮡctx);
-        if (err != nil) {
-            setErrorResult(err);
-        } else {
-            err = functionReturnValue(tls, ctx, res);
-            if (err != nil) {
-                setErrorResult(err);
-            }
-        }
-    }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-}
-
-internal static void finalTrampoline(ж<Δlibc.TLS> tls, uintptr ctx) {
-    GoFrame ᒐ = default;
-    try {
-        var (impl, _, id) = makeAggregate(tls, ctx);
-        if (impl == nil) {
-            return;
-        }
-
-        var setErrorResult = errorResultFunction(tls, ctx);
-        var call = acquireUDFCall(tls, ctx, 0);
-        defer(releaseUDFCall, call, ref ᒐ);
-        var (res, err) = impl.WindowValue(call.Ꮡctx);
-        if (err != nil) {
-            setErrorResult(err);
-        } else {
-            err = functionReturnValue(tls, ctx, res);
-            if (err != nil) {
-                setErrorResult(err);
-            }
-        }
-        impl.Final(call.Ꮡctx);
-
-        ᏑxAggregateContext.of(xAggregateContextᴛ1.Ꮡmu).Lock();
-        defer(ᏑxAggregateContext.of(xAggregateContextᴛ1.Ꮡmu).Unlock, ref ᒐ);
-        delete(xAggregateContext.m, id);
-        ᏑxAggregateContext.of(xAggregateContextᴛ1.Ꮡids).reclaim(id);
-    }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-}
+    ᏑxAggregateContext.of(xAggregateContextᴛ1.Ꮡmu).Lock();
+    defer(ᏑxAggregateContext.of(xAggregateContextᴛ1.Ꮡmu).Unlock, ref ᒐ);
+    delete(xAggregateContext.m, id);
+    ᏑxAggregateContext.of(xAggregateContextᴛ1.Ꮡids).reclaim(id);
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } }
 
 internal static int32 collationTrampoline(ж<Δlibc.TLS> tls, uintptr pApp, int32 nLeft, uintptr zLeft, int32 nRight, uintptr zRight) {
     ᏑxCollations.of(xCollationsᴛ1.Ꮡmu).RLock();
@@ -1159,7 +1090,7 @@ public static (nint r, error err) Limit(ж<sql.Conn> c, nint id, nint newVal) {
     nint r = default;
     error err = default;
 
-    err = c.Raw(error (any driverConn) => {
+    err = c.Raw([GoFunc("Limit.func1")] error (any driverConn) => {
         var dc = unwrapConn(driverConn);
         if (dc == nil) {
             return fmt.Errorf("unexpected driverConn type: %T"u8, driverConn);

@@ -153,6 +153,9 @@ using math = math_package;
 using reflect = reflect_package;
 using atomic = sync.atomic_package;
 using @unsafe = unsafe_package;
+using System.Runtime.InteropServices;
+using go.arrays;
+using go.golib;
 using sync;
 
 partial class uuid_package {
@@ -254,22 +257,22 @@ partial struct X__uint128_tᴛ1 /*dyn*/ {
     public uint64 Fhi;
 }
 
-partial struct X__fsid_tᴛ1 /*dyn*/ {
-    public array<int32> F__val = new(2);
+[global::go.golib.GoInlineLayout(Size = 8, Align = 4), StructLayout(LayoutKind.Explicit, Size = 8)] partial struct X__fsid_tᴛ1 /*dyn*/ {
+    [FieldOffset(0)] public array2<int32> F__val;
 }
 
 partial struct X__sigset_tᴛ1 /*dyn*/ {
     public array<uint64> F__val = new(16);
 }
 
-partial struct Timevalᴛ1 /*dyn*/ {
-    public X__time_t Ftv_sec;
-    public X__suseconds_t Ftv_usec;
+[global::go.golib.GoInlineLayout(Size = 16, Align = 8), StructLayout(LayoutKind.Explicit, Size = 16)] partial struct Timevalᴛ1 /*dyn*/ {
+    [FieldOffset(0)] public X__time_t Ftv_sec;
+    [FieldOffset(8)] public X__suseconds_t Ftv_usec;
 }
 
-partial struct Timespecᴛ1 /*dyn*/ {
-    public X__time_t Ftv_sec;
-    public X__syscall_slong_t Ftv_nsec;
+[global::go.golib.GoInlineLayout(Size = 16, Align = 8), StructLayout(LayoutKind.Explicit, Size = 16)] partial struct Timespecᴛ1 /*dyn*/ {
+    [FieldOffset(0)] public X__time_t Ftv_sec;
+    [FieldOffset(8)] public X__syscall_slong_t Ftv_nsec;
 }
 
 partial struct Fd_setᴛ1 /*dyn*/ {

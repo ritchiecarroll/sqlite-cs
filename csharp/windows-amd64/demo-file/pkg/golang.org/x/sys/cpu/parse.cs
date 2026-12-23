@@ -14,7 +14,7 @@ internal static (nint major, nint minor, nint patch, bool ok) parseRelease(@stri
     nint patch = default;
     bool ok = default;
 
-    (nint n, bool more, bool ok) next() {
+    [GoFunc("parseRelease.func1")] (nint n, bool more, bool ok) next() {
         nint n = default;
         nint i = 0;
         while (i < len(rel) && rel[i] >= '0' && rel[i] <= '9') {
