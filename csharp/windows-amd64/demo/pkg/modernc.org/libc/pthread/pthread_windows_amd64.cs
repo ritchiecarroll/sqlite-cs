@@ -55,7 +55,7 @@ global using Sig_atomic_t = int;
 global using X__p_sig_fn_t = go.uintptr;
 global using X__timeb32 = go.modernc.org.libc.pthread_package.X__timeb32ᴛ1;
 global using Timeb = go.modernc.org.libc.pthread_package.Timebᴛ1;
-global using X__timeb64 = go.modernc.org.libc.pthread_package.X__timeb64ᴛ1;
+global using X__timeb64 = go.modernc.org.libc.pthread_package.Timebᴛ1;
 global using Pthread_once_t = int;
 global using Pthread_mutexattr_t = uint;
 global using Pthread_key_t = uint;
@@ -492,14 +492,6 @@ partial struct X__timeb32ᴛ1 /*dyn*/ {
 
 partial struct Timebᴛ1 /*dyn*/ {
     public Time_t Ftime;
-    public uint16 Fmillitm;
-    public int16 Ftimezone;
-    public int16 Fdstflag;
-    public array<byte> F__ccgo_pad1 = new(2);
-}
-
-partial struct X__timeb64ᴛ1 /*dyn*/ {
-    public X__time64_t Ftime;
     public uint16 Fmillitm;
     public int16 Ftimezone;
     public int16 Fdstflag;

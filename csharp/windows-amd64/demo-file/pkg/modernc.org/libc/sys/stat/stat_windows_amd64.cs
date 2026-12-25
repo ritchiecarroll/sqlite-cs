@@ -56,7 +56,7 @@ global using X_sigset_t = ulong;
 global using X_stat32 = go.modernc.org.libc.sys.stat_package.X_stat32ᴛ1;
 global using Stat = go.modernc.org.libc.sys.stat_package.Statᴛ1;
 global using X_stat32i64 = go.modernc.org.libc.sys.stat_package.X_stat32i64ᴛ1;
-global using X_stat64i32 = go.modernc.org.libc.sys.stat_package.X_stat64i32ᴛ1;
+global using X_stat64i32 = go.modernc.org.libc.sys.stat_package.Statᴛ1;
 global using X_stat64 = go.modernc.org.libc.sys.stat_package.X_stat64ᴛ1;
 
 namespace go.modernc.org.libc.sys;
@@ -411,21 +411,6 @@ partial struct X_stat32i64ᴛ1 /*dyn*/ {
     public X__time32_t Fst_mtime;
     public X__time32_t Fst_ctime;
     public array<byte> F__ccgo_pad3 = new(4);
-}
-
-partial struct X_stat64i32ᴛ1 /*dyn*/ {
-    public X_dev_t Fst_dev;
-    public X_ino_t Fst_ino;
-    public uint16 Fst_mode;
-    public int16 Fst_nlink;
-    public int16 Fst_uid;
-    public int16 Fst_gid;
-    public array<byte> F__ccgo_pad1 = new(2);
-    public X_dev_t Fst_rdev;
-    public X_off_t Fst_size;
-    public X__time64_t Fst_atime;
-    public X__time64_t Fst_mtime;
-    public X__time64_t Fst_ctime;
 }
 
 partial struct X_stat64ᴛ1 /*dyn*/ {

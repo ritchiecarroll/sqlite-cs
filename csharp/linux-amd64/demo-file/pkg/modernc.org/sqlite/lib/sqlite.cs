@@ -28205,7 +28205,7 @@ internal static void _whereLoopDelete(ж<libc.TLS> tls, uintptr db, uintptr p) {
     _sqlite3DbNNFreeNN(tls, (@unsafe.Pointer)db, p);
 }
 
-[global::go.golib.GoInlineLayout(Size = 24, Align = 8), StructLayout(LayoutKind.Explicit, Size = 24)] internal partial struct _whereLoopIsNoBetter_type /*dyn*/ {
+[global::go.golib.GoInlineLayout(Size = 24, Align = 8), StructLayout(LayoutKind.Explicit, Size = 24)] public partial struct _whereLoopIsNoBetter_type /*dyn*/ {
     [FieldOffset(0)] public Tu16 FnEq;
     [FieldOffset(2)] public Tu16 FnBtm;
     [FieldOffset(4)] public Tu16 FnTop;

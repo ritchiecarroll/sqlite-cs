@@ -164,20 +164,11 @@ partial struct TIndexᴛ1 /*dyn*/ {
     [FieldOffset(8)] public TIndexIteratorᴛ1_Fu Fu;
 }
 
-[global::go.golib.GoInlineLayout(Size = 8, Align = 8), StructLayout(LayoutKind.Explicit, Size = 8)] partial struct TParseᴛ1_Fu1_Fd /*dyn*/ {
-    [FieldOffset(0)] public uintptr FpReturning;
-}
 
-[global::go.golib.GoInlineLayout(Size = 32, Align = 8), StructLayout(LayoutKind.Explicit, Size = 32)] partial struct TParseᴛ1_Fu1_Fcr /*dyn*/ {
-    [FieldOffset(0)] public int32 FaddrCrTab;
-    [FieldOffset(4)] public int32 FregRowid;
-    [FieldOffset(8)] public int32 FregRoot;
-    [FieldOffset(16)] public TToken FconstraintName;
-}
 
 [global::go.golib.GoInlineLayout(Size = 32, Align = 8), StructLayout(LayoutKind.Explicit, Size = 32)] partial struct TParseᴛ1_Fu1 /*dyn*/ {
-    [FieldOffset(0)] [GoAlignmentCarrier(typeof(array<TParseᴛ1_Fu1_Fd>))] public readonly long Fd;
-    [FieldOffset(0)] public TParseᴛ1_Fu1_Fcr Fcr;
+    [FieldOffset(0)] [GoAlignmentCarrier(typeof(array<_sqlite3AddReturning_type>))] public readonly long Fd;
+    [FieldOffset(0)] public _sqlite3AddColumn_type Fcr;
 }
 
 [global::go.golib.GoInlineLayout(Size = 440, Align = 8), StructLayout(LayoutKind.Explicit, Size = 440)] partial struct TParseᴛ1 /*dyn*/ {

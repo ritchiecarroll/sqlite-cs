@@ -3491,7 +3491,7 @@ primary_key_exit:;
     return;
 } catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } }
 
-[global::go.golib.GoInlineLayout(Size = 8, Align = 8), StructLayout(LayoutKind.Explicit, Size = 8)] internal partial struct _sqlite3AddReturning_type /*dyn*/ {
+[global::go.golib.GoInlineLayout(Size = 8, Align = 8), StructLayout(LayoutKind.Explicit, Size = 8)] public partial struct _sqlite3AddReturning_type /*dyn*/ {
     [FieldOffset(0)] public uintptr FpReturning;
 }
 
@@ -5238,9 +5238,9 @@ _15:;
                         p2 = x2.Fp2;
                     }
                     if ((int32)x2.Fp4type == -(int32)3) {
-                        v9 = (uintptr)(int64)(~@unsafe.Pointer.To<int32>(@unsafe.Add(@unsafe.Pointer.FromPinnedBox(Ꮡx2.of(TVdbeOp.ᏑFp4)), 0)));
+                        v9 = (uintptr)(int64)(~@unsafe.Pointer.To<int32>(@unsafe.Add(@unsafe.Pointer.FromPinnedBox(Ꮡx2.of(TOpᴛ1.ᏑFp4)), 0)));
                     } else {
-                        v9 = ~@unsafe.Pointer.To<uintptr>(@unsafe.Add(@unsafe.Pointer.FromPinnedBox(Ꮡx2.of(TVdbeOp.ᏑFp4)), 0));
+                        v9 = ~@unsafe.Pointer.To<uintptr>(@unsafe.Add(@unsafe.Pointer.FromPinnedBox(Ꮡx2.of(TOpᴛ1.ᏑFp4)), 0));
                     }
                     zP4 = v9;
                     _sqlite3VdbeAddOp4(tls, v, libc.Int32FromUint8(x2.Fopcode), x2.Fp1, p2, x2.Fp3, zP4, (int32)x2.Fp4type);
@@ -8652,7 +8652,7 @@ whereBeginError:;
     r = (uintptr)0;
 } catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } ᒐdone: return r; }
 
-[global::go.golib.GoInlineLayout(Size = 16, Align = 8), StructLayout(LayoutKind.Explicit, Size = 16)] internal partial struct _sqlite3WhereCodeOneLoopStart_type /*dyn*/ {
+[global::go.golib.GoInlineLayout(Size = 16, Align = 8), StructLayout(LayoutKind.Explicit, Size = 16)] public partial struct _sqlite3WhereCodeOneLoopStart_type /*dyn*/ {
     [FieldOffset(0)] public int32 FnIn;
     [FieldOffset(8)] public uintptr FaInLoop;
 }

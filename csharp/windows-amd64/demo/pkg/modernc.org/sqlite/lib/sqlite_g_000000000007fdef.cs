@@ -1211,18 +1211,10 @@ partial struct TWalWriterᴛ1 /*dyn*/ {
     [FieldOffset(16)] public Tu32 FmHandleIn;
 }
 
-[global::go.golib.GoInlineLayout(Size = 24, Align = 8), StructLayout(LayoutKind.Explicit, Size = 24)] partial struct TWhereLoopᴛ1_Fu_Fbtree /*dyn*/ {
-    [FieldOffset(0)] public Tu16 FnEq;
-    [FieldOffset(2)] public Tu16 FnBtm;
-    [FieldOffset(4)] public Tu16 FnTop;
-    [FieldOffset(6)] public Tu16 FnDistinctCol;
-    [FieldOffset(8)] public uintptr FpIndex;
-    [FieldOffset(16)] public uintptr FpOrderBy;
-}
 
 [global::go.golib.GoInlineLayout(Size = 24, Align = 8), StructLayout(LayoutKind.Explicit, Size = 24)] partial struct TWhereLoopᴛ1_Fu /*dyn*/ {
     [FieldOffset(0)] [GoAlignmentCarrier(typeof(array<TWhereLoopᴛ1_Fu_Fvtab>))] public readonly long Fvtab;
-    [FieldOffset(0)] public TWhereLoopᴛ1_Fu_Fbtree Fbtree;
+    [FieldOffset(0)] public _whereLoopIsNoBetter_type Fbtree;
 }
 
 [global::go.golib.GoInlineLayout(Size = 104, Align = 8), StructLayout(LayoutKind.Explicit, Size = 104)] partial struct TWhereLoopᴛ1 /*dyn*/ {

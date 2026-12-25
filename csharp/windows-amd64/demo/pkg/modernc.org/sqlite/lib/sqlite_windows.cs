@@ -44,7 +44,7 @@ global using TCMSG_KEY_AGREE_ENCRYPT_INFO = go.modernc.org.sqlite.lib.sqlite3_pa
 global using TCMSG_KEY_AGREE_RECIPIENT_ENCODE_INFO = go.modernc.org.sqlite.lib.sqlite3_package.TCMSG_KEY_AGREE_RECIPIENT_ENCODE_INFOᴛ1;
 global using TCMSG_KEY_AGREE_RECIPIENT_INFO = go.modernc.org.sqlite.lib.sqlite3_package.TCMSG_KEY_AGREE_RECIPIENT_INFOᴛ1;
 global using TCMSG_MAIL_LIST_RECIPIENT_ENCODE_INFO = go.modernc.org.sqlite.lib.sqlite3_package.TCMSG_MAIL_LIST_RECIPIENT_ENCODE_INFOᴛ1;
-global using TCMSG_RECIPIENT_ENCODE_INFO = go.modernc.org.sqlite.lib.sqlite3_package.TCMSG_RECIPIENT_ENCODE_INFOᴛ1;
+global using TCMSG_RECIPIENT_ENCODE_INFO = go.modernc.org.sqlite.lib.sqlite3_package.TCMSG_CMS_RECIPIENT_INFOᴛ1;
 global using TCMSG_SIGNER_ENCODE_INFO = go.modernc.org.sqlite.lib.sqlite3_package.TCMSG_SIGNER_ENCODE_INFOᴛ1;
 global using TCONTEXT = go.modernc.org.sqlite.lib.sqlite3_package.TCONTEXTᴛ1;
 global using TCOPYFILE2_MESSAGE = go.modernc.org.sqlite.lib.sqlite3_package.TCOPYFILE2_MESSAGEᴛ1;
@@ -81,10 +81,10 @@ global using TDISPLAYCONFIG_TARGET_PREFERRED_MODE = go.modernc.org.sqlite.lib.sq
 global using TDISPLAYCONFIG_VIDEO_SIGNAL_INFO = go.modernc.org.sqlite.lib.sqlite3_package.TDISPLAYCONFIG_VIDEO_SIGNAL_INFOᴛ1;
 global using TDRIVER_INFO_6 = go.modernc.org.sqlite.lib.sqlite3_package.TDRIVER_INFO_6ᴛ1;
 global using TDRIVER_INFO_6A = go.modernc.org.sqlite.lib.sqlite3_package.TDRIVER_INFO_6ᴛ1;
-global using TDRIVER_INFO_6W = go.modernc.org.sqlite.lib.sqlite3_package.TDRIVER_INFO_6Wᴛ1;
+global using TDRIVER_INFO_6W = go.modernc.org.sqlite.lib.sqlite3_package.TDRIVER_INFO_6ᴛ1;
 global using TDRIVER_INFO_8 = go.modernc.org.sqlite.lib.sqlite3_package.TDRIVER_INFO_8ᴛ1;
 global using TDRIVER_INFO_8A = go.modernc.org.sqlite.lib.sqlite3_package.TDRIVER_INFO_8ᴛ1;
-global using TDRIVER_INFO_8W = go.modernc.org.sqlite.lib.sqlite3_package.TDRIVER_INFO_8Wᴛ1;
+global using TDRIVER_INFO_8W = go.modernc.org.sqlite.lib.sqlite3_package.TDRIVER_INFO_8ᴛ1;
 global using TDRIVE_LAYOUT_INFORMATION = go.modernc.org.sqlite.lib.sqlite3_package.TDRIVE_LAYOUT_INFORMATIONᴛ1;
 global using TDRIVE_LAYOUT_INFORMATION_EX = go.modernc.org.sqlite.lib.sqlite3_package.TDRIVE_LAYOUT_INFORMATION_EXᴛ1;
 global using TDRIVE_LAYOUT_INFORMATION_GPT = go.modernc.org.sqlite.lib.sqlite3_package.TDRIVE_LAYOUT_INFORMATION_GPTᴛ1;
@@ -228,17 +228,17 @@ global using TPPM_WMI_PERF_STATES_EX = go.modernc.org.sqlite.lib.sqlite3_package
 global using TPRINTER_NOTIFY_INFO_DATA = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTER_NOTIFY_INFO_DATAᴛ1;
 global using TPROCESS_HEAP_ENTRY = go.modernc.org.sqlite.lib.sqlite3_package.TPROCESS_HEAP_ENTRYᴛ1;
 global using TPROPSHEETHEADERA = go.modernc.org.sqlite.lib.sqlite3_package.TPROPSHEETHEADERAᴛ1;
-global using TPROPSHEETHEADERW = go.modernc.org.sqlite.lib.sqlite3_package.TPROPSHEETHEADERWᴛ1;
+global using TPROPSHEETHEADERW = go.modernc.org.sqlite.lib.sqlite3_package.TPROPSHEETHEADERAᴛ1;
 global using TPROPSHEETPAGEA = go.modernc.org.sqlite.lib.sqlite3_package.TPROPSHEETPAGEAᴛ1;
 global using TPROPSHEETPAGEA_LATEST = go.modernc.org.sqlite.lib.sqlite3_package.TPROPSHEETPAGEAᴛ1;
 global using TPROPSHEETPAGEA_V1 = go.modernc.org.sqlite.lib.sqlite3_package.TPROPSHEETPAGEA_V1ᴛ1;
 global using TPROPSHEETPAGEA_V2 = go.modernc.org.sqlite.lib.sqlite3_package.TPROPSHEETPAGEA_V2ᴛ1;
 global using TPROPSHEETPAGEA_V3 = go.modernc.org.sqlite.lib.sqlite3_package.TPROPSHEETPAGEAᴛ1;
-global using TPROPSHEETPAGEW = go.modernc.org.sqlite.lib.sqlite3_package.TPROPSHEETPAGEWᴛ1;
-global using TPROPSHEETPAGEW_LATEST = go.modernc.org.sqlite.lib.sqlite3_package.TPROPSHEETPAGEWᴛ1;
-global using TPROPSHEETPAGEW_V1 = go.modernc.org.sqlite.lib.sqlite3_package.TPROPSHEETPAGEW_V1ᴛ1;
-global using TPROPSHEETPAGEW_V2 = go.modernc.org.sqlite.lib.sqlite3_package.TPROPSHEETPAGEW_V2ᴛ1;
-global using TPROPSHEETPAGEW_V3 = go.modernc.org.sqlite.lib.sqlite3_package.TPROPSHEETPAGEWᴛ1;
+global using TPROPSHEETPAGEW = go.modernc.org.sqlite.lib.sqlite3_package.TPROPSHEETPAGEAᴛ1;
+global using TPROPSHEETPAGEW_LATEST = go.modernc.org.sqlite.lib.sqlite3_package.TPROPSHEETPAGEAᴛ1;
+global using TPROPSHEETPAGEW_V1 = go.modernc.org.sqlite.lib.sqlite3_package.TPROPSHEETPAGEA_V1ᴛ1;
+global using TPROPSHEETPAGEW_V2 = go.modernc.org.sqlite.lib.sqlite3_package.TPROPSHEETPAGEA_V2ᴛ1;
+global using TPROPSHEETPAGEW_V3 = go.modernc.org.sqlite.lib.sqlite3_package.TPROPSHEETPAGEAᴛ1;
 global using TPROPSPEC = go.modernc.org.sqlite.lib.sqlite3_package.TPROPSPECᴛ1;
 global using TPROPVARIANT = go.modernc.org.sqlite.lib.sqlite3_package.TPROPVARIANTᴛ1;
 global using TPRUNTIME_FUNCTION = go.uintptr;
@@ -252,7 +252,7 @@ global using TQUOTA_LIMITS_EX = go.modernc.org.sqlite.lib.sqlite3_package.TQUOTA
 global using TREAD_USN_JOURNAL_DATA = go.modernc.org.sqlite.lib.sqlite3_package.TREAD_USN_JOURNAL_DATAᴛ1;
 global using TREASSIGN_BLOCKS_EX = go.modernc.org.sqlite.lib.sqlite3_package.TREASSIGN_BLOCKS_EXᴛ1;
 global using TREQUEST_RAW_ENCRYPTED_DATA = go.modernc.org.sqlite.lib.sqlite3_package.TREQUEST_RAW_ENCRYPTED_DATAᴛ1;
-global using TRESIZE_VIRTUAL_DISK_PARAMETERS = go.modernc.org.sqlite.lib.sqlite3_package.TRESIZE_VIRTUAL_DISK_PARAMETERSᴛ1;
+global using TRESIZE_VIRTUAL_DISK_PARAMETERS = go.modernc.org.sqlite.lib.sqlite3_package.TEXPAND_VIRTUAL_DISK_PARAMETERSᴛ1;
 global using TRESUME_PERFORMANCE = go.modernc.org.sqlite.lib.sqlite3_package.TRESUME_PERFORMANCEᴛ1;
 global using TRETRIEVAL_POINTERS_BUFFER = go.modernc.org.sqlite.lib.sqlite3_package.TRETRIEVAL_POINTERS_BUFFERᴛ1;
 global using TRETRIEVAL_POINTER_BASE = go.modernc.org.sqlite.lib.sqlite3_package.TRETRIEVAL_POINTER_BASEᴛ1;
@@ -272,7 +272,7 @@ global using TSET_VIRTUAL_DISK_INFO = go.modernc.org.sqlite.lib.sqlite3_package.
 global using TSHANDLE_PTR = long;
 global using TSHELLEXECUTEINFO = go.modernc.org.sqlite.lib.sqlite3_package.TSHELLEXECUTEINFOᴛ1;
 global using TSHELLEXECUTEINFOA = go.modernc.org.sqlite.lib.sqlite3_package.TSHELLEXECUTEINFOᴛ1;
-global using TSHELLEXECUTEINFOW = go.modernc.org.sqlite.lib.sqlite3_package.TSHELLEXECUTEINFOWᴛ1;
+global using TSHELLEXECUTEINFOW = go.modernc.org.sqlite.lib.sqlite3_package.TSHELLEXECUTEINFOᴛ1;
 global using TSHQUERYRBINFO = go.modernc.org.sqlite.lib.sqlite3_package.TSHQUERYRBINFOᴛ1;
 global using TSHRINK_VOLUME_INFORMATION = go.modernc.org.sqlite.lib.sqlite3_package.TSHRINK_VOLUME_INFORMATIONᴛ1;
 global using TSID_HASH_ENTRY = ulong;
@@ -352,7 +352,7 @@ global using T_MM_PERM_ENUM = int;
 global using T_MM_TERNLOG_ENUM = int;
 global using T_MOVE_FILE_DATA32 = go.modernc.org.sqlite.lib.sqlite3_package.TMOVE_FILE_DATA32ᴛ1;
 global using T_PROPSHEETPAGEA = go.modernc.org.sqlite.lib.sqlite3_package.TPROPSHEETPAGEAᴛ1;
-global using T_PROPSHEETPAGEW = go.modernc.org.sqlite.lib.sqlite3_package.TPROPSHEETPAGEWᴛ1;
+global using T_PROPSHEETPAGEW = go.modernc.org.sqlite.lib.sqlite3_package.TPROPSHEETPAGEAᴛ1;
 global using T_RPC_ASYNC_STATE = go.modernc.org.sqlite.lib.sqlite3_package.TRPC_ASYNC_STATEᴛ1;
 global using T_RUNTIME_FUNCTION = go.modernc.org.sqlite.lib.sqlite3_package.TRUNTIME_FUNCTIONᴛ1;
 global using T_SLIST_ENTRY = go.modernc.org.sqlite.lib.sqlite3_package.TSLIST_ENTRYᴛ1;
@@ -369,11 +369,11 @@ global using Tpid_t = long;
 global using Tservent = go.modernc.org.sqlite.lib.sqlite3_package.TSERVENTᴛ1;
 global using TuSTGMEDIUM = go.modernc.org.sqlite.lib.sqlite3_package.TASYNC_STGMEDIUMᴛ1;
 global using TuserHBITMAP = go.modernc.org.sqlite.lib.sqlite3_package.TuserHBITMAPᴛ1;
-global using TuserHENHMETAFILE = go.modernc.org.sqlite.lib.sqlite3_package.TuserHENHMETAFILEᴛ1;
-global using TuserHGLOBAL = go.modernc.org.sqlite.lib.sqlite3_package.TuserHGLOBALᴛ1;
-global using TuserHMETAFILE = go.modernc.org.sqlite.lib.sqlite3_package.TuserHMETAFILEᴛ1;
-global using TuserHMETAFILEPICT = go.modernc.org.sqlite.lib.sqlite3_package.TuserHMETAFILEPICTᴛ1;
-global using TuserHPALETTE = go.modernc.org.sqlite.lib.sqlite3_package.TuserHPALETTEᴛ1;
+global using TuserHENHMETAFILE = go.modernc.org.sqlite.lib.sqlite3_package.TuserHBITMAPᴛ1;
+global using TuserHGLOBAL = go.modernc.org.sqlite.lib.sqlite3_package.TuserHBITMAPᴛ1;
+global using TuserHMETAFILE = go.modernc.org.sqlite.lib.sqlite3_package.TuserHBITMAPᴛ1;
+global using TuserHMETAFILEPICT = go.modernc.org.sqlite.lib.sqlite3_package.TuserHBITMAPᴛ1;
+global using TuserHPALETTE = go.modernc.org.sqlite.lib.sqlite3_package.TuserHBITMAPᴛ1;
 global using TwinFile = go.modernc.org.sqlite.lib.sqlite3_package.TwinFileᴛ1;
 global using UNWIND_HISTORY_TABLE = go.modernc.org.sqlite.lib.sqlite3_package.TUNWIND_HISTORY_TABLEᴛ1;
 global using UNWIND_HISTORY_TABLE_ENTRY = go.modernc.org.sqlite.lib.sqlite3_package.TUNWIND_HISTORY_TABLE_ENTRYᴛ1;
@@ -406,7 +406,7 @@ global using t__mmask16 = ushort;
 global using t__mmask32 = uint;
 global using t__mmask64 = ulong;
 global using t__mmask8 = byte;
-global using t__timeb64 = go.modernc.org.sqlite.lib.sqlite3_package.t__timeb64ᴛ1;
+global using t__timeb64 = go.modernc.org.sqlite.lib.sqlite3_package.Ttimebᴛ1;
 global using t__uintr_frame = go.modernc.org.sqlite.lib.sqlite3_package.t__uintr_frameᴛ1;
 
 namespace go.modernc.org.sqlite.lib;
@@ -994,17 +994,6 @@ partial struct TCMSG_MAIL_LIST_RECIPIENT_ENCODE_INFOᴛ1 /*dyn*/ {
     public TPCRYPT_ATTRIBUTE_TYPE_VALUE FpOtherAttr;
 }
 
-partial struct TCMSG_RECIPIENT_ENCODE_INFOᴛ1_F__ccgo1_8 /*dyn*/ {
-    public array<TPCMSG_KEY_AGREE_RECIPIENT_ENCODE_INFO> FpKeyAgree = new(0);
-    public array<TPCMSG_MAIL_LIST_RECIPIENT_ENCODE_INFO> FpMailList = new(0);
-    public TPCMSG_KEY_TRANS_RECIPIENT_ENCODE_INFO FpKeyTrans;
-}
-
-partial struct TCMSG_RECIPIENT_ENCODE_INFOᴛ1 /*dyn*/ {
-    public TDWORD FdwRecipientChoice;
-    public TCMSG_RECIPIENT_ENCODE_INFOᴛ1_F__ccgo1_8 F__ccgo1_8;
-}
-
 
 partial struct TCMSG_SIGNER_ENCODE_INFOᴛ1 /*dyn*/ {
     public TDWORD FcbSize;
@@ -1520,26 +1509,6 @@ partial struct TDRIVER_INFO_6ᴛ1 /*dyn*/ {
     public TLPSTR FpszProvider;
 }
 
-partial struct TDRIVER_INFO_6Wᴛ1 /*dyn*/ {
-    public TDWORD FcVersion;
-    public TLPWSTR FpName;
-    public TLPWSTR FpEnvironment;
-    public TLPWSTR FpDriverPath;
-    public TLPWSTR FpDataFile;
-    public TLPWSTR FpConfigFile;
-    public TLPWSTR FpHelpFile;
-    public TLPWSTR FpDependentFiles;
-    public TLPWSTR FpMonitorName;
-    public TLPWSTR FpDefaultDataType;
-    public TLPWSTR FpszzPreviousNames;
-    public TFILETIME FftDriverDate;
-    public TDWORDLONG FdwlDriverVersion;
-    public TLPWSTR FpszMfgName;
-    public TLPWSTR FpszOEMUrl;
-    public TLPWSTR FpszHardwareID;
-    public TLPWSTR FpszProvider;
-}
-
 partial struct TDRIVER_INFO_8ᴛ1 /*dyn*/ {
     public TDWORD FcVersion;
     public TLPSTR FpName;
@@ -1564,34 +1533,6 @@ partial struct TDRIVER_INFO_8ᴛ1 /*dyn*/ {
     public TLPSTR FpszInfPath;
     public TDWORD FdwPrinterDriverAttributes;
     public TLPSTR FpszzCoreDriverDependencies;
-    public TFILETIME FftMinInboxDriverVerDate;
-    public TDWORDLONG FdwlMinInboxDriverVerVersion;
-}
-
-partial struct TDRIVER_INFO_8Wᴛ1 /*dyn*/ {
-    public TDWORD FcVersion;
-    public TLPWSTR FpName;
-    public TLPWSTR FpEnvironment;
-    public TLPWSTR FpDriverPath;
-    public TLPWSTR FpDataFile;
-    public TLPWSTR FpConfigFile;
-    public TLPWSTR FpHelpFile;
-    public TLPWSTR FpDependentFiles;
-    public TLPWSTR FpMonitorName;
-    public TLPWSTR FpDefaultDataType;
-    public TLPWSTR FpszzPreviousNames;
-    public TFILETIME FftDriverDate;
-    public TDWORDLONG FdwlDriverVersion;
-    public TLPWSTR FpszMfgName;
-    public TLPWSTR FpszOEMUrl;
-    public TLPWSTR FpszHardwareID;
-    public TLPWSTR FpszProvider;
-    public TLPWSTR FpszPrintProcessor;
-    public TLPWSTR FpszVendorSetup;
-    public TLPWSTR FpszzColorProfiles;
-    public TLPWSTR FpszInfPath;
-    public TDWORD FdwPrinterDriverAttributes;
-    public TLPWSTR FpszzCoreDriverDependencies;
     public TFILETIME FftMinInboxDriverVerDate;
     public TDWORDLONG FdwlMinInboxDriverVerVersion;
 }
@@ -2879,48 +2820,6 @@ partial struct TPROPSHEETHEADERAᴛ1 /*dyn*/ {
     public TPROPSHEETHEADERAᴛ1_F__ccgo12_88 F__ccgo12_88;
 }
 
-partial struct TPROPSHEETHEADERWᴛ1_F__ccgo4_24 /*dyn*/ {
-    public array<TLPCWSTR> FpszIcon = new(0);
-    public THICON FhIcon;
-}
-
-partial struct TPROPSHEETHEADERWᴛ1_F__ccgo7_48 /*dyn*/ {
-    public array<TLPCWSTR> FpStartPage = new(0);
-    public TUINT FnStartPage;
-    public array<byte> F__ccgo_pad2 = new(4);
-}
-
-partial struct TPROPSHEETHEADERWᴛ1_F__ccgo8_56 /*dyn*/ {
-    public array<uintptr> Fphpage = new(0);
-    public TLPCPROPSHEETPAGEW Fppsp;
-}
-
-partial struct TPROPSHEETHEADERWᴛ1_F__ccgo10_72 /*dyn*/ {
-    public array<TLPCWSTR> FpszbmWatermark = new(0);
-    public THBITMAP FhbmWatermark;
-}
-
-partial struct TPROPSHEETHEADERWᴛ1_F__ccgo12_88 /*dyn*/ {
-    public array<TLPCWSTR> FpszbmHeader = new(0);
-    public THBITMAP FhbmHeader;
-}
-
-partial struct TPROPSHEETHEADERWᴛ1 /*dyn*/ {
-    public TDWORD FdwSize;
-    public TDWORD FdwFlags;
-    public THWND FhwndParent;
-    public THINSTANCE FhInstance;
-    public TPROPSHEETHEADERWᴛ1_F__ccgo4_24 F__ccgo4_24;
-    public TLPCWSTR FpszCaption;
-    public TUINT FnPages;
-    public TPROPSHEETHEADERWᴛ1_F__ccgo7_48 F__ccgo7_48;
-    public TPROPSHEETHEADERWᴛ1_F__ccgo8_56 F__ccgo8_56;
-    public TPFNPROPSHEETCALLBACK FpfnCallback;
-    public TPROPSHEETHEADERWᴛ1_F__ccgo10_72 F__ccgo10_72;
-    public THPALETTE FhplWatermark;
-    public TPROPSHEETHEADERWᴛ1_F__ccgo12_88 F__ccgo12_88;
-}
-
 partial struct TPROPSHEETPAGEAᴛ1_F__ccgo3_16 /*dyn*/ {
     public array<TPROPSHEETPAGE_RESOURCE> FpResource = new(0);
     public TLPCSTR FpszTemplate;
@@ -2973,60 +2872,6 @@ partial struct TPROPSHEETPAGEA_V2ᴛ1 /*dyn*/ {
     public uintptr FpcRefParent;
     public TLPCSTR FpszHeaderTitle;
     public TLPCSTR FpszHeaderSubTitle;
-}
-
-partial struct TPROPSHEETPAGEWᴛ1_F__ccgo3_16 /*dyn*/ {
-    public array<TPROPSHEETPAGE_RESOURCE> FpResource = new(0);
-    public TLPCWSTR FpszTemplate;
-}
-
-
-partial struct TPROPSHEETPAGEWᴛ1 /*dyn*/ {
-    public TDWORD FdwSize;
-    public TDWORD FdwFlags;
-    public THINSTANCE FhInstance;
-    public TPROPSHEETPAGEWᴛ1_F__ccgo3_16 F__ccgo3_16;
-    public TPROPSHEETHEADERWᴛ1_F__ccgo4_24 F__ccgo4_24;
-    public TLPCWSTR FpszTitle;
-    public TDLGPROC FpfnDlgProc;
-    public TLPARAM FlParam;
-    public TLPFNPSPCALLBACKW FpfnCallback;
-    public uintptr FpcRefParent;
-    public TLPCWSTR FpszHeaderTitle;
-    public TLPCWSTR FpszHeaderSubTitle;
-    public THANDLE FhActCtx;
-}
-
-
-
-partial struct TPROPSHEETPAGEW_V1ᴛ1 /*dyn*/ {
-    public TDWORD FdwSize;
-    public TDWORD FdwFlags;
-    public THINSTANCE FhInstance;
-    public TPROPSHEETPAGEWᴛ1_F__ccgo3_16 F__ccgo3_16;
-    public TPROPSHEETHEADERWᴛ1_F__ccgo4_24 F__ccgo4_24;
-    public TLPCWSTR FpszTitle;
-    public TDLGPROC FpfnDlgProc;
-    public TLPARAM FlParam;
-    public TLPFNPSPCALLBACKW FpfnCallback;
-    public uintptr FpcRefParent;
-}
-
-
-
-partial struct TPROPSHEETPAGEW_V2ᴛ1 /*dyn*/ {
-    public TDWORD FdwSize;
-    public TDWORD FdwFlags;
-    public THINSTANCE FhInstance;
-    public TPROPSHEETPAGEWᴛ1_F__ccgo3_16 F__ccgo3_16;
-    public TPROPSHEETHEADERWᴛ1_F__ccgo4_24 F__ccgo4_24;
-    public TLPCWSTR FpszTitle;
-    public TDLGPROC FpfnDlgProc;
-    public TLPARAM FlParam;
-    public TLPFNPSPCALLBACKW FpfnCallback;
-    public uintptr FpcRefParent;
-    public TLPCWSTR FpszHeaderTitle;
-    public TLPCWSTR FpszHeaderSubTitle;
 }
 
 partial struct TPROPSPECᴛ1_F__ccgo1_8 /*dyn*/ {
@@ -3181,12 +3026,6 @@ partial struct TREASSIGN_BLOCKS_EXᴛ1 /*dyn*/ {
 partial struct TREQUEST_RAW_ENCRYPTED_DATAᴛ1 /*dyn*/ {
     public TLONGLONG FFileOffset;
     public TDWORD FLength;
-}
-
-
-partial struct TRESIZE_VIRTUAL_DISK_PARAMETERSᴛ1 /*dyn*/ {
-    public TRESIZE_VIRTUAL_DISK_VERSION FVersion;
-    public TEXPAND_VIRTUAL_DISK_PARAMETERSᴛ1_F__ccgo1_8 F__ccgo1_8;
 }
 
 partial struct TRESUME_PERFORMANCEᴛ1 /*dyn*/ {
@@ -3374,25 +3213,6 @@ partial struct TSHELLEXECUTEINFOᴛ1 /*dyn*/ {
     public THINSTANCE FhInstApp;
     public uintptr FlpIDList;
     public TLPCSTR FlpClass;
-    public THKEY FhkeyClass;
-    public TDWORD FdwHotKey;
-    public TSHELLEXECUTEINFOᴛ1_F__ccgo13_96 F__ccgo13_96;
-    public THANDLE FhProcess;
-}
-
-
-partial struct TSHELLEXECUTEINFOWᴛ1 /*dyn*/ {
-    public TDWORD FcbSize;
-    public TULONG FfMask;
-    public THWND Fhwnd;
-    public TLPCWSTR FlpVerb;
-    public TLPCWSTR FlpFile;
-    public TLPCWSTR FlpParameters;
-    public TLPCWSTR FlpDirectory;
-    public int32 FnShow;
-    public THINSTANCE FhInstApp;
-    public uintptr FlpIDList;
-    public TLPCWSTR FlpClass;
     public THKEY FhkeyClass;
     public TDWORD FdwHotKey;
     public TSHELLEXECUTEINFOᴛ1_F__ccgo13_96 F__ccgo13_96;
@@ -3630,13 +3450,9 @@ partial struct TTRANSACTION_PROPERTIES_INFORMATIONᴛ1 /*dyn*/ {
     public array<TWCHAR> FDescription = new(1);
 }
 
-partial struct TTXFS_GET_METADATA_INFO_OUTᴛ1_FTxfFileId /*dyn*/ {
-    public TLONGLONG FLowPart;
-    public TLONGLONG FHighPart;
-}
 
 partial struct TTXFS_GET_METADATA_INFO_OUTᴛ1 /*dyn*/ {
-    public TTXFS_GET_METADATA_INFO_OUTᴛ1_FTxfFileId FTxfFileId;
+    public TFLOAT128ᴛ1 FTxfFileId;
     public TGUID FLockingTransaction;
     public TULONGLONG FLastLsn;
     public TULONG FTransactionState;
@@ -4048,31 +3864,6 @@ partial struct T_wireVARIANTᴛ1 /*dyn*/ {
 partial struct TuserHBITMAPᴛ1 /*dyn*/ {
     public TLONG FfContext;
     public t__WIDL_wtypes_generated_name_00000007 Fu;
-}
-
-partial struct TuserHENHMETAFILEᴛ1 /*dyn*/ {
-    public TLONG FfContext;
-    public t__WIDL_wtypes_generated_name_00000006 Fu;
-}
-
-partial struct TuserHGLOBALᴛ1 /*dyn*/ {
-    public TLONG FfContext;
-    public t__WIDL_wtypes_generated_name_00000003 Fu;
-}
-
-partial struct TuserHMETAFILEᴛ1 /*dyn*/ {
-    public TLONG FfContext;
-    public t__WIDL_wtypes_generated_name_00000004 Fu;
-}
-
-partial struct TuserHMETAFILEPICTᴛ1 /*dyn*/ {
-    public TLONG FfContext;
-    public t__WIDL_wtypes_generated_name_00000005 Fu;
-}
-
-partial struct TuserHPALETTEᴛ1 /*dyn*/ {
-    public TLONG FfContext;
-    public t__WIDL_wtypes_generated_name_00000008 Fu;
 }
 
 partial struct TwinFileᴛ1 /*dyn*/ {
@@ -14680,9 +14471,9 @@ internal static int32 /*r*/ _codeAllEqualityTerms(ж<libc.TLS> tls, uintptr pPar
     _ = v1;
     v = (@unsafe.Pointer.To<TParse>((@unsafe.Pointer)pParse)).Value.FpVdbe;
     pLoop = (@unsafe.Pointer.To<TWhereLevel>((@unsafe.Pointer)pLevel)).Value.FpWLoop;
-    nEq = (@unsafe.Pointer.To<TWhereLoopᴛ1_Fu_Fbtree>((@unsafe.Pointer)(pLoop + 24))).Value.FnEq;
+    nEq = (@unsafe.Pointer.To<_whereLoopIsNoBetter_type>((@unsafe.Pointer)(pLoop + 24))).Value.FnEq;
     nSkip = (@unsafe.Pointer.To<TWhereLoop>((@unsafe.Pointer)pLoop)).Value.FnSkip;
-    pIdx = (@unsafe.Pointer.To<TWhereLoopᴛ1_Fu_Fbtree>((@unsafe.Pointer)(pLoop + 24))).Value.FpIndex;
+    pIdx = (@unsafe.Pointer.To<_whereLoopIsNoBetter_type>((@unsafe.Pointer)(pLoop + 24))).Value.FpIndex;
     regBase = (@unsafe.Pointer.To<TParse>((@unsafe.Pointer)pParse)).Value.FnMem + (int32)1;
     nReg = (int32)nEq + nExtraReg;
     (@unsafe.Pointer.To<int32>(__ccgo_ptr(pParse + 60))).Value += nReg;
@@ -14885,7 +14676,7 @@ internal static void _codeINTerm(ж<libc.TLS> tls, uintptr pParse, uintptr pTerm
     v = (@unsafe.Pointer.To<TParse>((@unsafe.Pointer)pParse)).Value.FpVdbe;
     nEq = 0;
     aiMap = (uintptr)0;
-    if ((Tu32)((@unsafe.Pointer.To<TWhereLoop>((@unsafe.Pointer)pLoop)).Value.FwsFlags & (uint32)WHERE_VIRTUALTABLE) == (uint32)0 && (@unsafe.Pointer.To<TWhereLoopᴛ1_Fu_Fbtree>((@unsafe.Pointer)(pLoop + 24))).Value.FpIndex != (uintptr)0 && ~@unsafe.Pointer.To<Tu8>(__ccgo_ptr((@unsafe.Pointer.To<TIndex>((@unsafe.Pointer)(@unsafe.Pointer.To<TWhereLoopᴛ1_Fu_Fbtree>((@unsafe.Pointer)(pLoop + 24))).Value.FpIndex)).Value.FaSortOrder + (uintptr)iEq)) != 0) {
+    if ((Tu32)((@unsafe.Pointer.To<TWhereLoop>((@unsafe.Pointer)pLoop)).Value.FwsFlags & (uint32)WHERE_VIRTUALTABLE) == (uint32)0 && (@unsafe.Pointer.To<_whereLoopIsNoBetter_type>((@unsafe.Pointer)(pLoop + 24))).Value.FpIndex != (uintptr)0 && ~@unsafe.Pointer.To<Tu8>(__ccgo_ptr((@unsafe.Pointer.To<TIndex>((@unsafe.Pointer)(@unsafe.Pointer.To<_whereLoopIsNoBetter_type>((@unsafe.Pointer)(pLoop + 24))).Value.FpIndex)).Value.FaSortOrder + (uintptr)iEq)) != 0) {
         bRev = libc.BoolInt32(!(bRev != 0));
     }
     i = 0;
@@ -15970,7 +15761,7 @@ _1:;
     }
     v4 = (uint16)nKeyCol;
     (@unsafe.Pointer.To<TWhereLoop>((@unsafe.Pointer)pLoop)).Value.FnLTerm = v4;
-    (@unsafe.Pointer.To<TWhereLoopᴛ1_Fu_Fbtree>((@unsafe.Pointer)(pLoop + 24))).Value.FnEq = v4;
+    (@unsafe.Pointer.To<_whereLoopIsNoBetter_type>((@unsafe.Pointer)(pLoop + 24))).Value.FnEq = v4;
     (@unsafe.Pointer.To<TWhereLoop>((@unsafe.Pointer)pLoop)).Value.FwsFlags = (uint32)(libc.Int32FromInt32(WHERE_COLUMN_EQ) | libc.Int32FromInt32(WHERE_IDX_ONLY) | libc.Int32FromInt32(WHERE_INDEXED) | libc.Int32FromInt32(WHERE_AUTO_INDEX));
     if ((int32)(@unsafe.Pointer.To<TTable>((@unsafe.Pointer)pTable)).Value.FeTabType == (int32)TABTYP_VIEW) {
         extraCols = (uint64)(-libc.Int32FromInt32(1)) & ~idxCols;
@@ -16037,7 +15828,7 @@ _7:;
     if (pIdx == (uintptr)0) {
         goto end_auto_index_create;
     }
-    (@unsafe.Pointer.To<TWhereLoopᴛ1_Fu_Fbtree>((@unsafe.Pointer)(pLoop + 24))).Value.FpIndex = pIdx;
+    (@unsafe.Pointer.To<_whereLoopIsNoBetter_type>((@unsafe.Pointer)(pLoop + 24))).Value.FpIndex = pIdx;
     (@unsafe.Pointer.To<TIndex>((@unsafe.Pointer)pIdx)).Value.FzName = __ccgo_ts + 25023;
     (@unsafe.Pointer.To<TIndex>((@unsafe.Pointer)pIdx)).Value.FpTable = pTable;
     n = 0;
@@ -16143,7 +15934,7 @@ _12:;
     regRecord = _sqlite3GetTempReg(ref (tls).DerefOrNull(), pParse);
     regBase = _sqlite3GenerateIndexKey(tls, pParse, pIdx, (@unsafe.Pointer.To<TWhereLevel>((@unsafe.Pointer)pLevel)).Value.FiTabCur, regRecord, 0, nil, (uintptr)0, 0);
     if ((@unsafe.Pointer.To<TWhereLevel>((@unsafe.Pointer)pLevel)).Value.FregFilter != 0) {
-        _sqlite3VdbeAddOp4Int(tls, v, (int32)OP_FilterAdd, (@unsafe.Pointer.To<TWhereLevel>((@unsafe.Pointer)pLevel)).Value.FregFilter, 0, regBase, (int32)(@unsafe.Pointer.To<TWhereLoopᴛ1_Fu_Fbtree>((@unsafe.Pointer)(pLoop + 24))).Value.FnEq);
+        _sqlite3VdbeAddOp4Int(tls, v, (int32)OP_FilterAdd, (@unsafe.Pointer.To<TWhereLevel>((@unsafe.Pointer)pLevel)).Value.FregFilter, 0, regBase, (int32)(@unsafe.Pointer.To<_whereLoopIsNoBetter_type>((@unsafe.Pointer)(pLoop + 24))).Value.FnEq);
     }
     _sqlite3VdbeAddOp2(tls, v, (int32)OP_IdxInsert, (@unsafe.Pointer.To<TWhereLevel>((@unsafe.Pointer)pLevel)).Value.FiIdxCur, regRecord);
     _sqlite3VdbeChangeP5(ref (tls).DerefOrNull(), v, (uint16)OPFLAG_USESEEKRESULT);
@@ -20169,7 +19960,7 @@ internal static void _filterPullDown(ж<libc.TLS> tls, uintptr pParse, uintptr p
             _sqlite3VdbeAddOp2(tls, (@unsafe.Pointer.To<TParse>((@unsafe.Pointer)pParse)).Value.FpVdbe, (int32)OP_MustBeInt, regRowid, addrNxt);
             _sqlite3VdbeAddOp4Int(tls, (@unsafe.Pointer.To<TParse>((@unsafe.Pointer)pParse)).Value.FpVdbe, (int32)OP_Filter, (@unsafe.Pointer.To<TWhereLevel>((@unsafe.Pointer)pLevel)).Value.FregFilter, addrNxt, regRowid, (int32)1);
         } else {
-            nEq = (@unsafe.Pointer.To<TWhereLoopᴛ1_Fu_Fbtree>((@unsafe.Pointer)(pLoop + 24))).Value.FnEq;
+            nEq = (@unsafe.Pointer.To<_whereLoopIsNoBetter_type>((@unsafe.Pointer)(pLoop + 24))).Value.FnEq;
             r1 = _codeAllEqualityTerms(tls, pParse, pLevel, 0, 0, @unsafe.Pointer.FromBox(ᏑzStartAff));
             _codeApplyAffinity(tls, pParse, r1, (int32)nEq, zStartAff);
             _sqlite3DbFree__ccgo_gp(tls, (@unsafe.Pointer)(@unsafe.Pointer.To<TParse>((@unsafe.Pointer)pParse)).Value.Fdb, zStartAff);
@@ -58286,7 +58077,7 @@ internal static void _sqlite3AddReturning(ж<libc.TLS> tls, uintptr pParse, uint
         _sqlite3ExprListDelete(tls, (@unsafe.Pointer)db, pList);
         return;
     }
-    (@unsafe.Pointer.To<TParse>((@unsafe.Pointer)pParse).of(TParse.ᏑFu1).Reinterpret<TParseᴛ1_Fu1, TParseᴛ1_Fu1_Fd>()).Value.FpReturning = pRet;
+    (@unsafe.Pointer.To<TParse>((@unsafe.Pointer)pParse).of(TParse.ᏑFu1).Reinterpret<TParseᴛ1_Fu1, _codeReturningTrigger_type>()).Value.FpReturning = pRet;
     (@unsafe.Pointer.To<TReturning>((@unsafe.Pointer)pRet)).Value.FpParse = pParse;
     (@unsafe.Pointer.To<TReturning>((@unsafe.Pointer)pRet)).Value.FpReturnEL = pList;
     _sqlite3ParserAddCleanup(tls, pParse, __ccgo_fp(_sqlite3DeleteReturning), pRet);
@@ -62225,8 +62016,8 @@ _3:;
             _sqlite3VdbeAddOp4Int(tls, v, (int32)OP_FilterAdd, (@unsafe.Pointer.To<TWhereLevel>((@unsafe.Pointer)pLevel)).Value.FregFilter, 0, r1, (int32)1);
             _sqlite3ReleaseTempReg(ref (tls).DerefOrNull(), pParse, r1);
         } else {
-            pIdx = (@unsafe.Pointer.To<TWhereLoopᴛ1_Fu_Fbtree>((@unsafe.Pointer)(pLoop + 24))).Value.FpIndex;
-            n = (int32)(@unsafe.Pointer.To<TWhereLoopᴛ1_Fu_Fbtree>((@unsafe.Pointer)(pLoop + 24))).Value.FnEq;
+            pIdx = (@unsafe.Pointer.To<_whereLoopIsNoBetter_type>((@unsafe.Pointer)(pLoop + 24))).Value.FpIndex;
+            n = (int32)(@unsafe.Pointer.To<_whereLoopIsNoBetter_type>((@unsafe.Pointer)(pLoop + 24))).Value.FnEq;
             r11 = _sqlite3GetTempRange(ref (tls).DerefOrNull(), pParse, n);
             jj = 0;
             for (;;) {
@@ -67480,7 +67271,7 @@ internal static void _sqlite3FinishCoding(ж<libc.TLS> tls, uintptr pParse) {
     }
     if (v != 0) {
         if ((int32)((Tbft)((uint16)(~@unsafe.Pointer.To<uint16>((@unsafe.Pointer)(pParse + 40)) & 0x8) >> 3)) != 0) {
-            pReturning = (@unsafe.Pointer.To<TParse>((@unsafe.Pointer)pParse).of(TParse.ᏑFu1).Reinterpret<TParseᴛ1_Fu1, TParseᴛ1_Fu1_Fd>()).Value.FpReturning;
+            pReturning = (@unsafe.Pointer.To<TParse>((@unsafe.Pointer)pParse).of(TParse.ᏑFu1).Reinterpret<TParseᴛ1_Fu1, _codeReturningTrigger_type>()).Value.FpReturning;
             if ((@unsafe.Pointer.To<TReturning>((@unsafe.Pointer)pReturning)).Value.FnRetCol != 0) {
                 _sqlite3VdbeAddOp0(tls, v, (int32)OP_FkCheck);
                 addrRewind = _sqlite3VdbeAddOp1(tls, v, (int32)OP_Rewind, (@unsafe.Pointer.To<TReturning>((@unsafe.Pointer)pReturning)).Value.FiRetCur);
@@ -67556,7 +67347,7 @@ _5:;
             }
         }
         if ((int32)((Tbft)((uint16)(~@unsafe.Pointer.To<uint16>((@unsafe.Pointer)(pParse + 40)) & 0x8) >> 3)) != 0) {
-            pRet = (@unsafe.Pointer.To<TParse>((@unsafe.Pointer)pParse).of(TParse.ᏑFu1).Reinterpret<TParseᴛ1_Fu1, TParseᴛ1_Fu1_Fd>()).Value.FpReturning;
+            pRet = (@unsafe.Pointer.To<TParse>((@unsafe.Pointer)pParse).of(TParse.ᏑFu1).Reinterpret<TParseᴛ1_Fu1, _codeReturningTrigger_type>()).Value.FpReturning;
             if ((@unsafe.Pointer.To<TReturning>((@unsafe.Pointer)pRet)).Value.FnRetCol != 0) {
                 _sqlite3VdbeAddOp2(tls, v, (int32)OP_OpenEphemeral, (@unsafe.Pointer.To<TReturning>((@unsafe.Pointer)pRet)).Value.FiRetCur, (@unsafe.Pointer.To<TReturning>((@unsafe.Pointer)pRet)).Value.FnRetCol);
             }
@@ -71381,8 +71172,8 @@ _3:;
     }
     sIdxIter.FeType = 0;
     sIdxIter.Fi = 0;
-    (@unsafe.Pointer.To<uintptr>(@unsafe.Add(@unsafe.Pointer.FromPinnedBox(ᏑsIdxIter.of(TIndexIterator.ᏑFu)), 8))).Value = (uintptr)0;
-    (@unsafe.Pointer.To<uintptr>(@unsafe.Add(@unsafe.Pointer.FromPinnedBox(ᏑsIdxIter.of(TIndexIterator.ᏑFu)), 0))).Value = (@unsafe.Pointer.To<TTable>((@unsafe.Pointer)pTab)).Value.FpIndex;
+    (@unsafe.Pointer.To<uintptr>(@unsafe.Add(@unsafe.Pointer.FromPinnedBox(ᏑsIdxIter.of(TIndexIteratorᴛ1.ᏑFu)), 8))).Value = (uintptr)0;
+    (@unsafe.Pointer.To<uintptr>(@unsafe.Add(@unsafe.Pointer.FromPinnedBox(ᏑsIdxIter.of(TIndexIteratorᴛ1.ᏑFu)), 0))).Value = (@unsafe.Pointer.To<TTable>((@unsafe.Pointer)pTab)).Value.FpIndex;
     if (pUpsert != 0) {
         if ((@unsafe.Pointer.To<TUpsert>((@unsafe.Pointer)pUpsert)).Value.FpUpsertTarget == (uintptr)0) {
             if ((int32)(@unsafe.Pointer.To<TUpsert>((@unsafe.Pointer)pUpsert)).Value.FisDoUpdate == 0) {
@@ -71405,14 +71196,14 @@ _4:;
                     nIdx = nIdx + 1;
                 }
                 sIdxIter.FeType = (int32)1;
-                (@unsafe.Pointer.To<int32>(@unsafe.Add(@unsafe.Pointer.FromPinnedBox(ᏑsIdxIter.of(TIndexIterator.ᏑFu)), 0))).Value = nIdx;
+                (@unsafe.Pointer.To<int32>(@unsafe.Add(@unsafe.Pointer.FromPinnedBox(ᏑsIdxIter.of(TIndexIteratorᴛ1.ᏑFu)), 0))).Value = nIdx;
                 nByte = (libc.Uint64FromInt64(16) + libc.Uint64FromInt32(1)) * (uint64)nIdx + (uint64)nIdx;
-                (@unsafe.Pointer.To<uintptr>(@unsafe.Add(@unsafe.Pointer.FromPinnedBox(ᏑsIdxIter.of(TIndexIterator.ᏑFu)), 8))).Value = _sqlite3DbMallocZero(tls, db, nByte);
-                if (~@unsafe.Pointer.To<uintptr>(@unsafe.Add(@unsafe.Pointer.FromPinnedBox(ᏑsIdxIter.of(TIndexIterator.ᏑFu)), 8)) == (uintptr)0) {
+                (@unsafe.Pointer.To<uintptr>(@unsafe.Add(@unsafe.Pointer.FromPinnedBox(ᏑsIdxIter.of(TIndexIteratorᴛ1.ᏑFu)), 8))).Value = _sqlite3DbMallocZero(tls, db, nByte);
+                if (~@unsafe.Pointer.To<uintptr>(@unsafe.Add(@unsafe.Pointer.FromPinnedBox(ᏑsIdxIter.of(TIndexIteratorᴛ1.ᏑFu)), 8)) == (uintptr)0) {
                     return;
                 }
-                bUsed = ~@unsafe.Pointer.To<uintptr>(@unsafe.Add(@unsafe.Pointer.FromPinnedBox(ᏑsIdxIter.of(TIndexIterator.ᏑFu)), 8)) + (uintptr)nIdx * 16;
-                (@unsafe.Pointer.To<TUpsert>((@unsafe.Pointer)pUpsert)).Value.FpToFree = ~@unsafe.Pointer.To<uintptr>(@unsafe.Add(@unsafe.Pointer.FromPinnedBox(ᏑsIdxIter.of(TIndexIterator.ᏑFu)), 8));
+                bUsed = ~@unsafe.Pointer.To<uintptr>(@unsafe.Add(@unsafe.Pointer.FromPinnedBox(ᏑsIdxIter.of(TIndexIteratorᴛ1.ᏑFu)), 8)) + (uintptr)nIdx * 16;
+                (@unsafe.Pointer.To<TUpsert>((@unsafe.Pointer)pUpsert)).Value.FpToFree = ~@unsafe.Pointer.To<uintptr>(@unsafe.Add(@unsafe.Pointer.FromPinnedBox(ᏑsIdxIter.of(TIndexIteratorᴛ1.ᏑFu)), 8));
                 i = 0;
                 pTerm = pUpsert;
                 for (;;) {
@@ -71435,8 +71226,8 @@ _4:;
                         goto _5;
                     }
                     (@unsafe.Pointer.To<Tu8>(__ccgo_ptr(bUsed + (uintptr)jj))).Value = (uint8)1;
-                    (@unsafe.Pointer.To<TIndexListTerm>(__ccgo_ptr(~@unsafe.Pointer.To<uintptr>(@unsafe.Add(@unsafe.Pointer.FromPinnedBox(ᏑsIdxIter.of(TIndexIterator.ᏑFu)), 8)) + (uintptr)i * 16))).Value.Fp = pIdx;
-                    (@unsafe.Pointer.To<TIndexListTerm>(__ccgo_ptr(~@unsafe.Pointer.To<uintptr>(@unsafe.Add(@unsafe.Pointer.FromPinnedBox(ᏑsIdxIter.of(TIndexIterator.ᏑFu)), 8)) + (uintptr)i * 16))).Value.Fix = jj;
+                    (@unsafe.Pointer.To<TIndexListTerm>(__ccgo_ptr(~@unsafe.Pointer.To<uintptr>(@unsafe.Add(@unsafe.Pointer.FromPinnedBox(ᏑsIdxIter.of(TIndexIteratorᴛ1.ᏑFu)), 8)) + (uintptr)i * 16))).Value.Fp = pIdx;
+                    (@unsafe.Pointer.To<TIndexListTerm>(__ccgo_ptr(~@unsafe.Pointer.To<uintptr>(@unsafe.Add(@unsafe.Pointer.FromPinnedBox(ᏑsIdxIter.of(TIndexIteratorᴛ1.ᏑFu)), 8)) + (uintptr)i * 16))).Value.Fix = jj;
                     i = i + 1;
                     goto _5;
 _5:;
@@ -71451,8 +71242,8 @@ _5:;
                     if (~@unsafe.Pointer.To<Tu8>(__ccgo_ptr(bUsed + (uintptr)jj)) != 0) {
                         goto _6;
                     }
-                    (@unsafe.Pointer.To<TIndexListTerm>(__ccgo_ptr(~@unsafe.Pointer.To<uintptr>(@unsafe.Add(@unsafe.Pointer.FromPinnedBox(ᏑsIdxIter.of(TIndexIterator.ᏑFu)), 8)) + (uintptr)i * 16))).Value.Fp = pIdx;
-                    (@unsafe.Pointer.To<TIndexListTerm>(__ccgo_ptr(~@unsafe.Pointer.To<uintptr>(@unsafe.Add(@unsafe.Pointer.FromPinnedBox(ᏑsIdxIter.of(TIndexIterator.ᏑFu)), 8)) + (uintptr)i * 16))).Value.Fix = jj;
+                    (@unsafe.Pointer.To<TIndexListTerm>(__ccgo_ptr(~@unsafe.Pointer.To<uintptr>(@unsafe.Add(@unsafe.Pointer.FromPinnedBox(ᏑsIdxIter.of(TIndexIteratorᴛ1.ᏑFu)), 8)) + (uintptr)i * 16))).Value.Fp = pIdx;
+                    (@unsafe.Pointer.To<TIndexListTerm>(__ccgo_ptr(~@unsafe.Pointer.To<uintptr>(@unsafe.Add(@unsafe.Pointer.FromPinnedBox(ᏑsIdxIter.of(TIndexIteratorᴛ1.ᏑFu)), 8)) + (uintptr)i * 16))).Value.Fix = jj;
                     i = i + 1;
                     goto _6;
 _6:;
@@ -71790,9 +71581,9 @@ _15:;
                         p2 = x2.Fp2;
                     }
                     if ((int32)x2.Fp4type == -(int32)3) {
-                        v9 = (uintptr)(int64)(~@unsafe.Pointer.To<int32>(@unsafe.Add(@unsafe.Pointer.FromPinnedBox(Ꮡx2.of(TVdbeOp.ᏑFp4)), 0)));
+                        v9 = (uintptr)(int64)(~@unsafe.Pointer.To<int32>(@unsafe.Add(@unsafe.Pointer.FromPinnedBox(Ꮡx2.of(TOpᴛ1.ᏑFp4)), 0)));
                     } else {
-                        v9 = ~@unsafe.Pointer.To<uintptr>(@unsafe.Add(@unsafe.Pointer.FromPinnedBox(Ꮡx2.of(TVdbeOp.ᏑFp4)), 0));
+                        v9 = ~@unsafe.Pointer.To<uintptr>(@unsafe.Add(@unsafe.Pointer.FromPinnedBox(Ꮡx2.of(TOpᴛ1.ᏑFp4)), 0));
                     }
                     zP4 = v9;
                     _sqlite3VdbeAddOp4(tls, v, (int32)x2.Fopcode, x2.Fp1, p2, x2.Fp3, zP4, (int32)x2.Fp4type);
@@ -86452,13 +86243,13 @@ _96:;
                 _applyNumericAffinity(tls, @unsafe.Pointer.FromPinnedBox(Ꮡx1), (int32)1);
             }
             if (((int32)x1.Fflags & (int32)MEM_Int) != 0) {
-                iKey1 = ~@unsafe.Pointer.To<Ti64>(@unsafe.Add(@unsafe.Pointer.FromPinnedBox(Ꮡx1.of(TMem.ᏑFu)), 0));
+                iKey1 = ~@unsafe.Pointer.To<Ti64>(@unsafe.Add(@unsafe.Pointer.FromPinnedBox(Ꮡx1.of(TMemᴛ1.ᏑFu)), 0));
             } else {
-                v208 = ((int32)x1.Fflags & (int32)MEM_Real) == 0 || ~@unsafe.Pointer.To<float64>(@unsafe.Add(@unsafe.Pointer.FromPinnedBox(Ꮡx1.of(TMem.ᏑFu)), 0)) < -libc.Float64FromFloat64(9.223372036854776e+18D) || ~@unsafe.Pointer.To<float64>(@unsafe.Add(@unsafe.Pointer.FromPinnedBox(Ꮡx1.of(TMem.ᏑFu)), 0)) > (float64)9.223372036854775e+18D; if (!v208) {
-                    v256 = _sqlite3RealToI64(ref (tls).DerefOrNull(), ~@unsafe.Pointer.To<float64>(@unsafe.Add(@unsafe.Pointer.FromPinnedBox(Ꮡx1.of(TMem.ᏑFu)), 0)));
+                v208 = ((int32)x1.Fflags & (int32)MEM_Real) == 0 || ~@unsafe.Pointer.To<float64>(@unsafe.Add(@unsafe.Pointer.FromPinnedBox(Ꮡx1.of(TMemᴛ1.ᏑFu)), 0)) < -libc.Float64FromFloat64(9.223372036854776e+18D) || ~@unsafe.Pointer.To<float64>(@unsafe.Add(@unsafe.Pointer.FromPinnedBox(Ꮡx1.of(TMemᴛ1.ᏑFu)), 0)) > (float64)9.223372036854775e+18D; if (!v208) {
+                    v256 = _sqlite3RealToI64(ref (tls).DerefOrNull(), ~@unsafe.Pointer.To<float64>(@unsafe.Add(@unsafe.Pointer.FromPinnedBox(Ꮡx1.of(TMemᴛ1.ᏑFu)), 0)));
                     iKey1 = v256;
                 }
-                if (v208 || (float64)v256 != ~@unsafe.Pointer.To<float64>(@unsafe.Add(@unsafe.Pointer.FromPinnedBox(Ꮡx1.of(TMem.ᏑFu)), 0))) {
+                if (v208 || (float64)v256 != ~@unsafe.Pointer.To<float64>(@unsafe.Add(@unsafe.Pointer.FromPinnedBox(Ꮡx1.of(TMemᴛ1.ᏑFu)), 0))) {
                     goto jump_to_p2;
                 }
             }
@@ -91217,7 +91008,7 @@ internal static void _sqlite3WhereAddExplainText(ж<libc.TLS> tls, uintptr pPars
         }
         pLoop = (@unsafe.Pointer.To<TWhereLevel>((@unsafe.Pointer)pLevel)).Value.FpWLoop;
         flags = (@unsafe.Pointer.To<TWhereLoop>((@unsafe.Pointer)pLoop)).Value.FwsFlags;
-        isSearch = libc.BoolInt32((Tu32)(flags & (uint32)(libc.Int32FromInt32(WHERE_BTM_LIMIT) | libc.Int32FromInt32(WHERE_TOP_LIMIT))) != (uint32)0 || (Tu32)(flags & (uint32)WHERE_VIRTUALTABLE) == (uint32)0 && (int32)(@unsafe.Pointer.To<TWhereLoopᴛ1_Fu_Fbtree>((@unsafe.Pointer)(pLoop + 24))).Value.FnEq > 0 || ((int32)wctrlFlags & (libc.Int32FromInt32(WHERE_ORDERBY_MIN) | libc.Int32FromInt32(WHERE_ORDERBY_MAX))) != 0);
+        isSearch = libc.BoolInt32((Tu32)(flags & (uint32)(libc.Int32FromInt32(WHERE_BTM_LIMIT) | libc.Int32FromInt32(WHERE_TOP_LIMIT))) != (uint32)0 || (Tu32)(flags & (uint32)WHERE_VIRTUALTABLE) == (uint32)0 && (int32)(@unsafe.Pointer.To<_whereLoopIsNoBetter_type>((@unsafe.Pointer)(pLoop + 24))).Value.FnEq > 0 || ((int32)wctrlFlags & (libc.Int32FromInt32(WHERE_ORDERBY_MIN) | libc.Int32FromInt32(WHERE_ORDERBY_MAX))) != 0);
         _sqlite3StrAccumInit(ref (tls).DerefOrNull(), __ccgo_ptr(bp), db, bp + 32, (int32)100, (int32)SQLITE_MAX_LENGTH);
         (@unsafe.Pointer.To<TStrAccum>(__ccgo_ptr(bp))).Value.FprintfFlags = (uint8)SQLITE_PRINTF_INTERNAL;
         if (isSearch != 0) {
@@ -91234,7 +91025,7 @@ internal static void _sqlite3WhereAddExplainText(ж<libc.TLS> tls, uintptr pPars
         Xsqlite3_str_appendf(tls, bp, __ccgo_ts + 24665, evalᴛ1);
         if ((Tu32)(flags & (uint32)(libc.Int32FromInt32(WHERE_IPK) | libc.Int32FromInt32(WHERE_VIRTUALTABLE))) == (uint32)0) {
             zFmt = (uintptr)0;
-            pIdx = (@unsafe.Pointer.To<TWhereLoopᴛ1_Fu_Fbtree>((@unsafe.Pointer)(pLoop + 24))).Value.FpIndex;
+            pIdx = (@unsafe.Pointer.To<_whereLoopIsNoBetter_type>((@unsafe.Pointer)(pLoop + 24))).Value.FpIndex;
             if (!((Tu32)((@unsafe.Pointer.To<TTable>((@unsafe.Pointer)(@unsafe.Pointer.To<TSrcItem>((@unsafe.Pointer)pItem)).Value.FpSTab)).Value.FtabFlags & libc.Uint32FromInt32(TF_WithoutRowid)) == libc.Uint32FromInt32(0)) && (int32)(uint32)((uint16)(~@unsafe.Pointer.To<uint16>((@unsafe.Pointer)(pIdx + 100)) & 0x3) >> 0) == (int32)SQLITE_IDXTYPE_PRIMARYKEY) {
                 if (isSearch != 0) {
                     zFmt = __ccgo_ts + 12549;
@@ -91682,7 +91473,7 @@ _15:;
             }
         }
         if ((Tu32)((@unsafe.Pointer.To<TWhereLoop>((@unsafe.Pointer)pLoop)).Value.FwsFlags & (uint32)WHERE_INDEXED) != 0) {
-            pIx = (@unsafe.Pointer.To<TWhereLoopᴛ1_Fu_Fbtree>((@unsafe.Pointer)(pLoop + 24))).Value.FpIndex;
+            pIx = (@unsafe.Pointer.To<_whereLoopIsNoBetter_type>((@unsafe.Pointer)(pLoop + 24))).Value.FpIndex;
             op1 = (int32)OP_OpenRead;
             if (!((Tu32)((@unsafe.Pointer.To<TTable>((@unsafe.Pointer)pTab)).Value.FtabFlags & libc.Uint32FromInt32(TF_WithoutRowid)) == libc.Uint32FromInt32(0)) && (int32)(uint32)((uint16)(~@unsafe.Pointer.To<uint16>((@unsafe.Pointer)(pIx + 100)) & 0x3) >> 0) == (int32)SQLITE_IDXTYPE_PRIMARYKEY && ((int32)wctrlFlags & (int32)WHERE_OR_SUBCLAUSE) != 0) {
                 iIndexCur = (@unsafe.Pointer.To<TWhereLevel>((@unsafe.Pointer)pLevel)).Value.FiTabCur;
@@ -92284,9 +92075,9 @@ _13:;
                     }
                 } else {
                     if ((Tu32)((@unsafe.Pointer.To<TWhereLoop>((@unsafe.Pointer)pLoop)).Value.FwsFlags & (uint32)WHERE_INDEXED) != 0) {
-                        nEq = (@unsafe.Pointer.To<TWhereLoopᴛ1_Fu_Fbtree>((@unsafe.Pointer)(pLoop + 24))).Value.FnEq;
-                        nBtm = (@unsafe.Pointer.To<TWhereLoopᴛ1_Fu_Fbtree>((@unsafe.Pointer)(pLoop + 24))).Value.FnBtm;
-                        nTop = (@unsafe.Pointer.To<TWhereLoopᴛ1_Fu_Fbtree>((@unsafe.Pointer)(pLoop + 24))).Value.FnTop;
+                        nEq = (@unsafe.Pointer.To<_whereLoopIsNoBetter_type>((@unsafe.Pointer)(pLoop + 24))).Value.FnEq;
+                        nBtm = (@unsafe.Pointer.To<_whereLoopIsNoBetter_type>((@unsafe.Pointer)(pLoop + 24))).Value.FnBtm;
+                        nTop = (@unsafe.Pointer.To<_whereLoopIsNoBetter_type>((@unsafe.Pointer)(pLoop + 24))).Value.FnTop;
                         pRangeStart = (uintptr)0;
                         pRangeEnd = (uintptr)0;
                         nExtraReg = 0;
@@ -92295,17 +92086,17 @@ _13:;
                         bStopAtNull = (uint8)0;
                         regBignull = 0;
                         addrSeekScan = 0;
-                        pIdx = (@unsafe.Pointer.To<TWhereLoopᴛ1_Fu_Fbtree>((@unsafe.Pointer)(pLoop + 24))).Value.FpIndex;
+                        pIdx = (@unsafe.Pointer.To<_whereLoopIsNoBetter_type>((@unsafe.Pointer)(pLoop + 24))).Value.FpIndex;
                         iIdxCur = (@unsafe.Pointer.To<TWhereLevel>((@unsafe.Pointer)pLevel)).Value.FiIdxCur;
                         j = (int32)nEq;
                         if ((Tu32)((@unsafe.Pointer.To<TWhereLoop>((@unsafe.Pointer)pLoop)).Value.FwsFlags & (uint32)WHERE_BTM_LIMIT) != 0) {
                             v1 = j;
                             j = j + 1;
                             pRangeStart = ~@unsafe.Pointer.To<uintptr>(__ccgo_ptr((@unsafe.Pointer.To<TWhereLoop>((@unsafe.Pointer)pLoop)).Value.FaLTerm + (uintptr)v1 * 8));
-                            if (nExtraReg > (int32)(@unsafe.Pointer.To<TWhereLoopᴛ1_Fu_Fbtree>((@unsafe.Pointer)(pLoop + 24))).Value.FnBtm) {
+                            if (nExtraReg > (int32)(@unsafe.Pointer.To<_whereLoopIsNoBetter_type>((@unsafe.Pointer)(pLoop + 24))).Value.FnBtm) {
                                 v1 = nExtraReg;
                             } else {
-                                v1 = (int32)(@unsafe.Pointer.To<TWhereLoopᴛ1_Fu_Fbtree>((@unsafe.Pointer)(pLoop + 24))).Value.FnBtm;
+                                v1 = (int32)(@unsafe.Pointer.To<_whereLoopIsNoBetter_type>((@unsafe.Pointer)(pLoop + 24))).Value.FnBtm;
                             }
                             nExtraReg = v1;
                         }
@@ -92313,10 +92104,10 @@ _13:;
                             v1 = j;
                             j = j + 1;
                             pRangeEnd = ~@unsafe.Pointer.To<uintptr>(__ccgo_ptr((@unsafe.Pointer.To<TWhereLoop>((@unsafe.Pointer)pLoop)).Value.FaLTerm + (uintptr)v1 * 8));
-                            if (nExtraReg > (int32)(@unsafe.Pointer.To<TWhereLoopᴛ1_Fu_Fbtree>((@unsafe.Pointer)(pLoop + 24))).Value.FnTop) {
+                            if (nExtraReg > (int32)(@unsafe.Pointer.To<_whereLoopIsNoBetter_type>((@unsafe.Pointer)(pLoop + 24))).Value.FnTop) {
                                 v1 = nExtraReg;
                             } else {
-                                v1 = (int32)(@unsafe.Pointer.To<TWhereLoopᴛ1_Fu_Fbtree>((@unsafe.Pointer)(pLoop + 24))).Value.FnTop;
+                                v1 = (int32)(@unsafe.Pointer.To<_whereLoopIsNoBetter_type>((@unsafe.Pointer)(pLoop + 24))).Value.FnTop;
                             }
                             nExtraReg = v1;
                             if (pRangeStart == (uintptr)0) {
@@ -92707,8 +92498,8 @@ _57:;
                                             untestedTerms = (int32)1;
                                         }
                                         pSubLoop = (@unsafe.Pointer.To<TWhereLevel>((@unsafe.Pointer)(pSubWInfo + 856))).Value.FpWLoop;
-                                        if ((Tu32)((@unsafe.Pointer.To<TWhereLoop>((@unsafe.Pointer)pSubLoop)).Value.FwsFlags & (uint32)WHERE_INDEXED) != (uint32)0 && (ii == 0 || (@unsafe.Pointer.To<TWhereLoopᴛ1_Fu_Fbtree>((@unsafe.Pointer)(pSubLoop + 24))).Value.FpIndex == pCov) && ((Tu32)((@unsafe.Pointer.To<TTable>((@unsafe.Pointer)pTab)).Value.FtabFlags & (uint32)TF_WithoutRowid) == (uint32)0 || !((int32)(uint32)((uint16)(~@unsafe.Pointer.To<uint16>((@unsafe.Pointer)((@unsafe.Pointer.To<TWhereLoopᴛ1_Fu_Fbtree>((@unsafe.Pointer)(pSubLoop + 24))).Value.FpIndex + 100)) & 0x3) >> 0) == libc.Int32FromInt32(SQLITE_IDXTYPE_PRIMARYKEY)))) {
-                                            pCov = (@unsafe.Pointer.To<TWhereLoopᴛ1_Fu_Fbtree>((@unsafe.Pointer)(pSubLoop + 24))).Value.FpIndex;
+                                        if ((Tu32)((@unsafe.Pointer.To<TWhereLoop>((@unsafe.Pointer)pSubLoop)).Value.FwsFlags & (uint32)WHERE_INDEXED) != (uint32)0 && (ii == 0 || (@unsafe.Pointer.To<_whereLoopIsNoBetter_type>((@unsafe.Pointer)(pSubLoop + 24))).Value.FpIndex == pCov) && ((Tu32)((@unsafe.Pointer.To<TTable>((@unsafe.Pointer)pTab)).Value.FtabFlags & (uint32)TF_WithoutRowid) == (uint32)0 || !((int32)(uint32)((uint16)(~@unsafe.Pointer.To<uint16>((@unsafe.Pointer)((@unsafe.Pointer.To<_whereLoopIsNoBetter_type>((@unsafe.Pointer)(pSubLoop + 24))).Value.FpIndex + 100)) & 0x3) >> 0) == libc.Int32FromInt32(SQLITE_IDXTYPE_PRIMARYKEY)))) {
+                                            pCov = (@unsafe.Pointer.To<_whereLoopIsNoBetter_type>((@unsafe.Pointer)(pSubLoop + 24))).Value.FpIndex;
                                         } else {
                                             pCov = (uintptr)0;
                                         }
@@ -93021,11 +92812,11 @@ internal static void _sqlite3WhereEnd(ж<libc.TLS> tls, uintptr pWInfo) {
         pLoop = (@unsafe.Pointer.To<TWhereLevel>((@unsafe.Pointer)pLevel)).Value.FpWLoop;
         if ((int32)(@unsafe.Pointer.To<TWhereLevel>((@unsafe.Pointer)pLevel)).Value.Fop != (int32)OP_Noop) {
             v3 = (int32)(@unsafe.Pointer.To<TWhereInfo>((@unsafe.Pointer)pWInfo)).Value.FeDistinct == (int32)WHERE_DISTINCT_ORDERED && i == (int32)(@unsafe.Pointer.To<TWhereInfo>((@unsafe.Pointer)pWInfo)).Value.FnLevel - (int32)1 && (Tu32)((@unsafe.Pointer.To<TWhereLoop>((@unsafe.Pointer)pLoop)).Value.FwsFlags & (uint32)WHERE_INDEXED) != (uint32)0; if (v3) {
-                v2 = (@unsafe.Pointer.To<TWhereLoopᴛ1_Fu_Fbtree>((@unsafe.Pointer)(pLoop + 24))).Value.FpIndex;
+                v2 = (@unsafe.Pointer.To<_whereLoopIsNoBetter_type>((@unsafe.Pointer)(pLoop + 24))).Value.FpIndex;
                 pIdx = v2;
             }
             v5 = v3 && (int32)(uint32)((uint16)(~@unsafe.Pointer.To<uint16>((@unsafe.Pointer)(v2 + 100)) & 0x80) >> 7) != 0; if (v5) {
-                v4 = (int32)(@unsafe.Pointer.To<TWhereLoopᴛ1_Fu_Fbtree>((@unsafe.Pointer)(pLoop + 24))).Value.FnDistinctCol;
+                v4 = (int32)(@unsafe.Pointer.To<_whereLoopIsNoBetter_type>((@unsafe.Pointer)(pLoop + 24))).Value.FnDistinctCol;
                 n = v4;
             }
             if (v5 && v4 > 0 && (int32)(~@unsafe.Pointer.To<TLogEst>(__ccgo_ptr((@unsafe.Pointer.To<TIndex>((@unsafe.Pointer)pIdx)).Value.FaiRowLogEst + (uintptr)n * 2))) >= (int32)36) {
@@ -93182,7 +92973,7 @@ _1:;
         var evalᴛ3 = libc.Int32FromInt32(WHERE_INDEXED);
         var evalᴛ4 = libc.Int32FromInt32(WHERE_IDX_ONLY);
         if ((Tu32)((@unsafe.Pointer.To<TWhereLoop>((@unsafe.Pointer)pLoop)).Value.FwsFlags & (uint32)(evalᴛ3 | evalᴛ4)) != 0) {
-            pIdx1 = (@unsafe.Pointer.To<TWhereLoopᴛ1_Fu_Fbtree>((@unsafe.Pointer)(pLoop + 24))).Value.FpIndex;
+            pIdx1 = (@unsafe.Pointer.To<_whereLoopIsNoBetter_type>((@unsafe.Pointer)(pLoop + 24))).Value.FpIndex;
         } else {
             if ((Tu32)((@unsafe.Pointer.To<TWhereLoop>((@unsafe.Pointer)pLoop)).Value.FwsFlags & (uint32)WHERE_MULTI_OR) != 0) {
                 pIdx1 = ~@unsafe.Pointer.To<TWhereLevel>((@unsafe.Pointer)pLevel).of(TWhereLevel.ᏑFu).Reinterpret<TWhereLevelᴛ1_Fu, uintptr>();
@@ -93312,10 +93103,10 @@ internal static int32 /*r*/ _sqlite3WhereExplainBloomFilter(ж<libc.TLS> tls, ui
     } else {
         i = (int32)(@unsafe.Pointer.To<TWhereLoop>((@unsafe.Pointer)pLoop)).Value.FnSkip;
         for (;;) {
-            if (!(i < (int32)(@unsafe.Pointer.To<TWhereLoopᴛ1_Fu_Fbtree>((@unsafe.Pointer)(pLoop + 24))).Value.FnEq)) {
+            if (!(i < (int32)(@unsafe.Pointer.To<_whereLoopIsNoBetter_type>((@unsafe.Pointer)(pLoop + 24))).Value.FnEq)) {
                 break;
             }
-            z = _explainIndexColumnName(ref (tls).DerefOrNull(), (@unsafe.Pointer.To<TWhereLoopᴛ1_Fu_Fbtree>((@unsafe.Pointer)(pLoop + 24))).Value.FpIndex, i);
+            z = _explainIndexColumnName(ref (tls).DerefOrNull(), (@unsafe.Pointer.To<_whereLoopIsNoBetter_type>((@unsafe.Pointer)(pLoop + 24))).Value.FpIndex, i);
             if (i > (int32)(@unsafe.Pointer.To<TWhereLoop>((@unsafe.Pointer)pLoop)).Value.FnSkip) {
                 Xsqlite3_str_append(tls, bp, __ccgo_ts + 24617, (int32)5);
             }
@@ -102403,8 +102194,8 @@ internal static int32 /*r*/ _whereEqualScanEst(ж<libc.TLS> tls, uintptr pParse,
     _ = nEq;
     _ = p;
     _ = rc;
-    p = (@unsafe.Pointer.To<TWhereLoopᴛ1_Fu_Fbtree>((@unsafe.Pointer)(~@unsafe.Pointer.To<uintptr>(@unsafe.Add(pBuilder, 16)) + 24))).Value.FpIndex;
-    nEq = (int32)(@unsafe.Pointer.To<TWhereLoopᴛ1_Fu_Fbtree>((@unsafe.Pointer)(~@unsafe.Pointer.To<uintptr>(@unsafe.Add(pBuilder, 16)) + 24))).Value.FnEq;
+    p = (@unsafe.Pointer.To<_whereLoopIsNoBetter_type>((@unsafe.Pointer)(~@unsafe.Pointer.To<uintptr>(@unsafe.Add(pBuilder, 16)) + 24))).Value.FpIndex;
+    nEq = (int32)(@unsafe.Pointer.To<_whereLoopIsNoBetter_type>((@unsafe.Pointer)(~@unsafe.Pointer.To<uintptr>(@unsafe.Add(pBuilder, 16)) + 24))).Value.FnEq;
     (@unsafe.Pointer.To<uintptr>(__ccgo_ptr(bp))).Value = (@unsafe.Pointer.To<uintptr>(@unsafe.Add(pBuilder, 32))).Value;
     if (~@unsafe.Pointer.To<int32>(@unsafe.Add(pBuilder, 40)) < nEq - (int32)1) {
         r = (int32)SQLITE_NOTFOUND; goto ᒐdone;
@@ -102466,7 +102257,7 @@ internal static int32 /*r*/ _whereInScanEst(ж<libc.TLS> tls, uintptr pParse, @u
     _ = nRowEst;
     _ = p;
     _ = rc;
-    p = (@unsafe.Pointer.To<TWhereLoopᴛ1_Fu_Fbtree>((@unsafe.Pointer)(~@unsafe.Pointer.To<uintptr>(@unsafe.Add(pBuilder, 16)) + 24))).Value.FpIndex;
+    p = (@unsafe.Pointer.To<_whereLoopIsNoBetter_type>((@unsafe.Pointer)(~@unsafe.Pointer.To<uintptr>(@unsafe.Add(pBuilder, 16)) + 24))).Value.FpIndex;
     nRow0 = (int64)_sqlite3LogEstToInt(ref (tls).DerefOrNull(), ~@unsafe.Pointer.To<TLogEst>(__ccgo_ptr((@unsafe.Pointer.To<TIndex>((@unsafe.Pointer)p)).Value.FaiRowLogEst)));
     nRecValid = ~@unsafe.Pointer.To<int32>(@unsafe.Add(pBuilder, 40));
     rc = SQLITE_OK;
@@ -102942,9 +102733,9 @@ internal static int32 /*r*/ _whereLoopAddBtree(ж<libc.TLS> tls, @unsafe.Pointer
                 goto _1;
             }
             if (_termCanDriveIndex(tls, pTerm, pSrc, (uint64)0) != 0) {
-                (@unsafe.Pointer.To<TWhereLoopᴛ1_Fu_Fbtree>((@unsafe.Pointer)(pNew + 24))).Value.FnEq = (uint16)1;
+                (@unsafe.Pointer.To<_whereLoopIsNoBetter_type>((@unsafe.Pointer)(pNew + 24))).Value.FnEq = (uint16)1;
                 (@unsafe.Pointer.To<TWhereLoop>((@unsafe.Pointer)pNew)).Value.FnSkip = (uint16)0;
-                (@unsafe.Pointer.To<TWhereLoopᴛ1_Fu_Fbtree>((@unsafe.Pointer)(pNew + 24))).Value.FpIndex = (uintptr)0;
+                (@unsafe.Pointer.To<_whereLoopIsNoBetter_type>((@unsafe.Pointer)(pNew + 24))).Value.FpIndex = (uintptr)0;
                 (@unsafe.Pointer.To<TWhereLoop>((@unsafe.Pointer)pNew)).Value.FnLTerm = (uint16)1;
                 (@unsafe.Pointer.To<uintptr>(__ccgo_ptr((@unsafe.Pointer.To<TWhereLoop>((@unsafe.Pointer)pNew)).Value.FaLTerm))).Value = pTerm;
                 (@unsafe.Pointer.To<TWhereLoop>((@unsafe.Pointer)pNew)).Value.FrSetup = (int16)((int32)rLogSize + (int32)rSize);
@@ -102982,18 +102773,18 @@ _1:;
             goto _4;
         }
         rSize = ~@unsafe.Pointer.To<TLogEst>(__ccgo_ptr((@unsafe.Pointer.To<TIndex>((@unsafe.Pointer)pProbe)).Value.FaiRowLogEst));
-        (@unsafe.Pointer.To<TWhereLoopᴛ1_Fu_Fbtree>((@unsafe.Pointer)(pNew + 24))).Value.FnEq = (uint16)0;
-        (@unsafe.Pointer.To<TWhereLoopᴛ1_Fu_Fbtree>((@unsafe.Pointer)(pNew + 24))).Value.FnBtm = (uint16)0;
-        (@unsafe.Pointer.To<TWhereLoopᴛ1_Fu_Fbtree>((@unsafe.Pointer)(pNew + 24))).Value.FnTop = (uint16)0;
-        (@unsafe.Pointer.To<TWhereLoopᴛ1_Fu_Fbtree>((@unsafe.Pointer)(pNew + 24))).Value.FnDistinctCol = (uint16)0;
+        (@unsafe.Pointer.To<_whereLoopIsNoBetter_type>((@unsafe.Pointer)(pNew + 24))).Value.FnEq = (uint16)0;
+        (@unsafe.Pointer.To<_whereLoopIsNoBetter_type>((@unsafe.Pointer)(pNew + 24))).Value.FnBtm = (uint16)0;
+        (@unsafe.Pointer.To<_whereLoopIsNoBetter_type>((@unsafe.Pointer)(pNew + 24))).Value.FnTop = (uint16)0;
+        (@unsafe.Pointer.To<_whereLoopIsNoBetter_type>((@unsafe.Pointer)(pNew + 24))).Value.FnDistinctCol = (uint16)0;
         (@unsafe.Pointer.To<TWhereLoop>((@unsafe.Pointer)pNew)).Value.FnSkip = (uint16)0;
         (@unsafe.Pointer.To<TWhereLoop>((@unsafe.Pointer)pNew)).Value.FnLTerm = (uint16)0;
         (@unsafe.Pointer.To<TWhereLoop>((@unsafe.Pointer)pNew)).Value.FiSortIdx = (uint8)0;
         (@unsafe.Pointer.To<TWhereLoop>((@unsafe.Pointer)pNew)).Value.FrSetup = 0;
         (@unsafe.Pointer.To<TWhereLoop>((@unsafe.Pointer)pNew)).Value.Fprereq = mPrereq;
         (@unsafe.Pointer.To<TWhereLoop>((@unsafe.Pointer)pNew)).Value.FnOut = rSize;
-        (@unsafe.Pointer.To<TWhereLoopᴛ1_Fu_Fbtree>((@unsafe.Pointer)(pNew + 24))).Value.FpIndex = pProbe;
-        (@unsafe.Pointer.To<TWhereLoopᴛ1_Fu_Fbtree>((@unsafe.Pointer)(pNew + 24))).Value.FpOrderBy = (uintptr)0;
+        (@unsafe.Pointer.To<_whereLoopIsNoBetter_type>((@unsafe.Pointer)(pNew + 24))).Value.FpIndex = pProbe;
+        (@unsafe.Pointer.To<_whereLoopIsNoBetter_type>((@unsafe.Pointer)(pNew + 24))).Value.FpOrderBy = (uintptr)0;
         b = _indexMightHelpWithOrderBy(tls, pBuilder, pProbe, (@unsafe.Pointer.To<TSrcItem>((@unsafe.Pointer)pSrc)).Value.FiCursor);
         if ((int32)(uint32)((uint16)(~@unsafe.Pointer.To<uint16>((@unsafe.Pointer)(pProbe + 100)) & 0x3) >> 0) == (int32)SQLITE_IDXTYPE_IPK) {
             (@unsafe.Pointer.To<TWhereLoop>((@unsafe.Pointer)pNew)).Value.FwsFlags = (uint32)WHERE_IPK;
@@ -103010,7 +102801,7 @@ _1:;
                     (@unsafe.Pointer.To<Tu32>(__ccgo_ptr(pNew + 48))).Value |= (uint32)WHERE_COROUTINE;
                 }
                 if ((Tu32)((@unsafe.Pointer.To<TSelect>((@unsafe.Pointer)(@unsafe.Pointer.To<TSubquery>((@unsafe.Pointer)(~@unsafe.Pointer.To<uintptr>((@unsafe.Pointer)(pSrc + 72))))).Value.FpSelect)).Value.FselFlags & (uint32)SF_Recursive) == (uint32)0) {
-                    (@unsafe.Pointer.To<TWhereLoopᴛ1_Fu_Fbtree>((@unsafe.Pointer)(pNew + 24))).Value.FpOrderBy = (@unsafe.Pointer.To<TSelect>((@unsafe.Pointer)(@unsafe.Pointer.To<TSubquery>((@unsafe.Pointer)(~@unsafe.Pointer.To<uintptr>((@unsafe.Pointer)(pSrc + 72))))).Value.FpSelect)).Value.FpOrderBy;
+                    (@unsafe.Pointer.To<_whereLoopIsNoBetter_type>((@unsafe.Pointer)(pNew + 24))).Value.FpOrderBy = (@unsafe.Pointer.To<TSelect>((@unsafe.Pointer)(@unsafe.Pointer.To<TSubquery>((@unsafe.Pointer)(~@unsafe.Pointer.To<uintptr>((@unsafe.Pointer)(pSrc + 72))))).Value.FpSelect)).Value.FpOrderBy;
                 }
             } else {
                 if ((int32)((~@unsafe.Pointer.To<uint32>((@unsafe.Pointer)(pSrc + 24 + 4)) & 0x40000) >> 18) != 0) {
@@ -103193,9 +102984,9 @@ internal static int32 /*r*/ _whereLoopAddBtreeIndex(ж<libc.TLS> tls, @unsafe.Po
     if ((int32)(uint32)((uint16)(~@unsafe.Pointer.To<uint16>((@unsafe.Pointer)(pProbe + 100)) & 0x4) >> 2) != 0) {
         opMask = opMask & ~(libc.Int32FromInt32(WO_EQ).Lsh((int64)(libc.Int32FromInt32(TK_GT) - libc.Int32FromInt32(TK_EQ))) | libc.Int32FromInt32(WO_EQ).Lsh((int64)(libc.Int32FromInt32(TK_GE) - libc.Int32FromInt32(TK_EQ))) | libc.Int32FromInt32(WO_EQ).Lsh((int64)(libc.Int32FromInt32(TK_LT) - libc.Int32FromInt32(TK_EQ))) | libc.Int32FromInt32(WO_EQ).Lsh((int64)(libc.Int32FromInt32(TK_LE) - libc.Int32FromInt32(TK_EQ))));
     }
-    saved_nEq = (@unsafe.Pointer.To<TWhereLoopᴛ1_Fu_Fbtree>((@unsafe.Pointer)(pNew + 24))).Value.FnEq;
-    saved_nBtm = (@unsafe.Pointer.To<TWhereLoopᴛ1_Fu_Fbtree>((@unsafe.Pointer)(pNew + 24))).Value.FnBtm;
-    saved_nTop = (@unsafe.Pointer.To<TWhereLoopᴛ1_Fu_Fbtree>((@unsafe.Pointer)(pNew + 24))).Value.FnTop;
+    saved_nEq = (@unsafe.Pointer.To<_whereLoopIsNoBetter_type>((@unsafe.Pointer)(pNew + 24))).Value.FnEq;
+    saved_nBtm = (@unsafe.Pointer.To<_whereLoopIsNoBetter_type>((@unsafe.Pointer)(pNew + 24))).Value.FnBtm;
+    saved_nTop = (@unsafe.Pointer.To<_whereLoopIsNoBetter_type>((@unsafe.Pointer)(pNew + 24))).Value.FnTop;
     saved_nSkip = (@unsafe.Pointer.To<TWhereLoop>((@unsafe.Pointer)pNew)).Value.FnSkip;
     saved_nLTerm = (@unsafe.Pointer.To<TWhereLoop>((@unsafe.Pointer)pNew)).Value.FnLTerm;
     saved_wsFlags = (@unsafe.Pointer.To<TWhereLoop>((@unsafe.Pointer)pNew)).Value.FwsFlags;
@@ -103234,9 +103025,9 @@ internal static int32 /*r*/ _whereLoopAddBtreeIndex(ж<libc.TLS> tls, @unsafe.Po
             (@unsafe.Pointer.To<uint8>(v2)).Value = (uint8)((int32)(~@unsafe.Pointer.To<uint8>(v2)) | evalᴛ2);
         }
         (@unsafe.Pointer.To<TWhereLoop>((@unsafe.Pointer)pNew)).Value.FwsFlags = saved_wsFlags;
-        (@unsafe.Pointer.To<TWhereLoopᴛ1_Fu_Fbtree>((@unsafe.Pointer)(pNew + 24))).Value.FnEq = saved_nEq;
-        (@unsafe.Pointer.To<TWhereLoopᴛ1_Fu_Fbtree>((@unsafe.Pointer)(pNew + 24))).Value.FnBtm = saved_nBtm;
-        (@unsafe.Pointer.To<TWhereLoopᴛ1_Fu_Fbtree>((@unsafe.Pointer)(pNew + 24))).Value.FnTop = saved_nTop;
+        (@unsafe.Pointer.To<_whereLoopIsNoBetter_type>((@unsafe.Pointer)(pNew + 24))).Value.FnEq = saved_nEq;
+        (@unsafe.Pointer.To<_whereLoopIsNoBetter_type>((@unsafe.Pointer)(pNew + 24))).Value.FnBtm = saved_nBtm;
+        (@unsafe.Pointer.To<_whereLoopIsNoBetter_type>((@unsafe.Pointer)(pNew + 24))).Value.FnTop = saved_nTop;
         (@unsafe.Pointer.To<TWhereLoop>((@unsafe.Pointer)pNew)).Value.FnLTerm = saved_nLTerm;
         if ((int32)(@unsafe.Pointer.To<TWhereLoop>((@unsafe.Pointer)pNew)).Value.FnLTerm >= (int32)(@unsafe.Pointer.To<TWhereLoop>((@unsafe.Pointer)pNew)).Value.FnLSlot && _whereLoopResize(tls, db, pNew, (int32)(@unsafe.Pointer.To<TWhereLoop>((@unsafe.Pointer)pNew)).Value.FnLTerm + (int32)1) != 0) {
             break;
@@ -103313,7 +103104,7 @@ _6:;
                         var evalᴛ4 = libc.Int32FromInt32(WHERE_COLUMN_RANGE);
                         var evalᴛ5 = libc.Int32FromInt32(WHERE_BTM_LIMIT);
                         (@unsafe.Pointer.To<Tu32>(evalᴛ3)).Value |= (uint32)(evalᴛ4 | evalᴛ5);
-                        (@unsafe.Pointer.To<TWhereLoopᴛ1_Fu_Fbtree>((@unsafe.Pointer)(pNew + 24))).Value.FnBtm = (uint16)nVecLen;
+                        (@unsafe.Pointer.To<_whereLoopIsNoBetter_type>((@unsafe.Pointer)(pNew + 24))).Value.FnBtm = (uint16)nVecLen;
                         pBtm = pTerm;
                         pTop = (uintptr)0;
                         if (((int32)(@unsafe.Pointer.To<TWhereTerm>((@unsafe.Pointer)pTerm)).Value.FwtFlags & (int32)TERM_LIKEOPT) != 0) {
@@ -103326,14 +103117,14 @@ _6:;
                             (@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v5)).Value = (Tu16)(~@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v5) + 1);
                             (@unsafe.Pointer.To<uintptr>(__ccgo_ptr((@unsafe.Pointer.To<TWhereLoop>((@unsafe.Pointer)pNew)).Value.FaLTerm + (uintptr)v4 * 8))).Value = pTop;
                             (@unsafe.Pointer.To<Tu32>(__ccgo_ptr(pNew + 48))).Value |= (uint32)WHERE_TOP_LIMIT;
-                            (@unsafe.Pointer.To<TWhereLoopᴛ1_Fu_Fbtree>((@unsafe.Pointer)(pNew + 24))).Value.FnTop = (uint16)1;
+                            (@unsafe.Pointer.To<_whereLoopIsNoBetter_type>((@unsafe.Pointer)(pNew + 24))).Value.FnTop = (uint16)1;
                         }
                     } else {
                         var evalᴛ6 = __ccgo_ptr(pNew + 48);
                         var evalᴛ7 = libc.Int32FromInt32(WHERE_COLUMN_RANGE);
                         var evalᴛ8 = libc.Int32FromInt32(WHERE_TOP_LIMIT);
                         (@unsafe.Pointer.To<Tu32>(evalᴛ6)).Value |= (uint32)(evalᴛ7 | evalᴛ8);
-                        (@unsafe.Pointer.To<TWhereLoopᴛ1_Fu_Fbtree>((@unsafe.Pointer)(pNew + 24))).Value.FnTop = (uint16)nVecLen;
+                        (@unsafe.Pointer.To<_whereLoopIsNoBetter_type>((@unsafe.Pointer)(pNew + 24))).Value.FnTop = (uint16)nVecLen;
                         pTop = pTerm;
                         if ((Tu32)((@unsafe.Pointer.To<TWhereLoop>((@unsafe.Pointer)pNew)).Value.FwsFlags & (uint32)WHERE_BTM_LIMIT) != (uint32)0) {
                             v5 = ~@unsafe.Pointer.To<uintptr>(__ccgo_ptr((@unsafe.Pointer.To<TWhereLoop>((@unsafe.Pointer)pNew)).Value.FaLTerm + (uintptr)((int32)(@unsafe.Pointer.To<TWhereLoop>((@unsafe.Pointer)pNew)).Value.FnLTerm - (int32)2) * 8));
@@ -103359,7 +103150,7 @@ _6:;
                 (@unsafe.Pointer.To<TLogEst>((@unsafe.Pointer)v5)).Value = (TLogEst)((int32)(~@unsafe.Pointer.To<TLogEst>((@unsafe.Pointer)v5)) - nIn);
             } else {
                 nOut = (uint64)0;
-                if ((int32)nInMul == 0 && (@unsafe.Pointer.To<TIndex>((@unsafe.Pointer)pProbe)).Value.FnSample != 0 && (int32)(@unsafe.Pointer.To<TWhereLoopᴛ1_Fu_Fbtree>((@unsafe.Pointer)(pNew + 24))).Value.FnEq <= (@unsafe.Pointer.To<TIndex>((@unsafe.Pointer)pProbe)).Value.FnSampleCol && (((int32)eOp & (int32)WO_IN) == 0 || (Tu32)((@unsafe.Pointer.To<TExpr>((@unsafe.Pointer)(@unsafe.Pointer.To<TWhereTerm>((@unsafe.Pointer)pTerm)).Value.FpExpr)).Value.Fflags & (uint32)EP_xIsSelect) == (uint32)0) && (Tu32)((@unsafe.Pointer.To<Tsqlite3>((@unsafe.Pointer)db)).Value.FdbOptFlags & (uint32)libc.Int32FromInt32(SQLITE_Stat4)) == (uint32)0) {
+                if ((int32)nInMul == 0 && (@unsafe.Pointer.To<TIndex>((@unsafe.Pointer)pProbe)).Value.FnSample != 0 && (int32)(@unsafe.Pointer.To<_whereLoopIsNoBetter_type>((@unsafe.Pointer)(pNew + 24))).Value.FnEq <= (@unsafe.Pointer.To<TIndex>((@unsafe.Pointer)pProbe)).Value.FnSampleCol && (((int32)eOp & (int32)WO_IN) == 0 || (Tu32)((@unsafe.Pointer.To<TExpr>((@unsafe.Pointer)(@unsafe.Pointer.To<TWhereTerm>((@unsafe.Pointer)pTerm)).Value.FpExpr)).Value.Fflags & (uint32)EP_xIsSelect) == (uint32)0) && (Tu32)((@unsafe.Pointer.To<Tsqlite3>((@unsafe.Pointer)db)).Value.FdbOptFlags & (uint32)libc.Int32FromInt32(SQLITE_Stat4)) == (uint32)0) {
                     pExpr1 = (@unsafe.Pointer.To<TWhereTerm>((@unsafe.Pointer)pTerm)).Value.FpExpr;
                     if (((int32)eOp & (libc.Int32FromInt32(WO_EQ) | libc.Int32FromInt32(WO_ISNULL) | libc.Int32FromInt32(WO_IS))) != 0) {
                         rc = _whereEqualScanEst(tls, pParse, pBuilder, (@unsafe.Pointer.To<TExpr>((@unsafe.Pointer)pExpr1)).Value.FpRight, @unsafe.Pointer.FromPinnedBox(ᏑnOut));
@@ -103432,8 +103223,8 @@ _6:;
         } else {
             (@unsafe.Pointer.To<TWhereLoop>((@unsafe.Pointer)pNew)).Value.FnOut = nOutUnadjusted;
         }
-        if ((Tu32)((@unsafe.Pointer.To<TWhereLoop>((@unsafe.Pointer)pNew)).Value.FwsFlags & (uint32)WHERE_TOP_LIMIT) == (uint32)0 && (int32)(@unsafe.Pointer.To<TWhereLoopᴛ1_Fu_Fbtree>((@unsafe.Pointer)(pNew + 24))).Value.FnEq < (int32)(@unsafe.Pointer.To<TIndex>((@unsafe.Pointer)pProbe)).Value.FnColumn && ((int32)(@unsafe.Pointer.To<TWhereLoopᴛ1_Fu_Fbtree>((@unsafe.Pointer)(pNew + 24))).Value.FnEq < (int32)(@unsafe.Pointer.To<TIndex>((@unsafe.Pointer)pProbe)).Value.FnKeyCol || (int32)(uint32)((uint16)(~@unsafe.Pointer.To<uint16>((@unsafe.Pointer)(pProbe + 100)) & 0x3) >> 0) != (int32)SQLITE_IDXTYPE_PRIMARYKEY)) {
-            if ((int32)(@unsafe.Pointer.To<TWhereLoopᴛ1_Fu_Fbtree>((@unsafe.Pointer)(pNew + 24))).Value.FnEq > (int32)3) {
+        if ((Tu32)((@unsafe.Pointer.To<TWhereLoop>((@unsafe.Pointer)pNew)).Value.FwsFlags & (uint32)WHERE_TOP_LIMIT) == (uint32)0 && (int32)(@unsafe.Pointer.To<_whereLoopIsNoBetter_type>((@unsafe.Pointer)(pNew + 24))).Value.FnEq < (int32)(@unsafe.Pointer.To<TIndex>((@unsafe.Pointer)pProbe)).Value.FnColumn && ((int32)(@unsafe.Pointer.To<_whereLoopIsNoBetter_type>((@unsafe.Pointer)(pNew + 24))).Value.FnEq < (int32)(@unsafe.Pointer.To<TIndex>((@unsafe.Pointer)pProbe)).Value.FnKeyCol || (int32)(uint32)((uint16)(~@unsafe.Pointer.To<uint16>((@unsafe.Pointer)(pProbe + 100)) & 0x3) >> 0) != (int32)SQLITE_IDXTYPE_PRIMARYKEY)) {
+            if ((int32)(@unsafe.Pointer.To<_whereLoopIsNoBetter_type>((@unsafe.Pointer)(pNew + 24))).Value.FnEq > (int32)3) {
                 _sqlite3ProgressCheck(tls, pParse);
             }
             _whereLoopAddBtreeIndex(tls, pBuilder, pSrc, pProbe, (int16)((int32)nInMul + nIn));
@@ -103445,9 +103236,9 @@ _1:;
         pTerm = _whereScanNext(tls, @unsafe.Pointer.FromPinnedBox(Ꮡscan));
     }
     (@unsafe.Pointer.To<TWhereLoop>((@unsafe.Pointer)pNew)).Value.Fprereq = saved_prereq;
-    (@unsafe.Pointer.To<TWhereLoopᴛ1_Fu_Fbtree>((@unsafe.Pointer)(pNew + 24))).Value.FnEq = saved_nEq;
-    (@unsafe.Pointer.To<TWhereLoopᴛ1_Fu_Fbtree>((@unsafe.Pointer)(pNew + 24))).Value.FnBtm = saved_nBtm;
-    (@unsafe.Pointer.To<TWhereLoopᴛ1_Fu_Fbtree>((@unsafe.Pointer)(pNew + 24))).Value.FnTop = saved_nTop;
+    (@unsafe.Pointer.To<_whereLoopIsNoBetter_type>((@unsafe.Pointer)(pNew + 24))).Value.FnEq = saved_nEq;
+    (@unsafe.Pointer.To<_whereLoopIsNoBetter_type>((@unsafe.Pointer)(pNew + 24))).Value.FnBtm = saved_nBtm;
+    (@unsafe.Pointer.To<_whereLoopIsNoBetter_type>((@unsafe.Pointer)(pNew + 24))).Value.FnTop = saved_nTop;
     (@unsafe.Pointer.To<TWhereLoop>((@unsafe.Pointer)pNew)).Value.FnSkip = saved_nSkip;
     (@unsafe.Pointer.To<TWhereLoop>((@unsafe.Pointer)pNew)).Value.FwsFlags = saved_wsFlags;
     (@unsafe.Pointer.To<TWhereLoop>((@unsafe.Pointer)pNew)).Value.FnOut = saved_nOut;
@@ -103457,7 +103248,7 @@ _1:;
         rc = v21;
     }
     if (v22 && v21 == SQLITE_OK) {
-        (@unsafe.Pointer.To<TWhereLoopᴛ1_Fu_Fbtree>((@unsafe.Pointer)(pNew + 24))).Value.FnEq = (Tu16)((@unsafe.Pointer.To<TWhereLoopᴛ1_Fu_Fbtree>((@unsafe.Pointer)(pNew + 24))).Value.FnEq + 1);
+        (@unsafe.Pointer.To<_whereLoopIsNoBetter_type>((@unsafe.Pointer)(pNew + 24))).Value.FnEq = (Tu16)((@unsafe.Pointer.To<_whereLoopIsNoBetter_type>((@unsafe.Pointer)(pNew + 24))).Value.FnEq + 1);
         (@unsafe.Pointer.To<TWhereLoop>((@unsafe.Pointer)pNew)).Value.FnSkip = (Tu16)((@unsafe.Pointer.To<TWhereLoop>((@unsafe.Pointer)pNew)).Value.FnSkip + 1);
         v5 = pNew + 52;
         v4 = ~@unsafe.Pointer.To<Tu16>((@unsafe.Pointer)v5);
@@ -103472,7 +103263,7 @@ _1:;
         nIter = (int16)((int32)nIter + libc.Int32FromInt32(5));
         _whereLoopAddBtreeIndex(tls, pBuilder, pSrc, pProbe, (int16)((int32)nIter + (int32)nInMul));
         (@unsafe.Pointer.To<TWhereLoop>((@unsafe.Pointer)pNew)).Value.FnOut = saved_nOut;
-        (@unsafe.Pointer.To<TWhereLoopᴛ1_Fu_Fbtree>((@unsafe.Pointer)(pNew + 24))).Value.FnEq = saved_nEq;
+        (@unsafe.Pointer.To<_whereLoopIsNoBetter_type>((@unsafe.Pointer)(pNew + 24))).Value.FnEq = saved_nEq;
         (@unsafe.Pointer.To<TWhereLoop>((@unsafe.Pointer)pNew)).Value.FnSkip = saved_nSkip;
         (@unsafe.Pointer.To<TWhereLoop>((@unsafe.Pointer)pNew)).Value.FwsFlags = saved_wsFlags;
     }
@@ -103933,7 +103724,7 @@ internal static int32 /*r*/ _whereLoopCheaperProperSubset(ref libc.TLS tls, uint
     if ((int32)(@unsafe.Pointer.To<TWhereLoop>((@unsafe.Pointer)pX)).Value.FrRun > (int32)(@unsafe.Pointer.To<TWhereLoop>((@unsafe.Pointer)pY)).Value.FrRun && (int32)(@unsafe.Pointer.To<TWhereLoop>((@unsafe.Pointer)pX)).Value.FnOut > (int32)(@unsafe.Pointer.To<TWhereLoop>((@unsafe.Pointer)pY)).Value.FnOut) {
         return 0;
     }
-    if ((int32)(@unsafe.Pointer.To<TWhereLoopᴛ1_Fu_Fbtree>((@unsafe.Pointer)(pX + 24))).Value.FnEq < (int32)(@unsafe.Pointer.To<TWhereLoopᴛ1_Fu_Fbtree>((@unsafe.Pointer)(pY + 24))).Value.FnEq && (@unsafe.Pointer.To<TWhereLoopᴛ1_Fu_Fbtree>((@unsafe.Pointer)(pX + 24))).Value.FpIndex == (@unsafe.Pointer.To<TWhereLoopᴛ1_Fu_Fbtree>((@unsafe.Pointer)(pY + 24))).Value.FpIndex && (int32)(@unsafe.Pointer.To<TWhereLoop>((@unsafe.Pointer)pX)).Value.FnSkip == 0 && (int32)(@unsafe.Pointer.To<TWhereLoop>((@unsafe.Pointer)pY)).Value.FnSkip == 0) {
+    if ((int32)(@unsafe.Pointer.To<_whereLoopIsNoBetter_type>((@unsafe.Pointer)(pX + 24))).Value.FnEq < (int32)(@unsafe.Pointer.To<_whereLoopIsNoBetter_type>((@unsafe.Pointer)(pY + 24))).Value.FnEq && (@unsafe.Pointer.To<_whereLoopIsNoBetter_type>((@unsafe.Pointer)(pX + 24))).Value.FpIndex == (@unsafe.Pointer.To<_whereLoopIsNoBetter_type>((@unsafe.Pointer)(pY + 24))).Value.FpIndex && (int32)(@unsafe.Pointer.To<TWhereLoop>((@unsafe.Pointer)pX)).Value.FnSkip == 0 && (int32)(@unsafe.Pointer.To<TWhereLoop>((@unsafe.Pointer)pY)).Value.FnSkip == 0) {
         return (int32)1;
     }
     if ((int32)(@unsafe.Pointer.To<TWhereLoop>((@unsafe.Pointer)pX)).Value.FnLTerm - (int32)(@unsafe.Pointer.To<TWhereLoop>((@unsafe.Pointer)pX)).Value.FnSkip >= (int32)(@unsafe.Pointer.To<TWhereLoop>((@unsafe.Pointer)pY)).Value.FnLTerm - (int32)(@unsafe.Pointer.To<TWhereLoop>((@unsafe.Pointer)pY)).Value.FnSkip) {
@@ -104026,10 +103817,10 @@ internal static void _whereLoopInit(ref libc.TLS tls, uintptr p) {
 internal static int32 /*r*/ _whereLoopIsOneRow(ref libc.TLS tls, uintptr pLoop) {
     int32 ii = default;
     _ = ii;
-    if ((@unsafe.Pointer.To<TIndex>((@unsafe.Pointer)(@unsafe.Pointer.To<TWhereLoopᴛ1_Fu_Fbtree>((@unsafe.Pointer)(pLoop + 24))).Value.FpIndex)).Value.FonError != 0 && (int32)(@unsafe.Pointer.To<TWhereLoop>((@unsafe.Pointer)pLoop)).Value.FnSkip == 0 && (int32)(@unsafe.Pointer.To<TWhereLoopᴛ1_Fu_Fbtree>((@unsafe.Pointer)(pLoop + 24))).Value.FnEq == (int32)(@unsafe.Pointer.To<TIndex>((@unsafe.Pointer)(@unsafe.Pointer.To<TWhereLoopᴛ1_Fu_Fbtree>((@unsafe.Pointer)(pLoop + 24))).Value.FpIndex)).Value.FnKeyCol) {
+    if ((@unsafe.Pointer.To<TIndex>((@unsafe.Pointer)(@unsafe.Pointer.To<_whereLoopIsNoBetter_type>((@unsafe.Pointer)(pLoop + 24))).Value.FpIndex)).Value.FonError != 0 && (int32)(@unsafe.Pointer.To<TWhereLoop>((@unsafe.Pointer)pLoop)).Value.FnSkip == 0 && (int32)(@unsafe.Pointer.To<_whereLoopIsNoBetter_type>((@unsafe.Pointer)(pLoop + 24))).Value.FnEq == (int32)(@unsafe.Pointer.To<TIndex>((@unsafe.Pointer)(@unsafe.Pointer.To<_whereLoopIsNoBetter_type>((@unsafe.Pointer)(pLoop + 24))).Value.FpIndex)).Value.FnKeyCol) {
         ii = 0;
         for (;;) {
-            if (!(ii < (int32)(@unsafe.Pointer.To<TWhereLoopᴛ1_Fu_Fbtree>((@unsafe.Pointer)(pLoop + 24))).Value.FnEq)) {
+            if (!(ii < (int32)(@unsafe.Pointer.To<_whereLoopIsNoBetter_type>((@unsafe.Pointer)(pLoop + 24))).Value.FnEq)) {
                 break;
             }
             var evalᴛ1 = __ccgo_ptr((@unsafe.Pointer.To<TWhereLoop>((@unsafe.Pointer)pLoop)).Value.FaLTerm + (uintptr)ii * 8);
@@ -104194,7 +103985,7 @@ internal static int32 /*r*/ _whereLoopXfer(ж<libc.TLS> tls, uintptr db, uintptr
         libc.SetBitFieldPtr8Uint32(pFrom + 24 + 4, libc.Uint32FromInt32(0), 0, 0x1);
     } else {
         if ((Tu32)((@unsafe.Pointer.To<TWhereLoop>((@unsafe.Pointer)pFrom)).Value.FwsFlags & (uint32)WHERE_AUTO_INDEX) != (uint32)0) {
-            (@unsafe.Pointer.To<TWhereLoopᴛ1_Fu_Fbtree>((@unsafe.Pointer)(pFrom + 24))).Value.FpIndex = (uintptr)0;
+            (@unsafe.Pointer.To<_whereLoopIsNoBetter_type>((@unsafe.Pointer)(pFrom + 24))).Value.FpIndex = (uintptr)0;
         }
     }
     return SQLITE_OK;
@@ -104386,7 +104177,7 @@ internal static int32 /*r*/ _wherePathMatchSubqueryOB(ref libc.TLS tls, uintptr 
     _ = sfSub;
     rev = (uint8)0;
     revIdx = (uint8)0;
-    pSubOB = (@unsafe.Pointer.To<TWhereLoopᴛ1_Fu_Fbtree>((@unsafe.Pointer)(pLoop + 24))).Value.FpOrderBy;
+    pSubOB = (@unsafe.Pointer.To<_whereLoopIsNoBetter_type>((@unsafe.Pointer)(pLoop + 24))).Value.FpOrderBy;
     iOB = 0;
     for (;;) {
         if (!((libc.Uint64FromInt32(1).Lsh((int64)(iOB)) & ~@unsafe.Pointer.To<TBitmask>(pOBSat)) != (uint64)0)) {
@@ -104596,7 +104387,7 @@ _2:;
         }
         if ((Tu32)((@unsafe.Pointer.To<TWhereLoop>((@unsafe.Pointer)pLoop)).Value.FwsFlags & (uint32)WHERE_ONEROW) == (uint32)0) {
             if ((Tu32)((@unsafe.Pointer.To<TWhereLoop>((@unsafe.Pointer)pLoop)).Value.FwsFlags & (uint32)WHERE_IPK) != 0) {
-                if ((@unsafe.Pointer.To<TWhereLoopᴛ1_Fu_Fbtree>((@unsafe.Pointer)(pLoop + 24))).Value.FpOrderBy != 0 && (Tu32)((@unsafe.Pointer.To<Tsqlite3>((@unsafe.Pointer)db)).Value.FdbOptFlags & (uint32)libc.Int32FromInt32(SQLITE_OrderBySubq)) == (uint32)0 && _wherePathMatchSubqueryOB(ref (tls).DerefOrNull(), pLoop, iLoop, iCur, pOrderBy, pRevMask, @unsafe.Pointer.FromPinnedBox(ᏑobSat), wctrlFlags) != 0) {
+                if ((@unsafe.Pointer.To<_whereLoopIsNoBetter_type>((@unsafe.Pointer)(pLoop + 24))).Value.FpOrderBy != 0 && (Tu32)((@unsafe.Pointer.To<Tsqlite3>((@unsafe.Pointer)db)).Value.FdbOptFlags & (uint32)libc.Int32FromInt32(SQLITE_OrderBySubq)) == (uint32)0 && _wherePathMatchSubqueryOB(ref (tls).DerefOrNull(), pLoop, iLoop, iCur, pOrderBy, pRevMask, @unsafe.Pointer.FromPinnedBox(ᏑobSat), wctrlFlags) != 0) {
                     nColumn = (uint16)0;
                     isOrderDistinct = (uint8)0;
                 } else {
@@ -104605,7 +104396,7 @@ _2:;
                 pIndex = (uintptr)0;
                 nKeyCol = (uint16)0;
             } else {
-                v4 = (@unsafe.Pointer.To<TWhereLoopᴛ1_Fu_Fbtree>((@unsafe.Pointer)(pLoop + 24))).Value.FpIndex;
+                v4 = (@unsafe.Pointer.To<_whereLoopIsNoBetter_type>((@unsafe.Pointer)(pLoop + 24))).Value.FpIndex;
                 pIndex = v4;
                 if (v4 == (uintptr)0 || (int32)(uint32)((uint16)(~@unsafe.Pointer.To<uint16>((@unsafe.Pointer)(pIndex + 100)) & 0x4) >> 2) != 0) {
                     return 0;
@@ -104625,7 +104416,7 @@ _2:;
                     break;
                 }
                 bOnce = (uint8)1;
-                if (j < (int32)(@unsafe.Pointer.To<TWhereLoopᴛ1_Fu_Fbtree>((@unsafe.Pointer)(pLoop + 24))).Value.FnEq && j >= (int32)(@unsafe.Pointer.To<TWhereLoop>((@unsafe.Pointer)pLoop)).Value.FnSkip) {
+                if (j < (int32)(@unsafe.Pointer.To<_whereLoopIsNoBetter_type>((@unsafe.Pointer)(pLoop + 24))).Value.FnEq && j >= (int32)(@unsafe.Pointer.To<TWhereLoop>((@unsafe.Pointer)pLoop)).Value.FnSkip) {
                     eOp = (@unsafe.Pointer.To<TWhereTerm>((@unsafe.Pointer)(~@unsafe.Pointer.To<uintptr>(__ccgo_ptr((@unsafe.Pointer.To<TWhereLoop>((@unsafe.Pointer)pLoop)).Value.FaLTerm + (uintptr)j * 8))))).Value.FeOperator;
                     if (((int32)eOp & (int32)eqOpMask) != 0) {
                         if (((int32)eOp & (libc.Int32FromInt32(WO_ISNULL) | libc.Int32FromInt32(WO_IS))) != 0) {
@@ -104637,7 +104428,7 @@ _2:;
                             pX = (@unsafe.Pointer.To<TWhereTerm>((@unsafe.Pointer)(~@unsafe.Pointer.To<uintptr>(__ccgo_ptr((@unsafe.Pointer.To<TWhereLoop>((@unsafe.Pointer)pLoop)).Value.FaLTerm + (uintptr)j * 8))))).Value.FpExpr;
                             i = j + (int32)1;
                             for (;;) {
-                                if (!(i < (int32)(@unsafe.Pointer.To<TWhereLoopᴛ1_Fu_Fbtree>((@unsafe.Pointer)(pLoop + 24))).Value.FnEq)) {
+                                if (!(i < (int32)(@unsafe.Pointer.To<_whereLoopIsNoBetter_type>((@unsafe.Pointer)(pLoop + 24))).Value.FnEq)) {
                                     break;
                                 }
                                 if ((@unsafe.Pointer.To<TWhereTerm>((@unsafe.Pointer)(~@unsafe.Pointer.To<uintptr>(__ccgo_ptr((@unsafe.Pointer.To<TWhereLoop>((@unsafe.Pointer)pLoop)).Value.FaLTerm + (uintptr)i * 8))))).Value.FpExpr == pX) {
@@ -104662,7 +104453,7 @@ _7:;
                     revIdx = (uint8)0;
                 }
                 if (isOrderDistinct != 0) {
-                    if (iColumn >= 0 && j >= (int32)(@unsafe.Pointer.To<TWhereLoopᴛ1_Fu_Fbtree>((@unsafe.Pointer)(pLoop + 24))).Value.FnEq && (int32)(uint32)((uint8)(~@unsafe.Pointer.To<uint8>((@unsafe.Pointer)((@unsafe.Pointer.To<TTable>((@unsafe.Pointer)(@unsafe.Pointer.To<TIndex>((@unsafe.Pointer)pIndex)).Value.FpTable)).Value.FaCol + (uintptr)iColumn * 16 + 8)) & 0xf) >> 0) == 0) {
+                    if (iColumn >= 0 && j >= (int32)(@unsafe.Pointer.To<_whereLoopIsNoBetter_type>((@unsafe.Pointer)(pLoop + 24))).Value.FnEq && (int32)(uint32)((uint8)(~@unsafe.Pointer.To<uint8>((@unsafe.Pointer)((@unsafe.Pointer.To<TTable>((@unsafe.Pointer)(@unsafe.Pointer.To<TIndex>((@unsafe.Pointer)pIndex)).Value.FpTable)).Value.FaCol + (uintptr)iColumn * 16 + 8)) & 0xf) >> 0) == 0) {
                         isOrderDistinct = (uint8)0;
                     }
                     if (iColumn == -(int32)2) {
@@ -104709,7 +104500,7 @@ _7:;
                         }
                     }
                     if (((int32)wctrlFlags & (int32)WHERE_DISTINCTBY) != 0) {
-                        (@unsafe.Pointer.To<TWhereLoopᴛ1_Fu_Fbtree>((@unsafe.Pointer)(pLoop + 24))).Value.FnDistinctCol = (uint16)(j + (int32)1);
+                        (@unsafe.Pointer.To<_whereLoopIsNoBetter_type>((@unsafe.Pointer)(pLoop + 24))).Value.FnDistinctCol = (uint16)(j + (int32)1);
                     }
                     isMatch = (uint8)1;
                     break;
@@ -104732,7 +104523,7 @@ _8:;
                     }
                 }
                 if (isMatch != 0 && ((int32)(@unsafe.Pointer.To<TExprList_item>((@unsafe.Pointer)(pOrderBy + 8 + (uintptr)i * 32))).Value.Ffg.FsortFlags & (int32)KEYINFO_ORDER_BIGNULL) != 0) {
-                    if (j == (int32)(@unsafe.Pointer.To<TWhereLoopᴛ1_Fu_Fbtree>((@unsafe.Pointer)(pLoop + 24))).Value.FnEq) {
+                    if (j == (int32)(@unsafe.Pointer.To<_whereLoopIsNoBetter_type>((@unsafe.Pointer)(pLoop + 24))).Value.FnEq) {
                         (@unsafe.Pointer.To<Tu32>(__ccgo_ptr(pLoop + 48))).Value |= (uint32)WHERE_BIGNULL_SORT;
                     } else {
                         isMatch = (uint8)0;
@@ -105166,13 +104957,13 @@ internal static int32 /*r*/ _whereRangeScanEst(ж<libc.TLS> tls, uintptr pParse,
     _ = v1;
     rc = SQLITE_OK;
     nOut = (int32)(@unsafe.Pointer.To<TWhereLoop>((@unsafe.Pointer)pLoop)).Value.FnOut;
-    p = (@unsafe.Pointer.To<TWhereLoopᴛ1_Fu_Fbtree>((@unsafe.Pointer)(pLoop + 24))).Value.FpIndex;
-    nEq = (int32)(@unsafe.Pointer.To<TWhereLoopᴛ1_Fu_Fbtree>((@unsafe.Pointer)(pLoop + 24))).Value.FnEq;
+    p = (@unsafe.Pointer.To<_whereLoopIsNoBetter_type>((@unsafe.Pointer)(pLoop + 24))).Value.FpIndex;
+    nEq = (int32)(@unsafe.Pointer.To<_whereLoopIsNoBetter_type>((@unsafe.Pointer)(pLoop + 24))).Value.FnEq;
     if ((@unsafe.Pointer.To<TIndex>((@unsafe.Pointer)p)).Value.FnSample > 0 && nEq < (@unsafe.Pointer.To<TIndex>((@unsafe.Pointer)p)).Value.FnSampleCol && (Tu32)((@unsafe.Pointer.To<Tsqlite3>((@unsafe.Pointer)(@unsafe.Pointer.To<TParse>((@unsafe.Pointer)pParse)).Value.Fdb)).Value.FdbOptFlags & (uint32)libc.Int32FromInt32(SQLITE_Stat4)) == (uint32)0) {
         if (nEq == ~@unsafe.Pointer.To<int32>(@unsafe.Add(pBuilder, 40))) {
             (@unsafe.Pointer.To<uintptr>(__ccgo_ptr(bp))).Value = (@unsafe.Pointer.To<uintptr>(@unsafe.Add(pBuilder, 32))).Value;
-            nBtm = (int32)(@unsafe.Pointer.To<TWhereLoopᴛ1_Fu_Fbtree>((@unsafe.Pointer)(pLoop + 24))).Value.FnBtm;
-            nTop = (int32)(@unsafe.Pointer.To<TWhereLoopᴛ1_Fu_Fbtree>((@unsafe.Pointer)(pLoop + 24))).Value.FnTop;
+            nBtm = (int32)(@unsafe.Pointer.To<_whereLoopIsNoBetter_type>((@unsafe.Pointer)(pLoop + 24))).Value.FnBtm;
+            nTop = (int32)(@unsafe.Pointer.To<_whereLoopIsNoBetter_type>((@unsafe.Pointer)(pLoop + 24))).Value.FnTop;
             iLwrIdx = -(int32)2;
             iUprIdx = -(int32)1;
             if (~@unsafe.Pointer.To<uintptr>(__ccgo_ptr(bp)) != 0) {
@@ -105303,8 +105094,8 @@ internal static int32 /*r*/ _whereRangeSkipScanEst(ж<libc.TLS> tls, uintptr pPa
     _ = res1;
     _ = v1;
     _ = v3;
-    p = (@unsafe.Pointer.To<TWhereLoopᴛ1_Fu_Fbtree>((@unsafe.Pointer)(pLoop + 24))).Value.FpIndex;
-    nEq = (int32)(@unsafe.Pointer.To<TWhereLoopᴛ1_Fu_Fbtree>((@unsafe.Pointer)(pLoop + 24))).Value.FnEq;
+    p = (@unsafe.Pointer.To<_whereLoopIsNoBetter_type>((@unsafe.Pointer)(pLoop + 24))).Value.FpIndex;
+    nEq = (int32)(@unsafe.Pointer.To<_whereLoopIsNoBetter_type>((@unsafe.Pointer)(pLoop + 24))).Value.FnEq;
     db = (@unsafe.Pointer.To<TParse>((@unsafe.Pointer)pParse)).Value.Fdb;
     nLower = -(int32)1;
     nUpper = (@unsafe.Pointer.To<TIndex>((@unsafe.Pointer)p)).Value.FnSample + (int32)1;
@@ -105603,7 +105394,7 @@ internal static int32 /*r*/ _whereShortCut(ж<libc.TLS> tls, @unsafe.Pointer pBu
         (@unsafe.Pointer.To<TWhereLoop>((@unsafe.Pointer)pLoop)).Value.FwsFlags = (uint32)(libc.Int32FromInt32(WHERE_COLUMN_EQ) | libc.Int32FromInt32(WHERE_IPK) | libc.Int32FromInt32(WHERE_ONEROW));
         (@unsafe.Pointer.To<uintptr>(__ccgo_ptr((@unsafe.Pointer.To<TWhereLoop>((@unsafe.Pointer)pLoop)).Value.FaLTerm))).Value = pTerm;
         (@unsafe.Pointer.To<TWhereLoop>((@unsafe.Pointer)pLoop)).Value.FnLTerm = (uint16)1;
-        (@unsafe.Pointer.To<TWhereLoopᴛ1_Fu_Fbtree>((@unsafe.Pointer)(pLoop + 24))).Value.FnEq = (uint16)1;
+        (@unsafe.Pointer.To<_whereLoopIsNoBetter_type>((@unsafe.Pointer)(pLoop + 24))).Value.FnEq = (uint16)1;
         (@unsafe.Pointer.To<TWhereLoop>((@unsafe.Pointer)pLoop)).Value.FrRun = (int16)33;
     } else {
         pIdx = (@unsafe.Pointer.To<TTable>((@unsafe.Pointer)pTab)).Value.FpIndex;
@@ -105645,8 +105436,8 @@ _3:;
                 (@unsafe.Pointer.To<Tu32>(__ccgo_ptr(pLoop + 48))).Value |= (uint32)WHERE_IDX_ONLY;
             }
             (@unsafe.Pointer.To<TWhereLoop>((@unsafe.Pointer)pLoop)).Value.FnLTerm = (uint16)j;
-            (@unsafe.Pointer.To<TWhereLoopᴛ1_Fu_Fbtree>((@unsafe.Pointer)(pLoop + 24))).Value.FnEq = (uint16)j;
-            (@unsafe.Pointer.To<TWhereLoopᴛ1_Fu_Fbtree>((@unsafe.Pointer)(pLoop + 24))).Value.FpIndex = pIdx;
+            (@unsafe.Pointer.To<_whereLoopIsNoBetter_type>((@unsafe.Pointer)(pLoop + 24))).Value.FnEq = (uint16)j;
+            (@unsafe.Pointer.To<_whereLoopIsNoBetter_type>((@unsafe.Pointer)(pLoop + 24))).Value.FpIndex = pIdx;
             (@unsafe.Pointer.To<TWhereLoop>((@unsafe.Pointer)pLoop)).Value.FrRun = (int16)39;
             break;
             goto _1;
@@ -112068,13 +111859,6 @@ partial struct t__mingw_ldbl_type_tᴛ1 /*dyn*/ {
     public array<t__mingw_ldbl_type_tᴛ1_Flh> Flh = new(0);
     public float64 Fx;
     public array<byte> F__ccgo_pad2 = new(8);
-}
-
-partial struct t__timeb64ᴛ1 /*dyn*/ {
-    public t__time64_t Ftime;
-    public uint16 Fmillitm;
-    public int16 Ftimezone;
-    public int16 Fdstflag;
 }
 
 partial struct t__uintr_frameᴛ1 /*dyn*/ {

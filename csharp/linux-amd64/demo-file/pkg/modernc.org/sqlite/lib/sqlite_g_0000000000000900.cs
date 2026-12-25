@@ -1705,7 +1705,7 @@ detach_error:;
     Xsqlite3_result_error(tls, context, bp, -(int32)1);
 } catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } }
 
-[global::go.golib.GoInlineLayout(Size = 8, Align = 4), StructLayout(LayoutKind.Explicit, Size = 8)] internal partial struct _exprAnalyze_type /*dyn*/ {
+[global::go.golib.GoInlineLayout(Size = 8, Align = 4), StructLayout(LayoutKind.Explicit, Size = 8)] public partial struct _exprAnalyze_type /*dyn*/ {
     [FieldOffset(0)] public int32 FleftColumn;
     [FieldOffset(4)] public int32 FiField;
 }
@@ -9141,7 +9141,7 @@ internal static void _sessionAppendInteger(ж<libc.TLS> tls, uintptr p, int32 iV
     _sessionAppendStr(tls, p, bp, pRc);
 } catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } }
 
-[global::go.golib.GoInlineLayout(Size = 32, Align = 8), StructLayout(LayoutKind.Explicit, Size = 32)] internal partial struct _sqlite3AddColumn_type /*dyn*/ {
+[global::go.golib.GoInlineLayout(Size = 32, Align = 8), StructLayout(LayoutKind.Explicit, Size = 32)] public partial struct _sqlite3AddColumn_type /*dyn*/ {
     [FieldOffset(0)] public int32 FaddrCrTab;
     [FieldOffset(4)] public int32 FregRowid;
     [FieldOffset(8)] public int32 FregRoot;
@@ -10041,7 +10041,7 @@ _1:;
     }
 } catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } }
 
-[global::go.golib.GoInlineLayout(Size = 8, Align = 4), StructLayout(LayoutKind.Explicit, Size = 8)] internal partial struct _sqlite3CodeRhsOfIN_type /*dyn*/ {
+[global::go.golib.GoInlineLayout(Size = 8, Align = 4), StructLayout(LayoutKind.Explicit, Size = 8)] public partial struct _sqlite3CodeRhsOfIN_type /*dyn*/ {
     [FieldOffset(0)] public int32 FiAddr;
     [FieldOffset(4)] public int32 FregReturn;
 }
@@ -22450,7 +22450,7 @@ internal static void _sqlite3VdbeLogAbort(ж<libc.TLS> tls, uintptr p, int32 rc,
     Xsqlite3_log(tls, rc, __ccgo_ts + 5873, evalᴛ2);
 } catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } }
 
-[global::go.golib.GoInlineLayout(Size = 24, Align = 8), StructLayout(LayoutKind.Explicit, Size = 24)] internal partial struct _sqlite3WhereAddExplainText_type /*dyn*/ {
+[global::go.golib.GoInlineLayout(Size = 24, Align = 8), StructLayout(LayoutKind.Explicit, Size = 24)] public partial struct _sqlite3WhereAddExplainText_type /*dyn*/ {
     [FieldOffset(0)] public int32 FidxNum;
     [FieldOffset(4)] public uint8 F__ccgo4;
     [FieldOffset(5)] public Ti8 FisOrdered;

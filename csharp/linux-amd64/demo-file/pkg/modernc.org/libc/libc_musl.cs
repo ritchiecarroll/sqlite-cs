@@ -239,7 +239,7 @@ public static ж<TLS> /*r*/ NewTLS() {
     });
     ref var pthread = ref heap<uintptr>(mustMalloc((Tsize_t)/* unsafe.Sizeof(t__pthread{}) */ (uintptr)208), out var Ꮡpthread);
     (@unsafe.Pointer.To<t__pthread>((@unsafe.Pointer)pthread)).Value = new t__pthread(
-        Flocale: (uintptr)ᏑX__libc.of(t__libc.ᏑFglobal_locale),
+        Flocale: (uintptr)ᏑX__libc.of(t__libcᴛ1.ᏑFglobal_locale),
         Fself: pthread,
         Ftid: id
     );

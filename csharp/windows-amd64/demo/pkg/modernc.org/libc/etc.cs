@@ -489,7 +489,7 @@ public static uintptr /*r*/ VaList(uintptr p, params ꓸꓸꓸany argsʗp) {
         default: {
             var x = v;
             var sz = reflect.TypeOf(v).Size();
-            copy(@unsafe.Slice(@unsafe.Pointer.To<byte>((@unsafe.Pointer)p), sz), @unsafe.Slice(@unsafe.Pointer.To<byte>((@unsafe.Pointer)@unsafe.Pointer.ElementRef<uintptr>(@unsafe.Pointer.FromPinnedBox(Ꮡv), 1, 2)), sz));
+            copy(@unsafe.Slice(@unsafe.Pointer.To<byte>((@unsafe.Pointer)p), sz), @unsafe.Slice(@unsafe.Pointer.To<byte>((@unsafe.Pointer)@unsafe.Pointer.ElementValue(@unsafe.Pointer.FromPinnedBox(Ꮡv), 1, 2)), sz));
             p += roundup(sz, 8);
             continue;
             break;

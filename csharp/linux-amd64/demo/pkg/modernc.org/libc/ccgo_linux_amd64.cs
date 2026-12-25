@@ -97,7 +97,7 @@ global using TElf64_Chdr = go.modernc.org.libc_package.TElf64_Chdrᴛ1;
 global using TElf32_Sym = go.modernc.org.libc_package.TElf32_Symᴛ1;
 global using TElf64_Sym = go.modernc.org.libc_package.TElf64_Symᴛ1;
 global using TElf32_Syminfo = go.modernc.org.libc_package.TElf32_Syminfoᴛ1;
-global using TElf64_Syminfo = go.modernc.org.libc_package.TElf64_Syminfoᴛ1;
+global using TElf64_Syminfo = go.modernc.org.libc_package.TElf32_Syminfoᴛ1;
 global using TElf32_Rel = go.modernc.org.libc_package.TElf32_Relᴛ1;
 global using TElf64_Rel = go.modernc.org.libc_package.TElf64_Relᴛ1;
 global using TElf32_Rela = go.modernc.org.libc_package.TElf32_Relaᴛ1;
@@ -109,17 +109,17 @@ global using TElf64_Phdr = go.modernc.org.libc_package.TElf64_Phdrᴛ1;
 global using TElf32_Dyn = go.modernc.org.libc_package.TElf32_Dynᴛ1;
 global using TElf64_Dyn = go.modernc.org.libc_package.TElf64_Dynᴛ1;
 global using TElf32_Verdef = go.modernc.org.libc_package.TElf32_Verdefᴛ1;
-global using TElf64_Verdef = go.modernc.org.libc_package.TElf64_Verdefᴛ1;
+global using TElf64_Verdef = go.modernc.org.libc_package.TElf32_Verdefᴛ1;
 global using TElf32_Verdaux = go.modernc.org.libc_package.TElf32_Verdauxᴛ1;
-global using TElf64_Verdaux = go.modernc.org.libc_package.TElf64_Verdauxᴛ1;
+global using TElf64_Verdaux = go.modernc.org.libc_package.TElf32_Verdauxᴛ1;
 global using TElf32_Verneed = go.modernc.org.libc_package.TElf32_Verneedᴛ1;
-global using TElf64_Verneed = go.modernc.org.libc_package.TElf64_Verneedᴛ1;
+global using TElf64_Verneed = go.modernc.org.libc_package.TElf32_Verneedᴛ1;
 global using TElf32_Vernaux = go.modernc.org.libc_package.TElf32_Vernauxᴛ1;
-global using TElf64_Vernaux = go.modernc.org.libc_package.TElf64_Vernauxᴛ1;
+global using TElf64_Vernaux = go.modernc.org.libc_package.TElf32_Vernauxᴛ1;
 global using TElf32_auxv_t = go.modernc.org.libc_package.TElf32_auxv_tᴛ1;
 global using TElf64_auxv_t = go.modernc.org.libc_package.TElf64_auxv_tᴛ1;
 global using TElf32_Nhdr = go.modernc.org.libc_package.TElf32_Nhdrᴛ1;
-global using TElf64_Nhdr = go.modernc.org.libc_package.TElf64_Nhdrᴛ1;
+global using TElf64_Nhdr = go.modernc.org.libc_package.TElf32_Nhdrᴛ1;
 global using TElf32_Move = go.modernc.org.libc_package.TElf32_Moveᴛ1;
 global using TElf64_Move = go.modernc.org.libc_package.TElf64_Moveᴛ1;
 global using TElf32_gptab = go.modernc.org.libc_package.TElf32_gptabᴛ1;
@@ -127,7 +127,7 @@ global using TElf32_RegInfo = go.modernc.org.libc_package.TElf32_RegInfoᴛ1;
 global using TElf_Options = go.modernc.org.libc_package.TElf_Optionsᴛ1;
 global using TElf_Options_Hw = go.modernc.org.libc_package.TElf_Options_Hwᴛ1;
 global using TElf32_Lib = go.modernc.org.libc_package.TElf32_Libᴛ1;
-global using TElf64_Lib = go.modernc.org.libc_package.TElf64_Libᴛ1;
+global using TElf64_Lib = go.modernc.org.libc_package.TElf32_Libᴛ1;
 global using TElf32_Conflict = uint;
 global using TElf_MIPS_ABIFlags_v0 = go.modernc.org.libc_package.TElf_MIPS_ABIFlags_v0ᴛ1;
 global using Tsyscall_arg_t = long;
@@ -344,7 +344,7 @@ global using ___ns_key_types = int;
 global using Tns_cert_types = int;
 global using ___ns_cert_types = int;
 global using THEADER = go.modernc.org.libc_package.THEADERᴛ1;
-global using Timaxdiv_t = go.modernc.org.libc_package.Timaxdiv_tᴛ1;
+global using Timaxdiv_t = go.modernc.org.libc_package.Tldiv_tᴛ1;
 global using Tin_port_t = ushort;
 global using Tin_addr_t = uint;
 global using Tin_addr = go.modernc.org.libc_package.Tin_addrᴛ1;
@@ -7719,11 +7719,6 @@ partial struct TElf32_Syminfoᴛ1 /*dyn*/ {
     public TElf32_Half Fsi_flags;
 }
 
-partial struct TElf64_Syminfoᴛ1 /*dyn*/ {
-    public TElf64_Half Fsi_boundto;
-    public TElf64_Half Fsi_flags;
-}
-
 partial struct TElf32_Relᴛ1 /*dyn*/ {
     public TElf32_Addr Fr_offset;
     public TElf32_Word Fr_info;
@@ -7798,24 +7793,9 @@ partial struct TElf32_Verdefᴛ1 /*dyn*/ {
     public TElf32_Word Fvd_next;
 }
 
-partial struct TElf64_Verdefᴛ1 /*dyn*/ {
-    public TElf64_Half Fvd_version;
-    public TElf64_Half Fvd_flags;
-    public TElf64_Half Fvd_ndx;
-    public TElf64_Half Fvd_cnt;
-    public TElf64_Word Fvd_hash;
-    public TElf64_Word Fvd_aux;
-    public TElf64_Word Fvd_next;
-}
-
 partial struct TElf32_Verdauxᴛ1 /*dyn*/ {
     public TElf32_Word Fvda_name;
     public TElf32_Word Fvda_next;
-}
-
-partial struct TElf64_Verdauxᴛ1 /*dyn*/ {
-    public TElf64_Word Fvda_name;
-    public TElf64_Word Fvda_next;
 }
 
 partial struct TElf32_Verneedᴛ1 /*dyn*/ {
@@ -7826,28 +7806,12 @@ partial struct TElf32_Verneedᴛ1 /*dyn*/ {
     public TElf32_Word Fvn_next;
 }
 
-partial struct TElf64_Verneedᴛ1 /*dyn*/ {
-    public TElf64_Half Fvn_version;
-    public TElf64_Half Fvn_cnt;
-    public TElf64_Word Fvn_file;
-    public TElf64_Word Fvn_aux;
-    public TElf64_Word Fvn_next;
-}
-
 partial struct TElf32_Vernauxᴛ1 /*dyn*/ {
     public TElf32_Word Fvna_hash;
     public TElf32_Half Fvna_flags;
     public TElf32_Half Fvna_other;
     public TElf32_Word Fvna_name;
     public TElf32_Word Fvna_next;
-}
-
-partial struct TElf64_Vernauxᴛ1 /*dyn*/ {
-    public TElf64_Word Fvna_hash;
-    public TElf64_Half Fvna_flags;
-    public TElf64_Half Fvna_other;
-    public TElf64_Word Fvna_name;
-    public TElf64_Word Fvna_next;
 }
 
 partial struct TElf32_auxv_tᴛ1_Fa_un /*dyn*/ {
@@ -7872,12 +7836,6 @@ partial struct TElf32_Nhdrᴛ1 /*dyn*/ {
     public TElf32_Word Fn_namesz;
     public TElf32_Word Fn_descsz;
     public TElf32_Word Fn_type;
-}
-
-partial struct TElf64_Nhdrᴛ1 /*dyn*/ {
-    public TElf64_Word Fn_namesz;
-    public TElf64_Word Fn_descsz;
-    public TElf64_Word Fn_type;
 }
 
 partial struct TElf32_Moveᴛ1 /*dyn*/ {
@@ -7935,14 +7893,6 @@ partial struct TElf32_Libᴛ1 /*dyn*/ {
     public TElf32_Word Fl_checksum;
     public TElf32_Word Fl_version;
     public TElf32_Word Fl_flags;
-}
-
-partial struct TElf64_Libᴛ1 /*dyn*/ {
-    public TElf64_Word Fl_name;
-    public TElf64_Word Fl_time_stamp;
-    public TElf64_Word Fl_checksum;
-    public TElf64_Word Fl_version;
-    public TElf64_Word Fl_flags;
 }
 
 partial struct TElf_MIPS_ABIFlags_v0ᴛ1 /*dyn*/ {
@@ -8107,7 +8057,7 @@ _2:;
         }
         r = (int64)cnt; goto ᒐdone;
     }
-    if (exprᴛ1 == ((-Int32FromInt32(256) | Int32FromInt32(8)) & Int32FromInt32(255))) { matchᴛ1 = true;
+    if (!matchᴛ1 && exprᴛ1 == ((-Int32FromInt32(256) | Int32FromInt32(8)) & Int32FromInt32(255))) { matchᴛ1 = true;
         fallthrough = true;
     }
     if (fallthrough || !matchᴛ1 && exprᴛ1 == ((-Int32FromInt32(256) | Int32FromInt32(9)) & Int32FromInt32(255))) { matchᴛ1 = true;
@@ -8131,7 +8081,7 @@ _2:;
         }
         r = Int64FromUint64(v1); goto ᒐdone;
     }
-    if (exprᴛ1 == ((-Int32FromInt32(256) | Int32FromInt32(12)) & Int32FromInt32(255))) { matchᴛ1 = true;
+    if (!matchᴛ1 && exprᴛ1 == ((-Int32FromInt32(256) | Int32FromInt32(12)) & Int32FromInt32(255))) { matchᴛ1 = true;
         fallthrough = true;
     }
     if (fallthrough || !matchᴛ1 && exprᴛ1 == ((-Int32FromInt32(256) | Int32FromInt32(13)) & Int32FromInt32(255))) {
@@ -8146,7 +8096,7 @@ _2:;
         }
         r = val; goto ᒐdone;
     }
-    if (exprᴛ1 == ((-Int32FromInt32(256) | Int32FromInt32(10)) & Int32FromInt32(255))) { matchᴛ1 = true;
+    if (!matchᴛ1 && exprᴛ1 == ((-Int32FromInt32(256) | Int32FromInt32(10)) & Int32FromInt32(255))) { matchᴛ1 = true;
         r = 0; goto ᒐdone;
     }
 
@@ -109506,12 +109456,12 @@ internal static Tuint32_t /*r*/ _top16(ref TLS tls, float64 x) {
     return (uint32)((builtin.bitcast<float64, Tuint64_t>(x) >> (int)((int32)48)));
 }
 
-[global::go.golib.GoInlineLayout(Size = 16, Align = 8), StructLayout(LayoutKind.Explicit, Size = 16)] internal partial struct Xlog_type /*dyn*/ {
+[global::go.golib.GoInlineLayout(Size = 16, Align = 8), StructLayout(LayoutKind.Explicit, Size = 16)] public partial struct Xlog_type /*dyn*/ {
     [FieldOffset(0)] public float64 Finvc;
     [FieldOffset(8)] public float64 Flogc;
 }
 
-[global::go.golib.GoInlineLayout(Size = 16, Align = 8), StructLayout(LayoutKind.Explicit, Size = 16)] internal partial struct Xlog_typeᴛ1 /*dyn*/ {
+[global::go.golib.GoInlineLayout(Size = 16, Align = 8), StructLayout(LayoutKind.Explicit, Size = 16)] public partial struct Xlog_typeᴛ1 /*dyn*/ {
     [FieldOffset(0)] public float64 Fchi;
     [FieldOffset(8)] public float64 Fclo;
 }
@@ -110233,23 +110183,15 @@ _15:
     r1 = v1; goto ᒐdone;
 } catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } ᒐdone: return r1; }
 
-[global::go.golib.GoInlineLayout(Size = 16, Align = 8), StructLayout(LayoutKind.Explicit, Size = 16)] partial struct Tlog2_dataᴛ1_Ftab /*dyn*/ {
-    [FieldOffset(0)] public float64 Finvc;
-    [FieldOffset(8)] public float64 Flogc;
-}
 
-[global::go.golib.GoInlineLayout(Size = 16, Align = 8), StructLayout(LayoutKind.Explicit, Size = 16)] partial struct Tlog2_dataᴛ1_Ftab2 /*dyn*/ {
-    [FieldOffset(0)] public float64 Fchi;
-    [FieldOffset(8)] public float64 Fclo;
-}
 
 [global::go.golib.GoInlineLayout(Size = 2192, Align = 8), StructLayout(LayoutKind.Explicit, Size = 2192)] partial struct Tlog2_dataᴛ1 /*dyn*/ {
     [FieldOffset(0)] public float64 Finvln2hi;
     [FieldOffset(8)] public float64 Finvln2lo;
     [FieldOffset(16)] public array6<float64> Fpoly;
     [FieldOffset(64)] public array10<float64> Fpoly1;
-    [FieldOffset(144)] public array64<Tlog2_dataᴛ1_Ftab> Ftab;
-    [FieldOffset(1168)] public array64<Tlog2_dataᴛ1_Ftab2> Ftab2;
+    [FieldOffset(144)] public array64<Xlog_type> Ftab;
+    [FieldOffset(1168)] public array64<Xlog_typeᴛ1> Ftab2;
 }
 
 public static UntypedInt LOG2F_POLY_ORDER => 4;
@@ -110309,8 +110251,8 @@ public static partial float32 /*r1*/ Xlog2f(ж<TLS> tls, float32 x1) { float32 r
     top = (Tuint32_t)(tmp & (uint32)0xff800000U);
     iz = ix - top;
     k = Int32FromUint32(tmp) >> (int)((int32)23);
-    invc = (@unsafe.Pointer.To<Tlog2_dataᴛ1_Ftab>(__ccgo_ptr((uintptr)ᏑX__log2f_data + (uintptr)i * 16))).Value.Finvc;
-    logc = (@unsafe.Pointer.To<Tlog2_dataᴛ1_Ftab>(__ccgo_ptr((uintptr)ᏑX__log2f_data + (uintptr)i * 16))).Value.Flogc;
+    invc = (@unsafe.Pointer.To<Xlog_type>(__ccgo_ptr((uintptr)ᏑX__log2f_data + (uintptr)i * 16))).Value.Finvc;
+    logc = (@unsafe.Pointer.To<Xlog_type>(__ccgo_ptr((uintptr)ᏑX__log2f_data + (uintptr)i * 16))).Value.Flogc;
     z = (float64)(builtin.bitcast<Tuint32_t, float32>(iz));
     r = ((Tdouble_t)(z * invc)) - Float64FromInt32(1);
     y0 = logc + (float64)k;
@@ -110330,7 +110272,7 @@ _3:
 
 
 [global::go.golib.GoInlineLayout(Size = 288, Align = 8), StructLayout(LayoutKind.Explicit, Size = 288)] partial struct Tlog2f_dataᴛ1 /*dyn*/ {
-    [FieldOffset(0)] public array16<Tlog2_dataᴛ1_Ftab> Ftab;
+    [FieldOffset(0)] public array16<Xlog_type> Ftab;
     [FieldOffset(256)] public array4<float64> Fpoly;
 }
 
@@ -110353,8 +110295,8 @@ partial struct Tlog_dataᴛ1 /*dyn*/ {
     public float64 Fln2lo;
     public array<float64> Fpoly = new(5);
     public array<float64> Fpoly1 = new(11);
-    public array<Tlog2_dataᴛ1_Ftab> Ftab = new(128);
-    public array<Tlog2_dataᴛ1_Ftab2> Ftab2 = new(128);
+    public array<Xlog_type> Ftab = new(128);
+    public array<Xlog_typeᴛ1> Ftab2 = new(128);
 }
 
 [global::go.golib.GoInlineLayout(Size = 8, Align = 8), StructLayout(LayoutKind.Explicit, Size = 8)] internal partial struct Xlogb___u /*dyn*/ {
@@ -110497,8 +110439,8 @@ public static partial float32 /*r1*/ Xlogf(ж<TLS> tls, float32 x1) { float32 r1
     i = Int32FromUint32((tmp >> (int)(Int32FromInt32(23) - Int32FromInt32(LOGF_TABLE_BITS))) % Uint32FromInt32(Int32FromInt32(1).Lsh((int64)(Int32FromInt32(LOGF_TABLE_BITS)))));
     k = Int32FromUint32(tmp) >> (int)((int32)23);
     iz = ix - (Tuint32_t)(tmp & (uint32)0xff800000U);
-    invc = (@unsafe.Pointer.To<Tlog2_dataᴛ1_Ftab>(__ccgo_ptr((uintptr)ᏑX__logf_data + (uintptr)i * 16))).Value.Finvc;
-    logc = (@unsafe.Pointer.To<Tlog2_dataᴛ1_Ftab>(__ccgo_ptr((uintptr)ᏑX__logf_data + (uintptr)i * 16))).Value.Flogc;
+    invc = (@unsafe.Pointer.To<Xlog_type>(__ccgo_ptr((uintptr)ᏑX__logf_data + (uintptr)i * 16))).Value.Finvc;
+    logc = (@unsafe.Pointer.To<Xlog_type>(__ccgo_ptr((uintptr)ᏑX__logf_data + (uintptr)i * 16))).Value.Flogc;
     z = (float64)(builtin.bitcast<Tuint32_t, float32>(iz));
     r = ((Tdouble_t)(z * invc)) - Float64FromInt32(1);
     y0 = logc + ((Tdouble_t)((float64)k * X__logf_data.Fln2));
@@ -110517,7 +110459,7 @@ _3:
 
 
 [global::go.golib.GoInlineLayout(Size = 288, Align = 8), StructLayout(LayoutKind.Explicit, Size = 288)] partial struct Tlogf_dataᴛ1 /*dyn*/ {
-    [FieldOffset(0)] public array16<Tlog2_dataᴛ1_Ftab> Ftab;
+    [FieldOffset(0)] public array16<Xlog_type> Ftab;
     [FieldOffset(256)] public float64 Fln2;
     [FieldOffset(264)] public array3<float64> Fpoly;
 }
@@ -111113,7 +111055,7 @@ internal static Tuint32_t /*r*/ _top124(ref TLS tls, float64 x) {
     return (uint32)((builtin.bitcast<float64, Tuint64_t>(x) >> (int)((int32)52)));
 }
 
-internal partial struct _log_inline_type /*dyn*/ {
+public partial struct _log_inline_type /*dyn*/ {
     public float64 Finvc;
     public float64 Fpad;
     public float64 Flogc;
@@ -111515,18 +111457,12 @@ _9:
 
 public static UntypedInt N9 => 128;
 
-partial struct Tpow_log_dataᴛ1_Ftab /*dyn*/ {
-    public float64 Finvc;
-    public float64 Fpad;
-    public float64 Flogc;
-    public float64 Flogctail;
-}
 
 partial struct Tpow_log_dataᴛ1 /*dyn*/ {
     public float64 Fln2hi;
     public float64 Fln2lo;
     public array<float64> Fpoly = new(7);
-    public array<Tpow_log_dataᴛ1_Ftab> Ftab = new(128);
+    public array<_log_inline_type> Ftab = new(128);
 }
 
 public static UntypedInt OFF3 => 1060306944;
@@ -111560,8 +111496,8 @@ internal static Tdouble_t /*r1*/ _log2_inline(ref TLS tls, Tuint32_t ix) {
     top = (Tuint32_t)(tmp & (uint32)0xff800000U);
     iz = ix - top;
     k = Int32FromUint32(top).Rsh((int64)(Int32FromInt32(23) - Int32FromInt32(POWF_SCALE_BITS)));
-    invc = (@unsafe.Pointer.To<Tlog2_dataᴛ1_Ftab>(__ccgo_ptr((uintptr)ᏑX__powf_log2_data + (uintptr)i * 16))).Value.Finvc;
-    logc = (@unsafe.Pointer.To<Tlog2_dataᴛ1_Ftab>(__ccgo_ptr((uintptr)ᏑX__powf_log2_data + (uintptr)i * 16))).Value.Flogc;
+    invc = (@unsafe.Pointer.To<Xlog_type>(__ccgo_ptr((uintptr)ᏑX__powf_log2_data + (uintptr)i * 16))).Value.Finvc;
+    logc = (@unsafe.Pointer.To<Xlog_type>(__ccgo_ptr((uintptr)ᏑX__powf_log2_data + (uintptr)i * 16))).Value.Flogc;
     z = (float64)(builtin.bitcast<Tuint32_t, float32>(iz));
     r = ((Tdouble_t)(z * invc)) - Float64FromInt32(1);
     y0 = logc + (float64)k;
@@ -111750,7 +111686,7 @@ _3:
 
 
 [global::go.golib.GoInlineLayout(Size = 296, Align = 8), StructLayout(LayoutKind.Explicit, Size = 296)] partial struct Tpowf_log2_dataᴛ1 /*dyn*/ {
-    [FieldOffset(0)] public array16<Tlog2_dataᴛ1_Ftab> Ftab;
+    [FieldOffset(0)] public array16<Xlog_type> Ftab;
     [FieldOffset(256)] public array5<float64> Fpoly;
 }
 
@@ -119560,11 +119496,6 @@ partial struct THEADERᴛ1 /*dyn*/ {
     public uint32 F__ccgo0;
     public uint32 F__ccgo4;
     public uint32 F__ccgo8;
-}
-
-public partial struct Timaxdiv_tᴛ1 /*dyn*/ {
-    public Tintmax_t Fquot;
-    public Tintmax_t Frem;
 }
 
 [global::go.golib.GoInlineLayout(Size = 4, Align = 4), StructLayout(LayoutKind.Explicit, Size = 4)] public partial struct Tin_addrᴛ1 /*dyn*/ {
@@ -156280,7 +156211,7 @@ public static readonly ж<Tlog2_data> ᏑX__log2_data = new StaticBox<Tlog2_data
         (float64)0.1603032746063156D, 
         -Float64FromFloat64(0.14483316576701266D), 
         (float64)0.13046826811283835D),
-    Ftab: new array64<Tlog2_dataᴛ1_Ftab>(
+    Ftab: new array64<Xlog_type>(
         new(
             Finvc: (float64)1.4463276106642393D,
             Flogc: -Float64FromFloat64(0.5323943771486483D)
@@ -156537,7 +156468,7 @@ public static readonly ж<Tlog2_data> ᏑX__log2_data = new StaticBox<Tlog2_data
             Finvc: (float64)0.7314286113178112D,
             Flogc: (float64)0.45121103315341315D
         )),
-    Ftab2: new array64<Tlog2_dataᴛ1_Ftab2>(
+    Ftab2: new array64<Xlog_typeᴛ1>(
         new(
             Fchi: (float64)0.6914062848739648D,
             Fclo: (float64)4.339971893418182e-17D
@@ -156798,7 +156729,7 @@ public static readonly ж<Tlog2_data> ᏑX__log2_data = new StaticBox<Tlog2_data
 public static ref Tlog2_data X__log2_data => ref ((StaticBox<Tlog2_data>)ᏑX__log2_data).ValueSlot;
 
 public static readonly ж<Tlog2f_data> ᏑX__log2f_data = new StaticBox<Tlog2f_data>(new Tlog2f_data(
-    Ftab: new array16<Tlog2_dataᴛ1_Ftab>(
+    Ftab: new array16<Xlog_type>(
         new(
             Finvc: (float64)1.398907162146528D,
             Flogc: -Float64FromFloat64(0.48430022186289673D)
@@ -156893,7 +156824,7 @@ public static readonly ж<Tlog_data> ᏑX__log_data = new StaticBox<Tlog_data>(n
         [9] = (float64)0.09181994006195467D,
         [10] = -Float64FromFloat64(0.08328363062289341D)
     },
-    Ftab: new array<Tlog2_dataᴛ1_Ftab>(128){
+    Ftab: new array<Xlog_type>(128){
         [0] = new(
             Finvc: (float64)1.4504249240398293D,
             Flogc: -Float64FromFloat64(0.3718565645633589D)
@@ -157407,7 +157338,7 @@ public static readonly ж<Tlog_data> ᏑX__log_data = new StaticBox<Tlog_data>(n
             Flogc: (float64)0.31560871301871884D
         )
     },
-    Ftab2: new array<Tlog2_dataᴛ1_Ftab2>(128){
+    Ftab2: new array<Xlog_typeᴛ1>(128){
         [0] = new(
             Fchi: (float64)0.6894531274426304D,
             Fclo: (float64)2.60290652810535e-17D
@@ -157925,7 +157856,7 @@ public static readonly ж<Tlog_data> ᏑX__log_data = new StaticBox<Tlog_data>(n
 public static ref Tlog_data X__log_data => ref ((StaticBox<Tlog_data>)ᏑX__log_data).ValueSlot;
 
 public static readonly ж<Tlogf_data> ᏑX__logf_data = new StaticBox<Tlogf_data>(new Tlogf_data(
-    Ftab: new array16<Tlog2_dataᴛ1_Ftab>(
+    Ftab: new array16<Xlog_type>(
         new(
             Finvc: (float64)1.398907162146528D,
             Flogc: -Float64FromFloat64(0.33569133332882284D)
@@ -158015,7 +157946,7 @@ public static readonly ж<Tpow_log_data> ᏑX__pow_log_data = new StaticBox<Tpow
         [5] = (float64)(Float64FromFloat64(0.14286370355743763D) * (float64)(-Int32FromInt32(8))),
         [6] = (float64)(-Float64FromFloat64(0.12500519079594427D) * (float64)(-Int32FromInt32(8)))
     },
-    Ftab: new array<Tpow_log_dataᴛ1_Ftab>(128){
+    Ftab: new array<_log_inline_type>(128){
         [0] = new(
             Finvc: (float64)1.4140625D,
             Flogc: -Float64FromFloat64(0.3464667673462145D),
@@ -158657,7 +158588,7 @@ public static readonly ж<Tpow_log_data> ᏑX__pow_log_data = new StaticBox<Tpow
 public static ref Tpow_log_data X__pow_log_data => ref ((StaticBox<Tpow_log_data>)ᏑX__pow_log_data).ValueSlot;
 
 public static readonly ж<Tpowf_log2_data> ᏑX__powf_log2_data = new StaticBox<Tpowf_log2_data>(new Tpowf_log2_data(
-    Ftab: new array16<Tlog2_dataᴛ1_Ftab>(
+    Ftab: new array16<Xlog_type>(
         new(
             Finvc: (float64)1.398907162146528D,
             Flogc: (float64)(-Float64FromFloat64(0.48430022186289673D) * (float64)(Int32FromInt32(1).Lsh((int64)(Int32FromInt32(POWF_SCALE_BITS)))))

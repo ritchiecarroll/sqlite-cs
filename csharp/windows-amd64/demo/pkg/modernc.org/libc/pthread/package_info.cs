@@ -40,7 +40,7 @@ using static go.modernc.org.libc.pthread_package;
 [assembly: GoDynamicTypeLift("7374727563747b4673636865645f7072696f7269747920696e7433327d", "Sched_paramᴛ1")]
 [assembly: GoDynamicTypeLift("7374727563747b4674696d65206d6f6465726e632e6f72672f6c6962632f707468726561642e54696d655f743b20466d696c6c69746d2075696e7431363b204674696d657a6f6e6520696e7431363b2046647374666c616720696e7431363b20465f5f6363676f5f70616431205b325d627974657d", "Timebᴛ1")]
 [assembly: GoDynamicTypeLift("7374727563747b4674696d65206d6f6465726e632e6f72672f6c6962632f707468726561642e585f5f74696d6533325f743b20466d696c6c69746d2075696e7431363b204674696d657a6f6e6520696e7431363b2046647374666c616720696e7431363b20465f5f6363676f5f70616431205b325d627974657d", "X__timeb32ᴛ1")]
-[assembly: GoDynamicTypeLift("7374727563747b4674696d65206d6f6465726e632e6f72672f6c6962632f707468726561642e585f5f74696d6536345f743b20466d696c6c69746d2075696e7431363b204674696d657a6f6e6520696e7431363b2046647374666c616720696e7431363b20465f5f6363676f5f70616431205b325d627974657d", "X__timeb64ᴛ1")]
+[assembly: GoDynamicTypeLift("7374727563747b4674696d65206d6f6465726e632e6f72672f6c6962632f707468726561642e585f5f74696d6536345f743b20466d696c6c69746d2075696e7431363b204674696d657a6f6e6520696e7431363b2046647374666c616720696e7431363b20465f5f6363676f5f70616431205b325d627974657d", "Timebᴛ1")]
 [assembly: GoDynamicTypeLift("7374727563747b4674765f736563206d6f6465726e632e6f72672f6c6962632f707468726561642e54696d655f743b204674765f6e73656320696e7433323b20465f5f6363676f5f70616431205b345d627974657d", "Timespecᴛ1")]
 [assembly: GoDynamicTypeLift("7374727563747b46774c616e67756167652075696e7431363b204677436f756e7472792075696e7431363b204677436f6465506167652075696e7431367d", "TagLC_IDᴛ1")]
 [assembly: GoTypeAlias("Clockid_t", "int")]
@@ -103,7 +103,7 @@ using static go.modernc.org.libc.pthread_package;
 [assembly: GoTypeAlias("X__time32_t", "int")]
 [assembly: GoTypeAlias("X__time64_t", "long")]
 [assembly: GoTypeAlias("X__timeb32", "go.modernc.org.libc.pthread_package.X__timeb32ᴛ1")]
-[assembly: GoTypeAlias("X__timeb64", "go.modernc.org.libc.pthread_package.X__timeb64ᴛ1")]
+[assembly: GoTypeAlias("X__timeb64", "go.modernc.org.libc.pthread_package.Timebᴛ1")]
 [assembly: GoTypeAlias("X__uint128_t", "go.modernc.org.libc.pthread_package.X__uint128_tᴛ1")]
 [assembly: GoTypeAlias("X_dev_t", "uint")]
 [assembly: GoTypeAlias("X_ino_t", "ushort")]
@@ -168,7 +168,6 @@ public static partial class pthread_package
     [GoValueClone("F__ccgo_pad1")] public partial struct Timespecᴛ1 {}
     public partial struct X__int128_tᴛ1 {}
     [GoValueClone("F__ccgo_pad1")] public partial struct X__timeb32ᴛ1 {}
-    [GoValueClone("F__ccgo_pad1")] public partial struct X__timeb64ᴛ1 {}
     public partial struct X__uint128_tᴛ1 {}
     public partial struct X_onexit_table_t1ᴛ1 {}
     public partial struct X_pthread_cleanup1ᴛ1 {}

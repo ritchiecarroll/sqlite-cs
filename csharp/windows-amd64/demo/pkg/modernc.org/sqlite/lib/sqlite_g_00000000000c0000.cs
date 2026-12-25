@@ -22,7 +22,7 @@ global using ACL_REVISION_INFORMATION = go.modernc.org.sqlite.lib.sqlite3_packag
 global using ACL_SIZE_INFORMATION = go.modernc.org.sqlite.lib.sqlite3_package.TACL_SIZE_INFORMATIONᴛ1;
 global using ACTCTX = go.modernc.org.sqlite.lib.sqlite3_package.TACTCTXᴛ1;
 global using ACTCTXA = go.modernc.org.sqlite.lib.sqlite3_package.TACTCTXᴛ1;
-global using ACTCTXW = go.modernc.org.sqlite.lib.sqlite3_package.TACTCTXWᴛ1;
+global using ACTCTXW = go.modernc.org.sqlite.lib.sqlite3_package.TACTCTXᴛ1;
 global using ACTCTX_COMPATIBILITY_ELEMENT_TYPE = int;
 global using ACTCTX_REQUESTED_RUN_LEVEL = int;
 global using ACTCTX_SECTION_KEYED_DATA = go.modernc.org.sqlite.lib.sqlite3_package.TACTCTX_SECTION_KEYED_DATAᴛ1;
@@ -39,7 +39,7 @@ global using ACTIVATION_CONTEXT_RUN_LEVEL_INFORMATION = go.modernc.org.sqlite.li
 global using ADAPTER_STATUS = go.modernc.org.sqlite.lib.sqlite3_package.TADAPTER_STATUSᴛ1;
 global using ADDJOB_INFO_1 = go.modernc.org.sqlite.lib.sqlite3_package.TADDJOB_INFO_1ᴛ1;
 global using ADDJOB_INFO_1A = go.modernc.org.sqlite.lib.sqlite3_package.TADDJOB_INFO_1ᴛ1;
-global using ADDJOB_INFO_1W = go.modernc.org.sqlite.lib.sqlite3_package.TADDJOB_INFO_1Wᴛ1;
+global using ADDJOB_INFO_1W = go.modernc.org.sqlite.lib.sqlite3_package.TADDJOB_INFO_1ᴛ1;
 global using ADMINISTRATOR_POWER_POLICY = go.modernc.org.sqlite.lib.sqlite3_package.TADMINISTRATOR_POWER_POLICYᴛ1;
 global using ADVF = int;
 global using ALG_ID = uint;
@@ -355,10 +355,10 @@ global using CHARSETINFO = go.modernc.org.sqlite.lib.sqlite3_package.TCHARSETINF
 global using CHAR_INFO = go.modernc.org.sqlite.lib.sqlite3_package.TCHAR_INFOᴛ1;
 global using CHOOSECOLOR = go.modernc.org.sqlite.lib.sqlite3_package.TCHOOSECOLORᴛ1;
 global using CHOOSECOLORA = go.modernc.org.sqlite.lib.sqlite3_package.TCHOOSECOLORᴛ1;
-global using CHOOSECOLORW = go.modernc.org.sqlite.lib.sqlite3_package.TCHOOSECOLORWᴛ1;
+global using CHOOSECOLORW = go.modernc.org.sqlite.lib.sqlite3_package.TCHOOSECOLORᴛ1;
 global using CHOOSEFONT = go.modernc.org.sqlite.lib.sqlite3_package.TCHOOSEFONTᴛ1;
 global using CHOOSEFONTA = go.modernc.org.sqlite.lib.sqlite3_package.TCHOOSEFONTᴛ1;
-global using CHOOSEFONTW = go.modernc.org.sqlite.lib.sqlite3_package.TCHOOSEFONTWᴛ1;
+global using CHOOSEFONTW = go.modernc.org.sqlite.lib.sqlite3_package.TCHOOSEFONTᴛ1;
 global using CIEXYZ = go.modernc.org.sqlite.lib.sqlite3_package.TCIEXYZᴛ1;
 global using CIEXYZTRIPLE = go.modernc.org.sqlite.lib.sqlite3_package.TCIEXYZTRIPLEᴛ1;
 global using CIP_STATUS = int;
@@ -413,7 +413,7 @@ global using CMSG_MAIL_LIST_RECIPIENT_ENCODE_INFO = go.modernc.org.sqlite.lib.sq
 global using CMSG_MAIL_LIST_RECIPIENT_INFO = go.modernc.org.sqlite.lib.sqlite3_package.TCMSG_MAIL_LIST_RECIPIENT_INFOᴛ1;
 global using CMSG_RC2_AUX_INFO = go.modernc.org.sqlite.lib.sqlite3_package.TCMSG_RC2_AUX_INFOᴛ1;
 global using CMSG_RC4_AUX_INFO = go.modernc.org.sqlite.lib.sqlite3_package.TCMSG_RC2_AUX_INFOᴛ1;
-global using CMSG_RECIPIENT_ENCODE_INFO = go.modernc.org.sqlite.lib.sqlite3_package.TCMSG_RECIPIENT_ENCODE_INFOᴛ1;
+global using CMSG_RECIPIENT_ENCODE_INFO = go.modernc.org.sqlite.lib.sqlite3_package.TCMSG_CMS_RECIPIENT_INFOᴛ1;
 global using CMSG_RECIPIENT_ENCRYPTED_KEY_ENCODE_INFO = go.modernc.org.sqlite.lib.sqlite3_package.TCMSG_RECIPIENT_ENCRYPTED_KEY_ENCODE_INFOᴛ1;
 global using CMSG_RECIPIENT_ENCRYPTED_KEY_INFO = go.modernc.org.sqlite.lib.sqlite3_package.TCMSG_RECIPIENT_ENCRYPTED_KEY_INFOᴛ1;
 global using CMSG_SIGNED_AND_ENVELOPED_ENCODE_INFO = go.modernc.org.sqlite.lib.sqlite3_package.TCMSG_SIGNED_AND_ENVELOPED_ENCODE_INFOᴛ1;
@@ -442,7 +442,7 @@ global using COMMPROP = go.modernc.org.sqlite.lib.sqlite3_package.TCOMMPROPᴛ1;
 global using COMMTIMEOUTS = go.modernc.org.sqlite.lib.sqlite3_package.TCOMMTIMEOUTSᴛ1;
 global using COMM_FAULT_OFFSETS = go.modernc.org.sqlite.lib.sqlite3_package.TCOMM_FAULT_OFFSETSᴛ1;
 global using COMPACT_VIRTUAL_DISK_FLAG = int;
-global using COMPACT_VIRTUAL_DISK_PARAMETERS = go.modernc.org.sqlite.lib.sqlite3_package.TCOMPACT_VIRTUAL_DISK_PARAMETERSᴛ1;
+global using COMPACT_VIRTUAL_DISK_PARAMETERS = go.modernc.org.sqlite.lib.sqlite3_package.TATTACH_VIRTUAL_DISK_PARAMETERSᴛ1;
 global using COMPACT_VIRTUAL_DISK_VERSION = int;
 global using COMPAREITEMSTRUCT = go.modernc.org.sqlite.lib.sqlite3_package.TCOMPAREITEMSTRUCTᴛ1;
 global using COMPARTMENT_ID = int;
@@ -456,7 +456,7 @@ global using CONDITION_VARIABLE = go.modernc.org.sqlite.lib.sqlite3_package.TCON
 global using CONFIRMSAFETY = go.modernc.org.sqlite.lib.sqlite3_package.TCONFIRMSAFETYᴛ1;
 global using CONNECTDLGSTRUCT = go.modernc.org.sqlite.lib.sqlite3_package.TCONNECTDLGSTRUCTᴛ1;
 global using CONNECTDLGSTRUCTA = go.modernc.org.sqlite.lib.sqlite3_package.TCONNECTDLGSTRUCTᴛ1;
-global using CONNECTDLGSTRUCTW = go.modernc.org.sqlite.lib.sqlite3_package.TCONNECTDLGSTRUCTWᴛ1;
+global using CONNECTDLGSTRUCTW = go.modernc.org.sqlite.lib.sqlite3_package.TCONNECTDLGSTRUCTᴛ1;
 global using CONSOLE_CURSOR_INFO = go.modernc.org.sqlite.lib.sqlite3_package.TCONSOLE_CURSOR_INFOᴛ1;
 global using CONSOLE_FONT_INFO = go.modernc.org.sqlite.lib.sqlite3_package.TCONSOLE_FONT_INFOᴛ1;
 global using CONSOLE_FONT_INFOEX = go.modernc.org.sqlite.lib.sqlite3_package.TCONSOLE_FONT_INFOEXᴛ1;
@@ -491,7 +491,7 @@ global using CPS_URLS = go.modernc.org.sqlite.lib.sqlite3_package.TCPS_URLSᴛ1;
 global using CREATEFILE2_EXTENDED_PARAMETERS = go.modernc.org.sqlite.lib.sqlite3_package.TCREATEFILE2_EXTENDED_PARAMETERSᴛ1;
 global using CREATESTRUCT = go.modernc.org.sqlite.lib.sqlite3_package.TCREATESTRUCTᴛ1;
 global using CREATESTRUCTA = go.modernc.org.sqlite.lib.sqlite3_package.TCREATESTRUCTᴛ1;
-global using CREATESTRUCTW = go.modernc.org.sqlite.lib.sqlite3_package.TCREATESTRUCTWᴛ1;
+global using CREATESTRUCTW = go.modernc.org.sqlite.lib.sqlite3_package.TCREATESTRUCTᴛ1;
 global using CREATE_DISK = go.modernc.org.sqlite.lib.sqlite3_package.TCREATE_DISKᴛ1;
 global using CREATE_DISK_GPT = go.modernc.org.sqlite.lib.sqlite3_package.TCREATE_DISK_GPTᴛ1;
 global using CREATE_DISK_MBR = go.modernc.org.sqlite.lib.sqlite3_package.TCREATE_DISK_MBRᴛ1;
@@ -532,11 +532,11 @@ global using CRYPT_ATTR_BLOB = go.modernc.org.sqlite.lib.sqlite3_package.TCERT_B
 global using CRYPT_BIT_BLOB = go.modernc.org.sqlite.lib.sqlite3_package.TCRYPT_BIT_BLOBᴛ1;
 global using CRYPT_BLOB_ARRAY = go.modernc.org.sqlite.lib.sqlite3_package.TCRYPT_BLOB_ARRAYᴛ1;
 global using CRYPT_CONTENT_INFO = go.modernc.org.sqlite.lib.sqlite3_package.TCRYPT_CONTENT_INFOᴛ1;
-global using CRYPT_CONTENT_INFO_SEQUENCE_OF_ANY = go.modernc.org.sqlite.lib.sqlite3_package.TCRYPT_CONTENT_INFO_SEQUENCE_OF_ANYᴛ1;
+global using CRYPT_CONTENT_INFO_SEQUENCE_OF_ANY = go.modernc.org.sqlite.lib.sqlite3_package.TCRYPT_ATTRIBUTEᴛ1;
 global using CRYPT_CONTEXTS = go.modernc.org.sqlite.lib.sqlite3_package.TCRYPT_CONTEXTSᴛ1;
-global using CRYPT_CONTEXT_CONFIG = go.modernc.org.sqlite.lib.sqlite3_package.TCRYPT_CONTEXT_CONFIGᴛ1;
+global using CRYPT_CONTEXT_CONFIG = go.modernc.org.sqlite.lib.sqlite3_package.TAUTHENTICATEINFOᴛ1;
 global using CRYPT_CONTEXT_FUNCTIONS = go.modernc.org.sqlite.lib.sqlite3_package.TCRYPT_CONTEXT_FUNCTIONSᴛ1;
-global using CRYPT_CONTEXT_FUNCTION_CONFIG = go.modernc.org.sqlite.lib.sqlite3_package.TCRYPT_CONTEXT_CONFIGᴛ1;
+global using CRYPT_CONTEXT_FUNCTION_CONFIG = go.modernc.org.sqlite.lib.sqlite3_package.TAUTHENTICATEINFOᴛ1;
 global using CRYPT_CONTEXT_FUNCTION_PROVIDERS = go.modernc.org.sqlite.lib.sqlite3_package.TCRYPT_CONTEXT_FUNCTION_PROVIDERSᴛ1;
 global using CRYPT_CREDENTIALS = go.modernc.org.sqlite.lib.sqlite3_package.TCRYPT_CREDENTIALSᴛ1;
 global using CRYPT_CSP_PROVIDER = go.modernc.org.sqlite.lib.sqlite3_package.TCRYPT_CSP_PROVIDERᴛ1;
@@ -573,7 +573,7 @@ global using CRYPT_OID_FUNC_ENTRY = go.modernc.org.sqlite.lib.sqlite3_package.TC
 global using CRYPT_OID_INFO = go.modernc.org.sqlite.lib.sqlite3_package.TCCRYPT_OID_INFOᴛ1;
 global using CRYPT_PASSWORD_CREDENTIALS = go.modernc.org.sqlite.lib.sqlite3_package.TCRYPT_PASSWORD_CREDENTIALSᴛ1;
 global using CRYPT_PASSWORD_CREDENTIALSA = go.modernc.org.sqlite.lib.sqlite3_package.TCRYPT_PASSWORD_CREDENTIALSᴛ1;
-global using CRYPT_PASSWORD_CREDENTIALSW = go.modernc.org.sqlite.lib.sqlite3_package.TCRYPT_PASSWORD_CREDENTIALSWᴛ1;
+global using CRYPT_PASSWORD_CREDENTIALSW = go.modernc.org.sqlite.lib.sqlite3_package.TCRYPT_PASSWORD_CREDENTIALSᴛ1;
 global using CRYPT_PKCS12_PBE_PARAMS = go.modernc.org.sqlite.lib.sqlite3_package.TCRYPT_PKCS12_PBE_PARAMSᴛ1;
 global using CRYPT_PKCS8_EXPORT_PARAMS = go.modernc.org.sqlite.lib.sqlite3_package.TCRYPT_PKCS8_EXPORT_PARAMSᴛ1;
 global using CRYPT_PKCS8_IMPORT_PARAMS = go.modernc.org.sqlite.lib.sqlite3_package.TCRYPT_PKCS8_IMPORT_PARAMSᴛ1;
@@ -623,13 +623,13 @@ global using CTL_FIND_SUBJECT_PARA = go.modernc.org.sqlite.lib.sqlite3_package.T
 global using CTL_FIND_USAGE_PARA = go.modernc.org.sqlite.lib.sqlite3_package.TCTL_FIND_USAGE_PARAᴛ1;
 global using CTL_INFO = go.modernc.org.sqlite.lib.sqlite3_package.TCTL_INFOᴛ1;
 global using CTL_USAGE = go.modernc.org.sqlite.lib.sqlite3_package.TCERT_ENHKEY_USAGEᴛ1;
-global using CTL_USAGE_MATCH = go.modernc.org.sqlite.lib.sqlite3_package.TCTL_USAGE_MATCHᴛ1;
+global using CTL_USAGE_MATCH = go.modernc.org.sqlite.lib.sqlite3_package.TCERT_USAGE_MATCHᴛ1;
 global using CTL_VERIFY_USAGE_PARA = go.modernc.org.sqlite.lib.sqlite3_package.TCTL_VERIFY_USAGE_PARAᴛ1;
 global using CTL_VERIFY_USAGE_STATUS = go.modernc.org.sqlite.lib.sqlite3_package.TCTL_VERIFY_USAGE_STATUSᴛ1;
 global using CURRENCY = go.modernc.org.sqlite.lib.sqlite3_package.TCURRENCYᴛ1;
 global using CURRENCYFMT = go.modernc.org.sqlite.lib.sqlite3_package.TCURRENCYFMTᴛ1;
 global using CURRENCYFMTA = go.modernc.org.sqlite.lib.sqlite3_package.TCURRENCYFMTᴛ1;
-global using CURRENCYFMTW = go.modernc.org.sqlite.lib.sqlite3_package.TCURRENCYFMTWᴛ1;
+global using CURRENCYFMTW = go.modernc.org.sqlite.lib.sqlite3_package.TCURRENCYFMTᴛ1;
 global using CURSORINFO = go.modernc.org.sqlite.lib.sqlite3_package.TCURSORINFOᴛ1;
 global using CURSORSHAPE = go.modernc.org.sqlite.lib.sqlite3_package.TCURSORSHAPEᴛ1;
 global using CUSTDATA = go.modernc.org.sqlite.lib.sqlite3_package.TCUSTDATAᴛ1;
@@ -643,7 +643,7 @@ global using DATADIR = int;
 global using DATAINFO = go.modernc.org.sqlite.lib.sqlite3_package.TDATAINFOᴛ1;
 global using DATATYPES_INFO_1 = go.modernc.org.sqlite.lib.sqlite3_package.TDATATYPES_INFO_1ᴛ1;
 global using DATATYPES_INFO_1A = go.modernc.org.sqlite.lib.sqlite3_package.TDATATYPES_INFO_1ᴛ1;
-global using DATATYPES_INFO_1W = go.modernc.org.sqlite.lib.sqlite3_package.TDATATYPES_INFO_1Wᴛ1;
+global using DATATYPES_INFO_1W = go.modernc.org.sqlite.lib.sqlite3_package.TDATATYPES_INFO_1ᴛ1;
 global using DATA_BLOB = go.modernc.org.sqlite.lib.sqlite3_package.TCERT_BLOBᴛ1;
 global using DATE = double;
 global using DATEFMT_ENUMPROCA = go.uintptr;
@@ -703,7 +703,7 @@ global using DIBSECTION = go.modernc.org.sqlite.lib.sqlite3_package.TDIBSECTION�
 global using DISCARDCACHE = int;
 global using DISCDLGSTRUCT = go.modernc.org.sqlite.lib.sqlite3_package.TDISCDLGSTRUCTᴛ1;
 global using DISCDLGSTRUCTA = go.modernc.org.sqlite.lib.sqlite3_package.TDISCDLGSTRUCTᴛ1;
-global using DISCDLGSTRUCTW = go.modernc.org.sqlite.lib.sqlite3_package.TDISCDLGSTRUCTWᴛ1;
+global using DISCDLGSTRUCTW = go.modernc.org.sqlite.lib.sqlite3_package.TDISCDLGSTRUCTᴛ1;
 global using DISK_CACHE_INFORMATION = go.modernc.org.sqlite.lib.sqlite3_package.TDISK_CACHE_INFORMATIONᴛ1;
 global using DISK_CACHE_RETENTION_PRIORITY = int;
 global using DISK_CONTROLLER_NUMBER = go.modernc.org.sqlite.lib.sqlite3_package.TDISK_CONTROLLER_NUMBERᴛ1;
@@ -761,16 +761,16 @@ global using DLGTEMPLATE = go.modernc.org.sqlite.lib.sqlite3_package.TDLGTEMPLAT
 global using DLL_DIRECTORY_COOKIE = go.uintptr;
 global using DOCINFO = go.modernc.org.sqlite.lib.sqlite3_package.TDOCINFOᴛ1;
 global using DOCINFOA = go.modernc.org.sqlite.lib.sqlite3_package.TDOCINFOᴛ1;
-global using DOCINFOW = go.modernc.org.sqlite.lib.sqlite3_package.TDOCINFOWᴛ1;
+global using DOCINFOW = go.modernc.org.sqlite.lib.sqlite3_package.TDOCINFOᴛ1;
 global using DOC_INFO_1 = go.modernc.org.sqlite.lib.sqlite3_package.TDOC_INFO_1ᴛ1;
 global using DOC_INFO_1A = go.modernc.org.sqlite.lib.sqlite3_package.TDOC_INFO_1ᴛ1;
-global using DOC_INFO_1W = go.modernc.org.sqlite.lib.sqlite3_package.TDOC_INFO_1Wᴛ1;
+global using DOC_INFO_1W = go.modernc.org.sqlite.lib.sqlite3_package.TDOC_INFO_1ᴛ1;
 global using DOC_INFO_2 = go.modernc.org.sqlite.lib.sqlite3_package.TDOC_INFO_2ᴛ1;
 global using DOC_INFO_2A = go.modernc.org.sqlite.lib.sqlite3_package.TDOC_INFO_2ᴛ1;
-global using DOC_INFO_2W = go.modernc.org.sqlite.lib.sqlite3_package.TDOC_INFO_2Wᴛ1;
+global using DOC_INFO_2W = go.modernc.org.sqlite.lib.sqlite3_package.TDOC_INFO_2ᴛ1;
 global using DOC_INFO_3 = go.modernc.org.sqlite.lib.sqlite3_package.TDOC_INFO_3ᴛ1;
 global using DOC_INFO_3A = go.modernc.org.sqlite.lib.sqlite3_package.TDOC_INFO_3ᴛ1;
-global using DOC_INFO_3W = go.modernc.org.sqlite.lib.sqlite3_package.TDOC_INFO_3Wᴛ1;
+global using DOC_INFO_3W = go.modernc.org.sqlite.lib.sqlite3_package.TDOC_INFO_3ᴛ1;
 global using DOMNodeType = int;
 global using DOUBLE = double;
 global using DPI_AWARENESS = int;
@@ -779,7 +779,7 @@ global using DPI_AWARENESS_CONTEXT__ = go.modernc.org.sqlite.lib.sqlite3_package
 global using DPI_HOSTING_BEHAVIOR = int;
 global using DRAGINFO = go.modernc.org.sqlite.lib.sqlite3_package.TDRAGINFOᴛ1;
 global using DRAGINFOA = go.modernc.org.sqlite.lib.sqlite3_package.TDRAGINFOᴛ1;
-global using DRAGINFOW = go.modernc.org.sqlite.lib.sqlite3_package.TDRAGINFOWᴛ1;
+global using DRAGINFOW = go.modernc.org.sqlite.lib.sqlite3_package.TDRAGINFOᴛ1;
 global using DRAWITEMSTRUCT = go.modernc.org.sqlite.lib.sqlite3_package.TDRAWITEMSTRUCTᴛ1;
 global using DRAWPATRECT = go.modernc.org.sqlite.lib.sqlite3_package.TDRAWPATRECTᴛ1;
 global using DRAWSTATEPROC = go.uintptr;
@@ -788,25 +788,25 @@ global using DRIVERPROC = go.uintptr;
 global using DRIVERSTATUS = go.modernc.org.sqlite.lib.sqlite3_package.TDRIVERSTATUSᴛ1;
 global using DRIVER_INFO_1 = go.modernc.org.sqlite.lib.sqlite3_package.TDATATYPES_INFO_1ᴛ1;
 global using DRIVER_INFO_1A = go.modernc.org.sqlite.lib.sqlite3_package.TDATATYPES_INFO_1ᴛ1;
-global using DRIVER_INFO_1W = go.modernc.org.sqlite.lib.sqlite3_package.TDATATYPES_INFO_1Wᴛ1;
+global using DRIVER_INFO_1W = go.modernc.org.sqlite.lib.sqlite3_package.TDATATYPES_INFO_1ᴛ1;
 global using DRIVER_INFO_2 = go.modernc.org.sqlite.lib.sqlite3_package.TDRIVER_INFO_2ᴛ1;
 global using DRIVER_INFO_2A = go.modernc.org.sqlite.lib.sqlite3_package.TDRIVER_INFO_2ᴛ1;
-global using DRIVER_INFO_2W = go.modernc.org.sqlite.lib.sqlite3_package.TDRIVER_INFO_2Wᴛ1;
+global using DRIVER_INFO_2W = go.modernc.org.sqlite.lib.sqlite3_package.TDRIVER_INFO_2ᴛ1;
 global using DRIVER_INFO_3 = go.modernc.org.sqlite.lib.sqlite3_package.TDRIVER_INFO_3ᴛ1;
 global using DRIVER_INFO_3A = go.modernc.org.sqlite.lib.sqlite3_package.TDRIVER_INFO_3ᴛ1;
-global using DRIVER_INFO_3W = go.modernc.org.sqlite.lib.sqlite3_package.TDRIVER_INFO_3Wᴛ1;
+global using DRIVER_INFO_3W = go.modernc.org.sqlite.lib.sqlite3_package.TDRIVER_INFO_3ᴛ1;
 global using DRIVER_INFO_4 = go.modernc.org.sqlite.lib.sqlite3_package.TDRIVER_INFO_4ᴛ1;
 global using DRIVER_INFO_4A = go.modernc.org.sqlite.lib.sqlite3_package.TDRIVER_INFO_4ᴛ1;
-global using DRIVER_INFO_4W = go.modernc.org.sqlite.lib.sqlite3_package.TDRIVER_INFO_4Wᴛ1;
+global using DRIVER_INFO_4W = go.modernc.org.sqlite.lib.sqlite3_package.TDRIVER_INFO_4ᴛ1;
 global using DRIVER_INFO_5 = go.modernc.org.sqlite.lib.sqlite3_package.TDRIVER_INFO_5ᴛ1;
 global using DRIVER_INFO_5A = go.modernc.org.sqlite.lib.sqlite3_package.TDRIVER_INFO_5ᴛ1;
-global using DRIVER_INFO_5W = go.modernc.org.sqlite.lib.sqlite3_package.TDRIVER_INFO_5Wᴛ1;
+global using DRIVER_INFO_5W = go.modernc.org.sqlite.lib.sqlite3_package.TDRIVER_INFO_5ᴛ1;
 global using DRIVER_INFO_6 = go.modernc.org.sqlite.lib.sqlite3_package.TDRIVER_INFO_6ᴛ1;
 global using DRIVER_INFO_6A = go.modernc.org.sqlite.lib.sqlite3_package.TDRIVER_INFO_6ᴛ1;
-global using DRIVER_INFO_6W = go.modernc.org.sqlite.lib.sqlite3_package.TDRIVER_INFO_6Wᴛ1;
+global using DRIVER_INFO_6W = go.modernc.org.sqlite.lib.sqlite3_package.TDRIVER_INFO_6ᴛ1;
 global using DRIVER_INFO_8 = go.modernc.org.sqlite.lib.sqlite3_package.TDRIVER_INFO_8ᴛ1;
 global using DRIVER_INFO_8A = go.modernc.org.sqlite.lib.sqlite3_package.TDRIVER_INFO_8ᴛ1;
-global using DRIVER_INFO_8W = go.modernc.org.sqlite.lib.sqlite3_package.TDRIVER_INFO_8Wᴛ1;
+global using DRIVER_INFO_8W = go.modernc.org.sqlite.lib.sqlite3_package.TDRIVER_INFO_8ᴛ1;
 global using DRIVE_LAYOUT_INFORMATION = go.modernc.org.sqlite.lib.sqlite3_package.TDRIVE_LAYOUT_INFORMATIONᴛ1;
 global using DRIVE_LAYOUT_INFORMATION_EX = go.modernc.org.sqlite.lib.sqlite3_package.TDRIVE_LAYOUT_INFORMATION_EXᴛ1;
 global using DRIVE_LAYOUT_INFORMATION_GPT = go.modernc.org.sqlite.lib.sqlite3_package.TDRIVE_LAYOUT_INFORMATION_GPTᴛ1;
@@ -833,9 +833,9 @@ global using EDITWORDBREAKPROC = go.uintptr;
 global using EDITWORDBREAKPROCA = go.uintptr;
 global using EDITWORDBREAKPROCW = go.uintptr;
 global using EFS_CERTIFICATE_BLOB = go.modernc.org.sqlite.lib.sqlite3_package.TEFS_CERTIFICATE_BLOBᴛ1;
-global using EFS_HASH_BLOB = go.modernc.org.sqlite.lib.sqlite3_package.TEFS_HASH_BLOBᴛ1;
+global using EFS_HASH_BLOB = go.modernc.org.sqlite.lib.sqlite3_package.TCERT_BLOBᴛ1;
 global using EFS_KEY_INFO = go.modernc.org.sqlite.lib.sqlite3_package.TEFS_KEY_INFOᴛ1;
-global using EFS_RPC_BLOB = go.modernc.org.sqlite.lib.sqlite3_package.TEFS_HASH_BLOBᴛ1;
+global using EFS_RPC_BLOB = go.modernc.org.sqlite.lib.sqlite3_package.TCERT_BLOBᴛ1;
 global using ELEMDESC = go.modernc.org.sqlite.lib.sqlite3_package.TELEMDESCᴛ1;
 global using ELEMENT_TYPE = int;
 global using EMR = go.modernc.org.sqlite.lib.sqlite3_package.TEMRᴛ1;
@@ -990,10 +990,10 @@ global using ENUMTEXTMETRICW = go.modernc.org.sqlite.lib.sqlite3_package.TENUMTE
 global using ENUMUILANG = go.modernc.org.sqlite.lib.sqlite3_package.TENUMUILANGᴛ1;
 global using ENUM_SERVICE_STATUS = go.modernc.org.sqlite.lib.sqlite3_package.TENUM_SERVICE_STATUSᴛ1;
 global using ENUM_SERVICE_STATUSA = go.modernc.org.sqlite.lib.sqlite3_package.TENUM_SERVICE_STATUSᴛ1;
-global using ENUM_SERVICE_STATUSW = go.modernc.org.sqlite.lib.sqlite3_package.TENUM_SERVICE_STATUSWᴛ1;
+global using ENUM_SERVICE_STATUSW = go.modernc.org.sqlite.lib.sqlite3_package.TENUM_SERVICE_STATUSᴛ1;
 global using ENUM_SERVICE_STATUS_PROCESS = go.modernc.org.sqlite.lib.sqlite3_package.TENUM_SERVICE_STATUS_PROCESSᴛ1;
 global using ENUM_SERVICE_STATUS_PROCESSA = go.modernc.org.sqlite.lib.sqlite3_package.TENUM_SERVICE_STATUS_PROCESSᴛ1;
-global using ENUM_SERVICE_STATUS_PROCESSW = go.modernc.org.sqlite.lib.sqlite3_package.TENUM_SERVICE_STATUS_PROCESSWᴛ1;
+global using ENUM_SERVICE_STATUS_PROCESSW = go.modernc.org.sqlite.lib.sqlite3_package.TENUM_SERVICE_STATUS_PROCESSᴛ1;
 global using EOLE_AUTHENTICATION_CAPABILITIES = int;
 global using EPrintXPSJobOperation = int;
 global using EPrintXPSJobProgress = int;
@@ -1045,7 +1045,7 @@ global using FILE_BASIC_INFO = go.modernc.org.sqlite.lib.sqlite3_package.TFILE_B
 global using FILE_CASE_SENSITIVE_INFO = go.modernc.org.sqlite.lib.sqlite3_package.TFILE_CASE_SENSITIVE_INFOᴛ1;
 global using FILE_COMPRESSION_INFO = go.modernc.org.sqlite.lib.sqlite3_package.TFILE_COMPRESSION_INFOᴛ1;
 global using FILE_DISPOSITION_INFO = go.modernc.org.sqlite.lib.sqlite3_package.TFILE_DISPOSITION_INFOᴛ1;
-global using FILE_DISPOSITION_INFO_EX = go.modernc.org.sqlite.lib.sqlite3_package.TFILE_DISPOSITION_INFO_EXᴛ1;
+global using FILE_DISPOSITION_INFO_EX = go.modernc.org.sqlite.lib.sqlite3_package.TFILE_CASE_SENSITIVE_INFOᴛ1;
 global using FILE_END_OF_FILE_INFO = go.modernc.org.sqlite.lib.sqlite3_package.TFILE_END_OF_FILE_INFOᴛ1;
 global using FILE_FS_PERSISTENT_VOLUME_INFORMATION = go.modernc.org.sqlite.lib.sqlite3_package.TFILE_FS_PERSISTENT_VOLUME_INFORMATIONᴛ1;
 global using FILE_FULL_DIR_INFO = go.modernc.org.sqlite.lib.sqlite3_package.TFILE_FULL_DIR_INFOᴛ1;
@@ -1084,7 +1084,7 @@ global using FINDEX_INFO_LEVELS = int;
 global using FINDEX_SEARCH_OPS = int;
 global using FINDREPLACE = go.modernc.org.sqlite.lib.sqlite3_package.TFINDREPLACEᴛ1;
 global using FINDREPLACEA = go.modernc.org.sqlite.lib.sqlite3_package.TFINDREPLACEᴛ1;
-global using FINDREPLACEW = go.modernc.org.sqlite.lib.sqlite3_package.TFINDREPLACEWᴛ1;
+global using FINDREPLACEW = go.modernc.org.sqlite.lib.sqlite3_package.TFINDREPLACEᴛ1;
 global using FIND_BY_SID_DATA = go.modernc.org.sqlite.lib.sqlite3_package.TFIND_BY_SID_DATAᴛ1;
 global using FIND_BY_SID_OUTPUT = go.modernc.org.sqlite.lib.sqlite3_package.TFIND_BY_SID_OUTPUTᴛ1;
 global using FIND_NAME_BUFFER = go.modernc.org.sqlite.lib.sqlite3_package.TFIND_NAME_BUFFERᴛ1;
@@ -1109,10 +1109,10 @@ global using FORMAT_EX_PARAMETERS = go.modernc.org.sqlite.lib.sqlite3_package.TF
 global using FORMAT_PARAMETERS = go.modernc.org.sqlite.lib.sqlite3_package.TFORMAT_PARAMETERSᴛ1;
 global using FORM_INFO_1 = go.modernc.org.sqlite.lib.sqlite3_package.TFORM_INFO_1ᴛ1;
 global using FORM_INFO_1A = go.modernc.org.sqlite.lib.sqlite3_package.TFORM_INFO_1ᴛ1;
-global using FORM_INFO_1W = go.modernc.org.sqlite.lib.sqlite3_package.TFORM_INFO_1Wᴛ1;
+global using FORM_INFO_1W = go.modernc.org.sqlite.lib.sqlite3_package.TFORM_INFO_1ᴛ1;
 global using FORM_INFO_2 = go.modernc.org.sqlite.lib.sqlite3_package.TFORM_INFO_2ᴛ1;
 global using FORM_INFO_2A = go.modernc.org.sqlite.lib.sqlite3_package.TFORM_INFO_2ᴛ1;
-global using FORM_INFO_2W = go.modernc.org.sqlite.lib.sqlite3_package.TFORM_INFO_2Wᴛ1;
+global using FORM_INFO_2W = go.modernc.org.sqlite.lib.sqlite3_package.TFORM_INFO_2ᴛ1;
 global using FOURCC = uint;
 global using FPO_DATA = go.modernc.org.sqlite.lib.sqlite3_package.TFPO_DATAᴛ1;
 global using FSCTL_QUERY_FAT_BPB_BUFFER = go.modernc.org.sqlite.lib.sqlite3_package.TFSCTL_QUERY_FAT_BPB_BUFFERᴛ1;
@@ -1126,7 +1126,7 @@ global using FXPT16DOT16 = int;
 global using FXPT2DOT30 = int;
 global using GCP_RESULTS = go.modernc.org.sqlite.lib.sqlite3_package.TGCP_RESULTSᴛ1;
 global using GCP_RESULTSA = go.modernc.org.sqlite.lib.sqlite3_package.TGCP_RESULTSᴛ1;
-global using GCP_RESULTSW = go.modernc.org.sqlite.lib.sqlite3_package.TGCP_RESULTSWᴛ1;
+global using GCP_RESULTSW = go.modernc.org.sqlite.lib.sqlite3_package.TGCP_RESULTSᴛ1;
 global using GDI_NONREMOTE = go.modernc.org.sqlite.lib.sqlite3_package.TGDI_NONREMOTEᴛ1;
 global using GDI_OBJECT = go.modernc.org.sqlite.lib.sqlite3_package.TGDI_OBJECTᴛ1;
 global using GENERIC_BINDING_INFO = go.modernc.org.sqlite.lib.sqlite3_package.TGENERIC_BINDING_INFOᴛ1;
@@ -1239,7 +1239,7 @@ global using HICON = go.uintptr;
 global using HICON__ = go.modernc.org.sqlite.lib.sqlite3_package.TCO_MTA_USAGE_COOKIE__ᴛ1;
 global using HIGHCONTRAST = go.modernc.org.sqlite.lib.sqlite3_package.THIGHCONTRASTᴛ1;
 global using HIGHCONTRASTA = go.modernc.org.sqlite.lib.sqlite3_package.THIGHCONTRASTᴛ1;
-global using HIGHCONTRASTW = go.modernc.org.sqlite.lib.sqlite3_package.THIGHCONTRASTWᴛ1;
+global using HIGHCONTRASTW = go.modernc.org.sqlite.lib.sqlite3_package.THIGHCONTRASTᴛ1;
 global using HIMC = go.uintptr;
 global using HIMCC = go.uintptr;
 global using HIMCC__ = go.modernc.org.sqlite.lib.sqlite3_package.TCO_MTA_USAGE_COOKIE__ᴛ1;
@@ -1897,10 +1897,10 @@ global using JOBOBJECT_RATE_CONTROL_TOLERANCE_INTERVAL = int;
 global using JOBOBJECT_SECURITY_LIMIT_INFORMATION = go.modernc.org.sqlite.lib.sqlite3_package.TJOBOBJECT_SECURITY_LIMIT_INFORMATIONᴛ1;
 global using JOB_INFO_1 = go.modernc.org.sqlite.lib.sqlite3_package.TJOB_INFO_1ᴛ1;
 global using JOB_INFO_1A = go.modernc.org.sqlite.lib.sqlite3_package.TJOB_INFO_1ᴛ1;
-global using JOB_INFO_1W = go.modernc.org.sqlite.lib.sqlite3_package.TJOB_INFO_1Wᴛ1;
+global using JOB_INFO_1W = go.modernc.org.sqlite.lib.sqlite3_package.TJOB_INFO_1ᴛ1;
 global using JOB_INFO_2 = go.modernc.org.sqlite.lib.sqlite3_package.TJOB_INFO_2ᴛ1;
 global using JOB_INFO_2A = go.modernc.org.sqlite.lib.sqlite3_package.TJOB_INFO_2ᴛ1;
-global using JOB_INFO_2W = go.modernc.org.sqlite.lib.sqlite3_package.TJOB_INFO_2Wᴛ1;
+global using JOB_INFO_2W = go.modernc.org.sqlite.lib.sqlite3_package.TJOB_INFO_2ᴛ1;
 global using JOB_INFO_3 = go.modernc.org.sqlite.lib.sqlite3_package.TJOB_INFO_3ᴛ1;
 global using JOB_SET_ARRAY = go.modernc.org.sqlite.lib.sqlite3_package.TJOB_SET_ARRAYᴛ1;
 global using JOYCAPS = go.modernc.org.sqlite.lib.sqlite3_package.TJOYCAPSᴛ1;
@@ -2981,64 +2981,64 @@ global using MCIDEVICEID = uint;
 global using MCIERROR = uint;
 global using MCI_ANIM_OPEN_PARMS = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_ANIM_OPEN_PARMSᴛ1;
 global using MCI_ANIM_OPEN_PARMSA = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_ANIM_OPEN_PARMSᴛ1;
-global using MCI_ANIM_OPEN_PARMSW = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_ANIM_OPEN_PARMSWᴛ1;
+global using MCI_ANIM_OPEN_PARMSW = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_ANIM_OPEN_PARMSᴛ1;
 global using MCI_ANIM_PLAY_PARMS = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_ANIM_PLAY_PARMSᴛ1;
 global using MCI_ANIM_RECT_PARMS = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_ANIM_RECT_PARMSᴛ1;
 global using MCI_ANIM_STEP_PARMS = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_ANIM_STEP_PARMSᴛ1;
 global using MCI_ANIM_UPDATE_PARMS = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_ANIM_UPDATE_PARMSᴛ1;
 global using MCI_ANIM_WINDOW_PARMS = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_ANIM_WINDOW_PARMSᴛ1;
 global using MCI_ANIM_WINDOW_PARMSA = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_ANIM_WINDOW_PARMSᴛ1;
-global using MCI_ANIM_WINDOW_PARMSW = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_ANIM_WINDOW_PARMSWᴛ1;
+global using MCI_ANIM_WINDOW_PARMSW = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_ANIM_WINDOW_PARMSᴛ1;
 global using MCI_BREAK_PARMS = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_BREAK_PARMSᴛ1;
 global using MCI_GENERIC_PARMS = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_GENERIC_PARMSᴛ1;
 global using MCI_GETDEVCAPS_PARMS = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_GETDEVCAPS_PARMSᴛ1;
 global using MCI_INFO_PARMS = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_INFO_PARMSᴛ1;
 global using MCI_INFO_PARMSA = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_INFO_PARMSᴛ1;
-global using MCI_INFO_PARMSW = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_INFO_PARMSWᴛ1;
+global using MCI_INFO_PARMSW = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_INFO_PARMSᴛ1;
 global using MCI_LOAD_PARMS = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_LOAD_PARMSᴛ1;
 global using MCI_LOAD_PARMSA = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_LOAD_PARMSᴛ1;
-global using MCI_LOAD_PARMSW = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_LOAD_PARMSWᴛ1;
+global using MCI_LOAD_PARMSW = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_LOAD_PARMSᴛ1;
 global using MCI_OPEN_PARMS = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_OPEN_PARMSᴛ1;
 global using MCI_OPEN_PARMSA = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_OPEN_PARMSᴛ1;
-global using MCI_OPEN_PARMSW = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_OPEN_PARMSWᴛ1;
+global using MCI_OPEN_PARMSW = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_OPEN_PARMSᴛ1;
 global using MCI_OVLY_LOAD_PARMS = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_OVLY_LOAD_PARMSᴛ1;
 global using MCI_OVLY_LOAD_PARMSA = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_OVLY_LOAD_PARMSᴛ1;
-global using MCI_OVLY_LOAD_PARMSW = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_OVLY_LOAD_PARMSWᴛ1;
+global using MCI_OVLY_LOAD_PARMSW = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_OVLY_LOAD_PARMSᴛ1;
 global using MCI_OVLY_OPEN_PARMS = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_ANIM_OPEN_PARMSᴛ1;
 global using MCI_OVLY_OPEN_PARMSA = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_ANIM_OPEN_PARMSᴛ1;
-global using MCI_OVLY_OPEN_PARMSW = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_ANIM_OPEN_PARMSWᴛ1;
+global using MCI_OVLY_OPEN_PARMSW = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_ANIM_OPEN_PARMSᴛ1;
 global using MCI_OVLY_RECT_PARMS = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_ANIM_RECT_PARMSᴛ1;
 global using MCI_OVLY_SAVE_PARMS = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_OVLY_LOAD_PARMSᴛ1;
 global using MCI_OVLY_SAVE_PARMSA = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_OVLY_LOAD_PARMSᴛ1;
-global using MCI_OVLY_SAVE_PARMSW = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_OVLY_LOAD_PARMSWᴛ1;
+global using MCI_OVLY_SAVE_PARMSW = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_OVLY_LOAD_PARMSᴛ1;
 global using MCI_OVLY_WINDOW_PARMS = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_ANIM_WINDOW_PARMSᴛ1;
 global using MCI_OVLY_WINDOW_PARMSA = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_ANIM_WINDOW_PARMSᴛ1;
-global using MCI_OVLY_WINDOW_PARMSW = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_ANIM_WINDOW_PARMSWᴛ1;
+global using MCI_OVLY_WINDOW_PARMSW = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_ANIM_WINDOW_PARMSᴛ1;
 global using MCI_PLAY_PARMS = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_PLAY_PARMSᴛ1;
 global using MCI_RECORD_PARMS = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_PLAY_PARMSᴛ1;
 global using MCI_SAVE_PARMS = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_LOAD_PARMSᴛ1;
 global using MCI_SAVE_PARMSA = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_LOAD_PARMSᴛ1;
-global using MCI_SAVE_PARMSW = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_LOAD_PARMSWᴛ1;
+global using MCI_SAVE_PARMSW = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_LOAD_PARMSᴛ1;
 global using MCI_SEEK_PARMS = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_SEEK_PARMSᴛ1;
 global using MCI_SEQ_SET_PARMS = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_SEQ_SET_PARMSᴛ1;
 global using MCI_SET_PARMS = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_SET_PARMSᴛ1;
 global using MCI_STATUS_PARMS = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_STATUS_PARMSᴛ1;
 global using MCI_SYSINFO_PARMS = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_SYSINFO_PARMSᴛ1;
 global using MCI_SYSINFO_PARMSA = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_SYSINFO_PARMSᴛ1;
-global using MCI_SYSINFO_PARMSW = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_SYSINFO_PARMSWᴛ1;
+global using MCI_SYSINFO_PARMSW = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_SYSINFO_PARMSᴛ1;
 global using MCI_VD_ESCAPE_PARMS = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_VD_ESCAPE_PARMSᴛ1;
 global using MCI_VD_ESCAPE_PARMSA = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_VD_ESCAPE_PARMSᴛ1;
-global using MCI_VD_ESCAPE_PARMSW = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_VD_ESCAPE_PARMSWᴛ1;
+global using MCI_VD_ESCAPE_PARMSW = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_VD_ESCAPE_PARMSᴛ1;
 global using MCI_VD_PLAY_PARMS = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_ANIM_PLAY_PARMSᴛ1;
 global using MCI_VD_STEP_PARMS = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_ANIM_STEP_PARMSᴛ1;
 global using MCI_WAVE_DELETE_PARMS = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_PLAY_PARMSᴛ1;
 global using MCI_WAVE_OPEN_PARMS = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_WAVE_OPEN_PARMSᴛ1;
 global using MCI_WAVE_OPEN_PARMSA = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_WAVE_OPEN_PARMSᴛ1;
-global using MCI_WAVE_OPEN_PARMSW = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_WAVE_OPEN_PARMSWᴛ1;
+global using MCI_WAVE_OPEN_PARMSW = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_WAVE_OPEN_PARMSᴛ1;
 global using MCI_WAVE_SET_PARMS = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_WAVE_SET_PARMSᴛ1;
 global using MDICREATESTRUCT = go.modernc.org.sqlite.lib.sqlite3_package.TMDICREATESTRUCTᴛ1;
 global using MDICREATESTRUCTA = go.modernc.org.sqlite.lib.sqlite3_package.TMDICREATESTRUCTᴛ1;
-global using MDICREATESTRUCTW = go.modernc.org.sqlite.lib.sqlite3_package.TMDICREATESTRUCTWᴛ1;
+global using MDICREATESTRUCTW = go.modernc.org.sqlite.lib.sqlite3_package.TMDICREATESTRUCTᴛ1;
 global using MDINEXTMENU = go.modernc.org.sqlite.lib.sqlite3_package.TMDINEXTMENUᴛ1;
 global using MEASUREITEMSTRUCT = go.modernc.org.sqlite.lib.sqlite3_package.TMEASUREITEMSTRUCTᴛ1;
 global using MEDIA_TYPE = int;
@@ -3060,7 +3060,7 @@ global using MENUGETOBJECTINFO = go.modernc.org.sqlite.lib.sqlite3_package.TMENU
 global using MENUINFO = go.modernc.org.sqlite.lib.sqlite3_package.TMENUINFOᴛ1;
 global using MENUITEMINFO = go.modernc.org.sqlite.lib.sqlite3_package.TMENUITEMINFOᴛ1;
 global using MENUITEMINFOA = go.modernc.org.sqlite.lib.sqlite3_package.TMENUITEMINFOᴛ1;
-global using MENUITEMINFOW = go.modernc.org.sqlite.lib.sqlite3_package.TMENUITEMINFOWᴛ1;
+global using MENUITEMINFOW = go.modernc.org.sqlite.lib.sqlite3_package.TMENUITEMINFOᴛ1;
 global using MENUITEMTEMPLATE = go.modernc.org.sqlite.lib.sqlite3_package.TMENUITEMTEMPLATEᴛ1;
 global using MENUITEMTEMPLATEHEADER = go.modernc.org.sqlite.lib.sqlite3_package.TMENUITEMTEMPLATEHEADERᴛ1;
 global using MENUTEMPLATE = go.EmptyStruct;
@@ -3127,7 +3127,7 @@ global using MIXERLINE = go.modernc.org.sqlite.lib.sqlite3_package.TMIXERLINEᴛ
 global using MIXERLINEA = go.modernc.org.sqlite.lib.sqlite3_package.TMIXERLINEᴛ1;
 global using MIXERLINECONTROLS = go.modernc.org.sqlite.lib.sqlite3_package.TMIXERLINECONTROLSᴛ1;
 global using MIXERLINECONTROLSA = go.modernc.org.sqlite.lib.sqlite3_package.TMIXERLINECONTROLSᴛ1;
-global using MIXERLINECONTROLSW = go.modernc.org.sqlite.lib.sqlite3_package.TMIXERLINECONTROLSWᴛ1;
+global using MIXERLINECONTROLSW = go.modernc.org.sqlite.lib.sqlite3_package.TMIXERLINECONTROLSᴛ1;
 global using MIXERLINEW = go.modernc.org.sqlite.lib.sqlite3_package.TMIXERLINEWᴛ1;
 global using MKRREDUCE = int;
 global using MKSYS = int;
@@ -3156,10 +3156,10 @@ global using MONITORINFOEXW = go.modernc.org.sqlite.lib.sqlite3_package.TMONITOR
 global using MONITOR_DISPLAY_STATE = int;
 global using MONITOR_INFO_1 = go.modernc.org.sqlite.lib.sqlite3_package.TDATATYPES_INFO_1ᴛ1;
 global using MONITOR_INFO_1A = go.modernc.org.sqlite.lib.sqlite3_package.TDATATYPES_INFO_1ᴛ1;
-global using MONITOR_INFO_1W = go.modernc.org.sqlite.lib.sqlite3_package.TDATATYPES_INFO_1Wᴛ1;
+global using MONITOR_INFO_1W = go.modernc.org.sqlite.lib.sqlite3_package.TDATATYPES_INFO_1ᴛ1;
 global using MONITOR_INFO_2 = go.modernc.org.sqlite.lib.sqlite3_package.TMONITOR_INFO_2ᴛ1;
 global using MONITOR_INFO_2A = go.modernc.org.sqlite.lib.sqlite3_package.TMONITOR_INFO_2ᴛ1;
-global using MONITOR_INFO_2W = go.modernc.org.sqlite.lib.sqlite3_package.TMONITOR_INFO_2Wᴛ1;
+global using MONITOR_INFO_2W = go.modernc.org.sqlite.lib.sqlite3_package.TMONITOR_INFO_2ᴛ1;
 global using MONLINKSTRUCT = go.modernc.org.sqlite.lib.sqlite3_package.TMONLINKSTRUCTᴛ1;
 global using MONMSGSTRUCT = go.modernc.org.sqlite.lib.sqlite3_package.TMONMSGSTRUCTᴛ1;
 global using MOUSEHOOKSTRUCT = go.modernc.org.sqlite.lib.sqlite3_package.TMOUSEHOOKSTRUCTᴛ1;
@@ -3174,7 +3174,7 @@ global using MSG = go.modernc.org.sqlite.lib.sqlite3_package.TMSGᴛ1;
 global using MSGBOXCALLBACK = go.uintptr;
 global using MSGBOXPARAMS = go.modernc.org.sqlite.lib.sqlite3_package.TMSGBOXPARAMSᴛ1;
 global using MSGBOXPARAMSA = go.modernc.org.sqlite.lib.sqlite3_package.TMSGBOXPARAMSᴛ1;
-global using MSGBOXPARAMSW = go.modernc.org.sqlite.lib.sqlite3_package.TMSGBOXPARAMSWᴛ1;
+global using MSGBOXPARAMSW = go.modernc.org.sqlite.lib.sqlite3_package.TMSGBOXPARAMSᴛ1;
 global using MSHCTX = int;
 global using MSHLFLAGS = int;
 global using MSLLHOOKSTRUCT = go.modernc.org.sqlite.lib.sqlite3_package.TMSLLHOOKSTRUCTᴛ1;
@@ -3187,7 +3187,7 @@ global using NAMEENUMPROCW = go.uintptr;
 global using NAME_BUFFER = go.modernc.org.sqlite.lib.sqlite3_package.TNAME_BUFFERᴛ1;
 global using NCB = go.modernc.org.sqlite.lib.sqlite3_package.TNCBᴛ1;
 global using NCCALCSIZE_PARAMS = go.modernc.org.sqlite.lib.sqlite3_package.TNCCALCSIZE_PARAMSᴛ1;
-global using NCRYPT_ALLOC_PARA = go.modernc.org.sqlite.lib.sqlite3_package.TNCRYPT_ALLOC_PARAᴛ1;
+global using NCRYPT_ALLOC_PARA = go.modernc.org.sqlite.lib.sqlite3_package.TCRYPT_DECODE_PARAᴛ1;
 global using NCRYPT_CIPHER_PADDING_INFO = go.modernc.org.sqlite.lib.sqlite3_package.TNCRYPT_CIPHER_PADDING_INFOᴛ1;
 global using NCRYPT_HANDLE = ulong;
 global using NCRYPT_HASH_HANDLE = ulong;
@@ -3217,7 +3217,7 @@ global using NETCONNECTINFOSTRUCT = go.modernc.org.sqlite.lib.sqlite3_package.TN
 global using NETINFOSTRUCT = go.modernc.org.sqlite.lib.sqlite3_package.TNETINFOSTRUCTᴛ1;
 global using NETRESOURCE = go.modernc.org.sqlite.lib.sqlite3_package.TNETRESOURCEᴛ1;
 global using NETRESOURCEA = go.modernc.org.sqlite.lib.sqlite3_package.TNETRESOURCEᴛ1;
-global using NETRESOURCEW = go.modernc.org.sqlite.lib.sqlite3_package.TNETRESOURCEWᴛ1;
+global using NETRESOURCEW = go.modernc.org.sqlite.lib.sqlite3_package.TNETRESOURCEᴛ1;
 global using NEWTEXTMETRIC = go.modernc.org.sqlite.lib.sqlite3_package.TNEWTEXTMETRICᴛ1;
 global using NEWTEXTMETRICA = go.modernc.org.sqlite.lib.sqlite3_package.TNEWTEXTMETRICᴛ1;
 global using NEWTEXTMETRICEX = go.modernc.org.sqlite.lib.sqlite3_package.TNEWTEXTMETRICEXᴛ1;
@@ -3365,7 +3365,7 @@ global using NT_TIB64 = go.modernc.org.sqlite.lib.sqlite3_package.TNT_TIB64ᴛ1;
 global using NUMA_NODE_RELATIONSHIP = go.modernc.org.sqlite.lib.sqlite3_package.TNUMA_NODE_RELATIONSHIPᴛ1;
 global using NUMBERFMT = go.modernc.org.sqlite.lib.sqlite3_package.TNUMBERFMTᴛ1;
 global using NUMBERFMTA = go.modernc.org.sqlite.lib.sqlite3_package.TNUMBERFMTᴛ1;
-global using NUMBERFMTW = go.modernc.org.sqlite.lib.sqlite3_package.TNUMBERFMTWᴛ1;
+global using NUMBERFMTW = go.modernc.org.sqlite.lib.sqlite3_package.TNUMBERFMTᴛ1;
 global using NUMPARSE = go.modernc.org.sqlite.lib.sqlite3_package.TNUMPARSEᴛ1;
 global using NWPSTR = go.uintptr;
 global using OBJECTDESCRIPTOR = go.modernc.org.sqlite.lib.sqlite3_package.TLINKSRCDESCRIPTORᴛ1;
@@ -3386,8 +3386,8 @@ global using OFNOTIFY = go.modernc.org.sqlite.lib.sqlite3_package.TOFNOTIFYᴛ1;
 global using OFNOTIFYA = go.modernc.org.sqlite.lib.sqlite3_package.TOFNOTIFYᴛ1;
 global using OFNOTIFYEX = go.modernc.org.sqlite.lib.sqlite3_package.TOFNOTIFYEXᴛ1;
 global using OFNOTIFYEXA = go.modernc.org.sqlite.lib.sqlite3_package.TOFNOTIFYEXᴛ1;
-global using OFNOTIFYEXW = go.modernc.org.sqlite.lib.sqlite3_package.TOFNOTIFYEXWᴛ1;
-global using OFNOTIFYW = go.modernc.org.sqlite.lib.sqlite3_package.TOFNOTIFYWᴛ1;
+global using OFNOTIFYEXW = go.modernc.org.sqlite.lib.sqlite3_package.TOFNOTIFYEXᴛ1;
+global using OFNOTIFYW = go.modernc.org.sqlite.lib.sqlite3_package.TOFNOTIFYᴛ1;
 global using OFSTRUCT = go.modernc.org.sqlite.lib.sqlite3_package.TOFSTRUCTᴛ1;
 global using OIBDG_FLAGS = int;
 global using OLDFONTENUMPROCA = go.uintptr;
@@ -3409,22 +3409,22 @@ global using OLEVERBATTRIB = int;
 global using OLEWHICHMK = int;
 global using OPENCARDNAME = go.modernc.org.sqlite.lib.sqlite3_package.TOPENCARDNAMEᴛ1;
 global using OPENCARDNAMEA = go.modernc.org.sqlite.lib.sqlite3_package.TOPENCARDNAMEᴛ1;
-global using OPENCARDNAMEW = go.modernc.org.sqlite.lib.sqlite3_package.TOPENCARDNAMEWᴛ1;
+global using OPENCARDNAMEW = go.modernc.org.sqlite.lib.sqlite3_package.TOPENCARDNAMEᴛ1;
 global using OPENCARDNAME_EX = go.modernc.org.sqlite.lib.sqlite3_package.TOPENCARDNAME_EXᴛ1;
 global using OPENCARDNAME_EXA = go.modernc.org.sqlite.lib.sqlite3_package.TOPENCARDNAME_EXᴛ1;
-global using OPENCARDNAME_EXW = go.modernc.org.sqlite.lib.sqlite3_package.TOPENCARDNAME_EXWᴛ1;
+global using OPENCARDNAME_EXW = go.modernc.org.sqlite.lib.sqlite3_package.TOPENCARDNAME_EXᴛ1;
 global using OPENCARD_SEARCH_CRITERIA = go.modernc.org.sqlite.lib.sqlite3_package.TOPENCARD_SEARCH_CRITERIAᴛ1;
 global using OPENCARD_SEARCH_CRITERIAA = go.modernc.org.sqlite.lib.sqlite3_package.TOPENCARD_SEARCH_CRITERIAᴛ1;
-global using OPENCARD_SEARCH_CRITERIAW = go.modernc.org.sqlite.lib.sqlite3_package.TOPENCARD_SEARCH_CRITERIAWᴛ1;
+global using OPENCARD_SEARCH_CRITERIAW = go.modernc.org.sqlite.lib.sqlite3_package.TOPENCARD_SEARCH_CRITERIAᴛ1;
 global using OPENFILENAME = go.modernc.org.sqlite.lib.sqlite3_package.TOPENFILENAMEᴛ1;
 global using OPENFILENAMEA = go.modernc.org.sqlite.lib.sqlite3_package.TOPENFILENAMEᴛ1;
-global using OPENFILENAMEW = go.modernc.org.sqlite.lib.sqlite3_package.TOPENFILENAMEWᴛ1;
+global using OPENFILENAMEW = go.modernc.org.sqlite.lib.sqlite3_package.TOPENFILENAMEᴛ1;
 global using OPENFILENAME_NT4 = go.modernc.org.sqlite.lib.sqlite3_package.TOPENFILENAME_NT4ᴛ1;
 global using OPENFILENAME_NT4A = go.modernc.org.sqlite.lib.sqlite3_package.TOPENFILENAME_NT4ᴛ1;
-global using OPENFILENAME_NT4W = go.modernc.org.sqlite.lib.sqlite3_package.TOPENFILENAME_NT4Wᴛ1;
+global using OPENFILENAME_NT4W = go.modernc.org.sqlite.lib.sqlite3_package.TOPENFILENAME_NT4ᴛ1;
 global using OPEN_PRINTER_PROPS_INFO = go.modernc.org.sqlite.lib.sqlite3_package.TOPEN_PRINTER_PROPS_INFOᴛ1;
 global using OPEN_PRINTER_PROPS_INFOA = go.modernc.org.sqlite.lib.sqlite3_package.TOPEN_PRINTER_PROPS_INFOᴛ1;
-global using OPEN_PRINTER_PROPS_INFOW = go.modernc.org.sqlite.lib.sqlite3_package.TOPEN_PRINTER_PROPS_INFOWᴛ1;
+global using OPEN_PRINTER_PROPS_INFOW = go.modernc.org.sqlite.lib.sqlite3_package.TOPEN_PRINTER_PROPS_INFOᴛ1;
 global using OPEN_VIRTUAL_DISK_FLAG = int;
 global using OPEN_VIRTUAL_DISK_PARAMETERS = go.modernc.org.sqlite.lib.sqlite3_package.TOPEN_VIRTUAL_DISK_PARAMETERSᴛ1;
 global using OPEN_VIRTUAL_DISK_VERSION = int;
@@ -3482,7 +3482,7 @@ global using PADDJOB_INFO_1W = go.uintptr;
 global using PADMINISTRATOR_POWER_POLICY = go.uintptr;
 global using PAGESETUPDLG = go.modernc.org.sqlite.lib.sqlite3_package.TPAGESETUPDLGᴛ1;
 global using PAGESETUPDLGA = go.modernc.org.sqlite.lib.sqlite3_package.TPAGESETUPDLGᴛ1;
-global using PAGESETUPDLGW = go.modernc.org.sqlite.lib.sqlite3_package.TPAGESETUPDLGWᴛ1;
+global using PAGESETUPDLGW = go.modernc.org.sqlite.lib.sqlite3_package.TPAGESETUPDLGᴛ1;
 global using PAINTSTRUCT = go.modernc.org.sqlite.lib.sqlite3_package.TPAINTSTRUCTᴛ1;
 global using PALETTEENTRY = go.modernc.org.sqlite.lib.sqlite3_package.TPALETTEENTRYᴛ1;
 global using PALTTABINFO = go.uintptr;
@@ -4835,7 +4835,7 @@ global using POINTS = go.modernc.org.sqlite.lib.sqlite3_package.TPOINTSᴛ1;
 global using POLEUPDATE = go.uintptr;
 global using POLYTEXT = go.modernc.org.sqlite.lib.sqlite3_package.TPOLYTEXTᴛ1;
 global using POLYTEXTA = go.modernc.org.sqlite.lib.sqlite3_package.TPOLYTEXTᴛ1;
-global using POLYTEXTW = go.modernc.org.sqlite.lib.sqlite3_package.TPOLYTEXTWᴛ1;
+global using POLYTEXTW = go.modernc.org.sqlite.lib.sqlite3_package.TPOLYTEXTᴛ1;
 global using POPENCARDNAME = go.uintptr;
 global using POPENCARDNAMEA = go.uintptr;
 global using POPENCARDNAMEW = go.uintptr;
@@ -4853,13 +4853,13 @@ global using POPERATION_END_PARAMETERS = go.uintptr;
 global using POPERATION_START_PARAMETERS = go.uintptr;
 global using PORT_INFO_1 = go.modernc.org.sqlite.lib.sqlite3_package.TDATATYPES_INFO_1ᴛ1;
 global using PORT_INFO_1A = go.modernc.org.sqlite.lib.sqlite3_package.TDATATYPES_INFO_1ᴛ1;
-global using PORT_INFO_1W = go.modernc.org.sqlite.lib.sqlite3_package.TDATATYPES_INFO_1Wᴛ1;
+global using PORT_INFO_1W = go.modernc.org.sqlite.lib.sqlite3_package.TDATATYPES_INFO_1ᴛ1;
 global using PORT_INFO_2 = go.modernc.org.sqlite.lib.sqlite3_package.TPORT_INFO_2ᴛ1;
 global using PORT_INFO_2A = go.modernc.org.sqlite.lib.sqlite3_package.TPORT_INFO_2ᴛ1;
-global using PORT_INFO_2W = go.modernc.org.sqlite.lib.sqlite3_package.TPORT_INFO_2Wᴛ1;
+global using PORT_INFO_2W = go.modernc.org.sqlite.lib.sqlite3_package.TPORT_INFO_2ᴛ1;
 global using PORT_INFO_3 = go.modernc.org.sqlite.lib.sqlite3_package.TPORT_INFO_3ᴛ1;
 global using PORT_INFO_3A = go.modernc.org.sqlite.lib.sqlite3_package.TPORT_INFO_3ᴛ1;
-global using PORT_INFO_3W = go.modernc.org.sqlite.lib.sqlite3_package.TPORT_INFO_3Wᴛ1;
+global using PORT_INFO_3W = go.modernc.org.sqlite.lib.sqlite3_package.TPORT_INFO_3ᴛ1;
 global using POSVERSIONINFO = go.uintptr;
 global using POSVERSIONINFOA = go.uintptr;
 global using POSVERSIONINFOEX = go.uintptr;
@@ -5117,51 +5117,51 @@ global using PRINTDLG = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTDLGᴛ1;
 global using PRINTDLGA = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTDLGᴛ1;
 global using PRINTDLGEX = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTDLGEXᴛ1;
 global using PRINTDLGEXA = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTDLGEXᴛ1;
-global using PRINTDLGEXW = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTDLGEXWᴛ1;
-global using PRINTDLGW = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTDLGWᴛ1;
+global using PRINTDLGEXW = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTDLGEXᴛ1;
+global using PRINTDLGW = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTDLGᴛ1;
 global using PRINTEROP_FLAGS = ushort;
 global using PRINTER_CONNECTION_INFO_1 = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTER_CONNECTION_INFO_1ᴛ1;
 global using PRINTER_DEFAULTS = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTER_DEFAULTSᴛ1;
 global using PRINTER_DEFAULTSA = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTER_DEFAULTSᴛ1;
-global using PRINTER_DEFAULTSW = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTER_DEFAULTSWᴛ1;
+global using PRINTER_DEFAULTSW = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTER_DEFAULTSᴛ1;
 global using PRINTER_ENUM_VALUES = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTER_ENUM_VALUESᴛ1;
 global using PRINTER_ENUM_VALUESA = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTER_ENUM_VALUESᴛ1;
-global using PRINTER_ENUM_VALUESW = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTER_ENUM_VALUESWᴛ1;
+global using PRINTER_ENUM_VALUESW = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTER_ENUM_VALUESᴛ1;
 global using PRINTER_INFO_1 = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTER_INFO_1ᴛ1;
 global using PRINTER_INFO_1A = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTER_INFO_1ᴛ1;
-global using PRINTER_INFO_1W = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTER_INFO_1Wᴛ1;
+global using PRINTER_INFO_1W = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTER_INFO_1ᴛ1;
 global using PRINTER_INFO_2 = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTER_INFO_2ᴛ1;
 global using PRINTER_INFO_2A = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTER_INFO_2ᴛ1;
-global using PRINTER_INFO_2W = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTER_INFO_2Wᴛ1;
+global using PRINTER_INFO_2W = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTER_INFO_2ᴛ1;
 global using PRINTER_INFO_3 = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTER_INFO_3ᴛ1;
 global using PRINTER_INFO_4 = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTER_INFO_4ᴛ1;
 global using PRINTER_INFO_4A = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTER_INFO_4ᴛ1;
-global using PRINTER_INFO_4W = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTER_INFO_4Wᴛ1;
+global using PRINTER_INFO_4W = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTER_INFO_4ᴛ1;
 global using PRINTER_INFO_5 = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTER_INFO_5ᴛ1;
 global using PRINTER_INFO_5A = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTER_INFO_5ᴛ1;
-global using PRINTER_INFO_5W = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTER_INFO_5Wᴛ1;
+global using PRINTER_INFO_5W = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTER_INFO_5ᴛ1;
 global using PRINTER_INFO_6 = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTER_INFO_6ᴛ1;
 global using PRINTER_INFO_7 = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTER_INFO_7ᴛ1;
 global using PRINTER_INFO_7A = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTER_INFO_7ᴛ1;
-global using PRINTER_INFO_7W = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTER_INFO_7Wᴛ1;
+global using PRINTER_INFO_7W = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTER_INFO_7ᴛ1;
 global using PRINTER_INFO_8 = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTER_INFO_8ᴛ1;
 global using PRINTER_INFO_8A = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTER_INFO_8ᴛ1;
-global using PRINTER_INFO_8W = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTER_INFO_8Wᴛ1;
+global using PRINTER_INFO_8W = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTER_INFO_8ᴛ1;
 global using PRINTER_INFO_9 = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTER_INFO_8ᴛ1;
 global using PRINTER_INFO_9A = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTER_INFO_8ᴛ1;
-global using PRINTER_INFO_9W = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTER_INFO_8Wᴛ1;
+global using PRINTER_INFO_9W = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTER_INFO_8ᴛ1;
 global using PRINTER_NOTIFY_INFO = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTER_NOTIFY_INFOᴛ1;
 global using PRINTER_NOTIFY_INFO_DATA = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTER_NOTIFY_INFO_DATAᴛ1;
 global using PRINTER_NOTIFY_OPTIONS = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTER_NOTIFY_OPTIONSᴛ1;
 global using PRINTER_NOTIFY_OPTIONS_TYPE = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTER_NOTIFY_OPTIONS_TYPEᴛ1;
-global using PRINTER_OPTIONS = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTER_OPTIONSᴛ1;
+global using PRINTER_OPTIONS = go.modernc.org.sqlite.lib.sqlite3_package.TCMSG_SP3_COMPATIBLE_AUX_INFOᴛ1;
 global using PRINTER_OPTION_FLAGS = int;
 global using PRINTPAGERANGE = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTPAGERANGEᴛ1;
 global using PRINTPROCESSOR_CAPS_1 = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTPROCESSOR_CAPS_1ᴛ1;
 global using PRINTPROCESSOR_CAPS_2 = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTPROCESSOR_CAPS_2ᴛ1;
 global using PRINTPROCESSOR_INFO_1 = go.modernc.org.sqlite.lib.sqlite3_package.TDATATYPES_INFO_1ᴛ1;
 global using PRINTPROCESSOR_INFO_1A = go.modernc.org.sqlite.lib.sqlite3_package.TDATATYPES_INFO_1ᴛ1;
-global using PRINTPROCESSOR_INFO_1W = go.modernc.org.sqlite.lib.sqlite3_package.TDATATYPES_INFO_1Wᴛ1;
+global using PRINTPROCESSOR_INFO_1W = go.modernc.org.sqlite.lib.sqlite3_package.TDATATYPES_INFO_1ᴛ1;
 global using PRIORITY_HINT = int;
 global using PRIVILEGE_SET = go.modernc.org.sqlite.lib.sqlite3_package.TPRIVILEGE_SETᴛ1;
 global using PRKCRM_MARSHAL_HEADER = go.uintptr;
@@ -5219,17 +5219,17 @@ global using PROPENUMPROCW = go.uintptr;
 global using PROPERTYKEY = go.modernc.org.sqlite.lib.sqlite3_package.TPROPERTYKEYᴛ1;
 global using PROPID = uint;
 global using PROPSHEETHEADERA = go.modernc.org.sqlite.lib.sqlite3_package.TPROPSHEETHEADERAᴛ1;
-global using PROPSHEETHEADERW = go.modernc.org.sqlite.lib.sqlite3_package.TPROPSHEETHEADERWᴛ1;
+global using PROPSHEETHEADERW = go.modernc.org.sqlite.lib.sqlite3_package.TPROPSHEETHEADERAᴛ1;
 global using PROPSHEETPAGEA = go.modernc.org.sqlite.lib.sqlite3_package.TPROPSHEETPAGEAᴛ1;
 global using PROPSHEETPAGEA_LATEST = go.modernc.org.sqlite.lib.sqlite3_package.TPROPSHEETPAGEAᴛ1;
 global using PROPSHEETPAGEA_V1 = go.modernc.org.sqlite.lib.sqlite3_package.TPROPSHEETPAGEA_V1ᴛ1;
 global using PROPSHEETPAGEA_V2 = go.modernc.org.sqlite.lib.sqlite3_package.TPROPSHEETPAGEA_V2ᴛ1;
 global using PROPSHEETPAGEA_V3 = go.modernc.org.sqlite.lib.sqlite3_package.TPROPSHEETPAGEAᴛ1;
-global using PROPSHEETPAGEW = go.modernc.org.sqlite.lib.sqlite3_package.TPROPSHEETPAGEWᴛ1;
-global using PROPSHEETPAGEW_LATEST = go.modernc.org.sqlite.lib.sqlite3_package.TPROPSHEETPAGEWᴛ1;
-global using PROPSHEETPAGEW_V1 = go.modernc.org.sqlite.lib.sqlite3_package.TPROPSHEETPAGEW_V1ᴛ1;
-global using PROPSHEETPAGEW_V2 = go.modernc.org.sqlite.lib.sqlite3_package.TPROPSHEETPAGEW_V2ᴛ1;
-global using PROPSHEETPAGEW_V3 = go.modernc.org.sqlite.lib.sqlite3_package.TPROPSHEETPAGEWᴛ1;
+global using PROPSHEETPAGEW = go.modernc.org.sqlite.lib.sqlite3_package.TPROPSHEETPAGEAᴛ1;
+global using PROPSHEETPAGEW_LATEST = go.modernc.org.sqlite.lib.sqlite3_package.TPROPSHEETPAGEAᴛ1;
+global using PROPSHEETPAGEW_V1 = go.modernc.org.sqlite.lib.sqlite3_package.TPROPSHEETPAGEA_V1ᴛ1;
+global using PROPSHEETPAGEW_V2 = go.modernc.org.sqlite.lib.sqlite3_package.TPROPSHEETPAGEA_V2ᴛ1;
+global using PROPSHEETPAGEW_V3 = go.modernc.org.sqlite.lib.sqlite3_package.TPROPSHEETPAGEAᴛ1;
 global using PROPSHEETPAGE_RESOURCE = go.uintptr;
 global using PROPSPEC = go.modernc.org.sqlite.lib.sqlite3_package.TPROPSPECᴛ1;
 global using PROPVARIANT = go.modernc.org.sqlite.lib.sqlite3_package.TPROPVARIANTᴛ1;
@@ -5242,10 +5242,10 @@ global using PROTOCOL_ARGUMENT = go.modernc.org.sqlite.lib.sqlite3_package.TPROT
 global using PROTOENT = go.modernc.org.sqlite.lib.sqlite3_package.TPROTOENTᴛ1;
 global using PROVIDOR_INFO_1 = go.modernc.org.sqlite.lib.sqlite3_package.TMONITOR_INFO_2ᴛ1;
 global using PROVIDOR_INFO_1A = go.modernc.org.sqlite.lib.sqlite3_package.TMONITOR_INFO_2ᴛ1;
-global using PROVIDOR_INFO_1W = go.modernc.org.sqlite.lib.sqlite3_package.TMONITOR_INFO_2Wᴛ1;
+global using PROVIDOR_INFO_1W = go.modernc.org.sqlite.lib.sqlite3_package.TMONITOR_INFO_2ᴛ1;
 global using PROVIDOR_INFO_2 = go.modernc.org.sqlite.lib.sqlite3_package.TPROVIDOR_INFO_2ᴛ1;
 global using PROVIDOR_INFO_2A = go.modernc.org.sqlite.lib.sqlite3_package.TPROVIDOR_INFO_2ᴛ1;
-global using PROVIDOR_INFO_2W = go.modernc.org.sqlite.lib.sqlite3_package.TPROVIDOR_INFO_2Wᴛ1;
+global using PROVIDOR_INFO_2W = go.modernc.org.sqlite.lib.sqlite3_package.TPROVIDOR_INFO_2ᴛ1;
 global using PROV_ENUMALGS = go.modernc.org.sqlite.lib.sqlite3_package.TPROV_ENUMALGSᴛ1;
 global using PROV_ENUMALGS_EX = go.modernc.org.sqlite.lib.sqlite3_package.TPROV_ENUMALGS_EXᴛ1;
 global using PROXY_PHASE = int;
@@ -5611,7 +5611,7 @@ global using PVALENTA = go.uintptr;
 global using PVALENTW = go.uintptr;
 global using PVALUE = go.modernc.org.sqlite.lib.sqlite3_package.TPVALUEᴛ1;
 global using PVALUEA = go.modernc.org.sqlite.lib.sqlite3_package.TPVALUEᴛ1;
-global using PVALUEW = go.modernc.org.sqlite.lib.sqlite3_package.TPVALUEWᴛ1;
+global using PVALUEW = go.modernc.org.sqlite.lib.sqlite3_package.TPVALUEᴛ1;
 global using PVECTORED_EXCEPTION_HANDLER = go.uintptr;
 global using PVERIFY_INFORMATION = go.uintptr;
 global using PVIDEOPARAMETERS = go.uintptr;
@@ -5686,10 +5686,10 @@ global using QUERY_CHANGES_VIRTUAL_DISK_FLAG = int;
 global using QUERY_CHANGES_VIRTUAL_DISK_RANGE = go.modernc.org.sqlite.lib.sqlite3_package.TQUERY_CHANGES_VIRTUAL_DISK_RANGEᴛ1;
 global using QUERY_SERVICE_CONFIG = go.modernc.org.sqlite.lib.sqlite3_package.TQUERY_SERVICE_CONFIGᴛ1;
 global using QUERY_SERVICE_CONFIGA = go.modernc.org.sqlite.lib.sqlite3_package.TQUERY_SERVICE_CONFIGᴛ1;
-global using QUERY_SERVICE_CONFIGW = go.modernc.org.sqlite.lib.sqlite3_package.TQUERY_SERVICE_CONFIGWᴛ1;
+global using QUERY_SERVICE_CONFIGW = go.modernc.org.sqlite.lib.sqlite3_package.TQUERY_SERVICE_CONFIGᴛ1;
 global using QUERY_SERVICE_LOCK_STATUS = go.modernc.org.sqlite.lib.sqlite3_package.TQUERY_SERVICE_LOCK_STATUSᴛ1;
 global using QUERY_SERVICE_LOCK_STATUSA = go.modernc.org.sqlite.lib.sqlite3_package.TQUERY_SERVICE_LOCK_STATUSᴛ1;
-global using QUERY_SERVICE_LOCK_STATUSW = go.modernc.org.sqlite.lib.sqlite3_package.TQUERY_SERVICE_LOCK_STATUSWᴛ1;
+global using QUERY_SERVICE_LOCK_STATUSW = go.modernc.org.sqlite.lib.sqlite3_package.TQUERY_SERVICE_LOCK_STATUSᴛ1;
 global using QUERY_USER_NOTIFICATION_STATE = int;
 global using QUOTA_LIMITS = go.modernc.org.sqlite.lib.sqlite3_package.TQUOTA_LIMITSᴛ1;
 global using QUOTA_LIMITS_EX = go.modernc.org.sqlite.lib.sqlite3_package.TQUOTA_LIMITS_EXᴛ1;
@@ -5718,20 +5718,20 @@ global using REGISTERWORD = go.modernc.org.sqlite.lib.sqlite3_package.TREGISTERW
 global using REGISTERWORDA = go.modernc.org.sqlite.lib.sqlite3_package.TREGISTERWORDᴛ1;
 global using REGISTERWORDENUMPROCA = go.uintptr;
 global using REGISTERWORDENUMPROCW = go.uintptr;
-global using REGISTERWORDW = go.modernc.org.sqlite.lib.sqlite3_package.TREGISTERWORDWᴛ1;
+global using REGISTERWORDW = go.modernc.org.sqlite.lib.sqlite3_package.TREGISTERWORDᴛ1;
 global using REGKIND = int;
 global using REGSAM = uint;
 global using REG_PROVIDER = go.modernc.org.sqlite.lib.sqlite3_package.TREG_PROVIDERᴛ1;
 global using REMOTE_NAME_INFO = go.modernc.org.sqlite.lib.sqlite3_package.TREMOTE_NAME_INFOᴛ1;
 global using REMOTE_NAME_INFOA = go.modernc.org.sqlite.lib.sqlite3_package.TREMOTE_NAME_INFOᴛ1;
-global using REMOTE_NAME_INFOW = go.modernc.org.sqlite.lib.sqlite3_package.TREMOTE_NAME_INFOWᴛ1;
+global using REMOTE_NAME_INFOW = go.modernc.org.sqlite.lib.sqlite3_package.TREMOTE_NAME_INFOᴛ1;
 global using REMSECURITY_ATTRIBUTES = go.modernc.org.sqlite.lib.sqlite3_package.TREMSECURITY_ATTRIBUTESᴛ1;
 global using REPARSE_GUID_DATA_BUFFER = go.modernc.org.sqlite.lib.sqlite3_package.TREPARSE_GUID_DATA_BUFFERᴛ1;
 global using REQUEST_OPLOCK_INPUT_BUFFER = go.modernc.org.sqlite.lib.sqlite3_package.TREQUEST_OPLOCK_INPUT_BUFFERᴛ1;
 global using REQUEST_OPLOCK_OUTPUT_BUFFER = go.modernc.org.sqlite.lib.sqlite3_package.TREQUEST_OPLOCK_OUTPUT_BUFFERᴛ1;
 global using REQUEST_RAW_ENCRYPTED_DATA = go.modernc.org.sqlite.lib.sqlite3_package.TREQUEST_RAW_ENCRYPTED_DATAᴛ1;
 global using RESIZE_VIRTUAL_DISK_FLAG = int;
-global using RESIZE_VIRTUAL_DISK_PARAMETERS = go.modernc.org.sqlite.lib.sqlite3_package.TRESIZE_VIRTUAL_DISK_PARAMETERSᴛ1;
+global using RESIZE_VIRTUAL_DISK_PARAMETERS = go.modernc.org.sqlite.lib.sqlite3_package.TEXPAND_VIRTUAL_DISK_PARAMETERSᴛ1;
 global using RESIZE_VIRTUAL_DISK_VERSION = int;
 global using RESOURCEMANAGER_BASIC_INFORMATION = go.modernc.org.sqlite.lib.sqlite3_package.TRESOURCEMANAGER_BASIC_INFORMATIONᴛ1;
 global using RESOURCEMANAGER_COMPLETION_INFORMATION = go.modernc.org.sqlite.lib.sqlite3_package.TRESOURCEMANAGER_COMPLETION_INFORMATIONᴛ1;
@@ -5821,7 +5821,7 @@ global using RPC_STATS_VECTOR = go.modernc.org.sqlite.lib.sqlite3_package.TRPC_S
 global using RPC_STATUS = int;
 global using RPC_SYNTAX_IDENTIFIER = go.modernc.org.sqlite.lib.sqlite3_package.TRPC_SYNTAX_IDENTIFIERᴛ1;
 global using RPC_TRANSFER_SYNTAX = go.modernc.org.sqlite.lib.sqlite3_package.TRPC_IF_IDᴛ1;
-global using RPC_VERSION = go.modernc.org.sqlite.lib.sqlite3_package.TRPC_VERSIONᴛ1;
+global using RPC_VERSION = go.modernc.org.sqlite.lib.sqlite3_package.TBCRYPT_INTERFACE_VERSIONᴛ1;
 global using RPC_WSTR = go.uintptr;
 global using RSAPUBKEY = go.modernc.org.sqlite.lib.sqlite3_package.TRSAPUBKEYᴛ1;
 global using RTL_BARRIER = go.modernc.org.sqlite.lib.sqlite3_package.TRTL_BARRIERᴛ1;
@@ -5872,7 +5872,7 @@ global using SCARD_ATRMASK = go.modernc.org.sqlite.lib.sqlite3_package.TSCARD_AT
 global using SCARD_IO_REQUEST = go.modernc.org.sqlite.lib.sqlite3_package.TSCARD_IO_REQUESTᴛ1;
 global using SCARD_READERSTATE = go.modernc.org.sqlite.lib.sqlite3_package.TSCARD_READERSTATEᴛ1;
 global using SCARD_READERSTATEA = go.modernc.org.sqlite.lib.sqlite3_package.TSCARD_READERSTATEᴛ1;
-global using SCARD_READERSTATEW = go.modernc.org.sqlite.lib.sqlite3_package.TSCARD_READERSTATEWᴛ1;
+global using SCARD_READERSTATEW = go.modernc.org.sqlite.lib.sqlite3_package.TSCARD_READERSTATEᴛ1;
 global using SCARD_T0_COMMAND = go.modernc.org.sqlite.lib.sqlite3_package.TSCARD_T0_COMMANDᴛ1;
 global using SCARD_T0_REQUEST = go.modernc.org.sqlite.lib.sqlite3_package.TSCARD_T0_REQUESTᴛ1;
 global using SCARD_T1_REQUEST = go.modernc.org.sqlite.lib.sqlite3_package.TSCARD_T1_REQUESTᴛ1;
@@ -5904,39 +5904,39 @@ global using SECURITY_IMPERSONATION_LEVEL = int;
 global using SECURITY_INFORMATION = uint;
 global using SECURITY_QUALITY_OF_SERVICE = go.modernc.org.sqlite.lib.sqlite3_package.TSECURITY_QUALITY_OF_SERVICEᴛ1;
 global using SECURITY_STATUS = int;
-global using SEC_WINNT_AUTH_IDENTITY_A = go.modernc.org.sqlite.lib.sqlite3_package.TSEC_WINNT_AUTH_IDENTITY_Aᴛ1;
-global using SEC_WINNT_AUTH_IDENTITY_W = go.modernc.org.sqlite.lib.sqlite3_package.TSEC_WINNT_AUTH_IDENTITY_Aᴛ1;
+global using SEC_WINNT_AUTH_IDENTITY_A = go.modernc.org.sqlite.lib.sqlite3_package.TCOAUTHIDENTITYᴛ1;
+global using SEC_WINNT_AUTH_IDENTITY_W = go.modernc.org.sqlite.lib.sqlite3_package.TCOAUTHIDENTITYᴛ1;
 global using SENDASYNCPROC = go.uintptr;
 global using SENDCMDINPARAMS = go.modernc.org.sqlite.lib.sqlite3_package.TSENDCMDINPARAMSᴛ1;
 global using SENDCMDOUTPARAMS = go.modernc.org.sqlite.lib.sqlite3_package.TSENDCMDOUTPARAMSᴛ1;
 global using SERIALIZEDPROPERTYVALUE = go.modernc.org.sqlite.lib.sqlite3_package.TSERIALIZEDPROPERTYVALUEᴛ1;
 global using SERIALKEYS = go.modernc.org.sqlite.lib.sqlite3_package.TSERIALKEYSᴛ1;
 global using SERIALKEYSA = go.modernc.org.sqlite.lib.sqlite3_package.TSERIALKEYSᴛ1;
-global using SERIALKEYSW = go.modernc.org.sqlite.lib.sqlite3_package.TSERIALKEYSWᴛ1;
+global using SERIALKEYSW = go.modernc.org.sqlite.lib.sqlite3_package.TSERIALKEYSᴛ1;
 global using SERVENT = go.modernc.org.sqlite.lib.sqlite3_package.TSERVENTᴛ1;
 global using SERVERCALL = int;
 global using SERVER_ROUTINE = go.uintptr;
 global using SERVICE_CONTROL_STATUS_REASON_PARAMS = go.modernc.org.sqlite.lib.sqlite3_package.TSERVICE_CONTROL_STATUS_REASON_PARAMSᴛ1;
 global using SERVICE_CONTROL_STATUS_REASON_PARAMSA = go.modernc.org.sqlite.lib.sqlite3_package.TSERVICE_CONTROL_STATUS_REASON_PARAMSᴛ1;
-global using SERVICE_CONTROL_STATUS_REASON_PARAMSW = go.modernc.org.sqlite.lib.sqlite3_package.TSERVICE_CONTROL_STATUS_REASON_PARAMSWᴛ1;
+global using SERVICE_CONTROL_STATUS_REASON_PARAMSW = go.modernc.org.sqlite.lib.sqlite3_package.TSERVICE_CONTROL_STATUS_REASON_PARAMSᴛ1;
 global using SERVICE_DELAYED_AUTO_START_INFO = go.modernc.org.sqlite.lib.sqlite3_package.TSERVICE_DELAYED_AUTO_START_INFOᴛ1;
 global using SERVICE_DESCRIPTION = go.modernc.org.sqlite.lib.sqlite3_package.TSERVICE_DESCRIPTIONᴛ1;
 global using SERVICE_DESCRIPTIONA = go.modernc.org.sqlite.lib.sqlite3_package.TSERVICE_DESCRIPTIONᴛ1;
-global using SERVICE_DESCRIPTIONW = go.modernc.org.sqlite.lib.sqlite3_package.TSERVICE_DESCRIPTIONWᴛ1;
+global using SERVICE_DESCRIPTIONW = go.modernc.org.sqlite.lib.sqlite3_package.TSERVICE_DESCRIPTIONᴛ1;
 global using SERVICE_ERROR_TYPE = int;
 global using SERVICE_FAILURE_ACTIONS = go.modernc.org.sqlite.lib.sqlite3_package.TSERVICE_FAILURE_ACTIONSᴛ1;
 global using SERVICE_FAILURE_ACTIONSA = go.modernc.org.sqlite.lib.sqlite3_package.TSERVICE_FAILURE_ACTIONSᴛ1;
-global using SERVICE_FAILURE_ACTIONSW = go.modernc.org.sqlite.lib.sqlite3_package.TSERVICE_FAILURE_ACTIONSWᴛ1;
+global using SERVICE_FAILURE_ACTIONSW = go.modernc.org.sqlite.lib.sqlite3_package.TSERVICE_FAILURE_ACTIONSᴛ1;
 global using SERVICE_FAILURE_ACTIONS_FLAG = go.modernc.org.sqlite.lib.sqlite3_package.TSERVICE_FAILURE_ACTIONS_FLAGᴛ1;
 global using SERVICE_LOAD_TYPE = int;
 global using SERVICE_NODE_TYPE = int;
 global using SERVICE_NOTIFY = go.modernc.org.sqlite.lib.sqlite3_package.TSERVICE_NOTIFYᴛ1;
 global using SERVICE_NOTIFYA = go.modernc.org.sqlite.lib.sqlite3_package.TSERVICE_NOTIFYᴛ1;
-global using SERVICE_NOTIFYW = go.modernc.org.sqlite.lib.sqlite3_package.TSERVICE_NOTIFYWᴛ1;
+global using SERVICE_NOTIFYW = go.modernc.org.sqlite.lib.sqlite3_package.TSERVICE_NOTIFYᴛ1;
 global using SERVICE_PRESHUTDOWN_INFO = go.modernc.org.sqlite.lib.sqlite3_package.TSERVICE_PRESHUTDOWN_INFOᴛ1;
 global using SERVICE_REQUIRED_PRIVILEGES_INFO = go.modernc.org.sqlite.lib.sqlite3_package.TSERVICE_REQUIRED_PRIVILEGES_INFOᴛ1;
 global using SERVICE_REQUIRED_PRIVILEGES_INFOA = go.modernc.org.sqlite.lib.sqlite3_package.TSERVICE_REQUIRED_PRIVILEGES_INFOᴛ1;
-global using SERVICE_REQUIRED_PRIVILEGES_INFOW = go.modernc.org.sqlite.lib.sqlite3_package.TSERVICE_REQUIRED_PRIVILEGES_INFOWᴛ1;
+global using SERVICE_REQUIRED_PRIVILEGES_INFOW = go.modernc.org.sqlite.lib.sqlite3_package.TSERVICE_REQUIRED_PRIVILEGES_INFOᴛ1;
 global using SERVICE_SID_INFO = go.modernc.org.sqlite.lib.sqlite3_package.TSERVICE_SID_INFOᴛ1;
 global using SERVICE_STATUS = go.modernc.org.sqlite.lib.sqlite3_package.TSERVICE_STATUSᴛ1;
 global using SERVICE_STATUS_HANDLE = go.uintptr;
@@ -5944,7 +5944,7 @@ global using SERVICE_STATUS_HANDLE__ = go.modernc.org.sqlite.lib.sqlite3_package
 global using SERVICE_STATUS_PROCESS = go.modernc.org.sqlite.lib.sqlite3_package.TSERVICE_STATUS_PROCESSᴛ1;
 global using SERVICE_TABLE_ENTRY = go.modernc.org.sqlite.lib.sqlite3_package.TSERVICE_TABLE_ENTRYᴛ1;
 global using SERVICE_TABLE_ENTRYA = go.modernc.org.sqlite.lib.sqlite3_package.TSERVICE_TABLE_ENTRYᴛ1;
-global using SERVICE_TABLE_ENTRYW = go.modernc.org.sqlite.lib.sqlite3_package.TSERVICE_TABLE_ENTRYWᴛ1;
+global using SERVICE_TABLE_ENTRYW = go.modernc.org.sqlite.lib.sqlite3_package.TSERVICE_TABLE_ENTRYᴛ1;
 global using SESSION_BUFFER = go.modernc.org.sqlite.lib.sqlite3_package.TSESSION_BUFFERᴛ1;
 global using SESSION_HEADER = go.modernc.org.sqlite.lib.sqlite3_package.TSESSION_HEADERᴛ1;
 global using SET_PARTITION_INFORMATION = go.modernc.org.sqlite.lib.sqlite3_package.TSET_PARTITION_INFORMATIONᴛ1;
@@ -5964,17 +5964,17 @@ global using SHANDLE_PTR = long;
 global using SHCREATEPROCESSINFOW = go.modernc.org.sqlite.lib.sqlite3_package.TSHCREATEPROCESSINFOWᴛ1;
 global using SHELLEXECUTEINFO = go.modernc.org.sqlite.lib.sqlite3_package.TSHELLEXECUTEINFOᴛ1;
 global using SHELLEXECUTEINFOA = go.modernc.org.sqlite.lib.sqlite3_package.TSHELLEXECUTEINFOᴛ1;
-global using SHELLEXECUTEINFOW = go.modernc.org.sqlite.lib.sqlite3_package.TSHELLEXECUTEINFOWᴛ1;
+global using SHELLEXECUTEINFOW = go.modernc.org.sqlite.lib.sqlite3_package.TSHELLEXECUTEINFOᴛ1;
 global using SHELLHOOKINFO = go.modernc.org.sqlite.lib.sqlite3_package.TSHELLHOOKINFOᴛ1;
 global using SHFILEINFO = go.modernc.org.sqlite.lib.sqlite3_package.TSHFILEINFOᴛ1;
 global using SHFILEINFOA = go.modernc.org.sqlite.lib.sqlite3_package.TSHFILEINFOᴛ1;
 global using SHFILEINFOW = go.modernc.org.sqlite.lib.sqlite3_package.TSHFILEINFOWᴛ1;
 global using SHFILEOPSTRUCT = go.modernc.org.sqlite.lib.sqlite3_package.TSHFILEOPSTRUCTᴛ1;
 global using SHFILEOPSTRUCTA = go.modernc.org.sqlite.lib.sqlite3_package.TSHFILEOPSTRUCTᴛ1;
-global using SHFILEOPSTRUCTW = go.modernc.org.sqlite.lib.sqlite3_package.TSHFILEOPSTRUCTWᴛ1;
+global using SHFILEOPSTRUCTW = go.modernc.org.sqlite.lib.sqlite3_package.TSHFILEOPSTRUCTᴛ1;
 global using SHNAMEMAPPING = go.modernc.org.sqlite.lib.sqlite3_package.TSHNAMEMAPPINGᴛ1;
 global using SHNAMEMAPPINGA = go.modernc.org.sqlite.lib.sqlite3_package.TSHNAMEMAPPINGᴛ1;
-global using SHNAMEMAPPINGW = go.modernc.org.sqlite.lib.sqlite3_package.TSHNAMEMAPPINGWᴛ1;
+global using SHNAMEMAPPINGW = go.modernc.org.sqlite.lib.sqlite3_package.TSHNAMEMAPPINGᴛ1;
 global using SHORT = short;
 global using SHQUERYRBINFO = go.modernc.org.sqlite.lib.sqlite3_package.TSHQUERYRBINFOᴛ1;
 global using SHRINK_VOLUME_INFORMATION = go.modernc.org.sqlite.lib.sqlite3_package.TSHRINK_VOLUME_INFORMATIONᴛ1;
@@ -6006,7 +6006,7 @@ global using SOLE_AUTHENTICATION_LIST = go.modernc.org.sqlite.lib.sqlite3_packag
 global using SOLE_AUTHENTICATION_SERVICE = go.modernc.org.sqlite.lib.sqlite3_package.TSOLE_AUTHENTICATION_SERVICEᴛ1;
 global using SOUNDSENTRY = go.modernc.org.sqlite.lib.sqlite3_package.TSOUNDSENTRYᴛ1;
 global using SOUNDSENTRYA = go.modernc.org.sqlite.lib.sqlite3_package.TSOUNDSENTRYᴛ1;
-global using SOUNDSENTRYW = go.modernc.org.sqlite.lib.sqlite3_package.TSOUNDSENTRYWᴛ1;
+global using SOUNDSENTRYW = go.modernc.org.sqlite.lib.sqlite3_package.TSOUNDSENTRYᴛ1;
 global using SPHANDLE = go.uintptr;
 global using SRWLOCK = go.modernc.org.sqlite.lib.sqlite3_package.TCONDITION_VARIABLEᴛ1;
 global using SSIZE_T = long;
@@ -6021,8 +6021,8 @@ global using STARTUPINFO = go.modernc.org.sqlite.lib.sqlite3_package.TSTARTUPINF
 global using STARTUPINFOA = go.modernc.org.sqlite.lib.sqlite3_package.TSTARTUPINFOᴛ1;
 global using STARTUPINFOEX = go.modernc.org.sqlite.lib.sqlite3_package.TSTARTUPINFOEXᴛ1;
 global using STARTUPINFOEXA = go.modernc.org.sqlite.lib.sqlite3_package.TSTARTUPINFOEXᴛ1;
-global using STARTUPINFOEXW = go.modernc.org.sqlite.lib.sqlite3_package.TSTARTUPINFOEXWᴛ1;
-global using STARTUPINFOW = go.modernc.org.sqlite.lib.sqlite3_package.TSTARTUPINFOWᴛ1;
+global using STARTUPINFOEXW = go.modernc.org.sqlite.lib.sqlite3_package.TSTARTUPINFOEXᴛ1;
+global using STARTUPINFOW = go.modernc.org.sqlite.lib.sqlite3_package.TSTARTUPINFOᴛ1;
 global using STATDATA = go.modernc.org.sqlite.lib.sqlite3_package.TSTATDATAᴛ1;
 global using STATFLAG = int;
 global using STATPROPSETSTG = go.modernc.org.sqlite.lib.sqlite3_package.TSTATPROPSETSTGᴛ1;
@@ -6035,7 +6035,7 @@ global using STGMEDIUM = go.modernc.org.sqlite.lib.sqlite3_package.TASYNC_STGMED
 global using STGMOVE = int;
 global using STGOPTIONS = go.modernc.org.sqlite.lib.sqlite3_package.TSTGOPTIONSᴛ1;
 global using STGTY = int;
-global using STICKYKEYS = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTER_OPTIONSᴛ1;
+global using STICKYKEYS = go.modernc.org.sqlite.lib.sqlite3_package.TCMSG_SP3_COMPATIBLE_AUX_INFOᴛ1;
 global using STORAGE_ACCESS_ALIGNMENT_DESCRIPTOR = go.modernc.org.sqlite.lib.sqlite3_package.TSTORAGE_ACCESS_ALIGNMENT_DESCRIPTORᴛ1;
 global using STORAGE_ADAPTER_DESCRIPTOR = go.modernc.org.sqlite.lib.sqlite3_package.TSTORAGE_ADAPTER_DESCRIPTORᴛ1;
 global using STORAGE_ALLOCATE_BC_STREAM_INPUT = go.modernc.org.sqlite.lib.sqlite3_package.TSTORAGE_ALLOCATE_BC_STREAM_INPUTᴛ1;
@@ -6162,7 +6162,7 @@ global using TACL_REVISION_INFORMATION = go.modernc.org.sqlite.lib.sqlite3_packa
 global using TACL_SIZE_INFORMATION = go.modernc.org.sqlite.lib.sqlite3_package.TACL_SIZE_INFORMATIONᴛ1;
 global using TACTCTX = go.modernc.org.sqlite.lib.sqlite3_package.TACTCTXᴛ1;
 global using TACTCTXA = go.modernc.org.sqlite.lib.sqlite3_package.TACTCTXᴛ1;
-global using TACTCTXW = go.modernc.org.sqlite.lib.sqlite3_package.TACTCTXWᴛ1;
+global using TACTCTXW = go.modernc.org.sqlite.lib.sqlite3_package.TACTCTXᴛ1;
 global using TACTCTX_COMPATIBILITY_ELEMENT_TYPE = int;
 global using TACTCTX_REQUESTED_RUN_LEVEL = int;
 global using TACTCTX_SECTION_KEYED_DATA = go.modernc.org.sqlite.lib.sqlite3_package.TACTCTX_SECTION_KEYED_DATAᴛ1;
@@ -6178,11 +6178,11 @@ global using TACTIVATION_CONTEXT_RUN_LEVEL_INFORMATION = go.modernc.org.sqlite.l
 global using TADAPTER_STATUS = go.modernc.org.sqlite.lib.sqlite3_package.TADAPTER_STATUSᴛ1;
 global using TADDJOB_INFO_1 = go.modernc.org.sqlite.lib.sqlite3_package.TADDJOB_INFO_1ᴛ1;
 global using TADDJOB_INFO_1A = go.modernc.org.sqlite.lib.sqlite3_package.TADDJOB_INFO_1ᴛ1;
-global using TADDJOB_INFO_1W = go.modernc.org.sqlite.lib.sqlite3_package.TADDJOB_INFO_1Wᴛ1;
+global using TADDJOB_INFO_1W = go.modernc.org.sqlite.lib.sqlite3_package.TADDJOB_INFO_1ᴛ1;
 global using TADMINISTRATOR_POWER_POLICY = go.modernc.org.sqlite.lib.sqlite3_package.TADMINISTRATOR_POWER_POLICYᴛ1;
 global using TADVF = int;
 global using TAKE_SNAPSHOT_VHDSET_FLAG = int;
-global using TAKE_SNAPSHOT_VHDSET_PARAMETERS = go.modernc.org.sqlite.lib.sqlite3_package.TTAKE_SNAPSHOT_VHDSET_PARAMETERSᴛ1;
+global using TAKE_SNAPSHOT_VHDSET_PARAMETERS = go.modernc.org.sqlite.lib.sqlite3_package.TDELETE_SNAPSHOT_VHDSET_PARAMETERSᴛ1;
 global using TAKE_SNAPSHOT_VHDSET_VERSION = int;
 global using TALG_ID = uint;
 global using TALTTABINFO = go.modernc.org.sqlite.lib.sqlite3_package.TALTTABINFOᴛ1;
@@ -6495,10 +6495,10 @@ global using TCHARSETINFO = go.modernc.org.sqlite.lib.sqlite3_package.TCHARSETIN
 global using TCHAR_INFO = go.modernc.org.sqlite.lib.sqlite3_package.TCHAR_INFOᴛ1;
 global using TCHOOSECOLOR = go.modernc.org.sqlite.lib.sqlite3_package.TCHOOSECOLORᴛ1;
 global using TCHOOSECOLORA = go.modernc.org.sqlite.lib.sqlite3_package.TCHOOSECOLORᴛ1;
-global using TCHOOSECOLORW = go.modernc.org.sqlite.lib.sqlite3_package.TCHOOSECOLORWᴛ1;
+global using TCHOOSECOLORW = go.modernc.org.sqlite.lib.sqlite3_package.TCHOOSECOLORᴛ1;
 global using TCHOOSEFONT = go.modernc.org.sqlite.lib.sqlite3_package.TCHOOSEFONTᴛ1;
 global using TCHOOSEFONTA = go.modernc.org.sqlite.lib.sqlite3_package.TCHOOSEFONTᴛ1;
-global using TCHOOSEFONTW = go.modernc.org.sqlite.lib.sqlite3_package.TCHOOSEFONTWᴛ1;
+global using TCHOOSEFONTW = go.modernc.org.sqlite.lib.sqlite3_package.TCHOOSEFONTᴛ1;
 global using TCIEXYZ = go.modernc.org.sqlite.lib.sqlite3_package.TCIEXYZᴛ1;
 global using TCIEXYZTRIPLE = go.modernc.org.sqlite.lib.sqlite3_package.TCIEXYZTRIPLEᴛ1;
 global using TCIP_STATUS = int;
@@ -6567,7 +6567,7 @@ global using TCOMMPROP = go.modernc.org.sqlite.lib.sqlite3_package.TCOMMPROPᴛ1
 global using TCOMMTIMEOUTS = go.modernc.org.sqlite.lib.sqlite3_package.TCOMMTIMEOUTSᴛ1;
 global using TCOMM_FAULT_OFFSETS = go.modernc.org.sqlite.lib.sqlite3_package.TCOMM_FAULT_OFFSETSᴛ1;
 global using TCOMPACT_VIRTUAL_DISK_FLAG = int;
-global using TCOMPACT_VIRTUAL_DISK_PARAMETERS = go.modernc.org.sqlite.lib.sqlite3_package.TCOMPACT_VIRTUAL_DISK_PARAMETERSᴛ1;
+global using TCOMPACT_VIRTUAL_DISK_PARAMETERS = go.modernc.org.sqlite.lib.sqlite3_package.TATTACH_VIRTUAL_DISK_PARAMETERSᴛ1;
 global using TCOMPACT_VIRTUAL_DISK_VERSION = int;
 global using TCOMPAREITEMSTRUCT = go.modernc.org.sqlite.lib.sqlite3_package.TCOMPAREITEMSTRUCTᴛ1;
 global using TCOMPARTMENT_ID = int;
@@ -6581,7 +6581,7 @@ global using TCONDITION_VARIABLE = go.modernc.org.sqlite.lib.sqlite3_package.TCO
 global using TCONFIRMSAFETY = go.modernc.org.sqlite.lib.sqlite3_package.TCONFIRMSAFETYᴛ1;
 global using TCONNECTDLGSTRUCT = go.modernc.org.sqlite.lib.sqlite3_package.TCONNECTDLGSTRUCTᴛ1;
 global using TCONNECTDLGSTRUCTA = go.modernc.org.sqlite.lib.sqlite3_package.TCONNECTDLGSTRUCTᴛ1;
-global using TCONNECTDLGSTRUCTW = go.modernc.org.sqlite.lib.sqlite3_package.TCONNECTDLGSTRUCTWᴛ1;
+global using TCONNECTDLGSTRUCTW = go.modernc.org.sqlite.lib.sqlite3_package.TCONNECTDLGSTRUCTᴛ1;
 global using TCONSOLE_CURSOR_INFO = go.modernc.org.sqlite.lib.sqlite3_package.TCONSOLE_CURSOR_INFOᴛ1;
 global using TCONSOLE_FONT_INFO = go.modernc.org.sqlite.lib.sqlite3_package.TCONSOLE_FONT_INFOᴛ1;
 global using TCONSOLE_FONT_INFOEX = go.modernc.org.sqlite.lib.sqlite3_package.TCONSOLE_FONT_INFOEXᴛ1;
@@ -6611,7 +6611,7 @@ global using TCPS_URLS = go.modernc.org.sqlite.lib.sqlite3_package.TCPS_URLSᴛ1
 global using TCREATEFILE2_EXTENDED_PARAMETERS = go.modernc.org.sqlite.lib.sqlite3_package.TCREATEFILE2_EXTENDED_PARAMETERSᴛ1;
 global using TCREATESTRUCT = go.modernc.org.sqlite.lib.sqlite3_package.TCREATESTRUCTᴛ1;
 global using TCREATESTRUCTA = go.modernc.org.sqlite.lib.sqlite3_package.TCREATESTRUCTᴛ1;
-global using TCREATESTRUCTW = go.modernc.org.sqlite.lib.sqlite3_package.TCREATESTRUCTWᴛ1;
+global using TCREATESTRUCTW = go.modernc.org.sqlite.lib.sqlite3_package.TCREATESTRUCTᴛ1;
 global using TCREATE_DISK = go.modernc.org.sqlite.lib.sqlite3_package.TCREATE_DISKᴛ1;
 global using TCREATE_DISK_GPT = go.modernc.org.sqlite.lib.sqlite3_package.TCREATE_DISK_GPTᴛ1;
 global using TCREATE_DISK_MBR = go.modernc.org.sqlite.lib.sqlite3_package.TCREATE_DISK_MBRᴛ1;
@@ -6649,11 +6649,11 @@ global using TCRYPT_ATTR_BLOB = go.modernc.org.sqlite.lib.sqlite3_package.TCERT_
 global using TCRYPT_BIT_BLOB = go.modernc.org.sqlite.lib.sqlite3_package.TCRYPT_BIT_BLOBᴛ1;
 global using TCRYPT_BLOB_ARRAY = go.modernc.org.sqlite.lib.sqlite3_package.TCRYPT_BLOB_ARRAYᴛ1;
 global using TCRYPT_CONTENT_INFO = go.modernc.org.sqlite.lib.sqlite3_package.TCRYPT_CONTENT_INFOᴛ1;
-global using TCRYPT_CONTENT_INFO_SEQUENCE_OF_ANY = go.modernc.org.sqlite.lib.sqlite3_package.TCRYPT_CONTENT_INFO_SEQUENCE_OF_ANYᴛ1;
+global using TCRYPT_CONTENT_INFO_SEQUENCE_OF_ANY = go.modernc.org.sqlite.lib.sqlite3_package.TCRYPT_ATTRIBUTEᴛ1;
 global using TCRYPT_CONTEXTS = go.modernc.org.sqlite.lib.sqlite3_package.TCRYPT_CONTEXTSᴛ1;
-global using TCRYPT_CONTEXT_CONFIG = go.modernc.org.sqlite.lib.sqlite3_package.TCRYPT_CONTEXT_CONFIGᴛ1;
+global using TCRYPT_CONTEXT_CONFIG = go.modernc.org.sqlite.lib.sqlite3_package.TAUTHENTICATEINFOᴛ1;
 global using TCRYPT_CONTEXT_FUNCTIONS = go.modernc.org.sqlite.lib.sqlite3_package.TCRYPT_CONTEXT_FUNCTIONSᴛ1;
-global using TCRYPT_CONTEXT_FUNCTION_CONFIG = go.modernc.org.sqlite.lib.sqlite3_package.TCRYPT_CONTEXT_CONFIGᴛ1;
+global using TCRYPT_CONTEXT_FUNCTION_CONFIG = go.modernc.org.sqlite.lib.sqlite3_package.TAUTHENTICATEINFOᴛ1;
 global using TCRYPT_CONTEXT_FUNCTION_PROVIDERS = go.modernc.org.sqlite.lib.sqlite3_package.TCRYPT_CONTEXT_FUNCTION_PROVIDERSᴛ1;
 global using TCRYPT_CREDENTIALS = go.modernc.org.sqlite.lib.sqlite3_package.TCRYPT_CREDENTIALSᴛ1;
 global using TCRYPT_CSP_PROVIDER = go.modernc.org.sqlite.lib.sqlite3_package.TCRYPT_CSP_PROVIDERᴛ1;
@@ -6689,7 +6689,7 @@ global using TCRYPT_OBJID_TABLE = go.modernc.org.sqlite.lib.sqlite3_package.TCRY
 global using TCRYPT_OID_FUNC_ENTRY = go.modernc.org.sqlite.lib.sqlite3_package.TCRYPT_OID_FUNC_ENTRYᴛ1;
 global using TCRYPT_PASSWORD_CREDENTIALS = go.modernc.org.sqlite.lib.sqlite3_package.TCRYPT_PASSWORD_CREDENTIALSᴛ1;
 global using TCRYPT_PASSWORD_CREDENTIALSA = go.modernc.org.sqlite.lib.sqlite3_package.TCRYPT_PASSWORD_CREDENTIALSᴛ1;
-global using TCRYPT_PASSWORD_CREDENTIALSW = go.modernc.org.sqlite.lib.sqlite3_package.TCRYPT_PASSWORD_CREDENTIALSWᴛ1;
+global using TCRYPT_PASSWORD_CREDENTIALSW = go.modernc.org.sqlite.lib.sqlite3_package.TCRYPT_PASSWORD_CREDENTIALSᴛ1;
 global using TCRYPT_PKCS12_PBE_PARAMS = go.modernc.org.sqlite.lib.sqlite3_package.TCRYPT_PKCS12_PBE_PARAMSᴛ1;
 global using TCRYPT_PKCS8_EXPORT_PARAMS = go.modernc.org.sqlite.lib.sqlite3_package.TCRYPT_PKCS8_EXPORT_PARAMSᴛ1;
 global using TCRYPT_PKCS8_IMPORT_PARAMS = go.modernc.org.sqlite.lib.sqlite3_package.TCRYPT_PKCS8_IMPORT_PARAMSᴛ1;
@@ -6738,12 +6738,12 @@ global using TCTL_FIND_SUBJECT_PARA = go.modernc.org.sqlite.lib.sqlite3_package.
 global using TCTL_FIND_USAGE_PARA = go.modernc.org.sqlite.lib.sqlite3_package.TCTL_FIND_USAGE_PARAᴛ1;
 global using TCTL_INFO = go.modernc.org.sqlite.lib.sqlite3_package.TCTL_INFOᴛ1;
 global using TCTL_USAGE = go.modernc.org.sqlite.lib.sqlite3_package.TCERT_ENHKEY_USAGEᴛ1;
-global using TCTL_USAGE_MATCH = go.modernc.org.sqlite.lib.sqlite3_package.TCTL_USAGE_MATCHᴛ1;
+global using TCTL_USAGE_MATCH = go.modernc.org.sqlite.lib.sqlite3_package.TCERT_USAGE_MATCHᴛ1;
 global using TCTL_VERIFY_USAGE_PARA = go.modernc.org.sqlite.lib.sqlite3_package.TCTL_VERIFY_USAGE_PARAᴛ1;
 global using TCTL_VERIFY_USAGE_STATUS = go.modernc.org.sqlite.lib.sqlite3_package.TCTL_VERIFY_USAGE_STATUSᴛ1;
 global using TCURRENCYFMT = go.modernc.org.sqlite.lib.sqlite3_package.TCURRENCYFMTᴛ1;
 global using TCURRENCYFMTA = go.modernc.org.sqlite.lib.sqlite3_package.TCURRENCYFMTᴛ1;
-global using TCURRENCYFMTW = go.modernc.org.sqlite.lib.sqlite3_package.TCURRENCYFMTWᴛ1;
+global using TCURRENCYFMTW = go.modernc.org.sqlite.lib.sqlite3_package.TCURRENCYFMTᴛ1;
 global using TCURSORINFO = go.modernc.org.sqlite.lib.sqlite3_package.TCURSORINFOᴛ1;
 global using TCURSORSHAPE = go.modernc.org.sqlite.lib.sqlite3_package.TCURSORSHAPEᴛ1;
 global using TCUSTDATA = go.modernc.org.sqlite.lib.sqlite3_package.TCUSTDATAᴛ1;
@@ -6755,7 +6755,7 @@ global using TDATADIR = int;
 global using TDATAINFO = go.modernc.org.sqlite.lib.sqlite3_package.TDATAINFOᴛ1;
 global using TDATATYPES_INFO_1 = go.modernc.org.sqlite.lib.sqlite3_package.TDATATYPES_INFO_1ᴛ1;
 global using TDATATYPES_INFO_1A = go.modernc.org.sqlite.lib.sqlite3_package.TDATATYPES_INFO_1ᴛ1;
-global using TDATATYPES_INFO_1W = go.modernc.org.sqlite.lib.sqlite3_package.TDATATYPES_INFO_1Wᴛ1;
+global using TDATATYPES_INFO_1W = go.modernc.org.sqlite.lib.sqlite3_package.TDATATYPES_INFO_1ᴛ1;
 global using TDATA_BLOB = go.modernc.org.sqlite.lib.sqlite3_package.TCERT_BLOBᴛ1;
 global using TDATE = double;
 global using TDATEFMT_ENUMPROCA = go.uintptr;
@@ -6809,7 +6809,7 @@ global using TDIBSECTION = go.modernc.org.sqlite.lib.sqlite3_package.TDIBSECTION
 global using TDISCARDCACHE = int;
 global using TDISCDLGSTRUCT = go.modernc.org.sqlite.lib.sqlite3_package.TDISCDLGSTRUCTᴛ1;
 global using TDISCDLGSTRUCTA = go.modernc.org.sqlite.lib.sqlite3_package.TDISCDLGSTRUCTᴛ1;
-global using TDISCDLGSTRUCTW = go.modernc.org.sqlite.lib.sqlite3_package.TDISCDLGSTRUCTWᴛ1;
+global using TDISCDLGSTRUCTW = go.modernc.org.sqlite.lib.sqlite3_package.TDISCDLGSTRUCTᴛ1;
 global using TDISK_CACHE_INFORMATION = go.modernc.org.sqlite.lib.sqlite3_package.TDISK_CACHE_INFORMATIONᴛ1;
 global using TDISK_CACHE_RETENTION_PRIORITY = int;
 global using TDISK_CONTROLLER_NUMBER = go.modernc.org.sqlite.lib.sqlite3_package.TDISK_CONTROLLER_NUMBERᴛ1;
@@ -6854,16 +6854,16 @@ global using TDLGTEMPLATE = go.modernc.org.sqlite.lib.sqlite3_package.TDLGTEMPLA
 global using TDLL_DIRECTORY_COOKIE = go.uintptr;
 global using TDOCINFO = go.modernc.org.sqlite.lib.sqlite3_package.TDOCINFOᴛ1;
 global using TDOCINFOA = go.modernc.org.sqlite.lib.sqlite3_package.TDOCINFOᴛ1;
-global using TDOCINFOW = go.modernc.org.sqlite.lib.sqlite3_package.TDOCINFOWᴛ1;
+global using TDOCINFOW = go.modernc.org.sqlite.lib.sqlite3_package.TDOCINFOᴛ1;
 global using TDOC_INFO_1 = go.modernc.org.sqlite.lib.sqlite3_package.TDOC_INFO_1ᴛ1;
 global using TDOC_INFO_1A = go.modernc.org.sqlite.lib.sqlite3_package.TDOC_INFO_1ᴛ1;
-global using TDOC_INFO_1W = go.modernc.org.sqlite.lib.sqlite3_package.TDOC_INFO_1Wᴛ1;
+global using TDOC_INFO_1W = go.modernc.org.sqlite.lib.sqlite3_package.TDOC_INFO_1ᴛ1;
 global using TDOC_INFO_2 = go.modernc.org.sqlite.lib.sqlite3_package.TDOC_INFO_2ᴛ1;
 global using TDOC_INFO_2A = go.modernc.org.sqlite.lib.sqlite3_package.TDOC_INFO_2ᴛ1;
-global using TDOC_INFO_2W = go.modernc.org.sqlite.lib.sqlite3_package.TDOC_INFO_2Wᴛ1;
+global using TDOC_INFO_2W = go.modernc.org.sqlite.lib.sqlite3_package.TDOC_INFO_2ᴛ1;
 global using TDOC_INFO_3 = go.modernc.org.sqlite.lib.sqlite3_package.TDOC_INFO_3ᴛ1;
 global using TDOC_INFO_3A = go.modernc.org.sqlite.lib.sqlite3_package.TDOC_INFO_3ᴛ1;
-global using TDOC_INFO_3W = go.modernc.org.sqlite.lib.sqlite3_package.TDOC_INFO_3Wᴛ1;
+global using TDOC_INFO_3W = go.modernc.org.sqlite.lib.sqlite3_package.TDOC_INFO_3ᴛ1;
 global using TDOMNodeType = int;
 global using TDOUBLE = double;
 global using TDPI_AWARENESS = int;
@@ -6872,7 +6872,7 @@ global using TDPI_AWARENESS_CONTEXT__ = go.modernc.org.sqlite.lib.sqlite3_packag
 global using TDPI_HOSTING_BEHAVIOR = int;
 global using TDRAGINFO = go.modernc.org.sqlite.lib.sqlite3_package.TDRAGINFOᴛ1;
 global using TDRAGINFOA = go.modernc.org.sqlite.lib.sqlite3_package.TDRAGINFOᴛ1;
-global using TDRAGINFOW = go.modernc.org.sqlite.lib.sqlite3_package.TDRAGINFOWᴛ1;
+global using TDRAGINFOW = go.modernc.org.sqlite.lib.sqlite3_package.TDRAGINFOᴛ1;
 global using TDRAWITEMSTRUCT = go.modernc.org.sqlite.lib.sqlite3_package.TDRAWITEMSTRUCTᴛ1;
 global using TDRAWPATRECT = go.modernc.org.sqlite.lib.sqlite3_package.TDRAWPATRECTᴛ1;
 global using TDRAWSTATEPROC = go.uintptr;
@@ -6881,19 +6881,19 @@ global using TDRIVERPROC = go.uintptr;
 global using TDRIVERSTATUS = go.modernc.org.sqlite.lib.sqlite3_package.TDRIVERSTATUSᴛ1;
 global using TDRIVER_INFO_1 = go.modernc.org.sqlite.lib.sqlite3_package.TDATATYPES_INFO_1ᴛ1;
 global using TDRIVER_INFO_1A = go.modernc.org.sqlite.lib.sqlite3_package.TDATATYPES_INFO_1ᴛ1;
-global using TDRIVER_INFO_1W = go.modernc.org.sqlite.lib.sqlite3_package.TDATATYPES_INFO_1Wᴛ1;
+global using TDRIVER_INFO_1W = go.modernc.org.sqlite.lib.sqlite3_package.TDATATYPES_INFO_1ᴛ1;
 global using TDRIVER_INFO_2 = go.modernc.org.sqlite.lib.sqlite3_package.TDRIVER_INFO_2ᴛ1;
 global using TDRIVER_INFO_2A = go.modernc.org.sqlite.lib.sqlite3_package.TDRIVER_INFO_2ᴛ1;
-global using TDRIVER_INFO_2W = go.modernc.org.sqlite.lib.sqlite3_package.TDRIVER_INFO_2Wᴛ1;
+global using TDRIVER_INFO_2W = go.modernc.org.sqlite.lib.sqlite3_package.TDRIVER_INFO_2ᴛ1;
 global using TDRIVER_INFO_3 = go.modernc.org.sqlite.lib.sqlite3_package.TDRIVER_INFO_3ᴛ1;
 global using TDRIVER_INFO_3A = go.modernc.org.sqlite.lib.sqlite3_package.TDRIVER_INFO_3ᴛ1;
-global using TDRIVER_INFO_3W = go.modernc.org.sqlite.lib.sqlite3_package.TDRIVER_INFO_3Wᴛ1;
+global using TDRIVER_INFO_3W = go.modernc.org.sqlite.lib.sqlite3_package.TDRIVER_INFO_3ᴛ1;
 global using TDRIVER_INFO_4 = go.modernc.org.sqlite.lib.sqlite3_package.TDRIVER_INFO_4ᴛ1;
 global using TDRIVER_INFO_4A = go.modernc.org.sqlite.lib.sqlite3_package.TDRIVER_INFO_4ᴛ1;
-global using TDRIVER_INFO_4W = go.modernc.org.sqlite.lib.sqlite3_package.TDRIVER_INFO_4Wᴛ1;
+global using TDRIVER_INFO_4W = go.modernc.org.sqlite.lib.sqlite3_package.TDRIVER_INFO_4ᴛ1;
 global using TDRIVER_INFO_5 = go.modernc.org.sqlite.lib.sqlite3_package.TDRIVER_INFO_5ᴛ1;
 global using TDRIVER_INFO_5A = go.modernc.org.sqlite.lib.sqlite3_package.TDRIVER_INFO_5ᴛ1;
-global using TDRIVER_INFO_5W = go.modernc.org.sqlite.lib.sqlite3_package.TDRIVER_INFO_5Wᴛ1;
+global using TDRIVER_INFO_5W = go.modernc.org.sqlite.lib.sqlite3_package.TDRIVER_INFO_5ᴛ1;
 global using TDRIVE_LAYOUT_INFORMATION_MBR = go.modernc.org.sqlite.lib.sqlite3_package.TCREATE_DISK_MBRᴛ1;
 global using TDROPSTRUCT = go.modernc.org.sqlite.lib.sqlite3_package.TDROPSTRUCTᴛ1;
 global using TDRVCONFIGINFO = go.modernc.org.sqlite.lib.sqlite3_package.TDRVCONFIGINFOᴛ1;
@@ -6916,9 +6916,9 @@ global using TEDITWORDBREAKPROC = go.uintptr;
 global using TEDITWORDBREAKPROCA = go.uintptr;
 global using TEDITWORDBREAKPROCW = go.uintptr;
 global using TEFS_CERTIFICATE_BLOB = go.modernc.org.sqlite.lib.sqlite3_package.TEFS_CERTIFICATE_BLOBᴛ1;
-global using TEFS_HASH_BLOB = go.modernc.org.sqlite.lib.sqlite3_package.TEFS_HASH_BLOBᴛ1;
+global using TEFS_HASH_BLOB = go.modernc.org.sqlite.lib.sqlite3_package.TCERT_BLOBᴛ1;
 global using TEFS_KEY_INFO = go.modernc.org.sqlite.lib.sqlite3_package.TEFS_KEY_INFOᴛ1;
-global using TEFS_RPC_BLOB = go.modernc.org.sqlite.lib.sqlite3_package.TEFS_HASH_BLOBᴛ1;
+global using TEFS_RPC_BLOB = go.modernc.org.sqlite.lib.sqlite3_package.TCERT_BLOBᴛ1;
 global using TEKPUBKEY = go.modernc.org.sqlite.lib.sqlite3_package.TDHPUBKEYᴛ1;
 global using TELEMENT_TYPE = int;
 global using TEMR = go.modernc.org.sqlite.lib.sqlite3_package.TEMRᴛ1;
@@ -7072,10 +7072,10 @@ global using TENUMTEXTMETRICW = go.modernc.org.sqlite.lib.sqlite3_package.TENUMT
 global using TENUMUILANG = go.modernc.org.sqlite.lib.sqlite3_package.TENUMUILANGᴛ1;
 global using TENUM_SERVICE_STATUS = go.modernc.org.sqlite.lib.sqlite3_package.TENUM_SERVICE_STATUSᴛ1;
 global using TENUM_SERVICE_STATUSA = go.modernc.org.sqlite.lib.sqlite3_package.TENUM_SERVICE_STATUSᴛ1;
-global using TENUM_SERVICE_STATUSW = go.modernc.org.sqlite.lib.sqlite3_package.TENUM_SERVICE_STATUSWᴛ1;
+global using TENUM_SERVICE_STATUSW = go.modernc.org.sqlite.lib.sqlite3_package.TENUM_SERVICE_STATUSᴛ1;
 global using TENUM_SERVICE_STATUS_PROCESS = go.modernc.org.sqlite.lib.sqlite3_package.TENUM_SERVICE_STATUS_PROCESSᴛ1;
 global using TENUM_SERVICE_STATUS_PROCESSA = go.modernc.org.sqlite.lib.sqlite3_package.TENUM_SERVICE_STATUS_PROCESSᴛ1;
-global using TENUM_SERVICE_STATUS_PROCESSW = go.modernc.org.sqlite.lib.sqlite3_package.TENUM_SERVICE_STATUS_PROCESSWᴛ1;
+global using TENUM_SERVICE_STATUS_PROCESSW = go.modernc.org.sqlite.lib.sqlite3_package.TENUM_SERVICE_STATUS_PROCESSᴛ1;
 global using TEOLE_AUTHENTICATION_CAPABILITIES = int;
 global using TEPrintXPSJobOperation = int;
 global using TEPrintXPSJobProgress = int;
@@ -7123,7 +7123,7 @@ global using TFILE_ALIGNMENT_INFO = go.modernc.org.sqlite.lib.sqlite3_package.TF
 global using TFILE_ATTRIBUTE_TAG_INFO = go.modernc.org.sqlite.lib.sqlite3_package.TFILE_ATTRIBUTE_TAG_INFOᴛ1;
 global using TFILE_CASE_SENSITIVE_INFO = go.modernc.org.sqlite.lib.sqlite3_package.TFILE_CASE_SENSITIVE_INFOᴛ1;
 global using TFILE_DISPOSITION_INFO = go.modernc.org.sqlite.lib.sqlite3_package.TFILE_DISPOSITION_INFOᴛ1;
-global using TFILE_DISPOSITION_INFO_EX = go.modernc.org.sqlite.lib.sqlite3_package.TFILE_DISPOSITION_INFO_EXᴛ1;
+global using TFILE_DISPOSITION_INFO_EX = go.modernc.org.sqlite.lib.sqlite3_package.TFILE_CASE_SENSITIVE_INFOᴛ1;
 global using TFILE_FS_PERSISTENT_VOLUME_INFORMATION = go.modernc.org.sqlite.lib.sqlite3_package.TFILE_FS_PERSISTENT_VOLUME_INFORMATIONᴛ1;
 global using TFILE_ID_128 = go.modernc.org.sqlite.lib.sqlite3_package.TFILE_ID_128ᴛ1;
 global using TFILE_ID_TYPE = int;
@@ -7149,7 +7149,7 @@ global using TFINDEX_INFO_LEVELS = int;
 global using TFINDEX_SEARCH_OPS = int;
 global using TFINDREPLACE = go.modernc.org.sqlite.lib.sqlite3_package.TFINDREPLACEᴛ1;
 global using TFINDREPLACEA = go.modernc.org.sqlite.lib.sqlite3_package.TFINDREPLACEᴛ1;
-global using TFINDREPLACEW = go.modernc.org.sqlite.lib.sqlite3_package.TFINDREPLACEWᴛ1;
+global using TFINDREPLACEW = go.modernc.org.sqlite.lib.sqlite3_package.TFINDREPLACEᴛ1;
 global using TFIND_BY_SID_DATA = go.modernc.org.sqlite.lib.sqlite3_package.TFIND_BY_SID_DATAᴛ1;
 global using TFIND_BY_SID_OUTPUT = go.modernc.org.sqlite.lib.sqlite3_package.TFIND_BY_SID_OUTPUTᴛ1;
 global using TFIND_NAME_BUFFER = go.modernc.org.sqlite.lib.sqlite3_package.TFIND_NAME_BUFFERᴛ1;
@@ -7173,10 +7173,10 @@ global using TFORMAT_EX_PARAMETERS = go.modernc.org.sqlite.lib.sqlite3_package.T
 global using TFORMAT_PARAMETERS = go.modernc.org.sqlite.lib.sqlite3_package.TFORMAT_PARAMETERSᴛ1;
 global using TFORM_INFO_1 = go.modernc.org.sqlite.lib.sqlite3_package.TFORM_INFO_1ᴛ1;
 global using TFORM_INFO_1A = go.modernc.org.sqlite.lib.sqlite3_package.TFORM_INFO_1ᴛ1;
-global using TFORM_INFO_1W = go.modernc.org.sqlite.lib.sqlite3_package.TFORM_INFO_1Wᴛ1;
+global using TFORM_INFO_1W = go.modernc.org.sqlite.lib.sqlite3_package.TFORM_INFO_1ᴛ1;
 global using TFORM_INFO_2 = go.modernc.org.sqlite.lib.sqlite3_package.TFORM_INFO_2ᴛ1;
 global using TFORM_INFO_2A = go.modernc.org.sqlite.lib.sqlite3_package.TFORM_INFO_2ᴛ1;
-global using TFORM_INFO_2W = go.modernc.org.sqlite.lib.sqlite3_package.TFORM_INFO_2Wᴛ1;
+global using TFORM_INFO_2W = go.modernc.org.sqlite.lib.sqlite3_package.TFORM_INFO_2ᴛ1;
 global using TFOURCC = uint;
 global using TFPO_DATA = go.modernc.org.sqlite.lib.sqlite3_package.TFPO_DATAᴛ1;
 global using TFSCTL_QUERY_FAT_BPB_BUFFER = go.modernc.org.sqlite.lib.sqlite3_package.TFSCTL_QUERY_FAT_BPB_BUFFERᴛ1;
@@ -7190,7 +7190,7 @@ global using TFXPT16DOT16 = int;
 global using TFXPT2DOT30 = int;
 global using TGCP_RESULTS = go.modernc.org.sqlite.lib.sqlite3_package.TGCP_RESULTSᴛ1;
 global using TGCP_RESULTSA = go.modernc.org.sqlite.lib.sqlite3_package.TGCP_RESULTSᴛ1;
-global using TGCP_RESULTSW = go.modernc.org.sqlite.lib.sqlite3_package.TGCP_RESULTSWᴛ1;
+global using TGCP_RESULTSW = go.modernc.org.sqlite.lib.sqlite3_package.TGCP_RESULTSᴛ1;
 global using TGDI_NONREMOTE = go.modernc.org.sqlite.lib.sqlite3_package.TGDI_NONREMOTEᴛ1;
 global using TGDI_OBJECT = go.modernc.org.sqlite.lib.sqlite3_package.TGDI_OBJECTᴛ1;
 global using TGENERIC_BINDING_INFO = go.modernc.org.sqlite.lib.sqlite3_package.TGENERIC_BINDING_INFOᴛ1;
@@ -7292,7 +7292,7 @@ global using THICON = go.uintptr;
 global using THICON__ = go.modernc.org.sqlite.lib.sqlite3_package.TCO_MTA_USAGE_COOKIE__ᴛ1;
 global using THIGHCONTRAST = go.modernc.org.sqlite.lib.sqlite3_package.THIGHCONTRASTᴛ1;
 global using THIGHCONTRASTA = go.modernc.org.sqlite.lib.sqlite3_package.THIGHCONTRASTᴛ1;
-global using THIGHCONTRASTW = go.modernc.org.sqlite.lib.sqlite3_package.THIGHCONTRASTWᴛ1;
+global using THIGHCONTRASTW = go.modernc.org.sqlite.lib.sqlite3_package.THIGHCONTRASTᴛ1;
 global using THIMC = go.uintptr;
 global using THIMCC = go.uintptr;
 global using THIMCC__ = go.modernc.org.sqlite.lib.sqlite3_package.TCO_MTA_USAGE_COOKIE__ᴛ1;
@@ -7936,10 +7936,10 @@ global using TJOBOBJECT_RATE_CONTROL_TOLERANCE_INTERVAL = int;
 global using TJOBOBJECT_SECURITY_LIMIT_INFORMATION = go.modernc.org.sqlite.lib.sqlite3_package.TJOBOBJECT_SECURITY_LIMIT_INFORMATIONᴛ1;
 global using TJOB_INFO_1 = go.modernc.org.sqlite.lib.sqlite3_package.TJOB_INFO_1ᴛ1;
 global using TJOB_INFO_1A = go.modernc.org.sqlite.lib.sqlite3_package.TJOB_INFO_1ᴛ1;
-global using TJOB_INFO_1W = go.modernc.org.sqlite.lib.sqlite3_package.TJOB_INFO_1Wᴛ1;
+global using TJOB_INFO_1W = go.modernc.org.sqlite.lib.sqlite3_package.TJOB_INFO_1ᴛ1;
 global using TJOB_INFO_2 = go.modernc.org.sqlite.lib.sqlite3_package.TJOB_INFO_2ᴛ1;
 global using TJOB_INFO_2A = go.modernc.org.sqlite.lib.sqlite3_package.TJOB_INFO_2ᴛ1;
-global using TJOB_INFO_2W = go.modernc.org.sqlite.lib.sqlite3_package.TJOB_INFO_2Wᴛ1;
+global using TJOB_INFO_2W = go.modernc.org.sqlite.lib.sqlite3_package.TJOB_INFO_2ᴛ1;
 global using TJOB_INFO_3 = go.modernc.org.sqlite.lib.sqlite3_package.TJOB_INFO_3ᴛ1;
 global using TJOB_SET_ARRAY = go.modernc.org.sqlite.lib.sqlite3_package.TJOB_SET_ARRAYᴛ1;
 global using TJOYCAPS = go.modernc.org.sqlite.lib.sqlite3_package.TJOYCAPSᴛ1;
@@ -9011,64 +9011,64 @@ global using TMCIDEVICEID = uint;
 global using TMCIERROR = uint;
 global using TMCI_ANIM_OPEN_PARMS = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_ANIM_OPEN_PARMSᴛ1;
 global using TMCI_ANIM_OPEN_PARMSA = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_ANIM_OPEN_PARMSᴛ1;
-global using TMCI_ANIM_OPEN_PARMSW = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_ANIM_OPEN_PARMSWᴛ1;
+global using TMCI_ANIM_OPEN_PARMSW = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_ANIM_OPEN_PARMSᴛ1;
 global using TMCI_ANIM_PLAY_PARMS = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_ANIM_PLAY_PARMSᴛ1;
 global using TMCI_ANIM_RECT_PARMS = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_ANIM_RECT_PARMSᴛ1;
 global using TMCI_ANIM_STEP_PARMS = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_ANIM_STEP_PARMSᴛ1;
 global using TMCI_ANIM_UPDATE_PARMS = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_ANIM_UPDATE_PARMSᴛ1;
 global using TMCI_ANIM_WINDOW_PARMS = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_ANIM_WINDOW_PARMSᴛ1;
 global using TMCI_ANIM_WINDOW_PARMSA = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_ANIM_WINDOW_PARMSᴛ1;
-global using TMCI_ANIM_WINDOW_PARMSW = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_ANIM_WINDOW_PARMSWᴛ1;
+global using TMCI_ANIM_WINDOW_PARMSW = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_ANIM_WINDOW_PARMSᴛ1;
 global using TMCI_BREAK_PARMS = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_BREAK_PARMSᴛ1;
 global using TMCI_GENERIC_PARMS = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_GENERIC_PARMSᴛ1;
 global using TMCI_GETDEVCAPS_PARMS = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_GETDEVCAPS_PARMSᴛ1;
 global using TMCI_INFO_PARMS = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_INFO_PARMSᴛ1;
 global using TMCI_INFO_PARMSA = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_INFO_PARMSᴛ1;
-global using TMCI_INFO_PARMSW = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_INFO_PARMSWᴛ1;
+global using TMCI_INFO_PARMSW = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_INFO_PARMSᴛ1;
 global using TMCI_LOAD_PARMS = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_LOAD_PARMSᴛ1;
 global using TMCI_LOAD_PARMSA = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_LOAD_PARMSᴛ1;
-global using TMCI_LOAD_PARMSW = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_LOAD_PARMSWᴛ1;
+global using TMCI_LOAD_PARMSW = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_LOAD_PARMSᴛ1;
 global using TMCI_OPEN_PARMS = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_OPEN_PARMSᴛ1;
 global using TMCI_OPEN_PARMSA = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_OPEN_PARMSᴛ1;
-global using TMCI_OPEN_PARMSW = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_OPEN_PARMSWᴛ1;
+global using TMCI_OPEN_PARMSW = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_OPEN_PARMSᴛ1;
 global using TMCI_OVLY_LOAD_PARMS = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_OVLY_LOAD_PARMSᴛ1;
 global using TMCI_OVLY_LOAD_PARMSA = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_OVLY_LOAD_PARMSᴛ1;
-global using TMCI_OVLY_LOAD_PARMSW = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_OVLY_LOAD_PARMSWᴛ1;
+global using TMCI_OVLY_LOAD_PARMSW = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_OVLY_LOAD_PARMSᴛ1;
 global using TMCI_OVLY_OPEN_PARMS = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_ANIM_OPEN_PARMSᴛ1;
 global using TMCI_OVLY_OPEN_PARMSA = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_ANIM_OPEN_PARMSᴛ1;
-global using TMCI_OVLY_OPEN_PARMSW = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_ANIM_OPEN_PARMSWᴛ1;
+global using TMCI_OVLY_OPEN_PARMSW = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_ANIM_OPEN_PARMSᴛ1;
 global using TMCI_OVLY_RECT_PARMS = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_ANIM_RECT_PARMSᴛ1;
 global using TMCI_OVLY_SAVE_PARMS = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_OVLY_LOAD_PARMSᴛ1;
 global using TMCI_OVLY_SAVE_PARMSA = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_OVLY_LOAD_PARMSᴛ1;
-global using TMCI_OVLY_SAVE_PARMSW = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_OVLY_LOAD_PARMSWᴛ1;
+global using TMCI_OVLY_SAVE_PARMSW = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_OVLY_LOAD_PARMSᴛ1;
 global using TMCI_OVLY_WINDOW_PARMS = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_ANIM_WINDOW_PARMSᴛ1;
 global using TMCI_OVLY_WINDOW_PARMSA = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_ANIM_WINDOW_PARMSᴛ1;
-global using TMCI_OVLY_WINDOW_PARMSW = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_ANIM_WINDOW_PARMSWᴛ1;
+global using TMCI_OVLY_WINDOW_PARMSW = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_ANIM_WINDOW_PARMSᴛ1;
 global using TMCI_PLAY_PARMS = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_PLAY_PARMSᴛ1;
 global using TMCI_RECORD_PARMS = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_PLAY_PARMSᴛ1;
 global using TMCI_SAVE_PARMS = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_LOAD_PARMSᴛ1;
 global using TMCI_SAVE_PARMSA = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_LOAD_PARMSᴛ1;
-global using TMCI_SAVE_PARMSW = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_LOAD_PARMSWᴛ1;
+global using TMCI_SAVE_PARMSW = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_LOAD_PARMSᴛ1;
 global using TMCI_SEEK_PARMS = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_SEEK_PARMSᴛ1;
 global using TMCI_SEQ_SET_PARMS = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_SEQ_SET_PARMSᴛ1;
 global using TMCI_SET_PARMS = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_SET_PARMSᴛ1;
 global using TMCI_STATUS_PARMS = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_STATUS_PARMSᴛ1;
 global using TMCI_SYSINFO_PARMS = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_SYSINFO_PARMSᴛ1;
 global using TMCI_SYSINFO_PARMSA = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_SYSINFO_PARMSᴛ1;
-global using TMCI_SYSINFO_PARMSW = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_SYSINFO_PARMSWᴛ1;
+global using TMCI_SYSINFO_PARMSW = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_SYSINFO_PARMSᴛ1;
 global using TMCI_VD_ESCAPE_PARMS = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_VD_ESCAPE_PARMSᴛ1;
 global using TMCI_VD_ESCAPE_PARMSA = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_VD_ESCAPE_PARMSᴛ1;
-global using TMCI_VD_ESCAPE_PARMSW = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_VD_ESCAPE_PARMSWᴛ1;
+global using TMCI_VD_ESCAPE_PARMSW = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_VD_ESCAPE_PARMSᴛ1;
 global using TMCI_VD_PLAY_PARMS = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_ANIM_PLAY_PARMSᴛ1;
 global using TMCI_VD_STEP_PARMS = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_ANIM_STEP_PARMSᴛ1;
 global using TMCI_WAVE_DELETE_PARMS = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_PLAY_PARMSᴛ1;
 global using TMCI_WAVE_OPEN_PARMS = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_WAVE_OPEN_PARMSᴛ1;
 global using TMCI_WAVE_OPEN_PARMSA = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_WAVE_OPEN_PARMSᴛ1;
-global using TMCI_WAVE_OPEN_PARMSW = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_WAVE_OPEN_PARMSWᴛ1;
+global using TMCI_WAVE_OPEN_PARMSW = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_WAVE_OPEN_PARMSᴛ1;
 global using TMCI_WAVE_SET_PARMS = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_WAVE_SET_PARMSᴛ1;
 global using TMDICREATESTRUCT = go.modernc.org.sqlite.lib.sqlite3_package.TMDICREATESTRUCTᴛ1;
 global using TMDICREATESTRUCTA = go.modernc.org.sqlite.lib.sqlite3_package.TMDICREATESTRUCTᴛ1;
-global using TMDICREATESTRUCTW = go.modernc.org.sqlite.lib.sqlite3_package.TMDICREATESTRUCTWᴛ1;
+global using TMDICREATESTRUCTW = go.modernc.org.sqlite.lib.sqlite3_package.TMDICREATESTRUCTᴛ1;
 global using TMDINEXTMENU = go.modernc.org.sqlite.lib.sqlite3_package.TMDINEXTMENUᴛ1;
 global using TMEASUREITEMSTRUCT = go.modernc.org.sqlite.lib.sqlite3_package.TMEASUREITEMSTRUCTᴛ1;
 global using TMEDIA_TYPE = int;
@@ -9086,7 +9086,7 @@ global using TMENUGETOBJECTINFO = go.modernc.org.sqlite.lib.sqlite3_package.TMEN
 global using TMENUINFO = go.modernc.org.sqlite.lib.sqlite3_package.TMENUINFOᴛ1;
 global using TMENUITEMINFO = go.modernc.org.sqlite.lib.sqlite3_package.TMENUITEMINFOᴛ1;
 global using TMENUITEMINFOA = go.modernc.org.sqlite.lib.sqlite3_package.TMENUITEMINFOᴛ1;
-global using TMENUITEMINFOW = go.modernc.org.sqlite.lib.sqlite3_package.TMENUITEMINFOWᴛ1;
+global using TMENUITEMINFOW = go.modernc.org.sqlite.lib.sqlite3_package.TMENUITEMINFOᴛ1;
 global using TMENUITEMTEMPLATE = go.modernc.org.sqlite.lib.sqlite3_package.TMENUITEMTEMPLATEᴛ1;
 global using TMENUITEMTEMPLATEHEADER = go.modernc.org.sqlite.lib.sqlite3_package.TMENUITEMTEMPLATEHEADERᴛ1;
 global using TMENUTEMPLATE = go.EmptyStruct;
@@ -9149,7 +9149,7 @@ global using TMIXERLINE = go.modernc.org.sqlite.lib.sqlite3_package.TMIXERLINE�
 global using TMIXERLINEA = go.modernc.org.sqlite.lib.sqlite3_package.TMIXERLINEᴛ1;
 global using TMIXERLINECONTROLS = go.modernc.org.sqlite.lib.sqlite3_package.TMIXERLINECONTROLSᴛ1;
 global using TMIXERLINECONTROLSA = go.modernc.org.sqlite.lib.sqlite3_package.TMIXERLINECONTROLSᴛ1;
-global using TMIXERLINECONTROLSW = go.modernc.org.sqlite.lib.sqlite3_package.TMIXERLINECONTROLSWᴛ1;
+global using TMIXERLINECONTROLSW = go.modernc.org.sqlite.lib.sqlite3_package.TMIXERLINECONTROLSᴛ1;
 global using TMIXERLINEW = go.modernc.org.sqlite.lib.sqlite3_package.TMIXERLINEWᴛ1;
 global using TMKRREDUCE = int;
 global using TMKSYS = int;
@@ -9177,10 +9177,10 @@ global using TMONITORINFOEXW = go.modernc.org.sqlite.lib.sqlite3_package.TMONITO
 global using TMONITOR_DISPLAY_STATE = int;
 global using TMONITOR_INFO_1 = go.modernc.org.sqlite.lib.sqlite3_package.TDATATYPES_INFO_1ᴛ1;
 global using TMONITOR_INFO_1A = go.modernc.org.sqlite.lib.sqlite3_package.TDATATYPES_INFO_1ᴛ1;
-global using TMONITOR_INFO_1W = go.modernc.org.sqlite.lib.sqlite3_package.TDATATYPES_INFO_1Wᴛ1;
+global using TMONITOR_INFO_1W = go.modernc.org.sqlite.lib.sqlite3_package.TDATATYPES_INFO_1ᴛ1;
 global using TMONITOR_INFO_2 = go.modernc.org.sqlite.lib.sqlite3_package.TMONITOR_INFO_2ᴛ1;
 global using TMONITOR_INFO_2A = go.modernc.org.sqlite.lib.sqlite3_package.TMONITOR_INFO_2ᴛ1;
-global using TMONITOR_INFO_2W = go.modernc.org.sqlite.lib.sqlite3_package.TMONITOR_INFO_2Wᴛ1;
+global using TMONITOR_INFO_2W = go.modernc.org.sqlite.lib.sqlite3_package.TMONITOR_INFO_2ᴛ1;
 global using TMONLINKSTRUCT = go.modernc.org.sqlite.lib.sqlite3_package.TMONLINKSTRUCTᴛ1;
 global using TMONMSGSTRUCT = go.modernc.org.sqlite.lib.sqlite3_package.TMONMSGSTRUCTᴛ1;
 global using TMOUSEHOOKSTRUCT = go.modernc.org.sqlite.lib.sqlite3_package.TMOUSEHOOKSTRUCTᴛ1;
@@ -9193,7 +9193,7 @@ global using TMSG = go.modernc.org.sqlite.lib.sqlite3_package.TMSGᴛ1;
 global using TMSGBOXCALLBACK = go.uintptr;
 global using TMSGBOXPARAMS = go.modernc.org.sqlite.lib.sqlite3_package.TMSGBOXPARAMSᴛ1;
 global using TMSGBOXPARAMSA = go.modernc.org.sqlite.lib.sqlite3_package.TMSGBOXPARAMSᴛ1;
-global using TMSGBOXPARAMSW = go.modernc.org.sqlite.lib.sqlite3_package.TMSGBOXPARAMSWᴛ1;
+global using TMSGBOXPARAMSW = go.modernc.org.sqlite.lib.sqlite3_package.TMSGBOXPARAMSᴛ1;
 global using TMSHCTX = int;
 global using TMSHLFLAGS = int;
 global using TMSLLHOOKSTRUCT = go.modernc.org.sqlite.lib.sqlite3_package.TMSLLHOOKSTRUCTᴛ1;
@@ -9205,7 +9205,7 @@ global using TNAMEENUMPROCA = go.uintptr;
 global using TNAMEENUMPROCW = go.uintptr;
 global using TNAME_BUFFER = go.modernc.org.sqlite.lib.sqlite3_package.TNAME_BUFFERᴛ1;
 global using TNCCALCSIZE_PARAMS = go.modernc.org.sqlite.lib.sqlite3_package.TNCCALCSIZE_PARAMSᴛ1;
-global using TNCRYPT_ALLOC_PARA = go.modernc.org.sqlite.lib.sqlite3_package.TNCRYPT_ALLOC_PARAᴛ1;
+global using TNCRYPT_ALLOC_PARA = go.modernc.org.sqlite.lib.sqlite3_package.TCRYPT_DECODE_PARAᴛ1;
 global using TNCRYPT_CIPHER_PADDING_INFO = go.modernc.org.sqlite.lib.sqlite3_package.TNCRYPT_CIPHER_PADDING_INFOᴛ1;
 global using TNCRYPT_KEY_BLOB_HEADER = go.modernc.org.sqlite.lib.sqlite3_package.TNCRYPT_KEY_BLOB_HEADERᴛ1;
 global using TNCRYPT_SUPPORTED_LENGTHS = go.modernc.org.sqlite.lib.sqlite3_package.TNCRYPT_SUPPORTED_LENGTHSᴛ1;
@@ -9229,7 +9229,7 @@ global using TNETCONNECTINFOSTRUCT = go.modernc.org.sqlite.lib.sqlite3_package.T
 global using TNETINFOSTRUCT = go.modernc.org.sqlite.lib.sqlite3_package.TNETINFOSTRUCTᴛ1;
 global using TNETRESOURCE = go.modernc.org.sqlite.lib.sqlite3_package.TNETRESOURCEᴛ1;
 global using TNETRESOURCEA = go.modernc.org.sqlite.lib.sqlite3_package.TNETRESOURCEᴛ1;
-global using TNETRESOURCEW = go.modernc.org.sqlite.lib.sqlite3_package.TNETRESOURCEWᴛ1;
+global using TNETRESOURCEW = go.modernc.org.sqlite.lib.sqlite3_package.TNETRESOURCEᴛ1;
 global using TNEWTEXTMETRIC = go.modernc.org.sqlite.lib.sqlite3_package.TNEWTEXTMETRICᴛ1;
 global using TNEWTEXTMETRICA = go.modernc.org.sqlite.lib.sqlite3_package.TNEWTEXTMETRICᴛ1;
 global using TNEWTEXTMETRICEX = go.modernc.org.sqlite.lib.sqlite3_package.TNEWTEXTMETRICEXᴛ1;
@@ -9368,7 +9368,7 @@ global using TNT_TIB32 = go.modernc.org.sqlite.lib.sqlite3_package.TNT_TIB32ᴛ1
 global using TNUMA_NODE_RELATIONSHIP = go.modernc.org.sqlite.lib.sqlite3_package.TNUMA_NODE_RELATIONSHIPᴛ1;
 global using TNUMBERFMT = go.modernc.org.sqlite.lib.sqlite3_package.TNUMBERFMTᴛ1;
 global using TNUMBERFMTA = go.modernc.org.sqlite.lib.sqlite3_package.TNUMBERFMTᴛ1;
-global using TNUMBERFMTW = go.modernc.org.sqlite.lib.sqlite3_package.TNUMBERFMTWᴛ1;
+global using TNUMBERFMTW = go.modernc.org.sqlite.lib.sqlite3_package.TNUMBERFMTᴛ1;
 global using TNUMPARSE = go.modernc.org.sqlite.lib.sqlite3_package.TNUMPARSEᴛ1;
 global using TNWPSTR = go.uintptr;
 global using TOBJECTDESCRIPTOR = go.modernc.org.sqlite.lib.sqlite3_package.TLINKSRCDESCRIPTORᴛ1;
@@ -9388,10 +9388,10 @@ global using TOFNOTIFY = go.modernc.org.sqlite.lib.sqlite3_package.TOFNOTIFYᴛ1
 global using TOFNOTIFYA = go.modernc.org.sqlite.lib.sqlite3_package.TOFNOTIFYᴛ1;
 global using TOFNOTIFYEX = go.modernc.org.sqlite.lib.sqlite3_package.TOFNOTIFYEXᴛ1;
 global using TOFNOTIFYEXA = go.modernc.org.sqlite.lib.sqlite3_package.TOFNOTIFYEXᴛ1;
-global using TOFNOTIFYEXW = go.modernc.org.sqlite.lib.sqlite3_package.TOFNOTIFYEXWᴛ1;
-global using TOFNOTIFYW = go.modernc.org.sqlite.lib.sqlite3_package.TOFNOTIFYWᴛ1;
+global using TOFNOTIFYEXW = go.modernc.org.sqlite.lib.sqlite3_package.TOFNOTIFYEXᴛ1;
+global using TOFNOTIFYW = go.modernc.org.sqlite.lib.sqlite3_package.TOFNOTIFYᴛ1;
 global using TOFSTRUCT = go.modernc.org.sqlite.lib.sqlite3_package.TOFSTRUCTᴛ1;
-global using TOGGLEKEYS = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTER_OPTIONSᴛ1;
+global using TOGGLEKEYS = go.modernc.org.sqlite.lib.sqlite3_package.TCMSG_SP3_COMPATIBLE_AUX_INFOᴛ1;
 global using TOIBDG_FLAGS = int;
 global using TOKEN_ACCESS_INFORMATION = go.modernc.org.sqlite.lib.sqlite3_package.TTOKEN_ACCESS_INFORMATIONᴛ1;
 global using TOKEN_APPCONTAINER_INFORMATION = go.modernc.org.sqlite.lib.sqlite3_package.TTOKEN_APPCONTAINER_INFORMATIONᴛ1;
@@ -9435,22 +9435,22 @@ global using TOLEVERBATTRIB = int;
 global using TOLEWHICHMK = int;
 global using TOPENCARDNAME = go.modernc.org.sqlite.lib.sqlite3_package.TOPENCARDNAMEᴛ1;
 global using TOPENCARDNAMEA = go.modernc.org.sqlite.lib.sqlite3_package.TOPENCARDNAMEᴛ1;
-global using TOPENCARDNAMEW = go.modernc.org.sqlite.lib.sqlite3_package.TOPENCARDNAMEWᴛ1;
+global using TOPENCARDNAMEW = go.modernc.org.sqlite.lib.sqlite3_package.TOPENCARDNAMEᴛ1;
 global using TOPENCARDNAME_EX = go.modernc.org.sqlite.lib.sqlite3_package.TOPENCARDNAME_EXᴛ1;
 global using TOPENCARDNAME_EXA = go.modernc.org.sqlite.lib.sqlite3_package.TOPENCARDNAME_EXᴛ1;
-global using TOPENCARDNAME_EXW = go.modernc.org.sqlite.lib.sqlite3_package.TOPENCARDNAME_EXWᴛ1;
+global using TOPENCARDNAME_EXW = go.modernc.org.sqlite.lib.sqlite3_package.TOPENCARDNAME_EXᴛ1;
 global using TOPENCARD_SEARCH_CRITERIA = go.modernc.org.sqlite.lib.sqlite3_package.TOPENCARD_SEARCH_CRITERIAᴛ1;
 global using TOPENCARD_SEARCH_CRITERIAA = go.modernc.org.sqlite.lib.sqlite3_package.TOPENCARD_SEARCH_CRITERIAᴛ1;
-global using TOPENCARD_SEARCH_CRITERIAW = go.modernc.org.sqlite.lib.sqlite3_package.TOPENCARD_SEARCH_CRITERIAWᴛ1;
+global using TOPENCARD_SEARCH_CRITERIAW = go.modernc.org.sqlite.lib.sqlite3_package.TOPENCARD_SEARCH_CRITERIAᴛ1;
 global using TOPENFILENAME = go.modernc.org.sqlite.lib.sqlite3_package.TOPENFILENAMEᴛ1;
 global using TOPENFILENAMEA = go.modernc.org.sqlite.lib.sqlite3_package.TOPENFILENAMEᴛ1;
-global using TOPENFILENAMEW = go.modernc.org.sqlite.lib.sqlite3_package.TOPENFILENAMEWᴛ1;
+global using TOPENFILENAMEW = go.modernc.org.sqlite.lib.sqlite3_package.TOPENFILENAMEᴛ1;
 global using TOPENFILENAME_NT4 = go.modernc.org.sqlite.lib.sqlite3_package.TOPENFILENAME_NT4ᴛ1;
 global using TOPENFILENAME_NT4A = go.modernc.org.sqlite.lib.sqlite3_package.TOPENFILENAME_NT4ᴛ1;
-global using TOPENFILENAME_NT4W = go.modernc.org.sqlite.lib.sqlite3_package.TOPENFILENAME_NT4Wᴛ1;
+global using TOPENFILENAME_NT4W = go.modernc.org.sqlite.lib.sqlite3_package.TOPENFILENAME_NT4ᴛ1;
 global using TOPEN_PRINTER_PROPS_INFO = go.modernc.org.sqlite.lib.sqlite3_package.TOPEN_PRINTER_PROPS_INFOᴛ1;
 global using TOPEN_PRINTER_PROPS_INFOA = go.modernc.org.sqlite.lib.sqlite3_package.TOPEN_PRINTER_PROPS_INFOᴛ1;
-global using TOPEN_PRINTER_PROPS_INFOW = go.modernc.org.sqlite.lib.sqlite3_package.TOPEN_PRINTER_PROPS_INFOWᴛ1;
+global using TOPEN_PRINTER_PROPS_INFOW = go.modernc.org.sqlite.lib.sqlite3_package.TOPEN_PRINTER_PROPS_INFOᴛ1;
 global using TOPEN_VIRTUAL_DISK_FLAG = int;
 global using TOPEN_VIRTUAL_DISK_PARAMETERS = go.modernc.org.sqlite.lib.sqlite3_package.TOPEN_VIRTUAL_DISK_PARAMETERSᴛ1;
 global using TOPEN_VIRTUAL_DISK_VERSION = int;
@@ -9513,7 +9513,7 @@ global using TPADDJOB_INFO_1W = go.uintptr;
 global using TPADMINISTRATOR_POWER_POLICY = go.uintptr;
 global using TPAGESETUPDLG = go.modernc.org.sqlite.lib.sqlite3_package.TPAGESETUPDLGᴛ1;
 global using TPAGESETUPDLGA = go.modernc.org.sqlite.lib.sqlite3_package.TPAGESETUPDLGᴛ1;
-global using TPAGESETUPDLGW = go.modernc.org.sqlite.lib.sqlite3_package.TPAGESETUPDLGWᴛ1;
+global using TPAGESETUPDLGW = go.modernc.org.sqlite.lib.sqlite3_package.TPAGESETUPDLGᴛ1;
 global using TPAINTSTRUCT = go.modernc.org.sqlite.lib.sqlite3_package.TPAINTSTRUCTᴛ1;
 global using TPALETTEENTRY = go.modernc.org.sqlite.lib.sqlite3_package.TPALETTEENTRYᴛ1;
 global using TPALTTABINFO = go.uintptr;
@@ -10852,7 +10852,7 @@ global using TPOINTS = go.modernc.org.sqlite.lib.sqlite3_package.TPOINTSᴛ1;
 global using TPOLEUPDATE = go.uintptr;
 global using TPOLYTEXT = go.modernc.org.sqlite.lib.sqlite3_package.TPOLYTEXTᴛ1;
 global using TPOLYTEXTA = go.modernc.org.sqlite.lib.sqlite3_package.TPOLYTEXTᴛ1;
-global using TPOLYTEXTW = go.modernc.org.sqlite.lib.sqlite3_package.TPOLYTEXTWᴛ1;
+global using TPOLYTEXTW = go.modernc.org.sqlite.lib.sqlite3_package.TPOLYTEXTᴛ1;
 global using TPOPENCARDNAME = go.uintptr;
 global using TPOPENCARDNAMEA = go.uintptr;
 global using TPOPENCARDNAMEW = go.uintptr;
@@ -10870,13 +10870,13 @@ global using TPOPERATION_END_PARAMETERS = go.uintptr;
 global using TPOPERATION_START_PARAMETERS = go.uintptr;
 global using TPORT_INFO_1 = go.modernc.org.sqlite.lib.sqlite3_package.TDATATYPES_INFO_1ᴛ1;
 global using TPORT_INFO_1A = go.modernc.org.sqlite.lib.sqlite3_package.TDATATYPES_INFO_1ᴛ1;
-global using TPORT_INFO_1W = go.modernc.org.sqlite.lib.sqlite3_package.TDATATYPES_INFO_1Wᴛ1;
+global using TPORT_INFO_1W = go.modernc.org.sqlite.lib.sqlite3_package.TDATATYPES_INFO_1ᴛ1;
 global using TPORT_INFO_2 = go.modernc.org.sqlite.lib.sqlite3_package.TPORT_INFO_2ᴛ1;
 global using TPORT_INFO_2A = go.modernc.org.sqlite.lib.sqlite3_package.TPORT_INFO_2ᴛ1;
-global using TPORT_INFO_2W = go.modernc.org.sqlite.lib.sqlite3_package.TPORT_INFO_2Wᴛ1;
+global using TPORT_INFO_2W = go.modernc.org.sqlite.lib.sqlite3_package.TPORT_INFO_2ᴛ1;
 global using TPORT_INFO_3 = go.modernc.org.sqlite.lib.sqlite3_package.TPORT_INFO_3ᴛ1;
 global using TPORT_INFO_3A = go.modernc.org.sqlite.lib.sqlite3_package.TPORT_INFO_3ᴛ1;
-global using TPORT_INFO_3W = go.modernc.org.sqlite.lib.sqlite3_package.TPORT_INFO_3Wᴛ1;
+global using TPORT_INFO_3W = go.modernc.org.sqlite.lib.sqlite3_package.TPORT_INFO_3ᴛ1;
 global using TPOSVERSIONINFO = go.uintptr;
 global using TPOSVERSIONINFOA = go.uintptr;
 global using TPOSVERSIONINFOEX = go.uintptr;
@@ -11121,50 +11121,50 @@ global using TPRINTDLG = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTDLGᴛ1
 global using TPRINTDLGA = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTDLGᴛ1;
 global using TPRINTDLGEX = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTDLGEXᴛ1;
 global using TPRINTDLGEXA = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTDLGEXᴛ1;
-global using TPRINTDLGEXW = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTDLGEXWᴛ1;
-global using TPRINTDLGW = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTDLGWᴛ1;
+global using TPRINTDLGEXW = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTDLGEXᴛ1;
+global using TPRINTDLGW = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTDLGᴛ1;
 global using TPRINTEROP_FLAGS = ushort;
 global using TPRINTER_CONNECTION_INFO_1 = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTER_CONNECTION_INFO_1ᴛ1;
 global using TPRINTER_DEFAULTS = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTER_DEFAULTSᴛ1;
 global using TPRINTER_DEFAULTSA = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTER_DEFAULTSᴛ1;
-global using TPRINTER_DEFAULTSW = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTER_DEFAULTSWᴛ1;
+global using TPRINTER_DEFAULTSW = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTER_DEFAULTSᴛ1;
 global using TPRINTER_ENUM_VALUES = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTER_ENUM_VALUESᴛ1;
 global using TPRINTER_ENUM_VALUESA = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTER_ENUM_VALUESᴛ1;
-global using TPRINTER_ENUM_VALUESW = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTER_ENUM_VALUESWᴛ1;
+global using TPRINTER_ENUM_VALUESW = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTER_ENUM_VALUESᴛ1;
 global using TPRINTER_INFO_1 = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTER_INFO_1ᴛ1;
 global using TPRINTER_INFO_1A = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTER_INFO_1ᴛ1;
-global using TPRINTER_INFO_1W = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTER_INFO_1Wᴛ1;
+global using TPRINTER_INFO_1W = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTER_INFO_1ᴛ1;
 global using TPRINTER_INFO_2 = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTER_INFO_2ᴛ1;
 global using TPRINTER_INFO_2A = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTER_INFO_2ᴛ1;
-global using TPRINTER_INFO_2W = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTER_INFO_2Wᴛ1;
+global using TPRINTER_INFO_2W = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTER_INFO_2ᴛ1;
 global using TPRINTER_INFO_3 = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTER_INFO_3ᴛ1;
 global using TPRINTER_INFO_4 = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTER_INFO_4ᴛ1;
 global using TPRINTER_INFO_4A = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTER_INFO_4ᴛ1;
-global using TPRINTER_INFO_4W = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTER_INFO_4Wᴛ1;
+global using TPRINTER_INFO_4W = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTER_INFO_4ᴛ1;
 global using TPRINTER_INFO_5 = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTER_INFO_5ᴛ1;
 global using TPRINTER_INFO_5A = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTER_INFO_5ᴛ1;
-global using TPRINTER_INFO_5W = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTER_INFO_5Wᴛ1;
+global using TPRINTER_INFO_5W = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTER_INFO_5ᴛ1;
 global using TPRINTER_INFO_6 = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTER_INFO_6ᴛ1;
 global using TPRINTER_INFO_7 = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTER_INFO_7ᴛ1;
 global using TPRINTER_INFO_7A = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTER_INFO_7ᴛ1;
-global using TPRINTER_INFO_7W = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTER_INFO_7Wᴛ1;
+global using TPRINTER_INFO_7W = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTER_INFO_7ᴛ1;
 global using TPRINTER_INFO_8 = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTER_INFO_8ᴛ1;
 global using TPRINTER_INFO_8A = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTER_INFO_8ᴛ1;
-global using TPRINTER_INFO_8W = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTER_INFO_8Wᴛ1;
+global using TPRINTER_INFO_8W = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTER_INFO_8ᴛ1;
 global using TPRINTER_INFO_9 = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTER_INFO_8ᴛ1;
 global using TPRINTER_INFO_9A = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTER_INFO_8ᴛ1;
-global using TPRINTER_INFO_9W = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTER_INFO_8Wᴛ1;
+global using TPRINTER_INFO_9W = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTER_INFO_8ᴛ1;
 global using TPRINTER_NOTIFY_INFO = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTER_NOTIFY_INFOᴛ1;
 global using TPRINTER_NOTIFY_OPTIONS = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTER_NOTIFY_OPTIONSᴛ1;
 global using TPRINTER_NOTIFY_OPTIONS_TYPE = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTER_NOTIFY_OPTIONS_TYPEᴛ1;
-global using TPRINTER_OPTIONS = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTER_OPTIONSᴛ1;
+global using TPRINTER_OPTIONS = go.modernc.org.sqlite.lib.sqlite3_package.TCMSG_SP3_COMPATIBLE_AUX_INFOᴛ1;
 global using TPRINTER_OPTION_FLAGS = int;
 global using TPRINTPAGERANGE = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTPAGERANGEᴛ1;
 global using TPRINTPROCESSOR_CAPS_1 = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTPROCESSOR_CAPS_1ᴛ1;
 global using TPRINTPROCESSOR_CAPS_2 = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTPROCESSOR_CAPS_2ᴛ1;
 global using TPRINTPROCESSOR_INFO_1 = go.modernc.org.sqlite.lib.sqlite3_package.TDATATYPES_INFO_1ᴛ1;
 global using TPRINTPROCESSOR_INFO_1A = go.modernc.org.sqlite.lib.sqlite3_package.TDATATYPES_INFO_1ᴛ1;
-global using TPRINTPROCESSOR_INFO_1W = go.modernc.org.sqlite.lib.sqlite3_package.TDATATYPES_INFO_1Wᴛ1;
+global using TPRINTPROCESSOR_INFO_1W = go.modernc.org.sqlite.lib.sqlite3_package.TDATATYPES_INFO_1ᴛ1;
 global using TPRIORITY_HINT = int;
 global using TPRIVILEGE_SET = go.modernc.org.sqlite.lib.sqlite3_package.TPRIVILEGE_SETᴛ1;
 global using TPRKCRM_MARSHAL_HEADER = go.uintptr;
@@ -11230,10 +11230,10 @@ global using TPROTOCOL_ARGUMENT = go.modernc.org.sqlite.lib.sqlite3_package.TPRO
 global using TPROTOENT = go.modernc.org.sqlite.lib.sqlite3_package.TPROTOENTᴛ1;
 global using TPROVIDOR_INFO_1 = go.modernc.org.sqlite.lib.sqlite3_package.TMONITOR_INFO_2ᴛ1;
 global using TPROVIDOR_INFO_1A = go.modernc.org.sqlite.lib.sqlite3_package.TMONITOR_INFO_2ᴛ1;
-global using TPROVIDOR_INFO_1W = go.modernc.org.sqlite.lib.sqlite3_package.TMONITOR_INFO_2Wᴛ1;
+global using TPROVIDOR_INFO_1W = go.modernc.org.sqlite.lib.sqlite3_package.TMONITOR_INFO_2ᴛ1;
 global using TPROVIDOR_INFO_2 = go.modernc.org.sqlite.lib.sqlite3_package.TPROVIDOR_INFO_2ᴛ1;
 global using TPROVIDOR_INFO_2A = go.modernc.org.sqlite.lib.sqlite3_package.TPROVIDOR_INFO_2ᴛ1;
-global using TPROVIDOR_INFO_2W = go.modernc.org.sqlite.lib.sqlite3_package.TPROVIDOR_INFO_2Wᴛ1;
+global using TPROVIDOR_INFO_2W = go.modernc.org.sqlite.lib.sqlite3_package.TPROVIDOR_INFO_2ᴛ1;
 global using TPROV_ENUMALGS = go.modernc.org.sqlite.lib.sqlite3_package.TPROV_ENUMALGSᴛ1;
 global using TPROV_ENUMALGS_EX = go.modernc.org.sqlite.lib.sqlite3_package.TPROV_ENUMALGS_EXᴛ1;
 global using TPROXY_PHASE = int;
@@ -11599,7 +11599,7 @@ global using TPVALENTA = go.uintptr;
 global using TPVALENTW = go.uintptr;
 global using TPVALUE = go.modernc.org.sqlite.lib.sqlite3_package.TPVALUEᴛ1;
 global using TPVALUEA = go.modernc.org.sqlite.lib.sqlite3_package.TPVALUEᴛ1;
-global using TPVALUEW = go.modernc.org.sqlite.lib.sqlite3_package.TPVALUEWᴛ1;
+global using TPVALUEW = go.modernc.org.sqlite.lib.sqlite3_package.TPVALUEᴛ1;
 global using TPVECTORED_EXCEPTION_HANDLER = go.uintptr;
 global using TPVERIFY_INFORMATION = go.uintptr;
 global using TPVIDEOPARAMETERS = go.uintptr;
@@ -11679,10 +11679,10 @@ global using TQUERYOPTION = int;
 global using TQUERY_CHANGES_VIRTUAL_DISK_FLAG = int;
 global using TQUERY_SERVICE_CONFIG = go.modernc.org.sqlite.lib.sqlite3_package.TQUERY_SERVICE_CONFIGᴛ1;
 global using TQUERY_SERVICE_CONFIGA = go.modernc.org.sqlite.lib.sqlite3_package.TQUERY_SERVICE_CONFIGᴛ1;
-global using TQUERY_SERVICE_CONFIGW = go.modernc.org.sqlite.lib.sqlite3_package.TQUERY_SERVICE_CONFIGWᴛ1;
+global using TQUERY_SERVICE_CONFIGW = go.modernc.org.sqlite.lib.sqlite3_package.TQUERY_SERVICE_CONFIGᴛ1;
 global using TQUERY_SERVICE_LOCK_STATUS = go.modernc.org.sqlite.lib.sqlite3_package.TQUERY_SERVICE_LOCK_STATUSᴛ1;
 global using TQUERY_SERVICE_LOCK_STATUSA = go.modernc.org.sqlite.lib.sqlite3_package.TQUERY_SERVICE_LOCK_STATUSᴛ1;
-global using TQUERY_SERVICE_LOCK_STATUSW = go.modernc.org.sqlite.lib.sqlite3_package.TQUERY_SERVICE_LOCK_STATUSWᴛ1;
+global using TQUERY_SERVICE_LOCK_STATUSW = go.modernc.org.sqlite.lib.sqlite3_package.TQUERY_SERVICE_LOCK_STATUSᴛ1;
 global using TQUERY_USER_NOTIFICATION_STATE = int;
 global using TRACKMOUSEEVENT = go.modernc.org.sqlite.lib.sqlite3_package.TTRACKMOUSEEVENTᴛ1;
 global using TRANSACTIONMANAGER_BASIC_INFORMATION = go.modernc.org.sqlite.lib.sqlite3_package.TTRANSACTIONMANAGER_BASIC_INFORMATIONᴛ1;
@@ -11733,13 +11733,13 @@ global using TREGISTERWORD = go.modernc.org.sqlite.lib.sqlite3_package.TREGISTER
 global using TREGISTERWORDA = go.modernc.org.sqlite.lib.sqlite3_package.TREGISTERWORDᴛ1;
 global using TREGISTERWORDENUMPROCA = go.uintptr;
 global using TREGISTERWORDENUMPROCW = go.uintptr;
-global using TREGISTERWORDW = go.modernc.org.sqlite.lib.sqlite3_package.TREGISTERWORDWᴛ1;
+global using TREGISTERWORDW = go.modernc.org.sqlite.lib.sqlite3_package.TREGISTERWORDᴛ1;
 global using TREGKIND = int;
 global using TREGSAM = uint;
 global using TREG_PROVIDER = go.modernc.org.sqlite.lib.sqlite3_package.TREG_PROVIDERᴛ1;
 global using TREMOTE_NAME_INFO = go.modernc.org.sqlite.lib.sqlite3_package.TREMOTE_NAME_INFOᴛ1;
 global using TREMOTE_NAME_INFOA = go.modernc.org.sqlite.lib.sqlite3_package.TREMOTE_NAME_INFOᴛ1;
-global using TREMOTE_NAME_INFOW = go.modernc.org.sqlite.lib.sqlite3_package.TREMOTE_NAME_INFOWᴛ1;
+global using TREMOTE_NAME_INFOW = go.modernc.org.sqlite.lib.sqlite3_package.TREMOTE_NAME_INFOᴛ1;
 global using TREMSECURITY_ATTRIBUTES = go.modernc.org.sqlite.lib.sqlite3_package.TREMSECURITY_ATTRIBUTESᴛ1;
 global using TREPARSE_GUID_DATA_BUFFER = go.modernc.org.sqlite.lib.sqlite3_package.TREPARSE_GUID_DATA_BUFFERᴛ1;
 global using TREQUEST_OPLOCK_INPUT_BUFFER = go.modernc.org.sqlite.lib.sqlite3_package.TREQUEST_OPLOCK_INPUT_BUFFERᴛ1;
@@ -11828,7 +11828,7 @@ global using TRPC_STATS_VECTOR = go.modernc.org.sqlite.lib.sqlite3_package.TRPC_
 global using TRPC_STATUS = int;
 global using TRPC_SYNTAX_IDENTIFIER = go.modernc.org.sqlite.lib.sqlite3_package.TRPC_SYNTAX_IDENTIFIERᴛ1;
 global using TRPC_TRANSFER_SYNTAX = go.modernc.org.sqlite.lib.sqlite3_package.TRPC_IF_IDᴛ1;
-global using TRPC_VERSION = go.modernc.org.sqlite.lib.sqlite3_package.TRPC_VERSIONᴛ1;
+global using TRPC_VERSION = go.modernc.org.sqlite.lib.sqlite3_package.TBCRYPT_INTERFACE_VERSIONᴛ1;
 global using TRPC_WSTR = go.uintptr;
 global using TRSAPUBKEY = go.modernc.org.sqlite.lib.sqlite3_package.TRSAPUBKEYᴛ1;
 global using TRTL_BARRIER = go.modernc.org.sqlite.lib.sqlite3_package.TRTL_BARRIERᴛ1;
@@ -11877,7 +11877,7 @@ global using TSCARD_ATRMASK = go.modernc.org.sqlite.lib.sqlite3_package.TSCARD_A
 global using TSCARD_IO_REQUEST = go.modernc.org.sqlite.lib.sqlite3_package.TSCARD_IO_REQUESTᴛ1;
 global using TSCARD_READERSTATE = go.modernc.org.sqlite.lib.sqlite3_package.TSCARD_READERSTATEᴛ1;
 global using TSCARD_READERSTATEA = go.modernc.org.sqlite.lib.sqlite3_package.TSCARD_READERSTATEᴛ1;
-global using TSCARD_READERSTATEW = go.modernc.org.sqlite.lib.sqlite3_package.TSCARD_READERSTATEWᴛ1;
+global using TSCARD_READERSTATEW = go.modernc.org.sqlite.lib.sqlite3_package.TSCARD_READERSTATEᴛ1;
 global using TSCARD_T0_COMMAND = go.modernc.org.sqlite.lib.sqlite3_package.TSCARD_T0_COMMANDᴛ1;
 global using TSCARD_T0_REQUEST = go.modernc.org.sqlite.lib.sqlite3_package.TSCARD_T0_REQUESTᴛ1;
 global using TSCARD_T1_REQUEST = go.modernc.org.sqlite.lib.sqlite3_package.TSCARD_T1_REQUESTᴛ1;
@@ -11907,38 +11907,38 @@ global using TSECURITY_IMPERSONATION_LEVEL = int;
 global using TSECURITY_INFORMATION = uint;
 global using TSECURITY_QUALITY_OF_SERVICE = go.modernc.org.sqlite.lib.sqlite3_package.TSECURITY_QUALITY_OF_SERVICEᴛ1;
 global using TSECURITY_STATUS = int;
-global using TSEC_WINNT_AUTH_IDENTITY_A = go.modernc.org.sqlite.lib.sqlite3_package.TSEC_WINNT_AUTH_IDENTITY_Aᴛ1;
-global using TSEC_WINNT_AUTH_IDENTITY_W = go.modernc.org.sqlite.lib.sqlite3_package.TSEC_WINNT_AUTH_IDENTITY_Aᴛ1;
+global using TSEC_WINNT_AUTH_IDENTITY_A = go.modernc.org.sqlite.lib.sqlite3_package.TCOAUTHIDENTITYᴛ1;
+global using TSEC_WINNT_AUTH_IDENTITY_W = go.modernc.org.sqlite.lib.sqlite3_package.TCOAUTHIDENTITYᴛ1;
 global using TSENDASYNCPROC = go.uintptr;
 global using TSENDCMDINPARAMS = go.modernc.org.sqlite.lib.sqlite3_package.TSENDCMDINPARAMSᴛ1;
 global using TSENDCMDOUTPARAMS = go.modernc.org.sqlite.lib.sqlite3_package.TSENDCMDOUTPARAMSᴛ1;
 global using TSERIALIZEDPROPERTYVALUE = go.modernc.org.sqlite.lib.sqlite3_package.TSERIALIZEDPROPERTYVALUEᴛ1;
 global using TSERIALKEYS = go.modernc.org.sqlite.lib.sqlite3_package.TSERIALKEYSᴛ1;
 global using TSERIALKEYSA = go.modernc.org.sqlite.lib.sqlite3_package.TSERIALKEYSᴛ1;
-global using TSERIALKEYSW = go.modernc.org.sqlite.lib.sqlite3_package.TSERIALKEYSWᴛ1;
+global using TSERIALKEYSW = go.modernc.org.sqlite.lib.sqlite3_package.TSERIALKEYSᴛ1;
 global using TSERVERCALL = int;
 global using TSERVER_ROUTINE = go.uintptr;
 global using TSERVICE_CONTROL_STATUS_REASON_PARAMS = go.modernc.org.sqlite.lib.sqlite3_package.TSERVICE_CONTROL_STATUS_REASON_PARAMSᴛ1;
 global using TSERVICE_CONTROL_STATUS_REASON_PARAMSA = go.modernc.org.sqlite.lib.sqlite3_package.TSERVICE_CONTROL_STATUS_REASON_PARAMSᴛ1;
-global using TSERVICE_CONTROL_STATUS_REASON_PARAMSW = go.modernc.org.sqlite.lib.sqlite3_package.TSERVICE_CONTROL_STATUS_REASON_PARAMSWᴛ1;
+global using TSERVICE_CONTROL_STATUS_REASON_PARAMSW = go.modernc.org.sqlite.lib.sqlite3_package.TSERVICE_CONTROL_STATUS_REASON_PARAMSᴛ1;
 global using TSERVICE_DELAYED_AUTO_START_INFO = go.modernc.org.sqlite.lib.sqlite3_package.TSERVICE_DELAYED_AUTO_START_INFOᴛ1;
 global using TSERVICE_DESCRIPTION = go.modernc.org.sqlite.lib.sqlite3_package.TSERVICE_DESCRIPTIONᴛ1;
 global using TSERVICE_DESCRIPTIONA = go.modernc.org.sqlite.lib.sqlite3_package.TSERVICE_DESCRIPTIONᴛ1;
-global using TSERVICE_DESCRIPTIONW = go.modernc.org.sqlite.lib.sqlite3_package.TSERVICE_DESCRIPTIONWᴛ1;
+global using TSERVICE_DESCRIPTIONW = go.modernc.org.sqlite.lib.sqlite3_package.TSERVICE_DESCRIPTIONᴛ1;
 global using TSERVICE_ERROR_TYPE = int;
 global using TSERVICE_FAILURE_ACTIONS = go.modernc.org.sqlite.lib.sqlite3_package.TSERVICE_FAILURE_ACTIONSᴛ1;
 global using TSERVICE_FAILURE_ACTIONSA = go.modernc.org.sqlite.lib.sqlite3_package.TSERVICE_FAILURE_ACTIONSᴛ1;
-global using TSERVICE_FAILURE_ACTIONSW = go.modernc.org.sqlite.lib.sqlite3_package.TSERVICE_FAILURE_ACTIONSWᴛ1;
+global using TSERVICE_FAILURE_ACTIONSW = go.modernc.org.sqlite.lib.sqlite3_package.TSERVICE_FAILURE_ACTIONSᴛ1;
 global using TSERVICE_FAILURE_ACTIONS_FLAG = go.modernc.org.sqlite.lib.sqlite3_package.TSERVICE_FAILURE_ACTIONS_FLAGᴛ1;
 global using TSERVICE_LOAD_TYPE = int;
 global using TSERVICE_NODE_TYPE = int;
 global using TSERVICE_NOTIFY = go.modernc.org.sqlite.lib.sqlite3_package.TSERVICE_NOTIFYᴛ1;
 global using TSERVICE_NOTIFYA = go.modernc.org.sqlite.lib.sqlite3_package.TSERVICE_NOTIFYᴛ1;
-global using TSERVICE_NOTIFYW = go.modernc.org.sqlite.lib.sqlite3_package.TSERVICE_NOTIFYWᴛ1;
+global using TSERVICE_NOTIFYW = go.modernc.org.sqlite.lib.sqlite3_package.TSERVICE_NOTIFYᴛ1;
 global using TSERVICE_PRESHUTDOWN_INFO = go.modernc.org.sqlite.lib.sqlite3_package.TSERVICE_PRESHUTDOWN_INFOᴛ1;
 global using TSERVICE_REQUIRED_PRIVILEGES_INFO = go.modernc.org.sqlite.lib.sqlite3_package.TSERVICE_REQUIRED_PRIVILEGES_INFOᴛ1;
 global using TSERVICE_REQUIRED_PRIVILEGES_INFOA = go.modernc.org.sqlite.lib.sqlite3_package.TSERVICE_REQUIRED_PRIVILEGES_INFOᴛ1;
-global using TSERVICE_REQUIRED_PRIVILEGES_INFOW = go.modernc.org.sqlite.lib.sqlite3_package.TSERVICE_REQUIRED_PRIVILEGES_INFOWᴛ1;
+global using TSERVICE_REQUIRED_PRIVILEGES_INFOW = go.modernc.org.sqlite.lib.sqlite3_package.TSERVICE_REQUIRED_PRIVILEGES_INFOᴛ1;
 global using TSERVICE_SID_INFO = go.modernc.org.sqlite.lib.sqlite3_package.TSERVICE_SID_INFOᴛ1;
 global using TSERVICE_STATUS = go.modernc.org.sqlite.lib.sqlite3_package.TSERVICE_STATUSᴛ1;
 global using TSERVICE_STATUS_HANDLE = go.uintptr;
@@ -11946,7 +11946,7 @@ global using TSERVICE_STATUS_HANDLE__ = go.modernc.org.sqlite.lib.sqlite3_packag
 global using TSERVICE_STATUS_PROCESS = go.modernc.org.sqlite.lib.sqlite3_package.TSERVICE_STATUS_PROCESSᴛ1;
 global using TSERVICE_TABLE_ENTRY = go.modernc.org.sqlite.lib.sqlite3_package.TSERVICE_TABLE_ENTRYᴛ1;
 global using TSERVICE_TABLE_ENTRYA = go.modernc.org.sqlite.lib.sqlite3_package.TSERVICE_TABLE_ENTRYᴛ1;
-global using TSERVICE_TABLE_ENTRYW = go.modernc.org.sqlite.lib.sqlite3_package.TSERVICE_TABLE_ENTRYWᴛ1;
+global using TSERVICE_TABLE_ENTRYW = go.modernc.org.sqlite.lib.sqlite3_package.TSERVICE_TABLE_ENTRYᴛ1;
 global using TSESSION_BUFFER = go.modernc.org.sqlite.lib.sqlite3_package.TSESSION_BUFFERᴛ1;
 global using TSESSION_HEADER = go.modernc.org.sqlite.lib.sqlite3_package.TSESSION_HEADERᴛ1;
 global using TSET_PARTITION_INFORMATION = go.modernc.org.sqlite.lib.sqlite3_package.TSET_PARTITION_INFORMATIONᴛ1;
@@ -11966,10 +11966,10 @@ global using TSHFILEINFOA = go.modernc.org.sqlite.lib.sqlite3_package.TSHFILEINF
 global using TSHFILEINFOW = go.modernc.org.sqlite.lib.sqlite3_package.TSHFILEINFOWᴛ1;
 global using TSHFILEOPSTRUCT = go.modernc.org.sqlite.lib.sqlite3_package.TSHFILEOPSTRUCTᴛ1;
 global using TSHFILEOPSTRUCTA = go.modernc.org.sqlite.lib.sqlite3_package.TSHFILEOPSTRUCTᴛ1;
-global using TSHFILEOPSTRUCTW = go.modernc.org.sqlite.lib.sqlite3_package.TSHFILEOPSTRUCTWᴛ1;
+global using TSHFILEOPSTRUCTW = go.modernc.org.sqlite.lib.sqlite3_package.TSHFILEOPSTRUCTᴛ1;
 global using TSHNAMEMAPPING = go.modernc.org.sqlite.lib.sqlite3_package.TSHNAMEMAPPINGᴛ1;
 global using TSHNAMEMAPPINGA = go.modernc.org.sqlite.lib.sqlite3_package.TSHNAMEMAPPINGᴛ1;
-global using TSHNAMEMAPPINGW = go.modernc.org.sqlite.lib.sqlite3_package.TSHNAMEMAPPINGWᴛ1;
+global using TSHNAMEMAPPINGW = go.modernc.org.sqlite.lib.sqlite3_package.TSHNAMEMAPPINGᴛ1;
 global using TSHORT = short;
 global using TSHRINK_VOLUME_REQUEST_TYPES = int;
 global using TSHSTOCKICONID = int;
@@ -11994,7 +11994,7 @@ global using TSOLE_AUTHENTICATION_LIST = go.modernc.org.sqlite.lib.sqlite3_packa
 global using TSOLE_AUTHENTICATION_SERVICE = go.modernc.org.sqlite.lib.sqlite3_package.TSOLE_AUTHENTICATION_SERVICEᴛ1;
 global using TSOUNDSENTRY = go.modernc.org.sqlite.lib.sqlite3_package.TSOUNDSENTRYᴛ1;
 global using TSOUNDSENTRYA = go.modernc.org.sqlite.lib.sqlite3_package.TSOUNDSENTRYᴛ1;
-global using TSOUNDSENTRYW = go.modernc.org.sqlite.lib.sqlite3_package.TSOUNDSENTRYWᴛ1;
+global using TSOUNDSENTRYW = go.modernc.org.sqlite.lib.sqlite3_package.TSOUNDSENTRYᴛ1;
 global using TSPHANDLE = go.uintptr;
 global using TSQLiteThread = go.modernc.org.sqlite.lib.sqlite3_package.TSQLiteThreadᴛ1;
 global using TSRWLOCK = go.modernc.org.sqlite.lib.sqlite3_package.TCONDITION_VARIABLEᴛ1;
@@ -12007,8 +12007,8 @@ global using TSTARTUPINFO = go.modernc.org.sqlite.lib.sqlite3_package.TSTARTUPIN
 global using TSTARTUPINFOA = go.modernc.org.sqlite.lib.sqlite3_package.TSTARTUPINFOᴛ1;
 global using TSTARTUPINFOEX = go.modernc.org.sqlite.lib.sqlite3_package.TSTARTUPINFOEXᴛ1;
 global using TSTARTUPINFOEXA = go.modernc.org.sqlite.lib.sqlite3_package.TSTARTUPINFOEXᴛ1;
-global using TSTARTUPINFOEXW = go.modernc.org.sqlite.lib.sqlite3_package.TSTARTUPINFOEXWᴛ1;
-global using TSTARTUPINFOW = go.modernc.org.sqlite.lib.sqlite3_package.TSTARTUPINFOWᴛ1;
+global using TSTARTUPINFOEXW = go.modernc.org.sqlite.lib.sqlite3_package.TSTARTUPINFOEXᴛ1;
+global using TSTARTUPINFOW = go.modernc.org.sqlite.lib.sqlite3_package.TSTARTUPINFOᴛ1;
 global using TSTATDATA = go.modernc.org.sqlite.lib.sqlite3_package.TSTATDATAᴛ1;
 global using TSTATFLAG = int;
 global using TSTATPROPSETSTG = go.modernc.org.sqlite.lib.sqlite3_package.TSTATPROPSETSTGᴛ1;
@@ -12019,7 +12019,7 @@ global using TSTGFMT = uint;
 global using TSTGMOVE = int;
 global using TSTGOPTIONS = go.modernc.org.sqlite.lib.sqlite3_package.TSTGOPTIONSᴛ1;
 global using TSTGTY = int;
-global using TSTICKYKEYS = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTER_OPTIONSᴛ1;
+global using TSTICKYKEYS = go.modernc.org.sqlite.lib.sqlite3_package.TCMSG_SP3_COMPATIBLE_AUX_INFOᴛ1;
 global using TSTORAGE_ACCESS_ALIGNMENT_DESCRIPTOR = go.modernc.org.sqlite.lib.sqlite3_package.TSTORAGE_ACCESS_ALIGNMENT_DESCRIPTORᴛ1;
 global using TSTORAGE_ADAPTER_DESCRIPTOR = go.modernc.org.sqlite.lib.sqlite3_package.TSTORAGE_ADAPTER_DESCRIPTORᴛ1;
 global using TSTORAGE_ALLOCATE_BC_STREAM_INPUT = go.modernc.org.sqlite.lib.sqlite3_package.TSTORAGE_ALLOCATE_BC_STREAM_INPUTᴛ1;
@@ -12112,7 +12112,7 @@ global using TShmRegion = go.modernc.org.sqlite.lib.sqlite3_package.TShmRegion�
 global using TShutdownType = int;
 global using TStartParam = go.modernc.org.sqlite.lib.sqlite3_package.TStartParamᴛ1;
 global using TTAKE_SNAPSHOT_VHDSET_FLAG = int;
-global using TTAKE_SNAPSHOT_VHDSET_PARAMETERS = go.modernc.org.sqlite.lib.sqlite3_package.TTAKE_SNAPSHOT_VHDSET_PARAMETERSᴛ1;
+global using TTAKE_SNAPSHOT_VHDSET_PARAMETERS = go.modernc.org.sqlite.lib.sqlite3_package.TDELETE_SNAPSHOT_VHDSET_PARAMETERSᴛ1;
 global using TTAKE_SNAPSHOT_VHDSET_VERSION = int;
 global using TTAPE_CREATE_PARTITION = go.modernc.org.sqlite.lib.sqlite3_package.TTAPE_CREATE_PARTITIONᴛ1;
 global using TTAPE_DRIVE_PROBLEM_TYPE = int;
@@ -12142,7 +12142,7 @@ global using TTIME_ZONE_INFORMATION = go.modernc.org.sqlite.lib.sqlite3_package.
 global using TTITLEBARINFO = go.modernc.org.sqlite.lib.sqlite3_package.TTITLEBARINFOᴛ1;
 global using TTITLEBARINFOEX = go.modernc.org.sqlite.lib.sqlite3_package.TTITLEBARINFOEXᴛ1;
 global using TTLIBATTR = go.modernc.org.sqlite.lib.sqlite3_package.TTLIBATTRᴛ1;
-global using TTOGGLEKEYS = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTER_OPTIONSᴛ1;
+global using TTOGGLEKEYS = go.modernc.org.sqlite.lib.sqlite3_package.TCMSG_SP3_COMPATIBLE_AUX_INFOᴛ1;
 global using TTOKEN_ACCESS_INFORMATION = go.modernc.org.sqlite.lib.sqlite3_package.TTOKEN_ACCESS_INFORMATIONᴛ1;
 global using TTOKEN_APPCONTAINER_INFORMATION = go.modernc.org.sqlite.lib.sqlite3_package.TTOKEN_APPCONTAINER_INFORMATIONᴛ1;
 global using TTOKEN_AUDIT_POLICY = go.modernc.org.sqlite.lib.sqlite3_package.TTOKEN_AUDIT_POLICYᴛ1;
@@ -12234,7 +12234,7 @@ global using TULONGLONG = ulong;
 global using TUMS_CREATE_THREAD_ATTRIBUTES = go.modernc.org.sqlite.lib.sqlite3_package.TUMS_CREATE_THREAD_ATTRIBUTESᴛ1;
 global using TUNIVERSAL_NAME_INFO = go.modernc.org.sqlite.lib.sqlite3_package.TUNIVERSAL_NAME_INFOᴛ1;
 global using TUNIVERSAL_NAME_INFOA = go.modernc.org.sqlite.lib.sqlite3_package.TUNIVERSAL_NAME_INFOᴛ1;
-global using TUNIVERSAL_NAME_INFOW = go.modernc.org.sqlite.lib.sqlite3_package.TUNIVERSAL_NAME_INFOWᴛ1;
+global using TUNIVERSAL_NAME_INFOW = go.modernc.org.sqlite.lib.sqlite3_package.TUNIVERSAL_NAME_INFOᴛ1;
 global using TUNLOAD_DLL_DEBUG_INFO = go.modernc.org.sqlite.lib.sqlite3_package.TUNLOAD_DLL_DEBUG_INFOᴛ1;
 global using TUPDATELAYEREDWINDOWINFO = go.modernc.org.sqlite.lib.sqlite3_package.TUPDATELAYEREDWINDOWINFOᴛ1;
 global using TUP_BYTE_BLOB = go.uintptr;
@@ -12266,7 +12266,7 @@ global using TUri_HOST_TYPE = int;
 global using TUri_PROPERTY = int;
 global using TVALENT = go.modernc.org.sqlite.lib.sqlite3_package.TVALENTᴛ1;
 global using TVALENTA = go.modernc.org.sqlite.lib.sqlite3_package.TVALENTᴛ1;
-global using TVALENTW = go.modernc.org.sqlite.lib.sqlite3_package.TVALENTWᴛ1;
+global using TVALENTW = go.modernc.org.sqlite.lib.sqlite3_package.TVALENTᴛ1;
 global using TVARFLAGS = int;
 global using TVARIANT_BOOL = short;
 global using TVARKIND = int;
@@ -12315,8 +12315,8 @@ global using TWNDCLASS = go.modernc.org.sqlite.lib.sqlite3_package.TWNDCLASSᴛ1
 global using TWNDCLASSA = go.modernc.org.sqlite.lib.sqlite3_package.TWNDCLASSᴛ1;
 global using TWNDCLASSEX = go.modernc.org.sqlite.lib.sqlite3_package.TWNDCLASSEXᴛ1;
 global using TWNDCLASSEXA = go.modernc.org.sqlite.lib.sqlite3_package.TWNDCLASSEXᴛ1;
-global using TWNDCLASSEXW = go.modernc.org.sqlite.lib.sqlite3_package.TWNDCLASSEXWᴛ1;
-global using TWNDCLASSW = go.modernc.org.sqlite.lib.sqlite3_package.TWNDCLASSWᴛ1;
+global using TWNDCLASSEXW = go.modernc.org.sqlite.lib.sqlite3_package.TWNDCLASSEXᴛ1;
+global using TWNDCLASSW = go.modernc.org.sqlite.lib.sqlite3_package.TWNDCLASSᴛ1;
 global using TWNDENUMPROC = go.uintptr;
 global using TWNDPROC = go.uintptr;
 global using TWOF_EXTERNAL_INFO = go.modernc.org.sqlite.lib.sqlite3_package.TWOF_EXTERNAL_INFOᴛ1;
@@ -12391,7 +12391,7 @@ global using T_ACTIVATION_CONTEXT_QUERY_INDEX = go.modernc.org.sqlite.lib.sqlite
 global using T_ACTIVATION_CONTEXT_RUN_LEVEL_INFORMATION = go.modernc.org.sqlite.lib.sqlite3_package.TACTIVATION_CONTEXT_RUN_LEVEL_INFORMATIONᴛ1;
 global using T_ADAPTER_STATUS = go.modernc.org.sqlite.lib.sqlite3_package.TADAPTER_STATUSᴛ1;
 global using T_ADDJOB_INFO_1A = go.modernc.org.sqlite.lib.sqlite3_package.TADDJOB_INFO_1ᴛ1;
-global using T_ADDJOB_INFO_1W = go.modernc.org.sqlite.lib.sqlite3_package.TADDJOB_INFO_1Wᴛ1;
+global using T_ADDJOB_INFO_1W = go.modernc.org.sqlite.lib.sqlite3_package.TADDJOB_INFO_1ᴛ1;
 global using T_ADMINISTRATOR_POWER_POLICY = go.modernc.org.sqlite.lib.sqlite3_package.TADMINISTRATOR_POWER_POLICYᴛ1;
 global using T_APPLICATIONLAUNCH_SETTING_VALUE = go.modernc.org.sqlite.lib.sqlite3_package.TAPPLICATIONLAUNCH_SETTING_VALUEᴛ1;
 global using T_APPLY_SNAPSHOT_VHDSET_PARAMETERS = go.modernc.org.sqlite.lib.sqlite3_package.TAPPLY_SNAPSHOT_VHDSET_PARAMETERSᴛ1;
@@ -12600,7 +12600,7 @@ global using T_CMSG_MAIL_LIST_RECIPIENT_ENCODE_INFO = go.modernc.org.sqlite.lib.
 global using T_CMSG_MAIL_LIST_RECIPIENT_INFO = go.modernc.org.sqlite.lib.sqlite3_package.TCMSG_MAIL_LIST_RECIPIENT_INFOᴛ1;
 global using T_CMSG_RC2_AUX_INFO = go.modernc.org.sqlite.lib.sqlite3_package.TCMSG_RC2_AUX_INFOᴛ1;
 global using T_CMSG_RC4_AUX_INFO = go.modernc.org.sqlite.lib.sqlite3_package.TCMSG_RC2_AUX_INFOᴛ1;
-global using T_CMSG_RECIPIENT_ENCODE_INFO = go.modernc.org.sqlite.lib.sqlite3_package.TCMSG_RECIPIENT_ENCODE_INFOᴛ1;
+global using T_CMSG_RECIPIENT_ENCODE_INFO = go.modernc.org.sqlite.lib.sqlite3_package.TCMSG_CMS_RECIPIENT_INFOᴛ1;
 global using T_CMSG_RECIPIENT_ENCRYPTED_KEY_ENCODE_INFO = go.modernc.org.sqlite.lib.sqlite3_package.TCMSG_RECIPIENT_ENCRYPTED_KEY_ENCODE_INFOᴛ1;
 global using T_CMSG_RECIPIENT_ENCRYPTED_KEY_INFO = go.modernc.org.sqlite.lib.sqlite3_package.TCMSG_RECIPIENT_ENCRYPTED_KEY_INFOᴛ1;
 global using T_CMSG_SIGNED_AND_ENVELOPED_ENCODE_INFO = go.modernc.org.sqlite.lib.sqlite3_package.TCMSG_SIGNED_AND_ENVELOPED_ENCODE_INFOᴛ1;
@@ -12617,12 +12617,12 @@ global using T_COMMCONFIG = go.modernc.org.sqlite.lib.sqlite3_package.TCOMMCONFI
 global using T_COMMPROP = go.modernc.org.sqlite.lib.sqlite3_package.TCOMMPROPᴛ1;
 global using T_COMMTIMEOUTS = go.modernc.org.sqlite.lib.sqlite3_package.TCOMMTIMEOUTSᴛ1;
 global using T_COMM_FAULT_OFFSETS = go.modernc.org.sqlite.lib.sqlite3_package.TCOMM_FAULT_OFFSETSᴛ1;
-global using T_COMPACT_VIRTUAL_DISK_PARAMETERS = go.modernc.org.sqlite.lib.sqlite3_package.TCOMPACT_VIRTUAL_DISK_PARAMETERSᴛ1;
+global using T_COMPACT_VIRTUAL_DISK_PARAMETERS = go.modernc.org.sqlite.lib.sqlite3_package.TATTACH_VIRTUAL_DISK_PARAMETERSᴛ1;
 global using T_COMPATIBILITY_CONTEXT_ELEMENT = go.modernc.org.sqlite.lib.sqlite3_package.TCOMPATIBILITY_CONTEXT_ELEMENTᴛ1;
 global using T_COMPONENT_FILTER = go.modernc.org.sqlite.lib.sqlite3_package.TCOMPONENT_FILTERᴛ1;
 global using T_COMSTAT = go.modernc.org.sqlite.lib.sqlite3_package.TCOMSTATᴛ1;
 global using T_CONNECTDLGSTRUCTA = go.modernc.org.sqlite.lib.sqlite3_package.TCONNECTDLGSTRUCTᴛ1;
-global using T_CONNECTDLGSTRUCTW = go.modernc.org.sqlite.lib.sqlite3_package.TCONNECTDLGSTRUCTWᴛ1;
+global using T_CONNECTDLGSTRUCTW = go.modernc.org.sqlite.lib.sqlite3_package.TCONNECTDLGSTRUCTᴛ1;
 global using T_CONSOLE_CURSOR_INFO = go.modernc.org.sqlite.lib.sqlite3_package.TCONSOLE_CURSOR_INFOᴛ1;
 global using T_CONSOLE_FONT_INFO = go.modernc.org.sqlite.lib.sqlite3_package.TCONSOLE_FONT_INFOᴛ1;
 global using T_CONSOLE_FONT_INFOEX = go.modernc.org.sqlite.lib.sqlite3_package.TCONSOLE_FONT_INFOEXᴛ1;
@@ -12670,11 +12670,11 @@ global using T_CRYPT_ATTRIBUTE_TYPE_VALUE = go.modernc.org.sqlite.lib.sqlite3_pa
 global using T_CRYPT_BIT_BLOB = go.modernc.org.sqlite.lib.sqlite3_package.TCRYPT_BIT_BLOBᴛ1;
 global using T_CRYPT_BLOB_ARRAY = go.modernc.org.sqlite.lib.sqlite3_package.TCRYPT_BLOB_ARRAYᴛ1;
 global using T_CRYPT_CONTENT_INFO = go.modernc.org.sqlite.lib.sqlite3_package.TCRYPT_CONTENT_INFOᴛ1;
-global using T_CRYPT_CONTENT_INFO_SEQUENCE_OF_ANY = go.modernc.org.sqlite.lib.sqlite3_package.TCRYPT_CONTENT_INFO_SEQUENCE_OF_ANYᴛ1;
+global using T_CRYPT_CONTENT_INFO_SEQUENCE_OF_ANY = go.modernc.org.sqlite.lib.sqlite3_package.TCRYPT_ATTRIBUTEᴛ1;
 global using T_CRYPT_CONTEXTS = go.modernc.org.sqlite.lib.sqlite3_package.TCRYPT_CONTEXTSᴛ1;
-global using T_CRYPT_CONTEXT_CONFIG = go.modernc.org.sqlite.lib.sqlite3_package.TCRYPT_CONTEXT_CONFIGᴛ1;
+global using T_CRYPT_CONTEXT_CONFIG = go.modernc.org.sqlite.lib.sqlite3_package.TAUTHENTICATEINFOᴛ1;
 global using T_CRYPT_CONTEXT_FUNCTIONS = go.modernc.org.sqlite.lib.sqlite3_package.TCRYPT_CONTEXT_FUNCTIONSᴛ1;
-global using T_CRYPT_CONTEXT_FUNCTION_CONFIG = go.modernc.org.sqlite.lib.sqlite3_package.TCRYPT_CONTEXT_CONFIGᴛ1;
+global using T_CRYPT_CONTEXT_FUNCTION_CONFIG = go.modernc.org.sqlite.lib.sqlite3_package.TAUTHENTICATEINFOᴛ1;
 global using T_CRYPT_CONTEXT_FUNCTION_PROVIDERS = go.modernc.org.sqlite.lib.sqlite3_package.TCRYPT_CONTEXT_FUNCTION_PROVIDERSᴛ1;
 global using T_CRYPT_CREDENTIALS = go.modernc.org.sqlite.lib.sqlite3_package.TCRYPT_CREDENTIALSᴛ1;
 global using T_CRYPT_CSP_PROVIDER = go.modernc.org.sqlite.lib.sqlite3_package.TCRYPT_CSP_PROVIDERᴛ1;
@@ -12704,7 +12704,7 @@ global using T_CRYPT_OBJID_TABLE = go.modernc.org.sqlite.lib.sqlite3_package.TCR
 global using T_CRYPT_OID_FUNC_ENTRY = go.modernc.org.sqlite.lib.sqlite3_package.TCRYPT_OID_FUNC_ENTRYᴛ1;
 global using T_CRYPT_OID_INFO = go.modernc.org.sqlite.lib.sqlite3_package.TCCRYPT_OID_INFOᴛ1;
 global using T_CRYPT_PASSWORD_CREDENTIALSA = go.modernc.org.sqlite.lib.sqlite3_package.TCRYPT_PASSWORD_CREDENTIALSᴛ1;
-global using T_CRYPT_PASSWORD_CREDENTIALSW = go.modernc.org.sqlite.lib.sqlite3_package.TCRYPT_PASSWORD_CREDENTIALSWᴛ1;
+global using T_CRYPT_PASSWORD_CREDENTIALSW = go.modernc.org.sqlite.lib.sqlite3_package.TCRYPT_PASSWORD_CREDENTIALSᴛ1;
 global using T_CRYPT_PKCS12_PBE_PARAMS = go.modernc.org.sqlite.lib.sqlite3_package.TCRYPT_PKCS12_PBE_PARAMSᴛ1;
 global using T_CRYPT_PKCS8_EXPORT_PARAMS = go.modernc.org.sqlite.lib.sqlite3_package.TCRYPT_PKCS8_EXPORT_PARAMSᴛ1;
 global using T_CRYPT_PKCS8_IMPORT_PARAMS = go.modernc.org.sqlite.lib.sqlite3_package.TCRYPT_PKCS8_IMPORT_PARAMSᴛ1;
@@ -12745,11 +12745,11 @@ global using T_CTL_FIND_SUBJECT_PARA = go.modernc.org.sqlite.lib.sqlite3_package
 global using T_CTL_FIND_USAGE_PARA = go.modernc.org.sqlite.lib.sqlite3_package.TCTL_FIND_USAGE_PARAᴛ1;
 global using T_CTL_INFO = go.modernc.org.sqlite.lib.sqlite3_package.TCTL_INFOᴛ1;
 global using T_CTL_USAGE = go.modernc.org.sqlite.lib.sqlite3_package.TCERT_ENHKEY_USAGEᴛ1;
-global using T_CTL_USAGE_MATCH = go.modernc.org.sqlite.lib.sqlite3_package.TCTL_USAGE_MATCHᴛ1;
+global using T_CTL_USAGE_MATCH = go.modernc.org.sqlite.lib.sqlite3_package.TCERT_USAGE_MATCHᴛ1;
 global using T_CTL_VERIFY_USAGE_PARA = go.modernc.org.sqlite.lib.sqlite3_package.TCTL_VERIFY_USAGE_PARAᴛ1;
 global using T_CTL_VERIFY_USAGE_STATUS = go.modernc.org.sqlite.lib.sqlite3_package.TCTL_VERIFY_USAGE_STATUSᴛ1;
 global using T_DATATYPES_INFO_1A = go.modernc.org.sqlite.lib.sqlite3_package.TDATATYPES_INFO_1ᴛ1;
-global using T_DATATYPES_INFO_1W = go.modernc.org.sqlite.lib.sqlite3_package.TDATATYPES_INFO_1Wᴛ1;
+global using T_DATATYPES_INFO_1W = go.modernc.org.sqlite.lib.sqlite3_package.TDATATYPES_INFO_1ᴛ1;
 global using T_DCB = go.modernc.org.sqlite.lib.sqlite3_package.TDCBᴛ1;
 global using T_DEBUG_EVENT = go.modernc.org.sqlite.lib.sqlite3_package.TDEBUG_EVENTᴛ1;
 global using T_DECRYPTION_STATUS_BUFFER = go.modernc.org.sqlite.lib.sqlite3_package.TDECRYPTION_STATUS_BUFFERᴛ1;
@@ -12765,7 +12765,7 @@ global using T_DEVICE_SEEK_PENALTY_DESCRIPTOR = go.modernc.org.sqlite.lib.sqlite
 global using T_DEVICE_TRIM_DESCRIPTOR = go.modernc.org.sqlite.lib.sqlite3_package.TDEVICE_TRIM_DESCRIPTORᴛ1;
 global using T_DEVICE_WRITE_AGGREGATION_DESCRIPTOR = go.modernc.org.sqlite.lib.sqlite3_package.TDEVICE_WRITE_AGGREGATION_DESCRIPTORᴛ1;
 global using T_DISCDLGSTRUCTA = go.modernc.org.sqlite.lib.sqlite3_package.TDISCDLGSTRUCTᴛ1;
-global using T_DISCDLGSTRUCTW = go.modernc.org.sqlite.lib.sqlite3_package.TDISCDLGSTRUCTWᴛ1;
+global using T_DISCDLGSTRUCTW = go.modernc.org.sqlite.lib.sqlite3_package.TDISCDLGSTRUCTᴛ1;
 global using T_DISK_CACHE_INFORMATION = go.modernc.org.sqlite.lib.sqlite3_package.TDISK_CACHE_INFORMATIONᴛ1;
 global using T_DISK_CONTROLLER_NUMBER = go.modernc.org.sqlite.lib.sqlite3_package.TDISK_CONTROLLER_NUMBERᴛ1;
 global using T_DISK_DETECTION_INFO = go.modernc.org.sqlite.lib.sqlite3_package.TDISK_DETECTION_INFOᴛ1;
@@ -12786,40 +12786,40 @@ global using T_DISPLAYCONFIG_SET_ADVANCED_COLOR_STATE = go.modernc.org.sqlite.li
 global using T_DISPLAY_DEVICEA = go.modernc.org.sqlite.lib.sqlite3_package.TDISPLAY_DEVICEᴛ1;
 global using T_DISPLAY_DEVICEW = go.modernc.org.sqlite.lib.sqlite3_package.TDISPLAY_DEVICEWᴛ1;
 global using T_DOCINFOA = go.modernc.org.sqlite.lib.sqlite3_package.TDOCINFOᴛ1;
-global using T_DOCINFOW = go.modernc.org.sqlite.lib.sqlite3_package.TDOCINFOWᴛ1;
+global using T_DOCINFOW = go.modernc.org.sqlite.lib.sqlite3_package.TDOCINFOᴛ1;
 global using T_DOC_INFO_1A = go.modernc.org.sqlite.lib.sqlite3_package.TDOC_INFO_1ᴛ1;
-global using T_DOC_INFO_1W = go.modernc.org.sqlite.lib.sqlite3_package.TDOC_INFO_1Wᴛ1;
+global using T_DOC_INFO_1W = go.modernc.org.sqlite.lib.sqlite3_package.TDOC_INFO_1ᴛ1;
 global using T_DOC_INFO_2A = go.modernc.org.sqlite.lib.sqlite3_package.TDOC_INFO_2ᴛ1;
-global using T_DOC_INFO_2W = go.modernc.org.sqlite.lib.sqlite3_package.TDOC_INFO_2Wᴛ1;
+global using T_DOC_INFO_2W = go.modernc.org.sqlite.lib.sqlite3_package.TDOC_INFO_2ᴛ1;
 global using T_DOC_INFO_3A = go.modernc.org.sqlite.lib.sqlite3_package.TDOC_INFO_3ᴛ1;
-global using T_DOC_INFO_3W = go.modernc.org.sqlite.lib.sqlite3_package.TDOC_INFO_3Wᴛ1;
+global using T_DOC_INFO_3W = go.modernc.org.sqlite.lib.sqlite3_package.TDOC_INFO_3ᴛ1;
 global using T_DRAGINFOA = go.modernc.org.sqlite.lib.sqlite3_package.TDRAGINFOᴛ1;
-global using T_DRAGINFOW = go.modernc.org.sqlite.lib.sqlite3_package.TDRAGINFOWᴛ1;
+global using T_DRAGINFOW = go.modernc.org.sqlite.lib.sqlite3_package.TDRAGINFOᴛ1;
 global using T_DRAWPATRECT = go.modernc.org.sqlite.lib.sqlite3_package.TDRAWPATRECTᴛ1;
 global using T_DRIVERSTATUS = go.modernc.org.sqlite.lib.sqlite3_package.TDRIVERSTATUSᴛ1;
 global using T_DRIVER_INFO_1A = go.modernc.org.sqlite.lib.sqlite3_package.TDATATYPES_INFO_1ᴛ1;
-global using T_DRIVER_INFO_1W = go.modernc.org.sqlite.lib.sqlite3_package.TDATATYPES_INFO_1Wᴛ1;
+global using T_DRIVER_INFO_1W = go.modernc.org.sqlite.lib.sqlite3_package.TDATATYPES_INFO_1ᴛ1;
 global using T_DRIVER_INFO_2A = go.modernc.org.sqlite.lib.sqlite3_package.TDRIVER_INFO_2ᴛ1;
-global using T_DRIVER_INFO_2W = go.modernc.org.sqlite.lib.sqlite3_package.TDRIVER_INFO_2Wᴛ1;
+global using T_DRIVER_INFO_2W = go.modernc.org.sqlite.lib.sqlite3_package.TDRIVER_INFO_2ᴛ1;
 global using T_DRIVER_INFO_3A = go.modernc.org.sqlite.lib.sqlite3_package.TDRIVER_INFO_3ᴛ1;
-global using T_DRIVER_INFO_3W = go.modernc.org.sqlite.lib.sqlite3_package.TDRIVER_INFO_3Wᴛ1;
+global using T_DRIVER_INFO_3W = go.modernc.org.sqlite.lib.sqlite3_package.TDRIVER_INFO_3ᴛ1;
 global using T_DRIVER_INFO_4A = go.modernc.org.sqlite.lib.sqlite3_package.TDRIVER_INFO_4ᴛ1;
-global using T_DRIVER_INFO_4W = go.modernc.org.sqlite.lib.sqlite3_package.TDRIVER_INFO_4Wᴛ1;
+global using T_DRIVER_INFO_4W = go.modernc.org.sqlite.lib.sqlite3_package.TDRIVER_INFO_4ᴛ1;
 global using T_DRIVER_INFO_5A = go.modernc.org.sqlite.lib.sqlite3_package.TDRIVER_INFO_5ᴛ1;
-global using T_DRIVER_INFO_5W = go.modernc.org.sqlite.lib.sqlite3_package.TDRIVER_INFO_5Wᴛ1;
+global using T_DRIVER_INFO_5W = go.modernc.org.sqlite.lib.sqlite3_package.TDRIVER_INFO_5ᴛ1;
 global using T_DRIVER_INFO_6A = go.modernc.org.sqlite.lib.sqlite3_package.TDRIVER_INFO_6ᴛ1;
-global using T_DRIVER_INFO_6W = go.modernc.org.sqlite.lib.sqlite3_package.TDRIVER_INFO_6Wᴛ1;
+global using T_DRIVER_INFO_6W = go.modernc.org.sqlite.lib.sqlite3_package.TDRIVER_INFO_6ᴛ1;
 global using T_DRIVER_INFO_8A = go.modernc.org.sqlite.lib.sqlite3_package.TDRIVER_INFO_8ᴛ1;
-global using T_DRIVER_INFO_8W = go.modernc.org.sqlite.lib.sqlite3_package.TDRIVER_INFO_8Wᴛ1;
+global using T_DRIVER_INFO_8W = go.modernc.org.sqlite.lib.sqlite3_package.TDRIVER_INFO_8ᴛ1;
 global using T_DRIVE_LAYOUT_INFORMATION = go.modernc.org.sqlite.lib.sqlite3_package.TDRIVE_LAYOUT_INFORMATIONᴛ1;
 global using T_DRIVE_LAYOUT_INFORMATION_EX = go.modernc.org.sqlite.lib.sqlite3_package.TDRIVE_LAYOUT_INFORMATION_EXᴛ1;
 global using T_DRIVE_LAYOUT_INFORMATION_GPT = go.modernc.org.sqlite.lib.sqlite3_package.TDRIVE_LAYOUT_INFORMATION_GPTᴛ1;
 global using T_DRIVE_LAYOUT_INFORMATION_MBR = go.modernc.org.sqlite.lib.sqlite3_package.TCREATE_DISK_MBRᴛ1;
 global using T_DSSSEED = go.modernc.org.sqlite.lib.sqlite3_package.TDSSSEEDᴛ1;
 global using T_DWORD_BLOB = go.modernc.org.sqlite.lib.sqlite3_package.TDWORD_BLOBᴛ1;
-global using T_EFS_HASH_BLOB = go.modernc.org.sqlite.lib.sqlite3_package.TEFS_HASH_BLOBᴛ1;
+global using T_EFS_HASH_BLOB = go.modernc.org.sqlite.lib.sqlite3_package.TCERT_BLOBᴛ1;
 global using T_EFS_KEY_INFO = go.modernc.org.sqlite.lib.sqlite3_package.TEFS_KEY_INFOᴛ1;
-global using T_EFS_RPC_BLOB = go.modernc.org.sqlite.lib.sqlite3_package.TEFS_HASH_BLOBᴛ1;
+global using T_EFS_RPC_BLOB = go.modernc.org.sqlite.lib.sqlite3_package.TCERT_BLOBᴛ1;
 global using T_ENCRYPTED_DATA_INFO = go.modernc.org.sqlite.lib.sqlite3_package.TENCRYPTED_DATA_INFOᴛ1;
 global using T_ENCRYPTION_BUFFER = go.modernc.org.sqlite.lib.sqlite3_package.TENCRYPTION_BUFFERᴛ1;
 global using T_ENCRYPTION_CERTIFICATE = go.modernc.org.sqlite.lib.sqlite3_package.TENCRYPTION_CERTIFICATEᴛ1;
@@ -12829,9 +12829,9 @@ global using T_ENCRYPTION_CERTIFICATE_LIST = go.modernc.org.sqlite.lib.sqlite3_p
 global using T_ENLISTMENT_BASIC_INFORMATION = go.modernc.org.sqlite.lib.sqlite3_package.TENLISTMENT_BASIC_INFORMATIONᴛ1;
 global using T_ENLISTMENT_CRM_INFORMATION = go.modernc.org.sqlite.lib.sqlite3_package.TENLISTMENT_CRM_INFORMATIONᴛ1;
 global using T_ENUM_SERVICE_STATUSA = go.modernc.org.sqlite.lib.sqlite3_package.TENUM_SERVICE_STATUSᴛ1;
-global using T_ENUM_SERVICE_STATUSW = go.modernc.org.sqlite.lib.sqlite3_package.TENUM_SERVICE_STATUSWᴛ1;
+global using T_ENUM_SERVICE_STATUSW = go.modernc.org.sqlite.lib.sqlite3_package.TENUM_SERVICE_STATUSᴛ1;
 global using T_ENUM_SERVICE_STATUS_PROCESSA = go.modernc.org.sqlite.lib.sqlite3_package.TENUM_SERVICE_STATUS_PROCESSᴛ1;
-global using T_ENUM_SERVICE_STATUS_PROCESSW = go.modernc.org.sqlite.lib.sqlite3_package.TENUM_SERVICE_STATUS_PROCESSWᴛ1;
+global using T_ENUM_SERVICE_STATUS_PROCESSW = go.modernc.org.sqlite.lib.sqlite3_package.TENUM_SERVICE_STATUS_PROCESSᴛ1;
 global using T_EVENTLOGRECORD = go.modernc.org.sqlite.lib.sqlite3_package.TEVENTLOGRECORDᴛ1;
 global using T_EVENTLOG_FULL_INFORMATION = go.modernc.org.sqlite.lib.sqlite3_package.TEVENTLOG_FULL_INFORMATIONᴛ1;
 global using T_EVENTSFORLOGFILE = go.modernc.org.sqlite.lib.sqlite3_package.TEVENTSFORLOGFILEᴛ1;
@@ -12860,7 +12860,7 @@ global using T_FILE_BASIC_INFO = go.modernc.org.sqlite.lib.sqlite3_package.TFILE
 global using T_FILE_CASE_SENSITIVE_INFO = go.modernc.org.sqlite.lib.sqlite3_package.TFILE_CASE_SENSITIVE_INFOᴛ1;
 global using T_FILE_COMPRESSION_INFO = go.modernc.org.sqlite.lib.sqlite3_package.TFILE_COMPRESSION_INFOᴛ1;
 global using T_FILE_DISPOSITION_INFO = go.modernc.org.sqlite.lib.sqlite3_package.TFILE_DISPOSITION_INFOᴛ1;
-global using T_FILE_DISPOSITION_INFO_EX = go.modernc.org.sqlite.lib.sqlite3_package.TFILE_DISPOSITION_INFO_EXᴛ1;
+global using T_FILE_DISPOSITION_INFO_EX = go.modernc.org.sqlite.lib.sqlite3_package.TFILE_CASE_SENSITIVE_INFOᴛ1;
 global using T_FILE_END_OF_FILE_INFO = go.modernc.org.sqlite.lib.sqlite3_package.TFILE_END_OF_FILE_INFOᴛ1;
 global using T_FILE_FS_PERSISTENT_VOLUME_INFORMATION = go.modernc.org.sqlite.lib.sqlite3_package.TFILE_FS_PERSISTENT_VOLUME_INFORMATIONᴛ1;
 global using T_FILE_FULL_DIR_INFO = go.modernc.org.sqlite.lib.sqlite3_package.TFILE_FULL_DIR_INFOᴛ1;
@@ -12901,9 +12901,9 @@ global using T_FOCUS_EVENT_RECORD = go.modernc.org.sqlite.lib.sqlite3_package.TF
 global using T_FORMAT_EX_PARAMETERS = go.modernc.org.sqlite.lib.sqlite3_package.TFORMAT_EX_PARAMETERSᴛ1;
 global using T_FORMAT_PARAMETERS = go.modernc.org.sqlite.lib.sqlite3_package.TFORMAT_PARAMETERSᴛ1;
 global using T_FORM_INFO_1A = go.modernc.org.sqlite.lib.sqlite3_package.TFORM_INFO_1ᴛ1;
-global using T_FORM_INFO_1W = go.modernc.org.sqlite.lib.sqlite3_package.TFORM_INFO_1Wᴛ1;
+global using T_FORM_INFO_1W = go.modernc.org.sqlite.lib.sqlite3_package.TFORM_INFO_1ᴛ1;
 global using T_FORM_INFO_2A = go.modernc.org.sqlite.lib.sqlite3_package.TFORM_INFO_2ᴛ1;
-global using T_FORM_INFO_2W = go.modernc.org.sqlite.lib.sqlite3_package.TFORM_INFO_2Wᴛ1;
+global using T_FORM_INFO_2W = go.modernc.org.sqlite.lib.sqlite3_package.TFORM_INFO_2ᴛ1;
 global using T_FPO_DATA = go.modernc.org.sqlite.lib.sqlite3_package.TFPO_DATAᴛ1;
 global using T_FSCTL_QUERY_FAT_BPB_BUFFER = go.modernc.org.sqlite.lib.sqlite3_package.TFSCTL_QUERY_FAT_BPB_BUFFERᴛ1;
 global using T_FULL_PTR_TO_REFID_ELEMENT = go.modernc.org.sqlite.lib.sqlite3_package.TFULL_PTR_TO_REFID_ELEMENTᴛ1;
@@ -13001,9 +13001,9 @@ global using T_JOBOBJECT_LIMIT_VIOLATION_INFORMATION = go.modernc.org.sqlite.lib
 global using T_JOBOBJECT_NOTIFICATION_LIMIT_INFORMATION = go.modernc.org.sqlite.lib.sqlite3_package.TJOBOBJECT_NOTIFICATION_LIMIT_INFORMATIONᴛ1;
 global using T_JOBOBJECT_SECURITY_LIMIT_INFORMATION = go.modernc.org.sqlite.lib.sqlite3_package.TJOBOBJECT_SECURITY_LIMIT_INFORMATIONᴛ1;
 global using T_JOB_INFO_1A = go.modernc.org.sqlite.lib.sqlite3_package.TJOB_INFO_1ᴛ1;
-global using T_JOB_INFO_1W = go.modernc.org.sqlite.lib.sqlite3_package.TJOB_INFO_1Wᴛ1;
+global using T_JOB_INFO_1W = go.modernc.org.sqlite.lib.sqlite3_package.TJOB_INFO_1ᴛ1;
 global using T_JOB_INFO_2A = go.modernc.org.sqlite.lib.sqlite3_package.TJOB_INFO_2ᴛ1;
-global using T_JOB_INFO_2W = go.modernc.org.sqlite.lib.sqlite3_package.TJOB_INFO_2Wᴛ1;
+global using T_JOB_INFO_2W = go.modernc.org.sqlite.lib.sqlite3_package.TJOB_INFO_2ᴛ1;
 global using T_JOB_INFO_3 = go.modernc.org.sqlite.lib.sqlite3_package.TJOB_INFO_3ᴛ1;
 global using T_JOB_SET_ARRAY = go.modernc.org.sqlite.lib.sqlite3_package.TJOB_SET_ARRAYᴛ1;
 global using T_KCRM_MARSHAL_HEADER = go.modernc.org.sqlite.lib.sqlite3_package.TKCRM_MARSHAL_HEADERᴛ1;
@@ -13052,9 +13052,9 @@ global using T_MODEMDEVCAPS = go.modernc.org.sqlite.lib.sqlite3_package.TMODEMDE
 global using T_MODEMSETTINGS = go.modernc.org.sqlite.lib.sqlite3_package.TMODEMSETTINGSᴛ1;
 global using T_MODIFY_VHDSET_PARAMETERS = go.modernc.org.sqlite.lib.sqlite3_package.TMODIFY_VHDSET_PARAMETERSᴛ1;
 global using T_MONITOR_INFO_1A = go.modernc.org.sqlite.lib.sqlite3_package.TDATATYPES_INFO_1ᴛ1;
-global using T_MONITOR_INFO_1W = go.modernc.org.sqlite.lib.sqlite3_package.TDATATYPES_INFO_1Wᴛ1;
+global using T_MONITOR_INFO_1W = go.modernc.org.sqlite.lib.sqlite3_package.TDATATYPES_INFO_1ᴛ1;
 global using T_MONITOR_INFO_2A = go.modernc.org.sqlite.lib.sqlite3_package.TMONITOR_INFO_2ᴛ1;
-global using T_MONITOR_INFO_2W = go.modernc.org.sqlite.lib.sqlite3_package.TMONITOR_INFO_2Wᴛ1;
+global using T_MONITOR_INFO_2W = go.modernc.org.sqlite.lib.sqlite3_package.TMONITOR_INFO_2ᴛ1;
 global using T_MOUSE_EVENT_RECORD = go.modernc.org.sqlite.lib.sqlite3_package.TMOUSE_EVENT_RECORDᴛ1;
 global using T_MOVE_FILE_RECORD_DATA = go.modernc.org.sqlite.lib.sqlite3_package.TMOVE_FILE_RECORD_DATAᴛ1;
 global using T_NAME_BUFFER = go.modernc.org.sqlite.lib.sqlite3_package.TNAME_BUFFERᴛ1;
@@ -13070,7 +13070,7 @@ global using T_NDR_USER_MARSHAL_INFO_LEVEL1 = go.modernc.org.sqlite.lib.sqlite3_
 global using T_NETCONNECTINFOSTRUCT = go.modernc.org.sqlite.lib.sqlite3_package.TNETCONNECTINFOSTRUCTᴛ1;
 global using T_NETINFOSTRUCT = go.modernc.org.sqlite.lib.sqlite3_package.TNETINFOSTRUCTᴛ1;
 global using T_NETRESOURCEA = go.modernc.org.sqlite.lib.sqlite3_package.TNETRESOURCEᴛ1;
-global using T_NETRESOURCEW = go.modernc.org.sqlite.lib.sqlite3_package.TNETRESOURCEWᴛ1;
+global using T_NETRESOURCEW = go.modernc.org.sqlite.lib.sqlite3_package.TNETRESOURCEᴛ1;
 global using T_NON_PAGED_DEBUG_INFO = go.modernc.org.sqlite.lib.sqlite3_package.TNON_PAGED_DEBUG_INFOᴛ1;
 global using T_NOTIFYICONDATAA = go.modernc.org.sqlite.lib.sqlite3_package.TNOTIFYICONDATAᴛ1;
 global using T_NOTIFYICONDATAW = go.modernc.org.sqlite.lib.sqlite3_package.TNOTIFYICONDATAWᴛ1;
@@ -13094,13 +13094,13 @@ global using T_OCSP_SIGNATURE_INFO = go.modernc.org.sqlite.lib.sqlite3_package.T
 global using T_OCSP_SIGNED_REQUEST_INFO = go.modernc.org.sqlite.lib.sqlite3_package.TOCSP_SIGNED_REQUEST_INFOᴛ1;
 global using T_OFNOTIFYA = go.modernc.org.sqlite.lib.sqlite3_package.TOFNOTIFYᴛ1;
 global using T_OFNOTIFYEXA = go.modernc.org.sqlite.lib.sqlite3_package.TOFNOTIFYEXᴛ1;
-global using T_OFNOTIFYEXW = go.modernc.org.sqlite.lib.sqlite3_package.TOFNOTIFYEXWᴛ1;
-global using T_OFNOTIFYW = go.modernc.org.sqlite.lib.sqlite3_package.TOFNOTIFYWᴛ1;
+global using T_OFNOTIFYEXW = go.modernc.org.sqlite.lib.sqlite3_package.TOFNOTIFYEXᴛ1;
+global using T_OFNOTIFYW = go.modernc.org.sqlite.lib.sqlite3_package.TOFNOTIFYᴛ1;
 global using T_OFSTRUCT = go.modernc.org.sqlite.lib.sqlite3_package.TOFSTRUCTᴛ1;
 global using T_OLESTREAM = go.modernc.org.sqlite.lib.sqlite3_package.TOLESTREAMᴛ1;
 global using T_OLESTREAMVTBL = go.modernc.org.sqlite.lib.sqlite3_package.TOLESTREAMVTBLᴛ1;
 global using T_OPEN_PRINTER_PROPS_INFOA = go.modernc.org.sqlite.lib.sqlite3_package.TOPEN_PRINTER_PROPS_INFOᴛ1;
-global using T_OPEN_PRINTER_PROPS_INFOW = go.modernc.org.sqlite.lib.sqlite3_package.TOPEN_PRINTER_PROPS_INFOWᴛ1;
+global using T_OPEN_PRINTER_PROPS_INFOW = go.modernc.org.sqlite.lib.sqlite3_package.TOPEN_PRINTER_PROPS_INFOᴛ1;
 global using T_OPEN_VIRTUAL_DISK_PARAMETERS = go.modernc.org.sqlite.lib.sqlite3_package.TOPEN_VIRTUAL_DISK_PARAMETERSᴛ1;
 global using T_OPERATION_END_PARAMETERS = go.modernc.org.sqlite.lib.sqlite3_package.TOPERATION_END_PARAMETERSᴛ1;
 global using T_OPERATION_START_PARAMETERS = go.modernc.org.sqlite.lib.sqlite3_package.TOPERATION_END_PARAMETERSᴛ1;
@@ -13135,11 +13135,11 @@ global using T_PLEX_READ_DATA_REQUEST = go.modernc.org.sqlite.lib.sqlite3_packag
 global using T_POINTFLOAT = go.modernc.org.sqlite.lib.sqlite3_package.TPOINTFLOATᴛ1;
 global using T_POINTL = go.modernc.org.sqlite.lib.sqlite3_package.TPOINTᴛ1;
 global using T_PORT_INFO_1A = go.modernc.org.sqlite.lib.sqlite3_package.TDATATYPES_INFO_1ᴛ1;
-global using T_PORT_INFO_1W = go.modernc.org.sqlite.lib.sqlite3_package.TDATATYPES_INFO_1Wᴛ1;
+global using T_PORT_INFO_1W = go.modernc.org.sqlite.lib.sqlite3_package.TDATATYPES_INFO_1ᴛ1;
 global using T_PORT_INFO_2A = go.modernc.org.sqlite.lib.sqlite3_package.TPORT_INFO_2ᴛ1;
-global using T_PORT_INFO_2W = go.modernc.org.sqlite.lib.sqlite3_package.TPORT_INFO_2Wᴛ1;
+global using T_PORT_INFO_2W = go.modernc.org.sqlite.lib.sqlite3_package.TPORT_INFO_2ᴛ1;
 global using T_PORT_INFO_3A = go.modernc.org.sqlite.lib.sqlite3_package.TPORT_INFO_3ᴛ1;
-global using T_PORT_INFO_3W = go.modernc.org.sqlite.lib.sqlite3_package.TPORT_INFO_3Wᴛ1;
+global using T_PORT_INFO_3W = go.modernc.org.sqlite.lib.sqlite3_package.TPORT_INFO_3ᴛ1;
 global using T_POWER_IDLE_RESILIENCY = go.modernc.org.sqlite.lib.sqlite3_package.TPOWER_IDLE_RESILIENCYᴛ1;
 global using T_POWER_MONITOR_INVOCATION = go.modernc.org.sqlite.lib.sqlite3_package.TPOWER_MONITOR_INVOCATIONᴛ1;
 global using T_POWER_PLATFORM_INFORMATION = go.modernc.org.sqlite.lib.sqlite3_package.TPOWER_PLATFORM_INFORMATIONᴛ1;
@@ -13151,34 +13151,34 @@ global using T_POWER_USER_PRESENCE = go.modernc.org.sqlite.lib.sqlite3_package.T
 global using T_PREVENT_MEDIA_REMOVAL = go.modernc.org.sqlite.lib.sqlite3_package.TPREVENT_MEDIA_REMOVALᴛ1;
 global using T_PRINTER_CONNECTION_INFO_1 = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTER_CONNECTION_INFO_1ᴛ1;
 global using T_PRINTER_DEFAULTSA = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTER_DEFAULTSᴛ1;
-global using T_PRINTER_DEFAULTSW = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTER_DEFAULTSWᴛ1;
+global using T_PRINTER_DEFAULTSW = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTER_DEFAULTSᴛ1;
 global using T_PRINTER_ENUM_VALUESA = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTER_ENUM_VALUESᴛ1;
-global using T_PRINTER_ENUM_VALUESW = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTER_ENUM_VALUESWᴛ1;
+global using T_PRINTER_ENUM_VALUESW = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTER_ENUM_VALUESᴛ1;
 global using T_PRINTER_INFO_1A = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTER_INFO_1ᴛ1;
-global using T_PRINTER_INFO_1W = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTER_INFO_1Wᴛ1;
+global using T_PRINTER_INFO_1W = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTER_INFO_1ᴛ1;
 global using T_PRINTER_INFO_2A = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTER_INFO_2ᴛ1;
-global using T_PRINTER_INFO_2W = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTER_INFO_2Wᴛ1;
+global using T_PRINTER_INFO_2W = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTER_INFO_2ᴛ1;
 global using T_PRINTER_INFO_3 = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTER_INFO_3ᴛ1;
 global using T_PRINTER_INFO_4A = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTER_INFO_4ᴛ1;
-global using T_PRINTER_INFO_4W = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTER_INFO_4Wᴛ1;
+global using T_PRINTER_INFO_4W = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTER_INFO_4ᴛ1;
 global using T_PRINTER_INFO_5A = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTER_INFO_5ᴛ1;
-global using T_PRINTER_INFO_5W = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTER_INFO_5Wᴛ1;
+global using T_PRINTER_INFO_5W = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTER_INFO_5ᴛ1;
 global using T_PRINTER_INFO_6 = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTER_INFO_6ᴛ1;
 global using T_PRINTER_INFO_7A = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTER_INFO_7ᴛ1;
-global using T_PRINTER_INFO_7W = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTER_INFO_7Wᴛ1;
+global using T_PRINTER_INFO_7W = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTER_INFO_7ᴛ1;
 global using T_PRINTER_INFO_8A = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTER_INFO_8ᴛ1;
-global using T_PRINTER_INFO_8W = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTER_INFO_8Wᴛ1;
+global using T_PRINTER_INFO_8W = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTER_INFO_8ᴛ1;
 global using T_PRINTER_INFO_9A = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTER_INFO_8ᴛ1;
-global using T_PRINTER_INFO_9W = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTER_INFO_8Wᴛ1;
+global using T_PRINTER_INFO_9W = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTER_INFO_8ᴛ1;
 global using T_PRINTER_NOTIFY_INFO = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTER_NOTIFY_INFOᴛ1;
 global using T_PRINTER_NOTIFY_INFO_DATA = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTER_NOTIFY_INFO_DATAᴛ1;
 global using T_PRINTER_NOTIFY_OPTIONS = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTER_NOTIFY_OPTIONSᴛ1;
 global using T_PRINTER_NOTIFY_OPTIONS_TYPE = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTER_NOTIFY_OPTIONS_TYPEᴛ1;
-global using T_PRINTER_OPTIONS = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTER_OPTIONSᴛ1;
+global using T_PRINTER_OPTIONS = go.modernc.org.sqlite.lib.sqlite3_package.TCMSG_SP3_COMPATIBLE_AUX_INFOᴛ1;
 global using T_PRINTPROCESSOR_CAPS_1 = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTPROCESSOR_CAPS_1ᴛ1;
 global using T_PRINTPROCESSOR_CAPS_2 = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTPROCESSOR_CAPS_2ᴛ1;
 global using T_PRINTPROCESSOR_INFO_1A = go.modernc.org.sqlite.lib.sqlite3_package.TDATATYPES_INFO_1ᴛ1;
-global using T_PRINTPROCESSOR_INFO_1W = go.modernc.org.sqlite.lib.sqlite3_package.TDATATYPES_INFO_1Wᴛ1;
+global using T_PRINTPROCESSOR_INFO_1W = go.modernc.org.sqlite.lib.sqlite3_package.TDATATYPES_INFO_1ᴛ1;
 global using T_PRIVILEGE_SET = go.modernc.org.sqlite.lib.sqlite3_package.TPRIVILEGE_SETᴛ1;
 global using T_PRIVKEYVER3 = go.modernc.org.sqlite.lib.sqlite3_package.TDHPRIVKEY_VER3ᴛ1;
 global using T_PROCESSOR_GROUP_INFO = go.modernc.org.sqlite.lib.sqlite3_package.TPROCESSOR_GROUP_INFOᴛ1;
@@ -13213,15 +13213,15 @@ global using T_PROCESS_MITIGATION_SYSTEM_CALL_FILTER_POLICY = go.modernc.org.sql
 global using T_PROCESS_MITIGATION_USER_SHADOW_STACK_POLICY = go.modernc.org.sqlite.lib.sqlite3_package.TPROCESS_MITIGATION_ASLR_POLICYᴛ1;
 global using T_PROCESS_POWER_THROTTLING_STATE = go.modernc.org.sqlite.lib.sqlite3_package.TPROCESS_POWER_THROTTLING_STATEᴛ1;
 global using T_PROPSHEETHEADERA = go.modernc.org.sqlite.lib.sqlite3_package.TPROPSHEETHEADERAᴛ1;
-global using T_PROPSHEETHEADERW = go.modernc.org.sqlite.lib.sqlite3_package.TPROPSHEETHEADERWᴛ1;
+global using T_PROPSHEETHEADERW = go.modernc.org.sqlite.lib.sqlite3_package.TPROPSHEETHEADERAᴛ1;
 global using T_PROPSHEETPAGEA_V1 = go.modernc.org.sqlite.lib.sqlite3_package.TPROPSHEETPAGEA_V1ᴛ1;
 global using T_PROPSHEETPAGEA_V2 = go.modernc.org.sqlite.lib.sqlite3_package.TPROPSHEETPAGEA_V2ᴛ1;
-global using T_PROPSHEETPAGEW_V1 = go.modernc.org.sqlite.lib.sqlite3_package.TPROPSHEETPAGEW_V1ᴛ1;
-global using T_PROPSHEETPAGEW_V2 = go.modernc.org.sqlite.lib.sqlite3_package.TPROPSHEETPAGEW_V2ᴛ1;
+global using T_PROPSHEETPAGEW_V1 = go.modernc.org.sqlite.lib.sqlite3_package.TPROPSHEETPAGEA_V1ᴛ1;
+global using T_PROPSHEETPAGEW_V2 = go.modernc.org.sqlite.lib.sqlite3_package.TPROPSHEETPAGEA_V2ᴛ1;
 global using T_PROVIDOR_INFO_1A = go.modernc.org.sqlite.lib.sqlite3_package.TMONITOR_INFO_2ᴛ1;
-global using T_PROVIDOR_INFO_1W = go.modernc.org.sqlite.lib.sqlite3_package.TMONITOR_INFO_2Wᴛ1;
+global using T_PROVIDOR_INFO_1W = go.modernc.org.sqlite.lib.sqlite3_package.TMONITOR_INFO_2ᴛ1;
 global using T_PROVIDOR_INFO_2A = go.modernc.org.sqlite.lib.sqlite3_package.TPROVIDOR_INFO_2ᴛ1;
-global using T_PROVIDOR_INFO_2W = go.modernc.org.sqlite.lib.sqlite3_package.TPROVIDOR_INFO_2Wᴛ1;
+global using T_PROVIDOR_INFO_2W = go.modernc.org.sqlite.lib.sqlite3_package.TPROVIDOR_INFO_2ᴛ1;
 global using T_PROV_ENUMALGS = go.modernc.org.sqlite.lib.sqlite3_package.TPROV_ENUMALGSᴛ1;
 global using T_PROV_ENUMALGS_EX = go.modernc.org.sqlite.lib.sqlite3_package.TPROV_ENUMALGS_EXᴛ1;
 global using T_PSFEATURE_CUSTPAPER = go.modernc.org.sqlite.lib.sqlite3_package.TPSFEATURE_CUSTPAPERᴛ1;
@@ -13235,9 +13235,9 @@ global using T_PVFI = go.uintptr;
 global using T_PVFV = go.uintptr;
 global using T_QUERY_CHANGES_VIRTUAL_DISK_RANGE = go.modernc.org.sqlite.lib.sqlite3_package.TQUERY_CHANGES_VIRTUAL_DISK_RANGEᴛ1;
 global using T_QUERY_SERVICE_CONFIGA = go.modernc.org.sqlite.lib.sqlite3_package.TQUERY_SERVICE_CONFIGᴛ1;
-global using T_QUERY_SERVICE_CONFIGW = go.modernc.org.sqlite.lib.sqlite3_package.TQUERY_SERVICE_CONFIGWᴛ1;
+global using T_QUERY_SERVICE_CONFIGW = go.modernc.org.sqlite.lib.sqlite3_package.TQUERY_SERVICE_CONFIGᴛ1;
 global using T_QUERY_SERVICE_LOCK_STATUSA = go.modernc.org.sqlite.lib.sqlite3_package.TQUERY_SERVICE_LOCK_STATUSᴛ1;
-global using T_QUERY_SERVICE_LOCK_STATUSW = go.modernc.org.sqlite.lib.sqlite3_package.TQUERY_SERVICE_LOCK_STATUSWᴛ1;
+global using T_QUERY_SERVICE_LOCK_STATUSW = go.modernc.org.sqlite.lib.sqlite3_package.TQUERY_SERVICE_LOCK_STATUSᴛ1;
 global using T_QUOTA_LIMITS = go.modernc.org.sqlite.lib.sqlite3_package.TQUOTA_LIMITSᴛ1;
 global using T_QUOTA_LIMITS_EX = go.modernc.org.sqlite.lib.sqlite3_package.TQUOTA_LIMITS_EXᴛ1;
 global using T_RASTERIZER_STATUS = go.modernc.org.sqlite.lib.sqlite3_package.TRASTERIZER_STATUSᴛ1;
@@ -13251,13 +13251,13 @@ global using T_RECTL = go.modernc.org.sqlite.lib.sqlite3_package.TBORDERWIDTHS�
 global using T_REDIRECTION_DESCRIPTOR = go.modernc.org.sqlite.lib.sqlite3_package.TREDIRECTION_DESCRIPTORᴛ1;
 global using T_REDIRECTION_FUNCTION_DESCRIPTOR = go.modernc.org.sqlite.lib.sqlite3_package.TREDIRECTION_FUNCTION_DESCRIPTORᴛ1;
 global using T_REMOTE_NAME_INFOA = go.modernc.org.sqlite.lib.sqlite3_package.TREMOTE_NAME_INFOᴛ1;
-global using T_REMOTE_NAME_INFOW = go.modernc.org.sqlite.lib.sqlite3_package.TREMOTE_NAME_INFOWᴛ1;
+global using T_REMOTE_NAME_INFOW = go.modernc.org.sqlite.lib.sqlite3_package.TREMOTE_NAME_INFOᴛ1;
 global using T_REMSECURITY_ATTRIBUTES = go.modernc.org.sqlite.lib.sqlite3_package.TREMSECURITY_ATTRIBUTESᴛ1;
 global using T_REPARSE_GUID_DATA_BUFFER = go.modernc.org.sqlite.lib.sqlite3_package.TREPARSE_GUID_DATA_BUFFERᴛ1;
 global using T_REQUEST_OPLOCK_INPUT_BUFFER = go.modernc.org.sqlite.lib.sqlite3_package.TREQUEST_OPLOCK_INPUT_BUFFERᴛ1;
 global using T_REQUEST_OPLOCK_OUTPUT_BUFFER = go.modernc.org.sqlite.lib.sqlite3_package.TREQUEST_OPLOCK_OUTPUT_BUFFERᴛ1;
 global using T_REQUEST_RAW_ENCRYPTED_DATA = go.modernc.org.sqlite.lib.sqlite3_package.TREQUEST_RAW_ENCRYPTED_DATAᴛ1;
-global using T_RESIZE_VIRTUAL_DISK_PARAMETERS = go.modernc.org.sqlite.lib.sqlite3_package.TRESIZE_VIRTUAL_DISK_PARAMETERSᴛ1;
+global using T_RESIZE_VIRTUAL_DISK_PARAMETERS = go.modernc.org.sqlite.lib.sqlite3_package.TEXPAND_VIRTUAL_DISK_PARAMETERSᴛ1;
 global using T_RESOURCEMANAGER_BASIC_INFORMATION = go.modernc.org.sqlite.lib.sqlite3_package.TRESOURCEMANAGER_BASIC_INFORMATIONᴛ1;
 global using T_RESOURCEMANAGER_COMPLETION_INFORMATION = go.modernc.org.sqlite.lib.sqlite3_package.TRESOURCEMANAGER_COMPLETION_INFORMATIONᴛ1;
 global using T_RESUME_PERFORMANCE = go.modernc.org.sqlite.lib.sqlite3_package.TRESUME_PERFORMANCEᴛ1;
@@ -13288,7 +13288,7 @@ global using T_RPC_SECURITY_QOS_V3_W = go.modernc.org.sqlite.lib.sqlite3_package
 global using T_RPC_SERVER_INTERFACE = go.modernc.org.sqlite.lib.sqlite3_package.TRPC_SERVER_INTERFACEᴛ1;
 global using T_RPC_SYNTAX_IDENTIFIER = go.modernc.org.sqlite.lib.sqlite3_package.TRPC_SYNTAX_IDENTIFIERᴛ1;
 global using T_RPC_TRANSFER_SYNTAX = go.modernc.org.sqlite.lib.sqlite3_package.TRPC_IF_IDᴛ1;
-global using T_RPC_VERSION = go.modernc.org.sqlite.lib.sqlite3_package.TRPC_VERSIONᴛ1;
+global using T_RPC_VERSION = go.modernc.org.sqlite.lib.sqlite3_package.TBCRYPT_INTERFACE_VERSIONᴛ1;
 global using T_RSAPUBKEY = go.modernc.org.sqlite.lib.sqlite3_package.TRSAPUBKEYᴛ1;
 global using T_RTL_BARRIER = go.modernc.org.sqlite.lib.sqlite3_package.TRTL_BARRIERᴛ1;
 global using T_RTL_CONDITION_VARIABLE = go.modernc.org.sqlite.lib.sqlite3_package.TCONDITION_VARIABLEᴛ1;
@@ -13315,28 +13315,28 @@ global using T_SECURITY_CAPABILITIES = go.modernc.org.sqlite.lib.sqlite3_package
 global using T_SECURITY_DESCRIPTOR = go.modernc.org.sqlite.lib.sqlite3_package.TSECURITY_DESCRIPTORᴛ1;
 global using T_SECURITY_DESCRIPTOR_RELATIVE = go.modernc.org.sqlite.lib.sqlite3_package.TSECURITY_DESCRIPTOR_RELATIVEᴛ1;
 global using T_SECURITY_QUALITY_OF_SERVICE = go.modernc.org.sqlite.lib.sqlite3_package.TSECURITY_QUALITY_OF_SERVICEᴛ1;
-global using T_SEC_WINNT_AUTH_IDENTITY_A = go.modernc.org.sqlite.lib.sqlite3_package.TSEC_WINNT_AUTH_IDENTITY_Aᴛ1;
-global using T_SEC_WINNT_AUTH_IDENTITY_W = go.modernc.org.sqlite.lib.sqlite3_package.TSEC_WINNT_AUTH_IDENTITY_Aᴛ1;
+global using T_SEC_WINNT_AUTH_IDENTITY_A = go.modernc.org.sqlite.lib.sqlite3_package.TCOAUTHIDENTITYᴛ1;
+global using T_SEC_WINNT_AUTH_IDENTITY_W = go.modernc.org.sqlite.lib.sqlite3_package.TCOAUTHIDENTITYᴛ1;
 global using T_SENDCMDINPARAMS = go.modernc.org.sqlite.lib.sqlite3_package.TSENDCMDINPARAMSᴛ1;
 global using T_SENDCMDOUTPARAMS = go.modernc.org.sqlite.lib.sqlite3_package.TSENDCMDOUTPARAMSᴛ1;
 global using T_SERVICE_CONTROL_STATUS_REASON_PARAMSA = go.modernc.org.sqlite.lib.sqlite3_package.TSERVICE_CONTROL_STATUS_REASON_PARAMSᴛ1;
-global using T_SERVICE_CONTROL_STATUS_REASON_PARAMSW = go.modernc.org.sqlite.lib.sqlite3_package.TSERVICE_CONTROL_STATUS_REASON_PARAMSWᴛ1;
+global using T_SERVICE_CONTROL_STATUS_REASON_PARAMSW = go.modernc.org.sqlite.lib.sqlite3_package.TSERVICE_CONTROL_STATUS_REASON_PARAMSᴛ1;
 global using T_SERVICE_DELAYED_AUTO_START_INFO = go.modernc.org.sqlite.lib.sqlite3_package.TSERVICE_DELAYED_AUTO_START_INFOᴛ1;
 global using T_SERVICE_DESCRIPTIONA = go.modernc.org.sqlite.lib.sqlite3_package.TSERVICE_DESCRIPTIONᴛ1;
-global using T_SERVICE_DESCRIPTIONW = go.modernc.org.sqlite.lib.sqlite3_package.TSERVICE_DESCRIPTIONWᴛ1;
+global using T_SERVICE_DESCRIPTIONW = go.modernc.org.sqlite.lib.sqlite3_package.TSERVICE_DESCRIPTIONᴛ1;
 global using T_SERVICE_FAILURE_ACTIONSA = go.modernc.org.sqlite.lib.sqlite3_package.TSERVICE_FAILURE_ACTIONSᴛ1;
-global using T_SERVICE_FAILURE_ACTIONSW = go.modernc.org.sqlite.lib.sqlite3_package.TSERVICE_FAILURE_ACTIONSWᴛ1;
+global using T_SERVICE_FAILURE_ACTIONSW = go.modernc.org.sqlite.lib.sqlite3_package.TSERVICE_FAILURE_ACTIONSᴛ1;
 global using T_SERVICE_FAILURE_ACTIONS_FLAG = go.modernc.org.sqlite.lib.sqlite3_package.TSERVICE_FAILURE_ACTIONS_FLAGᴛ1;
 global using T_SERVICE_NOTIFYA = go.modernc.org.sqlite.lib.sqlite3_package.TSERVICE_NOTIFYᴛ1;
-global using T_SERVICE_NOTIFYW = go.modernc.org.sqlite.lib.sqlite3_package.TSERVICE_NOTIFYWᴛ1;
+global using T_SERVICE_NOTIFYW = go.modernc.org.sqlite.lib.sqlite3_package.TSERVICE_NOTIFYᴛ1;
 global using T_SERVICE_PRESHUTDOWN_INFO = go.modernc.org.sqlite.lib.sqlite3_package.TSERVICE_PRESHUTDOWN_INFOᴛ1;
 global using T_SERVICE_REQUIRED_PRIVILEGES_INFOA = go.modernc.org.sqlite.lib.sqlite3_package.TSERVICE_REQUIRED_PRIVILEGES_INFOᴛ1;
-global using T_SERVICE_REQUIRED_PRIVILEGES_INFOW = go.modernc.org.sqlite.lib.sqlite3_package.TSERVICE_REQUIRED_PRIVILEGES_INFOWᴛ1;
+global using T_SERVICE_REQUIRED_PRIVILEGES_INFOW = go.modernc.org.sqlite.lib.sqlite3_package.TSERVICE_REQUIRED_PRIVILEGES_INFOᴛ1;
 global using T_SERVICE_SID_INFO = go.modernc.org.sqlite.lib.sqlite3_package.TSERVICE_SID_INFOᴛ1;
 global using T_SERVICE_STATUS = go.modernc.org.sqlite.lib.sqlite3_package.TSERVICE_STATUSᴛ1;
 global using T_SERVICE_STATUS_PROCESS = go.modernc.org.sqlite.lib.sqlite3_package.TSERVICE_STATUS_PROCESSᴛ1;
 global using T_SERVICE_TABLE_ENTRYA = go.modernc.org.sqlite.lib.sqlite3_package.TSERVICE_TABLE_ENTRYᴛ1;
-global using T_SERVICE_TABLE_ENTRYW = go.modernc.org.sqlite.lib.sqlite3_package.TSERVICE_TABLE_ENTRYWᴛ1;
+global using T_SERVICE_TABLE_ENTRYW = go.modernc.org.sqlite.lib.sqlite3_package.TSERVICE_TABLE_ENTRYᴛ1;
 global using T_SESSION_BUFFER = go.modernc.org.sqlite.lib.sqlite3_package.TSESSION_BUFFERᴛ1;
 global using T_SESSION_HEADER = go.modernc.org.sqlite.lib.sqlite3_package.TSESSION_HEADERᴛ1;
 global using T_SET_PARTITION_INFORMATION = go.modernc.org.sqlite.lib.sqlite3_package.TSET_PARTITION_INFORMATIONᴛ1;
@@ -13348,13 +13348,13 @@ global using T_SE_IMPERSONATION_STATE = go.modernc.org.sqlite.lib.sqlite3_packag
 global using T_SE_SECURITY_DESCRIPTOR = go.modernc.org.sqlite.lib.sqlite3_package.TSE_SECURITY_DESCRIPTORᴛ1;
 global using T_SHCREATEPROCESSINFOW = go.modernc.org.sqlite.lib.sqlite3_package.TSHCREATEPROCESSINFOWᴛ1;
 global using T_SHELLEXECUTEINFOA = go.modernc.org.sqlite.lib.sqlite3_package.TSHELLEXECUTEINFOᴛ1;
-global using T_SHELLEXECUTEINFOW = go.modernc.org.sqlite.lib.sqlite3_package.TSHELLEXECUTEINFOWᴛ1;
+global using T_SHELLEXECUTEINFOW = go.modernc.org.sqlite.lib.sqlite3_package.TSHELLEXECUTEINFOᴛ1;
 global using T_SHFILEINFOA = go.modernc.org.sqlite.lib.sqlite3_package.TSHFILEINFOᴛ1;
 global using T_SHFILEINFOW = go.modernc.org.sqlite.lib.sqlite3_package.TSHFILEINFOWᴛ1;
 global using T_SHFILEOPSTRUCTA = go.modernc.org.sqlite.lib.sqlite3_package.TSHFILEOPSTRUCTᴛ1;
-global using T_SHFILEOPSTRUCTW = go.modernc.org.sqlite.lib.sqlite3_package.TSHFILEOPSTRUCTWᴛ1;
+global using T_SHFILEOPSTRUCTW = go.modernc.org.sqlite.lib.sqlite3_package.TSHFILEOPSTRUCTᴛ1;
 global using T_SHNAMEMAPPINGA = go.modernc.org.sqlite.lib.sqlite3_package.TSHNAMEMAPPINGᴛ1;
-global using T_SHNAMEMAPPINGW = go.modernc.org.sqlite.lib.sqlite3_package.TSHNAMEMAPPINGWᴛ1;
+global using T_SHNAMEMAPPINGW = go.modernc.org.sqlite.lib.sqlite3_package.TSHNAMEMAPPINGᴛ1;
 global using T_SHORT_SIZEDARR = go.modernc.org.sqlite.lib.sqlite3_package.TBYTE_SIZEDARRᴛ1;
 global using T_SHQUERYRBINFO = go.modernc.org.sqlite.lib.sqlite3_package.TSHQUERYRBINFOᴛ1;
 global using T_SHRINK_VOLUME_INFORMATION = go.modernc.org.sqlite.lib.sqlite3_package.TSHRINK_VOLUME_INFORMATIONᴛ1;
@@ -13373,8 +13373,8 @@ global using T_SSL_KEY_PIN_EXTRA_CERT_CHAIN_POLICY_PARA = go.modernc.org.sqlite.
 global using T_SSL_KEY_PIN_EXTRA_CERT_CHAIN_POLICY_STATUS = go.modernc.org.sqlite.lib.sqlite3_package.TSSL_KEY_PIN_EXTRA_CERT_CHAIN_POLICY_STATUSᴛ1;
 global using T_STARTUPINFOA = go.modernc.org.sqlite.lib.sqlite3_package.TSTARTUPINFOᴛ1;
 global using T_STARTUPINFOEXA = go.modernc.org.sqlite.lib.sqlite3_package.TSTARTUPINFOEXᴛ1;
-global using T_STARTUPINFOEXW = go.modernc.org.sqlite.lib.sqlite3_package.TSTARTUPINFOEXWᴛ1;
-global using T_STARTUPINFOW = go.modernc.org.sqlite.lib.sqlite3_package.TSTARTUPINFOWᴛ1;
+global using T_STARTUPINFOEXW = go.modernc.org.sqlite.lib.sqlite3_package.TSTARTUPINFOEXᴛ1;
+global using T_STARTUPINFOW = go.modernc.org.sqlite.lib.sqlite3_package.TSTARTUPINFOᴛ1;
 global using T_STGMEDIUM_UNION = go.modernc.org.sqlite.lib.sqlite3_package.T_STGMEDIUM_UNIONᴛ1;
 global using T_STORAGE_ACCESS_ALIGNMENT_DESCRIPTOR = go.modernc.org.sqlite.lib.sqlite3_package.TSTORAGE_ACCESS_ALIGNMENT_DESCRIPTORᴛ1;
 global using T_STORAGE_ADAPTER_DESCRIPTOR = go.modernc.org.sqlite.lib.sqlite3_package.TSTORAGE_ADAPTER_DESCRIPTORᴛ1;
@@ -13436,7 +13436,7 @@ global using T_SYSTEM_PROCESSOR_CYCLE_TIME_INFORMATION = go.modernc.org.sqlite.l
 global using T_SYSTEM_RESOURCE_ATTRIBUTE_ACE = go.modernc.org.sqlite.lib.sqlite3_package.TACCESS_ALLOWED_ACEᴛ1;
 global using T_SYSTEM_SCOPED_POLICY_ID_ACE = go.modernc.org.sqlite.lib.sqlite3_package.TACCESS_ALLOWED_ACEᴛ1;
 global using T_SYSTEM_SUPPORTED_PROCESSOR_ARCHITECTURES_INFORMATION = go.modernc.org.sqlite.lib.sqlite3_package.TDISPLAYCONFIG_GET_ADVANCED_COLOR_INFOᴛ1_F__ccgo1_20_F__ccgo0_0;
-global using T_TAKE_SNAPSHOT_VHDSET_PARAMETERS = go.modernc.org.sqlite.lib.sqlite3_package.TTAKE_SNAPSHOT_VHDSET_PARAMETERSᴛ1;
+global using T_TAKE_SNAPSHOT_VHDSET_PARAMETERS = go.modernc.org.sqlite.lib.sqlite3_package.TDELETE_SNAPSHOT_VHDSET_PARAMETERSᴛ1;
 global using T_TAPE_CREATE_PARTITION = go.modernc.org.sqlite.lib.sqlite3_package.TTAPE_CREATE_PARTITIONᴛ1;
 global using T_TAPE_ERASE = go.modernc.org.sqlite.lib.sqlite3_package.TTAPE_ERASEᴛ1;
 global using T_TAPE_GET_DRIVE_PARAMETERS = go.modernc.org.sqlite.lib.sqlite3_package.TTAPE_GET_DRIVE_PARAMETERSᴛ1;
@@ -13513,7 +13513,7 @@ global using T_TXFS_WRITE_BACKUP_INFORMATION = go.modernc.org.sqlite.lib.sqlite3
 global using T_ULARGE_INTEGER = go.modernc.org.sqlite.lib.sqlite3_package.TULARGE_INTEGERᴛ1;
 global using T_UMS_CREATE_THREAD_ATTRIBUTES = go.modernc.org.sqlite.lib.sqlite3_package.TUMS_CREATE_THREAD_ATTRIBUTESᴛ1;
 global using T_UNIVERSAL_NAME_INFOA = go.modernc.org.sqlite.lib.sqlite3_package.TUNIVERSAL_NAME_INFOᴛ1;
-global using T_UNIVERSAL_NAME_INFOW = go.modernc.org.sqlite.lib.sqlite3_package.TUNIVERSAL_NAME_INFOWᴛ1;
+global using T_UNIVERSAL_NAME_INFOW = go.modernc.org.sqlite.lib.sqlite3_package.TUNIVERSAL_NAME_INFOᴛ1;
 global using T_UNLOAD_DLL_DEBUG_INFO = go.modernc.org.sqlite.lib.sqlite3_package.TUNLOAD_DLL_DEBUG_INFOᴛ1;
 global using T_USER_MARSHAL_CB = go.modernc.org.sqlite.lib.sqlite3_package.TUSER_MARSHAL_CBᴛ1;
 global using T_USER_MARSHAL_ROUTINE_QUADRUPLE = go.modernc.org.sqlite.lib.sqlite3_package.TUSER_MARSHAL_ROUTINE_QUADRUPLEᴛ1;
@@ -13553,7 +13553,7 @@ global using T_cpinfo = go.modernc.org.sqlite.lib.sqlite3_package.TCPINFOᴛ1;
 global using T_cpinfoexA = go.modernc.org.sqlite.lib.sqlite3_package.TCPINFOEXᴛ1;
 global using T_cpinfoexW = go.modernc.org.sqlite.lib.sqlite3_package.TCPINFOEXWᴛ1;
 global using T_currencyfmtA = go.modernc.org.sqlite.lib.sqlite3_package.TCURRENCYFMTᴛ1;
-global using T_currencyfmtW = go.modernc.org.sqlite.lib.sqlite3_package.TCURRENCYFMTWᴛ1;
+global using T_currencyfmtW = go.modernc.org.sqlite.lib.sqlite3_package.TCURRENCYFMTᴛ1;
 global using T_dev_t = uint;
 global using T_devicemodeA = go.modernc.org.sqlite.lib.sqlite3_package.TDEVMODEᴛ1;
 global using T_devicemodeW = go.modernc.org.sqlite.lib.sqlite3_package.TDEVMODEWᴛ1;
@@ -13569,13 +13569,13 @@ global using T_mode_t = ushort;
 global using T_nlsversioninfo = go.modernc.org.sqlite.lib.sqlite3_package.TNLSVERSIONINFOᴛ1;
 global using T_nlsversioninfoex = go.modernc.org.sqlite.lib.sqlite3_package.TNLSVERSIONINFOᴛ1;
 global using T_numberfmtA = go.modernc.org.sqlite.lib.sqlite3_package.TNUMBERFMTᴛ1;
-global using T_numberfmtW = go.modernc.org.sqlite.lib.sqlite3_package.TNUMBERFMTWᴛ1;
+global using T_numberfmtW = go.modernc.org.sqlite.lib.sqlite3_package.TNUMBERFMTᴛ1;
 global using T_off64_t = long;
 global using T_off_t = int;
 global using T_onexit_t = go.uintptr;
 global using T_onexit_table_t = go.modernc.org.sqlite.lib.sqlite3_package.T_onexit_table_tᴛ1;
 global using T_purecall_handler = go.uintptr;
-global using T_remoteMETAFILEPICT = go.modernc.org.sqlite.lib.sqlite3_package.TremoteMETAFILEPICTᴛ1;
+global using T_remoteMETAFILEPICT = go.modernc.org.sqlite.lib.sqlite3_package.TMETAFILEPICTᴛ1;
 global using T_tagAUTHENTICATEINFO = go.modernc.org.sqlite.lib.sqlite3_package.TAUTHENTICATEINFOᴛ1;
 global using T_tagBINDINFO = go.modernc.org.sqlite.lib.sqlite3_package.TBINDINFOᴛ1;
 global using T_tagCODEBASEHOLD = go.modernc.org.sqlite.lib.sqlite3_package.TCODEBASEHOLDᴛ1;
@@ -13594,11 +13594,11 @@ global using T_userBITMAP = go.modernc.org.sqlite.lib.sqlite3_package.TuserBITMA
 global using T_userCLIPFORMAT = go.modernc.org.sqlite.lib.sqlite3_package.TuserCLIPFORMATᴛ1;
 global using T_userFLAG_STGMEDIUM = go.modernc.org.sqlite.lib.sqlite3_package.TuserFLAG_STGMEDIUMᴛ1;
 global using T_userHBITMAP = go.modernc.org.sqlite.lib.sqlite3_package.TuserHBITMAPᴛ1;
-global using T_userHENHMETAFILE = go.modernc.org.sqlite.lib.sqlite3_package.TuserHENHMETAFILEᴛ1;
-global using T_userHGLOBAL = go.modernc.org.sqlite.lib.sqlite3_package.TuserHGLOBALᴛ1;
-global using T_userHMETAFILE = go.modernc.org.sqlite.lib.sqlite3_package.TuserHMETAFILEᴛ1;
-global using T_userHMETAFILEPICT = go.modernc.org.sqlite.lib.sqlite3_package.TuserHMETAFILEPICTᴛ1;
-global using T_userHPALETTE = go.modernc.org.sqlite.lib.sqlite3_package.TuserHPALETTEᴛ1;
+global using T_userHENHMETAFILE = go.modernc.org.sqlite.lib.sqlite3_package.TuserHBITMAPᴛ1;
+global using T_userHGLOBAL = go.modernc.org.sqlite.lib.sqlite3_package.TuserHBITMAPᴛ1;
+global using T_userHMETAFILE = go.modernc.org.sqlite.lib.sqlite3_package.TuserHBITMAPᴛ1;
+global using T_userHMETAFILEPICT = go.modernc.org.sqlite.lib.sqlite3_package.TuserHBITMAPᴛ1;
+global using T_userHPALETTE = go.modernc.org.sqlite.lib.sqlite3_package.TuserHBITMAPᴛ1;
 global using T_userSTGMEDIUM = go.modernc.org.sqlite.lib.sqlite3_package.TuserSTGMEDIUMᴛ1;
 global using T_wireBRECORD = go.modernc.org.sqlite.lib.sqlite3_package.T_wireBRECORDᴛ1;
 global using T_wireSAFEARRAY = go.modernc.org.sqlite.lib.sqlite3_package.T_wireSAFEARRAYᴛ1;
@@ -13639,8 +13639,8 @@ global using Tprovider_info = go.modernc.org.sqlite.lib.sqlite3_package.TREG_PRO
 global using Tpthreadlocinfo = go.uintptr;
 global using Tpthreadmbcinfo = go.uintptr;
 global using TpvalueA = go.modernc.org.sqlite.lib.sqlite3_package.TPVALUEᴛ1;
-global using TpvalueW = go.modernc.org.sqlite.lib.sqlite3_package.TPVALUEWᴛ1;
-global using TremoteMETAFILEPICT = go.modernc.org.sqlite.lib.sqlite3_package.TremoteMETAFILEPICTᴛ1;
+global using TpvalueW = go.modernc.org.sqlite.lib.sqlite3_package.TPVALUEᴛ1;
+global using TremoteMETAFILEPICT = go.modernc.org.sqlite.lib.sqlite3_package.TMETAFILEPICTᴛ1;
 global using Tsockaddr = go.modernc.org.sqlite.lib.sqlite3_package.TSOCKADDRᴛ1;
 global using Tsockaddr_in = go.modernc.org.sqlite.lib.sqlite3_package.TSOCKADDR_INᴛ1;
 global using Tsockproto = go.modernc.org.sqlite.lib.sqlite3_package.Tsockprotoᴛ1;
@@ -13653,7 +13653,7 @@ global using TtagABORTPATH = go.modernc.org.sqlite.lib.sqlite3_package.TEMRABORT
 global using TtagACCEL = go.modernc.org.sqlite.lib.sqlite3_package.TACCELᴛ1;
 global using TtagACCESSTIMEOUT = go.modernc.org.sqlite.lib.sqlite3_package.TACCESSTIMEOUTᴛ1;
 global using TtagACTCTXA = go.modernc.org.sqlite.lib.sqlite3_package.TACTCTXᴛ1;
-global using TtagACTCTXW = go.modernc.org.sqlite.lib.sqlite3_package.TACTCTXWᴛ1;
+global using TtagACTCTXW = go.modernc.org.sqlite.lib.sqlite3_package.TACTCTXᴛ1;
 global using TtagACTCTX_SECTION_KEYED_DATA = go.modernc.org.sqlite.lib.sqlite3_package.TACTCTX_SECTION_KEYED_DATAᴛ1;
 global using TtagACTCTX_SECTION_KEYED_DATA_2600 = go.modernc.org.sqlite.lib.sqlite3_package.TACTCTX_SECTION_KEYED_DATA_2600ᴛ1;
 global using TtagACTCTX_SECTION_KEYED_DATA_ASSEMBLY_METADATA = go.modernc.org.sqlite.lib.sqlite3_package.TACTCTX_SECTION_KEYED_DATA_ASSEMBLY_METADATAᴛ1;
@@ -13712,9 +13712,9 @@ global using TtagCBT_CREATEWNDW = go.modernc.org.sqlite.lib.sqlite3_package.TCBT
 global using TtagCHANGEFILTERSTRUCT = go.modernc.org.sqlite.lib.sqlite3_package.TCHANGEFILTERSTRUCTᴛ1;
 global using TtagCHARSETINFO = go.modernc.org.sqlite.lib.sqlite3_package.TCHARSETINFOᴛ1;
 global using TtagCHOOSECOLORA = go.modernc.org.sqlite.lib.sqlite3_package.TCHOOSECOLORᴛ1;
-global using TtagCHOOSECOLORW = go.modernc.org.sqlite.lib.sqlite3_package.TCHOOSECOLORWᴛ1;
+global using TtagCHOOSECOLORW = go.modernc.org.sqlite.lib.sqlite3_package.TCHOOSECOLORᴛ1;
 global using TtagCHOOSEFONTA = go.modernc.org.sqlite.lib.sqlite3_package.TCHOOSEFONTᴛ1;
-global using TtagCHOOSEFONTW = go.modernc.org.sqlite.lib.sqlite3_package.TCHOOSEFONTWᴛ1;
+global using TtagCHOOSEFONTW = go.modernc.org.sqlite.lib.sqlite3_package.TCHOOSEFONTᴛ1;
 global using TtagCIEXYZ = go.modernc.org.sqlite.lib.sqlite3_package.TCIEXYZᴛ1;
 global using TtagCLEANLOCALSTORAGE = go.modernc.org.sqlite.lib.sqlite3_package.TCLEANLOCALSTORAGEᴛ1;
 global using TtagCLIENTCREATESTRUCT = go.modernc.org.sqlite.lib.sqlite3_package.TCLIENTCREATESTRUCTᴛ1;
@@ -13729,7 +13729,7 @@ global using TtagCONVCONTEXT = go.modernc.org.sqlite.lib.sqlite3_package.TCONVCO
 global using TtagCONVINFO = go.modernc.org.sqlite.lib.sqlite3_package.TCONVINFOᴛ1;
 global using TtagCOPYDATASTRUCT = go.modernc.org.sqlite.lib.sqlite3_package.TCOPYDATASTRUCTᴛ1;
 global using TtagCREATESTRUCTA = go.modernc.org.sqlite.lib.sqlite3_package.TCREATESTRUCTᴛ1;
-global using TtagCREATESTRUCTW = go.modernc.org.sqlite.lib.sqlite3_package.TCREATESTRUCTWᴛ1;
+global using TtagCREATESTRUCTW = go.modernc.org.sqlite.lib.sqlite3_package.TCREATESTRUCTᴛ1;
 global using TtagCRGB = go.modernc.org.sqlite.lib.sqlite3_package.TCRGBᴛ1;
 global using TtagCSPLATFORM = go.modernc.org.sqlite.lib.sqlite3_package.TCSPLATFORMᴛ1;
 global using TtagCURSORINFO = go.modernc.org.sqlite.lib.sqlite3_package.TCURSORINFOᴛ1;
@@ -13840,12 +13840,12 @@ global using TtagEXTLOGPEN = go.modernc.org.sqlite.lib.sqlite3_package.TEXTLOGPE
 global using TtagEXTLOGPEN32 = go.modernc.org.sqlite.lib.sqlite3_package.TEXTLOGPEN32ᴛ1;
 global using TtagFILTERKEYS = go.modernc.org.sqlite.lib.sqlite3_package.TFILTERKEYSᴛ1;
 global using TtagFINDREPLACEA = go.modernc.org.sqlite.lib.sqlite3_package.TFINDREPLACEᴛ1;
-global using TtagFINDREPLACEW = go.modernc.org.sqlite.lib.sqlite3_package.TFINDREPLACEWᴛ1;
+global using TtagFINDREPLACEW = go.modernc.org.sqlite.lib.sqlite3_package.TFINDREPLACEᴛ1;
 global using TtagFONTSIGNATURE = go.modernc.org.sqlite.lib.sqlite3_package.TFONTSIGNATUREᴛ1;
 global using TtagFORMATETC = go.modernc.org.sqlite.lib.sqlite3_package.TFORMATETCᴛ1;
 global using TtagFUNCDESC = go.modernc.org.sqlite.lib.sqlite3_package.TFUNCDESCᴛ1;
 global using TtagGCP_RESULTSA = go.modernc.org.sqlite.lib.sqlite3_package.TGCP_RESULTSᴛ1;
-global using TtagGCP_RESULTSW = go.modernc.org.sqlite.lib.sqlite3_package.TGCP_RESULTSWᴛ1;
+global using TtagGCP_RESULTSW = go.modernc.org.sqlite.lib.sqlite3_package.TGCP_RESULTSᴛ1;
 global using TtagGESTURECONFIG = go.modernc.org.sqlite.lib.sqlite3_package.TGESTURECONFIGᴛ1;
 global using TtagGESTUREINFO = go.modernc.org.sqlite.lib.sqlite3_package.TGESTUREINFOᴛ1;
 global using TtagGESTURENOTIFYSTRUCT = go.modernc.org.sqlite.lib.sqlite3_package.TGESTURENOTIFYSTRUCTᴛ1;
@@ -13858,7 +13858,7 @@ global using TtagHELPINFO = go.modernc.org.sqlite.lib.sqlite3_package.THELPINFO�
 global using TtagHELPWININFOA = go.modernc.org.sqlite.lib.sqlite3_package.THELPWININFOᴛ1;
 global using TtagHELPWININFOW = go.modernc.org.sqlite.lib.sqlite3_package.THELPWININFOWᴛ1;
 global using TtagHIGHCONTRASTA = go.modernc.org.sqlite.lib.sqlite3_package.THIGHCONTRASTᴛ1;
-global using TtagHIGHCONTRASTW = go.modernc.org.sqlite.lib.sqlite3_package.THIGHCONTRASTWᴛ1;
+global using TtagHIGHCONTRASTW = go.modernc.org.sqlite.lib.sqlite3_package.THIGHCONTRASTᴛ1;
 global using TtagHSZPAIR = go.modernc.org.sqlite.lib.sqlite3_package.THSZPAIRᴛ1;
 global using TtagHW_PROFILE_INFOA = go.modernc.org.sqlite.lib.sqlite3_package.THW_PROFILE_INFOᴛ1;
 global using TtagHW_PROFILE_INFOW = go.modernc.org.sqlite.lib.sqlite3_package.THW_PROFILE_INFOWᴛ1;
@@ -13896,58 +13896,58 @@ global using TtagLOGFONTW = go.modernc.org.sqlite.lib.sqlite3_package.TLOGFONTW�
 global using TtagLOGPALETTE = go.modernc.org.sqlite.lib.sqlite3_package.TLOGPALETTEᴛ1;
 global using TtagLOGPEN = go.modernc.org.sqlite.lib.sqlite3_package.TLOGPENᴛ1;
 global using TtagMCI_ANIM_OPEN_PARMSA = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_ANIM_OPEN_PARMSᴛ1;
-global using TtagMCI_ANIM_OPEN_PARMSW = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_ANIM_OPEN_PARMSWᴛ1;
+global using TtagMCI_ANIM_OPEN_PARMSW = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_ANIM_OPEN_PARMSᴛ1;
 global using TtagMCI_ANIM_PLAY_PARMS = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_ANIM_PLAY_PARMSᴛ1;
 global using TtagMCI_ANIM_RECT_PARMS = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_ANIM_RECT_PARMSᴛ1;
 global using TtagMCI_ANIM_STEP_PARMS = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_ANIM_STEP_PARMSᴛ1;
 global using TtagMCI_ANIM_UPDATE_PARMS = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_ANIM_UPDATE_PARMSᴛ1;
 global using TtagMCI_ANIM_WINDOW_PARMSA = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_ANIM_WINDOW_PARMSᴛ1;
-global using TtagMCI_ANIM_WINDOW_PARMSW = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_ANIM_WINDOW_PARMSWᴛ1;
+global using TtagMCI_ANIM_WINDOW_PARMSW = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_ANIM_WINDOW_PARMSᴛ1;
 global using TtagMCI_BREAK_PARMS = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_BREAK_PARMSᴛ1;
 global using TtagMCI_GENERIC_PARMS = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_GENERIC_PARMSᴛ1;
 global using TtagMCI_GETDEVCAPS_PARMS = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_GETDEVCAPS_PARMSᴛ1;
 global using TtagMCI_INFO_PARMSA = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_INFO_PARMSᴛ1;
-global using TtagMCI_INFO_PARMSW = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_INFO_PARMSWᴛ1;
+global using TtagMCI_INFO_PARMSW = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_INFO_PARMSᴛ1;
 global using TtagMCI_LOAD_PARMSA = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_LOAD_PARMSᴛ1;
-global using TtagMCI_LOAD_PARMSW = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_LOAD_PARMSWᴛ1;
+global using TtagMCI_LOAD_PARMSW = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_LOAD_PARMSᴛ1;
 global using TtagMCI_OPEN_PARMSA = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_OPEN_PARMSᴛ1;
-global using TtagMCI_OPEN_PARMSW = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_OPEN_PARMSWᴛ1;
+global using TtagMCI_OPEN_PARMSW = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_OPEN_PARMSᴛ1;
 global using TtagMCI_OVLY_LOAD_PARMSA = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_OVLY_LOAD_PARMSᴛ1;
-global using TtagMCI_OVLY_LOAD_PARMSW = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_OVLY_LOAD_PARMSWᴛ1;
+global using TtagMCI_OVLY_LOAD_PARMSW = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_OVLY_LOAD_PARMSᴛ1;
 global using TtagMCI_OVLY_OPEN_PARMSA = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_ANIM_OPEN_PARMSᴛ1;
-global using TtagMCI_OVLY_OPEN_PARMSW = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_ANIM_OPEN_PARMSWᴛ1;
+global using TtagMCI_OVLY_OPEN_PARMSW = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_ANIM_OPEN_PARMSᴛ1;
 global using TtagMCI_OVLY_RECT_PARMS = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_ANIM_RECT_PARMSᴛ1;
 global using TtagMCI_OVLY_SAVE_PARMSA = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_OVLY_LOAD_PARMSᴛ1;
-global using TtagMCI_OVLY_SAVE_PARMSW = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_OVLY_LOAD_PARMSWᴛ1;
+global using TtagMCI_OVLY_SAVE_PARMSW = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_OVLY_LOAD_PARMSᴛ1;
 global using TtagMCI_OVLY_WINDOW_PARMSA = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_ANIM_WINDOW_PARMSᴛ1;
-global using TtagMCI_OVLY_WINDOW_PARMSW = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_ANIM_WINDOW_PARMSWᴛ1;
+global using TtagMCI_OVLY_WINDOW_PARMSW = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_ANIM_WINDOW_PARMSᴛ1;
 global using TtagMCI_PLAY_PARMS = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_PLAY_PARMSᴛ1;
 global using TtagMCI_RECORD_PARMS = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_PLAY_PARMSᴛ1;
 global using TtagMCI_SAVE_PARMSA = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_LOAD_PARMSᴛ1;
-global using TtagMCI_SAVE_PARMSW = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_LOAD_PARMSWᴛ1;
+global using TtagMCI_SAVE_PARMSW = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_LOAD_PARMSᴛ1;
 global using TtagMCI_SEEK_PARMS = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_SEEK_PARMSᴛ1;
 global using TtagMCI_SEQ_SET_PARMS = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_SEQ_SET_PARMSᴛ1;
 global using TtagMCI_SET_PARMS = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_SET_PARMSᴛ1;
 global using TtagMCI_STATUS_PARMS = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_STATUS_PARMSᴛ1;
 global using TtagMCI_SYSINFO_PARMSA = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_SYSINFO_PARMSᴛ1;
-global using TtagMCI_SYSINFO_PARMSW = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_SYSINFO_PARMSWᴛ1;
+global using TtagMCI_SYSINFO_PARMSW = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_SYSINFO_PARMSᴛ1;
 global using TtagMCI_VD_ESCAPE_PARMSA = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_VD_ESCAPE_PARMSᴛ1;
-global using TtagMCI_VD_ESCAPE_PARMSW = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_VD_ESCAPE_PARMSWᴛ1;
+global using TtagMCI_VD_ESCAPE_PARMSW = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_VD_ESCAPE_PARMSᴛ1;
 global using TtagMCI_VD_PLAY_PARMS = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_ANIM_PLAY_PARMSᴛ1;
 global using TtagMCI_VD_STEP_PARMS = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_ANIM_STEP_PARMSᴛ1;
 global using TtagMCI_WAVE_DELETE_PARMS = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_PLAY_PARMSᴛ1;
 global using TtagMCI_WAVE_OPEN_PARMSA = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_WAVE_OPEN_PARMSᴛ1;
-global using TtagMCI_WAVE_OPEN_PARMSW = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_WAVE_OPEN_PARMSWᴛ1;
+global using TtagMCI_WAVE_OPEN_PARMSW = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_WAVE_OPEN_PARMSᴛ1;
 global using TtagMCI_WAVE_SET_PARMS = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_WAVE_SET_PARMSᴛ1;
 global using TtagMDICREATESTRUCTA = go.modernc.org.sqlite.lib.sqlite3_package.TMDICREATESTRUCTᴛ1;
-global using TtagMDICREATESTRUCTW = go.modernc.org.sqlite.lib.sqlite3_package.TMDICREATESTRUCTWᴛ1;
+global using TtagMDICREATESTRUCTW = go.modernc.org.sqlite.lib.sqlite3_package.TMDICREATESTRUCTᴛ1;
 global using TtagMDINEXTMENU = go.modernc.org.sqlite.lib.sqlite3_package.TMDINEXTMENUᴛ1;
 global using TtagMEASUREITEMSTRUCT = go.modernc.org.sqlite.lib.sqlite3_package.TMEASUREITEMSTRUCTᴛ1;
 global using TtagMENUBARINFO = go.modernc.org.sqlite.lib.sqlite3_package.TMENUBARINFOᴛ1;
 global using TtagMENUGETOBJECTINFO = go.modernc.org.sqlite.lib.sqlite3_package.TMENUGETOBJECTINFOᴛ1;
 global using TtagMENUINFO = go.modernc.org.sqlite.lib.sqlite3_package.TMENUINFOᴛ1;
 global using TtagMENUITEMINFOA = go.modernc.org.sqlite.lib.sqlite3_package.TMENUITEMINFOᴛ1;
-global using TtagMENUITEMINFOW = go.modernc.org.sqlite.lib.sqlite3_package.TMENUITEMINFOWᴛ1;
+global using TtagMENUITEMINFOW = go.modernc.org.sqlite.lib.sqlite3_package.TMENUITEMINFOᴛ1;
 global using TtagMETAFILEPICT = go.modernc.org.sqlite.lib.sqlite3_package.TMETAFILEPICTᴛ1;
 global using TtagMETAHEADER = go.modernc.org.sqlite.lib.sqlite3_package.TMETAHEADERᴛ1;
 global using TtagMETARECORD = go.modernc.org.sqlite.lib.sqlite3_package.TMETARECORDᴛ1;
@@ -13972,7 +13972,7 @@ global using TtagMIXERCONTROLDETAILS_LISTTEXTW = go.modernc.org.sqlite.lib.sqlit
 global using TtagMIXERCONTROLW = go.modernc.org.sqlite.lib.sqlite3_package.TMIXERCONTROLWᴛ1;
 global using TtagMIXERLINEA = go.modernc.org.sqlite.lib.sqlite3_package.TMIXERLINEᴛ1;
 global using TtagMIXERLINECONTROLSA = go.modernc.org.sqlite.lib.sqlite3_package.TMIXERLINECONTROLSᴛ1;
-global using TtagMIXERLINECONTROLSW = go.modernc.org.sqlite.lib.sqlite3_package.TMIXERLINECONTROLSWᴛ1;
+global using TtagMIXERLINECONTROLSW = go.modernc.org.sqlite.lib.sqlite3_package.TMIXERLINECONTROLSᴛ1;
 global using TtagMIXERLINEW = go.modernc.org.sqlite.lib.sqlite3_package.TMIXERLINEWᴛ1;
 global using TtagMONCBSTRUCT = go.modernc.org.sqlite.lib.sqlite3_package.TMONCBSTRUCTᴛ1;
 global using TtagMONCONVSTRUCT = go.modernc.org.sqlite.lib.sqlite3_package.TMONCONVSTRUCTᴛ1;
@@ -13991,7 +13991,7 @@ global using TtagMOUSEKEYS = go.modernc.org.sqlite.lib.sqlite3_package.TMOUSEKEY
 global using TtagMOUSEMOVEPOINT = go.modernc.org.sqlite.lib.sqlite3_package.TMOUSEMOVEPOINTᴛ1;
 global using TtagMSG = go.modernc.org.sqlite.lib.sqlite3_package.TMSGᴛ1;
 global using TtagMSGBOXPARAMSA = go.modernc.org.sqlite.lib.sqlite3_package.TMSGBOXPARAMSᴛ1;
-global using TtagMSGBOXPARAMSW = go.modernc.org.sqlite.lib.sqlite3_package.TMSGBOXPARAMSWᴛ1;
+global using TtagMSGBOXPARAMSW = go.modernc.org.sqlite.lib.sqlite3_package.TMSGBOXPARAMSᴛ1;
 global using TtagMSLLHOOKSTRUCT = go.modernc.org.sqlite.lib.sqlite3_package.TMSLLHOOKSTRUCTᴛ1;
 global using TtagMULTIKEYHELPA = go.modernc.org.sqlite.lib.sqlite3_package.TMULTIKEYHELPᴛ1;
 global using TtagMULTIKEYHELPW = go.modernc.org.sqlite.lib.sqlite3_package.TMULTIKEYHELPWᴛ1;
@@ -14007,9 +14007,9 @@ global using TtagNONCLIENTMETRICSA = go.modernc.org.sqlite.lib.sqlite3_package.T
 global using TtagNONCLIENTMETRICSW = go.modernc.org.sqlite.lib.sqlite3_package.TNONCLIENTMETRICSWᴛ1;
 global using TtagOBJECTDESCRIPTOR = go.modernc.org.sqlite.lib.sqlite3_package.TLINKSRCDESCRIPTORᴛ1;
 global using TtagOFNA = go.modernc.org.sqlite.lib.sqlite3_package.TOPENFILENAMEᴛ1;
-global using TtagOFNW = go.modernc.org.sqlite.lib.sqlite3_package.TOPENFILENAMEWᴛ1;
+global using TtagOFNW = go.modernc.org.sqlite.lib.sqlite3_package.TOPENFILENAMEᴛ1;
 global using TtagOFN_NT4A = go.modernc.org.sqlite.lib.sqlite3_package.TOPENFILENAME_NT4ᴛ1;
-global using TtagOFN_NT4W = go.modernc.org.sqlite.lib.sqlite3_package.TOPENFILENAME_NT4Wᴛ1;
+global using TtagOFN_NT4W = go.modernc.org.sqlite.lib.sqlite3_package.TOPENFILENAME_NT4ᴛ1;
 global using TtagOIFI = go.modernc.org.sqlite.lib.sqlite3_package.TOLEINPLACEFRAMEINFOᴛ1;
 global using TtagOLEVERB = go.modernc.org.sqlite.lib.sqlite3_package.TOLEVERBᴛ1;
 global using TtagOleMenuGroupWidths = go.modernc.org.sqlite.lib.sqlite3_package.TOLEMENUGROUPWIDTHSᴛ1;
@@ -14021,8 +14021,8 @@ global using TtagPARAMDESC = go.modernc.org.sqlite.lib.sqlite3_package.TPARAMDES
 global using TtagPARAMDESCEX = go.modernc.org.sqlite.lib.sqlite3_package.TPARAMDESCEXᴛ1;
 global using TtagPDA = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTDLGᴛ1;
 global using TtagPDEXA = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTDLGEXᴛ1;
-global using TtagPDEXW = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTDLGEXWᴛ1;
-global using TtagPDW = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTDLGWᴛ1;
+global using TtagPDEXW = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTDLGEXᴛ1;
+global using TtagPDW = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTDLGᴛ1;
 global using TtagPELARRAY = go.modernc.org.sqlite.lib.sqlite3_package.TPELARRAYᴛ1;
 global using TtagPIXELFORMATDESCRIPTOR = go.modernc.org.sqlite.lib.sqlite3_package.TPIXELFORMATDESCRIPTORᴛ1;
 global using TtagPOINT = go.modernc.org.sqlite.lib.sqlite3_package.TPOINTᴛ1;
@@ -14036,12 +14036,12 @@ global using TtagPOINTER_TYPE_INFO = go.modernc.org.sqlite.lib.sqlite3_package.T
 global using TtagPOINTFX = go.modernc.org.sqlite.lib.sqlite3_package.TPOINTFXᴛ1;
 global using TtagPOINTS = go.modernc.org.sqlite.lib.sqlite3_package.TPOINTSᴛ1;
 global using TtagPOLYTEXTA = go.modernc.org.sqlite.lib.sqlite3_package.TPOLYTEXTᴛ1;
-global using TtagPOLYTEXTW = go.modernc.org.sqlite.lib.sqlite3_package.TPOLYTEXTWᴛ1;
+global using TtagPOLYTEXTW = go.modernc.org.sqlite.lib.sqlite3_package.TPOLYTEXTᴛ1;
 global using TtagPRINTPAGERANGE = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTPAGERANGEᴛ1;
 global using TtagPROPSPEC = go.modernc.org.sqlite.lib.sqlite3_package.TPROPSPECᴛ1;
 global using TtagPROPVARIANT = go.modernc.org.sqlite.lib.sqlite3_package.TPROPVARIANTᴛ1;
 global using TtagPSDA = go.modernc.org.sqlite.lib.sqlite3_package.TPAGESETUPDLGᴛ1;
-global using TtagPSDW = go.modernc.org.sqlite.lib.sqlite3_package.TPAGESETUPDLGWᴛ1;
+global using TtagPSDW = go.modernc.org.sqlite.lib.sqlite3_package.TPAGESETUPDLGᴛ1;
 global using TtagQUERYCONTEXT = go.modernc.org.sqlite.lib.sqlite3_package.TQUERYCONTEXTᴛ1;
 global using TtagRAWHID = go.modernc.org.sqlite.lib.sqlite3_package.TRAWHIDᴛ1;
 global using TtagRAWINPUT = go.modernc.org.sqlite.lib.sqlite3_package.TRAWINPUTᴛ1;
@@ -14053,7 +14053,7 @@ global using TtagRAWMOUSE = go.modernc.org.sqlite.lib.sqlite3_package.TRAWMOUSE�
 global using TtagRECONVERTSTRING = go.modernc.org.sqlite.lib.sqlite3_package.TRECONVERTSTRINGᴛ1;
 global using TtagRECT = go.modernc.org.sqlite.lib.sqlite3_package.TBORDERWIDTHSᴛ1;
 global using TtagREGISTERWORDA = go.modernc.org.sqlite.lib.sqlite3_package.TREGISTERWORDᴛ1;
-global using TtagREGISTERWORDW = go.modernc.org.sqlite.lib.sqlite3_package.TREGISTERWORDWᴛ1;
+global using TtagREGISTERWORDW = go.modernc.org.sqlite.lib.sqlite3_package.TREGISTERWORDᴛ1;
 global using TtagRGBQUAD = go.modernc.org.sqlite.lib.sqlite3_package.TRGBQUADᴛ1;
 global using TtagRGBTRIPLE = go.modernc.org.sqlite.lib.sqlite3_package.TRGBTRIPLEᴛ1;
 global using TtagRID_DEVICE_INFO = go.modernc.org.sqlite.lib.sqlite3_package.TRID_DEVICE_INFOᴛ1;
@@ -14085,20 +14085,20 @@ global using TtagSCROLLBARINFO = go.modernc.org.sqlite.lib.sqlite3_package.TSCRO
 global using TtagSCROLLINFO = go.modernc.org.sqlite.lib.sqlite3_package.TSCROLLINFOᴛ1;
 global using TtagSERIALIZEDPROPERTYVALUE = go.modernc.org.sqlite.lib.sqlite3_package.TSERIALIZEDPROPERTYVALUEᴛ1;
 global using TtagSERIALKEYSA = go.modernc.org.sqlite.lib.sqlite3_package.TSERIALKEYSᴛ1;
-global using TtagSERIALKEYSW = go.modernc.org.sqlite.lib.sqlite3_package.TSERIALKEYSWᴛ1;
+global using TtagSERIALKEYSW = go.modernc.org.sqlite.lib.sqlite3_package.TSERIALKEYSᴛ1;
 global using TtagSIZE = go.modernc.org.sqlite.lib.sqlite3_package.TSIZEᴛ1;
 global using TtagSOLE_AUTHENTICATION_INFO = go.modernc.org.sqlite.lib.sqlite3_package.TSOLE_AUTHENTICATION_INFOᴛ1;
 global using TtagSOLE_AUTHENTICATION_LIST = go.modernc.org.sqlite.lib.sqlite3_package.TSOLE_AUTHENTICATION_LISTᴛ1;
 global using TtagSOLE_AUTHENTICATION_SERVICE = go.modernc.org.sqlite.lib.sqlite3_package.TSOLE_AUTHENTICATION_SERVICEᴛ1;
 global using TtagSOUNDSENTRYA = go.modernc.org.sqlite.lib.sqlite3_package.TSOUNDSENTRYᴛ1;
-global using TtagSOUNDSENTRYW = go.modernc.org.sqlite.lib.sqlite3_package.TSOUNDSENTRYWᴛ1;
+global using TtagSOUNDSENTRYW = go.modernc.org.sqlite.lib.sqlite3_package.TSOUNDSENTRYᴛ1;
 global using TtagSTATDATA = go.modernc.org.sqlite.lib.sqlite3_package.TSTATDATAᴛ1;
 global using TtagSTATPROPSETSTG = go.modernc.org.sqlite.lib.sqlite3_package.TSTATPROPSETSTGᴛ1;
 global using TtagSTATPROPSTG = go.modernc.org.sqlite.lib.sqlite3_package.TSTATPROPSTGᴛ1;
 global using TtagSTATSTG = go.modernc.org.sqlite.lib.sqlite3_package.TSTATSTGᴛ1;
 global using TtagSTGMEDIUM = go.modernc.org.sqlite.lib.sqlite3_package.TASYNC_STGMEDIUMᴛ1;
 global using TtagSTGOPTIONS = go.modernc.org.sqlite.lib.sqlite3_package.TSTGOPTIONSᴛ1;
-global using TtagSTICKYKEYS = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTER_OPTIONSᴛ1;
+global using TtagSTICKYKEYS = go.modernc.org.sqlite.lib.sqlite3_package.TCMSG_SP3_COMPATIBLE_AUX_INFOᴛ1;
 global using TtagSTYLEBUFA = go.modernc.org.sqlite.lib.sqlite3_package.TSTYLEBUFᴛ1;
 global using TtagSTYLEBUFW = go.modernc.org.sqlite.lib.sqlite3_package.TSTYLEBUFWᴛ1;
 global using TtagSTYLESTRUCT = go.modernc.org.sqlite.lib.sqlite3_package.TSTYLESTRUCTᴛ1;
@@ -14109,7 +14109,7 @@ global using TtagTEXTMETRICW = go.modernc.org.sqlite.lib.sqlite3_package.TTEXTME
 global using TtagTITLEBARINFO = go.modernc.org.sqlite.lib.sqlite3_package.TTITLEBARINFOᴛ1;
 global using TtagTITLEBARINFOEX = go.modernc.org.sqlite.lib.sqlite3_package.TTITLEBARINFOEXᴛ1;
 global using TtagTLIBATTR = go.modernc.org.sqlite.lib.sqlite3_package.TTLIBATTRᴛ1;
-global using TtagTOGGLEKEYS = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTER_OPTIONSᴛ1;
+global using TtagTOGGLEKEYS = go.modernc.org.sqlite.lib.sqlite3_package.TCMSG_SP3_COMPATIBLE_AUX_INFOᴛ1;
 global using TtagTOUCHINPUT = go.modernc.org.sqlite.lib.sqlite3_package.TTOUCHINPUTᴛ1;
 global using TtagTOUCH_HIT_TESTING_INPUT = go.modernc.org.sqlite.lib.sqlite3_package.TTOUCH_HIT_TESTING_INPUTᴛ1;
 global using TtagTOUCH_HIT_TESTING_PROXIMITY_EVALUATION = go.modernc.org.sqlite.lib.sqlite3_package.TTOUCH_HIT_TESTING_PROXIMITY_EVALUATIONᴛ1;
@@ -14141,8 +14141,8 @@ global using TtagWINDOWPLACEMENT = go.modernc.org.sqlite.lib.sqlite3_package.TWI
 global using TtagWINDOWPOS = go.modernc.org.sqlite.lib.sqlite3_package.TWINDOWPOSᴛ1;
 global using TtagWNDCLASSA = go.modernc.org.sqlite.lib.sqlite3_package.TWNDCLASSᴛ1;
 global using TtagWNDCLASSEXA = go.modernc.org.sqlite.lib.sqlite3_package.TWNDCLASSEXᴛ1;
-global using TtagWNDCLASSEXW = go.modernc.org.sqlite.lib.sqlite3_package.TWNDCLASSEXWᴛ1;
-global using TtagWNDCLASSW = go.modernc.org.sqlite.lib.sqlite3_package.TWNDCLASSWᴛ1;
+global using TtagWNDCLASSEXW = go.modernc.org.sqlite.lib.sqlite3_package.TWNDCLASSEXᴛ1;
+global using TtagWNDCLASSW = go.modernc.org.sqlite.lib.sqlite3_package.TWNDCLASSᴛ1;
 global using TtagWTSSESSION_NOTIFICATION = go.modernc.org.sqlite.lib.sqlite3_package.TWTSSESSION_NOTIFICATIONᴛ1;
 global using TtagXFORM = go.modernc.org.sqlite.lib.sqlite3_package.TXFORMᴛ1;
 global using Tthreadlocaleinfostruct = go.modernc.org.libc.sys.types_package.Threadlocaleinfostructᴛ1;
@@ -14158,7 +14158,7 @@ global using TuserFLAG_STGMEDIUM = go.modernc.org.sqlite.lib.sqlite3_package.Tus
 global using TuserSTGMEDIUM = go.modernc.org.sqlite.lib.sqlite3_package.TuserSTGMEDIUMᴛ1;
 global using Tval_context = go.modernc.org.sqlite.lib.sqlite3_package.Tval_contextᴛ1;
 global using Tvalue_entA = go.modernc.org.sqlite.lib.sqlite3_package.TVALENTᴛ1;
-global using Tvalue_entW = go.modernc.org.sqlite.lib.sqlite3_package.TVALENTWᴛ1;
+global using Tvalue_entW = go.modernc.org.sqlite.lib.sqlite3_package.TVALENTᴛ1;
 global using Twaveformat_tag = go.modernc.org.sqlite.lib.sqlite3_package.TWAVEFORMATᴛ1;
 global using Twavehdr_tag = go.modernc.org.sqlite.lib.sqlite3_package.TWAVEHDRᴛ1;
 global using Twchar_t = ushort;
@@ -14214,7 +14214,7 @@ global using ULONG_PTR = ulong;
 global using UMS_CREATE_THREAD_ATTRIBUTES = go.modernc.org.sqlite.lib.sqlite3_package.TUMS_CREATE_THREAD_ATTRIBUTESᴛ1;
 global using UNIVERSAL_NAME_INFO = go.modernc.org.sqlite.lib.sqlite3_package.TUNIVERSAL_NAME_INFOᴛ1;
 global using UNIVERSAL_NAME_INFOA = go.modernc.org.sqlite.lib.sqlite3_package.TUNIVERSAL_NAME_INFOᴛ1;
-global using UNIVERSAL_NAME_INFOW = go.modernc.org.sqlite.lib.sqlite3_package.TUNIVERSAL_NAME_INFOWᴛ1;
+global using UNIVERSAL_NAME_INFOW = go.modernc.org.sqlite.lib.sqlite3_package.TUNIVERSAL_NAME_INFOᴛ1;
 global using UNLOAD_DLL_DEBUG_INFO = go.modernc.org.sqlite.lib.sqlite3_package.TUNLOAD_DLL_DEBUG_INFOᴛ1;
 global using UPDATELAYEREDWINDOWINFO = go.modernc.org.sqlite.lib.sqlite3_package.TUPDATELAYEREDWINDOWINFOᴛ1;
 global using UP_BYTE_BLOB = go.uintptr;
@@ -14248,7 +14248,7 @@ global using Uri_HOST_TYPE = int;
 global using Uri_PROPERTY = int;
 global using VALENT = go.modernc.org.sqlite.lib.sqlite3_package.TVALENTᴛ1;
 global using VALENTA = go.modernc.org.sqlite.lib.sqlite3_package.TVALENTᴛ1;
-global using VALENTW = go.modernc.org.sqlite.lib.sqlite3_package.TVALENTWᴛ1;
+global using VALENTW = go.modernc.org.sqlite.lib.sqlite3_package.TVALENTᴛ1;
 global using VARDESC = go.modernc.org.sqlite.lib.sqlite3_package.TVARDESCᴛ1;
 global using VARFLAGS = int;
 global using VARIANT = go.modernc.org.sqlite.lib.sqlite3_package.TVARIANTᴛ1;
@@ -14307,8 +14307,8 @@ global using WNDCLASS = go.modernc.org.sqlite.lib.sqlite3_package.TWNDCLASSᴛ1;
 global using WNDCLASSA = go.modernc.org.sqlite.lib.sqlite3_package.TWNDCLASSᴛ1;
 global using WNDCLASSEX = go.modernc.org.sqlite.lib.sqlite3_package.TWNDCLASSEXᴛ1;
 global using WNDCLASSEXA = go.modernc.org.sqlite.lib.sqlite3_package.TWNDCLASSEXᴛ1;
-global using WNDCLASSEXW = go.modernc.org.sqlite.lib.sqlite3_package.TWNDCLASSEXWᴛ1;
-global using WNDCLASSW = go.modernc.org.sqlite.lib.sqlite3_package.TWNDCLASSWᴛ1;
+global using WNDCLASSEXW = go.modernc.org.sqlite.lib.sqlite3_package.TWNDCLASSEXᴛ1;
+global using WNDCLASSW = go.modernc.org.sqlite.lib.sqlite3_package.TWNDCLASSᴛ1;
 global using WNDENUMPROC = go.uintptr;
 global using WNDPROC = go.uintptr;
 global using WOF_EXTERNAL_INFO = go.modernc.org.sqlite.lib.sqlite3_package.TWOF_EXTERNAL_INFOᴛ1;
@@ -14369,7 +14369,7 @@ global using _ACTIVATION_CONTEXT_QUERY_INDEX = go.modernc.org.sqlite.lib.sqlite3
 global using _ACTIVATION_CONTEXT_RUN_LEVEL_INFORMATION = go.modernc.org.sqlite.lib.sqlite3_package.TACTIVATION_CONTEXT_RUN_LEVEL_INFORMATIONᴛ1;
 global using _ADAPTER_STATUS = go.modernc.org.sqlite.lib.sqlite3_package.TADAPTER_STATUSᴛ1;
 global using _ADDJOB_INFO_1A = go.modernc.org.sqlite.lib.sqlite3_package.TADDJOB_INFO_1ᴛ1;
-global using _ADDJOB_INFO_1W = go.modernc.org.sqlite.lib.sqlite3_package.TADDJOB_INFO_1Wᴛ1;
+global using _ADDJOB_INFO_1W = go.modernc.org.sqlite.lib.sqlite3_package.TADDJOB_INFO_1ᴛ1;
 global using _ADMINISTRATOR_POWER_POLICY = go.modernc.org.sqlite.lib.sqlite3_package.TADMINISTRATOR_POWER_POLICYᴛ1;
 global using _APPLICATIONLAUNCH_SETTING_VALUE = go.modernc.org.sqlite.lib.sqlite3_package.TAPPLICATIONLAUNCH_SETTING_VALUEᴛ1;
 global using _APPLY_SNAPSHOT_VHDSET_PARAMETERS = go.modernc.org.sqlite.lib.sqlite3_package.TAPPLY_SNAPSHOT_VHDSET_PARAMETERSᴛ1;
@@ -14579,7 +14579,7 @@ global using _CMSG_MAIL_LIST_RECIPIENT_ENCODE_INFO = go.modernc.org.sqlite.lib.s
 global using _CMSG_MAIL_LIST_RECIPIENT_INFO = go.modernc.org.sqlite.lib.sqlite3_package.TCMSG_MAIL_LIST_RECIPIENT_INFOᴛ1;
 global using _CMSG_RC2_AUX_INFO = go.modernc.org.sqlite.lib.sqlite3_package.TCMSG_RC2_AUX_INFOᴛ1;
 global using _CMSG_RC4_AUX_INFO = go.modernc.org.sqlite.lib.sqlite3_package.TCMSG_RC2_AUX_INFOᴛ1;
-global using _CMSG_RECIPIENT_ENCODE_INFO = go.modernc.org.sqlite.lib.sqlite3_package.TCMSG_RECIPIENT_ENCODE_INFOᴛ1;
+global using _CMSG_RECIPIENT_ENCODE_INFO = go.modernc.org.sqlite.lib.sqlite3_package.TCMSG_CMS_RECIPIENT_INFOᴛ1;
 global using _CMSG_RECIPIENT_ENCRYPTED_KEY_ENCODE_INFO = go.modernc.org.sqlite.lib.sqlite3_package.TCMSG_RECIPIENT_ENCRYPTED_KEY_ENCODE_INFOᴛ1;
 global using _CMSG_RECIPIENT_ENCRYPTED_KEY_INFO = go.modernc.org.sqlite.lib.sqlite3_package.TCMSG_RECIPIENT_ENCRYPTED_KEY_INFOᴛ1;
 global using _CMSG_SIGNED_AND_ENVELOPED_ENCODE_INFO = go.modernc.org.sqlite.lib.sqlite3_package.TCMSG_SIGNED_AND_ENVELOPED_ENCODE_INFOᴛ1;
@@ -14596,12 +14596,12 @@ global using _COMMCONFIG = go.modernc.org.sqlite.lib.sqlite3_package.TCOMMCONFIG
 global using _COMMPROP = go.modernc.org.sqlite.lib.sqlite3_package.TCOMMPROPᴛ1;
 global using _COMMTIMEOUTS = go.modernc.org.sqlite.lib.sqlite3_package.TCOMMTIMEOUTSᴛ1;
 global using _COMM_FAULT_OFFSETS = go.modernc.org.sqlite.lib.sqlite3_package.TCOMM_FAULT_OFFSETSᴛ1;
-global using _COMPACT_VIRTUAL_DISK_PARAMETERS = go.modernc.org.sqlite.lib.sqlite3_package.TCOMPACT_VIRTUAL_DISK_PARAMETERSᴛ1;
+global using _COMPACT_VIRTUAL_DISK_PARAMETERS = go.modernc.org.sqlite.lib.sqlite3_package.TATTACH_VIRTUAL_DISK_PARAMETERSᴛ1;
 global using _COMPATIBILITY_CONTEXT_ELEMENT = go.modernc.org.sqlite.lib.sqlite3_package.TCOMPATIBILITY_CONTEXT_ELEMENTᴛ1;
 global using _COMPONENT_FILTER = go.modernc.org.sqlite.lib.sqlite3_package.TCOMPONENT_FILTERᴛ1;
 global using _COMSTAT = go.modernc.org.sqlite.lib.sqlite3_package.TCOMSTATᴛ1;
 global using _CONNECTDLGSTRUCTA = go.modernc.org.sqlite.lib.sqlite3_package.TCONNECTDLGSTRUCTᴛ1;
-global using _CONNECTDLGSTRUCTW = go.modernc.org.sqlite.lib.sqlite3_package.TCONNECTDLGSTRUCTWᴛ1;
+global using _CONNECTDLGSTRUCTW = go.modernc.org.sqlite.lib.sqlite3_package.TCONNECTDLGSTRUCTᴛ1;
 global using _CONSOLE_CURSOR_INFO = go.modernc.org.sqlite.lib.sqlite3_package.TCONSOLE_CURSOR_INFOᴛ1;
 global using _CONSOLE_FONT_INFO = go.modernc.org.sqlite.lib.sqlite3_package.TCONSOLE_FONT_INFOᴛ1;
 global using _CONSOLE_FONT_INFOEX = go.modernc.org.sqlite.lib.sqlite3_package.TCONSOLE_FONT_INFOEXᴛ1;
@@ -14652,11 +14652,11 @@ global using _CRYPT_ATTRIBUTE_TYPE_VALUE = go.modernc.org.sqlite.lib.sqlite3_pac
 global using _CRYPT_BIT_BLOB = go.modernc.org.sqlite.lib.sqlite3_package.TCRYPT_BIT_BLOBᴛ1;
 global using _CRYPT_BLOB_ARRAY = go.modernc.org.sqlite.lib.sqlite3_package.TCRYPT_BLOB_ARRAYᴛ1;
 global using _CRYPT_CONTENT_INFO = go.modernc.org.sqlite.lib.sqlite3_package.TCRYPT_CONTENT_INFOᴛ1;
-global using _CRYPT_CONTENT_INFO_SEQUENCE_OF_ANY = go.modernc.org.sqlite.lib.sqlite3_package.TCRYPT_CONTENT_INFO_SEQUENCE_OF_ANYᴛ1;
+global using _CRYPT_CONTENT_INFO_SEQUENCE_OF_ANY = go.modernc.org.sqlite.lib.sqlite3_package.TCRYPT_ATTRIBUTEᴛ1;
 global using _CRYPT_CONTEXTS = go.modernc.org.sqlite.lib.sqlite3_package.TCRYPT_CONTEXTSᴛ1;
-global using _CRYPT_CONTEXT_CONFIG = go.modernc.org.sqlite.lib.sqlite3_package.TCRYPT_CONTEXT_CONFIGᴛ1;
+global using _CRYPT_CONTEXT_CONFIG = go.modernc.org.sqlite.lib.sqlite3_package.TAUTHENTICATEINFOᴛ1;
 global using _CRYPT_CONTEXT_FUNCTIONS = go.modernc.org.sqlite.lib.sqlite3_package.TCRYPT_CONTEXT_FUNCTIONSᴛ1;
-global using _CRYPT_CONTEXT_FUNCTION_CONFIG = go.modernc.org.sqlite.lib.sqlite3_package.TCRYPT_CONTEXT_CONFIGᴛ1;
+global using _CRYPT_CONTEXT_FUNCTION_CONFIG = go.modernc.org.sqlite.lib.sqlite3_package.TAUTHENTICATEINFOᴛ1;
 global using _CRYPT_CONTEXT_FUNCTION_PROVIDERS = go.modernc.org.sqlite.lib.sqlite3_package.TCRYPT_CONTEXT_FUNCTION_PROVIDERSᴛ1;
 global using _CRYPT_CREDENTIALS = go.modernc.org.sqlite.lib.sqlite3_package.TCRYPT_CREDENTIALSᴛ1;
 global using _CRYPT_CSP_PROVIDER = go.modernc.org.sqlite.lib.sqlite3_package.TCRYPT_CSP_PROVIDERᴛ1;
@@ -14686,7 +14686,7 @@ global using _CRYPT_OBJID_TABLE = go.modernc.org.sqlite.lib.sqlite3_package.TCRY
 global using _CRYPT_OID_FUNC_ENTRY = go.modernc.org.sqlite.lib.sqlite3_package.TCRYPT_OID_FUNC_ENTRYᴛ1;
 global using _CRYPT_OID_INFO = go.modernc.org.sqlite.lib.sqlite3_package.TCCRYPT_OID_INFOᴛ1;
 global using _CRYPT_PASSWORD_CREDENTIALSA = go.modernc.org.sqlite.lib.sqlite3_package.TCRYPT_PASSWORD_CREDENTIALSᴛ1;
-global using _CRYPT_PASSWORD_CREDENTIALSW = go.modernc.org.sqlite.lib.sqlite3_package.TCRYPT_PASSWORD_CREDENTIALSWᴛ1;
+global using _CRYPT_PASSWORD_CREDENTIALSW = go.modernc.org.sqlite.lib.sqlite3_package.TCRYPT_PASSWORD_CREDENTIALSᴛ1;
 global using _CRYPT_PKCS12_PBE_PARAMS = go.modernc.org.sqlite.lib.sqlite3_package.TCRYPT_PKCS12_PBE_PARAMSᴛ1;
 global using _CRYPT_PKCS8_EXPORT_PARAMS = go.modernc.org.sqlite.lib.sqlite3_package.TCRYPT_PKCS8_EXPORT_PARAMSᴛ1;
 global using _CRYPT_PKCS8_IMPORT_PARAMS = go.modernc.org.sqlite.lib.sqlite3_package.TCRYPT_PKCS8_IMPORT_PARAMSᴛ1;
@@ -14727,13 +14727,13 @@ global using _CTL_FIND_SUBJECT_PARA = go.modernc.org.sqlite.lib.sqlite3_package.
 global using _CTL_FIND_USAGE_PARA = go.modernc.org.sqlite.lib.sqlite3_package.TCTL_FIND_USAGE_PARAᴛ1;
 global using _CTL_INFO = go.modernc.org.sqlite.lib.sqlite3_package.TCTL_INFOᴛ1;
 global using _CTL_USAGE = go.modernc.org.sqlite.lib.sqlite3_package.TCERT_ENHKEY_USAGEᴛ1;
-global using _CTL_USAGE_MATCH = go.modernc.org.sqlite.lib.sqlite3_package.TCTL_USAGE_MATCHᴛ1;
+global using _CTL_USAGE_MATCH = go.modernc.org.sqlite.lib.sqlite3_package.TCERT_USAGE_MATCHᴛ1;
 global using _CTL_VERIFY_USAGE_PARA = go.modernc.org.sqlite.lib.sqlite3_package.TCTL_VERIFY_USAGE_PARAᴛ1;
 global using _CTL_VERIFY_USAGE_STATUS = go.modernc.org.sqlite.lib.sqlite3_package.TCTL_VERIFY_USAGE_STATUSᴛ1;
 global using _CWMO_FLAGS = int;
 global using _CertKeyType = int;
 global using _DATATYPES_INFO_1A = go.modernc.org.sqlite.lib.sqlite3_package.TDATATYPES_INFO_1ᴛ1;
-global using _DATATYPES_INFO_1W = go.modernc.org.sqlite.lib.sqlite3_package.TDATATYPES_INFO_1Wᴛ1;
+global using _DATATYPES_INFO_1W = go.modernc.org.sqlite.lib.sqlite3_package.TDATATYPES_INFO_1ᴛ1;
 global using _DCB = go.modernc.org.sqlite.lib.sqlite3_package.TDCBᴛ1;
 global using _DEBUG_EVENT = go.modernc.org.sqlite.lib.sqlite3_package.TDEBUG_EVENTᴛ1;
 global using _DECRYPTION_STATUS_BUFFER = go.modernc.org.sqlite.lib.sqlite3_package.TDECRYPTION_STATUS_BUFFERᴛ1;
@@ -14751,7 +14751,7 @@ global using _DEVICE_WRITE_AGGREGATION_DESCRIPTOR = go.modernc.org.sqlite.lib.sq
 global using _DIALOG_CONTROL_DPI_CHANGE_BEHAVIORS = int;
 global using _DIALOG_DPI_CHANGE_BEHAVIORS = int;
 global using _DISCDLGSTRUCTA = go.modernc.org.sqlite.lib.sqlite3_package.TDISCDLGSTRUCTᴛ1;
-global using _DISCDLGSTRUCTW = go.modernc.org.sqlite.lib.sqlite3_package.TDISCDLGSTRUCTWᴛ1;
+global using _DISCDLGSTRUCTW = go.modernc.org.sqlite.lib.sqlite3_package.TDISCDLGSTRUCTᴛ1;
 global using _DISK_CACHE_INFORMATION = go.modernc.org.sqlite.lib.sqlite3_package.TDISK_CACHE_INFORMATIONᴛ1;
 global using _DISK_CONTROLLER_NUMBER = go.modernc.org.sqlite.lib.sqlite3_package.TDISK_CONTROLLER_NUMBERᴛ1;
 global using _DISK_DETECTION_INFO = go.modernc.org.sqlite.lib.sqlite3_package.TDISK_DETECTION_INFOᴛ1;
@@ -14772,42 +14772,42 @@ global using _DISPLAYCONFIG_SET_ADVANCED_COLOR_STATE = go.modernc.org.sqlite.lib
 global using _DISPLAY_DEVICEA = go.modernc.org.sqlite.lib.sqlite3_package.TDISPLAY_DEVICEᴛ1;
 global using _DISPLAY_DEVICEW = go.modernc.org.sqlite.lib.sqlite3_package.TDISPLAY_DEVICEWᴛ1;
 global using _DOCINFOA = go.modernc.org.sqlite.lib.sqlite3_package.TDOCINFOᴛ1;
-global using _DOCINFOW = go.modernc.org.sqlite.lib.sqlite3_package.TDOCINFOWᴛ1;
+global using _DOCINFOW = go.modernc.org.sqlite.lib.sqlite3_package.TDOCINFOᴛ1;
 global using _DOC_INFO_1A = go.modernc.org.sqlite.lib.sqlite3_package.TDOC_INFO_1ᴛ1;
-global using _DOC_INFO_1W = go.modernc.org.sqlite.lib.sqlite3_package.TDOC_INFO_1Wᴛ1;
+global using _DOC_INFO_1W = go.modernc.org.sqlite.lib.sqlite3_package.TDOC_INFO_1ᴛ1;
 global using _DOC_INFO_2A = go.modernc.org.sqlite.lib.sqlite3_package.TDOC_INFO_2ᴛ1;
-global using _DOC_INFO_2W = go.modernc.org.sqlite.lib.sqlite3_package.TDOC_INFO_2Wᴛ1;
+global using _DOC_INFO_2W = go.modernc.org.sqlite.lib.sqlite3_package.TDOC_INFO_2ᴛ1;
 global using _DOC_INFO_3A = go.modernc.org.sqlite.lib.sqlite3_package.TDOC_INFO_3ᴛ1;
-global using _DOC_INFO_3W = go.modernc.org.sqlite.lib.sqlite3_package.TDOC_INFO_3Wᴛ1;
+global using _DOC_INFO_3W = go.modernc.org.sqlite.lib.sqlite3_package.TDOC_INFO_3ᴛ1;
 global using _DPI_AWARENESS = int;
 global using _DPI_HOSTING_BEHAVIOR = int;
 global using _DRAGINFOA = go.modernc.org.sqlite.lib.sqlite3_package.TDRAGINFOᴛ1;
-global using _DRAGINFOW = go.modernc.org.sqlite.lib.sqlite3_package.TDRAGINFOWᴛ1;
+global using _DRAGINFOW = go.modernc.org.sqlite.lib.sqlite3_package.TDRAGINFOᴛ1;
 global using _DRAWPATRECT = go.modernc.org.sqlite.lib.sqlite3_package.TDRAWPATRECTᴛ1;
 global using _DRIVERSTATUS = go.modernc.org.sqlite.lib.sqlite3_package.TDRIVERSTATUSᴛ1;
 global using _DRIVER_INFO_1A = go.modernc.org.sqlite.lib.sqlite3_package.TDATATYPES_INFO_1ᴛ1;
-global using _DRIVER_INFO_1W = go.modernc.org.sqlite.lib.sqlite3_package.TDATATYPES_INFO_1Wᴛ1;
+global using _DRIVER_INFO_1W = go.modernc.org.sqlite.lib.sqlite3_package.TDATATYPES_INFO_1ᴛ1;
 global using _DRIVER_INFO_2A = go.modernc.org.sqlite.lib.sqlite3_package.TDRIVER_INFO_2ᴛ1;
-global using _DRIVER_INFO_2W = go.modernc.org.sqlite.lib.sqlite3_package.TDRIVER_INFO_2Wᴛ1;
+global using _DRIVER_INFO_2W = go.modernc.org.sqlite.lib.sqlite3_package.TDRIVER_INFO_2ᴛ1;
 global using _DRIVER_INFO_3A = go.modernc.org.sqlite.lib.sqlite3_package.TDRIVER_INFO_3ᴛ1;
-global using _DRIVER_INFO_3W = go.modernc.org.sqlite.lib.sqlite3_package.TDRIVER_INFO_3Wᴛ1;
+global using _DRIVER_INFO_3W = go.modernc.org.sqlite.lib.sqlite3_package.TDRIVER_INFO_3ᴛ1;
 global using _DRIVER_INFO_4A = go.modernc.org.sqlite.lib.sqlite3_package.TDRIVER_INFO_4ᴛ1;
-global using _DRIVER_INFO_4W = go.modernc.org.sqlite.lib.sqlite3_package.TDRIVER_INFO_4Wᴛ1;
+global using _DRIVER_INFO_4W = go.modernc.org.sqlite.lib.sqlite3_package.TDRIVER_INFO_4ᴛ1;
 global using _DRIVER_INFO_5A = go.modernc.org.sqlite.lib.sqlite3_package.TDRIVER_INFO_5ᴛ1;
-global using _DRIVER_INFO_5W = go.modernc.org.sqlite.lib.sqlite3_package.TDRIVER_INFO_5Wᴛ1;
+global using _DRIVER_INFO_5W = go.modernc.org.sqlite.lib.sqlite3_package.TDRIVER_INFO_5ᴛ1;
 global using _DRIVER_INFO_6A = go.modernc.org.sqlite.lib.sqlite3_package.TDRIVER_INFO_6ᴛ1;
-global using _DRIVER_INFO_6W = go.modernc.org.sqlite.lib.sqlite3_package.TDRIVER_INFO_6Wᴛ1;
+global using _DRIVER_INFO_6W = go.modernc.org.sqlite.lib.sqlite3_package.TDRIVER_INFO_6ᴛ1;
 global using _DRIVER_INFO_8A = go.modernc.org.sqlite.lib.sqlite3_package.TDRIVER_INFO_8ᴛ1;
-global using _DRIVER_INFO_8W = go.modernc.org.sqlite.lib.sqlite3_package.TDRIVER_INFO_8Wᴛ1;
+global using _DRIVER_INFO_8W = go.modernc.org.sqlite.lib.sqlite3_package.TDRIVER_INFO_8ᴛ1;
 global using _DRIVE_LAYOUT_INFORMATION = go.modernc.org.sqlite.lib.sqlite3_package.TDRIVE_LAYOUT_INFORMATIONᴛ1;
 global using _DRIVE_LAYOUT_INFORMATION_EX = go.modernc.org.sqlite.lib.sqlite3_package.TDRIVE_LAYOUT_INFORMATION_EXᴛ1;
 global using _DRIVE_LAYOUT_INFORMATION_GPT = go.modernc.org.sqlite.lib.sqlite3_package.TDRIVE_LAYOUT_INFORMATION_GPTᴛ1;
 global using _DRIVE_LAYOUT_INFORMATION_MBR = go.modernc.org.sqlite.lib.sqlite3_package.TCREATE_DISK_MBRᴛ1;
 global using _DSSSEED = go.modernc.org.sqlite.lib.sqlite3_package.TDSSSEEDᴛ1;
 global using _DWORD_BLOB = go.modernc.org.sqlite.lib.sqlite3_package.TDWORD_BLOBᴛ1;
-global using _EFS_HASH_BLOB = go.modernc.org.sqlite.lib.sqlite3_package.TEFS_HASH_BLOBᴛ1;
+global using _EFS_HASH_BLOB = go.modernc.org.sqlite.lib.sqlite3_package.TCERT_BLOBᴛ1;
 global using _EFS_KEY_INFO = go.modernc.org.sqlite.lib.sqlite3_package.TEFS_KEY_INFOᴛ1;
-global using _EFS_RPC_BLOB = go.modernc.org.sqlite.lib.sqlite3_package.TEFS_HASH_BLOBᴛ1;
+global using _EFS_RPC_BLOB = go.modernc.org.sqlite.lib.sqlite3_package.TCERT_BLOBᴛ1;
 global using _ENCRYPTED_DATA_INFO = go.modernc.org.sqlite.lib.sqlite3_package.TENCRYPTED_DATA_INFOᴛ1;
 global using _ENCRYPTION_BUFFER = go.modernc.org.sqlite.lib.sqlite3_package.TENCRYPTION_BUFFERᴛ1;
 global using _ENCRYPTION_CERTIFICATE = go.modernc.org.sqlite.lib.sqlite3_package.TENCRYPTION_CERTIFICATEᴛ1;
@@ -14817,9 +14817,9 @@ global using _ENCRYPTION_CERTIFICATE_LIST = go.modernc.org.sqlite.lib.sqlite3_pa
 global using _ENLISTMENT_BASIC_INFORMATION = go.modernc.org.sqlite.lib.sqlite3_package.TENLISTMENT_BASIC_INFORMATIONᴛ1;
 global using _ENLISTMENT_CRM_INFORMATION = go.modernc.org.sqlite.lib.sqlite3_package.TENLISTMENT_CRM_INFORMATIONᴛ1;
 global using _ENUM_SERVICE_STATUSA = go.modernc.org.sqlite.lib.sqlite3_package.TENUM_SERVICE_STATUSᴛ1;
-global using _ENUM_SERVICE_STATUSW = go.modernc.org.sqlite.lib.sqlite3_package.TENUM_SERVICE_STATUSWᴛ1;
+global using _ENUM_SERVICE_STATUSW = go.modernc.org.sqlite.lib.sqlite3_package.TENUM_SERVICE_STATUSᴛ1;
 global using _ENUM_SERVICE_STATUS_PROCESSA = go.modernc.org.sqlite.lib.sqlite3_package.TENUM_SERVICE_STATUS_PROCESSᴛ1;
-global using _ENUM_SERVICE_STATUS_PROCESSW = go.modernc.org.sqlite.lib.sqlite3_package.TENUM_SERVICE_STATUS_PROCESSWᴛ1;
+global using _ENUM_SERVICE_STATUS_PROCESSW = go.modernc.org.sqlite.lib.sqlite3_package.TENUM_SERVICE_STATUS_PROCESSᴛ1;
 global using _EVENTLOGRECORD = go.modernc.org.sqlite.lib.sqlite3_package.TEVENTLOGRECORDᴛ1;
 global using _EVENTLOG_FULL_INFORMATION = go.modernc.org.sqlite.lib.sqlite3_package.TEVENTLOG_FULL_INFORMATIONᴛ1;
 global using _EVENTSFORLOGFILE = go.modernc.org.sqlite.lib.sqlite3_package.TEVENTSFORLOGFILEᴛ1;
@@ -14848,7 +14848,7 @@ global using _FILE_BASIC_INFO = go.modernc.org.sqlite.lib.sqlite3_package.TFILE_
 global using _FILE_CASE_SENSITIVE_INFO = go.modernc.org.sqlite.lib.sqlite3_package.TFILE_CASE_SENSITIVE_INFOᴛ1;
 global using _FILE_COMPRESSION_INFO = go.modernc.org.sqlite.lib.sqlite3_package.TFILE_COMPRESSION_INFOᴛ1;
 global using _FILE_DISPOSITION_INFO = go.modernc.org.sqlite.lib.sqlite3_package.TFILE_DISPOSITION_INFOᴛ1;
-global using _FILE_DISPOSITION_INFO_EX = go.modernc.org.sqlite.lib.sqlite3_package.TFILE_DISPOSITION_INFO_EXᴛ1;
+global using _FILE_DISPOSITION_INFO_EX = go.modernc.org.sqlite.lib.sqlite3_package.TFILE_CASE_SENSITIVE_INFOᴛ1;
 global using _FILE_END_OF_FILE_INFO = go.modernc.org.sqlite.lib.sqlite3_package.TFILE_END_OF_FILE_INFOᴛ1;
 global using _FILE_FS_PERSISTENT_VOLUME_INFORMATION = go.modernc.org.sqlite.lib.sqlite3_package.TFILE_FS_PERSISTENT_VOLUME_INFORMATIONᴛ1;
 global using _FILE_FULL_DIR_INFO = go.modernc.org.sqlite.lib.sqlite3_package.TFILE_FULL_DIR_INFOᴛ1;
@@ -14889,9 +14889,9 @@ global using _FOCUS_EVENT_RECORD = go.modernc.org.sqlite.lib.sqlite3_package.TFO
 global using _FORMAT_EX_PARAMETERS = go.modernc.org.sqlite.lib.sqlite3_package.TFORMAT_EX_PARAMETERSᴛ1;
 global using _FORMAT_PARAMETERS = go.modernc.org.sqlite.lib.sqlite3_package.TFORMAT_PARAMETERSᴛ1;
 global using _FORM_INFO_1A = go.modernc.org.sqlite.lib.sqlite3_package.TFORM_INFO_1ᴛ1;
-global using _FORM_INFO_1W = go.modernc.org.sqlite.lib.sqlite3_package.TFORM_INFO_1Wᴛ1;
+global using _FORM_INFO_1W = go.modernc.org.sqlite.lib.sqlite3_package.TFORM_INFO_1ᴛ1;
 global using _FORM_INFO_2A = go.modernc.org.sqlite.lib.sqlite3_package.TFORM_INFO_2ᴛ1;
-global using _FORM_INFO_2W = go.modernc.org.sqlite.lib.sqlite3_package.TFORM_INFO_2Wᴛ1;
+global using _FORM_INFO_2W = go.modernc.org.sqlite.lib.sqlite3_package.TFORM_INFO_2ᴛ1;
 global using _FPO_DATA = go.modernc.org.sqlite.lib.sqlite3_package.TFPO_DATAᴛ1;
 global using _FSCTL_QUERY_FAT_BPB_BUFFER = go.modernc.org.sqlite.lib.sqlite3_package.TFSCTL_QUERY_FAT_BPB_BUFFERᴛ1;
 global using _FULL_PTR_TO_REFID_ELEMENT = go.modernc.org.sqlite.lib.sqlite3_package.TFULL_PTR_TO_REFID_ELEMENTᴛ1;
@@ -14992,9 +14992,9 @@ global using _JOBOBJECT_LIMIT_VIOLATION_INFORMATION = go.modernc.org.sqlite.lib.
 global using _JOBOBJECT_NOTIFICATION_LIMIT_INFORMATION = go.modernc.org.sqlite.lib.sqlite3_package.TJOBOBJECT_NOTIFICATION_LIMIT_INFORMATIONᴛ1;
 global using _JOBOBJECT_SECURITY_LIMIT_INFORMATION = go.modernc.org.sqlite.lib.sqlite3_package.TJOBOBJECT_SECURITY_LIMIT_INFORMATIONᴛ1;
 global using _JOB_INFO_1A = go.modernc.org.sqlite.lib.sqlite3_package.TJOB_INFO_1ᴛ1;
-global using _JOB_INFO_1W = go.modernc.org.sqlite.lib.sqlite3_package.TJOB_INFO_1Wᴛ1;
+global using _JOB_INFO_1W = go.modernc.org.sqlite.lib.sqlite3_package.TJOB_INFO_1ᴛ1;
 global using _JOB_INFO_2A = go.modernc.org.sqlite.lib.sqlite3_package.TJOB_INFO_2ᴛ1;
-global using _JOB_INFO_2W = go.modernc.org.sqlite.lib.sqlite3_package.TJOB_INFO_2Wᴛ1;
+global using _JOB_INFO_2W = go.modernc.org.sqlite.lib.sqlite3_package.TJOB_INFO_2ᴛ1;
 global using _JOB_INFO_3 = go.modernc.org.sqlite.lib.sqlite3_package.TJOB_INFO_3ᴛ1;
 global using _JOB_SET_ARRAY = go.modernc.org.sqlite.lib.sqlite3_package.TJOB_SET_ARRAYᴛ1;
 global using _KCRM_MARSHAL_HEADER = go.modernc.org.sqlite.lib.sqlite3_package.TKCRM_MARSHAL_HEADERᴛ1;
@@ -15047,9 +15047,9 @@ global using _MODEMDEVCAPS = go.modernc.org.sqlite.lib.sqlite3_package.TMODEMDEV
 global using _MODEMSETTINGS = go.modernc.org.sqlite.lib.sqlite3_package.TMODEMSETTINGSᴛ1;
 global using _MODIFY_VHDSET_PARAMETERS = go.modernc.org.sqlite.lib.sqlite3_package.TMODIFY_VHDSET_PARAMETERSᴛ1;
 global using _MONITOR_INFO_1A = go.modernc.org.sqlite.lib.sqlite3_package.TDATATYPES_INFO_1ᴛ1;
-global using _MONITOR_INFO_1W = go.modernc.org.sqlite.lib.sqlite3_package.TDATATYPES_INFO_1Wᴛ1;
+global using _MONITOR_INFO_1W = go.modernc.org.sqlite.lib.sqlite3_package.TDATATYPES_INFO_1ᴛ1;
 global using _MONITOR_INFO_2A = go.modernc.org.sqlite.lib.sqlite3_package.TMONITOR_INFO_2ᴛ1;
-global using _MONITOR_INFO_2W = go.modernc.org.sqlite.lib.sqlite3_package.TMONITOR_INFO_2Wᴛ1;
+global using _MONITOR_INFO_2W = go.modernc.org.sqlite.lib.sqlite3_package.TMONITOR_INFO_2ᴛ1;
 global using _MOUSE_EVENT_RECORD = go.modernc.org.sqlite.lib.sqlite3_package.TMOUSE_EVENT_RECORDᴛ1;
 global using _MOVE_FILE_RECORD_DATA = go.modernc.org.sqlite.lib.sqlite3_package.TMOVE_FILE_RECORD_DATAᴛ1;
 global using _NAME_BUFFER = go.modernc.org.sqlite.lib.sqlite3_package.TNAME_BUFFERᴛ1;
@@ -15065,7 +15065,7 @@ global using _NDR_USER_MARSHAL_INFO_LEVEL1 = go.modernc.org.sqlite.lib.sqlite3_p
 global using _NETCONNECTINFOSTRUCT = go.modernc.org.sqlite.lib.sqlite3_package.TNETCONNECTINFOSTRUCTᴛ1;
 global using _NETINFOSTRUCT = go.modernc.org.sqlite.lib.sqlite3_package.TNETINFOSTRUCTᴛ1;
 global using _NETRESOURCEA = go.modernc.org.sqlite.lib.sqlite3_package.TNETRESOURCEᴛ1;
-global using _NETRESOURCEW = go.modernc.org.sqlite.lib.sqlite3_package.TNETRESOURCEWᴛ1;
+global using _NETRESOURCEW = go.modernc.org.sqlite.lib.sqlite3_package.TNETRESOURCEᴛ1;
 global using _NON_PAGED_DEBUG_INFO = go.modernc.org.sqlite.lib.sqlite3_package.TNON_PAGED_DEBUG_INFOᴛ1;
 global using _NOTIFYICONDATAA = go.modernc.org.sqlite.lib.sqlite3_package.TNOTIFYICONDATAᴛ1;
 global using _NOTIFYICONDATAW = go.modernc.org.sqlite.lib.sqlite3_package.TNOTIFYICONDATAWᴛ1;
@@ -15089,13 +15089,13 @@ global using _OCSP_SIGNATURE_INFO = go.modernc.org.sqlite.lib.sqlite3_package.TO
 global using _OCSP_SIGNED_REQUEST_INFO = go.modernc.org.sqlite.lib.sqlite3_package.TOCSP_SIGNED_REQUEST_INFOᴛ1;
 global using _OFNOTIFYA = go.modernc.org.sqlite.lib.sqlite3_package.TOFNOTIFYᴛ1;
 global using _OFNOTIFYEXA = go.modernc.org.sqlite.lib.sqlite3_package.TOFNOTIFYEXᴛ1;
-global using _OFNOTIFYEXW = go.modernc.org.sqlite.lib.sqlite3_package.TOFNOTIFYEXWᴛ1;
-global using _OFNOTIFYW = go.modernc.org.sqlite.lib.sqlite3_package.TOFNOTIFYWᴛ1;
+global using _OFNOTIFYEXW = go.modernc.org.sqlite.lib.sqlite3_package.TOFNOTIFYEXᴛ1;
+global using _OFNOTIFYW = go.modernc.org.sqlite.lib.sqlite3_package.TOFNOTIFYᴛ1;
 global using _OFSTRUCT = go.modernc.org.sqlite.lib.sqlite3_package.TOFSTRUCTᴛ1;
 global using _OLESTREAM = go.modernc.org.sqlite.lib.sqlite3_package.TOLESTREAMᴛ1;
 global using _OLESTREAMVTBL = go.modernc.org.sqlite.lib.sqlite3_package.TOLESTREAMVTBLᴛ1;
 global using _OPEN_PRINTER_PROPS_INFOA = go.modernc.org.sqlite.lib.sqlite3_package.TOPEN_PRINTER_PROPS_INFOᴛ1;
-global using _OPEN_PRINTER_PROPS_INFOW = go.modernc.org.sqlite.lib.sqlite3_package.TOPEN_PRINTER_PROPS_INFOWᴛ1;
+global using _OPEN_PRINTER_PROPS_INFOW = go.modernc.org.sqlite.lib.sqlite3_package.TOPEN_PRINTER_PROPS_INFOᴛ1;
 global using _OPEN_VIRTUAL_DISK_PARAMETERS = go.modernc.org.sqlite.lib.sqlite3_package.TOPEN_VIRTUAL_DISK_PARAMETERSᴛ1;
 global using _OPERATION_END_PARAMETERS = go.modernc.org.sqlite.lib.sqlite3_package.TOPERATION_END_PARAMETERSᴛ1;
 global using _OPERATION_START_PARAMETERS = go.modernc.org.sqlite.lib.sqlite3_package.TOPERATION_END_PARAMETERSᴛ1;
@@ -15132,11 +15132,11 @@ global using _PLEX_READ_DATA_REQUEST = go.modernc.org.sqlite.lib.sqlite3_package
 global using _POINTFLOAT = go.modernc.org.sqlite.lib.sqlite3_package.TPOINTFLOATᴛ1;
 global using _POINTL = go.modernc.org.sqlite.lib.sqlite3_package.TPOINTᴛ1;
 global using _PORT_INFO_1A = go.modernc.org.sqlite.lib.sqlite3_package.TDATATYPES_INFO_1ᴛ1;
-global using _PORT_INFO_1W = go.modernc.org.sqlite.lib.sqlite3_package.TDATATYPES_INFO_1Wᴛ1;
+global using _PORT_INFO_1W = go.modernc.org.sqlite.lib.sqlite3_package.TDATATYPES_INFO_1ᴛ1;
 global using _PORT_INFO_2A = go.modernc.org.sqlite.lib.sqlite3_package.TPORT_INFO_2ᴛ1;
-global using _PORT_INFO_2W = go.modernc.org.sqlite.lib.sqlite3_package.TPORT_INFO_2Wᴛ1;
+global using _PORT_INFO_2W = go.modernc.org.sqlite.lib.sqlite3_package.TPORT_INFO_2ᴛ1;
 global using _PORT_INFO_3A = go.modernc.org.sqlite.lib.sqlite3_package.TPORT_INFO_3ᴛ1;
-global using _PORT_INFO_3W = go.modernc.org.sqlite.lib.sqlite3_package.TPORT_INFO_3Wᴛ1;
+global using _PORT_INFO_3W = go.modernc.org.sqlite.lib.sqlite3_package.TPORT_INFO_3ᴛ1;
 global using _POWER_IDLE_RESILIENCY = go.modernc.org.sqlite.lib.sqlite3_package.TPOWER_IDLE_RESILIENCYᴛ1;
 global using _POWER_MONITOR_INVOCATION = go.modernc.org.sqlite.lib.sqlite3_package.TPOWER_MONITOR_INVOCATIONᴛ1;
 global using _POWER_PLATFORM_INFORMATION = go.modernc.org.sqlite.lib.sqlite3_package.TPOWER_PLATFORM_INFORMATIONᴛ1;
@@ -15148,34 +15148,34 @@ global using _POWER_USER_PRESENCE = go.modernc.org.sqlite.lib.sqlite3_package.TP
 global using _PREVENT_MEDIA_REMOVAL = go.modernc.org.sqlite.lib.sqlite3_package.TPREVENT_MEDIA_REMOVALᴛ1;
 global using _PRINTER_CONNECTION_INFO_1 = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTER_CONNECTION_INFO_1ᴛ1;
 global using _PRINTER_DEFAULTSA = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTER_DEFAULTSᴛ1;
-global using _PRINTER_DEFAULTSW = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTER_DEFAULTSWᴛ1;
+global using _PRINTER_DEFAULTSW = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTER_DEFAULTSᴛ1;
 global using _PRINTER_ENUM_VALUESA = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTER_ENUM_VALUESᴛ1;
-global using _PRINTER_ENUM_VALUESW = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTER_ENUM_VALUESWᴛ1;
+global using _PRINTER_ENUM_VALUESW = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTER_ENUM_VALUESᴛ1;
 global using _PRINTER_INFO_1A = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTER_INFO_1ᴛ1;
-global using _PRINTER_INFO_1W = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTER_INFO_1Wᴛ1;
+global using _PRINTER_INFO_1W = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTER_INFO_1ᴛ1;
 global using _PRINTER_INFO_2A = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTER_INFO_2ᴛ1;
-global using _PRINTER_INFO_2W = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTER_INFO_2Wᴛ1;
+global using _PRINTER_INFO_2W = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTER_INFO_2ᴛ1;
 global using _PRINTER_INFO_3 = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTER_INFO_3ᴛ1;
 global using _PRINTER_INFO_4A = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTER_INFO_4ᴛ1;
-global using _PRINTER_INFO_4W = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTER_INFO_4Wᴛ1;
+global using _PRINTER_INFO_4W = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTER_INFO_4ᴛ1;
 global using _PRINTER_INFO_5A = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTER_INFO_5ᴛ1;
-global using _PRINTER_INFO_5W = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTER_INFO_5Wᴛ1;
+global using _PRINTER_INFO_5W = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTER_INFO_5ᴛ1;
 global using _PRINTER_INFO_6 = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTER_INFO_6ᴛ1;
 global using _PRINTER_INFO_7A = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTER_INFO_7ᴛ1;
-global using _PRINTER_INFO_7W = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTER_INFO_7Wᴛ1;
+global using _PRINTER_INFO_7W = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTER_INFO_7ᴛ1;
 global using _PRINTER_INFO_8A = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTER_INFO_8ᴛ1;
-global using _PRINTER_INFO_8W = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTER_INFO_8Wᴛ1;
+global using _PRINTER_INFO_8W = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTER_INFO_8ᴛ1;
 global using _PRINTER_INFO_9A = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTER_INFO_8ᴛ1;
-global using _PRINTER_INFO_9W = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTER_INFO_8Wᴛ1;
+global using _PRINTER_INFO_9W = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTER_INFO_8ᴛ1;
 global using _PRINTER_NOTIFY_INFO = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTER_NOTIFY_INFOᴛ1;
 global using _PRINTER_NOTIFY_INFO_DATA = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTER_NOTIFY_INFO_DATAᴛ1;
 global using _PRINTER_NOTIFY_OPTIONS = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTER_NOTIFY_OPTIONSᴛ1;
 global using _PRINTER_NOTIFY_OPTIONS_TYPE = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTER_NOTIFY_OPTIONS_TYPEᴛ1;
-global using _PRINTER_OPTIONS = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTER_OPTIONSᴛ1;
+global using _PRINTER_OPTIONS = go.modernc.org.sqlite.lib.sqlite3_package.TCMSG_SP3_COMPATIBLE_AUX_INFOᴛ1;
 global using _PRINTPROCESSOR_CAPS_1 = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTPROCESSOR_CAPS_1ᴛ1;
 global using _PRINTPROCESSOR_CAPS_2 = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTPROCESSOR_CAPS_2ᴛ1;
 global using _PRINTPROCESSOR_INFO_1A = go.modernc.org.sqlite.lib.sqlite3_package.TDATATYPES_INFO_1ᴛ1;
-global using _PRINTPROCESSOR_INFO_1W = go.modernc.org.sqlite.lib.sqlite3_package.TDATATYPES_INFO_1Wᴛ1;
+global using _PRINTPROCESSOR_INFO_1W = go.modernc.org.sqlite.lib.sqlite3_package.TDATATYPES_INFO_1ᴛ1;
 global using _PRIVILEGE_SET = go.modernc.org.sqlite.lib.sqlite3_package.TPRIVILEGE_SETᴛ1;
 global using _PRIVKEYVER3 = go.modernc.org.sqlite.lib.sqlite3_package.TDHPRIVKEY_VER3ᴛ1;
 global using _PROCESSOR_GROUP_INFO = go.modernc.org.sqlite.lib.sqlite3_package.TPROCESSOR_GROUP_INFOᴛ1;
@@ -15210,17 +15210,17 @@ global using _PROCESS_MITIGATION_SYSTEM_CALL_FILTER_POLICY = go.modernc.org.sqli
 global using _PROCESS_MITIGATION_USER_SHADOW_STACK_POLICY = go.modernc.org.sqlite.lib.sqlite3_package.TPROCESS_MITIGATION_ASLR_POLICYᴛ1;
 global using _PROCESS_POWER_THROTTLING_STATE = go.modernc.org.sqlite.lib.sqlite3_package.TPROCESS_POWER_THROTTLING_STATEᴛ1;
 global using _PROPSHEETHEADERA = go.modernc.org.sqlite.lib.sqlite3_package.TPROPSHEETHEADERAᴛ1;
-global using _PROPSHEETHEADERW = go.modernc.org.sqlite.lib.sqlite3_package.TPROPSHEETHEADERWᴛ1;
+global using _PROPSHEETHEADERW = go.modernc.org.sqlite.lib.sqlite3_package.TPROPSHEETHEADERAᴛ1;
 global using _PROPSHEETPAGEA = go.modernc.org.sqlite.lib.sqlite3_package.TPROPSHEETPAGEAᴛ1;
 global using _PROPSHEETPAGEA_V1 = go.modernc.org.sqlite.lib.sqlite3_package.TPROPSHEETPAGEA_V1ᴛ1;
 global using _PROPSHEETPAGEA_V2 = go.modernc.org.sqlite.lib.sqlite3_package.TPROPSHEETPAGEA_V2ᴛ1;
-global using _PROPSHEETPAGEW = go.modernc.org.sqlite.lib.sqlite3_package.TPROPSHEETPAGEWᴛ1;
-global using _PROPSHEETPAGEW_V1 = go.modernc.org.sqlite.lib.sqlite3_package.TPROPSHEETPAGEW_V1ᴛ1;
-global using _PROPSHEETPAGEW_V2 = go.modernc.org.sqlite.lib.sqlite3_package.TPROPSHEETPAGEW_V2ᴛ1;
+global using _PROPSHEETPAGEW = go.modernc.org.sqlite.lib.sqlite3_package.TPROPSHEETPAGEAᴛ1;
+global using _PROPSHEETPAGEW_V1 = go.modernc.org.sqlite.lib.sqlite3_package.TPROPSHEETPAGEA_V1ᴛ1;
+global using _PROPSHEETPAGEW_V2 = go.modernc.org.sqlite.lib.sqlite3_package.TPROPSHEETPAGEA_V2ᴛ1;
 global using _PROVIDOR_INFO_1A = go.modernc.org.sqlite.lib.sqlite3_package.TMONITOR_INFO_2ᴛ1;
-global using _PROVIDOR_INFO_1W = go.modernc.org.sqlite.lib.sqlite3_package.TMONITOR_INFO_2Wᴛ1;
+global using _PROVIDOR_INFO_1W = go.modernc.org.sqlite.lib.sqlite3_package.TMONITOR_INFO_2ᴛ1;
 global using _PROVIDOR_INFO_2A = go.modernc.org.sqlite.lib.sqlite3_package.TPROVIDOR_INFO_2ᴛ1;
-global using _PROVIDOR_INFO_2W = go.modernc.org.sqlite.lib.sqlite3_package.TPROVIDOR_INFO_2Wᴛ1;
+global using _PROVIDOR_INFO_2W = go.modernc.org.sqlite.lib.sqlite3_package.TPROVIDOR_INFO_2ᴛ1;
 global using _PROV_ENUMALGS = go.modernc.org.sqlite.lib.sqlite3_package.TPROV_ENUMALGSᴛ1;
 global using _PROV_ENUMALGS_EX = go.modernc.org.sqlite.lib.sqlite3_package.TPROV_ENUMALGS_EXᴛ1;
 global using _PSFEATURE_CUSTPAPER = go.modernc.org.sqlite.lib.sqlite3_package.TPSFEATURE_CUSTPAPERᴛ1;
@@ -15234,9 +15234,9 @@ global using _PVFI = go.uintptr;
 global using _PVFV = go.uintptr;
 global using _QUERY_CHANGES_VIRTUAL_DISK_RANGE = go.modernc.org.sqlite.lib.sqlite3_package.TQUERY_CHANGES_VIRTUAL_DISK_RANGEᴛ1;
 global using _QUERY_SERVICE_CONFIGA = go.modernc.org.sqlite.lib.sqlite3_package.TQUERY_SERVICE_CONFIGᴛ1;
-global using _QUERY_SERVICE_CONFIGW = go.modernc.org.sqlite.lib.sqlite3_package.TQUERY_SERVICE_CONFIGWᴛ1;
+global using _QUERY_SERVICE_CONFIGW = go.modernc.org.sqlite.lib.sqlite3_package.TQUERY_SERVICE_CONFIGᴛ1;
 global using _QUERY_SERVICE_LOCK_STATUSA = go.modernc.org.sqlite.lib.sqlite3_package.TQUERY_SERVICE_LOCK_STATUSᴛ1;
-global using _QUERY_SERVICE_LOCK_STATUSW = go.modernc.org.sqlite.lib.sqlite3_package.TQUERY_SERVICE_LOCK_STATUSWᴛ1;
+global using _QUERY_SERVICE_LOCK_STATUSW = go.modernc.org.sqlite.lib.sqlite3_package.TQUERY_SERVICE_LOCK_STATUSᴛ1;
 global using _QUOTA_LIMITS = go.modernc.org.sqlite.lib.sqlite3_package.TQUOTA_LIMITSᴛ1;
 global using _QUOTA_LIMITS_EX = go.modernc.org.sqlite.lib.sqlite3_package.TQUOTA_LIMITS_EXᴛ1;
 global using _RASTERIZER_STATUS = go.modernc.org.sqlite.lib.sqlite3_package.TRASTERIZER_STATUSᴛ1;
@@ -15250,13 +15250,13 @@ global using _RECTL = go.modernc.org.sqlite.lib.sqlite3_package.TBORDERWIDTHSᴛ
 global using _REDIRECTION_DESCRIPTOR = go.modernc.org.sqlite.lib.sqlite3_package.TREDIRECTION_DESCRIPTORᴛ1;
 global using _REDIRECTION_FUNCTION_DESCRIPTOR = go.modernc.org.sqlite.lib.sqlite3_package.TREDIRECTION_FUNCTION_DESCRIPTORᴛ1;
 global using _REMOTE_NAME_INFOA = go.modernc.org.sqlite.lib.sqlite3_package.TREMOTE_NAME_INFOᴛ1;
-global using _REMOTE_NAME_INFOW = go.modernc.org.sqlite.lib.sqlite3_package.TREMOTE_NAME_INFOWᴛ1;
+global using _REMOTE_NAME_INFOW = go.modernc.org.sqlite.lib.sqlite3_package.TREMOTE_NAME_INFOᴛ1;
 global using _REMSECURITY_ATTRIBUTES = go.modernc.org.sqlite.lib.sqlite3_package.TREMSECURITY_ATTRIBUTESᴛ1;
 global using _REPARSE_GUID_DATA_BUFFER = go.modernc.org.sqlite.lib.sqlite3_package.TREPARSE_GUID_DATA_BUFFERᴛ1;
 global using _REQUEST_OPLOCK_INPUT_BUFFER = go.modernc.org.sqlite.lib.sqlite3_package.TREQUEST_OPLOCK_INPUT_BUFFERᴛ1;
 global using _REQUEST_OPLOCK_OUTPUT_BUFFER = go.modernc.org.sqlite.lib.sqlite3_package.TREQUEST_OPLOCK_OUTPUT_BUFFERᴛ1;
 global using _REQUEST_RAW_ENCRYPTED_DATA = go.modernc.org.sqlite.lib.sqlite3_package.TREQUEST_RAW_ENCRYPTED_DATAᴛ1;
-global using _RESIZE_VIRTUAL_DISK_PARAMETERS = go.modernc.org.sqlite.lib.sqlite3_package.TRESIZE_VIRTUAL_DISK_PARAMETERSᴛ1;
+global using _RESIZE_VIRTUAL_DISK_PARAMETERS = go.modernc.org.sqlite.lib.sqlite3_package.TEXPAND_VIRTUAL_DISK_PARAMETERSᴛ1;
 global using _RESOURCEMANAGER_BASIC_INFORMATION = go.modernc.org.sqlite.lib.sqlite3_package.TRESOURCEMANAGER_BASIC_INFORMATIONᴛ1;
 global using _RESOURCEMANAGER_COMPLETION_INFORMATION = go.modernc.org.sqlite.lib.sqlite3_package.TRESOURCEMANAGER_COMPLETION_INFORMATIONᴛ1;
 global using _RESUME_PERFORMANCE = go.modernc.org.sqlite.lib.sqlite3_package.TRESUME_PERFORMANCEᴛ1;
@@ -15289,7 +15289,7 @@ global using _RPC_SECURITY_QOS_V3_W = go.modernc.org.sqlite.lib.sqlite3_package.
 global using _RPC_SERVER_INTERFACE = go.modernc.org.sqlite.lib.sqlite3_package.TRPC_SERVER_INTERFACEᴛ1;
 global using _RPC_SYNTAX_IDENTIFIER = go.modernc.org.sqlite.lib.sqlite3_package.TRPC_SYNTAX_IDENTIFIERᴛ1;
 global using _RPC_TRANSFER_SYNTAX = go.modernc.org.sqlite.lib.sqlite3_package.TRPC_IF_IDᴛ1;
-global using _RPC_VERSION = go.modernc.org.sqlite.lib.sqlite3_package.TRPC_VERSIONᴛ1;
+global using _RPC_VERSION = go.modernc.org.sqlite.lib.sqlite3_package.TBCRYPT_INTERFACE_VERSIONᴛ1;
 global using _RSAPUBKEY = go.modernc.org.sqlite.lib.sqlite3_package.TRSAPUBKEYᴛ1;
 global using _RTL_BARRIER = go.modernc.org.sqlite.lib.sqlite3_package.TRTL_BARRIERᴛ1;
 global using _RTL_CONDITION_VARIABLE = go.modernc.org.sqlite.lib.sqlite3_package.TCONDITION_VARIABLEᴛ1;
@@ -15317,28 +15317,28 @@ global using _SECURITY_CAPABILITIES = go.modernc.org.sqlite.lib.sqlite3_package.
 global using _SECURITY_DESCRIPTOR = go.modernc.org.sqlite.lib.sqlite3_package.TSECURITY_DESCRIPTORᴛ1;
 global using _SECURITY_DESCRIPTOR_RELATIVE = go.modernc.org.sqlite.lib.sqlite3_package.TSECURITY_DESCRIPTOR_RELATIVEᴛ1;
 global using _SECURITY_QUALITY_OF_SERVICE = go.modernc.org.sqlite.lib.sqlite3_package.TSECURITY_QUALITY_OF_SERVICEᴛ1;
-global using _SEC_WINNT_AUTH_IDENTITY_A = go.modernc.org.sqlite.lib.sqlite3_package.TSEC_WINNT_AUTH_IDENTITY_Aᴛ1;
-global using _SEC_WINNT_AUTH_IDENTITY_W = go.modernc.org.sqlite.lib.sqlite3_package.TSEC_WINNT_AUTH_IDENTITY_Aᴛ1;
+global using _SEC_WINNT_AUTH_IDENTITY_A = go.modernc.org.sqlite.lib.sqlite3_package.TCOAUTHIDENTITYᴛ1;
+global using _SEC_WINNT_AUTH_IDENTITY_W = go.modernc.org.sqlite.lib.sqlite3_package.TCOAUTHIDENTITYᴛ1;
 global using _SENDCMDINPARAMS = go.modernc.org.sqlite.lib.sqlite3_package.TSENDCMDINPARAMSᴛ1;
 global using _SENDCMDOUTPARAMS = go.modernc.org.sqlite.lib.sqlite3_package.TSENDCMDOUTPARAMSᴛ1;
 global using _SERVICE_CONTROL_STATUS_REASON_PARAMSA = go.modernc.org.sqlite.lib.sqlite3_package.TSERVICE_CONTROL_STATUS_REASON_PARAMSᴛ1;
-global using _SERVICE_CONTROL_STATUS_REASON_PARAMSW = go.modernc.org.sqlite.lib.sqlite3_package.TSERVICE_CONTROL_STATUS_REASON_PARAMSWᴛ1;
+global using _SERVICE_CONTROL_STATUS_REASON_PARAMSW = go.modernc.org.sqlite.lib.sqlite3_package.TSERVICE_CONTROL_STATUS_REASON_PARAMSᴛ1;
 global using _SERVICE_DELAYED_AUTO_START_INFO = go.modernc.org.sqlite.lib.sqlite3_package.TSERVICE_DELAYED_AUTO_START_INFOᴛ1;
 global using _SERVICE_DESCRIPTIONA = go.modernc.org.sqlite.lib.sqlite3_package.TSERVICE_DESCRIPTIONᴛ1;
-global using _SERVICE_DESCRIPTIONW = go.modernc.org.sqlite.lib.sqlite3_package.TSERVICE_DESCRIPTIONWᴛ1;
+global using _SERVICE_DESCRIPTIONW = go.modernc.org.sqlite.lib.sqlite3_package.TSERVICE_DESCRIPTIONᴛ1;
 global using _SERVICE_FAILURE_ACTIONSA = go.modernc.org.sqlite.lib.sqlite3_package.TSERVICE_FAILURE_ACTIONSᴛ1;
-global using _SERVICE_FAILURE_ACTIONSW = go.modernc.org.sqlite.lib.sqlite3_package.TSERVICE_FAILURE_ACTIONSWᴛ1;
+global using _SERVICE_FAILURE_ACTIONSW = go.modernc.org.sqlite.lib.sqlite3_package.TSERVICE_FAILURE_ACTIONSᴛ1;
 global using _SERVICE_FAILURE_ACTIONS_FLAG = go.modernc.org.sqlite.lib.sqlite3_package.TSERVICE_FAILURE_ACTIONS_FLAGᴛ1;
 global using _SERVICE_NOTIFYA = go.modernc.org.sqlite.lib.sqlite3_package.TSERVICE_NOTIFYᴛ1;
-global using _SERVICE_NOTIFYW = go.modernc.org.sqlite.lib.sqlite3_package.TSERVICE_NOTIFYWᴛ1;
+global using _SERVICE_NOTIFYW = go.modernc.org.sqlite.lib.sqlite3_package.TSERVICE_NOTIFYᴛ1;
 global using _SERVICE_PRESHUTDOWN_INFO = go.modernc.org.sqlite.lib.sqlite3_package.TSERVICE_PRESHUTDOWN_INFOᴛ1;
 global using _SERVICE_REQUIRED_PRIVILEGES_INFOA = go.modernc.org.sqlite.lib.sqlite3_package.TSERVICE_REQUIRED_PRIVILEGES_INFOᴛ1;
-global using _SERVICE_REQUIRED_PRIVILEGES_INFOW = go.modernc.org.sqlite.lib.sqlite3_package.TSERVICE_REQUIRED_PRIVILEGES_INFOWᴛ1;
+global using _SERVICE_REQUIRED_PRIVILEGES_INFOW = go.modernc.org.sqlite.lib.sqlite3_package.TSERVICE_REQUIRED_PRIVILEGES_INFOᴛ1;
 global using _SERVICE_SID_INFO = go.modernc.org.sqlite.lib.sqlite3_package.TSERVICE_SID_INFOᴛ1;
 global using _SERVICE_STATUS = go.modernc.org.sqlite.lib.sqlite3_package.TSERVICE_STATUSᴛ1;
 global using _SERVICE_STATUS_PROCESS = go.modernc.org.sqlite.lib.sqlite3_package.TSERVICE_STATUS_PROCESSᴛ1;
 global using _SERVICE_TABLE_ENTRYA = go.modernc.org.sqlite.lib.sqlite3_package.TSERVICE_TABLE_ENTRYᴛ1;
-global using _SERVICE_TABLE_ENTRYW = go.modernc.org.sqlite.lib.sqlite3_package.TSERVICE_TABLE_ENTRYWᴛ1;
+global using _SERVICE_TABLE_ENTRYW = go.modernc.org.sqlite.lib.sqlite3_package.TSERVICE_TABLE_ENTRYᴛ1;
 global using _SESSION_BUFFER = go.modernc.org.sqlite.lib.sqlite3_package.TSESSION_BUFFERᴛ1;
 global using _SESSION_HEADER = go.modernc.org.sqlite.lib.sqlite3_package.TSESSION_HEADERᴛ1;
 global using _SET_PARTITION_INFORMATION = go.modernc.org.sqlite.lib.sqlite3_package.TSET_PARTITION_INFORMATIONᴛ1;
@@ -15350,13 +15350,13 @@ global using _SE_IMPERSONATION_STATE = go.modernc.org.sqlite.lib.sqlite3_package
 global using _SE_SECURITY_DESCRIPTOR = go.modernc.org.sqlite.lib.sqlite3_package.TSE_SECURITY_DESCRIPTORᴛ1;
 global using _SHCREATEPROCESSINFOW = go.modernc.org.sqlite.lib.sqlite3_package.TSHCREATEPROCESSINFOWᴛ1;
 global using _SHELLEXECUTEINFOA = go.modernc.org.sqlite.lib.sqlite3_package.TSHELLEXECUTEINFOᴛ1;
-global using _SHELLEXECUTEINFOW = go.modernc.org.sqlite.lib.sqlite3_package.TSHELLEXECUTEINFOWᴛ1;
+global using _SHELLEXECUTEINFOW = go.modernc.org.sqlite.lib.sqlite3_package.TSHELLEXECUTEINFOᴛ1;
 global using _SHFILEINFOA = go.modernc.org.sqlite.lib.sqlite3_package.TSHFILEINFOᴛ1;
 global using _SHFILEINFOW = go.modernc.org.sqlite.lib.sqlite3_package.TSHFILEINFOWᴛ1;
 global using _SHFILEOPSTRUCTA = go.modernc.org.sqlite.lib.sqlite3_package.TSHFILEOPSTRUCTᴛ1;
-global using _SHFILEOPSTRUCTW = go.modernc.org.sqlite.lib.sqlite3_package.TSHFILEOPSTRUCTWᴛ1;
+global using _SHFILEOPSTRUCTW = go.modernc.org.sqlite.lib.sqlite3_package.TSHFILEOPSTRUCTᴛ1;
 global using _SHNAMEMAPPINGA = go.modernc.org.sqlite.lib.sqlite3_package.TSHNAMEMAPPINGᴛ1;
-global using _SHNAMEMAPPINGW = go.modernc.org.sqlite.lib.sqlite3_package.TSHNAMEMAPPINGWᴛ1;
+global using _SHNAMEMAPPINGW = go.modernc.org.sqlite.lib.sqlite3_package.TSHNAMEMAPPINGᴛ1;
 global using _SHORT_SIZEDARR = go.modernc.org.sqlite.lib.sqlite3_package.TBYTE_SIZEDARRᴛ1;
 global using _SHQUERYRBINFO = go.modernc.org.sqlite.lib.sqlite3_package.TSHQUERYRBINFOᴛ1;
 global using _SHRINK_VOLUME_INFORMATION = go.modernc.org.sqlite.lib.sqlite3_package.TSHRINK_VOLUME_INFORMATIONᴛ1;
@@ -15376,8 +15376,8 @@ global using _SSL_KEY_PIN_EXTRA_CERT_CHAIN_POLICY_PARA = go.modernc.org.sqlite.l
 global using _SSL_KEY_PIN_EXTRA_CERT_CHAIN_POLICY_STATUS = go.modernc.org.sqlite.lib.sqlite3_package.TSSL_KEY_PIN_EXTRA_CERT_CHAIN_POLICY_STATUSᴛ1;
 global using _STARTUPINFOA = go.modernc.org.sqlite.lib.sqlite3_package.TSTARTUPINFOᴛ1;
 global using _STARTUPINFOEXA = go.modernc.org.sqlite.lib.sqlite3_package.TSTARTUPINFOEXᴛ1;
-global using _STARTUPINFOEXW = go.modernc.org.sqlite.lib.sqlite3_package.TSTARTUPINFOEXWᴛ1;
-global using _STARTUPINFOW = go.modernc.org.sqlite.lib.sqlite3_package.TSTARTUPINFOWᴛ1;
+global using _STARTUPINFOEXW = go.modernc.org.sqlite.lib.sqlite3_package.TSTARTUPINFOEXᴛ1;
+global using _STARTUPINFOW = go.modernc.org.sqlite.lib.sqlite3_package.TSTARTUPINFOᴛ1;
 global using _STGMEDIUM_UNION = go.modernc.org.sqlite.lib.sqlite3_package.T_STGMEDIUM_UNIONᴛ1;
 global using _STORAGE_ACCESS_ALIGNMENT_DESCRIPTOR = go.modernc.org.sqlite.lib.sqlite3_package.TSTORAGE_ACCESS_ALIGNMENT_DESCRIPTORᴛ1;
 global using _STORAGE_ADAPTER_DESCRIPTOR = go.modernc.org.sqlite.lib.sqlite3_package.TSTORAGE_ADAPTER_DESCRIPTORᴛ1;
@@ -15442,7 +15442,7 @@ global using _SYSTEM_PROCESSOR_CYCLE_TIME_INFORMATION = go.modernc.org.sqlite.li
 global using _SYSTEM_RESOURCE_ATTRIBUTE_ACE = go.modernc.org.sqlite.lib.sqlite3_package.TACCESS_ALLOWED_ACEᴛ1;
 global using _SYSTEM_SCOPED_POLICY_ID_ACE = go.modernc.org.sqlite.lib.sqlite3_package.TACCESS_ALLOWED_ACEᴛ1;
 global using _SYSTEM_SUPPORTED_PROCESSOR_ARCHITECTURES_INFORMATION = go.modernc.org.sqlite.lib.sqlite3_package.TDISPLAYCONFIG_GET_ADVANCED_COLOR_INFOᴛ1_F__ccgo1_20_F__ccgo0_0;
-global using _TAKE_SNAPSHOT_VHDSET_PARAMETERS = go.modernc.org.sqlite.lib.sqlite3_package.TTAKE_SNAPSHOT_VHDSET_PARAMETERSᴛ1;
+global using _TAKE_SNAPSHOT_VHDSET_PARAMETERS = go.modernc.org.sqlite.lib.sqlite3_package.TDELETE_SNAPSHOT_VHDSET_PARAMETERSᴛ1;
 global using _TAPE_CREATE_PARTITION = go.modernc.org.sqlite.lib.sqlite3_package.TTAPE_CREATE_PARTITIONᴛ1;
 global using _TAPE_ERASE = go.modernc.org.sqlite.lib.sqlite3_package.TTAPE_ERASEᴛ1;
 global using _TAPE_GET_DRIVE_PARAMETERS = go.modernc.org.sqlite.lib.sqlite3_package.TTAPE_GET_DRIVE_PARAMETERSᴛ1;
@@ -15519,7 +15519,7 @@ global using _TXFS_WRITE_BACKUP_INFORMATION = go.modernc.org.sqlite.lib.sqlite3_
 global using _ULARGE_INTEGER = go.modernc.org.sqlite.lib.sqlite3_package.TULARGE_INTEGERᴛ1;
 global using _UMS_CREATE_THREAD_ATTRIBUTES = go.modernc.org.sqlite.lib.sqlite3_package.TUMS_CREATE_THREAD_ATTRIBUTESᴛ1;
 global using _UNIVERSAL_NAME_INFOA = go.modernc.org.sqlite.lib.sqlite3_package.TUNIVERSAL_NAME_INFOᴛ1;
-global using _UNIVERSAL_NAME_INFOW = go.modernc.org.sqlite.lib.sqlite3_package.TUNIVERSAL_NAME_INFOWᴛ1;
+global using _UNIVERSAL_NAME_INFOW = go.modernc.org.sqlite.lib.sqlite3_package.TUNIVERSAL_NAME_INFOᴛ1;
 global using _UNLOAD_DLL_DEBUG_INFO = go.modernc.org.sqlite.lib.sqlite3_package.TUNLOAD_DLL_DEBUG_INFOᴛ1;
 global using _USER_MARSHAL_CB = go.modernc.org.sqlite.lib.sqlite3_package.TUSER_MARSHAL_CBᴛ1;
 global using _USER_MARSHAL_ROUTINE_QUADRUPLE = go.modernc.org.sqlite.lib.sqlite3_package.TUSER_MARSHAL_ROUTINE_QUADRUPLEᴛ1;
@@ -15723,7 +15723,7 @@ global using _cpinfo = go.modernc.org.sqlite.lib.sqlite3_package.TCPINFOᴛ1;
 global using _cpinfoexA = go.modernc.org.sqlite.lib.sqlite3_package.TCPINFOEXᴛ1;
 global using _cpinfoexW = go.modernc.org.sqlite.lib.sqlite3_package.TCPINFOEXWᴛ1;
 global using _currencyfmtA = go.modernc.org.sqlite.lib.sqlite3_package.TCURRENCYFMTᴛ1;
-global using _currencyfmtW = go.modernc.org.sqlite.lib.sqlite3_package.TCURRENCYFMTWᴛ1;
+global using _currencyfmtW = go.modernc.org.sqlite.lib.sqlite3_package.TCURRENCYFMTᴛ1;
 global using _dev_t = uint;
 global using _devicemodeA = go.modernc.org.sqlite.lib.sqlite3_package.TDEVMODEᴛ1;
 global using _devicemodeW = go.modernc.org.sqlite.lib.sqlite3_package.TDEVMODEWᴛ1;
@@ -15740,14 +15740,14 @@ global using _mode_t = ushort;
 global using _nlsversioninfo = go.modernc.org.sqlite.lib.sqlite3_package.TNLSVERSIONINFOᴛ1;
 global using _nlsversioninfoex = go.modernc.org.sqlite.lib.sqlite3_package.TNLSVERSIONINFOᴛ1;
 global using _numberfmtA = go.modernc.org.sqlite.lib.sqlite3_package.TNUMBERFMTᴛ1;
-global using _numberfmtW = go.modernc.org.sqlite.lib.sqlite3_package.TNUMBERFMTWᴛ1;
+global using _numberfmtW = go.modernc.org.sqlite.lib.sqlite3_package.TNUMBERFMTᴛ1;
 global using _off64_t = long;
 global using _off_t = int;
 global using _onexit_t = go.uintptr;
 global using _onexit_table_t = go.modernc.org.sqlite.lib.sqlite3_package.T_onexit_table_tᴛ1;
 global using _pid_t = long;
 global using _purecall_handler = go.uintptr;
-global using _remoteMETAFILEPICT = go.modernc.org.sqlite.lib.sqlite3_package.TremoteMETAFILEPICTᴛ1;
+global using _remoteMETAFILEPICT = go.modernc.org.sqlite.lib.sqlite3_package.TMETAFILEPICTᴛ1;
 global using _sigset_t = ulong;
 global using _tagADVF = int;
 global using _tagAR_STATE = int;
@@ -15852,11 +15852,11 @@ global using _userBITMAP = go.modernc.org.sqlite.lib.sqlite3_package.TuserBITMAP
 global using _userCLIPFORMAT = go.modernc.org.sqlite.lib.sqlite3_package.TuserCLIPFORMATᴛ1;
 global using _userFLAG_STGMEDIUM = go.modernc.org.sqlite.lib.sqlite3_package.TuserFLAG_STGMEDIUMᴛ1;
 global using _userHBITMAP = go.modernc.org.sqlite.lib.sqlite3_package.TuserHBITMAPᴛ1;
-global using _userHENHMETAFILE = go.modernc.org.sqlite.lib.sqlite3_package.TuserHENHMETAFILEᴛ1;
-global using _userHGLOBAL = go.modernc.org.sqlite.lib.sqlite3_package.TuserHGLOBALᴛ1;
-global using _userHMETAFILE = go.modernc.org.sqlite.lib.sqlite3_package.TuserHMETAFILEᴛ1;
-global using _userHMETAFILEPICT = go.modernc.org.sqlite.lib.sqlite3_package.TuserHMETAFILEPICTᴛ1;
-global using _userHPALETTE = go.modernc.org.sqlite.lib.sqlite3_package.TuserHPALETTEᴛ1;
+global using _userHENHMETAFILE = go.modernc.org.sqlite.lib.sqlite3_package.TuserHBITMAPᴛ1;
+global using _userHGLOBAL = go.modernc.org.sqlite.lib.sqlite3_package.TuserHBITMAPᴛ1;
+global using _userHMETAFILE = go.modernc.org.sqlite.lib.sqlite3_package.TuserHBITMAPᴛ1;
+global using _userHMETAFILEPICT = go.modernc.org.sqlite.lib.sqlite3_package.TuserHBITMAPᴛ1;
+global using _userHPALETTE = go.modernc.org.sqlite.lib.sqlite3_package.TuserHBITMAPᴛ1;
 global using _userSTGMEDIUM = go.modernc.org.sqlite.lib.sqlite3_package.TuserSTGMEDIUMᴛ1;
 global using _wireBRECORD = go.modernc.org.sqlite.lib.sqlite3_package.T_wireBRECORDᴛ1;
 global using _wireSAFEARRAY = go.modernc.org.sqlite.lib.sqlite3_package.T_wireSAFEARRAYᴛ1;
@@ -15896,8 +15896,8 @@ global using provider_info = go.modernc.org.sqlite.lib.sqlite3_package.TREG_PROV
 global using pthreadlocinfo = go.uintptr;
 global using pthreadmbcinfo = go.uintptr;
 global using pvalueA = go.modernc.org.sqlite.lib.sqlite3_package.TPVALUEᴛ1;
-global using pvalueW = go.modernc.org.sqlite.lib.sqlite3_package.TPVALUEWᴛ1;
-global using remoteMETAFILEPICT = go.modernc.org.sqlite.lib.sqlite3_package.TremoteMETAFILEPICTᴛ1;
+global using pvalueW = go.modernc.org.sqlite.lib.sqlite3_package.TPVALUEᴛ1;
+global using remoteMETAFILEPICT = go.modernc.org.sqlite.lib.sqlite3_package.TMETAFILEPICTᴛ1;
 global using servent = go.modernc.org.sqlite.lib.sqlite3_package.TSERVENTᴛ1;
 global using sockaddr_in = go.modernc.org.sqlite.lib.sqlite3_package.TSOCKADDR_INᴛ1;
 global using tMIXERCONTROLDETAILS = go.modernc.org.sqlite.lib.sqlite3_package.TMIXERCONTROLDETAILSᴛ1;
@@ -15924,7 +15924,7 @@ global using tagABORTPATH = go.modernc.org.sqlite.lib.sqlite3_package.TEMRABORTP
 global using tagACCEL = go.modernc.org.sqlite.lib.sqlite3_package.TACCELᴛ1;
 global using tagACCESSTIMEOUT = go.modernc.org.sqlite.lib.sqlite3_package.TACCESSTIMEOUTᴛ1;
 global using tagACTCTXA = go.modernc.org.sqlite.lib.sqlite3_package.TACTCTXᴛ1;
-global using tagACTCTXW = go.modernc.org.sqlite.lib.sqlite3_package.TACTCTXWᴛ1;
+global using tagACTCTXW = go.modernc.org.sqlite.lib.sqlite3_package.TACTCTXᴛ1;
 global using tagACTCTX_SECTION_KEYED_DATA = go.modernc.org.sqlite.lib.sqlite3_package.TACTCTX_SECTION_KEYED_DATAᴛ1;
 global using tagACTCTX_SECTION_KEYED_DATA_2600 = go.modernc.org.sqlite.lib.sqlite3_package.TACTCTX_SECTION_KEYED_DATA_2600ᴛ1;
 global using tagACTCTX_SECTION_KEYED_DATA_ASSEMBLY_METADATA = go.modernc.org.sqlite.lib.sqlite3_package.TACTCTX_SECTION_KEYED_DATA_ASSEMBLY_METADATAᴛ1;
@@ -15983,9 +15983,9 @@ global using tagCBT_CREATEWNDW = go.modernc.org.sqlite.lib.sqlite3_package.TCBT_
 global using tagCHANGEFILTERSTRUCT = go.modernc.org.sqlite.lib.sqlite3_package.TCHANGEFILTERSTRUCTᴛ1;
 global using tagCHARSETINFO = go.modernc.org.sqlite.lib.sqlite3_package.TCHARSETINFOᴛ1;
 global using tagCHOOSECOLORA = go.modernc.org.sqlite.lib.sqlite3_package.TCHOOSECOLORᴛ1;
-global using tagCHOOSECOLORW = go.modernc.org.sqlite.lib.sqlite3_package.TCHOOSECOLORWᴛ1;
+global using tagCHOOSECOLORW = go.modernc.org.sqlite.lib.sqlite3_package.TCHOOSECOLORᴛ1;
 global using tagCHOOSEFONTA = go.modernc.org.sqlite.lib.sqlite3_package.TCHOOSEFONTᴛ1;
-global using tagCHOOSEFONTW = go.modernc.org.sqlite.lib.sqlite3_package.TCHOOSEFONTWᴛ1;
+global using tagCHOOSEFONTW = go.modernc.org.sqlite.lib.sqlite3_package.TCHOOSEFONTᴛ1;
 global using tagCIEXYZ = go.modernc.org.sqlite.lib.sqlite3_package.TCIEXYZᴛ1;
 global using tagCLEANLOCALSTORAGE = go.modernc.org.sqlite.lib.sqlite3_package.TCLEANLOCALSTORAGEᴛ1;
 global using tagCLIENTCREATESTRUCT = go.modernc.org.sqlite.lib.sqlite3_package.TCLIENTCREATESTRUCTᴛ1;
@@ -16000,7 +16000,7 @@ global using tagCONVCONTEXT = go.modernc.org.sqlite.lib.sqlite3_package.TCONVCON
 global using tagCONVINFO = go.modernc.org.sqlite.lib.sqlite3_package.TCONVINFOᴛ1;
 global using tagCOPYDATASTRUCT = go.modernc.org.sqlite.lib.sqlite3_package.TCOPYDATASTRUCTᴛ1;
 global using tagCREATESTRUCTA = go.modernc.org.sqlite.lib.sqlite3_package.TCREATESTRUCTᴛ1;
-global using tagCREATESTRUCTW = go.modernc.org.sqlite.lib.sqlite3_package.TCREATESTRUCTWᴛ1;
+global using tagCREATESTRUCTW = go.modernc.org.sqlite.lib.sqlite3_package.TCREATESTRUCTᴛ1;
 global using tagCRGB = go.modernc.org.sqlite.lib.sqlite3_package.TCRGBᴛ1;
 global using tagCSPLATFORM = go.modernc.org.sqlite.lib.sqlite3_package.TCSPLATFORMᴛ1;
 global using tagCURSORINFO = go.modernc.org.sqlite.lib.sqlite3_package.TCURSORINFOᴛ1;
@@ -16111,12 +16111,12 @@ global using tagEXTLOGPEN = go.modernc.org.sqlite.lib.sqlite3_package.TEXTLOGPEN
 global using tagEXTLOGPEN32 = go.modernc.org.sqlite.lib.sqlite3_package.TEXTLOGPEN32ᴛ1;
 global using tagFILTERKEYS = go.modernc.org.sqlite.lib.sqlite3_package.TFILTERKEYSᴛ1;
 global using tagFINDREPLACEA = go.modernc.org.sqlite.lib.sqlite3_package.TFINDREPLACEᴛ1;
-global using tagFINDREPLACEW = go.modernc.org.sqlite.lib.sqlite3_package.TFINDREPLACEWᴛ1;
+global using tagFINDREPLACEW = go.modernc.org.sqlite.lib.sqlite3_package.TFINDREPLACEᴛ1;
 global using tagFONTSIGNATURE = go.modernc.org.sqlite.lib.sqlite3_package.TFONTSIGNATUREᴛ1;
 global using tagFORMATETC = go.modernc.org.sqlite.lib.sqlite3_package.TFORMATETCᴛ1;
 global using tagFUNCDESC = go.modernc.org.sqlite.lib.sqlite3_package.TFUNCDESCᴛ1;
 global using tagGCP_RESULTSA = go.modernc.org.sqlite.lib.sqlite3_package.TGCP_RESULTSᴛ1;
-global using tagGCP_RESULTSW = go.modernc.org.sqlite.lib.sqlite3_package.TGCP_RESULTSWᴛ1;
+global using tagGCP_RESULTSW = go.modernc.org.sqlite.lib.sqlite3_package.TGCP_RESULTSᴛ1;
 global using tagGESTURECONFIG = go.modernc.org.sqlite.lib.sqlite3_package.TGESTURECONFIGᴛ1;
 global using tagGESTUREINFO = go.modernc.org.sqlite.lib.sqlite3_package.TGESTUREINFOᴛ1;
 global using tagGESTURENOTIFYSTRUCT = go.modernc.org.sqlite.lib.sqlite3_package.TGESTURENOTIFYSTRUCTᴛ1;
@@ -16129,7 +16129,7 @@ global using tagHELPINFO = go.modernc.org.sqlite.lib.sqlite3_package.THELPINFO�
 global using tagHELPWININFOA = go.modernc.org.sqlite.lib.sqlite3_package.THELPWININFOᴛ1;
 global using tagHELPWININFOW = go.modernc.org.sqlite.lib.sqlite3_package.THELPWININFOWᴛ1;
 global using tagHIGHCONTRASTA = go.modernc.org.sqlite.lib.sqlite3_package.THIGHCONTRASTᴛ1;
-global using tagHIGHCONTRASTW = go.modernc.org.sqlite.lib.sqlite3_package.THIGHCONTRASTWᴛ1;
+global using tagHIGHCONTRASTW = go.modernc.org.sqlite.lib.sqlite3_package.THIGHCONTRASTᴛ1;
 global using tagHSZPAIR = go.modernc.org.sqlite.lib.sqlite3_package.THSZPAIRᴛ1;
 global using tagHW_PROFILE_INFOA = go.modernc.org.sqlite.lib.sqlite3_package.THW_PROFILE_INFOᴛ1;
 global using tagHW_PROFILE_INFOW = go.modernc.org.sqlite.lib.sqlite3_package.THW_PROFILE_INFOWᴛ1;
@@ -16167,58 +16167,58 @@ global using tagLOGFONTW = go.modernc.org.sqlite.lib.sqlite3_package.TLOGFONTW�
 global using tagLOGPALETTE = go.modernc.org.sqlite.lib.sqlite3_package.TLOGPALETTEᴛ1;
 global using tagLOGPEN = go.modernc.org.sqlite.lib.sqlite3_package.TLOGPENᴛ1;
 global using tagMCI_ANIM_OPEN_PARMSA = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_ANIM_OPEN_PARMSᴛ1;
-global using tagMCI_ANIM_OPEN_PARMSW = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_ANIM_OPEN_PARMSWᴛ1;
+global using tagMCI_ANIM_OPEN_PARMSW = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_ANIM_OPEN_PARMSᴛ1;
 global using tagMCI_ANIM_PLAY_PARMS = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_ANIM_PLAY_PARMSᴛ1;
 global using tagMCI_ANIM_RECT_PARMS = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_ANIM_RECT_PARMSᴛ1;
 global using tagMCI_ANIM_STEP_PARMS = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_ANIM_STEP_PARMSᴛ1;
 global using tagMCI_ANIM_UPDATE_PARMS = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_ANIM_UPDATE_PARMSᴛ1;
 global using tagMCI_ANIM_WINDOW_PARMSA = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_ANIM_WINDOW_PARMSᴛ1;
-global using tagMCI_ANIM_WINDOW_PARMSW = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_ANIM_WINDOW_PARMSWᴛ1;
+global using tagMCI_ANIM_WINDOW_PARMSW = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_ANIM_WINDOW_PARMSᴛ1;
 global using tagMCI_BREAK_PARMS = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_BREAK_PARMSᴛ1;
 global using tagMCI_GENERIC_PARMS = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_GENERIC_PARMSᴛ1;
 global using tagMCI_GETDEVCAPS_PARMS = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_GETDEVCAPS_PARMSᴛ1;
 global using tagMCI_INFO_PARMSA = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_INFO_PARMSᴛ1;
-global using tagMCI_INFO_PARMSW = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_INFO_PARMSWᴛ1;
+global using tagMCI_INFO_PARMSW = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_INFO_PARMSᴛ1;
 global using tagMCI_LOAD_PARMSA = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_LOAD_PARMSᴛ1;
-global using tagMCI_LOAD_PARMSW = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_LOAD_PARMSWᴛ1;
+global using tagMCI_LOAD_PARMSW = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_LOAD_PARMSᴛ1;
 global using tagMCI_OPEN_PARMSA = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_OPEN_PARMSᴛ1;
-global using tagMCI_OPEN_PARMSW = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_OPEN_PARMSWᴛ1;
+global using tagMCI_OPEN_PARMSW = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_OPEN_PARMSᴛ1;
 global using tagMCI_OVLY_LOAD_PARMSA = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_OVLY_LOAD_PARMSᴛ1;
-global using tagMCI_OVLY_LOAD_PARMSW = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_OVLY_LOAD_PARMSWᴛ1;
+global using tagMCI_OVLY_LOAD_PARMSW = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_OVLY_LOAD_PARMSᴛ1;
 global using tagMCI_OVLY_OPEN_PARMSA = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_ANIM_OPEN_PARMSᴛ1;
-global using tagMCI_OVLY_OPEN_PARMSW = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_ANIM_OPEN_PARMSWᴛ1;
+global using tagMCI_OVLY_OPEN_PARMSW = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_ANIM_OPEN_PARMSᴛ1;
 global using tagMCI_OVLY_RECT_PARMS = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_ANIM_RECT_PARMSᴛ1;
 global using tagMCI_OVLY_SAVE_PARMSA = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_OVLY_LOAD_PARMSᴛ1;
-global using tagMCI_OVLY_SAVE_PARMSW = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_OVLY_LOAD_PARMSWᴛ1;
+global using tagMCI_OVLY_SAVE_PARMSW = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_OVLY_LOAD_PARMSᴛ1;
 global using tagMCI_OVLY_WINDOW_PARMSA = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_ANIM_WINDOW_PARMSᴛ1;
-global using tagMCI_OVLY_WINDOW_PARMSW = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_ANIM_WINDOW_PARMSWᴛ1;
+global using tagMCI_OVLY_WINDOW_PARMSW = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_ANIM_WINDOW_PARMSᴛ1;
 global using tagMCI_PLAY_PARMS = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_PLAY_PARMSᴛ1;
 global using tagMCI_RECORD_PARMS = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_PLAY_PARMSᴛ1;
 global using tagMCI_SAVE_PARMSA = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_LOAD_PARMSᴛ1;
-global using tagMCI_SAVE_PARMSW = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_LOAD_PARMSWᴛ1;
+global using tagMCI_SAVE_PARMSW = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_LOAD_PARMSᴛ1;
 global using tagMCI_SEEK_PARMS = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_SEEK_PARMSᴛ1;
 global using tagMCI_SEQ_SET_PARMS = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_SEQ_SET_PARMSᴛ1;
 global using tagMCI_SET_PARMS = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_SET_PARMSᴛ1;
 global using tagMCI_STATUS_PARMS = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_STATUS_PARMSᴛ1;
 global using tagMCI_SYSINFO_PARMSA = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_SYSINFO_PARMSᴛ1;
-global using tagMCI_SYSINFO_PARMSW = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_SYSINFO_PARMSWᴛ1;
+global using tagMCI_SYSINFO_PARMSW = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_SYSINFO_PARMSᴛ1;
 global using tagMCI_VD_ESCAPE_PARMSA = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_VD_ESCAPE_PARMSᴛ1;
-global using tagMCI_VD_ESCAPE_PARMSW = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_VD_ESCAPE_PARMSWᴛ1;
+global using tagMCI_VD_ESCAPE_PARMSW = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_VD_ESCAPE_PARMSᴛ1;
 global using tagMCI_VD_PLAY_PARMS = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_ANIM_PLAY_PARMSᴛ1;
 global using tagMCI_VD_STEP_PARMS = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_ANIM_STEP_PARMSᴛ1;
 global using tagMCI_WAVE_DELETE_PARMS = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_PLAY_PARMSᴛ1;
 global using tagMCI_WAVE_OPEN_PARMSA = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_WAVE_OPEN_PARMSᴛ1;
-global using tagMCI_WAVE_OPEN_PARMSW = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_WAVE_OPEN_PARMSWᴛ1;
+global using tagMCI_WAVE_OPEN_PARMSW = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_WAVE_OPEN_PARMSᴛ1;
 global using tagMCI_WAVE_SET_PARMS = go.modernc.org.sqlite.lib.sqlite3_package.TMCI_WAVE_SET_PARMSᴛ1;
 global using tagMDICREATESTRUCTA = go.modernc.org.sqlite.lib.sqlite3_package.TMDICREATESTRUCTᴛ1;
-global using tagMDICREATESTRUCTW = go.modernc.org.sqlite.lib.sqlite3_package.TMDICREATESTRUCTWᴛ1;
+global using tagMDICREATESTRUCTW = go.modernc.org.sqlite.lib.sqlite3_package.TMDICREATESTRUCTᴛ1;
 global using tagMDINEXTMENU = go.modernc.org.sqlite.lib.sqlite3_package.TMDINEXTMENUᴛ1;
 global using tagMEASUREITEMSTRUCT = go.modernc.org.sqlite.lib.sqlite3_package.TMEASUREITEMSTRUCTᴛ1;
 global using tagMENUBARINFO = go.modernc.org.sqlite.lib.sqlite3_package.TMENUBARINFOᴛ1;
 global using tagMENUGETOBJECTINFO = go.modernc.org.sqlite.lib.sqlite3_package.TMENUGETOBJECTINFOᴛ1;
 global using tagMENUINFO = go.modernc.org.sqlite.lib.sqlite3_package.TMENUINFOᴛ1;
 global using tagMENUITEMINFOA = go.modernc.org.sqlite.lib.sqlite3_package.TMENUITEMINFOᴛ1;
-global using tagMENUITEMINFOW = go.modernc.org.sqlite.lib.sqlite3_package.TMENUITEMINFOWᴛ1;
+global using tagMENUITEMINFOW = go.modernc.org.sqlite.lib.sqlite3_package.TMENUITEMINFOᴛ1;
 global using tagMETAFILEPICT = go.modernc.org.sqlite.lib.sqlite3_package.TMETAFILEPICTᴛ1;
 global using tagMETAHEADER = go.modernc.org.sqlite.lib.sqlite3_package.TMETAHEADERᴛ1;
 global using tagMETARECORD = go.modernc.org.sqlite.lib.sqlite3_package.TMETARECORDᴛ1;
@@ -16243,7 +16243,7 @@ global using tagMIXERCONTROLDETAILS_LISTTEXTW = go.modernc.org.sqlite.lib.sqlite
 global using tagMIXERCONTROLW = go.modernc.org.sqlite.lib.sqlite3_package.TMIXERCONTROLWᴛ1;
 global using tagMIXERLINEA = go.modernc.org.sqlite.lib.sqlite3_package.TMIXERLINEᴛ1;
 global using tagMIXERLINECONTROLSA = go.modernc.org.sqlite.lib.sqlite3_package.TMIXERLINECONTROLSᴛ1;
-global using tagMIXERLINECONTROLSW = go.modernc.org.sqlite.lib.sqlite3_package.TMIXERLINECONTROLSWᴛ1;
+global using tagMIXERLINECONTROLSW = go.modernc.org.sqlite.lib.sqlite3_package.TMIXERLINECONTROLSᴛ1;
 global using tagMIXERLINEW = go.modernc.org.sqlite.lib.sqlite3_package.TMIXERLINEWᴛ1;
 global using tagMONCBSTRUCT = go.modernc.org.sqlite.lib.sqlite3_package.TMONCBSTRUCTᴛ1;
 global using tagMONCONVSTRUCT = go.modernc.org.sqlite.lib.sqlite3_package.TMONCONVSTRUCTᴛ1;
@@ -16262,7 +16262,7 @@ global using tagMOUSEKEYS = go.modernc.org.sqlite.lib.sqlite3_package.TMOUSEKEYS
 global using tagMOUSEMOVEPOINT = go.modernc.org.sqlite.lib.sqlite3_package.TMOUSEMOVEPOINTᴛ1;
 global using tagMSG = go.modernc.org.sqlite.lib.sqlite3_package.TMSGᴛ1;
 global using tagMSGBOXPARAMSA = go.modernc.org.sqlite.lib.sqlite3_package.TMSGBOXPARAMSᴛ1;
-global using tagMSGBOXPARAMSW = go.modernc.org.sqlite.lib.sqlite3_package.TMSGBOXPARAMSWᴛ1;
+global using tagMSGBOXPARAMSW = go.modernc.org.sqlite.lib.sqlite3_package.TMSGBOXPARAMSᴛ1;
 global using tagMSLLHOOKSTRUCT = go.modernc.org.sqlite.lib.sqlite3_package.TMSLLHOOKSTRUCTᴛ1;
 global using tagMULTIKEYHELPA = go.modernc.org.sqlite.lib.sqlite3_package.TMULTIKEYHELPᴛ1;
 global using tagMULTIKEYHELPW = go.modernc.org.sqlite.lib.sqlite3_package.TMULTIKEYHELPWᴛ1;
@@ -16278,9 +16278,9 @@ global using tagNONCLIENTMETRICSA = go.modernc.org.sqlite.lib.sqlite3_package.TN
 global using tagNONCLIENTMETRICSW = go.modernc.org.sqlite.lib.sqlite3_package.TNONCLIENTMETRICSWᴛ1;
 global using tagOBJECTDESCRIPTOR = go.modernc.org.sqlite.lib.sqlite3_package.TLINKSRCDESCRIPTORᴛ1;
 global using tagOFNA = go.modernc.org.sqlite.lib.sqlite3_package.TOPENFILENAMEᴛ1;
-global using tagOFNW = go.modernc.org.sqlite.lib.sqlite3_package.TOPENFILENAMEWᴛ1;
+global using tagOFNW = go.modernc.org.sqlite.lib.sqlite3_package.TOPENFILENAMEᴛ1;
 global using tagOFN_NT4A = go.modernc.org.sqlite.lib.sqlite3_package.TOPENFILENAME_NT4ᴛ1;
-global using tagOFN_NT4W = go.modernc.org.sqlite.lib.sqlite3_package.TOPENFILENAME_NT4Wᴛ1;
+global using tagOFN_NT4W = go.modernc.org.sqlite.lib.sqlite3_package.TOPENFILENAME_NT4ᴛ1;
 global using tagOIFI = go.modernc.org.sqlite.lib.sqlite3_package.TOLEINPLACEFRAMEINFOᴛ1;
 global using tagOLEVERB = go.modernc.org.sqlite.lib.sqlite3_package.TOLEVERBᴛ1;
 global using tagOleMenuGroupWidths = go.modernc.org.sqlite.lib.sqlite3_package.TOLEMENUGROUPWIDTHSᴛ1;
@@ -16292,8 +16292,8 @@ global using tagPARAMDESC = go.modernc.org.sqlite.lib.sqlite3_package.TPARAMDESC
 global using tagPARAMDESCEX = go.modernc.org.sqlite.lib.sqlite3_package.TPARAMDESCEXᴛ1;
 global using tagPDA = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTDLGᴛ1;
 global using tagPDEXA = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTDLGEXᴛ1;
-global using tagPDEXW = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTDLGEXWᴛ1;
-global using tagPDW = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTDLGWᴛ1;
+global using tagPDEXW = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTDLGEXᴛ1;
+global using tagPDW = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTDLGᴛ1;
 global using tagPELARRAY = go.modernc.org.sqlite.lib.sqlite3_package.TPELARRAYᴛ1;
 global using tagPIXELFORMATDESCRIPTOR = go.modernc.org.sqlite.lib.sqlite3_package.TPIXELFORMATDESCRIPTORᴛ1;
 global using tagPOINT = go.modernc.org.sqlite.lib.sqlite3_package.TPOINTᴛ1;
@@ -16307,12 +16307,12 @@ global using tagPOINTER_TYPE_INFO = go.modernc.org.sqlite.lib.sqlite3_package.TP
 global using tagPOINTFX = go.modernc.org.sqlite.lib.sqlite3_package.TPOINTFXᴛ1;
 global using tagPOINTS = go.modernc.org.sqlite.lib.sqlite3_package.TPOINTSᴛ1;
 global using tagPOLYTEXTA = go.modernc.org.sqlite.lib.sqlite3_package.TPOLYTEXTᴛ1;
-global using tagPOLYTEXTW = go.modernc.org.sqlite.lib.sqlite3_package.TPOLYTEXTWᴛ1;
+global using tagPOLYTEXTW = go.modernc.org.sqlite.lib.sqlite3_package.TPOLYTEXTᴛ1;
 global using tagPRINTPAGERANGE = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTPAGERANGEᴛ1;
 global using tagPROPSPEC = go.modernc.org.sqlite.lib.sqlite3_package.TPROPSPECᴛ1;
 global using tagPROPVARIANT = go.modernc.org.sqlite.lib.sqlite3_package.TPROPVARIANTᴛ1;
 global using tagPSDA = go.modernc.org.sqlite.lib.sqlite3_package.TPAGESETUPDLGᴛ1;
-global using tagPSDW = go.modernc.org.sqlite.lib.sqlite3_package.TPAGESETUPDLGWᴛ1;
+global using tagPSDW = go.modernc.org.sqlite.lib.sqlite3_package.TPAGESETUPDLGᴛ1;
 global using tagQUERYCONTEXT = go.modernc.org.sqlite.lib.sqlite3_package.TQUERYCONTEXTᴛ1;
 global using tagRAWHID = go.modernc.org.sqlite.lib.sqlite3_package.TRAWHIDᴛ1;
 global using tagRAWINPUT = go.modernc.org.sqlite.lib.sqlite3_package.TRAWINPUTᴛ1;
@@ -16324,7 +16324,7 @@ global using tagRAWMOUSE = go.modernc.org.sqlite.lib.sqlite3_package.TRAWMOUSE�
 global using tagRECONVERTSTRING = go.modernc.org.sqlite.lib.sqlite3_package.TRECONVERTSTRINGᴛ1;
 global using tagRECT = go.modernc.org.sqlite.lib.sqlite3_package.TBORDERWIDTHSᴛ1;
 global using tagREGISTERWORDA = go.modernc.org.sqlite.lib.sqlite3_package.TREGISTERWORDᴛ1;
-global using tagREGISTERWORDW = go.modernc.org.sqlite.lib.sqlite3_package.TREGISTERWORDWᴛ1;
+global using tagREGISTERWORDW = go.modernc.org.sqlite.lib.sqlite3_package.TREGISTERWORDᴛ1;
 global using tagRGBQUAD = go.modernc.org.sqlite.lib.sqlite3_package.TRGBQUADᴛ1;
 global using tagRGBTRIPLE = go.modernc.org.sqlite.lib.sqlite3_package.TRGBTRIPLEᴛ1;
 global using tagRID_DEVICE_INFO = go.modernc.org.sqlite.lib.sqlite3_package.TRID_DEVICE_INFOᴛ1;
@@ -16356,20 +16356,20 @@ global using tagSCROLLBARINFO = go.modernc.org.sqlite.lib.sqlite3_package.TSCROL
 global using tagSCROLLINFO = go.modernc.org.sqlite.lib.sqlite3_package.TSCROLLINFOᴛ1;
 global using tagSERIALIZEDPROPERTYVALUE = go.modernc.org.sqlite.lib.sqlite3_package.TSERIALIZEDPROPERTYVALUEᴛ1;
 global using tagSERIALKEYSA = go.modernc.org.sqlite.lib.sqlite3_package.TSERIALKEYSᴛ1;
-global using tagSERIALKEYSW = go.modernc.org.sqlite.lib.sqlite3_package.TSERIALKEYSWᴛ1;
+global using tagSERIALKEYSW = go.modernc.org.sqlite.lib.sqlite3_package.TSERIALKEYSᴛ1;
 global using tagSIZE = go.modernc.org.sqlite.lib.sqlite3_package.TSIZEᴛ1;
 global using tagSOLE_AUTHENTICATION_INFO = go.modernc.org.sqlite.lib.sqlite3_package.TSOLE_AUTHENTICATION_INFOᴛ1;
 global using tagSOLE_AUTHENTICATION_LIST = go.modernc.org.sqlite.lib.sqlite3_package.TSOLE_AUTHENTICATION_LISTᴛ1;
 global using tagSOLE_AUTHENTICATION_SERVICE = go.modernc.org.sqlite.lib.sqlite3_package.TSOLE_AUTHENTICATION_SERVICEᴛ1;
 global using tagSOUNDSENTRYA = go.modernc.org.sqlite.lib.sqlite3_package.TSOUNDSENTRYᴛ1;
-global using tagSOUNDSENTRYW = go.modernc.org.sqlite.lib.sqlite3_package.TSOUNDSENTRYWᴛ1;
+global using tagSOUNDSENTRYW = go.modernc.org.sqlite.lib.sqlite3_package.TSOUNDSENTRYᴛ1;
 global using tagSTATDATA = go.modernc.org.sqlite.lib.sqlite3_package.TSTATDATAᴛ1;
 global using tagSTATPROPSETSTG = go.modernc.org.sqlite.lib.sqlite3_package.TSTATPROPSETSTGᴛ1;
 global using tagSTATPROPSTG = go.modernc.org.sqlite.lib.sqlite3_package.TSTATPROPSTGᴛ1;
 global using tagSTATSTG = go.modernc.org.sqlite.lib.sqlite3_package.TSTATSTGᴛ1;
 global using tagSTGMEDIUM = go.modernc.org.sqlite.lib.sqlite3_package.TASYNC_STGMEDIUMᴛ1;
 global using tagSTGOPTIONS = go.modernc.org.sqlite.lib.sqlite3_package.TSTGOPTIONSᴛ1;
-global using tagSTICKYKEYS = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTER_OPTIONSᴛ1;
+global using tagSTICKYKEYS = go.modernc.org.sqlite.lib.sqlite3_package.TCMSG_SP3_COMPATIBLE_AUX_INFOᴛ1;
 global using tagSTYLEBUFA = go.modernc.org.sqlite.lib.sqlite3_package.TSTYLEBUFᴛ1;
 global using tagSTYLEBUFW = go.modernc.org.sqlite.lib.sqlite3_package.TSTYLEBUFWᴛ1;
 global using tagSTYLESTRUCT = go.modernc.org.sqlite.lib.sqlite3_package.TSTYLESTRUCTᴛ1;
@@ -16380,7 +16380,7 @@ global using tagTEXTMETRICW = go.modernc.org.sqlite.lib.sqlite3_package.TTEXTMET
 global using tagTITLEBARINFO = go.modernc.org.sqlite.lib.sqlite3_package.TTITLEBARINFOᴛ1;
 global using tagTITLEBARINFOEX = go.modernc.org.sqlite.lib.sqlite3_package.TTITLEBARINFOEXᴛ1;
 global using tagTLIBATTR = go.modernc.org.sqlite.lib.sqlite3_package.TTLIBATTRᴛ1;
-global using tagTOGGLEKEYS = go.modernc.org.sqlite.lib.sqlite3_package.TPRINTER_OPTIONSᴛ1;
+global using tagTOGGLEKEYS = go.modernc.org.sqlite.lib.sqlite3_package.TCMSG_SP3_COMPATIBLE_AUX_INFOᴛ1;
 global using tagTOUCHINPUT = go.modernc.org.sqlite.lib.sqlite3_package.TTOUCHINPUTᴛ1;
 global using tagTOUCH_HIT_TESTING_INPUT = go.modernc.org.sqlite.lib.sqlite3_package.TTOUCH_HIT_TESTING_INPUTᴛ1;
 global using tagTOUCH_HIT_TESTING_PROXIMITY_EVALUATION = go.modernc.org.sqlite.lib.sqlite3_package.TTOUCH_HIT_TESTING_PROXIMITY_EVALUATIONᴛ1;
@@ -16412,8 +16412,8 @@ global using tagWINDOWPLACEMENT = go.modernc.org.sqlite.lib.sqlite3_package.TWIN
 global using tagWINDOWPOS = go.modernc.org.sqlite.lib.sqlite3_package.TWINDOWPOSᴛ1;
 global using tagWNDCLASSA = go.modernc.org.sqlite.lib.sqlite3_package.TWNDCLASSᴛ1;
 global using tagWNDCLASSEXA = go.modernc.org.sqlite.lib.sqlite3_package.TWNDCLASSEXᴛ1;
-global using tagWNDCLASSEXW = go.modernc.org.sqlite.lib.sqlite3_package.TWNDCLASSEXWᴛ1;
-global using tagWNDCLASSW = go.modernc.org.sqlite.lib.sqlite3_package.TWNDCLASSWᴛ1;
+global using tagWNDCLASSEXW = go.modernc.org.sqlite.lib.sqlite3_package.TWNDCLASSEXᴛ1;
+global using tagWNDCLASSW = go.modernc.org.sqlite.lib.sqlite3_package.TWNDCLASSᴛ1;
 global using tagWTSSESSION_NOTIFICATION = go.modernc.org.sqlite.lib.sqlite3_package.TWTSSESSION_NOTIFICATIONᴛ1;
 global using tagXFORM = go.modernc.org.sqlite.lib.sqlite3_package.TXFORMᴛ1;
 global using threadlocaleinfostruct = go.modernc.org.libc.sys.types_package.Threadlocaleinfostructᴛ1;
@@ -16428,15 +16428,15 @@ global using userBITMAP = go.modernc.org.sqlite.lib.sqlite3_package.TuserBITMAP�
 global using userCLIPFORMAT = go.modernc.org.sqlite.lib.sqlite3_package.TuserCLIPFORMATᴛ1;
 global using userFLAG_STGMEDIUM = go.modernc.org.sqlite.lib.sqlite3_package.TuserFLAG_STGMEDIUMᴛ1;
 global using userHBITMAP = go.modernc.org.sqlite.lib.sqlite3_package.TuserHBITMAPᴛ1;
-global using userHENHMETAFILE = go.modernc.org.sqlite.lib.sqlite3_package.TuserHENHMETAFILEᴛ1;
-global using userHGLOBAL = go.modernc.org.sqlite.lib.sqlite3_package.TuserHGLOBALᴛ1;
-global using userHMETAFILE = go.modernc.org.sqlite.lib.sqlite3_package.TuserHMETAFILEᴛ1;
-global using userHMETAFILEPICT = go.modernc.org.sqlite.lib.sqlite3_package.TuserHMETAFILEPICTᴛ1;
-global using userHPALETTE = go.modernc.org.sqlite.lib.sqlite3_package.TuserHPALETTEᴛ1;
+global using userHENHMETAFILE = go.modernc.org.sqlite.lib.sqlite3_package.TuserHBITMAPᴛ1;
+global using userHGLOBAL = go.modernc.org.sqlite.lib.sqlite3_package.TuserHBITMAPᴛ1;
+global using userHMETAFILE = go.modernc.org.sqlite.lib.sqlite3_package.TuserHBITMAPᴛ1;
+global using userHMETAFILEPICT = go.modernc.org.sqlite.lib.sqlite3_package.TuserHBITMAPᴛ1;
+global using userHPALETTE = go.modernc.org.sqlite.lib.sqlite3_package.TuserHBITMAPᴛ1;
 global using userSTGMEDIUM = go.modernc.org.sqlite.lib.sqlite3_package.TuserSTGMEDIUMᴛ1;
 global using val_context = go.modernc.org.sqlite.lib.sqlite3_package.Tval_contextᴛ1;
 global using value_entA = go.modernc.org.sqlite.lib.sqlite3_package.TVALENTᴛ1;
-global using value_entW = go.modernc.org.sqlite.lib.sqlite3_package.TVALENTWᴛ1;
+global using value_entW = go.modernc.org.sqlite.lib.sqlite3_package.TVALENTᴛ1;
 global using waveformat_tag = go.modernc.org.sqlite.lib.sqlite3_package.TWAVEFORMATᴛ1;
 global using wavehdr_tag = go.modernc.org.sqlite.lib.sqlite3_package.TWAVEHDRᴛ1;
 global using wctype_t = ushort;
@@ -51696,18 +51696,6 @@ partial struct TACTCTXᴛ1 /*dyn*/ {
     public THMODULE FhModule;
 }
 
-partial struct TACTCTXWᴛ1 /*dyn*/ {
-    public TULONG FcbSize;
-    public TDWORD FdwFlags;
-    public TLPCWSTR FlpSource;
-    public TUSHORT FwProcessorArchitecture;
-    public TLANGID FwLangId;
-    public TLPCWSTR FlpAssemblyDirectory;
-    public TLPCWSTR FlpResourceName;
-    public TLPCWSTR FlpApplicationName;
-    public THMODULE FhModule;
-}
-
 partial struct TACTCTX_SECTION_KEYED_DATAᴛ1 /*dyn*/ {
     public TULONG FcbSize;
     public TULONG FulDataFormatVersion;
@@ -51817,11 +51805,6 @@ partial struct TADAPTER_STATUSᴛ1 /*dyn*/ {
 
 partial struct TADDJOB_INFO_1ᴛ1 /*dyn*/ {
     public TLPSTR FPath;
-    public TDWORD FJobId;
-}
-
-partial struct TADDJOB_INFO_1Wᴛ1 /*dyn*/ {
-    public TLPWSTR FPath;
     public TDWORD FJobId;
 }
 
@@ -53578,18 +53561,6 @@ partial struct TCHOOSECOLORᴛ1 /*dyn*/ {
     public TLPCSTR FlpTemplateName;
 }
 
-partial struct TCHOOSECOLORWᴛ1 /*dyn*/ {
-    public TDWORD FlStructSize;
-    public THWND FhwndOwner;
-    public THWND FhInstance;
-    public TCOLORREF FrgbResult;
-    public uintptr FlpCustColors;
-    public TDWORD FFlags;
-    public TLPARAM FlCustData;
-    public TLPCCHOOKPROC FlpfnHook;
-    public TLPCWSTR FlpTemplateName;
-}
-
 partial struct TCHOOSEFONTᴛ1 /*dyn*/ {
     public TDWORD FlStructSize;
     public THWND FhwndOwner;
@@ -53603,25 +53574,6 @@ partial struct TCHOOSEFONTᴛ1 /*dyn*/ {
     public TLPCSTR FlpTemplateName;
     public THINSTANCE FhInstance;
     public TLPSTR FlpszStyle;
-    public TWORD FnFontType;
-    public TWORD F___MISSING_ALIGNMENT__;
-    public TINT FnSizeMin;
-    public TINT FnSizeMax;
-}
-
-partial struct TCHOOSEFONTWᴛ1 /*dyn*/ {
-    public TDWORD FlStructSize;
-    public THWND FhwndOwner;
-    public THDC FhDC;
-    public TLPLOGFONTW FlpLogFont;
-    public TINT FiPointSize;
-    public TDWORD FFlags;
-    public TCOLORREF FrgbColors;
-    public TLPARAM FlCustData;
-    public TLPCFHOOKPROC FlpfnHook;
-    public TLPCWSTR FlpTemplateName;
-    public THINSTANCE FhInstance;
-    public TLPWSTR FlpszStyle;
     public TWORD FnFontType;
     public TWORD F___MISSING_ALIGNMENT__;
     public TINT FnSizeMin;
@@ -54084,12 +54036,6 @@ partial struct TCOMM_FAULT_OFFSETSᴛ1 /*dyn*/ {
     public int16 FFaultOffset;
 }
 
-
-partial struct TCOMPACT_VIRTUAL_DISK_PARAMETERSᴛ1 /*dyn*/ {
-    public TCOMPACT_VIRTUAL_DISK_VERSION FVersion;
-    public TATTACH_VIRTUAL_DISK_PARAMETERSᴛ1_F__ccgo1_4 F__ccgo1_4;
-}
-
 partial struct TCOMPAREITEMSTRUCTᴛ1 /*dyn*/ {
     public TUINT FCtlType;
     public TUINT FCtlID;
@@ -54136,14 +54082,6 @@ partial struct TCONNECTDLGSTRUCTᴛ1 /*dyn*/ {
     public TDWORD FcbStructure;
     public THWND FhwndOwner;
     public TLPNETRESOURCEA FlpConnRes;
-    public TDWORD FdwFlags;
-    public TDWORD FdwDevNum;
-}
-
-partial struct TCONNECTDLGSTRUCTWᴛ1 /*dyn*/ {
-    public TDWORD FcbStructure;
-    public THWND FhwndOwner;
-    public TLPNETRESOURCEW FlpConnRes;
     public TDWORD FdwFlags;
     public TDWORD FdwDevNum;
 }
@@ -54321,21 +54259,6 @@ partial struct TCREATESTRUCTᴛ1 /*dyn*/ {
     public TLONG Fstyle;
     public TLPCSTR FlpszName;
     public TLPCSTR FlpszClass;
-    public TDWORD FdwExStyle;
-}
-
-partial struct TCREATESTRUCTWᴛ1 /*dyn*/ {
-    public TLPVOID FlpCreateParams;
-    public THINSTANCE FhInstance;
-    public THMENU FhMenu;
-    public THWND FhwndParent;
-    public int32 Fcy;
-    public int32 Fcx;
-    public int32 Fy;
-    public int32 Fx;
-    public TLONG Fstyle;
-    public TLPCWSTR FlpszName;
-    public TLPCWSTR FlpszClass;
     public TDWORD FdwExStyle;
 }
 
@@ -54556,20 +54479,9 @@ partial struct TCRYPT_CONTENT_INFOᴛ1 /*dyn*/ {
     public TCRYPT_DER_BLOB FContent;
 }
 
-partial struct TCRYPT_CONTENT_INFO_SEQUENCE_OF_ANYᴛ1 /*dyn*/ {
-    public TLPSTR FpszObjId;
-    public TDWORD FcValue;
-    public TPCRYPT_DER_BLOB FrgValue;
-}
-
 partial struct TCRYPT_CONTEXTSᴛ1 /*dyn*/ {
     public TULONG FcContexts;
     public uintptr FrgpszContexts;
-}
-
-partial struct TCRYPT_CONTEXT_CONFIGᴛ1 /*dyn*/ {
-    public TULONG FdwFlags;
-    public TULONG FdwReserved;
 }
 
 partial struct TCRYPT_CONTEXT_FUNCTIONSᴛ1 /*dyn*/ {
@@ -54758,12 +54670,6 @@ partial struct TCRYPT_PASSWORD_CREDENTIALSᴛ1 /*dyn*/ {
     public TDWORD FcbSize;
     public TLPSTR FpszUsername;
     public TLPSTR FpszPassword;
-}
-
-partial struct TCRYPT_PASSWORD_CREDENTIALSWᴛ1 /*dyn*/ {
-    public TDWORD FcbSize;
-    public TLPWSTR FpszUsername;
-    public TLPWSTR FpszPassword;
 }
 
 partial struct TCRYPT_PKCS12_PBE_PARAMSᴛ1 /*dyn*/ {
@@ -55056,11 +54962,6 @@ partial struct TCTL_INFOᴛ1 /*dyn*/ {
     public TPCERT_EXTENSION FrgExtension;
 }
 
-partial struct TCTL_USAGE_MATCHᴛ1 /*dyn*/ {
-    public TDWORD FdwType;
-    public TCTL_USAGE FUsage;
-}
-
 partial struct TCTL_VERIFY_USAGE_PARAᴛ1 /*dyn*/ {
     public TDWORD FcbSize;
     public TCRYPT_DATA_BLOB FListIdentifier;
@@ -55089,17 +54990,6 @@ partial struct TCURRENCYFMTᴛ1 /*dyn*/ {
     public TUINT FNegativeOrder;
     public TUINT FPositiveOrder;
     public TLPSTR FlpCurrencySymbol;
-}
-
-partial struct TCURRENCYFMTWᴛ1 /*dyn*/ {
-    public TUINT FNumDigits;
-    public TUINT FLeadingZero;
-    public TUINT FGrouping;
-    public TLPWSTR FlpDecimalSep;
-    public TLPWSTR FlpThousandSep;
-    public TUINT FNegativeOrder;
-    public TUINT FPositiveOrder;
-    public TLPWSTR FlpCurrencySymbol;
 }
 
 partial struct TCURSORINFOᴛ1 /*dyn*/ {
@@ -55190,10 +55080,6 @@ partial struct TDATAINFOᴛ1 /*dyn*/ {
 
 partial struct TDATATYPES_INFO_1ᴛ1 /*dyn*/ {
     public TLPSTR FpName;
-}
-
-partial struct TDATATYPES_INFO_1Wᴛ1 /*dyn*/ {
-    public TLPWSTR FpName;
 }
 
 partial struct TDCBᴛ1 /*dyn*/ {
@@ -55482,14 +55368,6 @@ partial struct TDISCDLGSTRUCTᴛ1 /*dyn*/ {
     public TDWORD FdwFlags;
 }
 
-partial struct TDISCDLGSTRUCTWᴛ1 /*dyn*/ {
-    public TDWORD FcbStructure;
-    public THWND FhwndOwner;
-    public TLPWSTR FlpLocalName;
-    public TLPWSTR FlpRemoteName;
-    public TDWORD FdwFlags;
-}
-
 partial struct TDISK_CACHE_INFORMATIONᴛ1_F__ccgo7_16_FBlockPrefetch /*dyn*/ {
     public TWORD FMinimum;
     public TWORD FMaximum;
@@ -55731,38 +55609,16 @@ partial struct TDOCINFOᴛ1 /*dyn*/ {
     public TDWORD FfwType;
 }
 
-partial struct TDOCINFOWᴛ1 /*dyn*/ {
-    public int32 FcbSize;
-    public TLPCWSTR FlpszDocName;
-    public TLPCWSTR FlpszOutput;
-    public TLPCWSTR FlpszDatatype;
-    public TDWORD FfwType;
-}
-
 partial struct TDOC_INFO_1ᴛ1 /*dyn*/ {
     public TLPSTR FpDocName;
     public TLPSTR FpOutputFile;
     public TLPSTR FpDatatype;
 }
 
-partial struct TDOC_INFO_1Wᴛ1 /*dyn*/ {
-    public TLPWSTR FpDocName;
-    public TLPWSTR FpOutputFile;
-    public TLPWSTR FpDatatype;
-}
-
 partial struct TDOC_INFO_2ᴛ1 /*dyn*/ {
     public TLPSTR FpDocName;
     public TLPSTR FpOutputFile;
     public TLPSTR FpDatatype;
-    public TDWORD FdwMode;
-    public TDWORD FJobId;
-}
-
-partial struct TDOC_INFO_2Wᴛ1 /*dyn*/ {
-    public TLPWSTR FpDocName;
-    public TLPWSTR FpOutputFile;
-    public TLPWSTR FpDatatype;
     public TDWORD FdwMode;
     public TDWORD FJobId;
 }
@@ -55774,26 +55630,11 @@ partial struct TDOC_INFO_3ᴛ1 /*dyn*/ {
     public TDWORD FdwFlags;
 }
 
-partial struct TDOC_INFO_3Wᴛ1 /*dyn*/ {
-    public TLPWSTR FpDocName;
-    public TLPWSTR FpOutputFile;
-    public TLPWSTR FpDatatype;
-    public TDWORD FdwFlags;
-}
-
 partial struct TDRAGINFOᴛ1 /*dyn*/ {
     public TUINT FuSize;
     public TPOINT Fpt;
     public TWINBOOL FfNC;
     public TLPSTR FlpFileList;
-    public TDWORD FgrfKeyState;
-}
-
-partial struct TDRAGINFOWᴛ1 /*dyn*/ {
-    public TUINT FuSize;
-    public TPOINT Fpt;
-    public TWINBOOL FfNC;
-    public TLPWSTR FlpFileList;
     public TDWORD FgrfKeyState;
 }
 
@@ -55840,15 +55681,6 @@ partial struct TDRIVER_INFO_2ᴛ1 /*dyn*/ {
     public TLPSTR FpConfigFile;
 }
 
-partial struct TDRIVER_INFO_2Wᴛ1 /*dyn*/ {
-    public TDWORD FcVersion;
-    public TLPWSTR FpName;
-    public TLPWSTR FpEnvironment;
-    public TLPWSTR FpDriverPath;
-    public TLPWSTR FpDataFile;
-    public TLPWSTR FpConfigFile;
-}
-
 partial struct TDRIVER_INFO_3ᴛ1 /*dyn*/ {
     public TDWORD FcVersion;
     public TLPSTR FpName;
@@ -55860,19 +55692,6 @@ partial struct TDRIVER_INFO_3ᴛ1 /*dyn*/ {
     public TLPSTR FpDependentFiles;
     public TLPSTR FpMonitorName;
     public TLPSTR FpDefaultDataType;
-}
-
-partial struct TDRIVER_INFO_3Wᴛ1 /*dyn*/ {
-    public TDWORD FcVersion;
-    public TLPWSTR FpName;
-    public TLPWSTR FpEnvironment;
-    public TLPWSTR FpDriverPath;
-    public TLPWSTR FpDataFile;
-    public TLPWSTR FpConfigFile;
-    public TLPWSTR FpHelpFile;
-    public TLPWSTR FpDependentFiles;
-    public TLPWSTR FpMonitorName;
-    public TLPWSTR FpDefaultDataType;
 }
 
 partial struct TDRIVER_INFO_4ᴛ1 /*dyn*/ {
@@ -55889,20 +55708,6 @@ partial struct TDRIVER_INFO_4ᴛ1 /*dyn*/ {
     public TLPSTR FpszzPreviousNames;
 }
 
-partial struct TDRIVER_INFO_4Wᴛ1 /*dyn*/ {
-    public TDWORD FcVersion;
-    public TLPWSTR FpName;
-    public TLPWSTR FpEnvironment;
-    public TLPWSTR FpDriverPath;
-    public TLPWSTR FpDataFile;
-    public TLPWSTR FpConfigFile;
-    public TLPWSTR FpHelpFile;
-    public TLPWSTR FpDependentFiles;
-    public TLPWSTR FpMonitorName;
-    public TLPWSTR FpDefaultDataType;
-    public TLPWSTR FpszzPreviousNames;
-}
-
 partial struct TDRIVER_INFO_5ᴛ1 /*dyn*/ {
     public TDWORD FcVersion;
     public TLPSTR FpName;
@@ -55910,18 +55715,6 @@ partial struct TDRIVER_INFO_5ᴛ1 /*dyn*/ {
     public TLPSTR FpDriverPath;
     public TLPSTR FpDataFile;
     public TLPSTR FpConfigFile;
-    public TDWORD FdwDriverAttributes;
-    public TDWORD FdwConfigVersion;
-    public TDWORD FdwDriverVersion;
-}
-
-partial struct TDRIVER_INFO_5Wᴛ1 /*dyn*/ {
-    public TDWORD FcVersion;
-    public TLPWSTR FpName;
-    public TLPWSTR FpEnvironment;
-    public TLPWSTR FpDriverPath;
-    public TLPWSTR FpDataFile;
-    public TLPWSTR FpConfigFile;
     public TDWORD FdwDriverAttributes;
     public TDWORD FdwConfigVersion;
     public TDWORD FdwDriverVersion;
@@ -55984,11 +55777,6 @@ public static UntypedInt TECHNOLOGY => 2;
 
 partial struct TEFS_CERTIFICATE_BLOBᴛ1 /*dyn*/ {
     public TDWORD FdwCertEncodingType;
-    public TDWORD FcbData;
-    public TPBYTE FpbData;
-}
-
-partial struct TEFS_HASH_BLOBᴛ1 /*dyn*/ {
     public TDWORD FcbData;
     public TPBYTE FpbData;
 }
@@ -56661,21 +56449,9 @@ partial struct TENUM_SERVICE_STATUSᴛ1 /*dyn*/ {
     public TSERVICE_STATUS FServiceStatus;
 }
 
-partial struct TENUM_SERVICE_STATUSWᴛ1 /*dyn*/ {
-    public TLPWSTR FlpServiceName;
-    public TLPWSTR FlpDisplayName;
-    public TSERVICE_STATUS FServiceStatus;
-}
-
 partial struct TENUM_SERVICE_STATUS_PROCESSᴛ1 /*dyn*/ {
     public TLPSTR FlpServiceName;
     public TLPSTR FlpDisplayName;
-    public TSERVICE_STATUS_PROCESS FServiceStatusProcess;
-}
-
-partial struct TENUM_SERVICE_STATUS_PROCESSWᴛ1 /*dyn*/ {
-    public TLPWSTR FlpServiceName;
-    public TLPWSTR FlpDisplayName;
     public TSERVICE_STATUS_PROCESS FServiceStatusProcess;
 }
 
@@ -56917,10 +56693,6 @@ partial struct TFILE_DISPOSITION_INFOᴛ1 /*dyn*/ {
     public TBOOLEAN FDeleteFileA;
 }
 
-partial struct TFILE_DISPOSITION_INFO_EXᴛ1 /*dyn*/ {
-    public TDWORD FFlags;
-}
-
 partial struct TFILE_FS_PERSISTENT_VOLUME_INFORMATIONᴛ1 /*dyn*/ {
     public TULONG FVolumeFlags;
     public TULONG FFlagMask;
@@ -57096,20 +56868,6 @@ partial struct TFINDREPLACEᴛ1 /*dyn*/ {
     public TLPCSTR FlpTemplateName;
 }
 
-partial struct TFINDREPLACEWᴛ1 /*dyn*/ {
-    public TDWORD FlStructSize;
-    public THWND FhwndOwner;
-    public THINSTANCE FhInstance;
-    public TDWORD FFlags;
-    public TLPWSTR FlpstrFindWhat;
-    public TLPWSTR FlpstrReplaceWith;
-    public TWORD FwFindWhatLen;
-    public TWORD FwReplaceWithLen;
-    public TLPARAM FlCustData;
-    public TLPFRHOOKPROC FlpfnHook;
-    public TLPCWSTR FlpTemplateName;
-}
-
 partial struct TFIND_BY_SID_DATAᴛ1 /*dyn*/ {
     public TDWORD FRestart;
     public TSID FSid;
@@ -57211,13 +56969,6 @@ partial struct TFORM_INFO_1ᴛ1 /*dyn*/ {
     public TRECTL FImageableArea;
 }
 
-partial struct TFORM_INFO_1Wᴛ1 /*dyn*/ {
-    public TDWORD FFlags;
-    public TLPWSTR FpName;
-    public TSIZEL FSize;
-    public TRECTL FImageableArea;
-}
-
 partial struct TFORM_INFO_2ᴛ1 /*dyn*/ {
     public TDWORD FFlags;
     public TLPSTR FpName;
@@ -57228,19 +56979,6 @@ partial struct TFORM_INFO_2ᴛ1 /*dyn*/ {
     public TLPCSTR FpMuiDll;
     public TDWORD FdwResourceId;
     public TLPCSTR FpDisplayName;
-    public TLANGID FwLangId;
-}
-
-partial struct TFORM_INFO_2Wᴛ1 /*dyn*/ {
-    public TDWORD FFlags;
-    public TLPWSTR FpName;
-    public TSIZEL FSize;
-    public TRECTL FImageableArea;
-    public TLPCSTR FpKeyword;
-    public TDWORD FStringType;
-    public TLPCWSTR FpMuiDll;
-    public TDWORD FdwResourceId;
-    public TLPCWSTR FpDisplayName;
     public TLANGID FwLangId;
 }
 
@@ -57306,18 +57044,6 @@ public static UntypedInt TF_WRITE_BEHIND => 4;
 partial struct TGCP_RESULTSᴛ1 /*dyn*/ {
     public TDWORD FlStructSize;
     public TLPSTR FlpOutString;
-    public uintptr FlpOrder;
-    public uintptr FlpDx;
-    public uintptr FlpCaretPos;
-    public TLPSTR FlpClass;
-    public TLPWSTR FlpGlyphs;
-    public TUINT FnGlyphs;
-    public int32 FnMaxFit;
-}
-
-partial struct TGCP_RESULTSWᴛ1 /*dyn*/ {
-    public TDWORD FlStructSize;
-    public TLPWSTR FlpOutString;
     public uintptr FlpOrder;
     public uintptr FlpDx;
     public uintptr FlpCaretPos;
@@ -57530,12 +57256,6 @@ partial struct THIGHCONTRASTᴛ1 /*dyn*/ {
     public TUINT FcbSize;
     public TDWORD FdwFlags;
     public TLPSTR FlpszDefaultScheme;
-}
-
-partial struct THIGHCONTRASTWᴛ1 /*dyn*/ {
-    public TUINT FcbSize;
-    public TDWORD FdwFlags;
-    public TLPWSTR FlpszDefaultScheme;
 }
 
 partial struct THISTOGRAM_BUCKETᴛ1 /*dyn*/ {
@@ -61481,22 +61201,6 @@ partial struct TJOB_INFO_1ᴛ1 /*dyn*/ {
     public TSYSTEMTIME FSubmitted;
 }
 
-partial struct TJOB_INFO_1Wᴛ1 /*dyn*/ {
-    public TDWORD FJobId;
-    public TLPWSTR FpPrinterName;
-    public TLPWSTR FpMachineName;
-    public TLPWSTR FpUserName;
-    public TLPWSTR FpDocument;
-    public TLPWSTR FpDatatype;
-    public TLPWSTR FpStatus;
-    public TDWORD FStatus;
-    public TDWORD FPriority;
-    public TDWORD FPosition;
-    public TDWORD FTotalPages;
-    public TDWORD FPagesPrinted;
-    public TSYSTEMTIME FSubmitted;
-}
-
 partial struct TJOB_INFO_2ᴛ1 /*dyn*/ {
     public TDWORD FJobId;
     public TLPSTR FpPrinterName;
@@ -61510,32 +61214,6 @@ partial struct TJOB_INFO_2ᴛ1 /*dyn*/ {
     public TLPSTR FpDriverName;
     public TLPDEVMODEA FpDevMode;
     public TLPSTR FpStatus;
-    public TPSECURITY_DESCRIPTOR FpSecurityDescriptor;
-    public TDWORD FStatus;
-    public TDWORD FPriority;
-    public TDWORD FPosition;
-    public TDWORD FStartTime;
-    public TDWORD FUntilTime;
-    public TDWORD FTotalPages;
-    public TDWORD FSize;
-    public TSYSTEMTIME FSubmitted;
-    public TDWORD FTime;
-    public TDWORD FPagesPrinted;
-}
-
-partial struct TJOB_INFO_2Wᴛ1 /*dyn*/ {
-    public TDWORD FJobId;
-    public TLPWSTR FpPrinterName;
-    public TLPWSTR FpMachineName;
-    public TLPWSTR FpUserName;
-    public TLPWSTR FpDocument;
-    public TLPWSTR FpNotifyName;
-    public TLPWSTR FpDatatype;
-    public TLPWSTR FpPrintProcessor;
-    public TLPWSTR FpParameters;
-    public TLPWSTR FpDriverName;
-    public TLPDEVMODEW FpDevMode;
-    public TLPWSTR FpStatus;
     public TPSECURITY_DESCRIPTOR FpSecurityDescriptor;
     public TDWORD FStatus;
     public TDWORD FPriority;
@@ -62002,16 +61680,6 @@ partial struct TMCI_ANIM_OPEN_PARMSᴛ1 /*dyn*/ {
     public THWND FhWndParent;
 }
 
-partial struct TMCI_ANIM_OPEN_PARMSWᴛ1 /*dyn*/ {
-    public TDWORD_PTR FdwCallback;
-    public TMCIDEVICEID FwDeviceID;
-    public TLPCWSTR FlpstrDeviceType;
-    public TLPCWSTR FlpstrElementName;
-    public TLPCWSTR FlpstrAlias;
-    public TDWORD FdwStyle;
-    public THWND FhWndParent;
-}
-
 partial struct TMCI_ANIM_PLAY_PARMSᴛ1 /*dyn*/ {
     public TDWORD_PTR FdwCallback;
     public TDWORD FdwFrom;
@@ -62042,13 +61710,6 @@ partial struct TMCI_ANIM_WINDOW_PARMSᴛ1 /*dyn*/ {
     public TLPCSTR FlpstrText;
 }
 
-partial struct TMCI_ANIM_WINDOW_PARMSWᴛ1 /*dyn*/ {
-    public TDWORD_PTR FdwCallback;
-    public THWND FhWnd;
-    public TUINT FnCmdShow;
-    public TLPCWSTR FlpstrText;
-}
-
 partial struct TMCI_BREAK_PARMSᴛ1 /*dyn*/ {
     public TDWORD_PTR FdwCallback;
     public int32 FnVirtKey;
@@ -62071,20 +61732,9 @@ partial struct TMCI_INFO_PARMSᴛ1 /*dyn*/ {
     public TDWORD FdwRetSize;
 }
 
-partial struct TMCI_INFO_PARMSWᴛ1 /*dyn*/ {
-    public TDWORD_PTR FdwCallback;
-    public TLPWSTR FlpstrReturn;
-    public TDWORD FdwRetSize;
-}
-
 partial struct TMCI_LOAD_PARMSᴛ1 /*dyn*/ {
     public TDWORD_PTR FdwCallback;
     public TLPCSTR Flpfilename;
-}
-
-partial struct TMCI_LOAD_PARMSWᴛ1 /*dyn*/ {
-    public TDWORD_PTR FdwCallback;
-    public TLPCWSTR Flpfilename;
 }
 
 partial struct TMCI_OPEN_PARMSᴛ1 /*dyn*/ {
@@ -62095,23 +61745,9 @@ partial struct TMCI_OPEN_PARMSᴛ1 /*dyn*/ {
     public TLPCSTR FlpstrAlias;
 }
 
-partial struct TMCI_OPEN_PARMSWᴛ1 /*dyn*/ {
-    public TDWORD_PTR FdwCallback;
-    public TMCIDEVICEID FwDeviceID;
-    public TLPCWSTR FlpstrDeviceType;
-    public TLPCWSTR FlpstrElementName;
-    public TLPCWSTR FlpstrAlias;
-}
-
 partial struct TMCI_OVLY_LOAD_PARMSᴛ1 /*dyn*/ {
     public TDWORD_PTR FdwCallback;
     public TLPCSTR Flpfilename;
-    public TRECT Frc;
-}
-
-partial struct TMCI_OVLY_LOAD_PARMSWᴛ1 /*dyn*/ {
-    public TDWORD_PTR FdwCallback;
-    public TLPCWSTR Flpfilename;
     public TRECT Frc;
 }
 
@@ -62158,22 +61794,9 @@ partial struct TMCI_SYSINFO_PARMSᴛ1 /*dyn*/ {
     public TUINT FwDeviceType;
 }
 
-partial struct TMCI_SYSINFO_PARMSWᴛ1 /*dyn*/ {
-    public TDWORD_PTR FdwCallback;
-    public TLPWSTR FlpstrReturn;
-    public TDWORD FdwRetSize;
-    public TDWORD FdwNumber;
-    public TUINT FwDeviceType;
-}
-
 partial struct TMCI_VD_ESCAPE_PARMSᴛ1 /*dyn*/ {
     public TDWORD_PTR FdwCallback;
     public TLPCSTR FlpstrCommand;
-}
-
-partial struct TMCI_VD_ESCAPE_PARMSWᴛ1 /*dyn*/ {
-    public TDWORD_PTR FdwCallback;
-    public TLPCWSTR FlpstrCommand;
 }
 
 partial struct TMCI_WAVE_OPEN_PARMSᴛ1 /*dyn*/ {
@@ -62182,15 +61805,6 @@ partial struct TMCI_WAVE_OPEN_PARMSᴛ1 /*dyn*/ {
     public TLPCSTR FlpstrDeviceType;
     public TLPCSTR FlpstrElementName;
     public TLPCSTR FlpstrAlias;
-    public TDWORD FdwBufferSeconds;
-}
-
-partial struct TMCI_WAVE_OPEN_PARMSWᴛ1 /*dyn*/ {
-    public TDWORD_PTR FdwCallback;
-    public TMCIDEVICEID FwDeviceID;
-    public TLPCWSTR FlpstrDeviceType;
-    public TLPCWSTR FlpstrElementName;
-    public TLPCWSTR FlpstrAlias;
     public TDWORD FdwBufferSeconds;
 }
 
@@ -62215,18 +61829,6 @@ partial struct TMCI_WAVE_SET_PARMSᴛ1 /*dyn*/ {
 partial struct TMDICREATESTRUCTᴛ1 /*dyn*/ {
     public TLPCSTR FszClass;
     public TLPCSTR FszTitle;
-    public THANDLE FhOwner;
-    public int32 Fx;
-    public int32 Fy;
-    public int32 Fcx;
-    public int32 Fcy;
-    public TDWORD Fstyle;
-    public TLPARAM FlParam;
-}
-
-partial struct TMDICREATESTRUCTWᴛ1 /*dyn*/ {
-    public TLPCWSTR FszClass;
-    public TLPCWSTR FszTitle;
     public THANDLE FhOwner;
     public int32 Fx;
     public int32 Fy;
@@ -62321,21 +61923,6 @@ partial struct TMENUITEMINFOᴛ1 /*dyn*/ {
     public THBITMAP FhbmpUnchecked;
     public TULONG_PTR FdwItemData;
     public TLPSTR FdwTypeData;
-    public TUINT Fcch;
-    public THBITMAP FhbmpItem;
-}
-
-partial struct TMENUITEMINFOWᴛ1 /*dyn*/ {
-    public TUINT FcbSize;
-    public TUINT FfMask;
-    public TUINT FfType;
-    public TUINT FfState;
-    public TUINT FwID;
-    public THMENU FhSubMenu;
-    public THBITMAP FhbmpChecked;
-    public THBITMAP FhbmpUnchecked;
-    public TULONG_PTR FdwItemData;
-    public TLPWSTR FdwTypeData;
     public TUINT Fcch;
     public THBITMAP FhbmpItem;
 }
@@ -62798,16 +62385,6 @@ partial struct TMIXERLINECONTROLSᴛ1 /*dyn*/ {
     public TLPMIXERCONTROLA Fpamxctrl;
 }
 
-
-partial struct TMIXERLINECONTROLSWᴛ1 /*dyn*/ {
-    public TDWORD FcbStruct;
-    public TDWORD FdwLineID;
-    public TMIXERLINECONTROLSᴛ1_F__ccgo2_8 F__ccgo2_8;
-    public TDWORD FcControls;
-    public TDWORD Fcbmxctrl;
-    public TLPMIXERCONTROLW Fpamxctrl;
-}
-
 partial struct TMIXERLINEWᴛ1_FTarget /*dyn*/ {
     public TDWORD FdwType;
     public TDWORD FdwDeviceID;
@@ -63006,12 +62583,6 @@ partial struct TMONITOR_INFO_2ᴛ1 /*dyn*/ {
     public TLPSTR FpDLLName;
 }
 
-partial struct TMONITOR_INFO_2Wᴛ1 /*dyn*/ {
-    public TLPWSTR FpName;
-    public TLPWSTR FpEnvironment;
-    public TLPWSTR FpDLLName;
-}
-
 partial struct TMONLINKSTRUCTᴛ1 /*dyn*/ {
     public TUINT Fcb;
     public TDWORD FdwTime;
@@ -63117,19 +62688,6 @@ partial struct TMSGBOXPARAMSᴛ1 /*dyn*/ {
     public TDWORD FdwLanguageId;
 }
 
-partial struct TMSGBOXPARAMSWᴛ1 /*dyn*/ {
-    public TUINT FcbSize;
-    public THWND FhwndOwner;
-    public THINSTANCE FhInstance;
-    public TLPCWSTR FlpszText;
-    public TLPCWSTR FlpszCaption;
-    public TDWORD FdwStyle;
-    public TLPCWSTR FlpszIcon;
-    public TDWORD_PTR FdwContextHelpId;
-    public TMSGBOXCALLBACK FlpfnMsgBoxCallback;
-    public TDWORD FdwLanguageId;
-}
-
 partial struct TMSLLHOOKSTRUCTᴛ1 /*dyn*/ {
     public TPOINT Fpt;
     public TDWORD FmouseData;
@@ -63165,12 +62723,6 @@ partial struct TNAME_BUFFERᴛ1 /*dyn*/ {
 partial struct TNCCALCSIZE_PARAMSᴛ1 /*dyn*/ {
     public array<TRECT> Frgrc = new(3);
     public TPWINDOWPOS Flppos;
-}
-
-partial struct TNCRYPT_ALLOC_PARAᴛ1 /*dyn*/ {
-    public TDWORD FcbSize;
-    public TPFN_NCRYPT_ALLOC FpfnAlloc;
-    public TPFN_NCRYPT_FREE FpfnFree;
 }
 
 partial struct TNCRYPT_CIPHER_PADDING_INFOᴛ1 /*dyn*/ {
@@ -63278,17 +62830,6 @@ partial struct TNETRESOURCEᴛ1 /*dyn*/ {
     public TLPSTR FlpRemoteName;
     public TLPSTR FlpComment;
     public TLPSTR FlpProvider;
-}
-
-partial struct TNETRESOURCEWᴛ1 /*dyn*/ {
-    public TDWORD FdwScope;
-    public TDWORD FdwType;
-    public TDWORD FdwDisplayType;
-    public TDWORD FdwUsage;
-    public TLPWSTR FlpLocalName;
-    public TLPWSTR FlpRemoteName;
-    public TLPWSTR FlpComment;
-    public TLPWSTR FlpProvider;
 }
 
 partial struct TNEWTEXTMETRICᴛ1 /*dyn*/ {
@@ -63530,15 +63071,6 @@ partial struct TNUMBERFMTᴛ1 /*dyn*/ {
     public TUINT FNegativeOrder;
 }
 
-partial struct TNUMBERFMTWᴛ1 /*dyn*/ {
-    public TUINT FNumDigits;
-    public TUINT FLeadingZero;
-    public TUINT FGrouping;
-    public TLPWSTR FlpDecimalSep;
-    public TLPWSTR FlpThousandSep;
-    public TUINT FNegativeOrder;
-}
-
 partial struct TNUMPARSEᴛ1 /*dyn*/ {
     public TINT FcDig;
     public TULONG FdwInFlags;
@@ -63636,19 +63168,6 @@ partial struct TOFNOTIFYEXᴛ1 /*dyn*/ {
     public TLPOPENFILENAMEA FlpOFN;
     public TLPVOID Fpsf;
     public TLPVOID Fpidl;
-}
-
-partial struct TOFNOTIFYEXWᴛ1 /*dyn*/ {
-    public TNMHDR Fhdr;
-    public TLPOPENFILENAMEW FlpOFN;
-    public TLPVOID Fpsf;
-    public TLPVOID Fpidl;
-}
-
-partial struct TOFNOTIFYWᴛ1 /*dyn*/ {
-    public TNMHDR Fhdr;
-    public TLPOPENFILENAMEW FlpOFN;
-    public TLPWSTR FpszFile;
 }
 
 partial struct TOFSTRUCTᴛ1 /*dyn*/ {
@@ -63752,32 +63271,6 @@ partial struct TOPENCARDNAMEᴛ1 /*dyn*/ {
     public TSCARDHANDLE FhCardHandle;
 }
 
-partial struct TOPENCARDNAMEWᴛ1 /*dyn*/ {
-    public TDWORD FdwStructSize;
-    public THWND FhwndOwner;
-    public TSCARDCONTEXT FhSCardContext;
-    public TLPWSTR FlpstrGroupNames;
-    public TDWORD FnMaxGroupNames;
-    public TLPWSTR FlpstrCardNames;
-    public TDWORD FnMaxCardNames;
-    public TLPCGUID FrgguidInterfaces;
-    public TDWORD FcguidInterfaces;
-    public TLPWSTR FlpstrRdr;
-    public TDWORD FnMaxRdr;
-    public TLPWSTR FlpstrCard;
-    public TDWORD FnMaxCard;
-    public TLPCWSTR FlpstrTitle;
-    public TDWORD FdwFlags;
-    public TLPVOID FpvUserData;
-    public TDWORD FdwShareMode;
-    public TDWORD FdwPreferredProtocols;
-    public TDWORD FdwActiveProtocol;
-    public TLPOCNCONNPROCW FlpfnConnect;
-    public TLPOCNCHKPROC FlpfnCheck;
-    public TLPOCNDSCPROC FlpfnDisconnect;
-    public TSCARDHANDLE FhCardHandle;
-}
-
 partial struct TOPENCARDNAME_EXᴛ1 /*dyn*/ {
     public TDWORD FdwStructSize;
     public TSCARDCONTEXT FhSCardContext;
@@ -63799,27 +63292,6 @@ partial struct TOPENCARDNAME_EXᴛ1 /*dyn*/ {
     public TSCARDHANDLE FhCardHandle;
 }
 
-partial struct TOPENCARDNAME_EXWᴛ1 /*dyn*/ {
-    public TDWORD FdwStructSize;
-    public TSCARDCONTEXT FhSCardContext;
-    public THWND FhwndOwner;
-    public TDWORD FdwFlags;
-    public TLPCWSTR FlpstrTitle;
-    public TLPCWSTR FlpstrSearchDesc;
-    public THICON FhIcon;
-    public TPOPENCARD_SEARCH_CRITERIAW FpOpenCardSearchCriteria;
-    public TLPOCNCONNPROCW FlpfnConnect;
-    public TLPVOID FpvUserData;
-    public TDWORD FdwShareMode;
-    public TDWORD FdwPreferredProtocols;
-    public TLPWSTR FlpstrRdr;
-    public TDWORD FnMaxRdr;
-    public TLPWSTR FlpstrCard;
-    public TDWORD FnMaxCard;
-    public TDWORD FdwActiveProtocol;
-    public TSCARDHANDLE FhCardHandle;
-}
-
 partial struct TOPENCARD_SEARCH_CRITERIAᴛ1 /*dyn*/ {
     public TDWORD FdwStructSize;
     public TLPSTR FlpstrGroupNames;
@@ -63830,22 +63302,6 @@ partial struct TOPENCARD_SEARCH_CRITERIAᴛ1 /*dyn*/ {
     public TDWORD FnMaxCardNames;
     public TLPOCNCHKPROC FlpfnCheck;
     public TLPOCNCONNPROCA FlpfnConnect;
-    public TLPOCNDSCPROC FlpfnDisconnect;
-    public TLPVOID FpvUserData;
-    public TDWORD FdwShareMode;
-    public TDWORD FdwPreferredProtocols;
-}
-
-partial struct TOPENCARD_SEARCH_CRITERIAWᴛ1 /*dyn*/ {
-    public TDWORD FdwStructSize;
-    public TLPWSTR FlpstrGroupNames;
-    public TDWORD FnMaxGroupNames;
-    public TLPCGUID FrgguidInterfaces;
-    public TDWORD FcguidInterfaces;
-    public TLPWSTR FlpstrCardNames;
-    public TDWORD FnMaxCardNames;
-    public TLPOCNCHKPROC FlpfnCheck;
-    public TLPOCNCONNPROCW FlpfnConnect;
     public TLPOCNDSCPROC FlpfnDisconnect;
     public TLPVOID FpvUserData;
     public TDWORD FdwShareMode;
@@ -63878,32 +63334,6 @@ partial struct TOPENFILENAMEᴛ1 /*dyn*/ {
     public TDWORD FFlagsEx;
 }
 
-partial struct TOPENFILENAMEWᴛ1 /*dyn*/ {
-    public TDWORD FlStructSize;
-    public THWND FhwndOwner;
-    public THINSTANCE FhInstance;
-    public TLPCWSTR FlpstrFilter;
-    public TLPWSTR FlpstrCustomFilter;
-    public TDWORD FnMaxCustFilter;
-    public TDWORD FnFilterIndex;
-    public TLPWSTR FlpstrFile;
-    public TDWORD FnMaxFile;
-    public TLPWSTR FlpstrFileTitle;
-    public TDWORD FnMaxFileTitle;
-    public TLPCWSTR FlpstrInitialDir;
-    public TLPCWSTR FlpstrTitle;
-    public TDWORD FFlags;
-    public TWORD FnFileOffset;
-    public TWORD FnFileExtension;
-    public TLPCWSTR FlpstrDefExt;
-    public TLPARAM FlCustData;
-    public TLPOFNHOOKPROC FlpfnHook;
-    public TLPCWSTR FlpTemplateName;
-    public uintptr FpvReserved;
-    public TDWORD FdwReserved;
-    public TDWORD FFlagsEx;
-}
-
 partial struct TOPENFILENAME_NT4ᴛ1 /*dyn*/ {
     public TDWORD FlStructSize;
     public THWND FhwndOwner;
@@ -63927,40 +63357,9 @@ partial struct TOPENFILENAME_NT4ᴛ1 /*dyn*/ {
     public TLPCSTR FlpTemplateName;
 }
 
-partial struct TOPENFILENAME_NT4Wᴛ1 /*dyn*/ {
-    public TDWORD FlStructSize;
-    public THWND FhwndOwner;
-    public THINSTANCE FhInstance;
-    public TLPCWSTR FlpstrFilter;
-    public TLPWSTR FlpstrCustomFilter;
-    public TDWORD FnMaxCustFilter;
-    public TDWORD FnFilterIndex;
-    public TLPWSTR FlpstrFile;
-    public TDWORD FnMaxFile;
-    public TLPWSTR FlpstrFileTitle;
-    public TDWORD FnMaxFileTitle;
-    public TLPCWSTR FlpstrInitialDir;
-    public TLPCWSTR FlpstrTitle;
-    public TDWORD FFlags;
-    public TWORD FnFileOffset;
-    public TWORD FnFileExtension;
-    public TLPCWSTR FlpstrDefExt;
-    public TLPARAM FlCustData;
-    public TLPOFNHOOKPROC FlpfnHook;
-    public TLPCWSTR FlpTemplateName;
-}
-
 partial struct TOPEN_PRINTER_PROPS_INFOᴛ1 /*dyn*/ {
     public TDWORD FdwSize;
     public TLPSTR FpszSheetName;
-    public TUINT FuSheetIndex;
-    public TDWORD FdwFlags;
-    public TWINBOOL FbModal;
-}
-
-partial struct TOPEN_PRINTER_PROPS_INFOWᴛ1 /*dyn*/ {
-    public TDWORD FdwSize;
-    public TLPWSTR FpszSheetName;
     public TUINT FuSheetIndex;
     public TDWORD FdwFlags;
     public TWINBOOL FbModal;
@@ -64208,23 +63607,6 @@ partial struct TPAGESETUPDLGᴛ1 /*dyn*/ {
     public THGLOBAL FhPageSetupTemplate;
 }
 
-partial struct TPAGESETUPDLGWᴛ1 /*dyn*/ {
-    public TDWORD FlStructSize;
-    public THWND FhwndOwner;
-    public THGLOBAL FhDevMode;
-    public THGLOBAL FhDevNames;
-    public TDWORD FFlags;
-    public TPOINT FptPaperSize;
-    public TRECT FrtMinMargin;
-    public TRECT FrtMargin;
-    public THINSTANCE FhInstance;
-    public TLPARAM FlCustData;
-    public TLPPAGESETUPHOOK FlpfnPageSetupHook;
-    public TLPPAGEPAINTHOOK FlpfnPagePaintHook;
-    public TLPCWSTR FlpPageSetupTemplateName;
-    public THGLOBAL FhPageSetupTemplate;
-}
-
 partial struct TPAINTSTRUCTᴛ1 /*dyn*/ {
     public THDC Fhdc;
     public TWINBOOL FfErase;
@@ -64455,16 +63837,6 @@ partial struct TPOLYTEXTᴛ1 /*dyn*/ {
     public uintptr Fpdx;
 }
 
-partial struct TPOLYTEXTWᴛ1 /*dyn*/ {
-    public int32 Fx;
-    public int32 Fy;
-    public TUINT Fn;
-    public TLPCWSTR Flpstr;
-    public TUINT FuiFlags;
-    public TRECT Frcl;
-    public uintptr Fpdx;
-}
-
 partial struct TPORT_INFO_2ᴛ1 /*dyn*/ {
     public TLPSTR FpPortName;
     public TLPSTR FpMonitorName;
@@ -64473,23 +63845,9 @@ partial struct TPORT_INFO_2ᴛ1 /*dyn*/ {
     public TDWORD FReserved;
 }
 
-partial struct TPORT_INFO_2Wᴛ1 /*dyn*/ {
-    public TLPWSTR FpPortName;
-    public TLPWSTR FpMonitorName;
-    public TLPWSTR FpDescription;
-    public TDWORD FfPortType;
-    public TDWORD FReserved;
-}
-
 partial struct TPORT_INFO_3ᴛ1 /*dyn*/ {
     public TDWORD FdwStatus;
     public TLPSTR FpszStatus;
-    public TDWORD FdwSeverity;
-}
-
-partial struct TPORT_INFO_3Wᴛ1 /*dyn*/ {
-    public TDWORD FdwStatus;
-    public TLPWSTR FpszStatus;
     public TDWORD FdwSeverity;
 }
 
@@ -64650,52 +64008,6 @@ partial struct TPRINTDLGEXᴛ1 /*dyn*/ {
     public TDWORD FdwResultAction;
 }
 
-partial struct TPRINTDLGEXWᴛ1 /*dyn*/ {
-    public TDWORD FlStructSize;
-    public THWND FhwndOwner;
-    public THGLOBAL FhDevMode;
-    public THGLOBAL FhDevNames;
-    public THDC FhDC;
-    public TDWORD FFlags;
-    public TDWORD FFlags2;
-    public TDWORD FExclusionFlags;
-    public TDWORD FnPageRanges;
-    public TDWORD FnMaxPageRanges;
-    public TLPPRINTPAGERANGE FlpPageRanges;
-    public TDWORD FnMinPage;
-    public TDWORD FnMaxPage;
-    public TDWORD FnCopies;
-    public THINSTANCE FhInstance;
-    public TLPCWSTR FlpPrintTemplateName;
-    public TLPUNKNOWN FlpCallback;
-    public TDWORD FnPropertyPages;
-    public uintptr FlphPropertyPages;
-    public TDWORD FnStartPage;
-    public TDWORD FdwResultAction;
-}
-
-partial struct TPRINTDLGWᴛ1 /*dyn*/ {
-    public TDWORD FlStructSize;
-    public THWND FhwndOwner;
-    public THGLOBAL FhDevMode;
-    public THGLOBAL FhDevNames;
-    public THDC FhDC;
-    public TDWORD FFlags;
-    public TWORD FnFromPage;
-    public TWORD FnToPage;
-    public TWORD FnMinPage;
-    public TWORD FnMaxPage;
-    public TWORD FnCopies;
-    public THINSTANCE FhInstance;
-    public TLPARAM FlCustData;
-    public TLPPRINTHOOKPROC FlpfnPrintHook;
-    public TLPSETUPHOOKPROC FlpfnSetupHook;
-    public TLPCWSTR FlpPrintTemplateName;
-    public TLPCWSTR FlpSetupTemplateName;
-    public THGLOBAL FhPrintTemplate;
-    public THGLOBAL FhSetupTemplate;
-}
-
 partial struct TPRINTER_CONNECTION_INFO_1ᴛ1 /*dyn*/ {
     public TDWORD FdwFlags;
     public TLPTSTR FpszDriverName;
@@ -64707,22 +64019,8 @@ partial struct TPRINTER_DEFAULTSᴛ1 /*dyn*/ {
     public TACCESS_MASK FDesiredAccess;
 }
 
-partial struct TPRINTER_DEFAULTSWᴛ1 /*dyn*/ {
-    public TLPWSTR FpDatatype;
-    public TLPDEVMODEW FpDevMode;
-    public TACCESS_MASK FDesiredAccess;
-}
-
 partial struct TPRINTER_ENUM_VALUESᴛ1 /*dyn*/ {
     public TLPSTR FpValueName;
-    public TDWORD FcbValueName;
-    public TDWORD FdwType;
-    public TLPBYTE FpData;
-    public TDWORD FcbData;
-}
-
-partial struct TPRINTER_ENUM_VALUESWᴛ1 /*dyn*/ {
-    public TLPWSTR FpValueName;
     public TDWORD FcbValueName;
     public TDWORD FdwType;
     public TLPBYTE FpData;
@@ -64734,13 +64032,6 @@ partial struct TPRINTER_INFO_1ᴛ1 /*dyn*/ {
     public TLPSTR FpDescription;
     public TLPSTR FpName;
     public TLPSTR FpComment;
-}
-
-partial struct TPRINTER_INFO_1Wᴛ1 /*dyn*/ {
-    public TDWORD FFlags;
-    public TLPWSTR FpDescription;
-    public TLPWSTR FpName;
-    public TLPWSTR FpComment;
 }
 
 partial struct TPRINTER_INFO_2ᴛ1 /*dyn*/ {
@@ -64767,30 +64058,6 @@ partial struct TPRINTER_INFO_2ᴛ1 /*dyn*/ {
     public TDWORD FAveragePPM;
 }
 
-partial struct TPRINTER_INFO_2Wᴛ1 /*dyn*/ {
-    public TLPWSTR FpServerName;
-    public TLPWSTR FpPrinterName;
-    public TLPWSTR FpShareName;
-    public TLPWSTR FpPortName;
-    public TLPWSTR FpDriverName;
-    public TLPWSTR FpComment;
-    public TLPWSTR FpLocation;
-    public TLPDEVMODEW FpDevMode;
-    public TLPWSTR FpSepFile;
-    public TLPWSTR FpPrintProcessor;
-    public TLPWSTR FpDatatype;
-    public TLPWSTR FpParameters;
-    public TPSECURITY_DESCRIPTOR FpSecurityDescriptor;
-    public TDWORD FAttributes;
-    public TDWORD FPriority;
-    public TDWORD FDefaultPriority;
-    public TDWORD FStartTime;
-    public TDWORD FUntilTime;
-    public TDWORD FStatus;
-    public TDWORD FcJobs;
-    public TDWORD FAveragePPM;
-}
-
 partial struct TPRINTER_INFO_3ᴛ1 /*dyn*/ {
     public TPSECURITY_DESCRIPTOR FpSecurityDescriptor;
 }
@@ -64801,23 +64068,9 @@ partial struct TPRINTER_INFO_4ᴛ1 /*dyn*/ {
     public TDWORD FAttributes;
 }
 
-partial struct TPRINTER_INFO_4Wᴛ1 /*dyn*/ {
-    public TLPWSTR FpPrinterName;
-    public TLPWSTR FpServerName;
-    public TDWORD FAttributes;
-}
-
 partial struct TPRINTER_INFO_5ᴛ1 /*dyn*/ {
     public TLPSTR FpPrinterName;
     public TLPSTR FpPortName;
-    public TDWORD FAttributes;
-    public TDWORD FDeviceNotSelectedTimeout;
-    public TDWORD FTransmissionRetryTimeout;
-}
-
-partial struct TPRINTER_INFO_5Wᴛ1 /*dyn*/ {
-    public TLPWSTR FpPrinterName;
-    public TLPWSTR FpPortName;
     public TDWORD FAttributes;
     public TDWORD FDeviceNotSelectedTimeout;
     public TDWORD FTransmissionRetryTimeout;
@@ -64832,17 +64085,8 @@ partial struct TPRINTER_INFO_7ᴛ1 /*dyn*/ {
     public TDWORD FdwAction;
 }
 
-partial struct TPRINTER_INFO_7Wᴛ1 /*dyn*/ {
-    public TLPWSTR FpszObjectGUID;
-    public TDWORD FdwAction;
-}
-
 partial struct TPRINTER_INFO_8ᴛ1 /*dyn*/ {
     public TLPDEVMODEA FpDevMode;
-}
-
-partial struct TPRINTER_INFO_8Wᴛ1 /*dyn*/ {
-    public TLPDEVMODEW FpDevMode;
 }
 
 partial struct TPRINTER_NOTIFY_INFOᴛ1 /*dyn*/ {
@@ -64866,11 +64110,6 @@ partial struct TPRINTER_NOTIFY_OPTIONS_TYPEᴛ1 /*dyn*/ {
     public TDWORD FReserved2;
     public TDWORD FCount;
     public TPWORD FpFields;
-}
-
-partial struct TPRINTER_OPTIONSᴛ1 /*dyn*/ {
-    public TUINT FcbSize;
-    public TDWORD FdwFlags;
 }
 
 partial struct TPRINTPAGERANGEᴛ1 /*dyn*/ {
@@ -65115,10 +64354,6 @@ partial struct TPROVIDOR_INFO_2ᴛ1 /*dyn*/ {
     public TLPSTR FpOrder;
 }
 
-partial struct TPROVIDOR_INFO_2Wᴛ1 /*dyn*/ {
-    public TLPWSTR FpOrder;
-}
-
 partial struct TPROV_ENUMALGSᴛ1 /*dyn*/ {
     public TALG_ID FaiAlgid;
     public TDWORD FdwBitLen;
@@ -65169,13 +64404,6 @@ partial struct TPVALUEᴛ1 /*dyn*/ {
     public TDWORD Fpv_type;
 }
 
-partial struct TPVALUEWᴛ1 /*dyn*/ {
-    public TLPWSTR Fpv_valuename;
-    public int32 Fpv_valuelen;
-    public TLPVOID Fpv_value_context;
-    public TDWORD Fpv_type;
-}
-
 partial struct TQUERYCONTEXTᴛ1 /*dyn*/ {
     public TDWORD FdwContext;
     public TCSPLATFORM FPlatform;
@@ -65196,27 +64424,9 @@ partial struct TQUERY_SERVICE_CONFIGᴛ1 /*dyn*/ {
     public TLPSTR FlpDisplayName;
 }
 
-partial struct TQUERY_SERVICE_CONFIGWᴛ1 /*dyn*/ {
-    public TDWORD FdwServiceType;
-    public TDWORD FdwStartType;
-    public TDWORD FdwErrorControl;
-    public TLPWSTR FlpBinaryPathName;
-    public TLPWSTR FlpLoadOrderGroup;
-    public TDWORD FdwTagId;
-    public TLPWSTR FlpDependencies;
-    public TLPWSTR FlpServiceStartName;
-    public TLPWSTR FlpDisplayName;
-}
-
 partial struct TQUERY_SERVICE_LOCK_STATUSᴛ1 /*dyn*/ {
     public TDWORD FfIsLocked;
     public TLPSTR FlpLockOwner;
-    public TDWORD FdwLockDuration;
-}
-
-partial struct TQUERY_SERVICE_LOCK_STATUSWᴛ1 /*dyn*/ {
-    public TDWORD FfIsLocked;
-    public TLPWSTR FlpLockOwner;
     public TDWORD FdwLockDuration;
 }
 
@@ -65494,11 +64704,6 @@ partial struct TREGISTERWORDᴛ1 /*dyn*/ {
     public TLPSTR FlpWord;
 }
 
-partial struct TREGISTERWORDWᴛ1 /*dyn*/ {
-    public TLPWSTR FlpReading;
-    public TLPWSTR FlpWord;
-}
-
 partial struct TREG_PROVIDERᴛ1 /*dyn*/ {
     public TPQUERYHANDLER Fpi_R0_1val;
     public TPQUERYHANDLER Fpi_R0_allvals;
@@ -65512,12 +64717,6 @@ partial struct TREMOTE_NAME_INFOᴛ1 /*dyn*/ {
     public TLPSTR FlpUniversalName;
     public TLPSTR FlpConnectionName;
     public TLPSTR FlpRemainingPath;
-}
-
-partial struct TREMOTE_NAME_INFOWᴛ1 /*dyn*/ {
-    public TLPWSTR FlpUniversalName;
-    public TLPWSTR FlpConnectionName;
-    public TLPWSTR FlpRemainingPath;
 }
 
 partial struct TREMSECURITY_ATTRIBUTESᴛ1 /*dyn*/ {
@@ -65864,11 +65063,6 @@ partial struct TRPC_SYNTAX_IDENTIFIERᴛ1 /*dyn*/ {
     public TRPC_VERSION FSyntaxVersion;
 }
 
-partial struct TRPC_VERSIONᴛ1 /*dyn*/ {
-    public uint16 FMajorVersion;
-    public uint16 FMinorVersion;
-}
-
 partial struct TRSAPUBKEYᴛ1 /*dyn*/ {
     public TDWORD Fmagic;
     public TDWORD Fbitlen;
@@ -66079,15 +65273,6 @@ partial struct TSCARD_READERSTATEᴛ1 /*dyn*/ {
     public array<TBYTE> FrgbAtr = new(36);
 }
 
-partial struct TSCARD_READERSTATEWᴛ1 /*dyn*/ {
-    public TLPCWSTR FszReader;
-    public TLPVOID FpvUserData;
-    public TDWORD FdwCurrentState;
-    public TDWORD FdwEventState;
-    public TDWORD FcbAtr;
-    public array<TBYTE> FrgbAtr = new(36);
-}
-
 partial struct TSCARD_T0_COMMANDᴛ1 /*dyn*/ {
     public TBYTE FbCla;
     public TBYTE FbIns;
@@ -66226,16 +65411,6 @@ partial struct TSECURITY_QUALITY_OF_SERVICEᴛ1 /*dyn*/ {
     public TBOOLEAN FEffectiveOnly;
 }
 
-partial struct TSEC_WINNT_AUTH_IDENTITY_Aᴛ1 /*dyn*/ {
-    public uintptr FUser;
-    public uint32 FUserLength;
-    public uintptr FDomain;
-    public uint32 FDomainLength;
-    public uintptr FPassword;
-    public uint32 FPasswordLength;
-    public uint32 FFlags;
-}
-
 partial struct TSENDCMDINPARAMSᴛ1 /*dyn*/ {
     public TDWORD FcBufferSize;
     public TIDEREGS FirDriveRegs;
@@ -66266,25 +65441,9 @@ partial struct TSERIALKEYSᴛ1 /*dyn*/ {
     public TUINT FiActive;
 }
 
-partial struct TSERIALKEYSWᴛ1 /*dyn*/ {
-    public TUINT FcbSize;
-    public TDWORD FdwFlags;
-    public TLPWSTR FlpszActivePort;
-    public TLPWSTR FlpszPort;
-    public TUINT FiBaudRate;
-    public TUINT FiPortState;
-    public TUINT FiActive;
-}
-
 partial struct TSERVICE_CONTROL_STATUS_REASON_PARAMSᴛ1 /*dyn*/ {
     public TDWORD FdwReason;
     public TLPSTR FpszComment;
-    public TSERVICE_STATUS_PROCESS FServiceStatus;
-}
-
-partial struct TSERVICE_CONTROL_STATUS_REASON_PARAMSWᴛ1 /*dyn*/ {
-    public TDWORD FdwReason;
-    public TLPWSTR FpszComment;
     public TSERVICE_STATUS_PROCESS FServiceStatus;
 }
 
@@ -66296,22 +65455,10 @@ partial struct TSERVICE_DESCRIPTIONᴛ1 /*dyn*/ {
     public TLPSTR FlpDescription;
 }
 
-partial struct TSERVICE_DESCRIPTIONWᴛ1 /*dyn*/ {
-    public TLPWSTR FlpDescription;
-}
-
 partial struct TSERVICE_FAILURE_ACTIONSᴛ1 /*dyn*/ {
     public TDWORD FdwResetPeriod;
     public TLPSTR FlpRebootMsg;
     public TLPSTR FlpCommand;
-    public TDWORD FcActions;
-    public uintptr FlpsaActions;
-}
-
-partial struct TSERVICE_FAILURE_ACTIONSWᴛ1 /*dyn*/ {
-    public TDWORD FdwResetPeriod;
-    public TLPWSTR FlpRebootMsg;
-    public TLPWSTR FlpCommand;
     public TDWORD FcActions;
     public uintptr FlpsaActions;
 }
@@ -66330,26 +65477,12 @@ partial struct TSERVICE_NOTIFYᴛ1 /*dyn*/ {
     public TLPSTR FpszServiceNames;
 }
 
-partial struct TSERVICE_NOTIFYWᴛ1 /*dyn*/ {
-    public TDWORD FdwVersion;
-    public TPFN_SC_NOTIFY_CALLBACK FpfnNotifyCallback;
-    public TPVOID FpContext;
-    public TDWORD FdwNotificationStatus;
-    public TSERVICE_STATUS_PROCESS FServiceStatus;
-    public TDWORD FdwNotificationTriggered;
-    public TLPWSTR FpszServiceNames;
-}
-
 partial struct TSERVICE_PRESHUTDOWN_INFOᴛ1 /*dyn*/ {
     public TDWORD FdwPreshutdownTimeout;
 }
 
 partial struct TSERVICE_REQUIRED_PRIVILEGES_INFOᴛ1 /*dyn*/ {
     public TLPSTR FpmszRequiredPrivileges;
-}
-
-partial struct TSERVICE_REQUIRED_PRIVILEGES_INFOWᴛ1 /*dyn*/ {
-    public TLPWSTR FpmszRequiredPrivileges;
 }
 
 partial struct TSERVICE_SID_INFOᴛ1 /*dyn*/ {
@@ -66381,11 +65514,6 @@ partial struct TSERVICE_STATUS_PROCESSᴛ1 /*dyn*/ {
 partial struct TSERVICE_TABLE_ENTRYᴛ1 /*dyn*/ {
     public TLPSTR FlpServiceName;
     public TLPSERVICE_MAIN_FUNCTIONA FlpServiceProc;
-}
-
-partial struct TSERVICE_TABLE_ENTRYWᴛ1 /*dyn*/ {
-    public TLPWSTR FlpServiceName;
-    public TLPSERVICE_MAIN_FUNCTIONW FlpServiceProc;
 }
 
 partial struct TSESSION_BUFFERᴛ1 /*dyn*/ {
@@ -66497,27 +65625,9 @@ partial struct TSHFILEOPSTRUCTᴛ1 /*dyn*/ {
     public TPCSTR FlpszProgressTitle;
 }
 
-partial struct TSHFILEOPSTRUCTWᴛ1 /*dyn*/ {
-    public THWND Fhwnd;
-    public TUINT FwFunc;
-    public TLPCWSTR FpFrom;
-    public TLPCWSTR FpTo;
-    public TFILEOP_FLAGS FfFlags;
-    public TWINBOOL FfAnyOperationsAborted;
-    public TLPVOID FhNameMappings;
-    public TPCWSTR FlpszProgressTitle;
-}
-
 partial struct TSHNAMEMAPPINGᴛ1 /*dyn*/ {
     public TLPSTR FpszOldPath;
     public TLPSTR FpszNewPath;
-    public int32 FcchOldPath;
-    public int32 FcchNewPath;
-}
-
-partial struct TSHNAMEMAPPINGWᴛ1 /*dyn*/ {
-    public TLPWSTR FpszOldPath;
-    public TLPWSTR FpszNewPath;
     public int32 FcchOldPath;
     public int32 FcchNewPath;
 }
@@ -66636,21 +65746,6 @@ partial struct TSOUNDSENTRYᴛ1 /*dyn*/ {
     public TDWORD FiWindowsEffectOrdinal;
 }
 
-partial struct TSOUNDSENTRYWᴛ1 /*dyn*/ {
-    public TUINT FcbSize;
-    public TDWORD FdwFlags;
-    public TDWORD FiFSTextEffect;
-    public TDWORD FiFSTextEffectMSec;
-    public TDWORD FiFSTextEffectColorBits;
-    public TDWORD FiFSGrafEffect;
-    public TDWORD FiFSGrafEffectMSec;
-    public TDWORD FiFSGrafEffectColor;
-    public TDWORD FiWindowsEffect;
-    public TDWORD FiWindowsEffectMSec;
-    public TLPWSTR FlpszWindowsEffectDLL;
-    public TDWORD FiWindowsEffectOrdinal;
-}
-
 partial struct TSQLiteThreadᴛ1 /*dyn*/ {
     public uintptr Ftid;
     public uint32 Fid;
@@ -66710,32 +65805,6 @@ partial struct TSTARTUPINFOᴛ1 /*dyn*/ {
 partial struct TSTARTUPINFOEXᴛ1 /*dyn*/ {
     public TSTARTUPINFOA FStartupInfo;
     public TLPPROC_THREAD_ATTRIBUTE_LIST FlpAttributeList;
-}
-
-partial struct TSTARTUPINFOEXWᴛ1 /*dyn*/ {
-    public TSTARTUPINFOW FStartupInfo;
-    public TLPPROC_THREAD_ATTRIBUTE_LIST FlpAttributeList;
-}
-
-partial struct TSTARTUPINFOWᴛ1 /*dyn*/ {
-    public TDWORD Fcb;
-    public TLPWSTR FlpReserved;
-    public TLPWSTR FlpDesktop;
-    public TLPWSTR FlpTitle;
-    public TDWORD FdwX;
-    public TDWORD FdwY;
-    public TDWORD FdwXSize;
-    public TDWORD FdwYSize;
-    public TDWORD FdwXCountChars;
-    public TDWORD FdwYCountChars;
-    public TDWORD FdwFillAttribute;
-    public TDWORD FdwFlags;
-    public TWORD FwShowWindow;
-    public TWORD FcbReserved2;
-    public TLPBYTE FlpReserved2;
-    public THANDLE FhStdInput;
-    public THANDLE FhStdOutput;
-    public THANDLE FhStdError;
 }
 
 partial struct TSTATDATAᴛ1 /*dyn*/ {
@@ -67224,12 +66293,6 @@ partial struct TStartParamᴛ1 /*dyn*/ {
     public TIID Fiid;
     public uintptr FpIBindCtx;
     public uintptr FpItf;
-}
-
-
-partial struct TTAKE_SNAPSHOT_VHDSET_PARAMETERSᴛ1 /*dyn*/ {
-    public TTAKE_SNAPSHOT_VHDSET_VERSION FVersion;
-    public TDELETE_SNAPSHOT_VHDSET_PARAMETERSᴛ1_F__ccgo1_4 F__ccgo1_4;
 }
 
 partial struct TTAPE_CREATE_PARTITIONᴛ1 /*dyn*/ {
@@ -67742,10 +66805,6 @@ partial struct TUNIVERSAL_NAME_INFOᴛ1 /*dyn*/ {
     public TLPSTR FlpUniversalName;
 }
 
-partial struct TUNIVERSAL_NAME_INFOWᴛ1 /*dyn*/ {
-    public TLPWSTR FlpUniversalName;
-}
-
 partial struct TUNLOAD_DLL_DEBUG_INFOᴛ1 /*dyn*/ {
     public TLPVOID FlpBaseOfDll;
 }
@@ -67808,13 +66867,6 @@ partial struct TUUID_VECTORᴛ1 /*dyn*/ {
 
 partial struct TVALENTᴛ1 /*dyn*/ {
     public TLPSTR Fve_valuename;
-    public TDWORD Fve_valuelen;
-    public TDWORD_PTR Fve_valueptr;
-    public TDWORD Fve_type;
-}
-
-partial struct TVALENTWᴛ1 /*dyn*/ {
-    public TLPWSTR Fve_valuename;
     public TDWORD Fve_valuelen;
     public TDWORD_PTR Fve_valueptr;
     public TDWORD Fve_type;
@@ -68113,34 +67165,6 @@ partial struct TWNDCLASSEXᴛ1 /*dyn*/ {
     public TLPCSTR FlpszMenuName;
     public TLPCSTR FlpszClassName;
     public THICON FhIconSm;
-}
-
-partial struct TWNDCLASSEXWᴛ1 /*dyn*/ {
-    public TUINT FcbSize;
-    public TUINT Fstyle;
-    public TWNDPROC FlpfnWndProc;
-    public int32 FcbClsExtra;
-    public int32 FcbWndExtra;
-    public THINSTANCE FhInstance;
-    public THICON FhIcon;
-    public THCURSOR FhCursor;
-    public THBRUSH FhbrBackground;
-    public TLPCWSTR FlpszMenuName;
-    public TLPCWSTR FlpszClassName;
-    public THICON FhIconSm;
-}
-
-partial struct TWNDCLASSWᴛ1 /*dyn*/ {
-    public TUINT Fstyle;
-    public TWNDPROC FlpfnWndProc;
-    public int32 FcbClsExtra;
-    public int32 FcbWndExtra;
-    public THINSTANCE FhInstance;
-    public THICON FhIcon;
-    public THCURSOR FhCursor;
-    public THBRUSH FhbrBackground;
-    public TLPCWSTR FlpszMenuName;
-    public TLPCWSTR FlpszClassName;
 }
 
 partial struct TWOF_EXTERNAL_INFOᴛ1 /*dyn*/ {
@@ -68478,13 +67502,6 @@ partial struct Tnetentᴛ1 /*dyn*/ {
     public uintptr Fn_aliases;
     public int16 Fn_addrtype;
     public Tu_long Fn_net;
-}
-
-partial struct TremoteMETAFILEPICTᴛ1 /*dyn*/ {
-    public TLONG Fmm;
-    public TLONG FxExt;
-    public TLONG FyExt;
-    public uintptr FhMF;
 }
 
 partial struct Tsockprotoᴛ1 /*dyn*/ {
@@ -81687,8 +80704,8 @@ internal static void _explainIndexRange(ж<libc.TLS> tls, uintptr pStr, uintptr 
     _ = pIndex;
     _ = z;
     _ = v2;
-    pIndex = (@unsafe.Pointer.To<TWhereLoopᴛ1_Fu_Fbtree>((@unsafe.Pointer)(pLoop + 24))).Value.FpIndex;
-    nEq = (@unsafe.Pointer.To<TWhereLoopᴛ1_Fu_Fbtree>((@unsafe.Pointer)(pLoop + 24))).Value.FnEq;
+    pIndex = (@unsafe.Pointer.To<_whereLoopIsNoBetter_type>((@unsafe.Pointer)(pLoop + 24))).Value.FpIndex;
+    nEq = (@unsafe.Pointer.To<_whereLoopIsNoBetter_type>((@unsafe.Pointer)(pLoop + 24))).Value.FnEq;
     nSkip = (@unsafe.Pointer.To<TWhereLoop>((@unsafe.Pointer)pLoop)).Value.FnSkip;
     if ((int32)nEq == 0 && (Tu32)((@unsafe.Pointer.To<TWhereLoop>((@unsafe.Pointer)pLoop)).Value.FwsFlags & (uint32)(libc.Int32FromInt32(WHERE_BTM_LIMIT) | libc.Int32FromInt32(WHERE_TOP_LIMIT))) == (uint32)0) {
         return;
@@ -81715,11 +80732,11 @@ _1:;
     }
     j = i;
     if ((Tu32)((@unsafe.Pointer.To<TWhereLoop>((@unsafe.Pointer)pLoop)).Value.FwsFlags & (uint32)WHERE_BTM_LIMIT) != 0) {
-        _explainAppendTerm(tls, pStr, pIndex, (int32)(@unsafe.Pointer.To<TWhereLoopᴛ1_Fu_Fbtree>((@unsafe.Pointer)(pLoop + 24))).Value.FnBtm, j, i, __ccgo_ts + 24641);
+        _explainAppendTerm(tls, pStr, pIndex, (int32)(@unsafe.Pointer.To<_whereLoopIsNoBetter_type>((@unsafe.Pointer)(pLoop + 24))).Value.FnBtm, j, i, __ccgo_ts + 24641);
         i = (int32)1;
     }
     if ((Tu32)((@unsafe.Pointer.To<TWhereLoop>((@unsafe.Pointer)pLoop)).Value.FwsFlags & (uint32)WHERE_TOP_LIMIT) != 0) {
-        _explainAppendTerm(tls, pStr, pIndex, (int32)(@unsafe.Pointer.To<TWhereLoopᴛ1_Fu_Fbtree>((@unsafe.Pointer)(pLoop + 24))).Value.FnTop, j, i, __ccgo_ts + 24643);
+        _explainAppendTerm(tls, pStr, pIndex, (int32)(@unsafe.Pointer.To<_whereLoopIsNoBetter_type>((@unsafe.Pointer)(pLoop + 24))).Value.FnTop, j, i, __ccgo_ts + 24643);
     }
     Xsqlite3_str_append(tls, pStr, __ccgo_ts + 6169, (int32)1);
 } catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } }
@@ -94654,7 +93671,7 @@ internal static int32 /*r*/ _sqlite3WhereLoopBloomable(ref libc.TLS tls, uintptr
     if ((Tu32)((@unsafe.Pointer.To<TWhereLoop>((@unsafe.Pointer)pLoop)).Value.FwsFlags & (uint32)WHERE_INDEXED) == (uint32)0) {
         return 0;
     }
-    return _sqlite3IndexBloomable(ref tls, (@unsafe.Pointer.To<TWhereLoopᴛ1_Fu_Fbtree>((@unsafe.Pointer)(pLoop + 24))).Value.FpIndex, (int32)(@unsafe.Pointer.To<TWhereLoopᴛ1_Fu_Fbtree>((@unsafe.Pointer)(pLoop + 24))).Value.FnEq);
+    return _sqlite3IndexBloomable(ref tls, (@unsafe.Pointer.To<_whereLoopIsNoBetter_type>((@unsafe.Pointer)(pLoop + 24))).Value.FpIndex, (int32)(@unsafe.Pointer.To<_whereLoopIsNoBetter_type>((@unsafe.Pointer)(pLoop + 24))).Value.FnEq);
 }
 
 internal static void _sqlite3WhereSplit(ж<libc.TLS> tls, uintptr pWC, uintptr pExpr, Tu8 op) {
@@ -95914,10 +94931,10 @@ internal static void _whereLoopClearUnion(ж<libc.TLS> tls, uintptr db, uintptr 
             libc.SetBitFieldPtr8Uint32(p + 24 + 4, libc.Uint32FromInt32(0), 0, 0x1);
             (@unsafe.Pointer.To<TWhereLoopᴛ1_Fu_Fvtab>((@unsafe.Pointer)(p + 24))).Value.FidxStr = (uintptr)0;
         } else {
-            if ((Tu32)((@unsafe.Pointer.To<TWhereLoop>((@unsafe.Pointer)p)).Value.FwsFlags & (uint32)WHERE_AUTO_INDEX) != (uint32)0 && (@unsafe.Pointer.To<TWhereLoopᴛ1_Fu_Fbtree>((@unsafe.Pointer)(p + 24))).Value.FpIndex != (uintptr)0) {
-                _sqlite3DbFree__ccgo_gp(tls, (@unsafe.Pointer)db, (@unsafe.Pointer.To<TIndex>((@unsafe.Pointer)(@unsafe.Pointer.To<TWhereLoopᴛ1_Fu_Fbtree>((@unsafe.Pointer)(p + 24))).Value.FpIndex)).Value.FzColAff);
-                _sqlite3DbFreeNN(tls, (@unsafe.Pointer)db, (@unsafe.Pointer.To<TWhereLoopᴛ1_Fu_Fbtree>((@unsafe.Pointer)(p + 24))).Value.FpIndex);
-                (@unsafe.Pointer.To<TWhereLoopᴛ1_Fu_Fbtree>((@unsafe.Pointer)(p + 24))).Value.FpIndex = (uintptr)0;
+            if ((Tu32)((@unsafe.Pointer.To<TWhereLoop>((@unsafe.Pointer)p)).Value.FwsFlags & (uint32)WHERE_AUTO_INDEX) != (uint32)0 && (@unsafe.Pointer.To<_whereLoopIsNoBetter_type>((@unsafe.Pointer)(p + 24))).Value.FpIndex != (uintptr)0) {
+                _sqlite3DbFree__ccgo_gp(tls, (@unsafe.Pointer)db, (@unsafe.Pointer.To<TIndex>((@unsafe.Pointer)(@unsafe.Pointer.To<_whereLoopIsNoBetter_type>((@unsafe.Pointer)(p + 24))).Value.FpIndex)).Value.FzColAff);
+                _sqlite3DbFreeNN(tls, (@unsafe.Pointer)db, (@unsafe.Pointer.To<_whereLoopIsNoBetter_type>((@unsafe.Pointer)(p + 24))).Value.FpIndex);
+                (@unsafe.Pointer.To<_whereLoopIsNoBetter_type>((@unsafe.Pointer)(p + 24))).Value.FpIndex = (uintptr)0;
             }
         }
     }

@@ -1166,14 +1166,10 @@ partial struct TWalWriterᴛ1 /*dyn*/ {
     [FieldOffset(40)] public array8<TWhereTerm> FaStatic;
 }
 
-[global::go.golib.GoInlineLayout(Size = 16, Align = 8), StructLayout(LayoutKind.Explicit, Size = 16)] partial struct TWhereLevelᴛ1_Fu_Fin /*dyn*/ {
-    [FieldOffset(0)] public int32 FnIn;
-    [FieldOffset(8)] public uintptr FaInLoop;
-}
 
 [global::go.golib.GoInlineLayout(Size = 16, Align = 8), StructLayout(LayoutKind.Explicit, Size = 16)] partial struct TWhereLevelᴛ1_Fu /*dyn*/ {
     [FieldOffset(0)] [GoAlignmentCarrier(typeof(array<uintptr>))] public readonly long FpCoveringIdx;
-    [FieldOffset(0)] public TWhereLevelᴛ1_Fu_Fin Fin;
+    [FieldOffset(0)] public _sqlite3WhereCodeOneLoopStart_type Fin;
 }
 
 [global::go.golib.GoInlineLayout(Size = 112, Align = 8), StructLayout(LayoutKind.Explicit, Size = 112)] partial struct TWhereLevelᴛ1 /*dyn*/ {
@@ -1202,27 +1198,11 @@ partial struct TWalWriterᴛ1 /*dyn*/ {
     [FieldOffset(104)] public TBitmask FnotReady;
 }
 
-[global::go.golib.GoInlineLayout(Size = 24, Align = 8), StructLayout(LayoutKind.Explicit, Size = 24)] partial struct TWhereLoopᴛ1_Fu_Fvtab /*dyn*/ {
-    [FieldOffset(0)] public int32 FidxNum;
-    [FieldOffset(4)] public uint8 F__ccgo4;
-    [FieldOffset(5)] public Ti8 FisOrdered;
-    [FieldOffset(6)] public Tu16 FomitMask;
-    [FieldOffset(8)] public uintptr FidxStr;
-    [FieldOffset(16)] public Tu32 FmHandleIn;
-}
 
-[global::go.golib.GoInlineLayout(Size = 24, Align = 8), StructLayout(LayoutKind.Explicit, Size = 24)] partial struct TWhereLoopᴛ1_Fu_Fbtree /*dyn*/ {
-    [FieldOffset(0)] public Tu16 FnEq;
-    [FieldOffset(2)] public Tu16 FnBtm;
-    [FieldOffset(4)] public Tu16 FnTop;
-    [FieldOffset(6)] public Tu16 FnDistinctCol;
-    [FieldOffset(8)] public uintptr FpIndex;
-    [FieldOffset(16)] public uintptr FpOrderBy;
-}
 
 [global::go.golib.GoInlineLayout(Size = 24, Align = 8), StructLayout(LayoutKind.Explicit, Size = 24)] partial struct TWhereLoopᴛ1_Fu /*dyn*/ {
-    [FieldOffset(0)] [GoAlignmentCarrier(typeof(array<TWhereLoopᴛ1_Fu_Fvtab>))] public readonly long Fvtab;
-    [FieldOffset(0)] public TWhereLoopᴛ1_Fu_Fbtree Fbtree;
+    [FieldOffset(0)] [GoAlignmentCarrier(typeof(array<_sqlite3WhereAddExplainText_type>))] public readonly long Fvtab;
+    [FieldOffset(0)] public _whereLoopIsNoBetter_type Fbtree;
 }
 
 [global::go.golib.GoInlineLayout(Size = 104, Align = 8), StructLayout(LayoutKind.Explicit, Size = 104)] partial struct TWhereLoopᴛ1 /*dyn*/ {
@@ -1274,15 +1254,11 @@ partial struct TWherePathᴛ1 /*dyn*/ {
     public uintptr FaLoop;
 }
 
-[global::go.golib.GoInlineLayout(Size = 8, Align = 4), StructLayout(LayoutKind.Explicit, Size = 8)] partial struct TWhereTermᴛ1_Fu_Fx /*dyn*/ {
-    [FieldOffset(0)] public int32 FleftColumn;
-    [FieldOffset(4)] public int32 FiField;
-}
 
 [global::go.golib.GoInlineLayout(Size = 8, Align = 8), StructLayout(LayoutKind.Explicit, Size = 8)] partial struct TWhereTermᴛ1_Fu /*dyn*/ {
     [FieldOffset(0)] [GoAlignmentCarrier(typeof(array<uintptr>))] public readonly long FpOrInfo;
     [FieldOffset(0)] [GoAlignmentCarrier(typeof(array<uintptr>))] public readonly long FpAndInfo;
-    [FieldOffset(0)] public TWhereTermᴛ1_Fu_Fx Fx;
+    [FieldOffset(0)] public _exprAnalyze_type Fx;
 }
 
 [global::go.golib.GoInlineLayout(Size = 56, Align = 8), StructLayout(LayoutKind.Explicit, Size = 56)] partial struct TWhereTermᴛ1 /*dyn*/ {

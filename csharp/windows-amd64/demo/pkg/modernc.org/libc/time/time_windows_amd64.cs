@@ -33,7 +33,7 @@ global using Timeval = go.modernc.org.libc.time_package.Timevalᴛ1;
 global using Timezone = go.modernc.org.libc.time_package.Timezoneᴛ1;
 global using X__timeb32 = go.modernc.org.libc.time_package.X__timeb32ᴛ1;
 global using Timeb = go.modernc.org.libc.time_package.Timebᴛ1;
-global using X__timeb64 = go.modernc.org.libc.time_package.X__timeb64ᴛ1;
+global using X__timeb64 = go.modernc.org.libc.time_package.Timebᴛ1;
 global using Timespec = go.modernc.org.libc.time_package.Timespecᴛ1;
 global using Itimerspec = go.modernc.org.libc.time_package.Itimerspecᴛ1;
 global using Clockid_t = int;
@@ -245,14 +245,6 @@ partial struct X__timeb32ᴛ1 /*dyn*/ {
 
 partial struct Timebᴛ1 /*dyn*/ {
     public Time_t Ftime;
-    public uint16 Fmillitm;
-    public int16 Ftimezone;
-    public int16 Fdstflag;
-    public array<byte> F__ccgo_pad1 = new(2);
-}
-
-partial struct X__timeb64ᴛ1 /*dyn*/ {
-    public X__time64_t Ftime;
     public uint16 Fmillitm;
     public int16 Ftimezone;
     public int16 Fdstflag;

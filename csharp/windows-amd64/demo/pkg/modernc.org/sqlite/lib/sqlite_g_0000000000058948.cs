@@ -13,7 +13,7 @@ internal partial struct _codeReturningTrigger__ᴛ3 /*dyn*/ {
     public array<byte> F__ccgo_pad2 = new(80);
 }
 
-[global::go.golib.GoInlineLayout(Size = 8, Align = 8), StructLayout(LayoutKind.Explicit, Size = 8)] internal partial struct _codeReturningTrigger_type /*dyn*/ {
+[global::go.golib.GoInlineLayout(Size = 8, Align = 8), StructLayout(LayoutKind.Explicit, Size = 8)] public partial struct _codeReturningTrigger_type /*dyn*/ {
     [FieldOffset(0)] public uintptr FpReturning;
 }
 

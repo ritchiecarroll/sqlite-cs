@@ -30,7 +30,7 @@ The status below is measured, and it changes as the work moves. It is stated as 
 | The file-backed demo, converted | output **byte-identical** to native Go in both journal modes (measured with go2cs 1.26.11.1) | output **byte-identical** to native Go in both journal modes (go2cs 1.26.12.1) |
 | [SQLite's own tests, converted](TESTS.md) | **match native** `go test` in all four test packages: 461 of 461 results (at go2cs commit `6ff6fd60b1`) | **match native** `go test` in all four test packages, one test disclosed (go2cs 1.26.12.1) |
 
-The Linux builds and demo runs were measured on 2026-12-23 with go2cs 1.26.12.1, Go 1.26.12 and the .NET 10 SDK,
+The Linux builds and demo runs were measured on 2026-12-25 with go2cs 1.26.12.1, Go 1.26.12 and the .NET 10 SDK,
 comparing the converted program's output with the native program's using `cmp`, with the standard library from the
 `go.*` 1.26.12.1 packages. The Windows trees are built at go2cs 1.26.12.1 too; the Windows demo runs were last
 measured on 2026-11-20 with go2cs 1.26.11.1.

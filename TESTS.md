@@ -7,7 +7,7 @@ Both sides are built with the tags `purego`, `safe` and `noasm`; the conversion 
 is every result `go test` reports, tests and subtests together.
 
 The linux/amd64 numbers are measured with the go2cs 1.26.12.1 release, Go 1.26.12, the .NET 10 SDK, a Release build and
-modernc.org/sqlite v1.62.0, on 2026-12-23. The windows/amd64 numbers are measured at go2cs commit `6ff6fd60b1`, before
+modernc.org/sqlite v1.62.0, on 2026-12-25. The windows/amd64 numbers are measured at go2cs commit `6ff6fd60b1`, before
 the release.
 
 ## linux/amd64

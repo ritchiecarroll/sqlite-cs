@@ -36,15 +36,11 @@ partial struct TColumnᴛ1 /*dyn*/ {
     [FieldOffset(0)] public int32 FiJoin;
 }
 
-[global::go.golib.GoInlineLayout(Size = 8, Align = 4), StructLayout(LayoutKind.Explicit, Size = 8)] partial struct TExprᴛ1_Fy_Fsub /*dyn*/ {
-    [FieldOffset(0)] public int32 FiAddr;
-    [FieldOffset(4)] public int32 FregReturn;
-}
 
 [global::go.golib.GoInlineLayout(Size = 8, Align = 8), StructLayout(LayoutKind.Explicit, Size = 8)] partial struct TExprᴛ1_Fy /*dyn*/ {
     [FieldOffset(0)] [GoAlignmentCarrier(typeof(array<uintptr>))] public readonly long FpWin;
     [FieldOffset(0)] [GoAlignmentCarrier(typeof(array<int32>))] public readonly int FnReg;
-    [FieldOffset(0)] [GoAlignmentCarrier(typeof(array<TExprᴛ1_Fy_Fsub>))] public readonly int Fsub;
+    [FieldOffset(0)] [GoAlignmentCarrier(typeof(array<_sqlite3CodeRhsOfIN_type>))] public readonly int Fsub;
     [FieldOffset(0)] public uintptr FpTab;
 }
 
