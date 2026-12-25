@@ -34,7 +34,7 @@
     <InterceptorsNamespaces>$(InterceptorsNamespaces);go2cs.Interceptors</InterceptorsNamespaces>
     <WarningsAsErrors>$(WarningsAsErrors);CS8032;CS8034;CS8784;CS8785;CS9057</WarningsAsErrors>
     <!-- What this package's conversion is a function of; nugetgo-pack.ps1 checks its validation proof names the same -->
-    <GoInputDigest>sha256-9b297505fa83f6cb136278ca92da33c79c121de4a9db2af861098962361e106d</GoInputDigest>
+    <GoInputDigest>sha256-c0c1205d481b75e31a9d58b3c1e82ef8084c03a893c8c761871d18ccfe29cd80</GoInputDigest>
   </PropertyGroup>
 
   <!-- Build outputs are copied to $(OutDir), so this default must also defer to an explicit

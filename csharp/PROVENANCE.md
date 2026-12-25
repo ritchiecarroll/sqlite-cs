@@ -3,7 +3,9 @@
 Converted by the go2cs 1.26.12.1 release from this repository's `demo/` and `demo/file/` at commit
 `2a68008935f0f9e09a59adf7d00861aab362343d`, with Go 1.26.12.
 
-- **Converter**: go2cs 1.26.12.1, built from go2cs commit `90b6bccf6439efa1bbc823726e35235998910ce7`.
+- **Converter**: go2cs 1.26.12.1, built from go2cs commit `e7577748f5e86ace03ae07e053c0347e6229d309`.
+- **Readings**: the builds and runs were measured on the trees as converted one converter fix earlier, at
+  `90b6bccf64`; their C# files are the same as these.
 - **Command**, once per demo and once per target, from inside the demo's folder:
 
   ```
