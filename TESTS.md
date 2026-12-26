@@ -6,8 +6,8 @@ This page tracks modernc.org/sqlite's own Go tests, converted to C# and run. Eac
 Both sides are built with the tags `purego`, `safe` and `noasm`; the conversion also takes `math_big_pure_go`. A count
 is every result `go test` reports, tests and subtests together.
 
-The linux/amd64 numbers are measured with the go2cs 1.26.12.1 release, Go 1.26.12, the .NET 10 SDK, a Release build and
-modernc.org/sqlite v1.62.0, on 2026-12-25. The windows/amd64 numbers are measured at go2cs commit `6ff6fd60b1`, before
+The linux/amd64 numbers are measured with go2cs 1.26.12.1 (commit `a6dc9887b8`, built from source), Go 1.26.12, the .NET 10 SDK, a Release build and
+modernc.org/sqlite v1.62.0, on 2026-12-26. The windows/amd64 numbers are measured at go2cs commit `6ff6fd60b1`, before
 the release.
 
 ## linux/amd64

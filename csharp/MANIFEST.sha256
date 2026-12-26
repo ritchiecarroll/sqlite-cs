@@ -1,7 +1,7 @@
-7e16282a759f3741e7c94e9bfbd773660b842c522fc87721f50bf49ec1f432ee  csharp/PROVENANCE.md
+8be9006634cbc3ab4b961f3b6d4a65d89c684bd25ec04be504b3e07f9e991530  csharp/PROVENANCE.md
 f13c46929699a03c52ef8857f4f6d7231eb4a3206d45acab9d510a0bd4c4ef31  csharp/linux-amd64/demo-file/Directory.Build.props
 22941eb6b50ace81df2268f925f17902aa766f31c1e24ade036654d2ff5e038c  csharp/linux-amd64/demo-file/Directory.Build.targets
-7088068c0074297b06b5b48429434d624779352dee62f7d4301ffb103f396285  csharp/linux-amd64/demo-file/go2cs.modules.lock
+398d84186ba992ae54f6720871fdd83fd17ab913d7e04cff39ffa1fb7932d62c  csharp/linux-amd64/demo-file/go2cs.modules.lock
 6e870eed9d6d535405a15460363928f4465e7cc81217a8c7d43fbbd1685d776e  csharp/linux-amd64/demo-file/go2cs.nuget.lock
 a973b4498c13eb74baa2a8e5c351426a6826f2fcdd909916dbe53ee2e755fd71  csharp/linux-amd64/demo-file/pkg/github.com/dustin/go-humanize/LICENSE
 b27c0782541e5f5688c876b44c167f55ff5b5c9f97792b8a078ae4166f352bee  csharp/linux-amd64/demo-file/pkg/github.com/dustin/go-humanize/big.cs
@@ -10,7 +10,7 @@ b27c0782541e5f5688c876b44c167f55ff5b5c9f97792b8a078ae4166f352bee  csharp/linux-a
 4cbb7dd61f53bb12d99a86e44e47e017a0bb4b0c390122a6accb355f2450cb4f  csharp/linux-amd64/demo-file/pkg/github.com/dustin/go-humanize/comma.cs
 e69e3a9feb1ea36ce4c31a7599678f7661cd5505799b1c44638dff3407c7b92c  csharp/linux-amd64/demo-file/pkg/github.com/dustin/go-humanize/commaf.cs
 315f4634e74c06169a9b0a837abc638e318b4c41fdb45bbb2d715def8b44aa74  csharp/linux-amd64/demo-file/pkg/github.com/dustin/go-humanize/ftoa.cs
-ee3bc08dcdd9f5b8bd5d4f64dc1a1058b610aa48f6cd15b102e8a1a826c04dbe  csharp/linux-amd64/demo-file/pkg/github.com/dustin/go-humanize/github.com.dustin.go-humanize.csproj
+87b1b8f7733077f366365f926c7464d0449f7520c426b19ddcf70e0d0429010b  csharp/linux-amd64/demo-file/pkg/github.com/dustin/go-humanize/github.com.dustin.go-humanize.csproj
 22b79ce0fbe0aa15bab4d0eb1ee354fbfd5fc355baff25ce16a4c2c18f3e0f3d  csharp/linux-amd64/demo-file/pkg/github.com/dustin/go-humanize/github.com.dustin.go-humanize.slnx
 0dfa7a7936850517c5977c47b4b89a4ed3233496d4975632a59c5d65a717fa43  csharp/linux-amd64/demo-file/pkg/github.com/dustin/go-humanize/go2cs.ico
 d8a53c235d48140cdd20f5f2858e6118d9b63ae6ec8576b6bdff2c001cd4375f  csharp/linux-amd64/demo-file/pkg/github.com/dustin/go-humanize/go2cs.png
@@ -24,7 +24,7 @@ e4b2dccd3b6797511229aa6b6bdbbcd9cef699633ed0a55a50f9df7de0a17bda  csharp/linux-a
 0a8d61ed3cbfd5312326e8126c31ce9c627a283adc99131b56896d29ada04b2d  csharp/linux-amd64/demo-file/pkg/github.com/google/uuid/LICENSE
 54d9b8200b9a1f04729d43ed98920949e9946ee31cba375a76e6712240ec556c  csharp/linux-amd64/demo-file/pkg/github.com/google/uuid/dce.cs
 086c89c8a54d55076affa4e1f3931cd46d9f590dbdb1ffdce1a847ff4d65fdc2  csharp/linux-amd64/demo-file/pkg/github.com/google/uuid/doc.cs
-1cae60d6ecb9461ba334a4115d6862a7b088ba8869b3164d584e01a33162b46f  csharp/linux-amd64/demo-file/pkg/github.com/google/uuid/github.com.google.uuid.csproj
+016e15a53631a2d7472862a216074c6b8c1ac14de82477291b42d0bd10b19e9c  csharp/linux-amd64/demo-file/pkg/github.com/google/uuid/github.com.google.uuid.csproj
 41304c08dd23077e97a8d413a45c9dc43e09aaa981047c5ba23b3b25f6e61776  csharp/linux-amd64/demo-file/pkg/github.com/google/uuid/github.com.google.uuid.slnx
 0dfa7a7936850517c5977c47b4b89a4ed3233496d4975632a59c5d65a717fa43  csharp/linux-amd64/demo-file/pkg/github.com/google/uuid/go2cs.ico
 d8a53c235d48140cdd20f5f2858e6118d9b63ae6ec8576b6bdff2c001cd4375f  csharp/linux-amd64/demo-file/pkg/github.com/google/uuid/go2cs.png
@@ -47,7 +47,7 @@ dd26a7abddd02e2d0aba97805b31f248ef7835d9e10da289b22e3b8ab78b324d  csharp/linux-a
 6572f99a08d2d4836c7d16c422c0b6aac958afb2a449aa4c76cd2ec8b6b5ebc1  csharp/linux-amd64/demo-file/pkg/github.com/remyoudompheng/bigfft/arith_decl.cs
 4c120fb693a965f11ae94c9598a07db2c33206374eb6f2149a6b513a87dbf422  csharp/linux-amd64/demo-file/pkg/github.com/remyoudompheng/bigfft/fermat.cs
 a3adc1ed79ac0f66c77f6e51ca2db5b0b0da8b8689c40edd481b4335fafc1f05  csharp/linux-amd64/demo-file/pkg/github.com/remyoudompheng/bigfft/fft.cs
-0a99a3c60aae13ff7151a19f764b0d7fa41fa9bf197f5084e6704872d76b20b4  csharp/linux-amd64/demo-file/pkg/github.com/remyoudompheng/bigfft/github.com.remyoudompheng.bigfft.csproj
+8040b8a2a77e85072a667bff5904d52f1bca6728253650715522a0b30b56beda  csharp/linux-amd64/demo-file/pkg/github.com/remyoudompheng/bigfft/github.com.remyoudompheng.bigfft.csproj
 7d182c363ea8fea66556de5aff20f5c66137ea18f8bc16ea3f7b713292e63903  csharp/linux-amd64/demo-file/pkg/github.com/remyoudompheng/bigfft/github.com.remyoudompheng.bigfft.slnx
 0dfa7a7936850517c5977c47b4b89a4ed3233496d4975632a59c5d65a717fa43  csharp/linux-amd64/demo-file/pkg/github.com/remyoudompheng/bigfft/go2cs.ico
 d8a53c235d48140cdd20f5f2858e6118d9b63ae6ec8576b6bdff2c001cd4375f  csharp/linux-amd64/demo-file/pkg/github.com/remyoudompheng/bigfft/go2cs.png
@@ -67,7 +67,7 @@ fbef16dfc9540c5a2a4fb6e9ebd6f02f49d7a8016bbe8f711bfe64352a2a4ec6  csharp/linux-a
 22988bfd1805dd225a83825e12108b80df8e12034d54e12fb532a71ccb4f54d3  csharp/linux-amd64/demo-file/pkg/golang.org/x/sys/unix/fdset.cs
 0dfa7a7936850517c5977c47b4b89a4ed3233496d4975632a59c5d65a717fa43  csharp/linux-amd64/demo-file/pkg/golang.org/x/sys/unix/go2cs.ico
 d8a53c235d48140cdd20f5f2858e6118d9b63ae6ec8576b6bdff2c001cd4375f  csharp/linux-amd64/demo-file/pkg/golang.org/x/sys/unix/go2cs.png
-ab1dc125e50f35302e704ffda0a088ac8ec05da5d803103acb4fe927a6d58233  csharp/linux-amd64/demo-file/pkg/golang.org/x/sys/unix/golang.org.x.sys.unix.csproj
+2a48c287c96b1734cdab078ef5a8aeaccb36b58fc9a8a948ce93f205f01ca095  csharp/linux-amd64/demo-file/pkg/golang.org/x/sys/unix/golang.org.x.sys.unix.csproj
 fe2deede4e5916bd3fb9ea26416fb1876a52aff22527545ce47182d00afd6068  csharp/linux-amd64/demo-file/pkg/golang.org/x/sys/unix/golang.org.x.sys.unix.slnx
 e80abc7d04106e60f89ce07e43ff600dcfc9704fe66330afc7549bbd78ff9dfc  csharp/linux-amd64/demo-file/pkg/golang.org/x/sys/unix/ifreq_linux.cs
 545553eb04697d326a130928ffdd05c2aae3da22f5e7f90426dc6b13b431c290  csharp/linux-amd64/demo-file/pkg/golang.org/x/sys/unix/ioctl_linux.cs
@@ -125,7 +125,7 @@ ae2b3ec34febd4a27cd243861fc5f3860d0c509482380941f798b8c1695a8920  csharp/linux-a
 512c4889f49c4f6e14fb81e130ee34d39e8ee63ce5e88542d7994b0aaa4c8305  csharp/linux-amd64/demo-file/pkg/modernc.org/libc/libc_musl.cs
 1fa4ece64941f58b1f97594939908a150e9f54b5040db560a0286e18cbdfedbe  csharp/linux-amd64/demo-file/pkg/modernc.org/libc/libc_musl_linux_amd64.cs
 98f58112d3d5a46b6b8cb87d7fbfec82df3494c2d3d5a4215a19acd3fb06fdad  csharp/linux-amd64/demo-file/pkg/modernc.org/libc/mem_musl.cs
-5de2f920355e89fd04792d326dbd96d3e08b09627efa2e4dedcc0314ac816a81  csharp/linux-amd64/demo-file/pkg/modernc.org/libc/modernc.org.libc.csproj
+f6b7b019973722c0fce258ac7c239a7f826cfc0061a52d48f70a1050ccc5d340  csharp/linux-amd64/demo-file/pkg/modernc.org/libc/modernc.org.libc.csproj
 92a1b9cdaf7345380b5fc2ee43d09600e40d3b9a1eb4046424d0abc366a8dd4f  csharp/linux-amd64/demo-file/pkg/modernc.org/libc/modernc.org.libc.slnx
 8804bd2e616847976fe0eaf7a1ede6653ff77b908ce16d2254973a051e1487ed  csharp/linux-amd64/demo-file/pkg/modernc.org/libc/native_musl.cs
 99041465aaf8b7cfc5e1f0bd8320b1f3e3930847bea6afe73018545573d6ea3b  csharp/linux-amd64/demo-file/pkg/modernc.org/libc/nodmesg.cs
@@ -144,7 +144,7 @@ a8871febca6eacd530edef31243ea0fd80b419eee066889287146898e25f981c  csharp/linux-a
 61368441fd00e3bc771306bfb1d978bee6a7db617f76360895cc9947a37e1c36  csharp/linux-amd64/demo-file/pkg/modernc.org/libc/sys/types/capi_linux_amd64.cs
 0dfa7a7936850517c5977c47b4b89a4ed3233496d4975632a59c5d65a717fa43  csharp/linux-amd64/demo-file/pkg/modernc.org/libc/sys/types/go2cs.ico
 d8a53c235d48140cdd20f5f2858e6118d9b63ae6ec8576b6bdff2c001cd4375f  csharp/linux-amd64/demo-file/pkg/modernc.org/libc/sys/types/go2cs.png
-9474d1262f8fe9fbab5500ae02b243e2884857ab88f1be051b0012d513f503cf  csharp/linux-amd64/demo-file/pkg/modernc.org/libc/sys/types/modernc.org.libc.sys.types.csproj
+3aa96710c2f639156004fe4dcf33448984d66d1d8e8776030b5cec650f5960cf  csharp/linux-amd64/demo-file/pkg/modernc.org/libc/sys/types/modernc.org.libc.sys.types.csproj
 6320d9c3dc99145763c04b07f9fcf94be4d1a1628cf7b6cbec2382518ab5facf  csharp/linux-amd64/demo-file/pkg/modernc.org/libc/sys/types/modernc.org.libc.sys.types.slnx
 afc34a666d0d0ebc0a3404ebf5df86f891e2d701d4643d03ed5b9a6ee77f8c4d  csharp/linux-amd64/demo-file/pkg/modernc.org/libc/sys/types/package_info.cs
 1889ae90b48020d3da8757b3c4826ca0ea8b707d3c359d41109073ff8f3c7d1f  csharp/linux-amd64/demo-file/pkg/modernc.org/libc/sys/types/types_linux_amd64.cs
@@ -155,7 +155,7 @@ c1d140d982ccbf6d01bfa796ebb8425ebe442a1e958e0493153403d11c0dd048  csharp/linux-a
 1306bbf824912973694ceb860f7e8797f4e31739c869949308d422058462905c  csharp/linux-amd64/demo-file/pkg/modernc.org/libc/uuid/uuid/capi_linux_amd64.cs
 0dfa7a7936850517c5977c47b4b89a4ed3233496d4975632a59c5d65a717fa43  csharp/linux-amd64/demo-file/pkg/modernc.org/libc/uuid/uuid/go2cs.ico
 d8a53c235d48140cdd20f5f2858e6118d9b63ae6ec8576b6bdff2c001cd4375f  csharp/linux-amd64/demo-file/pkg/modernc.org/libc/uuid/uuid/go2cs.png
-2e35848bad93911a7044f8b710f768c1ed8199f06966a2652c85ca0f836ccb34  csharp/linux-amd64/demo-file/pkg/modernc.org/libc/uuid/uuid/modernc.org.libc.uuid.uuid.csproj
+3c9db9c0d1ccab5aca0eac2c5ebe98eb644aead0ab8bcf23e5731d94254217ff  csharp/linux-amd64/demo-file/pkg/modernc.org/libc/uuid/uuid/modernc.org.libc.uuid.uuid.csproj
 c023e099afe8e8743501822a60cce8aade37a33f2c2fd1618a6be745c9e3995a  csharp/linux-amd64/demo-file/pkg/modernc.org/libc/uuid/uuid/modernc.org.libc.uuid.uuid.slnx
 fb9ca322afe0f979781b71d953f2bb538c6b6a18721dbf4c5f1764cdc08ad914  csharp/linux-amd64/demo-file/pkg/modernc.org/libc/uuid/uuid/package_info.cs
 29c982bc186d4d3116167f38910793399f8bb56a9e4b46f768df9a9392889cd4  csharp/linux-amd64/demo-file/pkg/modernc.org/libc/uuid/uuid/uuid_linux_amd64.cs
@@ -168,7 +168,7 @@ dc19de7ab48f0fad0ec6e054cb8c47ab02a2cbecf11166386ffade132eac54ed  csharp/linux-a
 d8a53c235d48140cdd20f5f2858e6118d9b63ae6ec8576b6bdff2c001cd4375f  csharp/linux-amd64/demo-file/pkg/modernc.org/mathutil/go2cs.png
 2fa894bbb032d0a7e907f5d63fac7122e9268f0afd96c1b5884b132d35bf1196  csharp/linux-amd64/demo-file/pkg/modernc.org/mathutil/int.cs
 230e640eaf54d73ba51b0a0ea01752c34f93ebd7869fcf74f1f902f45c9e01ee  csharp/linux-amd64/demo-file/pkg/modernc.org/mathutil/mathutil.cs
-b452d7ecd2eaab83c4d9e58040209601585783a441b2951706af1db709bf434d  csharp/linux-amd64/demo-file/pkg/modernc.org/mathutil/modernc.org.mathutil.csproj
+6f07b0c6e8bf109b9a8aee13f5758efc1226d7ff65c00ebf2a33a1432b567694  csharp/linux-amd64/demo-file/pkg/modernc.org/mathutil/modernc.org.mathutil.csproj
 6b862b64bb5145084e90fc3bd8dd06b895e85ace6841dc276d61960af6842414  csharp/linux-amd64/demo-file/pkg/modernc.org/mathutil/modernc.org.mathutil.slnx
 998605c5a9bc96c6a88f169c1811d5dccc4ffa745360042e0606399a50a01950  csharp/linux-amd64/demo-file/pkg/modernc.org/mathutil/package_info.cs
 a28b6d3b28a14019348586089f20e8880c607fa2f9f51dae1b82132a04329aec  csharp/linux-amd64/demo-file/pkg/modernc.org/mathutil/package_init.cs
@@ -187,7 +187,7 @@ d8a53c235d48140cdd20f5f2858e6118d9b63ae6ec8576b6bdff2c001cd4375f  csharp/linux-a
 0863b8da3fe0703e9a84d2d5d10270c4af344b13703c4aad7724a2e6ef6fbeb4  csharp/linux-amd64/demo-file/pkg/modernc.org/memory/memory.cs
 ee145b5aa79353f3ec5cf82a048ec759fabba685fa7238386028e278f4a1ed5c  csharp/linux-amd64/demo-file/pkg/modernc.org/memory/memory64.cs
 1c7cfee5e545694956d7da9157e5b403bdca722a86a4e367545a00a4082bc4cc  csharp/linux-amd64/demo-file/pkg/modernc.org/memory/mmap_unix.cs
-95cd6f07da5bc44bd258b55a646f877e67932b1b10b2457ddcc59aa0396e6771  csharp/linux-amd64/demo-file/pkg/modernc.org/memory/modernc.org.memory.csproj
+686835f668dd7eb2d0ea064749630e7b75c4edb8a15d1cf25bbb52886f73e3b8  csharp/linux-amd64/demo-file/pkg/modernc.org/memory/modernc.org.memory.csproj
 aceb9898831dc31ccdbb35b792ed0d6679bf35180c57ef519b842d37801c4c64  csharp/linux-amd64/demo-file/pkg/modernc.org/memory/modernc.org.memory.slnx
 f409d377a930dff797a51908b9ca06c60e6530d16d2ab80fe7fdcab443618b08  csharp/linux-amd64/demo-file/pkg/modernc.org/memory/nocounters.cs
 7886cbfaec21d7d71da278bcc2624f447097c76536a2a96f455655b0c004f05a  csharp/linux-amd64/demo-file/pkg/modernc.org/memory/package_info.cs
@@ -214,7 +214,7 @@ f15aade11fa156a10393960179e46a7c6e7aa336eac8ad19ae1a4266361fc5de  csharp/linux-a
 0dfa7a7936850517c5977c47b4b89a4ed3233496d4975632a59c5d65a717fa43  csharp/linux-amd64/demo-file/pkg/modernc.org/sqlite/lib/go2cs.ico
 d8a53c235d48140cdd20f5f2858e6118d9b63ae6ec8576b6bdff2c001cd4375f  csharp/linux-amd64/demo-file/pkg/modernc.org/sqlite/lib/go2cs.png
 027b83bfcc3b9de9668d23209bf57c1dac4650144e104f0a45b2b695bc7803ab  csharp/linux-amd64/demo-file/pkg/modernc.org/sqlite/lib/hooks.cs
-906ba0465f74ffdec4b5e7b9404c19b2514f66dc4f20a5ba0012f24b5d3a6842  csharp/linux-amd64/demo-file/pkg/modernc.org/sqlite/lib/modernc.org.sqlite.lib.csproj
+9c9443e56181c563c8588d81c5a9fc652a0efb02a877c389c2831fa8eadf7817  csharp/linux-amd64/demo-file/pkg/modernc.org/sqlite/lib/modernc.org.sqlite.lib.csproj
 f306a107a5456bae318a8ff2315f2c58fbdce87e3ecbd9a95c001fdb49f0c351  csharp/linux-amd64/demo-file/pkg/modernc.org/sqlite/lib/modernc.org.sqlite.lib.slnx
 5f54fd86f87636693731059fd129ee6f30806e548d074cd843161644d35edba0  csharp/linux-amd64/demo-file/pkg/modernc.org/sqlite/lib/package_info.cs
 7dfa10b1639f32abb72edcb22fee5ffaf46137a9102f64eda45fc2a57c6d451a  csharp/linux-amd64/demo-file/pkg/modernc.org/sqlite/lib/package_init.cs
@@ -367,7 +367,7 @@ fcbb32a7ee8209f07d72b654443a3a7cf6c3b8e9a532556dbd5f19c64634eff5  csharp/linux-a
 0b5bb8b2e7741f7ddb64a626a73a11033c71e4846274f8785ce480a6992d37fc  csharp/linux-amd64/demo-file/pkg/modernc.org/sqlite/lib/sqlite_g_00000000000fffdf.cs
 b7844db0a27255fb2e90e7b582a4a557751cb76ca4d11df369f20428a5ffbd2e  csharp/linux-amd64/demo-file/pkg/modernc.org/sqlite/lib/sqlite_g_00000000000ffffc.cs
 44b79f4d82fe39c559c272dde3c33568e9fa9f30448e1dc42e074a1724456feb  csharp/linux-amd64/demo-file/pkg/modernc.org/sqlite/lib/sqlite_linux_amd64.cs
-4309f56ee881f498aaf4301d3b9a9ef8400923f34c06fd7ebd89445e7d74817e  csharp/linux-amd64/demo-file/pkg/modernc.org/sqlite/modernc.org.sqlite.csproj
+5778229b116c0993959ed9153fb549000ea6d32574a8b620247702be24a03b29  csharp/linux-amd64/demo-file/pkg/modernc.org/sqlite/modernc.org.sqlite.csproj
 083488f4dce84d4539a50b6ecea02a10a06cba96743223d6e669a0cbac1c1fa3  csharp/linux-amd64/demo-file/pkg/modernc.org/sqlite/modernc.org.sqlite.slnx
 b63f20adf5029bf36136a747c5d69322366daa12c771a24858c439b98d63ad0c  csharp/linux-amd64/demo-file/pkg/modernc.org/sqlite/mutex.cs
 fe2b83a7bfd4642c6a4a2d840b37e1e73dbed3a052ae02542457344bb0855358  csharp/linux-amd64/demo-file/pkg/modernc.org/sqlite/nodmesg.cs
@@ -389,7 +389,7 @@ b09e83d12727b94d9162c5ed01e7f52b5886f8c3574f11ac8319adbea7f6043a  csharp/linux-a
 84253703c8462892263dfcd992289deb701a425f581b0b698ebbb39c27c23f2c  csharp/linux-amd64/demo-file/pkg/modernc.org/sqlite/vtab/doc.cs
 0dfa7a7936850517c5977c47b4b89a4ed3233496d4975632a59c5d65a717fa43  csharp/linux-amd64/demo-file/pkg/modernc.org/sqlite/vtab/go2cs.ico
 d8a53c235d48140cdd20f5f2858e6118d9b63ae6ec8576b6bdff2c001cd4375f  csharp/linux-amd64/demo-file/pkg/modernc.org/sqlite/vtab/go2cs.png
-a17103fdf8fc06d6b6e4dbdebabeb3a51cf4b34c253bfacd8d6185a881a8e09d  csharp/linux-amd64/demo-file/pkg/modernc.org/sqlite/vtab/modernc.org.sqlite.vtab.csproj
+eefaae8ec37baf55a07bf240fa31287c94fd7a71214b132fc327e3ac068df068  csharp/linux-amd64/demo-file/pkg/modernc.org/sqlite/vtab/modernc.org.sqlite.vtab.csproj
 3abc3e38a3494b01f1c14d229983b54f387f48c0ee4ed956320e85b7a640db7b  csharp/linux-amd64/demo-file/pkg/modernc.org/sqlite/vtab/modernc.org.sqlite.vtab.slnx
 cacba7651bc45e787c8a0c9f6701cfe635d20ed5cebe602a84d530d8a536f642  csharp/linux-amd64/demo-file/pkg/modernc.org/sqlite/vtab/package_info.cs
 843d834712e513828e0e3c77333db2fb103581b7bd59dea056b717e004c3fc62  csharp/linux-amd64/demo-file/pkg/modernc.org/sqlite/vtab/vtab.cs
@@ -406,11 +406,11 @@ f9325451e387363df7eb40712d293152b3d65ca37ae247f82b4971d4526941cd  csharp/linux-a
 ccb65723ce233553bbae785835eaf4edcabb627c24f36318edf45a01ccf10dc1  csharp/linux-amd64/demo-file/src/sqlitecs/demo/file/main.cs
 a3ad794c45dfec74996976c181bcb569f72d7ad05e35373684a75bf05183a6a3  csharp/linux-amd64/demo-file/src/sqlitecs/demo/file/package_info.cs
 5fe5b1fe063a743e5964ea1360e863d180285093117ad3e0cbbb1aba7c89db80  csharp/linux-amd64/demo-file/src/sqlitecs/demo/file/package_init.cs
-252ea2d31fb7d6b27a634fa029ae58b9d5d5727f4225a2c2a0ca92f22f262a8e  csharp/linux-amd64/demo-file/src/sqlitecs/demo/file/sqlitecs.demo.file.csproj
+51943f77337f6d3d84bc126c01f232bcb9d2a888a9a50b7a22bad038bec35b10  csharp/linux-amd64/demo-file/src/sqlitecs/demo/file/sqlitecs.demo.file.csproj
 ae7a67590d7e5b408d6db0f6f06a93af79ca19d585e3fd51cf98ae85334f1cfd  csharp/linux-amd64/demo-file/src/sqlitecs/demo/file/sqlitecs.demo.file.slnx
 f13c46929699a03c52ef8857f4f6d7231eb4a3206d45acab9d510a0bd4c4ef31  csharp/linux-amd64/demo/Directory.Build.props
 22941eb6b50ace81df2268f925f17902aa766f31c1e24ade036654d2ff5e038c  csharp/linux-amd64/demo/Directory.Build.targets
-7088068c0074297b06b5b48429434d624779352dee62f7d4301ffb103f396285  csharp/linux-amd64/demo/go2cs.modules.lock
+398d84186ba992ae54f6720871fdd83fd17ab913d7e04cff39ffa1fb7932d62c  csharp/linux-amd64/demo/go2cs.modules.lock
 6e870eed9d6d535405a15460363928f4465e7cc81217a8c7d43fbbd1685d776e  csharp/linux-amd64/demo/go2cs.nuget.lock
 a973b4498c13eb74baa2a8e5c351426a6826f2fcdd909916dbe53ee2e755fd71  csharp/linux-amd64/demo/pkg/github.com/dustin/go-humanize/LICENSE
 b27c0782541e5f5688c876b44c167f55ff5b5c9f97792b8a078ae4166f352bee  csharp/linux-amd64/demo/pkg/github.com/dustin/go-humanize/big.cs
@@ -419,7 +419,7 @@ b27c0782541e5f5688c876b44c167f55ff5b5c9f97792b8a078ae4166f352bee  csharp/linux-a
 4cbb7dd61f53bb12d99a86e44e47e017a0bb4b0c390122a6accb355f2450cb4f  csharp/linux-amd64/demo/pkg/github.com/dustin/go-humanize/comma.cs
 e69e3a9feb1ea36ce4c31a7599678f7661cd5505799b1c44638dff3407c7b92c  csharp/linux-amd64/demo/pkg/github.com/dustin/go-humanize/commaf.cs
 315f4634e74c06169a9b0a837abc638e318b4c41fdb45bbb2d715def8b44aa74  csharp/linux-amd64/demo/pkg/github.com/dustin/go-humanize/ftoa.cs
-ee3bc08dcdd9f5b8bd5d4f64dc1a1058b610aa48f6cd15b102e8a1a826c04dbe  csharp/linux-amd64/demo/pkg/github.com/dustin/go-humanize/github.com.dustin.go-humanize.csproj
+87b1b8f7733077f366365f926c7464d0449f7520c426b19ddcf70e0d0429010b  csharp/linux-amd64/demo/pkg/github.com/dustin/go-humanize/github.com.dustin.go-humanize.csproj
 22b79ce0fbe0aa15bab4d0eb1ee354fbfd5fc355baff25ce16a4c2c18f3e0f3d  csharp/linux-amd64/demo/pkg/github.com/dustin/go-humanize/github.com.dustin.go-humanize.slnx
 0dfa7a7936850517c5977c47b4b89a4ed3233496d4975632a59c5d65a717fa43  csharp/linux-amd64/demo/pkg/github.com/dustin/go-humanize/go2cs.ico
 d8a53c235d48140cdd20f5f2858e6118d9b63ae6ec8576b6bdff2c001cd4375f  csharp/linux-amd64/demo/pkg/github.com/dustin/go-humanize/go2cs.png
@@ -433,7 +433,7 @@ e4b2dccd3b6797511229aa6b6bdbbcd9cef699633ed0a55a50f9df7de0a17bda  csharp/linux-a
 0a8d61ed3cbfd5312326e8126c31ce9c627a283adc99131b56896d29ada04b2d  csharp/linux-amd64/demo/pkg/github.com/google/uuid/LICENSE
 54d9b8200b9a1f04729d43ed98920949e9946ee31cba375a76e6712240ec556c  csharp/linux-amd64/demo/pkg/github.com/google/uuid/dce.cs
 086c89c8a54d55076affa4e1f3931cd46d9f590dbdb1ffdce1a847ff4d65fdc2  csharp/linux-amd64/demo/pkg/github.com/google/uuid/doc.cs
-1cae60d6ecb9461ba334a4115d6862a7b088ba8869b3164d584e01a33162b46f  csharp/linux-amd64/demo/pkg/github.com/google/uuid/github.com.google.uuid.csproj
+016e15a53631a2d7472862a216074c6b8c1ac14de82477291b42d0bd10b19e9c  csharp/linux-amd64/demo/pkg/github.com/google/uuid/github.com.google.uuid.csproj
 41304c08dd23077e97a8d413a45c9dc43e09aaa981047c5ba23b3b25f6e61776  csharp/linux-amd64/demo/pkg/github.com/google/uuid/github.com.google.uuid.slnx
 0dfa7a7936850517c5977c47b4b89a4ed3233496d4975632a59c5d65a717fa43  csharp/linux-amd64/demo/pkg/github.com/google/uuid/go2cs.ico
 d8a53c235d48140cdd20f5f2858e6118d9b63ae6ec8576b6bdff2c001cd4375f  csharp/linux-amd64/demo/pkg/github.com/google/uuid/go2cs.png
@@ -456,7 +456,7 @@ dd26a7abddd02e2d0aba97805b31f248ef7835d9e10da289b22e3b8ab78b324d  csharp/linux-a
 6572f99a08d2d4836c7d16c422c0b6aac958afb2a449aa4c76cd2ec8b6b5ebc1  csharp/linux-amd64/demo/pkg/github.com/remyoudompheng/bigfft/arith_decl.cs
 4c120fb693a965f11ae94c9598a07db2c33206374eb6f2149a6b513a87dbf422  csharp/linux-amd64/demo/pkg/github.com/remyoudompheng/bigfft/fermat.cs
 a3adc1ed79ac0f66c77f6e51ca2db5b0b0da8b8689c40edd481b4335fafc1f05  csharp/linux-amd64/demo/pkg/github.com/remyoudompheng/bigfft/fft.cs
-0a99a3c60aae13ff7151a19f764b0d7fa41fa9bf197f5084e6704872d76b20b4  csharp/linux-amd64/demo/pkg/github.com/remyoudompheng/bigfft/github.com.remyoudompheng.bigfft.csproj
+8040b8a2a77e85072a667bff5904d52f1bca6728253650715522a0b30b56beda  csharp/linux-amd64/demo/pkg/github.com/remyoudompheng/bigfft/github.com.remyoudompheng.bigfft.csproj
 7d182c363ea8fea66556de5aff20f5c66137ea18f8bc16ea3f7b713292e63903  csharp/linux-amd64/demo/pkg/github.com/remyoudompheng/bigfft/github.com.remyoudompheng.bigfft.slnx
 0dfa7a7936850517c5977c47b4b89a4ed3233496d4975632a59c5d65a717fa43  csharp/linux-amd64/demo/pkg/github.com/remyoudompheng/bigfft/go2cs.ico
 d8a53c235d48140cdd20f5f2858e6118d9b63ae6ec8576b6bdff2c001cd4375f  csharp/linux-amd64/demo/pkg/github.com/remyoudompheng/bigfft/go2cs.png
@@ -476,7 +476,7 @@ fbef16dfc9540c5a2a4fb6e9ebd6f02f49d7a8016bbe8f711bfe64352a2a4ec6  csharp/linux-a
 22988bfd1805dd225a83825e12108b80df8e12034d54e12fb532a71ccb4f54d3  csharp/linux-amd64/demo/pkg/golang.org/x/sys/unix/fdset.cs
 0dfa7a7936850517c5977c47b4b89a4ed3233496d4975632a59c5d65a717fa43  csharp/linux-amd64/demo/pkg/golang.org/x/sys/unix/go2cs.ico
 d8a53c235d48140cdd20f5f2858e6118d9b63ae6ec8576b6bdff2c001cd4375f  csharp/linux-amd64/demo/pkg/golang.org/x/sys/unix/go2cs.png
-ab1dc125e50f35302e704ffda0a088ac8ec05da5d803103acb4fe927a6d58233  csharp/linux-amd64/demo/pkg/golang.org/x/sys/unix/golang.org.x.sys.unix.csproj
+2a48c287c96b1734cdab078ef5a8aeaccb36b58fc9a8a948ce93f205f01ca095  csharp/linux-amd64/demo/pkg/golang.org/x/sys/unix/golang.org.x.sys.unix.csproj
 fe2deede4e5916bd3fb9ea26416fb1876a52aff22527545ce47182d00afd6068  csharp/linux-amd64/demo/pkg/golang.org/x/sys/unix/golang.org.x.sys.unix.slnx
 e80abc7d04106e60f89ce07e43ff600dcfc9704fe66330afc7549bbd78ff9dfc  csharp/linux-amd64/demo/pkg/golang.org/x/sys/unix/ifreq_linux.cs
 545553eb04697d326a130928ffdd05c2aae3da22f5e7f90426dc6b13b431c290  csharp/linux-amd64/demo/pkg/golang.org/x/sys/unix/ioctl_linux.cs
@@ -534,7 +534,7 @@ ae2b3ec34febd4a27cd243861fc5f3860d0c509482380941f798b8c1695a8920  csharp/linux-a
 512c4889f49c4f6e14fb81e130ee34d39e8ee63ce5e88542d7994b0aaa4c8305  csharp/linux-amd64/demo/pkg/modernc.org/libc/libc_musl.cs
 1fa4ece64941f58b1f97594939908a150e9f54b5040db560a0286e18cbdfedbe  csharp/linux-amd64/demo/pkg/modernc.org/libc/libc_musl_linux_amd64.cs
 98f58112d3d5a46b6b8cb87d7fbfec82df3494c2d3d5a4215a19acd3fb06fdad  csharp/linux-amd64/demo/pkg/modernc.org/libc/mem_musl.cs
-5de2f920355e89fd04792d326dbd96d3e08b09627efa2e4dedcc0314ac816a81  csharp/linux-amd64/demo/pkg/modernc.org/libc/modernc.org.libc.csproj
+f6b7b019973722c0fce258ac7c239a7f826cfc0061a52d48f70a1050ccc5d340  csharp/linux-amd64/demo/pkg/modernc.org/libc/modernc.org.libc.csproj
 92a1b9cdaf7345380b5fc2ee43d09600e40d3b9a1eb4046424d0abc366a8dd4f  csharp/linux-amd64/demo/pkg/modernc.org/libc/modernc.org.libc.slnx
 8804bd2e616847976fe0eaf7a1ede6653ff77b908ce16d2254973a051e1487ed  csharp/linux-amd64/demo/pkg/modernc.org/libc/native_musl.cs
 99041465aaf8b7cfc5e1f0bd8320b1f3e3930847bea6afe73018545573d6ea3b  csharp/linux-amd64/demo/pkg/modernc.org/libc/nodmesg.cs
@@ -553,7 +553,7 @@ a8871febca6eacd530edef31243ea0fd80b419eee066889287146898e25f981c  csharp/linux-a
 61368441fd00e3bc771306bfb1d978bee6a7db617f76360895cc9947a37e1c36  csharp/linux-amd64/demo/pkg/modernc.org/libc/sys/types/capi_linux_amd64.cs
 0dfa7a7936850517c5977c47b4b89a4ed3233496d4975632a59c5d65a717fa43  csharp/linux-amd64/demo/pkg/modernc.org/libc/sys/types/go2cs.ico
 d8a53c235d48140cdd20f5f2858e6118d9b63ae6ec8576b6bdff2c001cd4375f  csharp/linux-amd64/demo/pkg/modernc.org/libc/sys/types/go2cs.png
-9474d1262f8fe9fbab5500ae02b243e2884857ab88f1be051b0012d513f503cf  csharp/linux-amd64/demo/pkg/modernc.org/libc/sys/types/modernc.org.libc.sys.types.csproj
+3aa96710c2f639156004fe4dcf33448984d66d1d8e8776030b5cec650f5960cf  csharp/linux-amd64/demo/pkg/modernc.org/libc/sys/types/modernc.org.libc.sys.types.csproj
 6320d9c3dc99145763c04b07f9fcf94be4d1a1628cf7b6cbec2382518ab5facf  csharp/linux-amd64/demo/pkg/modernc.org/libc/sys/types/modernc.org.libc.sys.types.slnx
 afc34a666d0d0ebc0a3404ebf5df86f891e2d701d4643d03ed5b9a6ee77f8c4d  csharp/linux-amd64/demo/pkg/modernc.org/libc/sys/types/package_info.cs
 1889ae90b48020d3da8757b3c4826ca0ea8b707d3c359d41109073ff8f3c7d1f  csharp/linux-amd64/demo/pkg/modernc.org/libc/sys/types/types_linux_amd64.cs
@@ -564,7 +564,7 @@ c1d140d982ccbf6d01bfa796ebb8425ebe442a1e958e0493153403d11c0dd048  csharp/linux-a
 1306bbf824912973694ceb860f7e8797f4e31739c869949308d422058462905c  csharp/linux-amd64/demo/pkg/modernc.org/libc/uuid/uuid/capi_linux_amd64.cs
 0dfa7a7936850517c5977c47b4b89a4ed3233496d4975632a59c5d65a717fa43  csharp/linux-amd64/demo/pkg/modernc.org/libc/uuid/uuid/go2cs.ico
 d8a53c235d48140cdd20f5f2858e6118d9b63ae6ec8576b6bdff2c001cd4375f  csharp/linux-amd64/demo/pkg/modernc.org/libc/uuid/uuid/go2cs.png
-2e35848bad93911a7044f8b710f768c1ed8199f06966a2652c85ca0f836ccb34  csharp/linux-amd64/demo/pkg/modernc.org/libc/uuid/uuid/modernc.org.libc.uuid.uuid.csproj
+3c9db9c0d1ccab5aca0eac2c5ebe98eb644aead0ab8bcf23e5731d94254217ff  csharp/linux-amd64/demo/pkg/modernc.org/libc/uuid/uuid/modernc.org.libc.uuid.uuid.csproj
 c023e099afe8e8743501822a60cce8aade37a33f2c2fd1618a6be745c9e3995a  csharp/linux-amd64/demo/pkg/modernc.org/libc/uuid/uuid/modernc.org.libc.uuid.uuid.slnx
 fb9ca322afe0f979781b71d953f2bb538c6b6a18721dbf4c5f1764cdc08ad914  csharp/linux-amd64/demo/pkg/modernc.org/libc/uuid/uuid/package_info.cs
 29c982bc186d4d3116167f38910793399f8bb56a9e4b46f768df9a9392889cd4  csharp/linux-amd64/demo/pkg/modernc.org/libc/uuid/uuid/uuid_linux_amd64.cs
@@ -577,7 +577,7 @@ dc19de7ab48f0fad0ec6e054cb8c47ab02a2cbecf11166386ffade132eac54ed  csharp/linux-a
 d8a53c235d48140cdd20f5f2858e6118d9b63ae6ec8576b6bdff2c001cd4375f  csharp/linux-amd64/demo/pkg/modernc.org/mathutil/go2cs.png
 2fa894bbb032d0a7e907f5d63fac7122e9268f0afd96c1b5884b132d35bf1196  csharp/linux-amd64/demo/pkg/modernc.org/mathutil/int.cs
 230e640eaf54d73ba51b0a0ea01752c34f93ebd7869fcf74f1f902f45c9e01ee  csharp/linux-amd64/demo/pkg/modernc.org/mathutil/mathutil.cs
-b452d7ecd2eaab83c4d9e58040209601585783a441b2951706af1db709bf434d  csharp/linux-amd64/demo/pkg/modernc.org/mathutil/modernc.org.mathutil.csproj
+6f07b0c6e8bf109b9a8aee13f5758efc1226d7ff65c00ebf2a33a1432b567694  csharp/linux-amd64/demo/pkg/modernc.org/mathutil/modernc.org.mathutil.csproj
 6b862b64bb5145084e90fc3bd8dd06b895e85ace6841dc276d61960af6842414  csharp/linux-amd64/demo/pkg/modernc.org/mathutil/modernc.org.mathutil.slnx
 998605c5a9bc96c6a88f169c1811d5dccc4ffa745360042e0606399a50a01950  csharp/linux-amd64/demo/pkg/modernc.org/mathutil/package_info.cs
 a28b6d3b28a14019348586089f20e8880c607fa2f9f51dae1b82132a04329aec  csharp/linux-amd64/demo/pkg/modernc.org/mathutil/package_init.cs
@@ -596,7 +596,7 @@ d8a53c235d48140cdd20f5f2858e6118d9b63ae6ec8576b6bdff2c001cd4375f  csharp/linux-a
 0863b8da3fe0703e9a84d2d5d10270c4af344b13703c4aad7724a2e6ef6fbeb4  csharp/linux-amd64/demo/pkg/modernc.org/memory/memory.cs
 ee145b5aa79353f3ec5cf82a048ec759fabba685fa7238386028e278f4a1ed5c  csharp/linux-amd64/demo/pkg/modernc.org/memory/memory64.cs
 1c7cfee5e545694956d7da9157e5b403bdca722a86a4e367545a00a4082bc4cc  csharp/linux-amd64/demo/pkg/modernc.org/memory/mmap_unix.cs
-95cd6f07da5bc44bd258b55a646f877e67932b1b10b2457ddcc59aa0396e6771  csharp/linux-amd64/demo/pkg/modernc.org/memory/modernc.org.memory.csproj
+686835f668dd7eb2d0ea064749630e7b75c4edb8a15d1cf25bbb52886f73e3b8  csharp/linux-amd64/demo/pkg/modernc.org/memory/modernc.org.memory.csproj
 aceb9898831dc31ccdbb35b792ed0d6679bf35180c57ef519b842d37801c4c64  csharp/linux-amd64/demo/pkg/modernc.org/memory/modernc.org.memory.slnx
 f409d377a930dff797a51908b9ca06c60e6530d16d2ab80fe7fdcab443618b08  csharp/linux-amd64/demo/pkg/modernc.org/memory/nocounters.cs
 7886cbfaec21d7d71da278bcc2624f447097c76536a2a96f455655b0c004f05a  csharp/linux-amd64/demo/pkg/modernc.org/memory/package_info.cs
@@ -623,7 +623,7 @@ f15aade11fa156a10393960179e46a7c6e7aa336eac8ad19ae1a4266361fc5de  csharp/linux-a
 0dfa7a7936850517c5977c47b4b89a4ed3233496d4975632a59c5d65a717fa43  csharp/linux-amd64/demo/pkg/modernc.org/sqlite/lib/go2cs.ico
 d8a53c235d48140cdd20f5f2858e6118d9b63ae6ec8576b6bdff2c001cd4375f  csharp/linux-amd64/demo/pkg/modernc.org/sqlite/lib/go2cs.png
 027b83bfcc3b9de9668d23209bf57c1dac4650144e104f0a45b2b695bc7803ab  csharp/linux-amd64/demo/pkg/modernc.org/sqlite/lib/hooks.cs
-906ba0465f74ffdec4b5e7b9404c19b2514f66dc4f20a5ba0012f24b5d3a6842  csharp/linux-amd64/demo/pkg/modernc.org/sqlite/lib/modernc.org.sqlite.lib.csproj
+9c9443e56181c563c8588d81c5a9fc652a0efb02a877c389c2831fa8eadf7817  csharp/linux-amd64/demo/pkg/modernc.org/sqlite/lib/modernc.org.sqlite.lib.csproj
 f306a107a5456bae318a8ff2315f2c58fbdce87e3ecbd9a95c001fdb49f0c351  csharp/linux-amd64/demo/pkg/modernc.org/sqlite/lib/modernc.org.sqlite.lib.slnx
 5f54fd86f87636693731059fd129ee6f30806e548d074cd843161644d35edba0  csharp/linux-amd64/demo/pkg/modernc.org/sqlite/lib/package_info.cs
 7dfa10b1639f32abb72edcb22fee5ffaf46137a9102f64eda45fc2a57c6d451a  csharp/linux-amd64/demo/pkg/modernc.org/sqlite/lib/package_init.cs
@@ -776,7 +776,7 @@ fcbb32a7ee8209f07d72b654443a3a7cf6c3b8e9a532556dbd5f19c64634eff5  csharp/linux-a
 0b5bb8b2e7741f7ddb64a626a73a11033c71e4846274f8785ce480a6992d37fc  csharp/linux-amd64/demo/pkg/modernc.org/sqlite/lib/sqlite_g_00000000000fffdf.cs
 b7844db0a27255fb2e90e7b582a4a557751cb76ca4d11df369f20428a5ffbd2e  csharp/linux-amd64/demo/pkg/modernc.org/sqlite/lib/sqlite_g_00000000000ffffc.cs
 44b79f4d82fe39c559c272dde3c33568e9fa9f30448e1dc42e074a1724456feb  csharp/linux-amd64/demo/pkg/modernc.org/sqlite/lib/sqlite_linux_amd64.cs
-4309f56ee881f498aaf4301d3b9a9ef8400923f34c06fd7ebd89445e7d74817e  csharp/linux-amd64/demo/pkg/modernc.org/sqlite/modernc.org.sqlite.csproj
+5778229b116c0993959ed9153fb549000ea6d32574a8b620247702be24a03b29  csharp/linux-amd64/demo/pkg/modernc.org/sqlite/modernc.org.sqlite.csproj
 083488f4dce84d4539a50b6ecea02a10a06cba96743223d6e669a0cbac1c1fa3  csharp/linux-amd64/demo/pkg/modernc.org/sqlite/modernc.org.sqlite.slnx
 b63f20adf5029bf36136a747c5d69322366daa12c771a24858c439b98d63ad0c  csharp/linux-amd64/demo/pkg/modernc.org/sqlite/mutex.cs
 fe2b83a7bfd4642c6a4a2d840b37e1e73dbed3a052ae02542457344bb0855358  csharp/linux-amd64/demo/pkg/modernc.org/sqlite/nodmesg.cs
@@ -798,7 +798,7 @@ b09e83d12727b94d9162c5ed01e7f52b5886f8c3574f11ac8319adbea7f6043a  csharp/linux-a
 84253703c8462892263dfcd992289deb701a425f581b0b698ebbb39c27c23f2c  csharp/linux-amd64/demo/pkg/modernc.org/sqlite/vtab/doc.cs
 0dfa7a7936850517c5977c47b4b89a4ed3233496d4975632a59c5d65a717fa43  csharp/linux-amd64/demo/pkg/modernc.org/sqlite/vtab/go2cs.ico
 d8a53c235d48140cdd20f5f2858e6118d9b63ae6ec8576b6bdff2c001cd4375f  csharp/linux-amd64/demo/pkg/modernc.org/sqlite/vtab/go2cs.png
-a17103fdf8fc06d6b6e4dbdebabeb3a51cf4b34c253bfacd8d6185a881a8e09d  csharp/linux-amd64/demo/pkg/modernc.org/sqlite/vtab/modernc.org.sqlite.vtab.csproj
+eefaae8ec37baf55a07bf240fa31287c94fd7a71214b132fc327e3ac068df068  csharp/linux-amd64/demo/pkg/modernc.org/sqlite/vtab/modernc.org.sqlite.vtab.csproj
 3abc3e38a3494b01f1c14d229983b54f387f48c0ee4ed956320e85b7a640db7b  csharp/linux-amd64/demo/pkg/modernc.org/sqlite/vtab/modernc.org.sqlite.vtab.slnx
 cacba7651bc45e787c8a0c9f6701cfe635d20ed5cebe602a84d530d8a536f642  csharp/linux-amd64/demo/pkg/modernc.org/sqlite/vtab/package_info.cs
 843d834712e513828e0e3c77333db2fb103581b7bd59dea056b717e004c3fc62  csharp/linux-amd64/demo/pkg/modernc.org/sqlite/vtab/vtab.cs
@@ -815,11 +815,11 @@ f9325451e387363df7eb40712d293152b3d65ca37ae247f82b4971d4526941cd  csharp/linux-a
 6cb07d71c205ec261fb3ea829fd6f8b9aec5c16c0eb434cce0131803d19762e5  csharp/linux-amd64/demo/src/sqlitecs/demo/main.cs
 fa5fa77d4eb26708d4e2a5e0d0762de6032706a303d88447f98742d0954bb7b7  csharp/linux-amd64/demo/src/sqlitecs/demo/package_info.cs
 27086be54eb9e748a2648ed162ccb60e7fa4b9aeb06b741c4aacec6126015f6b  csharp/linux-amd64/demo/src/sqlitecs/demo/package_init.cs
-b82cc87182231843100ef21cd075d1f24952acfb0aeb44af2d804716711c786b  csharp/linux-amd64/demo/src/sqlitecs/demo/sqlitecs.demo.csproj
+c9daf640912969dfd1db624e7b487ab4ebda587292c5f0d83bc3577c9bd1ce6f  csharp/linux-amd64/demo/src/sqlitecs/demo/sqlitecs.demo.csproj
 498ac0bbd7ddd3fb5a271d8606684783a2005ad18c6c5933dd5147c37156f1f3  csharp/linux-amd64/demo/src/sqlitecs/demo/sqlitecs.demo.slnx
 4c8204c47a91693a5904a858c537254736db2bc0bc7a27f20f947d902ee8a3a8  csharp/windows-amd64/demo-file/Directory.Build.props
 22941eb6b50ace81df2268f925f17902aa766f31c1e24ade036654d2ff5e038c  csharp/windows-amd64/demo-file/Directory.Build.targets
-f8a5e1c379a5baefa3015039358708a563df3fd48cc1c84528a2c7baaefd61c0  csharp/windows-amd64/demo-file/go2cs.modules.lock
+5e207fc18d3bcdfc52e63b411765e28d0982115f0eb0d82f99259d70566e1f76  csharp/windows-amd64/demo-file/go2cs.modules.lock
 53c3f452c4a36e176f3eddd4d82186ab05a5bcce1f29316f047b074bb6715711  csharp/windows-amd64/demo-file/go2cs.nuget.lock
 a973b4498c13eb74baa2a8e5c351426a6826f2fcdd909916dbe53ee2e755fd71  csharp/windows-amd64/demo-file/pkg/github.com/dustin/go-humanize/LICENSE
 b27c0782541e5f5688c876b44c167f55ff5b5c9f97792b8a078ae4166f352bee  csharp/windows-amd64/demo-file/pkg/github.com/dustin/go-humanize/big.cs
@@ -828,7 +828,7 @@ b27c0782541e5f5688c876b44c167f55ff5b5c9f97792b8a078ae4166f352bee  csharp/windows
 4cbb7dd61f53bb12d99a86e44e47e017a0bb4b0c390122a6accb355f2450cb4f  csharp/windows-amd64/demo-file/pkg/github.com/dustin/go-humanize/comma.cs
 e69e3a9feb1ea36ce4c31a7599678f7661cd5505799b1c44638dff3407c7b92c  csharp/windows-amd64/demo-file/pkg/github.com/dustin/go-humanize/commaf.cs
 315f4634e74c06169a9b0a837abc638e318b4c41fdb45bbb2d715def8b44aa74  csharp/windows-amd64/demo-file/pkg/github.com/dustin/go-humanize/ftoa.cs
-e71c03c4602d7127c05dab1537c95479218149e06e6c62b6604e088d2e10eedf  csharp/windows-amd64/demo-file/pkg/github.com/dustin/go-humanize/github.com.dustin.go-humanize.csproj
+39010aabbd8f57a846da6d2d9c863b169a26d900888e31ff36e97f17a9e6ea3c  csharp/windows-amd64/demo-file/pkg/github.com/dustin/go-humanize/github.com.dustin.go-humanize.csproj
 22b79ce0fbe0aa15bab4d0eb1ee354fbfd5fc355baff25ce16a4c2c18f3e0f3d  csharp/windows-amd64/demo-file/pkg/github.com/dustin/go-humanize/github.com.dustin.go-humanize.slnx
 0dfa7a7936850517c5977c47b4b89a4ed3233496d4975632a59c5d65a717fa43  csharp/windows-amd64/demo-file/pkg/github.com/dustin/go-humanize/go2cs.ico
 d8a53c235d48140cdd20f5f2858e6118d9b63ae6ec8576b6bdff2c001cd4375f  csharp/windows-amd64/demo-file/pkg/github.com/dustin/go-humanize/go2cs.png
@@ -841,7 +841,7 @@ e4b2dccd3b6797511229aa6b6bdbbcd9cef699633ed0a55a50f9df7de0a17bda  csharp/windows
 02d114d2f615473ef551f82358a0a92ce34327102e1b26bea003732db03fb006  csharp/windows-amd64/demo-file/pkg/github.com/dustin/go-humanize/times.cs
 08eab1118c80885fa1fa6a6dd7303f65a379fcb3733e063d20d1bbc2c76e6fa1  csharp/windows-amd64/demo-file/pkg/github.com/mattn/go-isatty/LICENSE
 826fa29a3a87e6cc61d8690ec7308391ccacf0e7aed963103050417c2ec901d5  csharp/windows-amd64/demo-file/pkg/github.com/mattn/go-isatty/doc.cs
-0b4571409b62a36dc1431d10f1e9f0a3dbb7c71ae465a6ef8e31d062afaa6a77  csharp/windows-amd64/demo-file/pkg/github.com/mattn/go-isatty/github.com.mattn.go-isatty.csproj
+2caf1257a9e3b665026d6011c7e98977f4b7d3b6101ed0af618297b5018e6787  csharp/windows-amd64/demo-file/pkg/github.com/mattn/go-isatty/github.com.mattn.go-isatty.csproj
 b0eb090fb62aa72192efd08d1d0c3d51c45361942026d7fd50c1bd67f5b9fb06  csharp/windows-amd64/demo-file/pkg/github.com/mattn/go-isatty/github.com.mattn.go-isatty.slnx
 0dfa7a7936850517c5977c47b4b89a4ed3233496d4975632a59c5d65a717fa43  csharp/windows-amd64/demo-file/pkg/github.com/mattn/go-isatty/go2cs.ico
 d8a53c235d48140cdd20f5f2858e6118d9b63ae6ec8576b6bdff2c001cd4375f  csharp/windows-amd64/demo-file/pkg/github.com/mattn/go-isatty/go2cs.png
@@ -849,7 +849,7 @@ d8a53c235d48140cdd20f5f2858e6118d9b63ae6ec8576b6bdff2c001cd4375f  csharp/windows
 1075e6f86a76999462bfe2b5319ec7194f4b20ebf2ba7319b9c133286472107d  csharp/windows-amd64/demo-file/pkg/github.com/mattn/go-isatty/package_info.cs
 6949daa92e42589030e0339795c6718a77a3fa982aec7e55c45a8b5951e321cf  csharp/windows-amd64/demo-file/pkg/github.com/mattn/go-isatty/package_init.cs
 38ae43959daf953a393a585b2988672cb65a5a541aca0d0be5e72595a0a16883  csharp/windows-amd64/demo-file/pkg/github.com/ncruces/go-strftime/LICENSE
-8b49d0d301244a6a54b890f8cf7d04e21f269a84f8a8a47d880ddf8bf6d242f4  csharp/windows-amd64/demo-file/pkg/github.com/ncruces/go-strftime/github.com.ncruces.go-strftime.csproj
+552ebe77d0d12f0c5c0265874c85c80be848642245dc42af7d973a86bd3610b0  csharp/windows-amd64/demo-file/pkg/github.com/ncruces/go-strftime/github.com.ncruces.go-strftime.csproj
 d21f6f53df289fc8f95a800070b77d54206f1f98967ad0e0d38f7ffde4b527c4  csharp/windows-amd64/demo-file/pkg/github.com/ncruces/go-strftime/github.com.ncruces.go-strftime.slnx
 0dfa7a7936850517c5977c47b4b89a4ed3233496d4975632a59c5d65a717fa43  csharp/windows-amd64/demo-file/pkg/github.com/ncruces/go-strftime/go2cs.ico
 d8a53c235d48140cdd20f5f2858e6118d9b63ae6ec8576b6bdff2c001cd4375f  csharp/windows-amd64/demo-file/pkg/github.com/ncruces/go-strftime/go2cs.png
@@ -862,7 +862,7 @@ dd26a7abddd02e2d0aba97805b31f248ef7835d9e10da289b22e3b8ab78b324d  csharp/windows
 6572f99a08d2d4836c7d16c422c0b6aac958afb2a449aa4c76cd2ec8b6b5ebc1  csharp/windows-amd64/demo-file/pkg/github.com/remyoudompheng/bigfft/arith_decl.cs
 4c120fb693a965f11ae94c9598a07db2c33206374eb6f2149a6b513a87dbf422  csharp/windows-amd64/demo-file/pkg/github.com/remyoudompheng/bigfft/fermat.cs
 a3adc1ed79ac0f66c77f6e51ca2db5b0b0da8b8689c40edd481b4335fafc1f05  csharp/windows-amd64/demo-file/pkg/github.com/remyoudompheng/bigfft/fft.cs
-d3dda9095948de7f786fe3667744689c0dffc3f89b9d30ca2598c2a17ed3d23c  csharp/windows-amd64/demo-file/pkg/github.com/remyoudompheng/bigfft/github.com.remyoudompheng.bigfft.csproj
+ec4c3807c2e257908ff1ba38a6ca8e853c785ef729bf53244f63a31a563699fc  csharp/windows-amd64/demo-file/pkg/github.com/remyoudompheng/bigfft/github.com.remyoudompheng.bigfft.csproj
 7d182c363ea8fea66556de5aff20f5c66137ea18f8bc16ea3f7b713292e63903  csharp/windows-amd64/demo-file/pkg/github.com/remyoudompheng/bigfft/github.com.remyoudompheng.bigfft.slnx
 0dfa7a7936850517c5977c47b4b89a4ed3233496d4975632a59c5d65a717fa43  csharp/windows-amd64/demo-file/pkg/github.com/remyoudompheng/bigfft/go2cs.ico
 d8a53c235d48140cdd20f5f2858e6118d9b63ae6ec8576b6bdff2c001cd4375f  csharp/windows-amd64/demo-file/pkg/github.com/remyoudompheng/bigfft/go2cs.png
@@ -878,7 +878,7 @@ bab63ff9534641c63c077bd2fb68fc0e911a484c3f640a82325f73393217680b  csharp/windows
 3712c61d116dafd2793d3e27489c560379ae5b8dd4068375626a5cc110a257df  csharp/windows-amd64/demo-file/pkg/golang.org/x/sys/cpu/endian_little.cs
 0dfa7a7936850517c5977c47b4b89a4ed3233496d4975632a59c5d65a717fa43  csharp/windows-amd64/demo-file/pkg/golang.org/x/sys/cpu/go2cs.ico
 d8a53c235d48140cdd20f5f2858e6118d9b63ae6ec8576b6bdff2c001cd4375f  csharp/windows-amd64/demo-file/pkg/golang.org/x/sys/cpu/go2cs.png
-cb27037446d326cf08505a189f108bef5460ca66a4f8afd112f4f68e88e53dc6  csharp/windows-amd64/demo-file/pkg/golang.org/x/sys/cpu/golang.org.x.sys.cpu.csproj
+548611a8c56f99c4b2c2edaf0948c125f499250293892e1803d3ae0a46df359e  csharp/windows-amd64/demo-file/pkg/golang.org/x/sys/cpu/golang.org.x.sys.cpu.csproj
 c1d5ce35f67fdb6a3885061c8821c559d4930c137b88fc63c4df4267d173152c  csharp/windows-amd64/demo-file/pkg/golang.org/x/sys/cpu/golang.org.x.sys.cpu.slnx
 cf0b366e90bb6af5f2d3cf27aa1bffa6377b317fb04c762da6017c1f57a95bc2  csharp/windows-amd64/demo-file/pkg/golang.org/x/sys/cpu/package_info.cs
 3b73305473dc6ee318b53f4c0f51f4246a774f82ab0392c723ecf166c3c0931e  csharp/windows-amd64/demo-file/pkg/golang.org/x/sys/cpu/package_init.cs
@@ -894,7 +894,7 @@ c6c338f7d506f37bc9fc5292f5f6c4441e36ea6a0e0ab76905d271686e5f70a9  csharp/windows
 a57078fa044b414cc80d2d7bd2c2be86c066117aa53e75da610eebbbda485844  csharp/windows-amd64/demo-file/pkg/golang.org/x/sys/windows/exec_windows.cs
 0dfa7a7936850517c5977c47b4b89a4ed3233496d4975632a59c5d65a717fa43  csharp/windows-amd64/demo-file/pkg/golang.org/x/sys/windows/go2cs.ico
 d8a53c235d48140cdd20f5f2858e6118d9b63ae6ec8576b6bdff2c001cd4375f  csharp/windows-amd64/demo-file/pkg/golang.org/x/sys/windows/go2cs.png
-00cde87dd7725382535908effca6ea4ea2a63dd00e0fb5b54dba0e4b4e573a11  csharp/windows-amd64/demo-file/pkg/golang.org/x/sys/windows/golang.org.x.sys.windows.csproj
+26cb6bc9944fe66bb93dc9a6469037ea6a6fb9b3dc183d72e252a30574bd0236  csharp/windows-amd64/demo-file/pkg/golang.org/x/sys/windows/golang.org.x.sys.windows.csproj
 699b03f7265af16fd54cda5db5352f6fd4388fa80ce04980d145a12fd1d4a857  csharp/windows-amd64/demo-file/pkg/golang.org/x/sys/windows/golang.org.x.sys.windows.slnx
 a2c32b077b66ab0938834582097fa584c7c5932929d78e6031163b8410d15072  csharp/windows-amd64/demo-file/pkg/golang.org/x/sys/windows/memory_windows.cs
 ef5e18f9e410a90314ddf0ba7d94858a40c1f06f257023a063cd9707b57cd592  csharp/windows-amd64/demo-file/pkg/golang.org/x/sys/windows/package_info.cs
@@ -921,7 +921,7 @@ dbc69d5eb890ca619353770e6fdffcbe5c47dc74a89cb52816642af8e2c9d65e  csharp/windows
 228295cec65d2f26e2778973b9faf2637b02636b7b651893afb9237cdbe0049e  csharp/windows-amd64/demo-file/pkg/modernc.org/libc/errno/errno_windows_amd64.cs
 0dfa7a7936850517c5977c47b4b89a4ed3233496d4975632a59c5d65a717fa43  csharp/windows-amd64/demo-file/pkg/modernc.org/libc/errno/go2cs.ico
 d8a53c235d48140cdd20f5f2858e6118d9b63ae6ec8576b6bdff2c001cd4375f  csharp/windows-amd64/demo-file/pkg/modernc.org/libc/errno/go2cs.png
-95a88edddd35d0a21c174fce73c9c4a29e806dd6f7cba1e61b96a067d9600287  csharp/windows-amd64/demo-file/pkg/modernc.org/libc/errno/modernc.org.libc.errno.csproj
+409ee081e89b9cfeeaed3a73937d15369dafd9e20135db9032d1faa091b78b13  csharp/windows-amd64/demo-file/pkg/modernc.org/libc/errno/modernc.org.libc.errno.csproj
 14d7f8cb043ce378c3ab25b1c957726859073bba70a80c25e00d6285ebec40a5  csharp/windows-amd64/demo-file/pkg/modernc.org/libc/errno/modernc.org.libc.errno.slnx
 fa725ac12b4d7a38ecbb31ae2cb8c22d11cb2cfea5c9748b0586e3d1e7a839fc  csharp/windows-amd64/demo-file/pkg/modernc.org/libc/errno/package_info.cs
 20a204276c24c960c4a1ff0b78e4f8c1ef8d2b6c07f4114f370ee25f4f6cbecf  csharp/windows-amd64/demo-file/pkg/modernc.org/libc/etc.cs
@@ -930,7 +930,7 @@ fa725ac12b4d7a38ecbb31ae2cb8c22d11cb2cfea5c9748b0586e3d1e7a839fc  csharp/windows
 067b6c64b902010cc519df7815da61382464b698cbd9695dfdf19c001f8e00c1  csharp/windows-amd64/demo-file/pkg/modernc.org/libc/fcntl/fcntl_windows_amd64.cs
 0dfa7a7936850517c5977c47b4b89a4ed3233496d4975632a59c5d65a717fa43  csharp/windows-amd64/demo-file/pkg/modernc.org/libc/fcntl/go2cs.ico
 d8a53c235d48140cdd20f5f2858e6118d9b63ae6ec8576b6bdff2c001cd4375f  csharp/windows-amd64/demo-file/pkg/modernc.org/libc/fcntl/go2cs.png
-68f6fdac9e743a570af8ae54f53ed45883739ca60dd7ceebb722b3ffe03b7679  csharp/windows-amd64/demo-file/pkg/modernc.org/libc/fcntl/modernc.org.libc.fcntl.csproj
+77f31057d8418703d94b670264b149187cba9ba307620a616a248a104faa759c  csharp/windows-amd64/demo-file/pkg/modernc.org/libc/fcntl/modernc.org.libc.fcntl.csproj
 43e7fcc5c1c9a03a41ce6550449ec58b11e3c4c9db368bd8c11a60434c2de06a  csharp/windows-amd64/demo-file/pkg/modernc.org/libc/fcntl/modernc.org.libc.fcntl.slnx
 8bd0552bcbc7abed11265a97659b1a496287543aa6469584f7ed03541afcc183  csharp/windows-amd64/demo-file/pkg/modernc.org/libc/fcntl/package_info.cs
 a95ab77145697ec71aa9ef1f1ba1d88c1120b0221869e08959a90430dfa4052f  csharp/windows-amd64/demo-file/pkg/modernc.org/libc/fgets.cs
@@ -950,11 +950,11 @@ ce82a78f8d0fa0dd12d962ed8f066d9a85c3e1661413407d47207931163f6559  csharp/windows
 0dfa7a7936850517c5977c47b4b89a4ed3233496d4975632a59c5d65a717fa43  csharp/windows-amd64/demo-file/pkg/modernc.org/libc/limits/go2cs.ico
 d8a53c235d48140cdd20f5f2858e6118d9b63ae6ec8576b6bdff2c001cd4375f  csharp/windows-amd64/demo-file/pkg/modernc.org/libc/limits/go2cs.png
 9daafdfa694ac50f023ba9a201315def9c8fa0e43885afcc7eed09e274022dba  csharp/windows-amd64/demo-file/pkg/modernc.org/libc/limits/limits_windows_amd64.cs
-9a4996d044fed0f4b50787b4992c72222b608110772c2c96781c846a4c3f28f6  csharp/windows-amd64/demo-file/pkg/modernc.org/libc/limits/modernc.org.libc.limits.csproj
+5f77aa021d38836ec8bdc8685ad9d3106a4d789ba1f112641a504e41f70c9d12  csharp/windows-amd64/demo-file/pkg/modernc.org/libc/limits/modernc.org.libc.limits.csproj
 f71853958648b373baad3b58cb26d5bfeb706d06a9109fb9f6ee2d150be9f2f2  csharp/windows-amd64/demo-file/pkg/modernc.org/libc/limits/modernc.org.libc.limits.slnx
 cd562973323998d3b267add4e04f56fedb5b4bf5456b4d4b625acec890cee499  csharp/windows-amd64/demo-file/pkg/modernc.org/libc/limits/package_info.cs
 e2b0f437b19c41b5fc0cb64db7841f02fffc59a8008fc61c4988cfd29e173fce  csharp/windows-amd64/demo-file/pkg/modernc.org/libc/mem.cs
-056e051f773d59fa2af96564f90fab54c63b93a5c2faeebc70e32db560dc25ea  csharp/windows-amd64/demo-file/pkg/modernc.org/libc/modernc.org.libc.csproj
+e581781117b374f1ef8ee79936b1311875edfdf0e4686b4ae019e74402873370  csharp/windows-amd64/demo-file/pkg/modernc.org/libc/modernc.org.libc.csproj
 bdba2f13b1617d8d600270cdafbd95024b44d2da5724e0534a6dc9ebc5a7d02e  csharp/windows-amd64/demo-file/pkg/modernc.org/libc/modernc.org.libc.slnx
 4022919672e6e9aa3777415f076415f58e7423ceae51d08670006878da1547d1  csharp/windows-amd64/demo-file/pkg/modernc.org/libc/musl_windows_amd64.cs
 99041465aaf8b7cfc5e1f0bd8320b1f3e3930847bea6afe73018545573d6ea3b  csharp/windows-amd64/demo-file/pkg/modernc.org/libc/nodmesg.cs
@@ -967,7 +967,7 @@ ad8b81a287c68200fd113cece20a8f30edb672e7078cbd89dd801036e00a6813  csharp/windows
 9ad220de11c928d50e16a2407e513abb31ca23d17427263a71948dbd9b6ae200  csharp/windows-amd64/demo-file/pkg/modernc.org/libc/pthread/capi_windows_amd64.cs
 0dfa7a7936850517c5977c47b4b89a4ed3233496d4975632a59c5d65a717fa43  csharp/windows-amd64/demo-file/pkg/modernc.org/libc/pthread/go2cs.ico
 d8a53c235d48140cdd20f5f2858e6118d9b63ae6ec8576b6bdff2c001cd4375f  csharp/windows-amd64/demo-file/pkg/modernc.org/libc/pthread/go2cs.png
-4be8e311a801e6634163c070d19df62b3755a6fcf8afccab12efee56b4e0073c  csharp/windows-amd64/demo-file/pkg/modernc.org/libc/pthread/modernc.org.libc.pthread.csproj
+634239c2be52dd0e783470786efadb6df833da13a54a09845aa41832c93f64a8  csharp/windows-amd64/demo-file/pkg/modernc.org/libc/pthread/modernc.org.libc.pthread.csproj
 07b5c996f28c24ebd0546812937d786dccf02a7c49f68d01d7a84e63110b17cc  csharp/windows-amd64/demo-file/pkg/modernc.org/libc/pthread/modernc.org.libc.pthread.slnx
 7524428cbf5c524c348a00035c450bc50a01339dfd3d28880b82720b85c70e6b  csharp/windows-amd64/demo-file/pkg/modernc.org/libc/pthread/package_info.cs
 619cf38a8e7eac1c9c96ca20e4902cc0c8c6e84454816c9644bfeeefd502c473  csharp/windows-amd64/demo-file/pkg/modernc.org/libc/pthread/pthread_windows_amd64.cs
@@ -978,7 +978,7 @@ ce9132e93faeafaba0fc952b6d1dfeef19698f7ada6e26654c432552119f1222  csharp/windows
 4fa1801c393f89e3595b45971ee6bc886195713173a0cbcfa858f6215b68ad8f  csharp/windows-amd64/demo-file/pkg/modernc.org/libc/signal/capi_windows_amd64.cs
 0dfa7a7936850517c5977c47b4b89a4ed3233496d4975632a59c5d65a717fa43  csharp/windows-amd64/demo-file/pkg/modernc.org/libc/signal/go2cs.ico
 d8a53c235d48140cdd20f5f2858e6118d9b63ae6ec8576b6bdff2c001cd4375f  csharp/windows-amd64/demo-file/pkg/modernc.org/libc/signal/go2cs.png
-d0e51860dcbf1b0943a231e12b77392302a85a3551214ff00b689c5c3ecb3912  csharp/windows-amd64/demo-file/pkg/modernc.org/libc/signal/modernc.org.libc.signal.csproj
+02aba98d97abe204dc34507debce1c331046195fd4fbec504527f60fd487f87e  csharp/windows-amd64/demo-file/pkg/modernc.org/libc/signal/modernc.org.libc.signal.csproj
 c16d349708fbfc68a09fd90ee585b71602e410da14683016c0722b758c667098  csharp/windows-amd64/demo-file/pkg/modernc.org/libc/signal/modernc.org.libc.signal.slnx
 c684373a26bef0acf13a6cec9e67567872e8cb56d5077e5e7ad8d5b0b3526736  csharp/windows-amd64/demo-file/pkg/modernc.org/libc/signal/package_info.cs
 9c5d6daffb5f27755a79feee2b327684bc03fd62b44b727f65576ce3310aad7f  csharp/windows-amd64/demo-file/pkg/modernc.org/libc/signal/signal_windows_amd64.cs
@@ -987,7 +987,7 @@ c684373a26bef0acf13a6cec9e67567872e8cb56d5077e5e7ad8d5b0b3526736  csharp/windows
 37106c48d93ff0e441b83e6668171c66d26448a0d377c7ca541aefb1539c199f  csharp/windows-amd64/demo-file/pkg/modernc.org/libc/stdio/capi_windows_amd64.cs
 0dfa7a7936850517c5977c47b4b89a4ed3233496d4975632a59c5d65a717fa43  csharp/windows-amd64/demo-file/pkg/modernc.org/libc/stdio/go2cs.ico
 d8a53c235d48140cdd20f5f2858e6118d9b63ae6ec8576b6bdff2c001cd4375f  csharp/windows-amd64/demo-file/pkg/modernc.org/libc/stdio/go2cs.png
-06116e349b1e78c08192786289a228db9a25412b1495992e5c6ad6769260b815  csharp/windows-amd64/demo-file/pkg/modernc.org/libc/stdio/modernc.org.libc.stdio.csproj
+1faf859e62eb7f2cf30be3d2ee16cb33e557b5285889d37eb77bf510856afd4a  csharp/windows-amd64/demo-file/pkg/modernc.org/libc/stdio/modernc.org.libc.stdio.csproj
 a5476b4e78de53df2a6af32a27e394cb7a059702dbf948a9de76a68ee80cee68  csharp/windows-amd64/demo-file/pkg/modernc.org/libc/stdio/modernc.org.libc.stdio.slnx
 1a27b204aca77d673cad4fccc70dacaaa272c6d275b3a9badedbebb2c5258eb2  csharp/windows-amd64/demo-file/pkg/modernc.org/libc/stdio/package_info.cs
 a842c1974c235a355a23e38911456f671eb628be8fb3af459833b78515953300  csharp/windows-amd64/demo-file/pkg/modernc.org/libc/stdio/stdio_windows_amd64.cs
@@ -1000,7 +1000,7 @@ e72b791faed00da231b9b8e13da58a6d6bb98b2dbae36f67a49a5138e9a1cb75  csharp/windows
 2191f746e8a50b0867fd07188bd7f758fd5ff7e20262041f62996162eb29eed7  csharp/windows-amd64/demo-file/pkg/modernc.org/libc/sys/stat/capi_windows_amd64.cs
 0dfa7a7936850517c5977c47b4b89a4ed3233496d4975632a59c5d65a717fa43  csharp/windows-amd64/demo-file/pkg/modernc.org/libc/sys/stat/go2cs.ico
 d8a53c235d48140cdd20f5f2858e6118d9b63ae6ec8576b6bdff2c001cd4375f  csharp/windows-amd64/demo-file/pkg/modernc.org/libc/sys/stat/go2cs.png
-03aa32614df7278593ab2db4670158d071f98cf88af2f0d633d7630a2b42c985  csharp/windows-amd64/demo-file/pkg/modernc.org/libc/sys/stat/modernc.org.libc.sys.stat.csproj
+1f6f30d8b9fc43bb0ffdf58b203c673d8beff009da24dbebdc6cca33fba7f973  csharp/windows-amd64/demo-file/pkg/modernc.org/libc/sys/stat/modernc.org.libc.sys.stat.csproj
 dd4ba4aba09248ac668c16a74a32134ca7754247b07c0ab3f0505ba1a1ee5a24  csharp/windows-amd64/demo-file/pkg/modernc.org/libc/sys/stat/modernc.org.libc.sys.stat.slnx
 e7326d7e6ee296c35e5cb4e1f0e46270c0cfa88c11f11e31fb3b08f99a94eff4  csharp/windows-amd64/demo-file/pkg/modernc.org/libc/sys/stat/package_info.cs
 1113c40dd946aa0e96517fed9c89ad5f337e5997e7e5d7ba9c8ece85440468f8  csharp/windows-amd64/demo-file/pkg/modernc.org/libc/sys/stat/stat_windows_amd64.cs
@@ -1008,7 +1008,7 @@ e7326d7e6ee296c35e5cb4e1f0e46270c0cfa88c11f11e31fb3b08f99a94eff4  csharp/windows
 61368441fd00e3bc771306bfb1d978bee6a7db617f76360895cc9947a37e1c36  csharp/windows-amd64/demo-file/pkg/modernc.org/libc/sys/types/capi_windows_amd64.cs
 0dfa7a7936850517c5977c47b4b89a4ed3233496d4975632a59c5d65a717fa43  csharp/windows-amd64/demo-file/pkg/modernc.org/libc/sys/types/go2cs.ico
 d8a53c235d48140cdd20f5f2858e6118d9b63ae6ec8576b6bdff2c001cd4375f  csharp/windows-amd64/demo-file/pkg/modernc.org/libc/sys/types/go2cs.png
-1f5872cb89847c7065e8e35c0a18ff029a9e1497404dc8cdc31375b830e3bab1  csharp/windows-amd64/demo-file/pkg/modernc.org/libc/sys/types/modernc.org.libc.sys.types.csproj
+0b90dd5a25302dab9f8a5c62eb8286b79087d8ab9d82f9a8fa533a7adf304ee4  csharp/windows-amd64/demo-file/pkg/modernc.org/libc/sys/types/modernc.org.libc.sys.types.csproj
 6320d9c3dc99145763c04b07f9fcf94be4d1a1628cf7b6cbec2382518ab5facf  csharp/windows-amd64/demo-file/pkg/modernc.org/libc/sys/types/modernc.org.libc.sys.types.slnx
 05a3f53108c4f8bfe4daac5b2bf4262a731cf3592c778e5dca13963ba99a6ca9  csharp/windows-amd64/demo-file/pkg/modernc.org/libc/sys/types/package_info.cs
 b92c173dd334d57d2f5cd83454f143f3508fc8bbb5ca622cb1671877aa3a926d  csharp/windows-amd64/demo-file/pkg/modernc.org/libc/sys/types/types_windows_amd64.cs
@@ -1016,7 +1016,7 @@ b92c173dd334d57d2f5cd83454f143f3508fc8bbb5ca622cb1671877aa3a926d  csharp/windows
 8080ad9c098a9a0caf37cb637ca8794b8e620c73089219a6364581943f378660  csharp/windows-amd64/demo-file/pkg/modernc.org/libc/time/capi_windows_amd64.cs
 0dfa7a7936850517c5977c47b4b89a4ed3233496d4975632a59c5d65a717fa43  csharp/windows-amd64/demo-file/pkg/modernc.org/libc/time/go2cs.ico
 d8a53c235d48140cdd20f5f2858e6118d9b63ae6ec8576b6bdff2c001cd4375f  csharp/windows-amd64/demo-file/pkg/modernc.org/libc/time/go2cs.png
-8bd0b89fbc3228bfb63093a0dc9ce7f2b6104912858ff35a6359c3d9eaf880b0  csharp/windows-amd64/demo-file/pkg/modernc.org/libc/time/modernc.org.libc.time.csproj
+03a600b7ab7077315fa919153f10d5e349bcc9e1cddc33fb13e8c004df90ab33  csharp/windows-amd64/demo-file/pkg/modernc.org/libc/time/modernc.org.libc.time.csproj
 2c2b7dd2b289b4f5f1c0473af0293fbbf0f9ea6016d75e985bcd3ebb608bc096  csharp/windows-amd64/demo-file/pkg/modernc.org/libc/time/modernc.org.libc.time.slnx
 028272f669c5536ac13bf9bd44a5bcacafb1287ff2c80a927436cc4904cc5e81  csharp/windows-amd64/demo-file/pkg/modernc.org/libc/time/package_info.cs
 5957567c00ed6cd7f178b6c8948655d76829aab5a18a9b12a730ad0377ab267e  csharp/windows-amd64/demo-file/pkg/modernc.org/libc/time/time_windows_amd64.cs
@@ -1024,7 +1024,7 @@ b6148f3a6411ae6c62fa795cd0ce24293c75e10ce640faa05e60db6894957ef3  csharp/windows
 89c454d5512308eaad88c967d31d87f3ecae894d15788f54077094fa1dc02e35  csharp/windows-amd64/demo-file/pkg/modernc.org/libc/unistd/capi_windows_amd64.cs
 0dfa7a7936850517c5977c47b4b89a4ed3233496d4975632a59c5d65a717fa43  csharp/windows-amd64/demo-file/pkg/modernc.org/libc/unistd/go2cs.ico
 d8a53c235d48140cdd20f5f2858e6118d9b63ae6ec8576b6bdff2c001cd4375f  csharp/windows-amd64/demo-file/pkg/modernc.org/libc/unistd/go2cs.png
-35ead5508a78cd6ae3d9c06fb46fefe378746fa8d21d9c387117d38855c9d09d  csharp/windows-amd64/demo-file/pkg/modernc.org/libc/unistd/modernc.org.libc.unistd.csproj
+beb621f5fd0e110093bf5ca25b5cbe902b1abe8dfe8b52e021bdaa0fd9944098  csharp/windows-amd64/demo-file/pkg/modernc.org/libc/unistd/modernc.org.libc.unistd.csproj
 9f49bff11d3e88169698883fdd5682ea145fb3b0b485ef1dd4fdc93c7dc4d113  csharp/windows-amd64/demo-file/pkg/modernc.org/libc/unistd/modernc.org.libc.unistd.slnx
 d96bc11122b5ce6ef21ec9db6d2164bbb333e86a10680e4be299bc8674580dfb  csharp/windows-amd64/demo-file/pkg/modernc.org/libc/unistd/package_info.cs
 401d8f14680d077c17592997bad7ac8b758373330afcd18139bf9b19a6404c26  csharp/windows-amd64/demo-file/pkg/modernc.org/libc/unistd/unistd_windows_amd64.cs
@@ -1037,7 +1037,7 @@ dc19de7ab48f0fad0ec6e054cb8c47ab02a2cbecf11166386ffade132eac54ed  csharp/windows
 d8a53c235d48140cdd20f5f2858e6118d9b63ae6ec8576b6bdff2c001cd4375f  csharp/windows-amd64/demo-file/pkg/modernc.org/mathutil/go2cs.png
 2fa894bbb032d0a7e907f5d63fac7122e9268f0afd96c1b5884b132d35bf1196  csharp/windows-amd64/demo-file/pkg/modernc.org/mathutil/int.cs
 230e640eaf54d73ba51b0a0ea01752c34f93ebd7869fcf74f1f902f45c9e01ee  csharp/windows-amd64/demo-file/pkg/modernc.org/mathutil/mathutil.cs
-92fcc095948cd0c78345ac9a78bd15b3bf89ffab73ecde585349889cc5a5a22c  csharp/windows-amd64/demo-file/pkg/modernc.org/mathutil/modernc.org.mathutil.csproj
+6239554ed2adc6d323faaf3cdf931b1a53ccabca6142d187a3191a25a94e65d4  csharp/windows-amd64/demo-file/pkg/modernc.org/mathutil/modernc.org.mathutil.csproj
 6b862b64bb5145084e90fc3bd8dd06b895e85ace6841dc276d61960af6842414  csharp/windows-amd64/demo-file/pkg/modernc.org/mathutil/modernc.org.mathutil.slnx
 998605c5a9bc96c6a88f169c1811d5dccc4ffa745360042e0606399a50a01950  csharp/windows-amd64/demo-file/pkg/modernc.org/mathutil/package_info.cs
 a28b6d3b28a14019348586089f20e8880c607fa2f9f51dae1b82132a04329aec  csharp/windows-amd64/demo-file/pkg/modernc.org/mathutil/package_init.cs
@@ -1056,7 +1056,7 @@ d8a53c235d48140cdd20f5f2858e6118d9b63ae6ec8576b6bdff2c001cd4375f  csharp/windows
 0863b8da3fe0703e9a84d2d5d10270c4af344b13703c4aad7724a2e6ef6fbeb4  csharp/windows-amd64/demo-file/pkg/modernc.org/memory/memory.cs
 ee145b5aa79353f3ec5cf82a048ec759fabba685fa7238386028e278f4a1ed5c  csharp/windows-amd64/demo-file/pkg/modernc.org/memory/memory64.cs
 793aa6fe72b86d45511789024cdb516f9ae752b22bd529f9eaf37b58b9fcff86  csharp/windows-amd64/demo-file/pkg/modernc.org/memory/mmap_windows.cs
-d9d4d7d79712b67efa50daf8e665208b04119d95e31b517d29ea72e3c87c4a37  csharp/windows-amd64/demo-file/pkg/modernc.org/memory/modernc.org.memory.csproj
+42671215da1f894eccf95f9b984df58d5b81c7047fb28fa65bfbd487750438cc  csharp/windows-amd64/demo-file/pkg/modernc.org/memory/modernc.org.memory.csproj
 39443514d84f72daf7b02adddf28ee9b9e4eb9a5d8da16da8255fe3e9b993fc6  csharp/windows-amd64/demo-file/pkg/modernc.org/memory/modernc.org.memory.slnx
 f409d377a930dff797a51908b9ca06c60e6530d16d2ab80fe7fdcab443618b08  csharp/windows-amd64/demo-file/pkg/modernc.org/memory/nocounters.cs
 1c09d1d4876ec184c5dc3a548410e8d7693d824e998e1db878b21fa0513590f1  csharp/windows-amd64/demo-file/pkg/modernc.org/memory/package_info.cs
@@ -1084,7 +1084,7 @@ f15aade11fa156a10393960179e46a7c6e7aa336eac8ad19ae1a4266361fc5de  csharp/windows
 d8a53c235d48140cdd20f5f2858e6118d9b63ae6ec8576b6bdff2c001cd4375f  csharp/windows-amd64/demo-file/pkg/modernc.org/sqlite/lib/go2cs.png
 b72d7a46867733b114a0bfd558025ae527896c40d65fba9f6498c8f363d2d299  csharp/windows-amd64/demo-file/pkg/modernc.org/sqlite/lib/hooks.cs
 c048d5ec7cb9e0653a259574c275c44ddf95c722f4773ec67a2ae7d142d147e8  csharp/windows-amd64/demo-file/pkg/modernc.org/sqlite/lib/libsqlite3_windows.cs
-ba08f7ffd6a475f426a75cedefbc29690f8e91fa4156a59d0632bcb73b26d38c  csharp/windows-amd64/demo-file/pkg/modernc.org/sqlite/lib/modernc.org.sqlite.lib.csproj
+9e2a868ba1386d4c08712f33d39436357c911752987d112ea4f7d00eb378e6eb  csharp/windows-amd64/demo-file/pkg/modernc.org/sqlite/lib/modernc.org.sqlite.lib.csproj
 c672a33d56e07674131cc0f81e67196f4650fd7190380d67173689b31509aeac  csharp/windows-amd64/demo-file/pkg/modernc.org/sqlite/lib/modernc.org.sqlite.lib.slnx
 0875ed010e921871b0d1caa5eacd6ecfbcdf89dd2ce4952faa059b63aee57624  csharp/windows-amd64/demo-file/pkg/modernc.org/sqlite/lib/mutex.cs
 282e76ea827fe10209c04f6a9d8bcdec094796a65098c8e10420fcdd08e0ec3a  csharp/windows-amd64/demo-file/pkg/modernc.org/sqlite/lib/package_info.cs
@@ -1181,7 +1181,7 @@ fcbb32a7ee8209f07d72b654443a3a7cf6c3b8e9a532556dbd5f19c64634eff5  csharp/windows
 0b5bb8b2e7741f7ddb64a626a73a11033c71e4846274f8785ce480a6992d37fc  csharp/windows-amd64/demo-file/pkg/modernc.org/sqlite/lib/sqlite_g_00000000000fffdf.cs
 b7844db0a27255fb2e90e7b582a4a557751cb76ca4d11df369f20428a5ffbd2e  csharp/windows-amd64/demo-file/pkg/modernc.org/sqlite/lib/sqlite_g_00000000000ffffc.cs
 8353710c2609769554f87b9a0fd720f050898626c6ee2072cfa6aae34c6f90bb  csharp/windows-amd64/demo-file/pkg/modernc.org/sqlite/lib/sqlite_windows.cs
-5c2022c4d4f8a3119fb64d62eff3fd704348b130d9538ace011212a3c797052a  csharp/windows-amd64/demo-file/pkg/modernc.org/sqlite/modernc.org.sqlite.csproj
+b51f6fd3b9a3f33a6029a1856c81bcee55027e1745dc03d74d5a922f14574a26  csharp/windows-amd64/demo-file/pkg/modernc.org/sqlite/modernc.org.sqlite.csproj
 4ba7dbbc2b4bfc477094ccd7f606f677dc35be001f81ccfc9206a15aa729a047  csharp/windows-amd64/demo-file/pkg/modernc.org/sqlite/modernc.org.sqlite.slnx
 b63f20adf5029bf36136a747c5d69322366daa12c771a24858c439b98d63ad0c  csharp/windows-amd64/demo-file/pkg/modernc.org/sqlite/mutex.cs
 fe2b83a7bfd4642c6a4a2d840b37e1e73dbed3a052ae02542457344bb0855358  csharp/windows-amd64/demo-file/pkg/modernc.org/sqlite/nodmesg.cs
@@ -1203,7 +1203,7 @@ b09e83d12727b94d9162c5ed01e7f52b5886f8c3574f11ac8319adbea7f6043a  csharp/windows
 84253703c8462892263dfcd992289deb701a425f581b0b698ebbb39c27c23f2c  csharp/windows-amd64/demo-file/pkg/modernc.org/sqlite/vtab/doc.cs
 0dfa7a7936850517c5977c47b4b89a4ed3233496d4975632a59c5d65a717fa43  csharp/windows-amd64/demo-file/pkg/modernc.org/sqlite/vtab/go2cs.ico
 d8a53c235d48140cdd20f5f2858e6118d9b63ae6ec8576b6bdff2c001cd4375f  csharp/windows-amd64/demo-file/pkg/modernc.org/sqlite/vtab/go2cs.png
-675f3cd9b73eb86b0666476c73511e744e44fd0f7bbcf350a4a685b9d46dad72  csharp/windows-amd64/demo-file/pkg/modernc.org/sqlite/vtab/modernc.org.sqlite.vtab.csproj
+bd4ab573fb971b0055f84a9f27dd02524bedceda59d5ec254e1746e371f360d7  csharp/windows-amd64/demo-file/pkg/modernc.org/sqlite/vtab/modernc.org.sqlite.vtab.csproj
 3abc3e38a3494b01f1c14d229983b54f387f48c0ee4ed956320e85b7a640db7b  csharp/windows-amd64/demo-file/pkg/modernc.org/sqlite/vtab/modernc.org.sqlite.vtab.slnx
 cacba7651bc45e787c8a0c9f6701cfe635d20ed5cebe602a84d530d8a536f642  csharp/windows-amd64/demo-file/pkg/modernc.org/sqlite/vtab/package_info.cs
 843d834712e513828e0e3c77333db2fb103581b7bd59dea056b717e004c3fc62  csharp/windows-amd64/demo-file/pkg/modernc.org/sqlite/vtab/vtab.cs
@@ -1220,11 +1220,11 @@ f9325451e387363df7eb40712d293152b3d65ca37ae247f82b4971d4526941cd  csharp/windows
 ccb65723ce233553bbae785835eaf4edcabb627c24f36318edf45a01ccf10dc1  csharp/windows-amd64/demo-file/src/sqlitecs/demo/file/main.cs
 a3ad794c45dfec74996976c181bcb569f72d7ad05e35373684a75bf05183a6a3  csharp/windows-amd64/demo-file/src/sqlitecs/demo/file/package_info.cs
 d3be97452c8de6048a9a320f674beefcd5a2001483dbb7e1b6eb2775adf92948  csharp/windows-amd64/demo-file/src/sqlitecs/demo/file/package_init.cs
-0e1a475542794917bd85bf0f7d9912e612123f7e037a8879c4b3c4a8798f1665  csharp/windows-amd64/demo-file/src/sqlitecs/demo/file/sqlitecs.demo.file.csproj
+28da591f2b2d922bad8aaac2b812efdcdeadfc81809f6bd6a55dad014c2684a2  csharp/windows-amd64/demo-file/src/sqlitecs/demo/file/sqlitecs.demo.file.csproj
 c5a88056e7cfe2a79422d014606c3cd5674e979b08e640381a4436aa128ca0a6  csharp/windows-amd64/demo-file/src/sqlitecs/demo/file/sqlitecs.demo.file.slnx
 4c8204c47a91693a5904a858c537254736db2bc0bc7a27f20f947d902ee8a3a8  csharp/windows-amd64/demo/Directory.Build.props
 22941eb6b50ace81df2268f925f17902aa766f31c1e24ade036654d2ff5e038c  csharp/windows-amd64/demo/Directory.Build.targets
-f8a5e1c379a5baefa3015039358708a563df3fd48cc1c84528a2c7baaefd61c0  csharp/windows-amd64/demo/go2cs.modules.lock
+5e207fc18d3bcdfc52e63b411765e28d0982115f0eb0d82f99259d70566e1f76  csharp/windows-amd64/demo/go2cs.modules.lock
 53c3f452c4a36e176f3eddd4d82186ab05a5bcce1f29316f047b074bb6715711  csharp/windows-amd64/demo/go2cs.nuget.lock
 a973b4498c13eb74baa2a8e5c351426a6826f2fcdd909916dbe53ee2e755fd71  csharp/windows-amd64/demo/pkg/github.com/dustin/go-humanize/LICENSE
 b27c0782541e5f5688c876b44c167f55ff5b5c9f97792b8a078ae4166f352bee  csharp/windows-amd64/demo/pkg/github.com/dustin/go-humanize/big.cs
@@ -1233,7 +1233,7 @@ b27c0782541e5f5688c876b44c167f55ff5b5c9f97792b8a078ae4166f352bee  csharp/windows
 4cbb7dd61f53bb12d99a86e44e47e017a0bb4b0c390122a6accb355f2450cb4f  csharp/windows-amd64/demo/pkg/github.com/dustin/go-humanize/comma.cs
 e69e3a9feb1ea36ce4c31a7599678f7661cd5505799b1c44638dff3407c7b92c  csharp/windows-amd64/demo/pkg/github.com/dustin/go-humanize/commaf.cs
 315f4634e74c06169a9b0a837abc638e318b4c41fdb45bbb2d715def8b44aa74  csharp/windows-amd64/demo/pkg/github.com/dustin/go-humanize/ftoa.cs
-e71c03c4602d7127c05dab1537c95479218149e06e6c62b6604e088d2e10eedf  csharp/windows-amd64/demo/pkg/github.com/dustin/go-humanize/github.com.dustin.go-humanize.csproj
+39010aabbd8f57a846da6d2d9c863b169a26d900888e31ff36e97f17a9e6ea3c  csharp/windows-amd64/demo/pkg/github.com/dustin/go-humanize/github.com.dustin.go-humanize.csproj
 22b79ce0fbe0aa15bab4d0eb1ee354fbfd5fc355baff25ce16a4c2c18f3e0f3d  csharp/windows-amd64/demo/pkg/github.com/dustin/go-humanize/github.com.dustin.go-humanize.slnx
 0dfa7a7936850517c5977c47b4b89a4ed3233496d4975632a59c5d65a717fa43  csharp/windows-amd64/demo/pkg/github.com/dustin/go-humanize/go2cs.ico
 d8a53c235d48140cdd20f5f2858e6118d9b63ae6ec8576b6bdff2c001cd4375f  csharp/windows-amd64/demo/pkg/github.com/dustin/go-humanize/go2cs.png
@@ -1246,7 +1246,7 @@ e4b2dccd3b6797511229aa6b6bdbbcd9cef699633ed0a55a50f9df7de0a17bda  csharp/windows
 02d114d2f615473ef551f82358a0a92ce34327102e1b26bea003732db03fb006  csharp/windows-amd64/demo/pkg/github.com/dustin/go-humanize/times.cs
 08eab1118c80885fa1fa6a6dd7303f65a379fcb3733e063d20d1bbc2c76e6fa1  csharp/windows-amd64/demo/pkg/github.com/mattn/go-isatty/LICENSE
 826fa29a3a87e6cc61d8690ec7308391ccacf0e7aed963103050417c2ec901d5  csharp/windows-amd64/demo/pkg/github.com/mattn/go-isatty/doc.cs
-0b4571409b62a36dc1431d10f1e9f0a3dbb7c71ae465a6ef8e31d062afaa6a77  csharp/windows-amd64/demo/pkg/github.com/mattn/go-isatty/github.com.mattn.go-isatty.csproj
+2caf1257a9e3b665026d6011c7e98977f4b7d3b6101ed0af618297b5018e6787  csharp/windows-amd64/demo/pkg/github.com/mattn/go-isatty/github.com.mattn.go-isatty.csproj
 b0eb090fb62aa72192efd08d1d0c3d51c45361942026d7fd50c1bd67f5b9fb06  csharp/windows-amd64/demo/pkg/github.com/mattn/go-isatty/github.com.mattn.go-isatty.slnx
 0dfa7a7936850517c5977c47b4b89a4ed3233496d4975632a59c5d65a717fa43  csharp/windows-amd64/demo/pkg/github.com/mattn/go-isatty/go2cs.ico
 d8a53c235d48140cdd20f5f2858e6118d9b63ae6ec8576b6bdff2c001cd4375f  csharp/windows-amd64/demo/pkg/github.com/mattn/go-isatty/go2cs.png
@@ -1254,7 +1254,7 @@ d8a53c235d48140cdd20f5f2858e6118d9b63ae6ec8576b6bdff2c001cd4375f  csharp/windows
 1075e6f86a76999462bfe2b5319ec7194f4b20ebf2ba7319b9c133286472107d  csharp/windows-amd64/demo/pkg/github.com/mattn/go-isatty/package_info.cs
 6949daa92e42589030e0339795c6718a77a3fa982aec7e55c45a8b5951e321cf  csharp/windows-amd64/demo/pkg/github.com/mattn/go-isatty/package_init.cs
 38ae43959daf953a393a585b2988672cb65a5a541aca0d0be5e72595a0a16883  csharp/windows-amd64/demo/pkg/github.com/ncruces/go-strftime/LICENSE
-8b49d0d301244a6a54b890f8cf7d04e21f269a84f8a8a47d880ddf8bf6d242f4  csharp/windows-amd64/demo/pkg/github.com/ncruces/go-strftime/github.com.ncruces.go-strftime.csproj
+552ebe77d0d12f0c5c0265874c85c80be848642245dc42af7d973a86bd3610b0  csharp/windows-amd64/demo/pkg/github.com/ncruces/go-strftime/github.com.ncruces.go-strftime.csproj
 d21f6f53df289fc8f95a800070b77d54206f1f98967ad0e0d38f7ffde4b527c4  csharp/windows-amd64/demo/pkg/github.com/ncruces/go-strftime/github.com.ncruces.go-strftime.slnx
 0dfa7a7936850517c5977c47b4b89a4ed3233496d4975632a59c5d65a717fa43  csharp/windows-amd64/demo/pkg/github.com/ncruces/go-strftime/go2cs.ico
 d8a53c235d48140cdd20f5f2858e6118d9b63ae6ec8576b6bdff2c001cd4375f  csharp/windows-amd64/demo/pkg/github.com/ncruces/go-strftime/go2cs.png
@@ -1267,7 +1267,7 @@ dd26a7abddd02e2d0aba97805b31f248ef7835d9e10da289b22e3b8ab78b324d  csharp/windows
 6572f99a08d2d4836c7d16c422c0b6aac958afb2a449aa4c76cd2ec8b6b5ebc1  csharp/windows-amd64/demo/pkg/github.com/remyoudompheng/bigfft/arith_decl.cs
 4c120fb693a965f11ae94c9598a07db2c33206374eb6f2149a6b513a87dbf422  csharp/windows-amd64/demo/pkg/github.com/remyoudompheng/bigfft/fermat.cs
 a3adc1ed79ac0f66c77f6e51ca2db5b0b0da8b8689c40edd481b4335fafc1f05  csharp/windows-amd64/demo/pkg/github.com/remyoudompheng/bigfft/fft.cs
-d3dda9095948de7f786fe3667744689c0dffc3f89b9d30ca2598c2a17ed3d23c  csharp/windows-amd64/demo/pkg/github.com/remyoudompheng/bigfft/github.com.remyoudompheng.bigfft.csproj
+ec4c3807c2e257908ff1ba38a6ca8e853c785ef729bf53244f63a31a563699fc  csharp/windows-amd64/demo/pkg/github.com/remyoudompheng/bigfft/github.com.remyoudompheng.bigfft.csproj
 7d182c363ea8fea66556de5aff20f5c66137ea18f8bc16ea3f7b713292e63903  csharp/windows-amd64/demo/pkg/github.com/remyoudompheng/bigfft/github.com.remyoudompheng.bigfft.slnx
 0dfa7a7936850517c5977c47b4b89a4ed3233496d4975632a59c5d65a717fa43  csharp/windows-amd64/demo/pkg/github.com/remyoudompheng/bigfft/go2cs.ico
 d8a53c235d48140cdd20f5f2858e6118d9b63ae6ec8576b6bdff2c001cd4375f  csharp/windows-amd64/demo/pkg/github.com/remyoudompheng/bigfft/go2cs.png
@@ -1283,7 +1283,7 @@ bab63ff9534641c63c077bd2fb68fc0e911a484c3f640a82325f73393217680b  csharp/windows
 3712c61d116dafd2793d3e27489c560379ae5b8dd4068375626a5cc110a257df  csharp/windows-amd64/demo/pkg/golang.org/x/sys/cpu/endian_little.cs
 0dfa7a7936850517c5977c47b4b89a4ed3233496d4975632a59c5d65a717fa43  csharp/windows-amd64/demo/pkg/golang.org/x/sys/cpu/go2cs.ico
 d8a53c235d48140cdd20f5f2858e6118d9b63ae6ec8576b6bdff2c001cd4375f  csharp/windows-amd64/demo/pkg/golang.org/x/sys/cpu/go2cs.png
-cb27037446d326cf08505a189f108bef5460ca66a4f8afd112f4f68e88e53dc6  csharp/windows-amd64/demo/pkg/golang.org/x/sys/cpu/golang.org.x.sys.cpu.csproj
+548611a8c56f99c4b2c2edaf0948c125f499250293892e1803d3ae0a46df359e  csharp/windows-amd64/demo/pkg/golang.org/x/sys/cpu/golang.org.x.sys.cpu.csproj
 c1d5ce35f67fdb6a3885061c8821c559d4930c137b88fc63c4df4267d173152c  csharp/windows-amd64/demo/pkg/golang.org/x/sys/cpu/golang.org.x.sys.cpu.slnx
 cf0b366e90bb6af5f2d3cf27aa1bffa6377b317fb04c762da6017c1f57a95bc2  csharp/windows-amd64/demo/pkg/golang.org/x/sys/cpu/package_info.cs
 3b73305473dc6ee318b53f4c0f51f4246a774f82ab0392c723ecf166c3c0931e  csharp/windows-amd64/demo/pkg/golang.org/x/sys/cpu/package_init.cs
@@ -1299,7 +1299,7 @@ c6c338f7d506f37bc9fc5292f5f6c4441e36ea6a0e0ab76905d271686e5f70a9  csharp/windows
 a57078fa044b414cc80d2d7bd2c2be86c066117aa53e75da610eebbbda485844  csharp/windows-amd64/demo/pkg/golang.org/x/sys/windows/exec_windows.cs
 0dfa7a7936850517c5977c47b4b89a4ed3233496d4975632a59c5d65a717fa43  csharp/windows-amd64/demo/pkg/golang.org/x/sys/windows/go2cs.ico
 d8a53c235d48140cdd20f5f2858e6118d9b63ae6ec8576b6bdff2c001cd4375f  csharp/windows-amd64/demo/pkg/golang.org/x/sys/windows/go2cs.png
-00cde87dd7725382535908effca6ea4ea2a63dd00e0fb5b54dba0e4b4e573a11  csharp/windows-amd64/demo/pkg/golang.org/x/sys/windows/golang.org.x.sys.windows.csproj
+26cb6bc9944fe66bb93dc9a6469037ea6a6fb9b3dc183d72e252a30574bd0236  csharp/windows-amd64/demo/pkg/golang.org/x/sys/windows/golang.org.x.sys.windows.csproj
 699b03f7265af16fd54cda5db5352f6fd4388fa80ce04980d145a12fd1d4a857  csharp/windows-amd64/demo/pkg/golang.org/x/sys/windows/golang.org.x.sys.windows.slnx
 a2c32b077b66ab0938834582097fa584c7c5932929d78e6031163b8410d15072  csharp/windows-amd64/demo/pkg/golang.org/x/sys/windows/memory_windows.cs
 ef5e18f9e410a90314ddf0ba7d94858a40c1f06f257023a063cd9707b57cd592  csharp/windows-amd64/demo/pkg/golang.org/x/sys/windows/package_info.cs
@@ -1326,7 +1326,7 @@ dbc69d5eb890ca619353770e6fdffcbe5c47dc74a89cb52816642af8e2c9d65e  csharp/windows
 228295cec65d2f26e2778973b9faf2637b02636b7b651893afb9237cdbe0049e  csharp/windows-amd64/demo/pkg/modernc.org/libc/errno/errno_windows_amd64.cs
 0dfa7a7936850517c5977c47b4b89a4ed3233496d4975632a59c5d65a717fa43  csharp/windows-amd64/demo/pkg/modernc.org/libc/errno/go2cs.ico
 d8a53c235d48140cdd20f5f2858e6118d9b63ae6ec8576b6bdff2c001cd4375f  csharp/windows-amd64/demo/pkg/modernc.org/libc/errno/go2cs.png
-95a88edddd35d0a21c174fce73c9c4a29e806dd6f7cba1e61b96a067d9600287  csharp/windows-amd64/demo/pkg/modernc.org/libc/errno/modernc.org.libc.errno.csproj
+409ee081e89b9cfeeaed3a73937d15369dafd9e20135db9032d1faa091b78b13  csharp/windows-amd64/demo/pkg/modernc.org/libc/errno/modernc.org.libc.errno.csproj
 14d7f8cb043ce378c3ab25b1c957726859073bba70a80c25e00d6285ebec40a5  csharp/windows-amd64/demo/pkg/modernc.org/libc/errno/modernc.org.libc.errno.slnx
 fa725ac12b4d7a38ecbb31ae2cb8c22d11cb2cfea5c9748b0586e3d1e7a839fc  csharp/windows-amd64/demo/pkg/modernc.org/libc/errno/package_info.cs
 20a204276c24c960c4a1ff0b78e4f8c1ef8d2b6c07f4114f370ee25f4f6cbecf  csharp/windows-amd64/demo/pkg/modernc.org/libc/etc.cs
@@ -1335,7 +1335,7 @@ fa725ac12b4d7a38ecbb31ae2cb8c22d11cb2cfea5c9748b0586e3d1e7a839fc  csharp/windows
 067b6c64b902010cc519df7815da61382464b698cbd9695dfdf19c001f8e00c1  csharp/windows-amd64/demo/pkg/modernc.org/libc/fcntl/fcntl_windows_amd64.cs
 0dfa7a7936850517c5977c47b4b89a4ed3233496d4975632a59c5d65a717fa43  csharp/windows-amd64/demo/pkg/modernc.org/libc/fcntl/go2cs.ico
 d8a53c235d48140cdd20f5f2858e6118d9b63ae6ec8576b6bdff2c001cd4375f  csharp/windows-amd64/demo/pkg/modernc.org/libc/fcntl/go2cs.png
-68f6fdac9e743a570af8ae54f53ed45883739ca60dd7ceebb722b3ffe03b7679  csharp/windows-amd64/demo/pkg/modernc.org/libc/fcntl/modernc.org.libc.fcntl.csproj
+77f31057d8418703d94b670264b149187cba9ba307620a616a248a104faa759c  csharp/windows-amd64/demo/pkg/modernc.org/libc/fcntl/modernc.org.libc.fcntl.csproj
 43e7fcc5c1c9a03a41ce6550449ec58b11e3c4c9db368bd8c11a60434c2de06a  csharp/windows-amd64/demo/pkg/modernc.org/libc/fcntl/modernc.org.libc.fcntl.slnx
 8bd0552bcbc7abed11265a97659b1a496287543aa6469584f7ed03541afcc183  csharp/windows-amd64/demo/pkg/modernc.org/libc/fcntl/package_info.cs
 a95ab77145697ec71aa9ef1f1ba1d88c1120b0221869e08959a90430dfa4052f  csharp/windows-amd64/demo/pkg/modernc.org/libc/fgets.cs
@@ -1355,11 +1355,11 @@ ce82a78f8d0fa0dd12d962ed8f066d9a85c3e1661413407d47207931163f6559  csharp/windows
 0dfa7a7936850517c5977c47b4b89a4ed3233496d4975632a59c5d65a717fa43  csharp/windows-amd64/demo/pkg/modernc.org/libc/limits/go2cs.ico
 d8a53c235d48140cdd20f5f2858e6118d9b63ae6ec8576b6bdff2c001cd4375f  csharp/windows-amd64/demo/pkg/modernc.org/libc/limits/go2cs.png
 9daafdfa694ac50f023ba9a201315def9c8fa0e43885afcc7eed09e274022dba  csharp/windows-amd64/demo/pkg/modernc.org/libc/limits/limits_windows_amd64.cs
-9a4996d044fed0f4b50787b4992c72222b608110772c2c96781c846a4c3f28f6  csharp/windows-amd64/demo/pkg/modernc.org/libc/limits/modernc.org.libc.limits.csproj
+5f77aa021d38836ec8bdc8685ad9d3106a4d789ba1f112641a504e41f70c9d12  csharp/windows-amd64/demo/pkg/modernc.org/libc/limits/modernc.org.libc.limits.csproj
 f71853958648b373baad3b58cb26d5bfeb706d06a9109fb9f6ee2d150be9f2f2  csharp/windows-amd64/demo/pkg/modernc.org/libc/limits/modernc.org.libc.limits.slnx
 cd562973323998d3b267add4e04f56fedb5b4bf5456b4d4b625acec890cee499  csharp/windows-amd64/demo/pkg/modernc.org/libc/limits/package_info.cs
 e2b0f437b19c41b5fc0cb64db7841f02fffc59a8008fc61c4988cfd29e173fce  csharp/windows-amd64/demo/pkg/modernc.org/libc/mem.cs
-056e051f773d59fa2af96564f90fab54c63b93a5c2faeebc70e32db560dc25ea  csharp/windows-amd64/demo/pkg/modernc.org/libc/modernc.org.libc.csproj
+e581781117b374f1ef8ee79936b1311875edfdf0e4686b4ae019e74402873370  csharp/windows-amd64/demo/pkg/modernc.org/libc/modernc.org.libc.csproj
 bdba2f13b1617d8d600270cdafbd95024b44d2da5724e0534a6dc9ebc5a7d02e  csharp/windows-amd64/demo/pkg/modernc.org/libc/modernc.org.libc.slnx
 4022919672e6e9aa3777415f076415f58e7423ceae51d08670006878da1547d1  csharp/windows-amd64/demo/pkg/modernc.org/libc/musl_windows_amd64.cs
 99041465aaf8b7cfc5e1f0bd8320b1f3e3930847bea6afe73018545573d6ea3b  csharp/windows-amd64/demo/pkg/modernc.org/libc/nodmesg.cs
@@ -1372,7 +1372,7 @@ ad8b81a287c68200fd113cece20a8f30edb672e7078cbd89dd801036e00a6813  csharp/windows
 9ad220de11c928d50e16a2407e513abb31ca23d17427263a71948dbd9b6ae200  csharp/windows-amd64/demo/pkg/modernc.org/libc/pthread/capi_windows_amd64.cs
 0dfa7a7936850517c5977c47b4b89a4ed3233496d4975632a59c5d65a717fa43  csharp/windows-amd64/demo/pkg/modernc.org/libc/pthread/go2cs.ico
 d8a53c235d48140cdd20f5f2858e6118d9b63ae6ec8576b6bdff2c001cd4375f  csharp/windows-amd64/demo/pkg/modernc.org/libc/pthread/go2cs.png
-4be8e311a801e6634163c070d19df62b3755a6fcf8afccab12efee56b4e0073c  csharp/windows-amd64/demo/pkg/modernc.org/libc/pthread/modernc.org.libc.pthread.csproj
+634239c2be52dd0e783470786efadb6df833da13a54a09845aa41832c93f64a8  csharp/windows-amd64/demo/pkg/modernc.org/libc/pthread/modernc.org.libc.pthread.csproj
 07b5c996f28c24ebd0546812937d786dccf02a7c49f68d01d7a84e63110b17cc  csharp/windows-amd64/demo/pkg/modernc.org/libc/pthread/modernc.org.libc.pthread.slnx
 7524428cbf5c524c348a00035c450bc50a01339dfd3d28880b82720b85c70e6b  csharp/windows-amd64/demo/pkg/modernc.org/libc/pthread/package_info.cs
 619cf38a8e7eac1c9c96ca20e4902cc0c8c6e84454816c9644bfeeefd502c473  csharp/windows-amd64/demo/pkg/modernc.org/libc/pthread/pthread_windows_amd64.cs
@@ -1383,7 +1383,7 @@ ce9132e93faeafaba0fc952b6d1dfeef19698f7ada6e26654c432552119f1222  csharp/windows
 4fa1801c393f89e3595b45971ee6bc886195713173a0cbcfa858f6215b68ad8f  csharp/windows-amd64/demo/pkg/modernc.org/libc/signal/capi_windows_amd64.cs
 0dfa7a7936850517c5977c47b4b89a4ed3233496d4975632a59c5d65a717fa43  csharp/windows-amd64/demo/pkg/modernc.org/libc/signal/go2cs.ico
 d8a53c235d48140cdd20f5f2858e6118d9b63ae6ec8576b6bdff2c001cd4375f  csharp/windows-amd64/demo/pkg/modernc.org/libc/signal/go2cs.png
-d0e51860dcbf1b0943a231e12b77392302a85a3551214ff00b689c5c3ecb3912  csharp/windows-amd64/demo/pkg/modernc.org/libc/signal/modernc.org.libc.signal.csproj
+02aba98d97abe204dc34507debce1c331046195fd4fbec504527f60fd487f87e  csharp/windows-amd64/demo/pkg/modernc.org/libc/signal/modernc.org.libc.signal.csproj
 c16d349708fbfc68a09fd90ee585b71602e410da14683016c0722b758c667098  csharp/windows-amd64/demo/pkg/modernc.org/libc/signal/modernc.org.libc.signal.slnx
 c684373a26bef0acf13a6cec9e67567872e8cb56d5077e5e7ad8d5b0b3526736  csharp/windows-amd64/demo/pkg/modernc.org/libc/signal/package_info.cs
 9c5d6daffb5f27755a79feee2b327684bc03fd62b44b727f65576ce3310aad7f  csharp/windows-amd64/demo/pkg/modernc.org/libc/signal/signal_windows_amd64.cs
@@ -1392,7 +1392,7 @@ c684373a26bef0acf13a6cec9e67567872e8cb56d5077e5e7ad8d5b0b3526736  csharp/windows
 37106c48d93ff0e441b83e6668171c66d26448a0d377c7ca541aefb1539c199f  csharp/windows-amd64/demo/pkg/modernc.org/libc/stdio/capi_windows_amd64.cs
 0dfa7a7936850517c5977c47b4b89a4ed3233496d4975632a59c5d65a717fa43  csharp/windows-amd64/demo/pkg/modernc.org/libc/stdio/go2cs.ico
 d8a53c235d48140cdd20f5f2858e6118d9b63ae6ec8576b6bdff2c001cd4375f  csharp/windows-amd64/demo/pkg/modernc.org/libc/stdio/go2cs.png
-06116e349b1e78c08192786289a228db9a25412b1495992e5c6ad6769260b815  csharp/windows-amd64/demo/pkg/modernc.org/libc/stdio/modernc.org.libc.stdio.csproj
+1faf859e62eb7f2cf30be3d2ee16cb33e557b5285889d37eb77bf510856afd4a  csharp/windows-amd64/demo/pkg/modernc.org/libc/stdio/modernc.org.libc.stdio.csproj
 a5476b4e78de53df2a6af32a27e394cb7a059702dbf948a9de76a68ee80cee68  csharp/windows-amd64/demo/pkg/modernc.org/libc/stdio/modernc.org.libc.stdio.slnx
 1a27b204aca77d673cad4fccc70dacaaa272c6d275b3a9badedbebb2c5258eb2  csharp/windows-amd64/demo/pkg/modernc.org/libc/stdio/package_info.cs
 a842c1974c235a355a23e38911456f671eb628be8fb3af459833b78515953300  csharp/windows-amd64/demo/pkg/modernc.org/libc/stdio/stdio_windows_amd64.cs
@@ -1405,7 +1405,7 @@ e72b791faed00da231b9b8e13da58a6d6bb98b2dbae36f67a49a5138e9a1cb75  csharp/windows
 2191f746e8a50b0867fd07188bd7f758fd5ff7e20262041f62996162eb29eed7  csharp/windows-amd64/demo/pkg/modernc.org/libc/sys/stat/capi_windows_amd64.cs
 0dfa7a7936850517c5977c47b4b89a4ed3233496d4975632a59c5d65a717fa43  csharp/windows-amd64/demo/pkg/modernc.org/libc/sys/stat/go2cs.ico
 d8a53c235d48140cdd20f5f2858e6118d9b63ae6ec8576b6bdff2c001cd4375f  csharp/windows-amd64/demo/pkg/modernc.org/libc/sys/stat/go2cs.png
-03aa32614df7278593ab2db4670158d071f98cf88af2f0d633d7630a2b42c985  csharp/windows-amd64/demo/pkg/modernc.org/libc/sys/stat/modernc.org.libc.sys.stat.csproj
+1f6f30d8b9fc43bb0ffdf58b203c673d8beff009da24dbebdc6cca33fba7f973  csharp/windows-amd64/demo/pkg/modernc.org/libc/sys/stat/modernc.org.libc.sys.stat.csproj
 dd4ba4aba09248ac668c16a74a32134ca7754247b07c0ab3f0505ba1a1ee5a24  csharp/windows-amd64/demo/pkg/modernc.org/libc/sys/stat/modernc.org.libc.sys.stat.slnx
 e7326d7e6ee296c35e5cb4e1f0e46270c0cfa88c11f11e31fb3b08f99a94eff4  csharp/windows-amd64/demo/pkg/modernc.org/libc/sys/stat/package_info.cs
 1113c40dd946aa0e96517fed9c89ad5f337e5997e7e5d7ba9c8ece85440468f8  csharp/windows-amd64/demo/pkg/modernc.org/libc/sys/stat/stat_windows_amd64.cs
@@ -1413,7 +1413,7 @@ e7326d7e6ee296c35e5cb4e1f0e46270c0cfa88c11f11e31fb3b08f99a94eff4  csharp/windows
 61368441fd00e3bc771306bfb1d978bee6a7db617f76360895cc9947a37e1c36  csharp/windows-amd64/demo/pkg/modernc.org/libc/sys/types/capi_windows_amd64.cs
 0dfa7a7936850517c5977c47b4b89a4ed3233496d4975632a59c5d65a717fa43  csharp/windows-amd64/demo/pkg/modernc.org/libc/sys/types/go2cs.ico
 d8a53c235d48140cdd20f5f2858e6118d9b63ae6ec8576b6bdff2c001cd4375f  csharp/windows-amd64/demo/pkg/modernc.org/libc/sys/types/go2cs.png
-1f5872cb89847c7065e8e35c0a18ff029a9e1497404dc8cdc31375b830e3bab1  csharp/windows-amd64/demo/pkg/modernc.org/libc/sys/types/modernc.org.libc.sys.types.csproj
+0b90dd5a25302dab9f8a5c62eb8286b79087d8ab9d82f9a8fa533a7adf304ee4  csharp/windows-amd64/demo/pkg/modernc.org/libc/sys/types/modernc.org.libc.sys.types.csproj
 6320d9c3dc99145763c04b07f9fcf94be4d1a1628cf7b6cbec2382518ab5facf  csharp/windows-amd64/demo/pkg/modernc.org/libc/sys/types/modernc.org.libc.sys.types.slnx
 05a3f53108c4f8bfe4daac5b2bf4262a731cf3592c778e5dca13963ba99a6ca9  csharp/windows-amd64/demo/pkg/modernc.org/libc/sys/types/package_info.cs
 b92c173dd334d57d2f5cd83454f143f3508fc8bbb5ca622cb1671877aa3a926d  csharp/windows-amd64/demo/pkg/modernc.org/libc/sys/types/types_windows_amd64.cs
@@ -1421,7 +1421,7 @@ b92c173dd334d57d2f5cd83454f143f3508fc8bbb5ca622cb1671877aa3a926d  csharp/windows
 8080ad9c098a9a0caf37cb637ca8794b8e620c73089219a6364581943f378660  csharp/windows-amd64/demo/pkg/modernc.org/libc/time/capi_windows_amd64.cs
 0dfa7a7936850517c5977c47b4b89a4ed3233496d4975632a59c5d65a717fa43  csharp/windows-amd64/demo/pkg/modernc.org/libc/time/go2cs.ico
 d8a53c235d48140cdd20f5f2858e6118d9b63ae6ec8576b6bdff2c001cd4375f  csharp/windows-amd64/demo/pkg/modernc.org/libc/time/go2cs.png
-8bd0b89fbc3228bfb63093a0dc9ce7f2b6104912858ff35a6359c3d9eaf880b0  csharp/windows-amd64/demo/pkg/modernc.org/libc/time/modernc.org.libc.time.csproj
+03a600b7ab7077315fa919153f10d5e349bcc9e1cddc33fb13e8c004df90ab33  csharp/windows-amd64/demo/pkg/modernc.org/libc/time/modernc.org.libc.time.csproj
 2c2b7dd2b289b4f5f1c0473af0293fbbf0f9ea6016d75e985bcd3ebb608bc096  csharp/windows-amd64/demo/pkg/modernc.org/libc/time/modernc.org.libc.time.slnx
 028272f669c5536ac13bf9bd44a5bcacafb1287ff2c80a927436cc4904cc5e81  csharp/windows-amd64/demo/pkg/modernc.org/libc/time/package_info.cs
 5957567c00ed6cd7f178b6c8948655d76829aab5a18a9b12a730ad0377ab267e  csharp/windows-amd64/demo/pkg/modernc.org/libc/time/time_windows_amd64.cs
@@ -1429,7 +1429,7 @@ b6148f3a6411ae6c62fa795cd0ce24293c75e10ce640faa05e60db6894957ef3  csharp/windows
 89c454d5512308eaad88c967d31d87f3ecae894d15788f54077094fa1dc02e35  csharp/windows-amd64/demo/pkg/modernc.org/libc/unistd/capi_windows_amd64.cs
 0dfa7a7936850517c5977c47b4b89a4ed3233496d4975632a59c5d65a717fa43  csharp/windows-amd64/demo/pkg/modernc.org/libc/unistd/go2cs.ico
 d8a53c235d48140cdd20f5f2858e6118d9b63ae6ec8576b6bdff2c001cd4375f  csharp/windows-amd64/demo/pkg/modernc.org/libc/unistd/go2cs.png
-35ead5508a78cd6ae3d9c06fb46fefe378746fa8d21d9c387117d38855c9d09d  csharp/windows-amd64/demo/pkg/modernc.org/libc/unistd/modernc.org.libc.unistd.csproj
+beb621f5fd0e110093bf5ca25b5cbe902b1abe8dfe8b52e021bdaa0fd9944098  csharp/windows-amd64/demo/pkg/modernc.org/libc/unistd/modernc.org.libc.unistd.csproj
 9f49bff11d3e88169698883fdd5682ea145fb3b0b485ef1dd4fdc93c7dc4d113  csharp/windows-amd64/demo/pkg/modernc.org/libc/unistd/modernc.org.libc.unistd.slnx
 d96bc11122b5ce6ef21ec9db6d2164bbb333e86a10680e4be299bc8674580dfb  csharp/windows-amd64/demo/pkg/modernc.org/libc/unistd/package_info.cs
 401d8f14680d077c17592997bad7ac8b758373330afcd18139bf9b19a6404c26  csharp/windows-amd64/demo/pkg/modernc.org/libc/unistd/unistd_windows_amd64.cs
@@ -1442,7 +1442,7 @@ dc19de7ab48f0fad0ec6e054cb8c47ab02a2cbecf11166386ffade132eac54ed  csharp/windows
 d8a53c235d48140cdd20f5f2858e6118d9b63ae6ec8576b6bdff2c001cd4375f  csharp/windows-amd64/demo/pkg/modernc.org/mathutil/go2cs.png
 2fa894bbb032d0a7e907f5d63fac7122e9268f0afd96c1b5884b132d35bf1196  csharp/windows-amd64/demo/pkg/modernc.org/mathutil/int.cs
 230e640eaf54d73ba51b0a0ea01752c34f93ebd7869fcf74f1f902f45c9e01ee  csharp/windows-amd64/demo/pkg/modernc.org/mathutil/mathutil.cs
-92fcc095948cd0c78345ac9a78bd15b3bf89ffab73ecde585349889cc5a5a22c  csharp/windows-amd64/demo/pkg/modernc.org/mathutil/modernc.org.mathutil.csproj
+6239554ed2adc6d323faaf3cdf931b1a53ccabca6142d187a3191a25a94e65d4  csharp/windows-amd64/demo/pkg/modernc.org/mathutil/modernc.org.mathutil.csproj
 6b862b64bb5145084e90fc3bd8dd06b895e85ace6841dc276d61960af6842414  csharp/windows-amd64/demo/pkg/modernc.org/mathutil/modernc.org.mathutil.slnx
 998605c5a9bc96c6a88f169c1811d5dccc4ffa745360042e0606399a50a01950  csharp/windows-amd64/demo/pkg/modernc.org/mathutil/package_info.cs
 a28b6d3b28a14019348586089f20e8880c607fa2f9f51dae1b82132a04329aec  csharp/windows-amd64/demo/pkg/modernc.org/mathutil/package_init.cs
@@ -1461,7 +1461,7 @@ d8a53c235d48140cdd20f5f2858e6118d9b63ae6ec8576b6bdff2c001cd4375f  csharp/windows
 0863b8da3fe0703e9a84d2d5d10270c4af344b13703c4aad7724a2e6ef6fbeb4  csharp/windows-amd64/demo/pkg/modernc.org/memory/memory.cs
 ee145b5aa79353f3ec5cf82a048ec759fabba685fa7238386028e278f4a1ed5c  csharp/windows-amd64/demo/pkg/modernc.org/memory/memory64.cs
 793aa6fe72b86d45511789024cdb516f9ae752b22bd529f9eaf37b58b9fcff86  csharp/windows-amd64/demo/pkg/modernc.org/memory/mmap_windows.cs
-d9d4d7d79712b67efa50daf8e665208b04119d95e31b517d29ea72e3c87c4a37  csharp/windows-amd64/demo/pkg/modernc.org/memory/modernc.org.memory.csproj
+42671215da1f894eccf95f9b984df58d5b81c7047fb28fa65bfbd487750438cc  csharp/windows-amd64/demo/pkg/modernc.org/memory/modernc.org.memory.csproj
 39443514d84f72daf7b02adddf28ee9b9e4eb9a5d8da16da8255fe3e9b993fc6  csharp/windows-amd64/demo/pkg/modernc.org/memory/modernc.org.memory.slnx
 f409d377a930dff797a51908b9ca06c60e6530d16d2ab80fe7fdcab443618b08  csharp/windows-amd64/demo/pkg/modernc.org/memory/nocounters.cs
 1c09d1d4876ec184c5dc3a548410e8d7693d824e998e1db878b21fa0513590f1  csharp/windows-amd64/demo/pkg/modernc.org/memory/package_info.cs
@@ -1489,7 +1489,7 @@ f15aade11fa156a10393960179e46a7c6e7aa336eac8ad19ae1a4266361fc5de  csharp/windows
 d8a53c235d48140cdd20f5f2858e6118d9b63ae6ec8576b6bdff2c001cd4375f  csharp/windows-amd64/demo/pkg/modernc.org/sqlite/lib/go2cs.png
 b72d7a46867733b114a0bfd558025ae527896c40d65fba9f6498c8f363d2d299  csharp/windows-amd64/demo/pkg/modernc.org/sqlite/lib/hooks.cs
 c048d5ec7cb9e0653a259574c275c44ddf95c722f4773ec67a2ae7d142d147e8  csharp/windows-amd64/demo/pkg/modernc.org/sqlite/lib/libsqlite3_windows.cs
-ba08f7ffd6a475f426a75cedefbc29690f8e91fa4156a59d0632bcb73b26d38c  csharp/windows-amd64/demo/pkg/modernc.org/sqlite/lib/modernc.org.sqlite.lib.csproj
+9e2a868ba1386d4c08712f33d39436357c911752987d112ea4f7d00eb378e6eb  csharp/windows-amd64/demo/pkg/modernc.org/sqlite/lib/modernc.org.sqlite.lib.csproj
 c672a33d56e07674131cc0f81e67196f4650fd7190380d67173689b31509aeac  csharp/windows-amd64/demo/pkg/modernc.org/sqlite/lib/modernc.org.sqlite.lib.slnx
 0875ed010e921871b0d1caa5eacd6ecfbcdf89dd2ce4952faa059b63aee57624  csharp/windows-amd64/demo/pkg/modernc.org/sqlite/lib/mutex.cs
 282e76ea827fe10209c04f6a9d8bcdec094796a65098c8e10420fcdd08e0ec3a  csharp/windows-amd64/demo/pkg/modernc.org/sqlite/lib/package_info.cs
@@ -1586,7 +1586,7 @@ fcbb32a7ee8209f07d72b654443a3a7cf6c3b8e9a532556dbd5f19c64634eff5  csharp/windows
 0b5bb8b2e7741f7ddb64a626a73a11033c71e4846274f8785ce480a6992d37fc  csharp/windows-amd64/demo/pkg/modernc.org/sqlite/lib/sqlite_g_00000000000fffdf.cs
 b7844db0a27255fb2e90e7b582a4a557751cb76ca4d11df369f20428a5ffbd2e  csharp/windows-amd64/demo/pkg/modernc.org/sqlite/lib/sqlite_g_00000000000ffffc.cs
 8353710c2609769554f87b9a0fd720f050898626c6ee2072cfa6aae34c6f90bb  csharp/windows-amd64/demo/pkg/modernc.org/sqlite/lib/sqlite_windows.cs
-5c2022c4d4f8a3119fb64d62eff3fd704348b130d9538ace011212a3c797052a  csharp/windows-amd64/demo/pkg/modernc.org/sqlite/modernc.org.sqlite.csproj
+b51f6fd3b9a3f33a6029a1856c81bcee55027e1745dc03d74d5a922f14574a26  csharp/windows-amd64/demo/pkg/modernc.org/sqlite/modernc.org.sqlite.csproj
 4ba7dbbc2b4bfc477094ccd7f606f677dc35be001f81ccfc9206a15aa729a047  csharp/windows-amd64/demo/pkg/modernc.org/sqlite/modernc.org.sqlite.slnx
 b63f20adf5029bf36136a747c5d69322366daa12c771a24858c439b98d63ad0c  csharp/windows-amd64/demo/pkg/modernc.org/sqlite/mutex.cs
 fe2b83a7bfd4642c6a4a2d840b37e1e73dbed3a052ae02542457344bb0855358  csharp/windows-amd64/demo/pkg/modernc.org/sqlite/nodmesg.cs
@@ -1608,7 +1608,7 @@ b09e83d12727b94d9162c5ed01e7f52b5886f8c3574f11ac8319adbea7f6043a  csharp/windows
 84253703c8462892263dfcd992289deb701a425f581b0b698ebbb39c27c23f2c  csharp/windows-amd64/demo/pkg/modernc.org/sqlite/vtab/doc.cs
 0dfa7a7936850517c5977c47b4b89a4ed3233496d4975632a59c5d65a717fa43  csharp/windows-amd64/demo/pkg/modernc.org/sqlite/vtab/go2cs.ico
 d8a53c235d48140cdd20f5f2858e6118d9b63ae6ec8576b6bdff2c001cd4375f  csharp/windows-amd64/demo/pkg/modernc.org/sqlite/vtab/go2cs.png
-675f3cd9b73eb86b0666476c73511e744e44fd0f7bbcf350a4a685b9d46dad72  csharp/windows-amd64/demo/pkg/modernc.org/sqlite/vtab/modernc.org.sqlite.vtab.csproj
+bd4ab573fb971b0055f84a9f27dd02524bedceda59d5ec254e1746e371f360d7  csharp/windows-amd64/demo/pkg/modernc.org/sqlite/vtab/modernc.org.sqlite.vtab.csproj
 3abc3e38a3494b01f1c14d229983b54f387f48c0ee4ed956320e85b7a640db7b  csharp/windows-amd64/demo/pkg/modernc.org/sqlite/vtab/modernc.org.sqlite.vtab.slnx
 cacba7651bc45e787c8a0c9f6701cfe635d20ed5cebe602a84d530d8a536f642  csharp/windows-amd64/demo/pkg/modernc.org/sqlite/vtab/package_info.cs
 843d834712e513828e0e3c77333db2fb103581b7bd59dea056b717e004c3fc62  csharp/windows-amd64/demo/pkg/modernc.org/sqlite/vtab/vtab.cs
@@ -1625,5 +1625,5 @@ f9325451e387363df7eb40712d293152b3d65ca37ae247f82b4971d4526941cd  csharp/windows
 6cb07d71c205ec261fb3ea829fd6f8b9aec5c16c0eb434cce0131803d19762e5  csharp/windows-amd64/demo/src/sqlitecs/demo/main.cs
 fa5fa77d4eb26708d4e2a5e0d0762de6032706a303d88447f98742d0954bb7b7  csharp/windows-amd64/demo/src/sqlitecs/demo/package_info.cs
 5fc2ca6f5e444071c9e9f1f7737a8dbbdded9774708c54a8468b2703dcfd4528  csharp/windows-amd64/demo/src/sqlitecs/demo/package_init.cs
-84a1397ae654f03e1f29b6861acc09d265d03ce8e0f23ff2f279e8e3866a282c  csharp/windows-amd64/demo/src/sqlitecs/demo/sqlitecs.demo.csproj
+6f32660633269b70ddf44a27ba8c8c69e503ada96d1358501eb34772af3cd278  csharp/windows-amd64/demo/src/sqlitecs/demo/sqlitecs.demo.csproj
 142f0493966007c6c7e1ed577212634285bebf67259ecff5b982dbafe693228a  csharp/windows-amd64/demo/src/sqlitecs/demo/sqlitecs.demo.slnx
