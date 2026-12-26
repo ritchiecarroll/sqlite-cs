@@ -21,8 +21,16 @@ Converted by the go2cs 1.26.12.1 release from this repository's `demo/` and `dem
 |---|---|---|
 | `windows-amd64/demo` | windows/amd64 | `demo/` |
 | `windows-amd64/demo-file` | windows/amd64 | `demo/file/` |
+| `windows-amd64/demo-perf` | windows/amd64 | `demo/perf/` |
 | `linux-amd64/demo` | linux/amd64 | `demo/` |
 | `linux-amd64/demo-file` | linux/amd64 | `demo/file/` |
+| `linux-amd64/demo-perf` | linux/amd64 | `demo/perf/` |
+
+The two `demo-perf` trees were added later on 2026-12-26. They were converted from this repository's `demo/perf/` by the
+go2cs 1.26.12.1 tool installed from nuget.org, with the same command and environment, and built from nuget.org. The
+linux/amd64 program printed the three result lines native Go prints; the windows/amd64 tree was built, not run. The
+tool referenced `github.com/google/uuid` as the package `nugetgo.github.com.google.uuid` 1.6.0.5 from nuget.org; the
+other trees here hold that module converted under `pkg/`.
 
 Build output (`.artifacts/`) is not included. Build a demo with
-`dotnet build <folder>/src/sqlitecs/demo[/file]/sqlitecs.demo[.file].csproj -c Release`.
+`dotnet build <folder>/src/sqlitecs/demo[/file|/perf]/sqlitecs.demo[.file|.perf].csproj -c Release`.

@@ -141,6 +141,12 @@ WAL mode, it creates a database file in a new temporary directory, adds a table,
 it; it then reopens the file, checks its integrity, queries it and removes it. Natively it prints 16 lines. Convert,
 build and compare it the same way, with `demo/file/` as `<demo>`; its project is under `<out>/src/sqlitecs/demo/file/`.
 
+`demo/perf/` is the performance program, its own Go module. It is `demo/perf/` of go-sqlite3-cs with the driver
+changed (the import and the name given to `sql.Open`), so both repositories measure the same work: it inserts 100,000
+rows into a database file, indexes them and queries them. Stdout is three result lines, which must equal the native
+program's; each phase's wall time goes to stderr. Convert, build and compare it the same way, with `demo/perf/` as
+`<demo>`; its project is under `<out>/src/sqlitecs/demo/perf/`.
+
 The trees in [csharp/](csharp/) are the output of this conversion, with the exact command and environment recorded in
 [csharp/PROVENANCE.md](csharp/PROVENANCE.md), so a tree can also be built and run directly without converting it
 yourself.
