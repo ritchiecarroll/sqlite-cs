@@ -1,6 +1,7 @@
 # sqlite-cs
 
-[![converted by go2cs](https://cdn.jsdelivr.net/gh/ritchiecarroll/go2cs@master/docs/images/go2cs-badge.svg)](https://go2cs.net)
+[![converted by go2cs](https://cdn.jsdelivr.net/gh/ritchiecarroll/go2cs@master/docs/images/go2cs-badge.svg)](https://go2cs.net) [![Tests](https://img.shields.io/badge/Tests-4_of_4_packages_match,_1_disclosed-brightgreen?logo=go)](TESTS.md) [![C# Source](https://img.shields.io/badge/C%23_Source-@master-512BD4?logo=dotnet)](https://github.com/ritchiecarroll/sqlite-cs)
+[![Go module](https://img.shields.io/badge/Go_module-@v1.62.0-00ADD8?logo=go)](https://pkg.go.dev/modernc.org/sqlite@v1.62.0) [![go2cs](https://img.shields.io/badge/go2cs-@1.26.12.1-512BD4?logo=dotnet)](https://github.com/ritchiecarroll/go2cs/tree/nuget-1.26.12.1)
 
 [modernc.org/sqlite](https://pkg.go.dev/modernc.org/sqlite), the pure-Go SQLite, converted to C# by [go2cs](https://github.com/ritchiecarroll/go2cs), and run against its own tests.
 
@@ -17,7 +18,35 @@ which calls SQLite's own C code through cgo. modernc.org/sqlite is the other way
 code transpiled to Go. So here SQLite itself runs as converted C#, and converting it needs no C compiler. The two
 repositories share the in-memory demo and the design of the performance workload, so their results compare directly.
 
-## Status
+## Install
+
+There is no NuGet package. The converted C# is in this repository, and needs the .NET 10 SDK:
+
+```
+git clone https://github.com/ritchiecarroll/sqlite-cs
+cd sqlite-cs
+```
+
+## Example
+
+The demo, [demo/main.go](demo/main.go), opens an in-memory database through `database/sql`, creates a table, inserts
+three rows and queries them. Its converted form for linux/amd64 builds and runs so:
+
+```
+dotnet build csharp/linux-amd64/demo/src/sqlitecs/demo/sqlitecs.demo.csproj -c Release
+dotnet csharp/linux-amd64/demo/.artifacts/bin/<...>/Release/net10.0/demo.dll
+```
+
+It prints (run on linux/amd64 on 2026-12-27; the build took 2 minutes on 4 cores):
+
+```text
+sqlite 3.54.1
+2 beta 2.25
+1 alpha 1.5
+3 gamma -3
+```
+
+## What was tested
 
 The status below is measured, and it changes as the work moves. It is stated as it is today, failures included.
 
@@ -48,23 +77,27 @@ The converted C# is published in this repository in [csharp/](csharp/), one tree
 [csharp/MANIFEST.sha256](csharp/MANIFEST.sha256); check it from the repository root with
 `sha256sum -c csharp/MANIFEST.sha256`.
 
+## Versions
+
+| | |
+|:--|:--|
+| Go module | `modernc.org/sqlite` v1.62.0, with SQLite 3.54.1 |
+| go2cs | 1.26.12.1 |
+| Go standard library | Go 1.26.12 |
+
+## Differences and limits
+
 Performance parity is not a _current_ goal of go2cs, nor of this proof (see the
 [FAQ](https://go2cs.net/FAQ.html#is-converted-code-slower-than-go)). go2cs brings Go code to .NET with behavioral
 parity first, while keeping the converted code close to the Go it came from; performance passes come later. Expect
 the converted SQLite code to run slower in .NET than the native Go build. Measured times, and where the time goes,
 are in [PERFORMANCE.md](PERFORMANCE.md).
 
-### How it got here
+- The Go standard library in it is that of Go 1.26.12, without the security fixes that Go released later.
+- macOS has not been measured.
 
-The first conversion, on windows/amd64, was refused. Correcting the converted C# by hand past each failure, through the
-build and then start-up, found the classes recorded as rows S1-S23. Each is reduced to a small reproduction in
-[repros/](repros/), and every one is now fixed on go2cs's master branch. The hardest were C function
-pointers kept as numbers (S1), assembly bodies outside the standard library (S21), and structs holding fixed-size
-arrays read through `unsafe.Pointer` (S22).
-
-With those fixed, the demo was run, and each further failure became a wall, W1-W18 and L1. The go2cs 1.26.11.1 release
-fixes them, except W18 on Windows, which needed the `-inline-arrays` option; go2cs 1.26.12.1 handles it by itself.
-[repros/](repros/README.md#walls-met-running-the-demo) lists them.
+[Consuming converted Go from C#](https://go2cs.net/ConsumingGoFromCSharp.html) shows how each part of Go looks in C#,
+and [Limitations](https://go2cs.net/Limitations.html) has the differences in general.
 
 ## What is converted
 
@@ -94,7 +127,19 @@ callable functions. The windows/amd64 closure has about 40,000 `unsafe.Pointer` 
 objects and has no "address of a function", so this is where a Go-to-C# conversion is tested hardest. Each failure
 class found here is recorded and fixed in go2cs where it can be.
 
-## Reproduce
+### How it got here
+
+The first conversion, on windows/amd64, was refused. Correcting the converted C# by hand past each failure, through the
+build and then start-up, found the classes recorded as rows S1-S23. Each is reduced to a small reproduction in
+[repros/](repros/), and every one is now fixed on go2cs's master branch. The hardest were C function
+pointers kept as numbers (S1), assembly bodies outside the standard library (S21), and structs holding fixed-size
+arrays read through `unsafe.Pointer` (S22).
+
+With those fixed, the demo was run, and each further failure became a wall, W1-W18 and L1. The go2cs 1.26.11.1 release
+fixes them, except W18 on Windows, which needed the `-inline-arrays` option; go2cs 1.26.12.1 handles it by itself.
+[repros/](repros/README.md#walls-met-running-the-demo) lists them.
+
+## Convert it yourself
 
 Requirements: Go 1.26.12, the .NET 10 SDK, and the go2cs tool 1.26.12.1 (`dotnet tool install -g go2cs`). No clone of
 go2cs is needed.
@@ -158,10 +203,12 @@ yourself.
 - **Built:** against go.* `1.26.12.1` with the .NET 10 SDK.
 - **Compared:** against go1.26.12 building the same Go sources, unmodified.
 
-## Licenses
+## License and thanks
 
 - The converted code derives from modernc.org/sqlite (BSD-3-Clause), SQLite itself (public domain), sqlite-vec (MIT),
   modernc.org/libc and its third-party sources, and the other modules above. Their notices are kept verbatim in
   [LICENSES/](LICENSES/); [NOTICE.md](NOTICE.md) says which notice covers which code.
 - This repository's own files (the demo, scripts and documentation) are under the MIT License in [LICENSE](LICENSE).
 - go2cs, the converter, is licensed separately; see its repository.
+
+SQLite is the work of the SQLite developers; its Go form is the work of the authors of modernc.org/sqlite. Thank you.
