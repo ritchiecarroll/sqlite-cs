@@ -107,7 +107,7 @@ internal static (driver.Result r, error err) exec⁔(/*this*/ ж<stmt> Ꮡs, con
     }
 
     defer([GoFunc("(*stmt).exec.func1")] () => {
-        if (ctx != nil && ctx.Done() != nil && (atomic.LoadInt32(Ꮡdone) != 0 || Ꮡs.Value.c.Ꮡcanceled.Load() != 0)) {
+        if (ctx != nil && ctx.Done() != nil && (atomic.LoadInt32(Ꮡdone) != 0 || Ꮡs.Value.c.canceled.Load() != 0)) {
             (r, err) = (default, ctx.Err());
         }
         if (pstmt != 0) {
@@ -294,7 +294,7 @@ internal static (driver.Rows r, error err) query⁔(/*this*/ ж<stmt> Ꮡs, cont
     }
 
     defer([GoFunc("(*stmt).query.func1")] () => {
-        if (ctx != nil && ctx.Done() != nil && (atomic.LoadInt32(Ꮡdone) != 0 || Ꮡs.Value.c.Ꮡcanceled.Load() != 0)) {
+        if (ctx != nil && ctx.Done() != nil && (atomic.LoadInt32(Ꮡdone) != 0 || Ꮡs.Value.c.canceled.Load() != 0)) {
             if (r != nil) {
                 r.Close();
             }

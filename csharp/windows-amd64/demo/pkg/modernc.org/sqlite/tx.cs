@@ -81,7 +81,7 @@ internal static error /*err*/ exec⁔(/*this*/ ж<tx> Ꮡt, context.Context ctx,
         ref var done = ref heap(new int32(), out var Ꮡdone);
         defer(interruptOnDone(ctx, Ꮡt.Value.c, Ꮡdone), ref ᒐ);
         defer([GoFunc("(*tx).exec.func2")] () => {
-            if (Ꮡerr.ValueSlot != nil && (atomic.LoadInt32(Ꮡdone) != 0 || Ꮡt.Value.c.Ꮡcanceled.Load() != 0)) {
+            if (Ꮡerr.ValueSlot != nil && (atomic.LoadInt32(Ꮡdone) != 0 || Ꮡt.Value.c.canceled.Load() != 0)) {
                 Ꮡerr.ValueSlot = ctx.Err();
             }
         }, ref ᒐ);

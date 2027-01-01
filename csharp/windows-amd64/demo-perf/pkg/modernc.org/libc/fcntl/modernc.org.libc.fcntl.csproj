@@ -34,7 +34,9 @@
     <InterceptorsNamespaces>$(InterceptorsNamespaces);go2cs.Interceptors</InterceptorsNamespaces>
     <WarningsAsErrors>$(WarningsAsErrors);CS8032;CS8034;CS8784;CS8785;CS9057</WarningsAsErrors>
     <!-- What this package's conversion is a function of; nugetgo-pack.ps1 checks its validation proof names the same -->
-    <GoInputDigest>sha256-bca64d09e25d29d0a4e773c36858e394fc8005a84a9e9da6b1c86f3da97bc3f3</GoInputDigest>
+    <GoInputDigest>sha256-192b8e235e770eeb680f9fdc4da9eb7148c475813a12d489b902d3ac6339182a</GoInputDigest>
+    <!-- The go2cs release that converted this package; go.lib stops a build against go.* packages it is too old for (GO2CS3005) -->
+    <GoConvertedWith>1.26.12.3</GoConvertedWith>
   </PropertyGroup>
 
   <!-- Build outputs are copied to $(OutDir), so this default must also defer to an explicit
@@ -90,8 +92,24 @@
     </PropertyGroup>
     <ItemGroup>
       <PublishReadyToRunExclude Include="$(AssemblyName).dll" />
+      <_GoOwnAssembly Include="@(ResolvedFileToPublish)" Condition="'%(Filename)%(Extension)'=='$(AssemblyName).dll'" />
       <PublishReadyToRunExclude Include="%(ResolvedFileToPublish.Filename)%(ResolvedFileToPublish.Extension)"
                                 Condition="'%(ResolvedFileToPublish.ReferenceSourceTarget)'=='ProjectReference' AND '%(ResolvedFileToPublish.Extension)'=='.dll' AND !$([System.String]::Copy('%(ResolvedFileToPublish.MSBuildSourceProjectFile)').ToLowerInvariant().StartsWith('$(_GoCoreRoot)'))" />
+    </ItemGroup>
+    <!-- The .NET 10 SDK does not read that list for a composite image: take the assemblies out of the compilation themselves. -->
+    <PropertyGroup>
+      <_GoReadyToRunExclude>;@(PublishReadyToRunExclude);</_GoReadyToRunExclude>
+    </PropertyGroup>
+    <ItemGroup Condition="'$(PublishReadyToRunComposite)'=='true'">
+      <ResolvedFileToPublish Condition="$(_GoReadyToRunExclude.Contains(';%(Filename)%(Extension);'))" PostprocessAssembly="false" />
+    </ItemGroup>
+  </Target>
+
+  <!-- For a composite image some SDKs (11.0) take the main assembly out of the publish, in the image or not: put it back. -->
+  <Target Name="GoKeepOwnAssemblyInPublish" AfterTargets="CreateReadyToRunImages">
+    <ItemGroup>
+      <_GoOwnAssembly Remove="@(ResolvedFileToPublish)" MatchOnMetadata="RelativePath" />
+      <ResolvedFileToPublish Include="@(_GoOwnAssembly)" />
     </ItemGroup>
   </Target>
 

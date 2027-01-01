@@ -153,7 +153,7 @@ using System.Runtime.CompilerServices;
 [assembly: GoPositionMap("modernc.org/sqlite@v1.62.0/pagecache_trampolines.go", "pagecache_trampolines.cs", "ACCYAYIACBIABBaCgoKqgoKCgoKsgoKCgoIABRSCgoKCgoKCpoKmgoIABiSCAAIQAAEkgoKIlIKClMqqgoKClKiCgoKUAAImgoKClJSCkoKCgqaIgoKUgoKUlIqCgpSMgpSClIKCgpSCgoKCAAIUgoKClIKCgoKUgoKCgoKUgpSCgoKCroKCgpSCgoKClIKCkoKCgpSCgoKCnoKCgpSCgoKCgoKmroKCgpSCgoKUgoKCrIKCgpQ=")]
 [assembly: GoPositionMap("modernc.org/sqlite@v1.62.0/pre_update_hook.go", "pre_update_hook.cs", "ABYeAAkMAAkMAAUUhIKCgoKClIKClNqCgoKCgoKUgoKC2oKCgoKCgpSCgoK8goKCgoKCgoKCAAwcgqiCpqKCgoKUlIKCgpSCgqaqsoKUqrKClMqCgoKUpoKCgpSUgpS0tIKUgoKClLS0tKaCgoKUgpQACBKmgoKClIKmpoKCgpSCpg==", "", "", "231=GoString/1/2/4,GoString/2/2/5")]
 [assembly: GoPositionMap("modernc.org/sqlite@v1.62.0/result.go", "result.cs", "AA0YsoKCpoKmqqKCpqiigqY=")]
-[assembly: GoPositionMap("modernc.org/sqlite@v1.62.0/rows.go", "rows.cs", "ACF2woKCgpSUgoKCuIKCpoKCgoKClKKmrKKCgpSShIKUpr6CAAIWsoKmgoKCuIKUkqaCgoKmlIKCpoIAARCopKK0ogADEoS25viCgqa0goKmpIKClAADGIKCgpSCpuaCgqa0tLakpMzCgqaSgpQAAhCCAAIegoKCppSkpKSkpAAEEIIAAhSCrIKCgqaUpKSk1qSCpLakpKTOgoKU", "67-72:1;101-111:1;270-273:1", "", "", "", "46:43,47:9")]
+[assembly: GoPositionMap("modernc.org/sqlite@v1.62.0/rows.go", "rows.cs", "ACF2woKCgpSUgoKCuIKCpoKCgoKSlKKmrKKCgpSShIKUpr6CAAIWsoKmgoKCuIKUkqaCgoKmlIKCpoIAARCopKK0ogADEoS25viCgqa0goKmpIKClAADGIKCgpSCpuaCgqa0tLakpMzCgqaSgpQAAhCCAAIegoKCppSkpKSkpAAEEIIAAhSCrIKCgqaUpKSk1qSCpLakpKTOgoKU", "67-72:1;101-111:1;270-273:1", "", "", "", "46:43,47:9")]
 [assembly: GoPositionMap("modernc.org/sqlite@v1.62.0/sqlite.go", "sqlite.cs", "ACI8goKEhIKCgoKCgoKCgoIABRKCgq4ADCa6goKagoKUgpaUmIKClJK6goKClPymgoKCgoK4goKUprKCgqaCgqamAAIggoKClIKClIKClISUuIKmAAIWgoKClIKClIKUgoKUrIKClIKUAAIigoKClIKClIKClAACErKClIKUqIKkpKiCgoKmrqKCggACKoKCgsqCgoK4goKCuIKCgriCgoIAARCCuIKCgriCgoK4gIKCgpSkgIIADQyktoCCgoKUtoCCgoKUtoCCgoKmtoCCgoKmAAMSgoK+goK4goKakpKClIKmlIKCgoK4goK4goK4goK8goK4poKCgoIAGIQCiKiIgriqgpSClIKokoKmgoKClNwAF2KIqIiCAAMSioKCpqqKgpSCvIqClIIAAxiKgoKmpriClIKUgqiSgqakgqbcgoKCgpSClIKCgpSmlK6CpoKCgoKCgoKmpoKCgoKUgoKCAAcgAAQSgoKClJSCqqKClIKCAAIcgoKCgpSkgoKCgpSmxrS0tIKCgoKUpoKClMbYpoKUtLS0tLSCgoKUgrSCgoKUgoKUgpTEpgAKIgAKEAAKEAAKEAAWSoKCgoKCgoKmgqaCgqaCgoKCgoKUhIKCgqaCgoKUgoKClIKCpoKCgoKqAAAWpoKCgoKUgoKClIKCpoKClJqCgoKClIKCgqaCgoKmgoKCgoKUlIKCgqaCgoKCgpSUgoKCpoKCgoKClIKCppSCgoKmgoKCgoKUgoKmlIKCgoKUgoKClIKYgpSkpKYABCqygoKCpoKU7oKClKTE", "113-127:1;130-139:2;480-490:1;788-790:1;839-841:1;922-930:1;1381-1389:1", "", "", "", "562:62,563:13,589:75,590:13")]
 [assembly: GoPositionMap("modernc.org/sqlite@v1.62.0/stmt.go", "stmt.cs", "ABguopKClJiCgoKCqoKEgqyCgoK4rKKCgpSUgoKUroKoooKClKaigoKCgIKkxsiGgpSElIbMgoKUgoKUgoKCloKAyoKCqJTKgoKUgoKmgpTEpKyClIKUqKKCpoKkkoKCpoKCgqaCkMiCgqaUyoKClIKCpoKUxKamgpSGpoK2AAEYggACEIKmooKCgoCCpMbIhoKClIKCtoSUhs6ChIKClIKCuoKEgoKCqJaSgoKUggACFpKCgpSCqIKCgsqigoKUpoK2koKApIKCpoKCuIKCppSClJKUgqSCkpSCyqaCgpSSlJSmgpSGpoKClLaYgoKSpqiCgpKmAAIsgoKCpg==", "109-125:1;130-178:2;143-143:2.1;201-248:3;214-214:3.1;302-325:1;402-456:2;404-404:2.1;480-482:1;490-492:1", "", "124=Invoke/1/1/48;197=Invoke/1/1/47;381=Invoke/1/1/54", "", "109:48,110:9,136:66,137:25,212:66,213:25,296:49,297:9,384:59,385:17,464:59,465:13,474:60,475:13")]
 [assembly: GoPositionMap("modernc.org/sqlite@v1.62.0/strictpragma.go", "strictpragma.cs", "AA0eAAU4gqiCAAIihICCtoKCpoKotLS0tqqCgqSktLS0tMasgoKClIKClJSqgoKCpqqCgoKm")]
@@ -212,7 +212,7 @@ public static partial class sqlite_package
     internal partial struct rows {}
     internal partial struct stmt {}
     internal partial struct tx {}
-    [GoBoxViews] internal partial struct udfCall {}
+    [GoBoxViews] [GoMemberRecord("args", GoMemberFact.Descriptor, typeof(slice<go.database.sql.driver_package.Valueᴅ>))] internal partial struct udfCall {}
     internal partial struct userDefinedFunction {}
     [GoBoxViews] internal partial struct vtabCursorsᴛ1 {}
     [GoBoxViews] internal partial struct vtabModulesᴛ1 {}
@@ -224,7 +224,7 @@ public static partial class sqlite_package
     [GoBoxViews] internal partial struct xAuthorizersᴛ1 {}
     [GoBoxViews] internal partial struct xCollationsᴛ1 {}
     [GoBoxViews] internal partial struct xCommitHandlersᴛ1 {}
-    internal partial struct xFuncEntry {}
+    [GoMemberRecord("fn", GoMemberFact.Descriptor, typeof(Func<ж<FunctionContext>, slice<go.database.sql.driver_package.Valueᴅ>, (go.database.sql.driver_package.Valueᴅ, error)>))] internal partial struct xFuncEntry {}
     [GoBoxViews] internal partial struct xFuncsᴛ1 {}
     [GoBoxViews] internal partial struct xPreUpdateHandlersᴛ1 {}
     [GoBoxViews] internal partial struct xRollbackHandlersᴛ1 {}
@@ -246,7 +246,7 @@ public static partial class sqlite_package
     public partial struct Error {}
     public partial struct FetchMode {}
     public partial struct FunctionContext {}
-    public partial struct FunctionImpl {}
+    [GoMemberRecord("Scalar", GoMemberFact.Descriptor, typeof(Func<ж<FunctionContext>, slice<go.database.sql.driver_package.Valueᴅ>, (go.database.sql.driver_package.Valueᴅ, error)>))] public partial struct FunctionImpl {}
     public partial struct SQLitePreUpdateData {}
     // </TypeAccessibility>
 
@@ -409,7 +409,7 @@ partial class sqliteᴛconn {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static (ж<stmt>, error) newStmtContext(this ж<conn> Ꮡc, context.Context ctx, @string query) => sqlite_package.newStmtContext⁔(Ꮡc, ctx, query);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static error withWaitCtx(this ж<conn> Ꮡc, context.Context ctx, Func<error> f) => sqlite_package.withWaitCtx⁔(Ꮡc, ctx, f);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static (driver.Rows dr, error err) Query(this ж<conn> Ꮡc, @string query, slice<driverꓸValue> args) => sqlite_package.Query⁔(Ꮡc, query, args);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static (driver.Rows r, error err) query(this ж<conn> Ꮡc, context.Context ctx, @string query, slice<driver.NamedValue> args) => sqlite_package.query⁔(Ꮡc, ctx, query, args);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] internal static (driver.Rows r, error err) query(this ж<conn> Ꮡc, context.Context ctx, @string query, slice<driver.NamedValue> args) => sqlite_package.query⁔(Ꮡc, ctx, query, args);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static (slice<byte> v, error err) Serialize(this ж<conn> Ꮡc) => sqlite_package.Serialize⁔(Ꮡc);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static error /*err*/ Deserialize(this ref conn c, slice<byte> buf) => sqlite_package.Deserialize⁔(ref c, buf);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static (ж<Backup>, error) NewBackup(this ж<conn> Ꮡc, @string dstUri) => sqlite_package.NewBackup⁔(Ꮡc, dstUri);
@@ -436,7 +436,7 @@ partial class sqliteᴛconn {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static error registerSingleModule(this ж<conn> Ꮡc, ж<Driver> Ꮡowner, @string name, vtab.Module m) => sqlite_package.registerSingleModule⁔(Ꮡc, Ꮡowner, name, m);
 }
 partial class sqliteᴛconnector {
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static (driver.Conn, error) Connect(this ref connector c, context.Context ctx) => sqlite_package.Connect⁔(ref c, ctx);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] internal static (driver.Conn, error) Connect(this ref connector c, context.Context ctx) => sqlite_package.Connect⁔(ref c, ctx);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static driver.Driver Driver(this ref connector c) => sqlite_package.Driver⁔(ref c);
 }
 partial class sqliteᴛidGen {

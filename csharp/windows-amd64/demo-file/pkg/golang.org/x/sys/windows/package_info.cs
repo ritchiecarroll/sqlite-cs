@@ -171,7 +171,7 @@ public static partial class windows_package
     internal partial struct sysLinger {}
     internal partial struct utf16ToBuf_sl {}
     [GoValueClone("FileName", "AlternateFileName")] internal partial struct win32finddata1 {}
-    [GoLocalName("ResourceIDOrString")] public partial interface ResourceIDOrStringᴅ {}
+    [GoLocalName("ResourceIDOrString", Stored = typeof(object))] public partial interface ResourceIDOrStringᴅ {}
     public partial interface Sockaddr {}
     public partial struct ACCESS_ALLOWED_ACE {}
     public partial struct ACCESS_MASK {}
@@ -179,7 +179,7 @@ public static partial class windows_package
     public partial struct ACE_HEADER {}
     public partial struct ACL {}
     public partial struct AFProtocols {}
-    public partial struct AddrinfoW {}
+    [global::go.golib.GoCgoStruct] public partial struct AddrinfoW {}
     public partial struct BIND_OPTS3 {}
     public partial struct BLOB {}
     public partial struct ByHandleFileInformation {}
@@ -190,16 +190,16 @@ public static partial class windows_package
     public partial struct CSAddrInfo {}
     public partial struct CURDIR {}
     public partial struct CertBlob {}
-    public partial struct CertChainContext {}
+    [global::go.golib.GoCgoStruct] public partial struct CertChainContext {}
     public partial struct CertChainElement {}
     public partial struct CertChainFindByIssuerPara {}
     public partial struct CertChainPara {}
     public partial struct CertChainPolicyPara {}
     public partial struct CertChainPolicyStatus {}
-    public partial struct CertContext {}
+    [global::go.golib.GoCgoStruct] public partial struct CertContext {}
     public partial struct CertEnhKeyUsage {}
-    public partial struct CertExtension {}
-    public partial struct CertInfo {}
+    [global::go.golib.GoCgoStruct] public partial struct CertExtension {}
+    [global::go.golib.GoCgoStruct] public partial struct CertInfo {}
     public partial struct CertNameBlob {}
     public partial struct CertPoliciesInfo {}
     public partial struct CertPolicyInfo {}
@@ -249,7 +249,7 @@ public static partial class windows_package
     public partial struct DLLError {}
     public partial struct DNSMXData {}
     public partial struct DNSPTRData {}
-    [GoValueClone("Data")] public partial struct DNSRecord {}
+    [GoValueClone("Data")] [global::go.golib.GoCgoStruct] public partial struct DNSRecord {}
     public partial struct DNSSRVData {}
     [GoValueClone("StringArray")] public partial struct DNSTXTData {}
     public partial struct DataBlob {}
@@ -358,7 +358,7 @@ public static partial class windows_package
     public partial struct ResourceID {}
     public partial struct Rusage {}
     public partial struct SC_ACTION {}
-    public partial struct SECURITY_DESCRIPTOR {}
+    [global::go.golib.GoCgoStruct] public partial struct SECURITY_DESCRIPTOR {}
     public partial struct SECURITY_DESCRIPTOR_CONTROL {}
     public partial struct SECURITY_INFORMATION {}
     public partial struct SECURITY_QUALITY_OF_SERVICE {}
@@ -419,7 +419,7 @@ public static partial class windows_package
     public partial struct WSAQUERYSET {}
     public partial struct WSAVersion {}
     public partial struct WTSSESSION_NOTIFICATION {}
-    public partial struct WTS_SESSION_INFO {}
+    [global::go.golib.GoCgoStruct] public partial struct WTS_SESSION_INFO {}
     public partial struct WaitStatus {}
     public partial struct Win32FileAttributeData {}
     [GoValueClone("FileName", "AlternateFileName")] public partial struct Win32finddata {}
@@ -512,7 +512,7 @@ partial class windowsᴛCONFIGRET {
 partial class windowsᴛDLL {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static (ж<Proc> proc, error err) FindProc(this ж<DLL> Ꮡd, @string name) => windows_package.FindProc⁔(Ꮡd, name);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Proc> MustFindProc(this ж<DLL> Ꮡd, @string name) => windows_package.MustFindProc⁔(Ꮡd, name);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static (ж<Proc> proc, error err) FindProcByOrdinal(this ж<DLL> Ꮡd, uintptr ordinal) => windows_package.FindProcByOrdinal⁔(Ꮡd, ordinal);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static (ж<Proc> proc, error err) FindProcByOrdinal(this ж<DLL> Ꮡd, uintptr ordinal) => windows_package.FindProcByOrdinal⁔(Ꮡd, ordinal);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Proc> MustFindProcByOrdinal(this ж<DLL> Ꮡd, uintptr ordinal) => windows_package.MustFindProcByOrdinal⁔(Ꮡd, ordinal);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static error /*err*/ Release(this ref DLL d) => windows_package.Release⁔(ref d);
 }

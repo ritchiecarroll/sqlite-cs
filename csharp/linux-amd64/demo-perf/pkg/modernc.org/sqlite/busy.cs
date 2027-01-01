@@ -71,7 +71,7 @@ internal static int32 busyHandler(ж<Δlibc.TLS> _Δp0, uintptr pArg, int32 coun
     switch (select(ᐸꟷ(selᴛ1, ꓸꓸꓸ), ᐸꟷ(selᴛ2, ꓸꓸꓸ))) {
     case 0 when selᴛ1.ꟷᐳ(out _): {
         t.Stop();
-        c.Ꮡcanceled.Store(1);
+        c.canceled.Store(1);
         return 0;
     }
     case 1 when selᴛ2.ꟷᐳ(out _): {

@@ -272,7 +272,7 @@ internal static int32 vtabCreateTrampoline(ж<Δlibc.TLS> tls, uintptr db, uintp
         setVtabError(tls, pzErr, "vtab: out of memory");
         return sqlite3.SQLITE_NOMEM;
     }
-    var mem = @unsafe.Pointer.View<byte>((@unsafe.Pointer)p, 0, (nint)(sz), (nint)(sz), 1125899906842623);
+    var mem = @unsafe.Pointer.View<byte>((@unsafe.Pointer)p, 0, sz, sz, 1125899906842623);
     foreach (var i in range(len(mem))) {
         mem[i] = 0;
     }
@@ -317,7 +317,7 @@ internal static int32 vtabConnectTrampoline(ж<Δlibc.TLS> tls, uintptr db, uint
         setVtabError(tls, pzErr, "vtab: out of memory");
         return sqlite3.SQLITE_NOMEM;
     }
-    var mem = @unsafe.Pointer.View<byte>((@unsafe.Pointer)p, 0, (nint)(sz), (nint)(sz), 1125899906842623);
+    var mem = @unsafe.Pointer.View<byte>((@unsafe.Pointer)p, 0, sz, sz, 1125899906842623);
     foreach (var i in range(len(mem))) {
         mem[i] = 0;
     }
@@ -545,7 +545,7 @@ internal static int32 vtabOpenTrampoline(ж<Δlibc.TLS> tls, uintptr pVtab, uint
     if (p == 0) {
         return sqlite3.SQLITE_NOMEM;
     }
-    var mem = @unsafe.Pointer.View<byte>((@unsafe.Pointer)p, 0, (nint)(sz), (nint)(sz), 1125899906842623);
+    var mem = @unsafe.Pointer.View<byte>((@unsafe.Pointer)p, 0, sz, sz, 1125899906842623);
     foreach (var i in range(len(mem))) {
         mem[i] = 0;
     }

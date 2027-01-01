@@ -993,7 +993,7 @@ internal static void _fts5TokendataMerge(ж<libc.TLS> tls, uintptr a1, int32 n1,
     i2 = 0;
     while (i1 < n1 || i2 < n2) {
         pOut = aOut + (uintptr)(i1 + i2) * 24;
-        if (i2 >= n2 || i1 < n1 && ((@unsafe.Pointer.To<TFts5TokenDataMap>(__ccgo_ptr(a1 + (uintptr)i1 * 24))).Value.FiRowid < (@unsafe.Pointer.To<TFts5TokenDataMap>(__ccgo_ptr(a2 + (uintptr)i2 * 24))).Value.FiRowid || (@unsafe.Pointer.To<TFts5TokenDataMap>(__ccgo_ptr(a1 + (uintptr)i1 * 24))).Value.FiRowid == (@unsafe.Pointer.To<TFts5TokenDataMap>(__ccgo_ptr(a2 + (uintptr)i2 * 24))).Value.FiRowid && (@unsafe.Pointer.To<TFts5TokenDataMap>(__ccgo_ptr(a1 + (uintptr)i1 * 24))).Value.FiPos <= (@unsafe.Pointer.To<TFts5TokenDataMap>(__ccgo_ptr(a2 + (uintptr)i2 * 24))).Value.FiPos)) {
+        if (i2 >= n2 || i1 < n1 && (((__ccgo_ptr(a1 + (uintptr)i1 * 24)) is var evalᴛ1 && (__ccgo_ptr(a2 + (uintptr)i2 * 24)) is var evalᴛ2 && (@unsafe.Pointer.To<TFts5TokenDataMap>(evalᴛ1)).Value.FiRowid < (@unsafe.Pointer.To<TFts5TokenDataMap>(evalᴛ2)).Value.FiRowid) || ((__ccgo_ptr(a1 + (uintptr)i1 * 24)) is var evalᴛ3 && (__ccgo_ptr(a2 + (uintptr)i2 * 24)) is var evalᴛ4 && (@unsafe.Pointer.To<TFts5TokenDataMap>(evalᴛ3)).Value.FiRowid == (@unsafe.Pointer.To<TFts5TokenDataMap>(evalᴛ4)).Value.FiRowid) && ((__ccgo_ptr(a1 + (uintptr)i1 * 24)) is var evalᴛ5 && (__ccgo_ptr(a2 + (uintptr)i2 * 24)) is var evalᴛ6 && (@unsafe.Pointer.To<TFts5TokenDataMap>(evalᴛ5)).Value.FiPos <= (@unsafe.Pointer.To<TFts5TokenDataMap>(evalᴛ6)).Value.FiPos))) {
             libc.Xmemcpy(tls, pOut, a1 + (uintptr)i1 * 24, (uint64)24);
             i1 = i1 + 1;
         } else {
@@ -1574,16 +1574,16 @@ internal static uintptr /*r*/ _rowSetEntrySort(ж<libc.TLS> tls, uintptr pIn) { 
         (@unsafe.Pointer.To<TRowSetEntry>((@unsafe.Pointer)pIn)).Value.FpRight = (uintptr)0;
         i = (uint32)0;
         for (;;) {
-            if (!(@unsafe.Pointer.ElementRef<uintptr>(__ccgo_ptr(bp), (nint)(i), 40) != 0)) {
+            if (!(@unsafe.Pointer.ElementRef<uintptr>(__ccgo_ptr(bp), i, 40) != 0)) {
                 break;
             }
-            pIn = _rowSetEntryMerge(ref (tls).DerefOrNull(), @unsafe.Pointer.ElementRef<uintptr>(__ccgo_ptr(bp), (nint)(i), 40), pIn);
-            @unsafe.Pointer.ElementRef<uintptr>(__ccgo_ptr(bp), (nint)(i), 40) = (uintptr)0;
+            pIn = _rowSetEntryMerge(ref (tls).DerefOrNull(), @unsafe.Pointer.ElementRef<uintptr>(__ccgo_ptr(bp), i, 40), pIn);
+            @unsafe.Pointer.ElementRef<uintptr>(__ccgo_ptr(bp), i, 40) = (uintptr)0;
             goto _1;
 _1:;
             i = i + 1;
         }
-        @unsafe.Pointer.ElementRef<uintptr>(__ccgo_ptr(bp), (nint)(i), 40) = pIn;
+        @unsafe.Pointer.ElementRef<uintptr>(__ccgo_ptr(bp), i, 40) = pIn;
         pIn = pNext;
     }
     pIn = @unsafe.Pointer.ElementRef<uintptr>(__ccgo_ptr(bp), 0, 40);
@@ -1592,13 +1592,13 @@ _1:;
         if (!((uint64)i < libc.Uint64FromInt64(320) / libc.Uint64FromInt64(8))) {
             break;
         }
-        if (@unsafe.Pointer.ElementRef<uintptr>(__ccgo_ptr(bp), (nint)(i), 40) == (uintptr)0) {
+        if (@unsafe.Pointer.ElementRef<uintptr>(__ccgo_ptr(bp), i, 40) == (uintptr)0) {
             goto _2;
         }
         if (pIn != 0) {
-            v3 = _rowSetEntryMerge(ref (tls).DerefOrNull(), pIn, @unsafe.Pointer.ElementRef<uintptr>(__ccgo_ptr(bp), (nint)(i), 40));
+            v3 = _rowSetEntryMerge(ref (tls).DerefOrNull(), pIn, @unsafe.Pointer.ElementRef<uintptr>(__ccgo_ptr(bp), i, 40));
         } else {
-            v3 = @unsafe.Pointer.ElementRef<uintptr>(__ccgo_ptr(bp), (nint)(i), 40);
+            v3 = @unsafe.Pointer.ElementRef<uintptr>(__ccgo_ptr(bp), i, 40);
         }
         pIn = v3;
         goto _2;
@@ -1850,7 +1850,7 @@ internal static int32 /*r*/ _sqlite3IsNaN(ж<libc.TLS> tls, float64 _x) { int32 
     Tu64 _ᴛ1 = default;
     _ = rc;
     libc.Xmemcpy(tls, bp + 8, bp, (uint64)8);
-    rc = libc.BoolInt32((Tu64)(~@unsafe.Pointer.To<Tu64>(__ccgo_ptr(bp + 8)) & (libc.Uint64FromInt32(0x7ff).Lsh((int64)(libc.Int32FromInt32(52))))) == libc.Uint64FromInt32(0x7ff).Lsh((int64)(libc.Int32FromInt32(52))) && (Tu64)(~@unsafe.Pointer.To<Tu64>(__ccgo_ptr(bp + 8)) & (libc.Uint64FromInt32(1).Lsh((int64)(libc.Int32FromInt32(52))) - libc.Uint64FromInt32(1))) != (uint64)0);
+    rc = libc.BoolInt32(((__ccgo_ptr(bp + 8)) is var evalᴛ1 && (libc.Uint64FromInt32(0x7ff)) is var evalᴛ2 && (libc.Int32FromInt32(52)) is var evalᴛ3 && (libc.Uint64FromInt32(0x7ff)) is var evalᴛ4 && (libc.Int32FromInt32(52)) is var evalᴛ5 && (Tu64)(~@unsafe.Pointer.To<Tu64>(evalᴛ1) & (evalᴛ2.Lsh((int64)(evalᴛ3)))) == evalᴛ4.Lsh((int64)(evalᴛ5))) && ((__ccgo_ptr(bp + 8)) is var evalᴛ6 && (libc.Uint64FromInt32(1)) is var evalᴛ7 && (libc.Int32FromInt32(52)) is var evalᴛ8 && (libc.Uint64FromInt32(1)) is var evalᴛ9 && (Tu64)(~@unsafe.Pointer.To<Tu64>(evalᴛ6) & (evalᴛ7.Lsh((int64)(evalᴛ8)) - evalᴛ9)) != (uint64)0));
     r = rc;
 } catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } return r; }
 

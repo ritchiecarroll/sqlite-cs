@@ -409,7 +409,7 @@ internal static uintptr /*r*/ _sqlite3PrimaryKeyIndex(ref libc.TLS tls, uintptr 
     _ = p;
     p = (@unsafe.Pointer.To<TTable>((@unsafe.Pointer)pTab)).Value.FpIndex;
     for (;;) {
-        if (!(p != 0 && !((int32)(uint32)((uint16)(~@unsafe.Pointer.To<uint16>((@unsafe.Pointer)(p + 100)) & 0x3) >> 0) == libc.Int32FromInt32(SQLITE_IDXTYPE_PRIMARYKEY)))) {
+        if (!(p != 0 && ((libc.Int32FromInt32(SQLITE_IDXTYPE_PRIMARYKEY)) is var evalᴛ1 && !((int32)(uint32)((uint16)(~@unsafe.Pointer.To<uint16>((@unsafe.Pointer)(p + 100)) & 0x3) >> 0) == evalᴛ1)))) {
             break;
         }
         goto _1;

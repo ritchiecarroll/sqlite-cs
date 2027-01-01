@@ -9,7 +9,9 @@ using @unsafe = unsafe_package;
 
 partial class unix_package {
 
-internal static partial slice<uintptr> runtime_getAuxv();
+/*linkname*/ internal static partial slice<uintptr> runtime_getAuxv() {
+    return go.runtime_package.GoLinknameGetAuxv();
+}
 
 public static (slice<array<uintptr>>, error) Auxv() {
     var vec = runtime_getAuxv();

@@ -946,7 +946,9 @@ public static partial int32 Xclock_gettime(ж<TLS> t, int32 clk_id, uintptr tp) 
         trc("t=%v clk_id=%v tp=%v, (%v:)", t.OrTypedNil(), clk_id, tp, origin(2));
     }
     ref var u64 = ref heap(new uint64(), out var Ꮡu64);
-    procGetSystemTimeAsFileTime.Call((uintptr)Ꮡu64, 0, 0);
+    var ᴋ0 = Ꮡu64;
+    procGetSystemTimeAsFileTime.Call((uintptr)ᴋ0, 0, 0);
+    System.GC.KeepAlive(ᴋ0);
     (@unsafe.Pointer.To<Timespec>((@unsafe.Pointer)tp)).Value.Ftv_sec = (timeꓸTime_t)((u64 / 10 - 11644473600000000UL) / 1000000);
     (@unsafe.Pointer.To<Timespec>((@unsafe.Pointer)tp)).Value.Ftv_nsec = (int32)((u64 * 100) % 1000000000);
     return 0;
@@ -1384,7 +1386,7 @@ public static partial typesꓸSize_t Xfread(ж<TLS> t, uintptr ptr, typesꓸSize
     }
 
     typesꓸSize_t sz = size * nmemb;
-    slice<byte> obuf = @unsafe.Pointer.View<byte>((@unsafe.Pointer)ptr, 0, (nint)(sz), 1125899906842623);
+    slice<byte> obuf = @unsafe.Pointer.View<byte>((@unsafe.Pointer)ptr, 0, sz, 1125899906842623);
     nint n = default;
     var c = f.unget; if (c >= 0) {
         f.unget = -1;
@@ -1427,7 +1429,7 @@ public static partial typesꓸSize_t Xfwrite(ж<TLS> t, uintptr ptr, typesꓸSiz
     }
 
     typesꓸSize_t sz = size * nmemb;
-    slice<byte> obuf = @unsafe.Pointer.View<byte>((@unsafe.Pointer)ptr, 0, (nint)(sz), 1125899906842623);
+    slice<byte> obuf = @unsafe.Pointer.View<byte>((@unsafe.Pointer)ptr, 0, sz, 1125899906842623);
     var (n, err) = windows.Write(f.Handle, obuf);
     if (err != nil) {
         f.setErr();
@@ -2025,7 +2027,7 @@ public static partial int32 X_wcsnicmp(ж<TLS> t, uintptr string1, uintptr strin
     if (((typesꓸSize_t)l1) < cmpLen) {
         cmpLen = (typesꓸSize_t)l1;
     }
-    return (int32)strings.Compare(s1.slice(0, (nint)(cmpLen)), s2.slice(0, (nint)(cmpLen)));
+    return (int32)strings.Compare(s1.slice(0, cmpLen), s2.slice(0, cmpLen));
 }
 
 public static partial int32 XReadConsoleW(ж<TLS> t, uintptr hConsoleInput, uintptr lpBuffer, uint32 nNumberOfCharsToRead, uintptr lpNumberOfCharsRead, uintptr pInputControl) {
@@ -2509,7 +2511,7 @@ public static partial int32 Xwcsncmp(ж<TLS> t, uintptr string1, uintptr string2
     if (((typesꓸSize_t)l1) < cmpLen) {
         cmpLen = (typesꓸSize_t)l1;
     }
-    return (int32)strings.Compare(s1.slice(0, (nint)(cmpLen)), s2.slice(0, (nint)(cmpLen)));
+    return (int32)strings.Compare(s1.slice(0, cmpLen), s2.slice(0, cmpLen));
 }
 
 public static partial int32 XMultiByteToWideChar(ж<TLS> t, uint32 CodePage, uint32 dwFlags, uintptr lpMultiByteStr, int32 cbMultiByte, uintptr lpWideCharStr, int32 cchWideChar) {
@@ -5782,7 +5784,7 @@ public static partial size_t /*r*/ Xstrftime(ж<TLS> tls, uintptr s, size_t n, u
         break;
     }
     default: {
-        copy(@unsafe.Pointer.View<byte>((@unsafe.Pointer)s, 0, (nint)(r), (nint)(r), 1125899906842623), result);
+        copy(@unsafe.Pointer.View<byte>((@unsafe.Pointer)s, 0, r, r, 1125899906842623), result);
         (@unsafe.Pointer.To<byte>((@unsafe.Pointer)(s + (uintptr)r))).Value = 0;
         break;
     }}

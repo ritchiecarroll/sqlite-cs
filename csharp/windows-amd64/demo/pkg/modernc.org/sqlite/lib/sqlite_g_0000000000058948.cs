@@ -10,7 +10,7 @@ partial class sqlite3_package {
 internal partial struct _codeReturningTrigger__ᴛ3 /*dyn*/ {
     public /*[0][88]*/ array<array<Tu8>> FfromSpace = new(0, () => new(88));
     public TSrcList FsSrc;
-    public array<byte> F__ccgo_pad2 = new(80);
+    public array<Δbyte> F__ccgo_pad2 = new(80);
 }
 
 [global::go.golib.GoInlineLayout(Size = 8, Align = 8), StructLayout(LayoutKind.Explicit, Size = 8)] public partial struct _codeReturningTrigger_type /*dyn*/ {

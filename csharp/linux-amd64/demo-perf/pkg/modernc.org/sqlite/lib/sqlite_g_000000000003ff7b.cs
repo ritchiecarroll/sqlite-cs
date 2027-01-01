@@ -46,10 +46,13 @@ internal static void _fts5IndexAutomerge(ж<libc.TLS> tls, uintptr p, @unsafe.Po
     if ((@unsafe.Pointer.To<TFts5Index>((@unsafe.Pointer)p)).Value.Frc == SQLITE_OK && (@unsafe.Pointer.To<TFts5Config>((@unsafe.Pointer)(@unsafe.Pointer.To<TFts5Index>((@unsafe.Pointer)p)).Value.FpConfig)).Value.FnAutomerge > 0 && ~@unsafe.Pointer.To<uintptr>(ppStruct) != (uintptr)0) {
         pStruct = ~@unsafe.Pointer.To<uintptr>(ppStruct);
         nWrite = (@unsafe.Pointer.To<TFts5Structure>((@unsafe.Pointer)pStruct)).Value.FnWriteCounter;
-        nWork = libc.Int32FromUint64((nWrite + libc.Uint64FromInt32(nLeaf)) / libc.Uint64FromInt32((@unsafe.Pointer.To<TFts5Index>((@unsafe.Pointer)p)).Value.FnWorkUnit) - nWrite / libc.Uint64FromInt32((@unsafe.Pointer.To<TFts5Index>((@unsafe.Pointer)p)).Value.FnWorkUnit));
-        var evalᴛ1 = __ccgo_ptr(pStruct + 8);
-        var evalᴛ2 = libc.Uint64FromInt32(nLeaf);
-        (@unsafe.Pointer.To<Tu64>(evalᴛ1)).Value += evalᴛ2;
+        var evalᴛ1 = libc.Uint64FromInt32(nLeaf);
+        var evalᴛ2 = libc.Uint64FromInt32((@unsafe.Pointer.To<TFts5Index>((@unsafe.Pointer)p)).Value.FnWorkUnit);
+        var evalᴛ3 = libc.Uint64FromInt32((@unsafe.Pointer.To<TFts5Index>((@unsafe.Pointer)p)).Value.FnWorkUnit);
+        nWork = libc.Int32FromUint64((nWrite + evalᴛ1) / evalᴛ2 - nWrite / evalᴛ3);
+        var evalᴛ4 = __ccgo_ptr(pStruct + 8);
+        var evalᴛ5 = libc.Uint64FromInt32(nLeaf);
+        (@unsafe.Pointer.To<Tu64>(evalᴛ4)).Value += evalᴛ5;
         nRem = (@unsafe.Pointer.To<TFts5Index>((@unsafe.Pointer)p)).Value.FnWorkUnit * nWork * (@unsafe.Pointer.To<TFts5Structure>((@unsafe.Pointer)pStruct)).Value.FnLevel;
         _fts5IndexMerge(tls, p, ppStruct, nRem, (@unsafe.Pointer.To<TFts5Config>((@unsafe.Pointer)(@unsafe.Pointer.To<TFts5Index>((@unsafe.Pointer)p)).Value.FpConfig)).Value.FnAutomerge);
     }

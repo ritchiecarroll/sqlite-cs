@@ -885,7 +885,7 @@ public static partial int32 /*r*/ Xsnprintf(ж<TLS> t, uintptr str, typesꓸSize
     }
 
     if (len(b) + 1 > (nint)size) {
-        b = b.slice(0, (nint)(size - 1));
+        b = b.slice(0, size - 1);
     }
     nint n = len(b);
     copy(@unsafe.Pointer.View<byte>((@unsafe.Pointer)str, 0, n, n, 1125899906842623), b);
@@ -1674,7 +1674,7 @@ public static partial uintptr /*r*/ Xstrncpy(ж<TLS> t, uintptr dest, uintptr sr
     var k = strnlen(src, n);
     var d = @unsafe.Slice(@unsafe.Pointer.To<byte>((@unsafe.Pointer)dest), n);
     copy(d, @unsafe.Slice(@unsafe.Pointer.To<byte>((@unsafe.Pointer)src), k));
-    clear(d.slice((nint)(k)));
+    clear(d.slice(k));
     r = dest;
 } catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } return r; }
 
@@ -1897,7 +1897,7 @@ public static partial uintptr /*r*/ Xmemcpy(ж<TLS> t, uintptr dest, uintptr src
         }, ref ᒐ);
     }
     if (n != 0) {
-        copy(@unsafe.Pointer.View<byte>((@unsafe.Pointer)dest, 0, (nint)(n), (nint)(n), 1125899906842623), @unsafe.Pointer.View<byte>((@unsafe.Pointer)src, 0, (nint)(n), (nint)(n), 1125899906842623));
+        copy(@unsafe.Pointer.View<byte>((@unsafe.Pointer)dest, 0, n, n, 1125899906842623), @unsafe.Pointer.View<byte>((@unsafe.Pointer)src, 0, n, n, 1125899906842623));
     }
     r = dest;
 } catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } return r; }
@@ -1933,7 +1933,7 @@ public static partial uintptr Xmemmove(ж<TLS> t, uintptr dest, uintptr src, typ
         return dest;
     }
 
-    copy(@unsafe.Pointer.View<byte>((@unsafe.Pointer)(uintptr)dest, 0, (nint)(n), (nint)(n), 1125899906842623), @unsafe.Pointer.View<byte>((@unsafe.Pointer)(uintptr)src, 0, (nint)(n), (nint)(n), 1125899906842623));
+    copy(@unsafe.Pointer.View<byte>((@unsafe.Pointer)(uintptr)dest, 0, n, n, 1125899906842623), @unsafe.Pointer.View<byte>((@unsafe.Pointer)(uintptr)src, 0, n, n, 1125899906842623));
     return dest;
 }
 
@@ -2507,7 +2507,7 @@ public static partial int32 Xgetentropy(ж<TLS> t, uintptr buffer, size_t length
         return -1;
     }}
 
-    var (_, err) = crand.Read(@unsafe.Pointer.View<byte>((@unsafe.Pointer)buffer, 0, (nint)(length), 1125899906842623)); if (err != nil) {
+    var (_, err) = crand.Read(@unsafe.Pointer.View<byte>((@unsafe.Pointer)buffer, 0, length, 1125899906842623)); if (err != nil) {
         t.setErrno((nint)(errno.EIO));
         return -1;
     }
@@ -2589,7 +2589,7 @@ public static partial void Xbzero(ж<TLS> t, uintptr s, typesꓸSize_t n) {
     if (__ccgo_strace) {
         trc("t=%v s=%v n=%v, (%v:)", t.OrTypedNil(), s, n, origin(2));
     }
-    var b = @unsafe.Pointer.View<byte>((@unsafe.Pointer)s, 0, (nint)(n), 1125899906842623);
+    var b = @unsafe.Pointer.View<byte>((@unsafe.Pointer)s, 0, n, 1125899906842623);
     foreach (var i in range(len(b))) {
         b[i] = 0;
     }
@@ -2742,7 +2742,7 @@ public static partial @long /*r*/ Xlrintf(ж<TLS> tls, float32 x) { @long r = de
             trc("-> %v", r);
         }, ref ᒐ);
     }
-    r = (@long)Xrintf(tls, x);
+    r = trunc<@long>(Xrintf(tls, x));
 } catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } return r; }
 
 public static partial @long /*r*/ X__builtin_lrint(ж<TLS> tls, float64 x) {
@@ -2756,7 +2756,7 @@ public static partial @long /*r*/ Xlrint(ж<TLS> tls, float64 x) { @long r = def
             trc("-> %v", r);
         }, ref ᒐ);
     }
-    r = (@long)Xrint(tls, x);
+    r = trunc<@long>(Xrint(tls, x));
 } catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } return r; }
 
 public static partial float64 /*r*/ X__builtin_trunc(ж<TLS> tls, float64 x) {
@@ -2795,14 +2795,22 @@ public static partial float64 /*r*/ Xfmin(ж<TLS> tls, float64 x, float64 y) { f
     v1 = ~@unsafe.Pointer.To<uint64>((@unsafe.Pointer)bp);
     goto _2;
 _2:
-    if (BoolInt32((v1 & ((((uint64)0 - Uint64FromUint64(1))).Rsh((int64)(Int32FromInt32(1))))) > Uint64FromUint64(0x7ff).Lsh((int64)(Int32FromInt32(52)))) != 0) {
+    var evalᴛ1 = Uint64FromUint64(1);
+    var evalᴛ2 = Int32FromInt32(1);
+    var evalᴛ3 = Uint64FromUint64(0x7ff);
+    var evalᴛ4 = Int32FromInt32(52);
+    if (BoolInt32((v1 & ((((uint64)0 - evalᴛ1)).Rsh((int64)(evalᴛ2)))) > evalᴛ3.Lsh((int64)(evalᴛ4))) != 0) {
         r = y; goto ᒐdone;
     }
     (@unsafe.Pointer.To<float64>((@unsafe.Pointer)bp)).Value = y;
     v3 = ~@unsafe.Pointer.To<uint64>((@unsafe.Pointer)bp);
     goto _4;
 _4:
-    if (BoolInt32((v3 & ((((uint64)0 - Uint64FromUint64(1))).Rsh((int64)(Int32FromInt32(1))))) > Uint64FromUint64(0x7ff).Lsh((int64)(Int32FromInt32(52)))) != 0) {
+    var evalᴛ5 = Uint64FromUint64(1);
+    var evalᴛ6 = Int32FromInt32(1);
+    var evalᴛ7 = Uint64FromUint64(0x7ff);
+    var evalᴛ8 = Int32FromInt32(52);
+    if (BoolInt32((v3 & ((((uint64)0 - evalᴛ5)).Rsh((int64)(evalᴛ6)))) > evalᴛ7.Lsh((int64)(evalᴛ8))) != 0) {
         r = x; goto ᒐdone;
     }
     (@unsafe.Pointer.To<float64>((@unsafe.Pointer)bp)).Value = x;
@@ -2937,14 +2945,22 @@ public static partial float64 /*r*/ Xfmax(ж<TLS> tls, float64 x, float64 y) { f
     v1 = ~@unsafe.Pointer.To<uint64>((@unsafe.Pointer)bp);
     goto _2;
 _2:
-    if (BoolInt32((v1 & ((((uint64)0 - Uint64FromUint64(1))).Rsh((int64)(Int32FromInt32(1))))) > Uint64FromUint64(0x7ff).Lsh((int64)(Int32FromInt32(52)))) != 0) {
+    var evalᴛ1 = Uint64FromUint64(1);
+    var evalᴛ2 = Int32FromInt32(1);
+    var evalᴛ3 = Uint64FromUint64(0x7ff);
+    var evalᴛ4 = Int32FromInt32(52);
+    if (BoolInt32((v1 & ((((uint64)0 - evalᴛ1)).Rsh((int64)(evalᴛ2)))) > evalᴛ3.Lsh((int64)(evalᴛ4))) != 0) {
         r = y; goto ᒐdone;
     }
     (@unsafe.Pointer.To<float64>((@unsafe.Pointer)bp)).Value = y;
     v3 = ~@unsafe.Pointer.To<uint64>((@unsafe.Pointer)bp);
     goto _4;
 _4:
-    if (BoolInt32((v3 & ((((uint64)0 - Uint64FromUint64(1))).Rsh((int64)(Int32FromInt32(1))))) > Uint64FromUint64(0x7ff).Lsh((int64)(Int32FromInt32(52)))) != 0) {
+    var evalᴛ5 = Uint64FromUint64(1);
+    var evalᴛ6 = Int32FromInt32(1);
+    var evalᴛ7 = Uint64FromUint64(0x7ff);
+    var evalᴛ8 = Int32FromInt32(52);
+    if (BoolInt32((v3 & ((((uint64)0 - evalᴛ5)).Rsh((int64)(evalᴛ6)))) > evalᴛ7.Lsh((int64)(evalᴛ8))) != 0) {
         r = x; goto ᒐdone;
     }
     (@unsafe.Pointer.To<float64>((@unsafe.Pointer)bp)).Value = x;
@@ -3109,7 +3125,11 @@ public static partial float64 /*r*/ Xexpm1(ж<TLS> tls, float64 x3) { float64 r 
         v1 = ~@unsafe.Pointer.To<uint64>((@unsafe.Pointer)bp);
         goto _2;
 _2:
-        if (BoolInt32((v1 & ((((uint64)0 - Uint64FromUint64(1))).Rsh((int64)(Int32FromInt32(1))))) > Uint64FromUint64(0x7ff).Lsh((int64)(Int32FromInt32(52)))) != 0) {
+        var evalᴛ1 = Uint64FromUint64(1);
+        var evalᴛ2 = Int32FromInt32(1);
+        var evalᴛ3 = Uint64FromUint64(0x7ff);
+        var evalᴛ4 = Int32FromInt32(52);
+        if (BoolInt32((v1 & ((((uint64)0 - evalᴛ1)).Rsh((int64)(evalᴛ2)))) > evalᴛ3.Lsh((int64)(evalᴛ4))) != 0) {
             r = x3; goto ᒐdone;
         }
         if (sign != 0) {
@@ -3137,7 +3157,7 @@ _2:
             } else {
                 v3 = (float64)0.5D;
             }
-            k = (int32)((float64)(_invln2 * x3) + v3);
+            k = trunc<int32>((float64)(_invln2 * x3) + v3);
             t = (float64)k;
             hi = x3 - (float64)(t * _ln2_hi);
             lo = (Tdouble_t)(t * _ln2_lo);
@@ -3196,8 +3216,8 @@ _2:
     if (k < (int32)20) {
         y3 = (Tdouble_t)((x3 - e + (Float64FromInt32(1) - ~@unsafe.Pointer.To<float64>((@unsafe.Pointer)(bp + 8)))) * twopk);
     } else {
-        var evalᴛ1 = Float64FromInt32(1);
-        y3 = (Tdouble_t)((x3 - (e + ~@unsafe.Pointer.To<float64>((@unsafe.Pointer)(bp + 8))) + evalᴛ1) * twopk);
+        var evalᴛ5 = Float64FromInt32(1);
+        y3 = (Tdouble_t)((x3 - (e + ~@unsafe.Pointer.To<float64>((@unsafe.Pointer)(bp + 8))) + evalᴛ5) * twopk);
     }
     r = y3;
 } catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } ᒐdone: return r; }
@@ -3278,7 +3298,7 @@ public static partial float32 /*r*/ Xexpm1f(ж<TLS> tls, float32 x3) { float32 r
             } else {
                 v1 = Float32FromFloat32(0.5F);
             }
-            k = (int32)((float32)(_invln21 * x3) + v1);
+            k = trunc<int32>((float32)(_invln21 * x3) + v1);
             t = (float32)k;
             hi = x3 - (float32)(t * _ln2_hi1);
             lo = (Tfloat_t)(t * _ln2_lo1);

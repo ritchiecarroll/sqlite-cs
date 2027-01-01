@@ -1,7 +1,7 @@
 # sqlite-cs
 
 [![converted by go2cs](https://cdn.jsdelivr.net/gh/ritchiecarroll/go2cs@master/docs/images/go2cs-badge.svg)](https://go2cs.net) [![Tests](https://img.shields.io/badge/Tests-4_of_4_packages_match,_1_disclosed-brightgreen?logo=go)](TESTS.md) [![C# Source](https://img.shields.io/badge/C%23_Source-@master-512BD4?logo=dotnet)](https://github.com/ritchiecarroll/sqlite-cs)
-[![Go module](https://img.shields.io/badge/Go_module-@v1.62.0-00ADD8?logo=go)](https://pkg.go.dev/modernc.org/sqlite@v1.62.0) [![go2cs](https://img.shields.io/badge/go2cs-@1.26.12.1-512BD4?logo=dotnet)](https://github.com/ritchiecarroll/go2cs/tree/nuget-1.26.12.1)
+[![Go module](https://img.shields.io/badge/Go_module-@v1.62.0-00ADD8?logo=go)](https://pkg.go.dev/modernc.org/sqlite@v1.62.0) [![go2cs](https://img.shields.io/badge/go2cs-@1.26.12.3-512BD4?logo=dotnet)](https://github.com/ritchiecarroll/go2cs/tree/nuget-1.26.12.3)
 
 [modernc.org/sqlite](https://pkg.go.dev/modernc.org/sqlite), the pure-Go SQLite, converted to C# by [go2cs](https://github.com/ritchiecarroll/go2cs), and run against its own tests.
 
@@ -37,7 +37,7 @@ dotnet build csharp/linux-amd64/demo/src/sqlitecs/demo/sqlitecs.demo.csproj -c R
 dotnet csharp/linux-amd64/demo/.artifacts/bin/<...>/Release/net10.0/demo.dll
 ```
 
-It prints (run on linux/amd64 on 2026-12-27; the build took 2 minutes on 4 cores):
+It prints (run on linux/amd64 on 2027-01-01; the build took 90 seconds on 4 cores):
 
 ```text
 sqlite 3.54.1
@@ -54,14 +54,14 @@ The status below is measured, and it changes as the work moves. It is stated as 
 |---|---|---|
 | Native Go build and its own tests | **pass**: 432 tests pass, 4 skip, 0 fail (`go test -count=1 .`, Go 1.26.10, 701 s) | **pass**: 438 tests pass, 3 skip, 0 fail (`go test -count=1 .`, Go 1.26.11, 495 s) |
 | Conversion to C# | **completes** (`go2cs -recurse=nuget`) | **completes** (`go2cs -recurse=nuget`) |
-| C# build | **builds**, 0 errors, no stand-ins (go2cs 1.26.12.1) | **builds**, 0 errors, no stand-ins (go2cs 1.26.12.1) |
-| The demo, converted | output **byte-identical** to native Go (measured with go2cs 1.26.11.1) | output **byte-identical** to native Go (go2cs 1.26.12.1) |
-| The file-backed demo, converted | output **byte-identical** to native Go in both journal modes (measured with go2cs 1.26.11.1) | output **byte-identical** to native Go in both journal modes (go2cs 1.26.12.1) |
-| [SQLite's own tests, converted](TESTS.md) | **match native** `go test` in all four test packages: 461 of 461 results (at go2cs commit `6ff6fd60b1`) | **match native** `go test` in all four test packages, one test disclosed (go2cs 1.26.12.1) |
+| C# build | **builds**, 0 errors, no stand-ins (go2cs 1.26.12.3) | **builds**, 0 errors, no stand-ins (go2cs 1.26.12.3) |
+| The demo, converted | output **byte-identical** to native Go (measured with go2cs 1.26.11.1) | output **byte-identical** to native Go (go2cs 1.26.12.3) |
+| The file-backed demo, converted | output **byte-identical** to native Go in both journal modes (measured with go2cs 1.26.11.1) | output **byte-identical** to native Go in both journal modes (go2cs 1.26.12.3) |
+| [SQLite's own tests, converted](TESTS.md) | **match native** `go test` in all four test packages: 461 of 461 results (at go2cs commit `6ff6fd60b1`) | **match native** `go test` in all four test packages, one test disclosed (go2cs 1.26.12.3) |
 
-The Linux builds and demo runs were measured on 2026-12-26 with go2cs 1.26.12.1, Go 1.26.12 and the .NET 10 SDK,
+The Linux builds and demo runs were measured on 2027-01-01 with go2cs 1.26.12.3, Go 1.26.12 and the .NET 10 SDK,
 comparing the converted program's output with the native program's using `cmp`, with the standard library from the
-`go.*` 1.26.12.1 packages. The Windows trees are built at go2cs 1.26.12.1 too; the Windows demo runs were last
+`go.*` 1.26.12.3 packages. The Windows trees are built at go2cs 1.26.12.3 too; the Windows demo runs were last
 measured on 2026-11-20 with go2cs 1.26.11.1.
 
 In the file-backed demo's WAL pass on Linux (traced on 2026-11-15), the converted program opens, maps and locks
@@ -82,7 +82,7 @@ The converted C# is published in this repository in [csharp/](csharp/), one tree
 | | |
 |:--|:--|
 | Go module | `modernc.org/sqlite` v1.62.0, with SQLite 3.54.1 |
-| go2cs | 1.26.12.1 |
+| go2cs | 1.26.12.3 |
 | Go standard library | Go 1.26.12 |
 
 ## Differences and limits
@@ -116,8 +116,7 @@ and [Limitations](https://go2cs.net/Limitations.html) has the differences in gen
 
 On windows/amd64 the closure is 23 packages and about 407,000 lines of Go (14 MB); `modernc.org/sqlite/lib` alone is
 331,000 lines. The Go standard library is not converted here: go2cs ships it already converted. On linux/amd64 the
-closure also holds `github.com/google/uuid`, which go2cs converts from source until a package built for 1.26.12.1
-is published.
+closure also holds `github.com/google/uuid`, which the go2cs 1.26.12.3 tool converts from source.
 
 ## What makes this conversion hard
 
@@ -141,7 +140,7 @@ fixes them, except W18 on Windows, which needed the `-inline-arrays` option; go2
 
 ## Convert it yourself
 
-Requirements: Go 1.26.12, the .NET 10 SDK, and the go2cs tool 1.26.12.1 (`dotnet tool install -g go2cs`). No clone of
+Requirements: Go 1.26.12, the .NET 10 SDK, and the go2cs tool 1.26.12.3 (`dotnet tool install -g go2cs`). No clone of
 go2cs is needed.
 
 The demo opens an in-memory database through `database/sql`, creates a table, inserts three rows and queries them. It
@@ -198,9 +197,9 @@ yourself.
 
 ## Provenance
 
-- **Converted:** with `go2cs -recurse=nuget`, go2cs 1.26.12.1, once per demo and target;
+- **Converted:** with `go2cs -recurse=nuget`, go2cs 1.26.12.3, once per demo and target;
   [csharp/PROVENANCE.md](csharp/PROVENANCE.md) records the command and the environment.
-- **Built:** against go.* `1.26.12.1` with the .NET 10 SDK.
+- **Built:** against go.* `1.26.12.3` with the .NET 10 SDK.
 - **Compared:** against go1.26.12 building the same Go sources, unmodified.
 
 ## License and thanks

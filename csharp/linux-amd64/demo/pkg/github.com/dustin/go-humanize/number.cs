@@ -110,7 +110,7 @@ public static @string FormatFloat(@string format, float64 n) {
         return signStr + intStr;
     }
 
-    @string fracStr = strconv.Itoa((nint)(fracf * renderFloatPrecisionMultipliers[precision]));
+    @string fracStr = strconv.Itoa(trunc<nint>(fracf * renderFloatPrecisionMultipliers[precision]));
     if (len(fracStr) < precision) {
         fracStr = ((@string)"000000000000000"u8.slice(0, precision - len(fracStr))) + fracStr;
     }

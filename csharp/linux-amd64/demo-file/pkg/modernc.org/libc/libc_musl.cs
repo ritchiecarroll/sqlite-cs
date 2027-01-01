@@ -701,7 +701,7 @@ internal static int32 ___timedwait_cp(ref TLS tls, uintptr addr, int32 val, Tclo
     var timeout = (time.Duration)(-1);
     if (at != 0) {
         var ts = @unsafe.Pointer.To<Ttimespec>((@unsafe.Pointer)at);
-        if ((~ts).Ftv_nsec < 0 || (~ts).Ftv_nsec >= 1000000000) {
+        if (ts.Value.Ftv_nsec < 0 || ts.Value.Ftv_nsec >= 1000000000) {
             return EINVAL;
         }
 
@@ -710,7 +710,7 @@ internal static int32 ___timedwait_cp(ref TLS tls, uintptr addr, int32 val, Tclo
             return EINVAL;
         }
 
-        var secs = (int64)(~ts).Ftv_sec - (int64)now.Sec;
+        var secs = (int64)ts.Value.Ftv_sec - (int64)now.Sec;
         switch (ᐧ) {
         case {} when secs is < 0: {
             return ETIMEDOUT;
@@ -719,7 +719,7 @@ internal static int32 ___timedwait_cp(ref TLS tls, uintptr addr, int32 val, Tclo
             break;
         }
         default: {
-            timeout = ((time.Duration)secs) * time.Second + ((time.Duration)((int64)(~ts).Ftv_nsec - (int64)now.Nsec));
+            timeout = ((time.Duration)secs) * time.Second + ((time.Duration)((int64)ts.Value.Ftv_nsec - (int64)now.Nsec));
             if (timeout <= 0) {
                 return ETIMEDOUT;
             }

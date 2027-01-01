@@ -371,7 +371,12 @@ internal static int32 /*r*/ _sqlite3VdbeSerialGet7(ж<libc.TLS> tls, uintptr buf
     Tu64 _ᴛ1 = default;
     (@unsafe.Pointer.To<Tu64>(__ccgo_ptr(bp))).Value = _sqlite3Get8byte(ref (tls).DerefOrNull(), (@unsafe.Pointer)buf);
     libc.Xmemcpy(tls, pMem, bp, (uint64)8);
-    if ((Tu64)(~@unsafe.Pointer.To<Tu64>(__ccgo_ptr(bp)) & (libc.Uint64FromInt32(0x7ff).Lsh((int64)(libc.Int32FromInt32(52))))) == libc.Uint64FromInt32(0x7ff).Lsh((int64)(libc.Int32FromInt32(52))) && (Tu64)(~@unsafe.Pointer.To<Tu64>(__ccgo_ptr(bp)) & (libc.Uint64FromInt32(1).Lsh((int64)(libc.Int32FromInt32(52))) - libc.Uint64FromInt32(1))) != (uint64)0) {
+    var evalᴛ1 = __ccgo_ptr(bp);
+    var evalᴛ2 = libc.Uint64FromInt32(0x7ff);
+    var evalᴛ3 = libc.Int32FromInt32(52);
+    var evalᴛ4 = libc.Uint64FromInt32(0x7ff);
+    var evalᴛ5 = libc.Int32FromInt32(52);
+    if ((Tu64)(~@unsafe.Pointer.To<Tu64>(evalᴛ1) & (evalᴛ2.Lsh((int64)(evalᴛ3)))) == evalᴛ4.Lsh((int64)(evalᴛ5)) && ((__ccgo_ptr(bp)) is var evalᴛ6 && (libc.Uint64FromInt32(1)) is var evalᴛ7 && (libc.Int32FromInt32(52)) is var evalᴛ8 && (libc.Uint64FromInt32(1)) is var evalᴛ9 && (Tu64)(~@unsafe.Pointer.To<Tu64>(evalᴛ6) & (evalᴛ7.Lsh((int64)(evalᴛ8)) - evalᴛ9)) != (uint64)0)) {
         (@unsafe.Pointer.To<TMem>((@unsafe.Pointer)pMem)).Value.Fflags = (uint16)MEM_Null;
         r = (int32)1; goto ᒐdone;
     }

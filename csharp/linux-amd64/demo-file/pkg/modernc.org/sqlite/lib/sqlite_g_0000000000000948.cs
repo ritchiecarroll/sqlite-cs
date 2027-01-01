@@ -20,7 +20,8 @@ internal static int32 /*r*/ _sqlite3PagerSharedLock(ж<libc.TLS> tls, uintptr pP
     _ = pVfs;
     _ = rc;
     rc = SQLITE_OK;
-    if (!((@unsafe.Pointer.To<TPager>((@unsafe.Pointer)pPager)).Value.FpWal != libc.UintptrFromInt32(0)) && libc.Int32FromUint8((@unsafe.Pointer.To<TPager>((@unsafe.Pointer)pPager)).Value.FeState) == PAGER_OPEN) {
+    var evalᴛ1 = libc.UintptrFromInt32(0);
+    if (!((@unsafe.Pointer.To<TPager>((@unsafe.Pointer)pPager)).Value.FpWal != evalᴛ1) && libc.Int32FromUint8((@unsafe.Pointer.To<TPager>((@unsafe.Pointer)pPager)).Value.FeState) == PAGER_OPEN) {
         bHotJournal = (int32)1;
         rc = _pager_wait_on_lock(tls, pPager, (int32)SHARED_LOCK);
         if (rc != SQLITE_OK) {
@@ -41,7 +42,8 @@ internal static int32 /*r*/ _sqlite3PagerSharedLock(ж<libc.TLS> tls, uintptr pP
             if (rc != SQLITE_OK) {
                 goto failed;
             }
-            if (!((@unsafe.Pointer.To<Tsqlite3_file>((@unsafe.Pointer)(@unsafe.Pointer.To<TPager>((@unsafe.Pointer)pPager)).Value.Fjfd)).Value.FpMethods != libc.UintptrFromInt32(0)) && libc.Int32FromUint8((@unsafe.Pointer.To<TPager>((@unsafe.Pointer)pPager)).Value.FjournalMode) != (int32)PAGER_JOURNALMODE_OFF) {
+            var evalᴛ2 = libc.UintptrFromInt32(0);
+            if (!((@unsafe.Pointer.To<Tsqlite3_file>((@unsafe.Pointer)(@unsafe.Pointer.To<TPager>((@unsafe.Pointer)pPager)).Value.Fjfd)).Value.FpMethods != evalᴛ2) && libc.Int32FromUint8((@unsafe.Pointer.To<TPager>((@unsafe.Pointer)pPager)).Value.FjournalMode) != (int32)PAGER_JOURNALMODE_OFF) {
                 pVfs = (@unsafe.Pointer.To<TPager>((@unsafe.Pointer)pPager)).Value.FpVfs;
                 rc = _sqlite3OsAccess(tls, pVfs, (@unsafe.Pointer.To<TPager>((@unsafe.Pointer)pPager)).Value.FzJournal, SQLITE_ACCESS_EXISTS, bp);
                 if (rc == SQLITE_OK && ~@unsafe.Pointer.To<int32>(__ccgo_ptr(bp)) != 0) {

@@ -65,7 +65,7 @@ internal static readonly ж<pcacheStateᴛ1> ᏑpcacheState = new StaticBox<pcac
 internal static ref pcacheStateᴛ1 pcacheState => ref ((StaticBox<pcacheStateᴛ1>)ᏑpcacheState).ValueSlot;
 
 internal static void markConnectionOpened() {
-    ᏑpcacheState.of(pcacheStateᴛ1.Ꮡopened).Store(true);
+    pcacheState.opened.Store(true);
 }
 
 internal static error withOpenGate(Func<error> fn) { GoFrame ᒐ = default; try {
@@ -87,12 +87,12 @@ public static error RegisterPageCache(PageCache m) { GoFrame ᒐ = default; try 
         if (AreEqual(pcacheState.registered, m)) {
             return default;
         }
-        if (ᏑpcacheState.of(pcacheStateᴛ1.Ꮡopened).Load()) {
+        if (pcacheState.opened.Load()) {
             return ErrPageCacheTooLate;
         }
         return ErrPageCacheConflict;
     }
-    if (ᏑpcacheState.of(pcacheStateᴛ1.Ꮡopened).Load()) {
+    if (pcacheState.opened.Load()) {
         return ErrPageCacheTooLate;
     }
 

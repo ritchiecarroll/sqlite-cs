@@ -307,14 +307,15 @@ internal static void _identPut(ref libc.TLS tls, uintptr z, @unsafe.Pointer pIdx
         if (!(~@unsafe.Pointer.To<uint8>(__ccgo_ptr(zIdent + (uintptr)j)) != 0)) {
             break;
         }
-        if (!((libc.Int32FromUint8(_sqlite3CtypeMap[~@unsafe.Pointer.To<uint8>(__ccgo_ptr(zIdent + (uintptr)j))]) & libc.Int32FromInt32(0x06)) != 0) && libc.Int32FromUint8(~@unsafe.Pointer.To<uint8>(__ccgo_ptr(zIdent + (uintptr)j))) != (int32)'_') {
+        var evalᴛ1 = __ccgo_ptr(zIdent + (uintptr)j);
+        if (!((libc.Int32FromUint8(_sqlite3CtypeMap[~@unsafe.Pointer.To<uint8>(evalᴛ1)]) & libc.Int32FromInt32(0x06)) != 0) && libc.Int32FromUint8(~@unsafe.Pointer.To<uint8>(__ccgo_ptr(zIdent + (uintptr)j))) != (int32)'_') {
             break;
         }
         goto _1;
 _1:;
         j = j + 1;
     }
-    needQuote = libc.BoolInt32((libc.Int32FromUint8(_sqlite3CtypeMap[~@unsafe.Pointer.To<uint8>(__ccgo_ptr(zIdent))]) & (int32)0x04) != 0 || _sqlite3KeywordCode(ref tls, zIdent, j) != (int32)TK_ID || libc.Int32FromUint8(~@unsafe.Pointer.To<uint8>(__ccgo_ptr(zIdent + (uintptr)j))) != 0 || j == 0);
+    needQuote = libc.BoolInt32(((__ccgo_ptr(zIdent)) is var evalᴛ2 && (libc.Int32FromUint8(_sqlite3CtypeMap[~@unsafe.Pointer.To<uint8>(evalᴛ2)]) & (int32)0x04) != 0) || _sqlite3KeywordCode(ref tls, zIdent, j) != (int32)TK_ID || libc.Int32FromUint8(~@unsafe.Pointer.To<uint8>(__ccgo_ptr(zIdent + (uintptr)j))) != 0 || j == 0);
     if (needQuote != 0) {
         v2 = i;
         i = i + 1;
@@ -362,7 +363,10 @@ internal static int32 /*r*/ _isNHex(ref libc.TLS tls, uintptr z, int32 N, @unsaf
         if (!((libc.Int32FromUint8(_sqlite3CtypeMap[evalᴛ2]) & libc.Int32FromInt32(0x08)) != 0)) {
             return 0;
         }
-        v = (v << (int)(libc.Int32FromInt32(4))) + (uint32)_sqlite3HexToInt(ref tls, (int32)(~@unsafe.Pointer.To<int8>(__ccgo_ptr(z + (uintptr)i))));
+        var evalᴛ3 = libc.Int32FromInt32(4);
+        var evalᴛ4 = __ccgo_ptr(z + (uintptr)i);
+        var evalᴛ5 = _sqlite3HexToInt(ref tls, (int32)(~@unsafe.Pointer.To<int8>(evalᴛ4)));
+        v = (v << (int)(evalᴛ3)) + (uint32)evalᴛ5;
         goto _1;
 _1:;
         i = i + 1;
@@ -527,7 +531,7 @@ internal static int32 /*r*/ _jsonAllAlphanum(ref libc.TLS tls, uintptr z, int32 
     _ = i;
     i = 0;
     for (;;) {
-        if (!(i < n && ((libc.Int32FromUint8(_sqlite3CtypeMap[libc.Uint8FromInt8(~@unsafe.Pointer.To<int8>(__ccgo_ptr(z + (uintptr)i)))]) & (int32)0x06) != 0 || (int32)(~@unsafe.Pointer.To<int8>(__ccgo_ptr(z + (uintptr)i))) == (int32)'_'))) {
+        if (!(i < n && (((__ccgo_ptr(z + (uintptr)i)) is var evalᴛ1 && (libc.Uint8FromInt8(~@unsafe.Pointer.To<int8>(evalᴛ1))) is var evalᴛ2 && (libc.Int32FromUint8(_sqlite3CtypeMap[evalᴛ2]) & (int32)0x06) != 0) || (int32)(~@unsafe.Pointer.To<int8>(__ccgo_ptr(z + (uintptr)i))) == (int32)'_'))) {
             break;
         }
         goto _1;
@@ -574,7 +578,7 @@ internal static Tu32 /*r*/ _jsonHexToInt4(ref libc.TLS tls, uintptr z) {
 }
 
 internal static int32 /*r*/ _jsonIs2Hex(ref libc.TLS tls, uintptr z) {
-    return libc.BoolInt32((libc.Int32FromUint8(_sqlite3CtypeMap[libc.Uint8FromInt8(~@unsafe.Pointer.To<int8>(__ccgo_ptr(z)))]) & (int32)0x08) != 0 && (libc.Int32FromUint8(_sqlite3CtypeMap[libc.Uint8FromInt8(~@unsafe.Pointer.To<int8>(__ccgo_ptr(z + 1)))]) & (int32)0x08) != 0);
+    return libc.BoolInt32(((__ccgo_ptr(z)) is var evalᴛ1 && (libc.Uint8FromInt8(~@unsafe.Pointer.To<int8>(evalᴛ1))) is var evalᴛ2 && (libc.Int32FromUint8(_sqlite3CtypeMap[evalᴛ2]) & (int32)0x08) != 0) && ((__ccgo_ptr(z + 1)) is var evalᴛ3 && (libc.Uint8FromInt8(~@unsafe.Pointer.To<int8>(evalᴛ3))) is var evalᴛ4 && (libc.Int32FromUint8(_sqlite3CtypeMap[evalᴛ4]) & (int32)0x08) != 0));
 }
 
 internal static int32 /*r*/ _jsonLabelCompareEscaped(ref libc.TLS tls, uintptr zLeft, Tu32 nLeft, int32 rawLeft, uintptr zRight, Tu32 nRight, int32 rawRight) {
@@ -708,7 +712,7 @@ internal static Tu32 /*r*/ _jsonUnescapeOneChar(ref libc.TLS tls, uintptr z, Tu3
         return (uint32)2;
     }
     if (exprᴛ1 == (int32)'0') { matchᴛ1 = true;
-        if (n > (uint32)2 && (libc.Int32FromUint8(_sqlite3CtypeMap[libc.Uint8FromInt8(~@unsafe.Pointer.To<int8>(__ccgo_ptr(z + 2)))]) & (int32)0x04) != 0) {
+        if (n > (uint32)2 && ((__ccgo_ptr(z + 2)) is var evalᴛ1 && (libc.Uint8FromInt8(~@unsafe.Pointer.To<int8>(evalᴛ1))) is var evalᴛ2 && (libc.Int32FromUint8(_sqlite3CtypeMap[evalᴛ2]) & (int32)0x04) != 0)) {
             v3 = (int32)JSON_INVALID_CHAR;
         } else {
             v3 = 0;
@@ -806,7 +810,7 @@ internal static Ti64 /*r*/ _keywordCode(ref libc.TLS tls, uintptr z, Ti64 n, @un
             goto _1;
         }
         j = (int64)2;
-        while (j < n && ((int32)(~@unsafe.Pointer.To<int8>(__ccgo_ptr(z + (uintptr)j))) & ~libc.Int32FromInt32(0x20)) == (int32)(~@unsafe.Pointer.To<int8>(__ccgo_ptr(zKW + (uintptr)j)))) {
+        while (j < n && ((__ccgo_ptr(z + (uintptr)j)) is var evalᴛ12 && (libc.Int32FromInt32(0x20)) is var evalᴛ13 && (__ccgo_ptr(zKW + (uintptr)j)) is var evalᴛ14 && ((int32)(~@unsafe.Pointer.To<int8>(evalᴛ12)) & ~evalᴛ13) == (int32)(~@unsafe.Pointer.To<int8>(evalᴛ14)))) {
             j = j + 1;
         }
         if (j < n) {
@@ -1147,32 +1151,86 @@ internal static int8 /*r*/ _sqlite3AffinityType(ж<libc.TLS> tls, uintptr zIn, u
         x = ~@unsafe.Pointer.To<Tu8>(__ccgo_ptr(zIn));
         h = (h << (int)(libc.Int32FromInt32(8))) + (uint32)_sqlite3UpperToLower[x];
         zIn = zIn + 1;
-        if (h == libc.Uint32FromInt32(libc.Int32FromUint8((uint8)'c').Lsh((int64)(libc.Int32FromInt32(24))) + libc.Int32FromUint8((uint8)'h').Lsh((int64)(libc.Int32FromInt32(16))) + libc.Int32FromUint8((uint8)'a').Lsh((int64)(libc.Int32FromInt32(8))) + libc.Int32FromUint8((uint8)'r'))) {
+        var evalᴛ1 = libc.Int32FromUint8((uint8)'c');
+        var evalᴛ2 = libc.Int32FromInt32(24);
+        var evalᴛ3 = libc.Int32FromUint8((uint8)'h');
+        var evalᴛ4 = libc.Int32FromInt32(16);
+        var evalᴛ5 = libc.Int32FromUint8((uint8)'a');
+        var evalᴛ6 = libc.Int32FromInt32(8);
+        var evalᴛ7 = libc.Int32FromUint8((uint8)'r');
+        if (h == libc.Uint32FromInt32(evalᴛ1.Lsh((int64)(evalᴛ2)) + evalᴛ3.Lsh((int64)(evalᴛ4)) + evalᴛ5.Lsh((int64)(evalᴛ6)) + evalᴛ7)) {
             aff = (int8)SQLITE_AFF_TEXT;
             zChar = zIn;
         } else {
-            if (h == libc.Uint32FromInt32(libc.Int32FromUint8((uint8)'c').Lsh((int64)(libc.Int32FromInt32(24))) + libc.Int32FromUint8((uint8)'l').Lsh((int64)(libc.Int32FromInt32(16))) + libc.Int32FromUint8((uint8)'o').Lsh((int64)(libc.Int32FromInt32(8))) + libc.Int32FromUint8((uint8)'b'))) {
+            var evalᴛ8 = libc.Int32FromUint8((uint8)'c');
+            var evalᴛ9 = libc.Int32FromInt32(24);
+            var evalᴛ10 = libc.Int32FromUint8((uint8)'l');
+            var evalᴛ11 = libc.Int32FromInt32(16);
+            var evalᴛ12 = libc.Int32FromUint8((uint8)'o');
+            var evalᴛ13 = libc.Int32FromInt32(8);
+            var evalᴛ14 = libc.Int32FromUint8((uint8)'b');
+            if (h == libc.Uint32FromInt32(evalᴛ8.Lsh((int64)(evalᴛ9)) + evalᴛ10.Lsh((int64)(evalᴛ11)) + evalᴛ12.Lsh((int64)(evalᴛ13)) + evalᴛ14)) {
                 aff = (int8)SQLITE_AFF_TEXT;
             } else {
-                if (h == libc.Uint32FromInt32(libc.Int32FromUint8((uint8)'t').Lsh((int64)(libc.Int32FromInt32(24))) + libc.Int32FromUint8((uint8)'e').Lsh((int64)(libc.Int32FromInt32(16))) + libc.Int32FromUint8((uint8)'x').Lsh((int64)(libc.Int32FromInt32(8))) + libc.Int32FromUint8((uint8)'t'))) {
+                var evalᴛ15 = libc.Int32FromUint8((uint8)'t');
+                var evalᴛ16 = libc.Int32FromInt32(24);
+                var evalᴛ17 = libc.Int32FromUint8((uint8)'e');
+                var evalᴛ18 = libc.Int32FromInt32(16);
+                var evalᴛ19 = libc.Int32FromUint8((uint8)'x');
+                var evalᴛ20 = libc.Int32FromInt32(8);
+                var evalᴛ21 = libc.Int32FromUint8((uint8)'t');
+                if (h == libc.Uint32FromInt32(evalᴛ15.Lsh((int64)(evalᴛ16)) + evalᴛ17.Lsh((int64)(evalᴛ18)) + evalᴛ19.Lsh((int64)(evalᴛ20)) + evalᴛ21)) {
                     aff = (int8)SQLITE_AFF_TEXT;
                 } else {
-                    if (h == libc.Uint32FromInt32(libc.Int32FromUint8((uint8)'b').Lsh((int64)(libc.Int32FromInt32(24))) + libc.Int32FromUint8((uint8)'l').Lsh((int64)(libc.Int32FromInt32(16))) + libc.Int32FromUint8((uint8)'o').Lsh((int64)(libc.Int32FromInt32(8))) + libc.Int32FromUint8((uint8)'b')) && ((int32)aff == (int32)SQLITE_AFF_NUMERIC || (int32)aff == (int32)SQLITE_AFF_REAL)) {
+                    var evalᴛ22 = libc.Int32FromUint8((uint8)'b');
+                    var evalᴛ23 = libc.Int32FromInt32(24);
+                    var evalᴛ24 = libc.Int32FromUint8((uint8)'l');
+                    var evalᴛ25 = libc.Int32FromInt32(16);
+                    var evalᴛ26 = libc.Int32FromUint8((uint8)'o');
+                    var evalᴛ27 = libc.Int32FromInt32(8);
+                    var evalᴛ28 = libc.Int32FromUint8((uint8)'b');
+                    if (h == libc.Uint32FromInt32(evalᴛ22.Lsh((int64)(evalᴛ23)) + evalᴛ24.Lsh((int64)(evalᴛ25)) + evalᴛ26.Lsh((int64)(evalᴛ27)) + evalᴛ28) && ((int32)aff == (int32)SQLITE_AFF_NUMERIC || (int32)aff == (int32)SQLITE_AFF_REAL)) {
                         aff = (int8)SQLITE_AFF_BLOB;
                         if ((int32)(~@unsafe.Pointer.To<int8>(__ccgo_ptr(zIn))) == (int32)'(') {
                             zChar = zIn;
                         }
                     } else {
-                        if (h == libc.Uint32FromInt32(libc.Int32FromUint8((uint8)'r').Lsh((int64)(libc.Int32FromInt32(24))) + libc.Int32FromUint8((uint8)'e').Lsh((int64)(libc.Int32FromInt32(16))) + libc.Int32FromUint8((uint8)'a').Lsh((int64)(libc.Int32FromInt32(8))) + libc.Int32FromUint8((uint8)'l')) && (int32)aff == (int32)SQLITE_AFF_NUMERIC) {
+                        var evalᴛ29 = libc.Int32FromUint8((uint8)'r');
+                        var evalᴛ30 = libc.Int32FromInt32(24);
+                        var evalᴛ31 = libc.Int32FromUint8((uint8)'e');
+                        var evalᴛ32 = libc.Int32FromInt32(16);
+                        var evalᴛ33 = libc.Int32FromUint8((uint8)'a');
+                        var evalᴛ34 = libc.Int32FromInt32(8);
+                        var evalᴛ35 = libc.Int32FromUint8((uint8)'l');
+                        if (h == libc.Uint32FromInt32(evalᴛ29.Lsh((int64)(evalᴛ30)) + evalᴛ31.Lsh((int64)(evalᴛ32)) + evalᴛ33.Lsh((int64)(evalᴛ34)) + evalᴛ35) && (int32)aff == (int32)SQLITE_AFF_NUMERIC) {
                             aff = (int8)SQLITE_AFF_REAL;
                         } else {
-                            if (h == libc.Uint32FromInt32(libc.Int32FromUint8((uint8)'f').Lsh((int64)(libc.Int32FromInt32(24))) + libc.Int32FromUint8((uint8)'l').Lsh((int64)(libc.Int32FromInt32(16))) + libc.Int32FromUint8((uint8)'o').Lsh((int64)(libc.Int32FromInt32(8))) + libc.Int32FromUint8((uint8)'a')) && (int32)aff == (int32)SQLITE_AFF_NUMERIC) {
+                            var evalᴛ36 = libc.Int32FromUint8((uint8)'f');
+                            var evalᴛ37 = libc.Int32FromInt32(24);
+                            var evalᴛ38 = libc.Int32FromUint8((uint8)'l');
+                            var evalᴛ39 = libc.Int32FromInt32(16);
+                            var evalᴛ40 = libc.Int32FromUint8((uint8)'o');
+                            var evalᴛ41 = libc.Int32FromInt32(8);
+                            var evalᴛ42 = libc.Int32FromUint8((uint8)'a');
+                            if (h == libc.Uint32FromInt32(evalᴛ36.Lsh((int64)(evalᴛ37)) + evalᴛ38.Lsh((int64)(evalᴛ39)) + evalᴛ40.Lsh((int64)(evalᴛ41)) + evalᴛ42) && (int32)aff == (int32)SQLITE_AFF_NUMERIC) {
                                 aff = (int8)SQLITE_AFF_REAL;
                             } else {
-                                if (h == libc.Uint32FromInt32(libc.Int32FromUint8((uint8)'d').Lsh((int64)(libc.Int32FromInt32(24))) + libc.Int32FromUint8((uint8)'o').Lsh((int64)(libc.Int32FromInt32(16))) + libc.Int32FromUint8((uint8)'u').Lsh((int64)(libc.Int32FromInt32(8))) + libc.Int32FromUint8((uint8)'b')) && (int32)aff == (int32)SQLITE_AFF_NUMERIC) {
+                                var evalᴛ43 = libc.Int32FromUint8((uint8)'d');
+                                var evalᴛ44 = libc.Int32FromInt32(24);
+                                var evalᴛ45 = libc.Int32FromUint8((uint8)'o');
+                                var evalᴛ46 = libc.Int32FromInt32(16);
+                                var evalᴛ47 = libc.Int32FromUint8((uint8)'u');
+                                var evalᴛ48 = libc.Int32FromInt32(8);
+                                var evalᴛ49 = libc.Int32FromUint8((uint8)'b');
+                                if (h == libc.Uint32FromInt32(evalᴛ43.Lsh((int64)(evalᴛ44)) + evalᴛ45.Lsh((int64)(evalᴛ46)) + evalᴛ47.Lsh((int64)(evalᴛ48)) + evalᴛ49) && (int32)aff == (int32)SQLITE_AFF_NUMERIC) {
                                     aff = (int8)SQLITE_AFF_REAL;
                                 } else {
-                                    if ((Tu32)(h & (uint32)0x00FFFFFF) == libc.Uint32FromInt32(libc.Int32FromUint8((uint8)'i').Lsh((int64)(libc.Int32FromInt32(16))) + libc.Int32FromUint8((uint8)'n').Lsh((int64)(libc.Int32FromInt32(8))) + libc.Int32FromUint8((uint8)'t'))) {
+                                    var evalᴛ50 = libc.Int32FromUint8((uint8)'i');
+                                    var evalᴛ51 = libc.Int32FromInt32(16);
+                                    var evalᴛ52 = libc.Int32FromUint8((uint8)'n');
+                                    var evalᴛ53 = libc.Int32FromInt32(8);
+                                    var evalᴛ54 = libc.Int32FromUint8((uint8)'t');
+                                    if ((Tu32)(h & (uint32)0x00FFFFFF) == libc.Uint32FromInt32(evalᴛ50.Lsh((int64)(evalᴛ51)) + evalᴛ52.Lsh((int64)(evalᴛ53)) + evalᴛ54)) {
                                         aff = (int8)SQLITE_AFF_INTEGER;
                                         break;
                                     }
@@ -1189,9 +1247,9 @@ internal static int8 /*r*/ _sqlite3AffinityType(ж<libc.TLS> tls, uintptr zIn, u
         if ((int32)aff < (int32)SQLITE_AFF_NUMERIC) {
             if (zChar != 0) {
                 while (~@unsafe.Pointer.To<int8>(__ccgo_ptr(zChar)) != 0) {
-                    var evalᴛ1 = __ccgo_ptr(zChar);
-                    var evalᴛ2 = libc.Uint8FromInt8(~@unsafe.Pointer.To<int8>(evalᴛ1));
-                    if ((libc.Int32FromUint8(_sqlite3CtypeMap[evalᴛ2]) & (int32)0x04) != 0) {
+                    var evalᴛ55 = __ccgo_ptr(zChar);
+                    var evalᴛ56 = libc.Uint8FromInt8(~@unsafe.Pointer.To<int8>(evalᴛ55));
+                    if ((libc.Int32FromUint8(_sqlite3CtypeMap[evalᴛ56]) & (int32)0x04) != 0) {
                         _sqlite3GetInt32(tls, zChar, bp);
                         break;
                     }
@@ -1216,19 +1274,31 @@ internal static int32 /*r*/ _sqlite3AppendOneUtf8Character(ref libc.TLS tls, @un
         return (int32)1;
     }
     if (v < (uint32)0x00800) {
-        (@unsafe.Pointer.To<int8>(zOut)).Value = (int8)((int32)0xc0 + libc.Int32FromUint8((uint8)((Tu32)(v >> (int)(libc.Int32FromInt32(6)) & libc.Uint32FromInt32(0x1f)))));
+        var evalᴛ1 = libc.Int32FromInt32(6);
+        var evalᴛ2 = libc.Uint32FromInt32(0x1f);
+        (@unsafe.Pointer.To<int8>(zOut)).Value = (int8)((int32)0xc0 + libc.Int32FromUint8((uint8)((Tu32)(v >> (int)(evalᴛ1) & evalᴛ2))));
         (@unsafe.Pointer.To<int8>(@unsafe.Add(zOut, 1))).Value = (int8)((int32)0x80 + libc.Int32FromUint8((uint8)((Tu32)(v & libc.Uint32FromInt32(0x3f)))));
         return (int32)2;
     }
     if (v < (uint32)0x10000) {
-        (@unsafe.Pointer.To<int8>(zOut)).Value = (int8)((int32)0xe0 + libc.Int32FromUint8((uint8)((Tu32)(v >> (int)(libc.Int32FromInt32(12)) & libc.Uint32FromInt32(0x0f)))));
-        (@unsafe.Pointer.To<int8>(@unsafe.Add(zOut, 1))).Value = (int8)((int32)0x80 + libc.Int32FromUint8((uint8)((Tu32)(v >> (int)(libc.Int32FromInt32(6)) & libc.Uint32FromInt32(0x3f)))));
+        var evalᴛ3 = libc.Int32FromInt32(12);
+        var evalᴛ4 = libc.Uint32FromInt32(0x0f);
+        (@unsafe.Pointer.To<int8>(zOut)).Value = (int8)((int32)0xe0 + libc.Int32FromUint8((uint8)((Tu32)(v >> (int)(evalᴛ3) & evalᴛ4))));
+        var evalᴛ5 = libc.Int32FromInt32(6);
+        var evalᴛ6 = libc.Uint32FromInt32(0x3f);
+        (@unsafe.Pointer.To<int8>(@unsafe.Add(zOut, 1))).Value = (int8)((int32)0x80 + libc.Int32FromUint8((uint8)((Tu32)(v >> (int)(evalᴛ5) & evalᴛ6))));
         (@unsafe.Pointer.To<int8>(@unsafe.Add(zOut, 2))).Value = (int8)((int32)0x80 + libc.Int32FromUint8((uint8)((Tu32)(v & libc.Uint32FromInt32(0x3f)))));
         return (int32)3;
     }
-    (@unsafe.Pointer.To<int8>(zOut)).Value = (int8)((int32)0xf0 + libc.Int32FromUint8((uint8)((Tu32)(v >> (int)(libc.Int32FromInt32(18)) & libc.Uint32FromInt32(0x07)))));
-    (@unsafe.Pointer.To<int8>(@unsafe.Add(zOut, 1))).Value = (int8)((int32)0x80 + libc.Int32FromUint8((uint8)((Tu32)(v >> (int)(libc.Int32FromInt32(12)) & libc.Uint32FromInt32(0x3f)))));
-    (@unsafe.Pointer.To<int8>(@unsafe.Add(zOut, 2))).Value = (int8)((int32)0x80 + libc.Int32FromUint8((uint8)((Tu32)(v >> (int)(libc.Int32FromInt32(6)) & libc.Uint32FromInt32(0x3f)))));
+    var evalᴛ7 = libc.Int32FromInt32(18);
+    var evalᴛ8 = libc.Uint32FromInt32(0x07);
+    (@unsafe.Pointer.To<int8>(zOut)).Value = (int8)((int32)0xf0 + libc.Int32FromUint8((uint8)((Tu32)(v >> (int)(evalᴛ7) & evalᴛ8))));
+    var evalᴛ9 = libc.Int32FromInt32(12);
+    var evalᴛ10 = libc.Uint32FromInt32(0x3f);
+    (@unsafe.Pointer.To<int8>(@unsafe.Add(zOut, 1))).Value = (int8)((int32)0x80 + libc.Int32FromUint8((uint8)((Tu32)(v >> (int)(evalᴛ9) & evalᴛ10))));
+    var evalᴛ11 = libc.Int32FromInt32(6);
+    var evalᴛ12 = libc.Uint32FromInt32(0x3f);
+    (@unsafe.Pointer.To<int8>(@unsafe.Add(zOut, 2))).Value = (int8)((int32)0x80 + libc.Int32FromUint8((uint8)((Tu32)(v >> (int)(evalᴛ11) & evalᴛ12))));
     (@unsafe.Pointer.To<int8>(@unsafe.Add(zOut, 3))).Value = (int8)((int32)0x80 + libc.Int32FromUint8((uint8)((Tu32)(v & libc.Uint32FromInt32(0x3f)))));
     return (int32)4;
 }
@@ -1280,7 +1350,7 @@ _1:;
         zEnd = zNum + (uintptr)(i ^ (int32)1);
         zNum = zNum + (uintptr)(libc.Int32FromUint8(enc) & libc.Int32FromInt32(1));
     }
-    while (zNum < zEnd && (libc.Int32FromUint8(_sqlite3CtypeMap[libc.Uint8FromInt8(~@unsafe.Pointer.To<int8>(__ccgo_ptr(zNum)))]) & (int32)0x01) != 0) {
+    while (zNum < zEnd && ((__ccgo_ptr(zNum)) is var evalᴛ1 && (libc.Uint8FromInt8(~@unsafe.Pointer.To<int8>(evalᴛ1))) is var evalᴛ2 && (libc.Int32FromUint8(_sqlite3CtypeMap[evalᴛ2]) & (int32)0x01) != 0)) {
         zNum = zNum + (uintptr)incr;
     }
     if (zNum < zEnd) {
@@ -1335,9 +1405,9 @@ _2:;
             if (zNum + (uintptr)i < zEnd) {
                 jj = i;
                 for (var cond = true; cond; cond = zNum + (uintptr)jj < zEnd) {
-                    var evalᴛ1 = __ccgo_ptr(zNum + (uintptr)jj);
-                    var evalᴛ2 = libc.Uint8FromInt8(~@unsafe.Pointer.To<int8>(evalᴛ1));
-                    if (!((libc.Int32FromUint8(_sqlite3CtypeMap[evalᴛ2]) & libc.Int32FromInt32(0x01)) != 0)) {
+                    var evalᴛ3 = __ccgo_ptr(zNum + (uintptr)jj);
+                    var evalᴛ4 = libc.Uint8FromInt8(~@unsafe.Pointer.To<int8>(evalᴛ3));
+                    if (!((libc.Int32FromUint8(_sqlite3CtypeMap[evalᴛ4]) & libc.Int32FromInt32(0x01)) != 0)) {
                         rc = (int32)1;
                         break;
                     }
@@ -1540,17 +1610,27 @@ internal static Tu64 /*r*/ _sqlite3Fts5IndexEntryCksum(ref libc.TLS tls, Ti64 iR
     _ = i;
     _ = ret;
     ret = libc.Uint64FromInt64(iRowid);
-    ret = ret + ((ret << (int)(libc.Int32FromInt32(3))) + libc.Uint64FromInt32(iCol));
-    ret = ret + ((ret << (int)(libc.Int32FromInt32(3))) + libc.Uint64FromInt32(iPos));
+    var evalᴛ1 = libc.Int32FromInt32(3);
+    var evalᴛ2 = libc.Uint64FromInt32(iCol);
+    ret = ret + ((ret << (int)(evalᴛ1)) + evalᴛ2);
+    var evalᴛ3 = libc.Int32FromInt32(3);
+    var evalᴛ4 = libc.Uint64FromInt32(iPos);
+    ret = ret + ((ret << (int)(evalᴛ3)) + evalᴛ4);
     if (iIdx >= 0) {
-        ret = ret + ((ret << (int)(libc.Int32FromInt32(3))) + libc.Uint64FromInt32(libc.Int32FromUint8((uint8)'0') + iIdx));
+        var evalᴛ5 = libc.Int32FromInt32(3);
+        var evalᴛ6 = libc.Int32FromUint8((uint8)'0');
+        var evalᴛ7 = libc.Uint64FromInt32(evalᴛ6 + iIdx);
+        ret = ret + ((ret << (int)(evalᴛ5)) + evalᴛ7);
     }
     i = 0;
     for (;;) {
         if (!(i < nTerm)) {
             break;
         }
-        ret = ret + ((ret << (int)(libc.Int32FromInt32(3))) + libc.Uint64FromInt8(~@unsafe.Pointer.To<int8>(__ccgo_ptr(pTerm + (uintptr)i))));
+        var evalᴛ8 = libc.Int32FromInt32(3);
+        var evalᴛ9 = __ccgo_ptr(pTerm + (uintptr)i);
+        var evalᴛ10 = libc.Uint64FromInt8(~@unsafe.Pointer.To<int8>(evalᴛ9));
+        ret = ret + ((ret << (int)(evalᴛ8)) + evalᴛ10);
         goto _1;
 _1:;
         i = i + 1;
@@ -1642,7 +1722,8 @@ internal static int32 /*r*/ _sqlite3IndexedExprLookup(ж<libc.TLS> tls, uintptr 
         if (libc.Int32FromUint8(exprAff) <= (int32)SQLITE_AFF_BLOB && libc.Int32FromUint8((@unsafe.Pointer.To<TIndexedExpr>((@unsafe.Pointer)p)).Value.Faff) != (int32)SQLITE_AFF_BLOB || libc.Int32FromUint8(exprAff) == (int32)SQLITE_AFF_TEXT && libc.Int32FromUint8((@unsafe.Pointer.To<TIndexedExpr>((@unsafe.Pointer)p)).Value.Faff) != (int32)SQLITE_AFF_TEXT || libc.Int32FromUint8(exprAff) >= (int32)SQLITE_AFF_NUMERIC && libc.Int32FromUint8((@unsafe.Pointer.To<TIndexedExpr>((@unsafe.Pointer)p)).Value.Faff) != (int32)SQLITE_AFF_NUMERIC) {
             goto _1;
         }
-        if ((Tu32)((@unsafe.Pointer.To<TExpr>((@unsafe.Pointer)pExpr)).Value.Fflags & libc.Uint32FromUint32(EP_SubtArg)) != (uint32)0 && _sqlite3ExprCanReturnSubtype(tls, pParse, pExpr) != 0) {
+        var evalᴛ1 = libc.Uint32FromUint32(EP_SubtArg);
+        if ((Tu32)((@unsafe.Pointer.To<TExpr>((@unsafe.Pointer)pExpr)).Value.Fflags & evalᴛ1) != (uint32)0 && _sqlite3ExprCanReturnSubtype(tls, pParse, pExpr) != 0) {
             goto _1;
         }
         v = (@unsafe.Pointer.To<TParse>((@unsafe.Pointer)pParse)).Value.FpVdbe;

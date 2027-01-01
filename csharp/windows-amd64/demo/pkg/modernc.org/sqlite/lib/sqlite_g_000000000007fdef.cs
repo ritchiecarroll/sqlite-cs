@@ -1038,7 +1038,7 @@ partial struct TSumCtxᴛ1 /*dyn*/ {
     [FieldOffset(2)] public Tu8 FnullRow;
     [FieldOffset(3)] public Tu8 FdeferredMoveto;
     [FieldOffset(4)] public Tu8 FisTable;
-    [FieldOffset(5)] public array3<byte> F__ccgo_align5;
+    [FieldOffset(5)] public array3<Δbyte> F__ccgo_align5;
     [FieldOffset(8)] public uint8 F__ccgo8;
     [FieldOffset(10)] public Tu16 FseekHit;
     [FieldOffset(16)] public TVdbeCursorᴛ1_Fub Fub;
@@ -1324,7 +1324,7 @@ partial struct Trbu_fileᴛ1 /*dyn*/ {
 [global::go.golib.GoInlineLayout(Size = 8, Align = 8), StructLayout(LayoutKind.Explicit, Size = 8)] partial struct Tsqlite3ᴛ1_Fu1 /*dyn*/ {
     [FieldOffset(0)] [GoAlignmentCarrier(typeof(array<float64>))] public readonly long FnotUsed1;
     [FieldOffset(0)] public int32 FisInterrupted;
-    [FieldOffset(4)] public array4<byte> F__ccgo_pad2;
+    [FieldOffset(4)] public array4<Δbyte> F__ccgo_pad2;
 }
 
 [global::go.golib.GoInlineLayout(Size = 872, Align = 8), StructLayout(LayoutKind.Explicit, Size = 872)] partial struct Tsqlite3ᴛ1 /*dyn*/ {

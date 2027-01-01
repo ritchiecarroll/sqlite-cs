@@ -1,3 +1,3 @@
 # go2cs.nuget.lock -- the -nuget-map mappings this output root resolved; written by go2cs, do not edit.
 # module	version	nuget-id	status	layer	package-version	content-hash
-github.com/google/uuid	v1.6.0	nugetgo.github.com.google.uuid	community	https://nugetgo.net/v1/mappings.txt	1.6.0.5	sha512-QCe0m+x/+oc8kOwmXWB81I1MRDfGNAsFF7y/kjyx0r2Ra1zRkLA5yFrexGDG8vMoLZOZawgqN5/xhDZX6FmF/A==
+github.com/google/uuid	v1.6.0	nugetgo.github.com.google.uuid	community	https://nugetgo.net/v1/mappings.txt	-	-

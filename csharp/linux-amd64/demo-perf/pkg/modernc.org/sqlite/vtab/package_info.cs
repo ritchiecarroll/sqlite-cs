@@ -116,8 +116,8 @@ public static partial class vtab_package
 // the body's frame as the Go method.
 // <MethodForwarders>
 partial class vtabᴛContext {
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static error Declare(this Context c, @string schema) => vtab_package.Declare⁔(c, schema);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static error EnableConstraintSupport(this Context c) => vtab_package.EnableConstraintSupport⁔(c);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static error Config(this Context c, int32 op, params ꓸꓸꓸint32 argsʗp) => vtab_package.Config⁔(c, op, argsʗp);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static error Declare(this Context c, @string schema) => vtab_package.Declare⁔(c, schema);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static error EnableConstraintSupport(this Context c) => vtab_package.EnableConstraintSupport⁔(c);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static error Config(this Context c, int32 op, params ꓸꓸꓸint32 argsʗp) => vtab_package.Config⁔(c, op, argsʗp);
 }
 // </MethodForwarders>

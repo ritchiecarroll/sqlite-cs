@@ -13,9 +13,9 @@ internal static (uint64 u, bool ok) readInt(slice<byte> b, uintptr off, uintptr 
         return (0, false);
     }
     if (isBigEndian) {
-        return (readIntBE(b.slice((nint)(off)), size), true);
+        return (readIntBE(b.slice(off), size), true);
     }
-    return (readIntLE(b.slice((nint)(off)), size), true);
+    return (readIntLE(b.slice(off), size), true);
 }
 
 internal static uint64 readIntBE(slice<byte> b, uintptr size) {
@@ -76,8 +76,8 @@ public static (nint consumed, nint count, slice<@string> newnames) ParseDirent(s
         if (!ok || reclen > (uint64)len(buf)) {
             return (origlen, count, names);
         }
-        var rec = buf.slice(0, (nint)(reclen));
-        buf = buf.slice((nint)(reclen));
+        var rec = buf.slice(0, reclen);
+        buf = buf.slice(reclen);
         (var ino, ok) = direntIno(rec);
         if (!ok) {
             break;
@@ -90,7 +90,7 @@ public static (nint consumed, nint count, slice<@string> newnames) ParseDirent(s
         if (!ok || namoff + namlen > (uint64)len(rec)) {
             break;
         }
-        var name = rec.slice((nint)(namoff), (nint)(namoff + namlen));
+        var name = rec.slice((nint)(namoff), namoff + namlen);
         foreach (var (i, c) in range(name)) {
             if (c == 0) {
                 name = name.slice(0, i);

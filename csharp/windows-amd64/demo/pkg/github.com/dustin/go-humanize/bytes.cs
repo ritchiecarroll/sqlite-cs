@@ -73,15 +73,15 @@ internal static @string humanateBytes(uint64 s, float64 @base, nint minDigits, s
         return fmt.Sprintf("%d B"u8, s);
     }
     var e = math.Floor(logn((float64)s, @base));
-    @string suffix = sizes[(nint)e];
+    @string suffix = sizes[trunc<nint>(e)];
     var val = (float64)s / math.Pow(@base, e);
 
-    nint intDigits = countDigits((int64)val);
+    nint intDigits = countDigits(trunc<int64>(val));
     nint digits = max(minDigits - intDigits, 0);
     var rounding = math.Pow10(digits);
     val = math.Floor(val * rounding + 0.5D) / rounding;
 
-    nint newIntDigits = countDigits((int64)val); if (newIntDigits > intDigits) {
+    nint newIntDigits = countDigits(trunc<int64>(val)); if (newIntDigits > intDigits) {
         digits = max(digits - (newIntDigits - intDigits), 0);
     }
 
@@ -147,7 +147,7 @@ public static (uint64, error) ParseBytes(@string s) {
         if (f >= math.MaxUint64) {
             return (0, fmt.Errorf("too large: %v"u8, s));
         }
-        return ((uint64)f, default);
+        return (trunc<uint64>(f), default);
     }
 
     return (0, fmt.Errorf("unhandled size name: %v"u8, extra));

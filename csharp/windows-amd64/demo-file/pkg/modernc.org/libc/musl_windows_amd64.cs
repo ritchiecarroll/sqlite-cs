@@ -936,7 +936,12 @@ public static partial uintptr X__strchrnul(ж<TLS> tls, uintptr s, int32 c) {
         }
     }
     size_t k = Uint64(Uint64FromInt32(-1)) / (uint64)255 * ((size_t)c);
-    for (w = s; !(((~@unsafe.Pointer.To<uint64>((@unsafe.Pointer)w) - Uint64(Uint64FromInt32(-1)) / (uint64)255) & ~~@unsafe.Pointer.To<uint64>((@unsafe.Pointer)w) & (Uint64(Uint64FromInt32(-1)) / (uint64)255 * (uint64)(255 / 2 + 1))) != 0) && !((((~@unsafe.Pointer.To<uint64>((@unsafe.Pointer)w) ^ k) - Uint64(Uint64FromInt32(-1)) / (uint64)255) & ~(~@unsafe.Pointer.To<uint64>((@unsafe.Pointer)w) ^ k) & (Uint64(Uint64FromInt32(-1)) / (uint64)255 * (uint64)(255 / 2 + 1))) != 0); w += 8) {
+    for (w = s; ; w += 8) {
+        var evalᴛ1 = Uint64FromInt32(-1);
+        var evalᴛ2 = Uint64(evalᴛ1);
+        var evalᴛ3 = Uint64FromInt32(-1);
+        var evalᴛ4 = Uint64(evalᴛ3);
+        if (!(!(((~@unsafe.Pointer.To<uint64>((@unsafe.Pointer)w) - evalᴛ2 / (uint64)255) & ~~@unsafe.Pointer.To<uint64>((@unsafe.Pointer)w) & (evalᴛ4 / (uint64)255 * (uint64)(255 / 2 + 1))) != 0) && ((Uint64FromInt32(-1)) is var evalᴛ5 && (Uint64(evalᴛ5)) is var evalᴛ6 && (Uint64FromInt32(-1)) is var evalᴛ7 && (Uint64(evalᴛ7)) is var evalᴛ8 && !((((~@unsafe.Pointer.To<uint64>((@unsafe.Pointer)w) ^ k) - evalᴛ6 / (uint64)255) & ~(~@unsafe.Pointer.To<uint64>((@unsafe.Pointer)w) ^ k) & (evalᴛ8 / (uint64)255 * (uint64)(255 / 2 + 1))) != 0)))) break;
     }
     s = w;
     for (; ~@unsafe.Pointer.To<int8>((@unsafe.Pointer)s) != 0 && (int32)(~@unsafe.Pointer.To<uint8>((@unsafe.Pointer)s)) != c; s++) {

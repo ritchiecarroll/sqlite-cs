@@ -1040,7 +1040,7 @@ internal static (Sockaddr, error) anyToSockaddr(nint fd, ж<RawSockaddrAny> Ꮡr
                 NFCProtocol: pp.Nfc_protocol,
                 DestinationSAP: pp.Dsap,
                 SourceSAP: pp.Ssap,
-                ServiceName: ((@string)(pp.of(RawSockaddrNFCLLCP.ᏑService_name).slice(0, (nint)(pp.Service_name_len))))
+                ServiceName: ((@string)(pp.of(RawSockaddrNFCLLCP.ᏑService_name).slice(0, pp.Service_name_len)))
             ));
             return (new SockaddrNFCLLCPжSockaddr(sa), default);
         }
@@ -1370,7 +1370,7 @@ internal static (nint count, error err) ptracePeek(nint req, nint pid, uintptr a
         if (err != nil) {
             return (0, err);
         }
-        n += copy(@out, buf.slice((nint)(addr % (uintptr)SizeofPtr)));
+        n += copy(@out, buf.slice(addr % (uintptr)SizeofPtr));
         @out = @out.slice(n);
     }
 
@@ -1409,7 +1409,7 @@ internal static (nint count, error err) ptracePoke(nint pokeReq, nint peekReq, n
         if (err != nil) {
             return (0, err);
         }
-        n += copy(buf.slice((nint)(addr % (uintptr)SizeofPtr)), data);
+        n += copy(buf.slice(addr % (uintptr)SizeofPtr), data);
         var word = (Ꮡbuf.at<byte>(0).Reinterpret<byte, uintptr>()).Value;
         err = ptrace(pokeReq, pid, addr - addr % (uintptr)SizeofPtr, word);
         if (err != nil) {

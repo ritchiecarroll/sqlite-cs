@@ -31,7 +31,10 @@ internal static Tu64 /*r*/ _sqlite3Multiply128(ref libc.TLS tls, Tu64 a, Tu64 b,
     a1b0 = a1 * b0;
     t = (a0b0 >> (int)(libc.Int32FromInt32(32))) + (uint64)(uint32)a0b1 + (uint64)(uint32)a1b0;
     (@unsafe.Pointer.To<Tu64>(pLo)).Value = (Tu64)((Tu64)(a0b0 & (uint64)0xffffffffU) | t << (int)(libc.Int32FromInt32(32)));
-    return a1b1 + (a0b1 >> (int)(libc.Int32FromInt32(32))) + (a1b0 >> (int)(libc.Int32FromInt32(32))) + (t >> (int)(libc.Int32FromInt32(32)));
+    var evalᴛ1 = libc.Int32FromInt32(32);
+    var evalᴛ2 = libc.Int32FromInt32(32);
+    var evalᴛ3 = libc.Int32FromInt32(32);
+    return a1b1 + (a0b1 >> (int)(evalᴛ1)) + (a1b0 >> (int)(evalᴛ2)) + (t >> (int)(evalᴛ3));
 }
 
 } // end sqlite3_package

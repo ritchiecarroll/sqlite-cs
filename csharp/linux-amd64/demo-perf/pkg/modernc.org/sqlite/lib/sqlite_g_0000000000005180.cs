@@ -79,12 +79,12 @@ internal static int32 /*r*/ _unixAccess(ж<libc.TLS> tls, uintptr NotUsed, uintp
     Tstat _ᴛ1 = new();
     _ = NotUsed;
     if (flags == SQLITE_ACCESS_EXISTS) {
-        (@unsafe.Pointer.To<int32>(__ccgo_ptr(pResOut))).Value = libc.BoolInt32(0 == GoFuncCookie.Func<Func<ж<libc.TLS>, uintptr, uintptr, int32>>(_aSyscall[(int32)4].FpCurrent)(tls, zPath, bp) && (!((Tmode_t)((@unsafe.Pointer.To<Tstat>(__ccgo_ptr(bp))).Value.Fst_mode & libc.Uint32FromInt32(S_IFMT)) == libc.Uint32FromInt32(S_IFREG)) || (@unsafe.Pointer.To<Tstat>(__ccgo_ptr(bp))).Value.Fst_size > 0));
+        (@unsafe.Pointer.To<int32>(__ccgo_ptr(pResOut))).Value = libc.BoolInt32(0 == GoFuncCookie.Func<Func<ж<libc.TLS>, uintptr, uintptr, int32>>(_aSyscall[(int32)4].FpCurrent)(tls, zPath, bp) && (((__ccgo_ptr(bp)) is var evalᴛ1 && (libc.Uint32FromInt32(S_IFMT)) is var evalᴛ2 && (libc.Uint32FromInt32(S_IFREG)) is var evalᴛ3 && !((Tmode_t)((@unsafe.Pointer.To<Tstat>(evalᴛ1)).Value.Fst_mode & evalᴛ2) == evalᴛ3)) || (@unsafe.Pointer.To<Tstat>(__ccgo_ptr(bp))).Value.Fst_size > 0));
     } else {
-        var evalᴛ1 = __ccgo_ptr(pResOut);
-        var evalᴛ2 = libc.Int32FromInt32(W_OK);
-        var evalᴛ3 = libc.Int32FromInt32(R_OK);
-        (@unsafe.Pointer.To<int32>(evalᴛ1)).Value = libc.BoolInt32(GoFuncCookie.Func<Func<ж<libc.TLS>, uintptr, int32, int32>>(_aSyscall[(int32)2].FpCurrent)(tls, zPath, evalᴛ2 | evalᴛ3) == 0);
+        var evalᴛ4 = __ccgo_ptr(pResOut);
+        var evalᴛ5 = libc.Int32FromInt32(W_OK);
+        var evalᴛ6 = libc.Int32FromInt32(R_OK);
+        (@unsafe.Pointer.To<int32>(evalᴛ4)).Value = libc.BoolInt32(GoFuncCookie.Func<Func<ж<libc.TLS>, uintptr, int32, int32>>(_aSyscall[(int32)2].FpCurrent)(tls, zPath, evalᴛ5 | evalᴛ6) == 0);
     }
     r = SQLITE_OK;
 } catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } return r; }

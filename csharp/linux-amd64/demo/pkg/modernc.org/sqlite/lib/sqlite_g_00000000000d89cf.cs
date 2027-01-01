@@ -257,10 +257,12 @@ internal static void _autoAdjustDate(ref libc.TLS tls, uintptr p) {
     if (!((int32)(uint32)((uint8)(~@unsafe.Pointer.To<uint8>((@unsafe.Pointer)(p + 44)) & 0x1) >> 0) != 0) || (@unsafe.Pointer.To<TDateTime>((@unsafe.Pointer)p)).Value.FvalidJD != 0) {
         libc.SetBitFieldPtr8Uint32(p + 44, libc.Uint32FromInt32(0), 0, 0x1);
     } else {
-        if ((@unsafe.Pointer.To<TDateTime>((@unsafe.Pointer)p)).Value.Fs >= (float64)((int64)(-libc.Int32FromInt32(21086676)) * libc.Int64FromInt32(10000)) && (@unsafe.Pointer.To<TDateTime>((@unsafe.Pointer)p)).Value.Fs <= (float64)(libc.Int64FromInt32(25340230) * libc.Int64FromInt32(10000) + libc.Int64FromInt32(799))) {
+        var evalᴛ1 = libc.Int32FromInt32(21086676);
+        var evalᴛ2 = libc.Int64FromInt32(10000);
+        if ((@unsafe.Pointer.To<TDateTime>((@unsafe.Pointer)p)).Value.Fs >= (float64)((int64)(-evalᴛ1) * evalᴛ2) && ((libc.Int64FromInt32(25340230)) is var evalᴛ3 && (libc.Int64FromInt32(10000)) is var evalᴛ4 && (libc.Int64FromInt32(799)) is var evalᴛ5 && (@unsafe.Pointer.To<TDateTime>((@unsafe.Pointer)p)).Value.Fs <= (float64)(evalᴛ3 * evalᴛ4 + evalᴛ5))) {
             r = (float64)((@unsafe.Pointer.To<TDateTime>((@unsafe.Pointer)p)).Value.Fs * (float64)1000D) + (float64)2.1086676e+14D;
             _clearYMD_HMS_TZ(ref tls, (@unsafe.Pointer)p);
-            (@unsafe.Pointer.To<TDateTime>((@unsafe.Pointer)p)).Value.FiJD = (int64)(r + libc.Float64FromFloat64(0.5D));
+            (@unsafe.Pointer.To<TDateTime>((@unsafe.Pointer)p)).Value.FiJD = trunc<int64>(r + libc.Float64FromFloat64(0.5D));
             (@unsafe.Pointer.To<TDateTime>((@unsafe.Pointer)p)).Value.FvalidJD = (int8)1;
             libc.SetBitFieldPtr8Uint32(p + 44, libc.Uint32FromInt32(0), 0, 0x1);
         }
@@ -362,13 +364,13 @@ internal static void _computeJD(ж<libc.TLS> tls, uintptr p) {
     B = (int32)38 - A + A / (int32)4;
     X1 = (int32)36525 * (Y + (int32)4716) / (int32)100;
     X2 = (int32)306001 * (M + (int32)1) / (int32)10000;
-    (@unsafe.Pointer.To<TDateTime>((@unsafe.Pointer)p)).Value.FiJD = (int64)(float64)(((float64)(X1 + X2 + D + B) - libc.Float64FromFloat64(1524.5D)) * libc.Float64FromInt32(86400000));
+    (@unsafe.Pointer.To<TDateTime>((@unsafe.Pointer)p)).Value.FiJD = trunc<int64>((float64)(((float64)(X1 + X2 + D + B) - libc.Float64FromFloat64(1524.5D)) * libc.Float64FromInt32(86400000)));
     (@unsafe.Pointer.To<TDateTime>((@unsafe.Pointer)p)).Value.FvalidJD = (int8)1;
     if ((@unsafe.Pointer.To<TDateTime>((@unsafe.Pointer)p)).Value.FvalidHMS != 0) {
         var evalᴛ1 = __ccgo_ptr(p);
         var evalᴛ2 = libc.Float64FromInt32(1000);
         var evalᴛ3 = libc.Float64FromFloat64(0.5D);
-        (@unsafe.Pointer.To<Tsqlite3_int64>(evalᴛ1)).Value += (int64)((@unsafe.Pointer.To<TDateTime>((@unsafe.Pointer)p)).Value.Fh * (int32)3600000 + (@unsafe.Pointer.To<TDateTime>((@unsafe.Pointer)p)).Value.Fm * (int32)60000) + (int64)((float64)((@unsafe.Pointer.To<TDateTime>((@unsafe.Pointer)p)).Value.Fs * evalᴛ2) + evalᴛ3);
+        (@unsafe.Pointer.To<Tsqlite3_int64>(evalᴛ1)).Value += (int64)((@unsafe.Pointer.To<TDateTime>((@unsafe.Pointer)p)).Value.Fh * (int32)3600000 + (@unsafe.Pointer.To<TDateTime>((@unsafe.Pointer)p)).Value.Fm * (int32)60000) + trunc<int64>((float64)((@unsafe.Pointer.To<TDateTime>((@unsafe.Pointer)p)).Value.Fs * evalᴛ2) + evalᴛ3);
         if ((@unsafe.Pointer.To<TDateTime>((@unsafe.Pointer)p)).Value.Ftz != 0) {
             (@unsafe.Pointer.To<Tsqlite3_int64>(__ccgo_ptr(p))).Value -= (int64)((@unsafe.Pointer.To<TDateTime>((@unsafe.Pointer)p)).Value.Ftz * (int32)60000);
             (@unsafe.Pointer.To<TDateTime>((@unsafe.Pointer)p)).Value.FvalidYMD = 0;
@@ -406,13 +408,13 @@ internal static void _computeYMD(ж<libc.TLS> tls, uintptr p) {
             var evalᴛ1 = libc.Int64FromInt32(43200000);
             var evalᴛ2 = libc.Int64FromInt32(86400000);
             Z = (int32)(quo(((@unsafe.Pointer.To<TDateTime>((@unsafe.Pointer)p)).Value.FiJD + evalᴛ1), evalᴛ2));
-            alpha = (int32)(((float64)Z + libc.Float64FromFloat64(32044.75D)) / libc.Float64FromFloat64(36524.25D)) - (int32)52;
+            alpha = trunc<int32>(((float64)Z + libc.Float64FromFloat64(32044.75D)) / libc.Float64FromFloat64(36524.25D)) - (int32)52;
             A = Z + (int32)1 + alpha - (alpha + (int32)100) / (int32)4 + (int32)25;
             B = A + (int32)1524;
-            C = (int32)(((float64)B - libc.Float64FromFloat64(122.1D)) / libc.Float64FromFloat64(365.25D));
+            C = trunc<int32>(((float64)B - libc.Float64FromFloat64(122.1D)) / libc.Float64FromFloat64(365.25D));
             D = (int32)36525 * (C & (int32)32767) / (int32)100;
-            E = (int32)((float64)(B - D) / libc.Float64FromFloat64(30.6001D));
-            X1 = (int32)(float64)(libc.Float64FromFloat64(30.6001D) * (float64)E);
+            E = trunc<int32>((float64)(B - D) / libc.Float64FromFloat64(30.6001D));
+            X1 = trunc<int32>((float64)(libc.Float64FromFloat64(30.6001D) * (float64)E));
             (@unsafe.Pointer.To<TDateTime>((@unsafe.Pointer)p)).Value.FD = B - D - X1;
             if (E < (int32)14) {
                 v1 = E - (int32)1;
@@ -510,7 +512,7 @@ internal static void _datetimeFunc(ж<libc.TLS> tls, uintptr context, int32 argc
             var evalᴛ1 = libc.Float64FromFloat64(1000D);
             var evalᴛ2 = __ccgo_ptr(bp);
             var evalᴛ3 = libc.Float64FromFloat64(0.5D);
-            s = (int32)((float64)(evalᴛ1 * (@unsafe.Pointer.To<TDateTime>(evalᴛ2)).Value.Fs) + evalᴛ3);
+            s = trunc<int32>((float64)(evalᴛ1 * (@unsafe.Pointer.To<TDateTime>(evalᴛ2)).Value.Fs) + evalᴛ3);
             @unsafe.Pointer.ElementRef<int8>(__ccgo_ptr(bp + 48), (int32)18, 32) = (int8)((int32)'0' + s / (int32)10000 % (int32)10);
             @unsafe.Pointer.ElementRef<int8>(__ccgo_ptr(bp + 48), (int32)19, 32) = (int8)((int32)'0' + s / (int32)1000 % (int32)10);
             @unsafe.Pointer.ElementRef<int8>(__ccgo_ptr(bp + 48), (int32)20, 32) = (int8)'.';
@@ -520,7 +522,7 @@ internal static void _datetimeFunc(ж<libc.TLS> tls, uintptr context, int32 argc
             @unsafe.Pointer.ElementRef<int8>(__ccgo_ptr(bp + 48), (int32)24, 32) = 0;
             n = (int32)24;
         } else {
-            s = (int32)(@unsafe.Pointer.To<TDateTime>(__ccgo_ptr(bp))).Value.Fs;
+            s = trunc<int32>((@unsafe.Pointer.To<TDateTime>(__ccgo_ptr(bp))).Value.Fs);
             @unsafe.Pointer.ElementRef<int8>(__ccgo_ptr(bp + 48), (int32)18, 32) = (int8)((int32)'0' + s / (int32)10 % (int32)10);
             @unsafe.Pointer.ElementRef<int8>(__ccgo_ptr(bp + 48), (int32)19, 32) = (int8)((int32)'0' + s % (int32)10);
             @unsafe.Pointer.ElementRef<int8>(__ccgo_ptr(bp + 48), (int32)20, 32) = 0;
@@ -1399,7 +1401,7 @@ internal static void _setRawDateNumber(ref libc.TLS tls, uintptr p, float64 r) {
     (@unsafe.Pointer.To<TDateTime>((@unsafe.Pointer)p)).Value.Fs = r;
     libc.SetBitFieldPtr8Uint32(p + 44, libc.Uint32FromInt32(1), 0, 0x1);
     if (r >= (float64)0D && r < (float64)5.3734845e+06D) {
-        (@unsafe.Pointer.To<TDateTime>((@unsafe.Pointer)p)).Value.FiJD = (int64)((float64)(r * libc.Float64FromFloat64(8.64e+07D)) + libc.Float64FromFloat64(0.5D));
+        (@unsafe.Pointer.To<TDateTime>((@unsafe.Pointer)p)).Value.FiJD = trunc<int64>((float64)(r * libc.Float64FromFloat64(8.64e+07D)) + libc.Float64FromFloat64(0.5D));
         (@unsafe.Pointer.To<TDateTime>((@unsafe.Pointer)p)).Value.FvalidJD = (int8)1;
     }
 }
@@ -1939,7 +1941,7 @@ internal static void _timeFunc(ж<libc.TLS> tls, uintptr context, int32 argc, ui
             var evalᴛ1 = libc.Float64FromFloat64(1000D);
             var evalᴛ2 = __ccgo_ptr(bp);
             var evalᴛ3 = libc.Float64FromFloat64(0.5D);
-            s = (int32)((float64)(evalᴛ1 * (@unsafe.Pointer.To<TDateTime>(evalᴛ2)).Value.Fs) + evalᴛ3);
+            s = trunc<int32>((float64)(evalᴛ1 * (@unsafe.Pointer.To<TDateTime>(evalᴛ2)).Value.Fs) + evalᴛ3);
             @unsafe.Pointer.ElementRef<int8>(__ccgo_ptr(bp + 48), (int32)6, 16) = (int8)((int32)'0' + s / (int32)10000 % (int32)10);
             @unsafe.Pointer.ElementRef<int8>(__ccgo_ptr(bp + 48), (int32)7, 16) = (int8)((int32)'0' + s / (int32)1000 % (int32)10);
             @unsafe.Pointer.ElementRef<int8>(__ccgo_ptr(bp + 48), (int32)8, 16) = (int8)'.';
@@ -1949,7 +1951,7 @@ internal static void _timeFunc(ж<libc.TLS> tls, uintptr context, int32 argc, ui
             @unsafe.Pointer.ElementRef<int8>(__ccgo_ptr(bp + 48), (int32)12, 16) = 0;
             n = (int32)12;
         } else {
-            s = (int32)(@unsafe.Pointer.To<TDateTime>(__ccgo_ptr(bp))).Value.Fs;
+            s = trunc<int32>((@unsafe.Pointer.To<TDateTime>(__ccgo_ptr(bp))).Value.Fs);
             @unsafe.Pointer.ElementRef<int8>(__ccgo_ptr(bp + 48), (int32)6, 16) = (int8)((int32)'0' + s / (int32)10 % (int32)10);
             @unsafe.Pointer.ElementRef<int8>(__ccgo_ptr(bp + 48), (int32)7, 16) = (int8)((int32)'0' + s % (int32)10);
             @unsafe.Pointer.ElementRef<int8>(__ccgo_ptr(bp + 48), (int32)8, 16) = 0;

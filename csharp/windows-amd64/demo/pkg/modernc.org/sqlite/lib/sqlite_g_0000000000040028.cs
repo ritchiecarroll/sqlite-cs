@@ -9,7 +9,7 @@ partial class sqlite3_package {
 internal partial struct _sqlite3Fts5IndexReinit__ᴛ1 /*dyn*/ {
     public /*[0][48]*/ array<array<Tu8>> FtmpSpace = new(0, () => new(48));
     public TFts5Structure FsFts;
-    public array<byte> F__ccgo_pad2 = new(16);
+    public array<Δbyte> F__ccgo_pad2 = new(16);
 }
 
 internal static int32 /*r*/ _sqlite3Fts5IndexReinit(ж<libc.TLS> tls, uintptr p) { int32 r = default; GoFrame ᒐ = default; try {

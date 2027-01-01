@@ -18,7 +18,7 @@ internal static uintptr /*r*/ _findReusableFd(ж<libc.TLS> tls, uintptr zPath, i
     _unixEnterMutex(tls);
     if (_inodeList != (uintptr)0 && 0 == GoFuncCookie.Func<Func<ж<libc.TLS>, uintptr, uintptr, int32>>(_aSyscall[(int32)4].FpCurrent)(tls, zPath, bp)) {
         pInode = _inodeList;
-        while (pInode != 0 && ((@unsafe.Pointer.To<TunixInodeInfo>((@unsafe.Pointer)pInode)).Value.FfileId.Fdev != (@unsafe.Pointer.To<Tstat>(__ccgo_ptr(bp))).Value.Fst_dev || (@unsafe.Pointer.To<TunixInodeInfo>((@unsafe.Pointer)pInode)).Value.FfileId.Fino != (@unsafe.Pointer.To<Tstat>(__ccgo_ptr(bp))).Value.Fst_ino)) {
+        while (pInode != 0 && (((__ccgo_ptr(bp)) is var evalᴛ1 && (@unsafe.Pointer.To<TunixInodeInfo>((@unsafe.Pointer)pInode)).Value.FfileId.Fdev != (@unsafe.Pointer.To<Tstat>(evalᴛ1)).Value.Fst_dev) || ((__ccgo_ptr(bp)) is var evalᴛ2 && (@unsafe.Pointer.To<TunixInodeInfo>((@unsafe.Pointer)pInode)).Value.FfileId.Fino != (@unsafe.Pointer.To<Tstat>(evalᴛ2)).Value.Fst_ino))) {
             pInode = (@unsafe.Pointer.To<TunixInodeInfo>((@unsafe.Pointer)pInode)).Value.FpNext;
         }
         if (pInode != 0) {

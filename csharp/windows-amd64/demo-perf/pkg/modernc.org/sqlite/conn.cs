@@ -274,7 +274,7 @@ internal static (slice<ColumnInfo>, error err) ColumnInfo⁔(/*this*/ ж<conn> �
         (_ᴛ1, err) = (default, default); goto ᒐdone;
     }
     defer([GoFunc("(*conn).ColumnInfo.func1")] () => {
-        var e = Ꮡc.Value.finalize(pstmt); if (Ꮡerr.ValueSlot == nil) {
+        var e = Ꮡc.finalize(pstmt); if (Ꮡerr.ValueSlot == nil) {
             Ꮡerr.ValueSlot = e;
         }
     }, ref ᒐ);
@@ -367,9 +367,9 @@ internal static error retry⁔(/*this*/ ж<conn> Ꮡc, uintptr pstmt) {
         });
     }
 
-    Ꮡc.ᏑwaitingForLock.Store(true);
+    Ꮡc.waitingForLock.Store(true);
     m.of(mutex.ᏑMutex).Lock();
-    Ꮡc.ᏑwaitingForLock.Store(false);
+    Ꮡc.waitingForLock.Store(false);
 
     if (stop != nil && !stop()) {
         ᐸꟷ(ctxWakeDone);
@@ -401,8 +401,8 @@ internal static (slice<cBinding> allocs, error err) bind⁔(/*this*/ ж<conn> �
             return;
         }
 
-        Ꮡc.Value.clearBindings(pstmt, allocs);
-        Ꮡc.Value.freeAllocs(allocs);
+        Ꮡc.clearBindings(pstmt, allocs);
+        Ꮡc.freeAllocs(allocs);
         allocs = default;
     }, ref ᒐ);
 
@@ -673,8 +673,8 @@ internal static (uintptr pstmt, error err) prepareV2⁔(/*this*/ ж<conn> Ꮡc, 
     uintptr ppstmt = default, pptail = default;
 
     defer([GoFunc("(*conn).prepareV2.func1")] () => {
-        Ꮡc.Value.free(ppstmt);
-        Ꮡc.Value.free(pptail);
+        Ꮡc.free(ppstmt);
+        Ꮡc.free(pptail);
     }, ref ᒐ);
 
     (ppstmt, err) = c.malloc((nint)ptrSize); if (err != nil) {
@@ -736,13 +736,13 @@ internal static (uintptr, error) openV2⁔(/*this*/ ж<conn> Ꮡc, @string name,
 
     defer([GoFunc("(*conn).openV2.func1")] () => {
         if (p != 0) {
-            Ꮡc.Value.free(p);
+            Ꮡc.free(p);
         }
         if (s != 0) {
-            Ꮡc.Value.free(s);
+            Ꮡc.free(s);
         }
         if (vfs != 0) {
-            Ꮡc.Value.free(vfs);
+            Ꮡc.free(vfs);
         }
     }, ref ᒐ);
 
@@ -995,7 +995,7 @@ internal static (driver.Result dr, error err) Exec⁔(/*this*/ ж<conn> Ꮡc, @s
     if (dmesgs) {
         var argsʗ1 = args;
         defer([GoFunc("(*conn).Exec.func1")] () => {
-            dmesg("conn %p, query %q, args %v: (driver.Result %p, err %v)", Ꮡc.OrTypedNil(), query, argsʗ1, dr, err);
+            dmesg("conn %p, query %q, args %v: (driver.Result %p, err %v)", Ꮡc.OrTypedNil(), query, global::go.golib.DeclaredType.Of(argsʗ1, typeof(slice<go.database.sql.driver_package.Valueᴅ>)), dr, err);
         }, ref ᒐ);
     }
     (dr, err) = Ꮡc.exec(context.Background(), query, toNamedValues(args));
@@ -1094,7 +1094,7 @@ internal static (driver.Rows dr, error err) Query⁔(/*this*/ ж<conn> Ꮡc, @st
     if (dmesgs) {
         var argsʗ1 = args;
         defer([GoFunc("(*conn).Query.func1")] () => {
-            dmesg("conn %p, query %q, args %v: (driver.Rows %p, err %v)", Ꮡc.OrTypedNil(), query, argsʗ1, dr, err);
+            dmesg("conn %p, query %q, args %v: (driver.Rows %p, err %v)", Ꮡc.OrTypedNil(), query, global::go.golib.DeclaredType.Of(argsʗ1, typeof(slice<go.database.sql.driver_package.Valueᴅ>)), dr, err);
         }, ref ᒐ);
     }
     (dr, err) = Ꮡc.query(context.Background(), query, toNamedValues(args));

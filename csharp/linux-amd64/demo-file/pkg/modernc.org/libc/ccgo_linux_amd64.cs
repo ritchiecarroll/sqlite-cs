@@ -1003,7 +1003,11 @@ internal static float64 /*r*/ ___frexp_exp(ж<TLS> tls, float64 x, @unsafe.Point
     _ = v1;
     exp_x = Xexp(tls, x - _kln2);
     hx = (uint32)((builtin.bitcast<float64, Tuint64_t>(exp_x) >> (int)((int32)32)));
-    (@unsafe.Pointer.To<int32>(expt)).Value = Int32FromUint32((hx >> (int)(Int32FromInt32(20))) - Uint32FromInt32(Int32FromInt32(0x3ff) + Int32FromInt32(1023)) + _k);
+    var evalᴛ1 = Int32FromInt32(20);
+    var evalᴛ2 = Int32FromInt32(0x3ff);
+    var evalᴛ3 = Int32FromInt32(1023);
+    var evalᴛ4 = Uint32FromInt32(evalᴛ2 + evalᴛ3);
+    (@unsafe.Pointer.To<int32>(expt)).Value = Int32FromUint32((hx >> (int)(evalᴛ1)) - evalᴛ4 + _k);
     v1 = ((uint64)((Tuint32_t)((Tuint32_t)(hx & Uint32FromInt32(0xfffff)) | Uint32FromInt32((Int32FromInt32(0x3ff) + Int32FromInt32(1023)).Lsh((int64)(Int32FromInt32(20))))))).Lsh((int64)(Int32FromInt32(32))) | (uint64)(uint32)(builtin.bitcast<float64, Tuint64_t>(exp_x));
     exp_x = builtin.bitcast<Tuint64_t, float64>(v1);
     return exp_x;
@@ -1038,10 +1042,22 @@ public static partial complex128 /*r*/ X__ldexp_cexp(ж<TLS> tls, complex128 zʗ
     exp_x = ___frexp_exp(tls, x, @unsafe.Pointer.FromPinnedBox(Ꮡex_expt));
     expt = expt + ex_expt;
     half_expt = expt / (int32)2;
-    v1 = Uint64FromInt32((Int32FromInt32(0x3ff) + half_expt).Lsh((int64)(Int32FromInt32(20)))).Lsh((int64)(Int32FromInt32(32))) | (uint64)Uint32FromInt32(Int32FromInt32(0));
+    var evalᴛ2 = Int32FromInt32(0x3ff);
+    var evalᴛ3 = Int32FromInt32(20);
+    var evalᴛ4 = Uint64FromInt32((evalᴛ2 + half_expt).Lsh((int64)(evalᴛ3)));
+    var evalᴛ5 = Int32FromInt32(32);
+    var evalᴛ6 = Int32FromInt32(0);
+    var evalᴛ7 = Uint32FromInt32(evalᴛ6);
+    v1 = evalᴛ4.Lsh((int64)(evalᴛ5)) | (uint64)evalᴛ7;
     scale1 = builtin.bitcast<Tuint64_t, float64>(v1);
     half_expt = expt - half_expt;
-    v1 = Uint64FromInt32((Int32FromInt32(0x3ff) + half_expt).Lsh((int64)(Int32FromInt32(20)))).Lsh((int64)(Int32FromInt32(32))) | (uint64)Uint32FromInt32(Int32FromInt32(0));
+    var evalᴛ8 = Int32FromInt32(0x3ff);
+    var evalᴛ9 = Int32FromInt32(20);
+    var evalᴛ10 = Uint64FromInt32((evalᴛ8 + half_expt).Lsh((int64)(evalᴛ9)));
+    var evalᴛ11 = Int32FromInt32(32);
+    var evalᴛ12 = Int32FromInt32(0);
+    var evalᴛ13 = Uint32FromInt32(evalᴛ12);
+    v1 = evalᴛ10.Lsh((int64)(evalᴛ11)) | (uint64)evalᴛ13;
     scale2 = builtin.bitcast<Tuint64_t, float64>(v1);
     v3.Assign(new array<float64>(2){
         [0] = (float64)((float64)((float64)(Xcos(tls, y) * exp_x) * scale1) * scale2),
@@ -1061,7 +1077,11 @@ internal static float32 /*r*/ ___frexp_expf(ж<TLS> tls, float32 x, @unsafe.Poin
     _ = v1;
     exp_x = Xexpf(tls, x - _kln21);
     hx = builtin.bitcast<float32, Tuint32_t>(exp_x);
-    (@unsafe.Pointer.To<int32>(expt)).Value = Int32FromUint32((hx >> (int)(Int32FromInt32(23))) - Uint32FromInt32(Int32FromInt32(0x7f) + Int32FromInt32(127)) + _k1);
+    var evalᴛ1 = Int32FromInt32(23);
+    var evalᴛ2 = Int32FromInt32(0x7f);
+    var evalᴛ3 = Int32FromInt32(127);
+    var evalᴛ4 = Uint32FromInt32(evalᴛ2 + evalᴛ3);
+    (@unsafe.Pointer.To<int32>(expt)).Value = Int32FromUint32((hx >> (int)(evalᴛ1)) - evalᴛ4 + _k1);
     v1 = (Tuint32_t)((Tuint32_t)(hx & (uint32)0x7fffff) | Uint32FromInt32((Int32FromInt32(0x7f) + Int32FromInt32(127)).Lsh((int64)(Int32FromInt32(23)))));
     exp_x = builtin.bitcast<Tuint32_t, float32>(v1);
     return exp_x;
@@ -1510,7 +1530,7 @@ internal static float64 /*r*/ __redupi(ref TLS tls, float64 x) {
     } else {
         t = t - (float64)0.5D;
     }
-    i = (int64)t;
+    i = trunc<int64>(t);
     t = (float64)i;
     t = x - (float64)(t * _DP1) - (float64)(t * _DP2) - (float64)(t * _DP3);
     return t;
@@ -1575,7 +1595,7 @@ internal static float32 /*r*/ __redupif(ref TLS tls, float32 xx) {
     } else {
         t = t - Float32FromFloat32(0.5F);
     }
-    i = (int64)t;
+    i = trunc<int64>(t);
     t = (float32)i;
     t = (float32)((float64)x - (float64)((float64)t * _DP11) - (float64)((float64)t * _DP21) - (float64)((float64)t * _DP31));
     return t;
@@ -2397,13 +2417,17 @@ public static partial complex128 /*r*/ Xcproj(ж<TLS> tls, complex128 zʗp) { co
     v1 = ~Ꮡ__u.Reinterpret<Xcproj___u, uint64>();
     goto _2;
 _2:;
-    v5 = BoolInt32((v1 & ((((uint64)0 - Uint64FromUint64(1))).Rsh((int64)(Int32FromInt32(1))))) == Uint64FromUint64(0x7ff).Lsh((int64)(Int32FromInt32(52)))) != 0; if (!v5) {
+    var evalᴛ2 = Uint64FromUint64(1);
+    var evalᴛ3 = Int32FromInt32(1);
+    var evalᴛ4 = Uint64FromUint64(0x7ff);
+    var evalᴛ5 = Int32FromInt32(52);
+    v5 = BoolInt32((v1 & ((((uint64)0 - evalᴛ2)).Rsh((int64)(evalᴛ3)))) == evalᴛ4.Lsh((int64)(evalᴛ5))) != 0; if (!v5) {
         (Ꮡ__u.Reinterpret<Xcproj___u, float64>()).Value = +@unsafe.Pointer.ElementRef<float64>(@unsafe.Pointer.FromPinnedBox(Ꮡz), (int32)1, 2);
         v3 = ~Ꮡ__u.Reinterpret<Xcproj___u, uint64>();
         goto _4;
 _4:;
     }
-    if (v5 || BoolInt32((v3 & ((((uint64)0 - Uint64FromUint64(1))).Rsh((int64)(Int32FromInt32(1))))) == Uint64FromUint64(0x7ff).Lsh((int64)(Int32FromInt32(52)))) != 0) {
+    if (v5 || ((Uint64FromUint64(1)) is var evalᴛ6 && (Int32FromInt32(1)) is var evalᴛ7 && (Uint64FromUint64(0x7ff)) is var evalᴛ8 && (Int32FromInt32(52)) is var evalᴛ9 && BoolInt32((v3 & ((((uint64)0 - evalᴛ6)).Rsh((int64)(evalᴛ7)))) == evalᴛ8.Lsh((int64)(evalᴛ9))) != 0)) {
         v6.Assign(new array<float64>(2){
             [0] = (float64)X__builtin_inff(tls),
             [1] = Xcopysign(tls, (float64)0D, +@unsafe.Pointer.ElementRef<float64>(@unsafe.Pointer.FromPinnedBox(Ꮡz), (int32)1, 2))
@@ -2877,7 +2901,11 @@ public static partial complex128 /*r*/ Xcsqrt(ж<TLS> tls, complex128 zʗp) { co
     v2 = ~Ꮡ__u.Reinterpret<Xcsqrt___u, uint64>();
     goto _3;
 _3:
-    if (BoolInt32((v2 & ((((uint64)0 - Uint64FromUint64(1))).Rsh((int64)(Int32FromInt32(1))))) == Uint64FromUint64(0x7ff).Lsh((int64)(Int32FromInt32(52)))) != 0) {
+    var evalᴛ3 = Uint64FromUint64(1);
+    var evalᴛ4 = Int32FromInt32(1);
+    var evalᴛ5 = Uint64FromUint64(0x7ff);
+    var evalᴛ6 = Int32FromInt32(52);
+    if (BoolInt32((v2 & ((((uint64)0 - evalᴛ3)).Rsh((int64)(evalᴛ4)))) == evalᴛ5.Lsh((int64)(evalᴛ6))) != 0) {
         v1.Assign(new array<float64>(2){
             [0] = (float64)X__builtin_inff(tls),
             [1] = b
@@ -2888,7 +2916,11 @@ _3:
     v2 = ~Ꮡ__u.Reinterpret<Xcsqrt___u, uint64>();
     goto _6;
 _6:
-    if (BoolInt32((v2 & ((((uint64)0 - Uint64FromUint64(1))).Rsh((int64)(Int32FromInt32(1))))) > Uint64FromUint64(0x7ff).Lsh((int64)(Int32FromInt32(52)))) != 0) {
+    var evalᴛ7 = Uint64FromUint64(1);
+    var evalᴛ8 = Int32FromInt32(1);
+    var evalᴛ9 = Uint64FromUint64(0x7ff);
+    var evalᴛ10 = Int32FromInt32(52);
+    if (BoolInt32((v2 & ((((uint64)0 - evalᴛ7)).Rsh((int64)(evalᴛ8)))) > evalᴛ9.Lsh((int64)(evalᴛ10))) != 0) {
         t = (b - b) / (b - b);
         v1.Assign(new array<float64>(2){
             [0] = a,
@@ -2900,7 +2932,11 @@ _6:
     v2 = ~Ꮡ__u.Reinterpret<Xcsqrt___u, uint64>();
     goto _9;
 _9:
-    if (BoolInt32((v2 & ((((uint64)0 - Uint64FromUint64(1))).Rsh((int64)(Int32FromInt32(1))))) == Uint64FromUint64(0x7ff).Lsh((int64)(Int32FromInt32(52)))) != 0) {
+    var evalᴛ11 = Uint64FromUint64(1);
+    var evalᴛ12 = Int32FromInt32(1);
+    var evalᴛ13 = Uint64FromUint64(0x7ff);
+    var evalᴛ14 = Int32FromInt32(52);
+    if (BoolInt32((v2 & ((((uint64)0 - evalᴛ11)).Rsh((int64)(evalᴛ12)))) == evalᴛ13.Lsh((int64)(evalᴛ14))) != 0) {
         (Ꮡ__u.Reinterpret<Xcsqrt___u, float64>()).Value = a;
         v5 = ~Ꮡ__u.Reinterpret<Xcsqrt___u, uint64>();
         goto _11;
@@ -3171,16 +3207,20 @@ public static partial complex128 /*r*/ Xctanh(ж<TLS> tls, complex128 zʗp) { co
         v6 = ~Ꮡ__u.Reinterpret<Xctanh___u, uint64>();
         goto _7;
 _7:
-        if (BoolInt32((v6 & ((((uint64)0 - Uint64FromUint64(1))).Rsh((int64)(Int32FromInt32(1))))) == Uint64FromUint64(0x7ff).Lsh((int64)(Int32FromInt32(52)))) != 0) {
+        var evalᴛ2 = Uint64FromUint64(1);
+        var evalᴛ3 = Int32FromInt32(1);
+        var evalᴛ4 = Uint64FromUint64(0x7ff);
+        var evalᴛ5 = Int32FromInt32(52);
+        if (BoolInt32((v6 & ((((uint64)0 - evalᴛ2)).Rsh((int64)(evalᴛ3)))) == evalᴛ4.Lsh((int64)(evalᴛ5))) != 0) {
             v2 = y;
         } else {
             v2 = (float64)(Xsin(tls, y) * Xcos(tls, y));
         }
-        var evalᴛ2 = Float64FromInt32(0);
-        var evalᴛ3 = Xcopysign(tls, evalᴛ2, v2);
+        var evalᴛ6 = Float64FromInt32(0);
+        var evalᴛ7 = Xcopysign(tls, evalᴛ6, v2);
         v1.Assign(new array<float64>(2){
             [0] = x,
-            [1] = evalᴛ3
+            [1] = evalᴛ7
         });
         r = ~Ꮡv1.Reinterpret<array<float64>, complex128>(); goto ᒐdone;
     }
@@ -3188,7 +3228,11 @@ _7:
     v6 = ~Ꮡ__u.Reinterpret<Xctanh___u, uint64>();
     goto _9;
 _9:
-    if (!(BoolInt32((v6 & ((((uint64)0 - Uint64FromUint64(1))).Rsh((int64)(Int32FromInt32(1))))) < Uint64FromUint64(0x7ff).Lsh((int64)(Int32FromInt32(52)))) != 0)) {
+    var evalᴛ8 = Uint64FromUint64(1);
+    var evalᴛ9 = Int32FromInt32(1);
+    var evalᴛ10 = Uint64FromUint64(0x7ff);
+    var evalᴛ11 = Int32FromInt32(52);
+    if (!(BoolInt32((v6 & ((((uint64)0 - evalᴛ8)).Rsh((int64)(evalᴛ9)))) < evalᴛ10.Lsh((int64)(evalᴛ11))) != 0)) {
         if (x != 0D) {
             v2 = y - y;
         } else {
@@ -8538,7 +8582,9 @@ internal static void _BF_swap(ref TLS tls, uintptr x, int32 count) {
     if (~Ꮡv1.Reinterpret<int32, int8>() != 0) {
         for (;;) {
             tmp = ~@unsafe.Pointer.To<TBF_word>(__ccgo_ptr(x));
-            tmp = (TBF_word)(tmp << (int)(Int32FromInt32(16)) | tmp >> (int)(Int32FromInt32(16)));
+            var evalᴛ1 = Int32FromInt32(16);
+            var evalᴛ2 = Int32FromInt32(16);
+            tmp = (TBF_word)(tmp << (int)(evalᴛ1) | tmp >> (int)(evalᴛ2));
             v4 = x;
             x += 4;
             (@unsafe.Pointer.To<TBF_word>(__ccgo_ptr(v4))).Value = (TBF_word)((TBF_word)(tmp & (uint32)0x00FF00FF) << (int)((int32)8) | (TBF_word)(tmp >> (int)(Int32FromInt32(8)) & (uint32)0x00FF00FF));
@@ -8676,10 +8722,10 @@ _4:;
         var evalᴛ7 = __ccgo_ptr(bp);
         var evalᴛ8 = __ccgo_ptr(bp);
         diff = (TBF_word)(diff | ((TBF_word)(@unsafe.Pointer.ElementRef<TBF_word>(evalᴛ7, 0, 2) ^ @unsafe.Pointer.ElementRef<TBF_word>(evalᴛ8, (int32)1, 2))));
-        (@unsafe.Pointer.To<TBF_word>(@unsafe.Add(expanded, (uintptr)i * 4))).Value = @unsafe.Pointer.ElementRef<TBF_word>(__ccgo_ptr(bp), (nint)(bug), 2);
+        (@unsafe.Pointer.To<TBF_word>(@unsafe.Add(expanded, (uintptr)i * 4))).Value = @unsafe.Pointer.ElementRef<TBF_word>(__ccgo_ptr(bp), bug, 2);
         var evalᴛ9 = __ccgo_ptr((uintptr)Ꮡ_BF_init_state + (uintptr)i * 4);
         var evalᴛ10 = __ccgo_ptr(bp);
-        (@unsafe.Pointer.To<TBF_word>(@unsafe.Add(initial, (uintptr)i * 4))).Value = (TBF_word)(~@unsafe.Pointer.To<TBF_word>(evalᴛ9) ^ @unsafe.Pointer.ElementRef<TBF_word>(evalᴛ10, (nint)(bug), 2));
+        (@unsafe.Pointer.To<TBF_word>(@unsafe.Add(initial, (uintptr)i * 4))).Value = (TBF_word)(~@unsafe.Pointer.To<TBF_word>(evalᴛ9) ^ @unsafe.Pointer.ElementRef<TBF_word>(evalᴛ10, bug, 2));
         goto _2;
 _2:;
         i = i + 1;
@@ -8731,39 +8777,39 @@ internal static uintptr /*r*/ _BF_crypt(ж<TLS> tls, uintptr key, uintptr settin
     _ = tmp3;
     _ = tmp4;
     _ = v1;
-    if ((int32)(~@unsafe.Pointer.To<int8>(__ccgo_ptr(setting))) != (int32)'$' || (int32)(~@unsafe.Pointer.To<int8>(__ccgo_ptr(setting + 1))) != (int32)'2' || Uint32FromInt32((int32)(~@unsafe.Pointer.To<int8>(__ccgo_ptr(setting + 2))) - (int32)'a') > (uint32)25 || !(_flags_by_subtype[(int32)(~@unsafe.Pointer.To<int8>(__ccgo_ptr(setting + 2))) - (int32)'a'] != 0) || (int32)(~@unsafe.Pointer.To<int8>(__ccgo_ptr(setting + 3))) != (int32)'$' || Uint32FromInt32((int32)(~@unsafe.Pointer.To<int8>(__ccgo_ptr(setting + 4))) - (int32)'0') > (uint32)1 || Uint32FromInt32((int32)(~@unsafe.Pointer.To<int8>(__ccgo_ptr(setting + 5))) - (int32)'0') > (uint32)9 || (int32)(~@unsafe.Pointer.To<int8>(__ccgo_ptr(setting + 6))) != (int32)'$') {
+    if ((int32)(~@unsafe.Pointer.To<int8>(__ccgo_ptr(setting))) != (int32)'$' || (int32)(~@unsafe.Pointer.To<int8>(__ccgo_ptr(setting + 1))) != (int32)'2' || Uint32FromInt32((int32)(~@unsafe.Pointer.To<int8>(__ccgo_ptr(setting + 2))) - (int32)'a') > (uint32)25 || ((__ccgo_ptr(setting + 2)) is var evalᴛ1 && !(_flags_by_subtype[(int32)(~@unsafe.Pointer.To<int8>(evalᴛ1)) - (int32)'a'] != 0)) || (int32)(~@unsafe.Pointer.To<int8>(__ccgo_ptr(setting + 3))) != (int32)'$' || Uint32FromInt32((int32)(~@unsafe.Pointer.To<int8>(__ccgo_ptr(setting + 4))) - (int32)'0') > (uint32)1 || Uint32FromInt32((int32)(~@unsafe.Pointer.To<int8>(__ccgo_ptr(setting + 5))) - (int32)'0') > (uint32)9 || (int32)(~@unsafe.Pointer.To<int8>(__ccgo_ptr(setting + 6))) != (int32)'$') {
         r = UintptrFromInt32(0); goto ᒐdone;
     }
-    var evalᴛ1 = Uint32FromInt32(1);
-    var evalᴛ2 = __ccgo_ptr(setting + 4);
-    var evalᴛ3 = __ccgo_ptr(setting + 5);
-    count = evalᴛ1.Lsh((int64)(((int32)(~@unsafe.Pointer.To<int8>(evalᴛ2)) - (int32)'0') * (int32)10 + ((int32)(~@unsafe.Pointer.To<int8>(evalᴛ3)) - (int32)'0')));
+    var evalᴛ2 = Uint32FromInt32(1);
+    var evalᴛ3 = __ccgo_ptr(setting + 4);
+    var evalᴛ4 = __ccgo_ptr(setting + 5);
+    count = evalᴛ2.Lsh((int64)(((int32)(~@unsafe.Pointer.To<int8>(evalᴛ3)) - (int32)'0') * (int32)10 + ((int32)(~@unsafe.Pointer.To<int8>(evalᴛ4)) - (int32)'0')));
     if (count < min || _BF_decode(ref (tls).DerefOrNull(), bp + 4240, setting + 7, (int32)16) != 0) {
         r = UintptrFromInt32(0); goto ᒐdone;
     }
     _BF_swap(ref (tls).DerefOrNull(), bp + 4240, (int32)4);
-    var evalᴛ4 = __ccgo_ptr(bp + 4168);
-    var evalᴛ5 = __ccgo_ptr(bp);
-    var evalᴛ6 = __ccgo_ptr(setting + 2);
-    _BF_set_key(tls, key, evalᴛ4, evalᴛ5, _flags_by_subtype[(int32)(~@unsafe.Pointer.To<int8>(evalᴛ6)) - (int32)'a']);
+    var evalᴛ5 = __ccgo_ptr(bp + 4168);
+    var evalᴛ6 = __ccgo_ptr(bp);
+    var evalᴛ7 = __ccgo_ptr(setting + 2);
+    _BF_set_key(tls, key, evalᴛ5, evalᴛ6, _flags_by_subtype[(int32)(~@unsafe.Pointer.To<int8>(evalᴛ7)) - (int32)'a']);
     Xmemcpy(tls, bp + 72, (uintptr)Ꮡ_BF_init_state + 72, (uint64)4096);
     L = (uint32)0;
     R = (uint32)0;
     ptr = bp;
     for (var cond = true; cond; cond = (int32)1 != 0) {
-        var evalᴛ7 = __ccgo_ptr(bp);
-        var evalᴛ8 = __ccgo_ptr(bp + 4240);
-        var evalᴛ9 = __ccgo_ptr(bp + 4240 + 1 * 4);
-        L = _BF_encrypt(ref (tls).DerefOrNull(), evalᴛ7, (TBF_word)(L ^ ~@unsafe.Pointer.To<TBF_word>(evalᴛ8)), (TBF_word)(R ^ ~@unsafe.Pointer.To<TBF_word>(evalᴛ9)), ptr, (@unsafe.Pointer)ptr);
+        var evalᴛ8 = __ccgo_ptr(bp);
+        var evalᴛ9 = __ccgo_ptr(bp + 4240);
+        var evalᴛ10 = __ccgo_ptr(bp + 4240 + 1 * 4);
+        L = _BF_encrypt(ref (tls).DerefOrNull(), evalᴛ8, (TBF_word)(L ^ ~@unsafe.Pointer.To<TBF_word>(evalᴛ9)), (TBF_word)(R ^ ~@unsafe.Pointer.To<TBF_word>(evalᴛ10)), ptr, (@unsafe.Pointer)ptr);
         R = ~@unsafe.Pointer.To<TBF_word>(__ccgo_ptr(ptr + UintptrFromInt32(1) * 4));
         ptr = ptr + (uintptr)2 * 4;
         if (ptr >= bp + (uintptr)(Int32FromInt32(BF_N) + Int32FromInt32(2) + Int32FromInt32(4) * Int32FromInt32(0x100)) * 4) {
             break;
         }
-        var evalᴛ10 = __ccgo_ptr(bp);
-        var evalᴛ11 = __ccgo_ptr(bp + 4240 + 2 * 4);
-        var evalᴛ12 = __ccgo_ptr(bp + 4240 + 3 * 4);
-        L = _BF_encrypt(ref (tls).DerefOrNull(), evalᴛ10, (TBF_word)(L ^ ~@unsafe.Pointer.To<TBF_word>(evalᴛ11)), (TBF_word)(R ^ ~@unsafe.Pointer.To<TBF_word>(evalᴛ12)), ptr, (@unsafe.Pointer)ptr);
+        var evalᴛ11 = __ccgo_ptr(bp);
+        var evalᴛ12 = __ccgo_ptr(bp + 4240 + 2 * 4);
+        var evalᴛ13 = __ccgo_ptr(bp + 4240 + 3 * 4);
+        L = _BF_encrypt(ref (tls).DerefOrNull(), evalᴛ11, (TBF_word)(L ^ ~@unsafe.Pointer.To<TBF_word>(evalᴛ12)), (TBF_word)(R ^ ~@unsafe.Pointer.To<TBF_word>(evalᴛ13)), ptr, (@unsafe.Pointer)ptr);
         R = ~@unsafe.Pointer.To<TBF_word>(__ccgo_ptr(ptr + UintptrFromInt32(1) * 4));
         ptr = ptr + (uintptr)2 * 4;
     }
@@ -8773,12 +8819,12 @@ internal static uintptr /*r*/ _BF_crypt(ж<TLS> tls, uintptr key, uintptr settin
             if (!(i < Int32FromInt32(BF_N) + Int32FromInt32(2))) {
                 break;
             }
-            var evalᴛ13 = __ccgo_ptr(bp + (uintptr)i * 4);
-            var evalᴛ14 = __ccgo_ptr(bp + 4168 + (uintptr)i * 4);
-            (@unsafe.Pointer.To<TBF_word>(evalᴛ13)).Value ^= (@unsafe.Pointer.To<TBF_word>(evalᴛ14)).Value;
-            var evalᴛ15 = __ccgo_ptr(bp + (uintptr)(i + (int32)1) * 4);
-            var evalᴛ16 = __ccgo_ptr(bp + 4168 + (uintptr)(i + (int32)1) * 4);
-            (@unsafe.Pointer.To<TBF_word>(evalᴛ15)).Value ^= (@unsafe.Pointer.To<TBF_word>(evalᴛ16)).Value;
+            var evalᴛ14 = __ccgo_ptr(bp + (uintptr)i * 4);
+            var evalᴛ15 = __ccgo_ptr(bp + 4168 + (uintptr)i * 4);
+            (@unsafe.Pointer.To<TBF_word>(evalᴛ14)).Value ^= (@unsafe.Pointer.To<TBF_word>(evalᴛ15)).Value;
+            var evalᴛ16 = __ccgo_ptr(bp + (uintptr)(i + (int32)1) * 4);
+            var evalᴛ17 = __ccgo_ptr(bp + 4168 + (uintptr)(i + (int32)1) * 4);
+            (@unsafe.Pointer.To<TBF_word>(evalᴛ16)).Value ^= (@unsafe.Pointer.To<TBF_word>(evalᴛ17)).Value;
             goto _3;
 _3:;
             i = i + (int32)2;
@@ -8827,10 +8873,10 @@ _2:;
         @unsafe.Pointer.ElementRef<TBF_word>(__ccgo_ptr(bp + 4264), (int32)1, 2) = _BF_magic_w[i + (int32)1];
         count = (uint32)64;
         for (;;) {
-            var evalᴛ17 = __ccgo_ptr(bp);
-            var evalᴛ18 = __ccgo_ptr(bp + 4264);
+            var evalᴛ18 = __ccgo_ptr(bp);
             var evalᴛ19 = __ccgo_ptr(bp + 4264);
-            L1 = _BF_encrypt(ref (tls).DerefOrNull(), evalᴛ17, L1, @unsafe.Pointer.ElementRef<TBF_word>(evalᴛ18, (int32)1, 2), bp + 4264, evalᴛ19);
+            var evalᴛ20 = __ccgo_ptr(bp + 4264);
+            L1 = _BF_encrypt(ref (tls).DerefOrNull(), evalᴛ18, L1, @unsafe.Pointer.ElementRef<TBF_word>(evalᴛ19, (int32)1, 2), bp + 4264, evalᴛ20);
             goto _7;
 _7:;
             count = count - 1;
@@ -8846,16 +8892,16 @@ _5:;
         i = i + (int32)2;
     }
     Xmemcpy(tls, output, setting, Uint64FromInt32(Int32FromInt32(7) + Int32FromInt32(22) - Int32FromInt32(1)));
-    var evalᴛ20 = Int32FromInt32(7);
-    var evalᴛ21 = Int32FromInt32(22);
-    var evalᴛ22 = Int32FromInt32(1);
-    var evalᴛ23 = __ccgo_ptr(output + (uintptr)(evalᴛ20 + evalᴛ21 - evalᴛ22));
-    var evalᴛ24 = Int32FromInt32(7);
-    var evalᴛ25 = Int32FromInt32(22);
-    var evalᴛ26 = Int32FromInt32(1);
-    var evalᴛ27 = __ccgo_ptr(setting + (uintptr)(evalᴛ24 + evalᴛ25 - evalᴛ26));
-    var evalᴛ28 = Int32FromUint8(_BF_atoi64[(int32)(~@unsafe.Pointer.To<int8>(evalᴛ27)) - (int32)0x20]);
-    (@unsafe.Pointer.To<int8>(evalᴛ23)).Value = Int8FromUint8(_BF_itoa64[(evalᴛ28 & (int32)0x30)]);
+    var evalᴛ21 = Int32FromInt32(7);
+    var evalᴛ22 = Int32FromInt32(22);
+    var evalᴛ23 = Int32FromInt32(1);
+    var evalᴛ24 = __ccgo_ptr(output + (uintptr)(evalᴛ21 + evalᴛ22 - evalᴛ23));
+    var evalᴛ25 = Int32FromInt32(7);
+    var evalᴛ26 = Int32FromInt32(22);
+    var evalᴛ27 = Int32FromInt32(1);
+    var evalᴛ28 = __ccgo_ptr(setting + (uintptr)(evalᴛ25 + evalᴛ26 - evalᴛ27));
+    var evalᴛ29 = Int32FromUint8(_BF_atoi64[(int32)(~@unsafe.Pointer.To<int8>(evalᴛ28)) - (int32)0x20]);
+    (@unsafe.Pointer.To<int8>(evalᴛ24)).Value = Int8FromUint8(_BF_itoa64[(evalᴛ29 & (int32)0x30)]);
     _BF_swap(ref (tls).DerefOrNull(), bp + 4240, (int32)6);
     _BF_encode(ref (tls).DerefOrNull(), output + (uintptr)(Int32FromInt32(7) + Int32FromInt32(22)), bp + 4240, (int32)23);
     (@unsafe.Pointer.To<int8>(__ccgo_ptr(output + (uintptr)(Int32FromInt32(7) + Int32FromInt32(22) + Int32FromInt32(31))))).Value = (int8)'\u0000';
@@ -10996,7 +11042,14 @@ _3:;
         if (_ascii_is_unsafe(ref (tls).DerefOrNull(), ~@unsafe.Pointer.To<uint8>(__ccgo_ptr(setting))) != 0 || _ascii_is_unsafe(ref (tls).DerefOrNull(), ~@unsafe.Pointer.To<uint8>(__ccgo_ptr(setting + 1))) != 0) {
             r = UintptrFromInt32(0); goto ᒐdone;
         }
-        salt = (Tuint32_t)(_ascii_to_bin(ref (tls).DerefOrNull(), Int32FromUint8(~@unsafe.Pointer.To<uint8>(__ccgo_ptr(setting + 1)))) << (int)(Int32FromInt32(6)) | _ascii_to_bin(ref (tls).DerefOrNull(), Int32FromUint8(~@unsafe.Pointer.To<uint8>(__ccgo_ptr(setting)))));
+        var evalᴛ4 = __ccgo_ptr(setting + 1);
+        var evalᴛ5 = Int32FromUint8(~@unsafe.Pointer.To<uint8>(evalᴛ4));
+        var evalᴛ6 = _ascii_to_bin(ref (tls).DerefOrNull(), evalᴛ5);
+        var evalᴛ7 = Int32FromInt32(6);
+        var evalᴛ8 = __ccgo_ptr(setting);
+        var evalᴛ9 = Int32FromUint8(~@unsafe.Pointer.To<uint8>(evalᴛ8));
+        var evalᴛ10 = _ascii_to_bin(ref (tls).DerefOrNull(), evalᴛ9);
+        salt = (Tuint32_t)(evalᴛ6 << (int)(evalᴛ7) | evalᴛ10);
         (@unsafe.Pointer.To<int8>(__ccgo_ptr(output))).Value = Int8FromUint8(~@unsafe.Pointer.To<uint8>(__ccgo_ptr(setting)));
         (@unsafe.Pointer.To<int8>(__ccgo_ptr(output + 1))).Value = Int8FromUint8(~@unsafe.Pointer.To<uint8>(__ccgo_ptr(setting + 1)));
         p = output + (uintptr)2;
@@ -11005,54 +11058,54 @@ _3:;
     l = r0 >> (int)((int32)8);
     v1 = p;
     p = p + 1;
-    var evalᴛ4 = __ccgo_ptr(v1);
-    var evalᴛ5 = Int32FromInt32(18);
-    (@unsafe.Pointer.To<uint8>(evalᴛ4)).Value = _ascii64[(Tuint32_t)(l >> (int)(evalᴛ5) & (uint32)0x3f)];
+    var evalᴛ11 = __ccgo_ptr(v1);
+    var evalᴛ12 = Int32FromInt32(18);
+    (@unsafe.Pointer.To<uint8>(evalᴛ11)).Value = _ascii64[(Tuint32_t)(l >> (int)(evalᴛ12) & (uint32)0x3f)];
     v1 = p;
     p = p + 1;
-    var evalᴛ6 = __ccgo_ptr(v1);
-    var evalᴛ7 = Int32FromInt32(12);
-    (@unsafe.Pointer.To<uint8>(evalᴛ6)).Value = _ascii64[(Tuint32_t)(l >> (int)(evalᴛ7) & (uint32)0x3f)];
+    var evalᴛ13 = __ccgo_ptr(v1);
+    var evalᴛ14 = Int32FromInt32(12);
+    (@unsafe.Pointer.To<uint8>(evalᴛ13)).Value = _ascii64[(Tuint32_t)(l >> (int)(evalᴛ14) & (uint32)0x3f)];
     v1 = p;
     p = p + 1;
-    var evalᴛ8 = __ccgo_ptr(v1);
-    var evalᴛ9 = Int32FromInt32(6);
-    (@unsafe.Pointer.To<uint8>(evalᴛ8)).Value = _ascii64[(Tuint32_t)(l >> (int)(evalᴛ9) & (uint32)0x3f)];
+    var evalᴛ15 = __ccgo_ptr(v1);
+    var evalᴛ16 = Int32FromInt32(6);
+    (@unsafe.Pointer.To<uint8>(evalᴛ15)).Value = _ascii64[(Tuint32_t)(l >> (int)(evalᴛ16) & (uint32)0x3f)];
     v1 = p;
     p = p + 1;
     (@unsafe.Pointer.To<uint8>(__ccgo_ptr(v1))).Value = _ascii64[(Tuint32_t)(l & (uint32)0x3f)];
-    var evalᴛ10 = Int32FromInt32(16);
-    var evalᴛ11 = Int32FromInt32(16);
-    l = (Tuint32_t)(r0 << (int)(evalᴛ10) | (Tuint32_t)(r1 >> (int)(evalᴛ11) & (uint32)0xffff));
+    var evalᴛ17 = Int32FromInt32(16);
+    var evalᴛ18 = Int32FromInt32(16);
+    l = (Tuint32_t)(r0 << (int)(evalᴛ17) | (Tuint32_t)(r1 >> (int)(evalᴛ18) & (uint32)0xffff));
     v1 = p;
     p = p + 1;
-    var evalᴛ12 = __ccgo_ptr(v1);
-    var evalᴛ13 = Int32FromInt32(18);
-    (@unsafe.Pointer.To<uint8>(evalᴛ12)).Value = _ascii64[(Tuint32_t)(l >> (int)(evalᴛ13) & (uint32)0x3f)];
+    var evalᴛ19 = __ccgo_ptr(v1);
+    var evalᴛ20 = Int32FromInt32(18);
+    (@unsafe.Pointer.To<uint8>(evalᴛ19)).Value = _ascii64[(Tuint32_t)(l >> (int)(evalᴛ20) & (uint32)0x3f)];
     v1 = p;
     p = p + 1;
-    var evalᴛ14 = __ccgo_ptr(v1);
-    var evalᴛ15 = Int32FromInt32(12);
-    (@unsafe.Pointer.To<uint8>(evalᴛ14)).Value = _ascii64[(Tuint32_t)(l >> (int)(evalᴛ15) & (uint32)0x3f)];
+    var evalᴛ21 = __ccgo_ptr(v1);
+    var evalᴛ22 = Int32FromInt32(12);
+    (@unsafe.Pointer.To<uint8>(evalᴛ21)).Value = _ascii64[(Tuint32_t)(l >> (int)(evalᴛ22) & (uint32)0x3f)];
     v1 = p;
     p = p + 1;
-    var evalᴛ16 = __ccgo_ptr(v1);
-    var evalᴛ17 = Int32FromInt32(6);
-    (@unsafe.Pointer.To<uint8>(evalᴛ16)).Value = _ascii64[(Tuint32_t)(l >> (int)(evalᴛ17) & (uint32)0x3f)];
+    var evalᴛ23 = __ccgo_ptr(v1);
+    var evalᴛ24 = Int32FromInt32(6);
+    (@unsafe.Pointer.To<uint8>(evalᴛ23)).Value = _ascii64[(Tuint32_t)(l >> (int)(evalᴛ24) & (uint32)0x3f)];
     v1 = p;
     p = p + 1;
     (@unsafe.Pointer.To<uint8>(__ccgo_ptr(v1))).Value = _ascii64[(Tuint32_t)(l & (uint32)0x3f)];
     l = r1 << (int)((int32)2);
     v1 = p;
     p = p + 1;
-    var evalᴛ18 = __ccgo_ptr(v1);
-    var evalᴛ19 = Int32FromInt32(12);
-    (@unsafe.Pointer.To<uint8>(evalᴛ18)).Value = _ascii64[(Tuint32_t)(l >> (int)(evalᴛ19) & (uint32)0x3f)];
+    var evalᴛ25 = __ccgo_ptr(v1);
+    var evalᴛ26 = Int32FromInt32(12);
+    (@unsafe.Pointer.To<uint8>(evalᴛ25)).Value = _ascii64[(Tuint32_t)(l >> (int)(evalᴛ26) & (uint32)0x3f)];
     v1 = p;
     p = p + 1;
-    var evalᴛ20 = __ccgo_ptr(v1);
-    var evalᴛ21 = Int32FromInt32(6);
-    (@unsafe.Pointer.To<uint8>(evalᴛ20)).Value = _ascii64[(Tuint32_t)(l >> (int)(evalᴛ21) & (uint32)0x3f)];
+    var evalᴛ27 = __ccgo_ptr(v1);
+    var evalᴛ28 = Int32FromInt32(6);
+    (@unsafe.Pointer.To<uint8>(evalᴛ27)).Value = _ascii64[(Tuint32_t)(l >> (int)(evalᴛ28) & (uint32)0x3f)];
     v1 = p;
     p = p + 1;
     (@unsafe.Pointer.To<uint8>(__ccgo_ptr(v1))).Value = _ascii64[(Tuint32_t)(l & (uint32)0x3f)];
@@ -11107,7 +11160,8 @@ public static UntypedInt SALT_MAX => 8;
 }
 
 internal static Tuint32_t /*r*/ _rol(ref TLS tls, Tuint32_t n, int32 k) {
-    return (Tuint32_t)(n << (int)(k) | n >> (int)(Int32FromInt32(32) - k));
+    var evalᴛ1 = Int32FromInt32(32);
+    return (Tuint32_t)(n << (int)(k) | n >> (int)(evalᴛ1 - k));
 }
 
 [GoLazy] partial class lazyᴛ_tab { internal static array<Tuint32_t> _tab = new array<Tuint32_t>(64){
@@ -11192,7 +11246,7 @@ internal static void _processblock(ж<TLS> tls, uintptr s, uintptr buf) { GoFram
         if (!(i < (uint32)16)) {
             break;
         }
-        @unsafe.Pointer.ElementRef<Tuint32_t>(__ccgo_ptr(bp), (nint)(i), 16) = (uint32)(~@unsafe.Pointer.To<Tuint8_t>(__ccgo_ptr(buf + (uintptr)((uint32)4 * i))));
+        @unsafe.Pointer.ElementRef<Tuint32_t>(__ccgo_ptr(bp), i, 16) = (uint32)(~@unsafe.Pointer.To<Tuint8_t>(__ccgo_ptr(buf + (uintptr)((uint32)4 * i))));
         var evalᴛ1 = __ccgo_ptr(bp + (uintptr)i * 4);
         var evalᴛ2 = __ccgo_ptr(buf + (uintptr)((uint32)4 * i + (uint32)1));
         (@unsafe.Pointer.To<Tuint32_t>(evalᴛ1)).Value |= ((uint32)(~@unsafe.Pointer.To<Tuint8_t>(evalᴛ2)) << (int)((int32)8));
@@ -11212,58 +11266,58 @@ _1:;
     d = ~@unsafe.Pointer.To<Tuint32_t>(__ccgo_ptr(s + 8 + 3 * 4));
     i = (uint32)0;
     while (i < (uint32)16) {
-        a = a + ((Tuint32_t)(d ^ (Tuint32_t)(b & ((Tuint32_t)(c ^ d)))) + @unsafe.Pointer.ElementRef<Tuint32_t>(__ccgo_ptr(bp), (nint)(i), 16) + _tab[i]);
+        a = a + ((Tuint32_t)(d ^ (Tuint32_t)(b & ((Tuint32_t)(c ^ d)))) + @unsafe.Pointer.ElementRef<Tuint32_t>(__ccgo_ptr(bp), i, 16) + _tab[i]);
         a = _rol(ref (tls).DerefOrNull(), a, (int32)7) + b;
         i = i + 1;
-        d = d + ((Tuint32_t)(c ^ (Tuint32_t)(a & ((Tuint32_t)(b ^ c)))) + @unsafe.Pointer.ElementRef<Tuint32_t>(__ccgo_ptr(bp), (nint)(i), 16) + _tab[i]);
+        d = d + ((Tuint32_t)(c ^ (Tuint32_t)(a & ((Tuint32_t)(b ^ c)))) + @unsafe.Pointer.ElementRef<Tuint32_t>(__ccgo_ptr(bp), i, 16) + _tab[i]);
         d = _rol(ref (tls).DerefOrNull(), d, (int32)12) + a;
         i = i + 1;
-        c = c + ((Tuint32_t)(b ^ (Tuint32_t)(d & ((Tuint32_t)(a ^ b)))) + @unsafe.Pointer.ElementRef<Tuint32_t>(__ccgo_ptr(bp), (nint)(i), 16) + _tab[i]);
+        c = c + ((Tuint32_t)(b ^ (Tuint32_t)(d & ((Tuint32_t)(a ^ b)))) + @unsafe.Pointer.ElementRef<Tuint32_t>(__ccgo_ptr(bp), i, 16) + _tab[i]);
         c = _rol(ref (tls).DerefOrNull(), c, (int32)17) + d;
         i = i + 1;
-        b = b + ((Tuint32_t)(a ^ (Tuint32_t)(c & ((Tuint32_t)(d ^ a)))) + @unsafe.Pointer.ElementRef<Tuint32_t>(__ccgo_ptr(bp), (nint)(i), 16) + _tab[i]);
+        b = b + ((Tuint32_t)(a ^ (Tuint32_t)(c & ((Tuint32_t)(d ^ a)))) + @unsafe.Pointer.ElementRef<Tuint32_t>(__ccgo_ptr(bp), i, 16) + _tab[i]);
         b = _rol(ref (tls).DerefOrNull(), b, (int32)22) + c;
         i = i + 1;
     }
     while (i < (uint32)32) {
-        a = a + ((Tuint32_t)(c ^ (Tuint32_t)(d & ((Tuint32_t)(c ^ b)))) + @unsafe.Pointer.ElementRef<Tuint32_t>(__ccgo_ptr(bp), (nint)(((uint32)5 * i + (uint32)1) % (uint32)16), 16) + _tab[i]);
+        a = a + ((Tuint32_t)(c ^ (Tuint32_t)(d & ((Tuint32_t)(c ^ b)))) + @unsafe.Pointer.ElementRef<Tuint32_t>(__ccgo_ptr(bp), ((uint32)5 * i + (uint32)1) % (uint32)16, 16) + _tab[i]);
         a = _rol(ref (tls).DerefOrNull(), a, (int32)5) + b;
         i = i + 1;
-        d = d + ((Tuint32_t)(b ^ (Tuint32_t)(c & ((Tuint32_t)(b ^ a)))) + @unsafe.Pointer.ElementRef<Tuint32_t>(__ccgo_ptr(bp), (nint)(((uint32)5 * i + (uint32)1) % (uint32)16), 16) + _tab[i]);
+        d = d + ((Tuint32_t)(b ^ (Tuint32_t)(c & ((Tuint32_t)(b ^ a)))) + @unsafe.Pointer.ElementRef<Tuint32_t>(__ccgo_ptr(bp), ((uint32)5 * i + (uint32)1) % (uint32)16, 16) + _tab[i]);
         d = _rol(ref (tls).DerefOrNull(), d, (int32)9) + a;
         i = i + 1;
-        c = c + ((Tuint32_t)(a ^ (Tuint32_t)(b & ((Tuint32_t)(a ^ d)))) + @unsafe.Pointer.ElementRef<Tuint32_t>(__ccgo_ptr(bp), (nint)(((uint32)5 * i + (uint32)1) % (uint32)16), 16) + _tab[i]);
+        c = c + ((Tuint32_t)(a ^ (Tuint32_t)(b & ((Tuint32_t)(a ^ d)))) + @unsafe.Pointer.ElementRef<Tuint32_t>(__ccgo_ptr(bp), ((uint32)5 * i + (uint32)1) % (uint32)16, 16) + _tab[i]);
         c = _rol(ref (tls).DerefOrNull(), c, (int32)14) + d;
         i = i + 1;
-        b = b + ((Tuint32_t)(d ^ (Tuint32_t)(a & ((Tuint32_t)(d ^ c)))) + @unsafe.Pointer.ElementRef<Tuint32_t>(__ccgo_ptr(bp), (nint)(((uint32)5 * i + (uint32)1) % (uint32)16), 16) + _tab[i]);
+        b = b + ((Tuint32_t)(d ^ (Tuint32_t)(a & ((Tuint32_t)(d ^ c)))) + @unsafe.Pointer.ElementRef<Tuint32_t>(__ccgo_ptr(bp), ((uint32)5 * i + (uint32)1) % (uint32)16, 16) + _tab[i]);
         b = _rol(ref (tls).DerefOrNull(), b, (int32)20) + c;
         i = i + 1;
     }
     while (i < (uint32)48) {
-        a = a + ((Tuint32_t)((Tuint32_t)(b ^ c) ^ d) + @unsafe.Pointer.ElementRef<Tuint32_t>(__ccgo_ptr(bp), (nint)(((uint32)3 * i + (uint32)5) % (uint32)16), 16) + _tab[i]);
+        a = a + ((Tuint32_t)((Tuint32_t)(b ^ c) ^ d) + @unsafe.Pointer.ElementRef<Tuint32_t>(__ccgo_ptr(bp), ((uint32)3 * i + (uint32)5) % (uint32)16, 16) + _tab[i]);
         a = _rol(ref (tls).DerefOrNull(), a, (int32)4) + b;
         i = i + 1;
-        d = d + ((Tuint32_t)((Tuint32_t)(a ^ b) ^ c) + @unsafe.Pointer.ElementRef<Tuint32_t>(__ccgo_ptr(bp), (nint)(((uint32)3 * i + (uint32)5) % (uint32)16), 16) + _tab[i]);
+        d = d + ((Tuint32_t)((Tuint32_t)(a ^ b) ^ c) + @unsafe.Pointer.ElementRef<Tuint32_t>(__ccgo_ptr(bp), ((uint32)3 * i + (uint32)5) % (uint32)16, 16) + _tab[i]);
         d = _rol(ref (tls).DerefOrNull(), d, (int32)11) + a;
         i = i + 1;
-        c = c + ((Tuint32_t)((Tuint32_t)(d ^ a) ^ b) + @unsafe.Pointer.ElementRef<Tuint32_t>(__ccgo_ptr(bp), (nint)(((uint32)3 * i + (uint32)5) % (uint32)16), 16) + _tab[i]);
+        c = c + ((Tuint32_t)((Tuint32_t)(d ^ a) ^ b) + @unsafe.Pointer.ElementRef<Tuint32_t>(__ccgo_ptr(bp), ((uint32)3 * i + (uint32)5) % (uint32)16, 16) + _tab[i]);
         c = _rol(ref (tls).DerefOrNull(), c, (int32)16) + d;
         i = i + 1;
-        b = b + ((Tuint32_t)((Tuint32_t)(c ^ d) ^ a) + @unsafe.Pointer.ElementRef<Tuint32_t>(__ccgo_ptr(bp), (nint)(((uint32)3 * i + (uint32)5) % (uint32)16), 16) + _tab[i]);
+        b = b + ((Tuint32_t)((Tuint32_t)(c ^ d) ^ a) + @unsafe.Pointer.ElementRef<Tuint32_t>(__ccgo_ptr(bp), ((uint32)3 * i + (uint32)5) % (uint32)16, 16) + _tab[i]);
         b = _rol(ref (tls).DerefOrNull(), b, (int32)23) + c;
         i = i + 1;
     }
     while (i < (uint32)64) {
-        a = a + ((Tuint32_t)(c ^ ((Tuint32_t)(b | ~d))) + @unsafe.Pointer.ElementRef<Tuint32_t>(__ccgo_ptr(bp), (nint)((uint32)7 * i % (uint32)16), 16) + _tab[i]);
+        a = a + ((Tuint32_t)(c ^ ((Tuint32_t)(b | ~d))) + @unsafe.Pointer.ElementRef<Tuint32_t>(__ccgo_ptr(bp), (uint32)7 * i % (uint32)16, 16) + _tab[i]);
         a = _rol(ref (tls).DerefOrNull(), a, (int32)6) + b;
         i = i + 1;
-        d = d + ((Tuint32_t)(b ^ ((Tuint32_t)(a | ~c))) + @unsafe.Pointer.ElementRef<Tuint32_t>(__ccgo_ptr(bp), (nint)((uint32)7 * i % (uint32)16), 16) + _tab[i]);
+        d = d + ((Tuint32_t)(b ^ ((Tuint32_t)(a | ~c))) + @unsafe.Pointer.ElementRef<Tuint32_t>(__ccgo_ptr(bp), (uint32)7 * i % (uint32)16, 16) + _tab[i]);
         d = _rol(ref (tls).DerefOrNull(), d, (int32)10) + a;
         i = i + 1;
-        c = c + ((Tuint32_t)(a ^ ((Tuint32_t)(d | ~b))) + @unsafe.Pointer.ElementRef<Tuint32_t>(__ccgo_ptr(bp), (nint)((uint32)7 * i % (uint32)16), 16) + _tab[i]);
+        c = c + ((Tuint32_t)(a ^ ((Tuint32_t)(d | ~b))) + @unsafe.Pointer.ElementRef<Tuint32_t>(__ccgo_ptr(bp), (uint32)7 * i % (uint32)16, 16) + _tab[i]);
         c = _rol(ref (tls).DerefOrNull(), c, (int32)15) + d;
         i = i + 1;
-        b = b + ((Tuint32_t)(d ^ ((Tuint32_t)(c | ~a))) + @unsafe.Pointer.ElementRef<Tuint32_t>(__ccgo_ptr(bp), (nint)((uint32)7 * i % (uint32)16), 16) + _tab[i]);
+        b = b + ((Tuint32_t)(d ^ ((Tuint32_t)(c | ~a))) + @unsafe.Pointer.ElementRef<Tuint32_t>(__ccgo_ptr(bp), (uint32)7 * i % (uint32)16, 16) + _tab[i]);
         b = _rol(ref (tls).DerefOrNull(), b, (int32)21) + c;
         i = i + 1;
     }
@@ -11602,7 +11656,8 @@ public static UntypedInt SALT_MAX1 => 16;
 }
 
 internal static Tuint32_t /*r*/ _ror(ref TLS tls, Tuint32_t n, int32 k) {
-    return (Tuint32_t)(n >> (int)(k) | n << (int)(Int32FromInt32(32) - k));
+    var evalᴛ1 = Int32FromInt32(32);
+    return (Tuint32_t)(n >> (int)(k) | n << (int)(evalᴛ1 - k));
 }
 
 [GoLazy] partial class lazyᴛ_K { internal static array<Tuint32_t> _K = new array<Tuint32_t>(64){
@@ -12145,7 +12200,8 @@ internal static ref array<int8> _testhash1 => ref ((StaticBox<array<int8>>)Ꮡ_t
 }
 
 internal static Tuint64_t /*r*/ _ror1(ref TLS tls, Tuint64_t n, int32 k) {
-    return (Tuint64_t)(n >> (int)(k) | n << (int)(Int32FromInt32(64) - k));
+    var evalᴛ1 = Int32FromInt32(64);
+    return (Tuint64_t)(n >> (int)(k) | n << (int)(evalᴛ1 - k));
 }
 
 [GoLazy] partial class lazyᴛ_K1 { internal static array<Tuint64_t> _K1 = new array<Tuint64_t>(80){
@@ -12892,135 +12948,902 @@ _4:;
     }
 } catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } }
 
+internal static int32 evalᴛ1ʗ = Int32FromInt32(0x200);
+internal static int32 evalᴛ2ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ3ʗ = Int32FromInt32(0x200);
+internal static int32 evalᴛ4ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ5ʗ = Int32FromInt32(65536);
+internal static uint16 evalᴛ6ʗ = Uint16FromInt32(rem((quo(evalᴛ1ʗ, evalᴛ2ʗ) | evalᴛ3ʗ * evalᴛ4ʗ), evalᴛ5ʗ));
+internal static int32 evalᴛ7ʗ = Int32FromInt32(0x200);
+internal static int32 evalᴛ8ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ9ʗ = Int32FromInt32(0x200);
+internal static int32 evalᴛ10ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ11ʗ = Int32FromInt32(65536);
+internal static uint16 evalᴛ12ʗ = Uint16FromInt32(rem((quo(evalᴛ7ʗ, evalᴛ8ʗ) | evalᴛ9ʗ * evalᴛ10ʗ), evalᴛ11ʗ));
+internal static int32 evalᴛ13ʗ = Int32FromInt32(0x200);
+internal static int32 evalᴛ14ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ15ʗ = Int32FromInt32(0x200);
+internal static int32 evalᴛ16ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ17ʗ = Int32FromInt32(65536);
+internal static uint16 evalᴛ18ʗ = Uint16FromInt32(rem((quo(evalᴛ13ʗ, evalᴛ14ʗ) | evalᴛ15ʗ * evalᴛ16ʗ), evalᴛ17ʗ));
+internal static int32 evalᴛ19ʗ = Int32FromInt32(0x200);
+internal static int32 evalᴛ20ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ21ʗ = Int32FromInt32(0x200);
+internal static int32 evalᴛ22ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ23ʗ = Int32FromInt32(65536);
+internal static uint16 evalᴛ24ʗ = Uint16FromInt32(rem((quo(evalᴛ19ʗ, evalᴛ20ʗ) | evalᴛ21ʗ * evalᴛ22ʗ), evalᴛ23ʗ));
+internal static int32 evalᴛ25ʗ = Int32FromInt32(0x200);
+internal static int32 evalᴛ26ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ27ʗ = Int32FromInt32(0x200);
+internal static int32 evalᴛ28ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ29ʗ = Int32FromInt32(65536);
+internal static uint16 evalᴛ30ʗ = Uint16FromInt32(rem((quo(evalᴛ25ʗ, evalᴛ26ʗ) | evalᴛ27ʗ * evalᴛ28ʗ), evalᴛ29ʗ));
+internal static int32 evalᴛ31ʗ = Int32FromInt32(0x200);
+internal static int32 evalᴛ32ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ33ʗ = Int32FromInt32(0x200);
+internal static int32 evalᴛ34ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ35ʗ = Int32FromInt32(65536);
+internal static uint16 evalᴛ36ʗ = Uint16FromInt32(rem((quo(evalᴛ31ʗ, evalᴛ32ʗ) | evalᴛ33ʗ * evalᴛ34ʗ), evalᴛ35ʗ));
+internal static int32 evalᴛ37ʗ = Int32FromInt32(0x200);
+internal static int32 evalᴛ38ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ39ʗ = Int32FromInt32(0x200);
+internal static int32 evalᴛ40ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ41ʗ = Int32FromInt32(65536);
+internal static uint16 evalᴛ42ʗ = Uint16FromInt32(rem((quo(evalᴛ37ʗ, evalᴛ38ʗ) | evalᴛ39ʗ * evalᴛ40ʗ), evalᴛ41ʗ));
+internal static int32 evalᴛ43ʗ = Int32FromInt32(0x200);
+internal static int32 evalᴛ44ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ45ʗ = Int32FromInt32(0x200);
+internal static int32 evalᴛ46ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ47ʗ = Int32FromInt32(65536);
+internal static uint16 evalᴛ48ʗ = Uint16FromInt32(rem((quo(evalᴛ43ʗ, evalᴛ44ʗ) | evalᴛ45ʗ * evalᴛ46ʗ), evalᴛ47ʗ));
+internal static int32 evalᴛ49ʗ = Int32FromInt32(0x200);
+internal static int32 evalᴛ50ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ51ʗ = Int32FromInt32(0x200);
+internal static int32 evalᴛ52ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ53ʗ = Int32FromInt32(65536);
+internal static uint16 evalᴛ54ʗ = Uint16FromInt32(rem((quo(evalᴛ49ʗ, evalᴛ50ʗ) | evalᴛ51ʗ * evalᴛ52ʗ), evalᴛ53ʗ));
+internal static int32 evalᴛ55ʗ = Int32FromInt32(0x320);
+internal static int32 evalᴛ56ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ57ʗ = Int32FromInt32(0x320);
+internal static int32 evalᴛ58ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ59ʗ = Int32FromInt32(65536);
+internal static uint16 evalᴛ60ʗ = Uint16FromInt32(rem((quo(evalᴛ55ʗ, evalᴛ56ʗ) | evalᴛ57ʗ * evalᴛ58ʗ), evalᴛ59ʗ));
+internal static int32 evalᴛ61ʗ = Int32FromInt32(0x220);
+internal static int32 evalᴛ62ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ63ʗ = Int32FromInt32(0x220);
+internal static int32 evalᴛ64ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ65ʗ = Int32FromInt32(65536);
+internal static uint16 evalᴛ66ʗ = Uint16FromInt32(rem((quo(evalᴛ61ʗ, evalᴛ62ʗ) | evalᴛ63ʗ * evalᴛ64ʗ), evalᴛ65ʗ));
+internal static int32 evalᴛ67ʗ = Int32FromInt32(0x220);
+internal static int32 evalᴛ68ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ69ʗ = Int32FromInt32(0x220);
+internal static int32 evalᴛ70ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ71ʗ = Int32FromInt32(65536);
+internal static uint16 evalᴛ72ʗ = Uint16FromInt32(rem((quo(evalᴛ67ʗ, evalᴛ68ʗ) | evalᴛ69ʗ * evalᴛ70ʗ), evalᴛ71ʗ));
+internal static int32 evalᴛ73ʗ = Int32FromInt32(0x220);
+internal static int32 evalᴛ74ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ75ʗ = Int32FromInt32(0x220);
+internal static int32 evalᴛ76ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ77ʗ = Int32FromInt32(65536);
+internal static uint16 evalᴛ78ʗ = Uint16FromInt32(rem((quo(evalᴛ73ʗ, evalᴛ74ʗ) | evalᴛ75ʗ * evalᴛ76ʗ), evalᴛ77ʗ));
+internal static int32 evalᴛ79ʗ = Int32FromInt32(0x220);
+internal static int32 evalᴛ80ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ81ʗ = Int32FromInt32(0x220);
+internal static int32 evalᴛ82ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ83ʗ = Int32FromInt32(65536);
+internal static uint16 evalᴛ84ʗ = Uint16FromInt32(rem((quo(evalᴛ79ʗ, evalᴛ80ʗ) | evalᴛ81ʗ * evalᴛ82ʗ), evalᴛ83ʗ));
+internal static int32 evalᴛ85ʗ = Int32FromInt32(0x200);
+internal static int32 evalᴛ86ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ87ʗ = Int32FromInt32(0x200);
+internal static int32 evalᴛ88ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ89ʗ = Int32FromInt32(65536);
+internal static uint16 evalᴛ90ʗ = Uint16FromInt32(rem((quo(evalᴛ85ʗ, evalᴛ86ʗ) | evalᴛ87ʗ * evalᴛ88ʗ), evalᴛ89ʗ));
+internal static int32 evalᴛ91ʗ = Int32FromInt32(0x200);
+internal static int32 evalᴛ92ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ93ʗ = Int32FromInt32(0x200);
+internal static int32 evalᴛ94ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ95ʗ = Int32FromInt32(65536);
+internal static uint16 evalᴛ96ʗ = Uint16FromInt32(rem((quo(evalᴛ91ʗ, evalᴛ92ʗ) | evalᴛ93ʗ * evalᴛ94ʗ), evalᴛ95ʗ));
+internal static int32 evalᴛ97ʗ = Int32FromInt32(0x200);
+internal static int32 evalᴛ98ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ99ʗ = Int32FromInt32(0x200);
+internal static int32 evalᴛ100ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ101ʗ = Int32FromInt32(65536);
+internal static uint16 evalᴛ102ʗ = Uint16FromInt32(rem((quo(evalᴛ97ʗ, evalᴛ98ʗ) | evalᴛ99ʗ * evalᴛ100ʗ), evalᴛ101ʗ));
+internal static int32 evalᴛ103ʗ = Int32FromInt32(0x200);
+internal static int32 evalᴛ104ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ105ʗ = Int32FromInt32(0x200);
+internal static int32 evalᴛ106ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ107ʗ = Int32FromInt32(65536);
+internal static uint16 evalᴛ108ʗ = Uint16FromInt32(rem((quo(evalᴛ103ʗ, evalᴛ104ʗ) | evalᴛ105ʗ * evalᴛ106ʗ), evalᴛ107ʗ));
+internal static int32 evalᴛ109ʗ = Int32FromInt32(0x200);
+internal static int32 evalᴛ110ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ111ʗ = Int32FromInt32(0x200);
+internal static int32 evalᴛ112ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ113ʗ = Int32FromInt32(65536);
+internal static uint16 evalᴛ114ʗ = Uint16FromInt32(rem((quo(evalᴛ109ʗ, evalᴛ110ʗ) | evalᴛ111ʗ * evalᴛ112ʗ), evalᴛ113ʗ));
+internal static int32 evalᴛ115ʗ = Int32FromInt32(0x200);
+internal static int32 evalᴛ116ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ117ʗ = Int32FromInt32(0x200);
+internal static int32 evalᴛ118ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ119ʗ = Int32FromInt32(65536);
+internal static uint16 evalᴛ120ʗ = Uint16FromInt32(rem((quo(evalᴛ115ʗ, evalᴛ116ʗ) | evalᴛ117ʗ * evalᴛ118ʗ), evalᴛ119ʗ));
+internal static int32 evalᴛ121ʗ = Int32FromInt32(0x200);
+internal static int32 evalᴛ122ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ123ʗ = Int32FromInt32(0x200);
+internal static int32 evalᴛ124ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ125ʗ = Int32FromInt32(65536);
+internal static uint16 evalᴛ126ʗ = Uint16FromInt32(rem((quo(evalᴛ121ʗ, evalᴛ122ʗ) | evalᴛ123ʗ * evalᴛ124ʗ), evalᴛ125ʗ));
+internal static int32 evalᴛ127ʗ = Int32FromInt32(0x200);
+internal static int32 evalᴛ128ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ129ʗ = Int32FromInt32(0x200);
+internal static int32 evalᴛ130ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ131ʗ = Int32FromInt32(65536);
+internal static uint16 evalᴛ132ʗ = Uint16FromInt32(rem((quo(evalᴛ127ʗ, evalᴛ128ʗ) | evalᴛ129ʗ * evalᴛ130ʗ), evalᴛ131ʗ));
+internal static int32 evalᴛ133ʗ = Int32FromInt32(0x200);
+internal static int32 evalᴛ134ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ135ʗ = Int32FromInt32(0x200);
+internal static int32 evalᴛ136ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ137ʗ = Int32FromInt32(65536);
+internal static uint16 evalᴛ138ʗ = Uint16FromInt32(rem((quo(evalᴛ133ʗ, evalᴛ134ʗ) | evalᴛ135ʗ * evalᴛ136ʗ), evalᴛ137ʗ));
+internal static int32 evalᴛ139ʗ = Int32FromInt32(0x200);
+internal static int32 evalᴛ140ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ141ʗ = Int32FromInt32(0x200);
+internal static int32 evalᴛ142ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ143ʗ = Int32FromInt32(65536);
+internal static uint16 evalᴛ144ʗ = Uint16FromInt32(rem((quo(evalᴛ139ʗ, evalᴛ140ʗ) | evalᴛ141ʗ * evalᴛ142ʗ), evalᴛ143ʗ));
+internal static int32 evalᴛ145ʗ = Int32FromInt32(0x200);
+internal static int32 evalᴛ146ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ147ʗ = Int32FromInt32(0x200);
+internal static int32 evalᴛ148ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ149ʗ = Int32FromInt32(65536);
+internal static uint16 evalᴛ150ʗ = Uint16FromInt32(rem((quo(evalᴛ145ʗ, evalᴛ146ʗ) | evalᴛ147ʗ * evalᴛ148ʗ), evalᴛ149ʗ));
+internal static int32 evalᴛ151ʗ = Int32FromInt32(0x200);
+internal static int32 evalᴛ152ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ153ʗ = Int32FromInt32(0x200);
+internal static int32 evalᴛ154ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ155ʗ = Int32FromInt32(65536);
+internal static uint16 evalᴛ156ʗ = Uint16FromInt32(rem((quo(evalᴛ151ʗ, evalᴛ152ʗ) | evalᴛ153ʗ * evalᴛ154ʗ), evalᴛ155ʗ));
+internal static int32 evalᴛ157ʗ = Int32FromInt32(0x200);
+internal static int32 evalᴛ158ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ159ʗ = Int32FromInt32(0x200);
+internal static int32 evalᴛ160ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ161ʗ = Int32FromInt32(65536);
+internal static uint16 evalᴛ162ʗ = Uint16FromInt32(rem((quo(evalᴛ157ʗ, evalᴛ158ʗ) | evalᴛ159ʗ * evalᴛ160ʗ), evalᴛ161ʗ));
+internal static int32 evalᴛ163ʗ = Int32FromInt32(0x200);
+internal static int32 evalᴛ164ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ165ʗ = Int32FromInt32(0x200);
+internal static int32 evalᴛ166ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ167ʗ = Int32FromInt32(65536);
+internal static uint16 evalᴛ168ʗ = Uint16FromInt32(rem((quo(evalᴛ163ʗ, evalᴛ164ʗ) | evalᴛ165ʗ * evalᴛ166ʗ), evalᴛ167ʗ));
+internal static int32 evalᴛ169ʗ = Int32FromInt32(0x200);
+internal static int32 evalᴛ170ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ171ʗ = Int32FromInt32(0x200);
+internal static int32 evalᴛ172ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ173ʗ = Int32FromInt32(65536);
+internal static uint16 evalᴛ174ʗ = Uint16FromInt32(rem((quo(evalᴛ169ʗ, evalᴛ170ʗ) | evalᴛ171ʗ * evalᴛ172ʗ), evalᴛ173ʗ));
+internal static int32 evalᴛ175ʗ = Int32FromInt32(0x200);
+internal static int32 evalᴛ176ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ177ʗ = Int32FromInt32(0x200);
+internal static int32 evalᴛ178ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ179ʗ = Int32FromInt32(65536);
+internal static uint16 evalᴛ180ʗ = Uint16FromInt32(rem((quo(evalᴛ175ʗ, evalᴛ176ʗ) | evalᴛ177ʗ * evalᴛ178ʗ), evalᴛ179ʗ));
+internal static int32 evalᴛ181ʗ = Int32FromInt32(0x200);
+internal static int32 evalᴛ182ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ183ʗ = Int32FromInt32(0x200);
+internal static int32 evalᴛ184ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ185ʗ = Int32FromInt32(65536);
+internal static uint16 evalᴛ186ʗ = Uint16FromInt32(rem((quo(evalᴛ181ʗ, evalᴛ182ʗ) | evalᴛ183ʗ * evalᴛ184ʗ), evalᴛ185ʗ));
+internal static int32 evalᴛ187ʗ = Int32FromInt32(0x200);
+internal static int32 evalᴛ188ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ189ʗ = Int32FromInt32(0x200);
+internal static int32 evalᴛ190ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ191ʗ = Int32FromInt32(65536);
+internal static uint16 evalᴛ192ʗ = Uint16FromInt32(rem((quo(evalᴛ187ʗ, evalᴛ188ʗ) | evalᴛ189ʗ * evalᴛ190ʗ), evalᴛ191ʗ));
+internal static int32 evalᴛ193ʗ = Int32FromInt32(0x160);
+internal static int32 evalᴛ194ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ195ʗ = Int32FromInt32(0x160);
+internal static int32 evalᴛ196ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ197ʗ = Int32FromInt32(65536);
+internal static uint16 evalᴛ198ʗ = Uint16FromInt32(rem((quo(evalᴛ193ʗ, evalᴛ194ʗ) | evalᴛ195ʗ * evalᴛ196ʗ), evalᴛ197ʗ));
+internal static int32 evalᴛ199ʗ = Int32FromInt32(0x4c0);
+internal static int32 evalᴛ200ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ201ʗ = Int32FromInt32(0x4c0);
+internal static int32 evalᴛ202ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ203ʗ = Int32FromInt32(65536);
+internal static uint16 evalᴛ204ʗ = Uint16FromInt32(rem((quo(evalᴛ199ʗ, evalᴛ200ʗ) | evalᴛ201ʗ * evalᴛ202ʗ), evalᴛ203ʗ));
+internal static int32 evalᴛ205ʗ = Int32FromInt32(0x4c0);
+internal static int32 evalᴛ206ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ207ʗ = Int32FromInt32(0x4c0);
+internal static int32 evalᴛ208ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ209ʗ = Int32FromInt32(65536);
+internal static uint16 evalᴛ210ʗ = Uint16FromInt32(rem((quo(evalᴛ205ʗ, evalᴛ206ʗ) | evalᴛ207ʗ * evalᴛ208ʗ), evalᴛ209ʗ));
+internal static int32 evalᴛ211ʗ = Int32FromInt32(0x4c0);
+internal static int32 evalᴛ212ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ213ʗ = Int32FromInt32(0x4c0);
+internal static int32 evalᴛ214ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ215ʗ = Int32FromInt32(65536);
+internal static uint16 evalᴛ216ʗ = Uint16FromInt32(rem((quo(evalᴛ211ʗ, evalᴛ212ʗ) | evalᴛ213ʗ * evalᴛ214ʗ), evalᴛ215ʗ));
+internal static int32 evalᴛ217ʗ = Int32FromInt32(0x4c0);
+internal static int32 evalᴛ218ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ219ʗ = Int32FromInt32(0x4c0);
+internal static int32 evalᴛ220ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ221ʗ = Int32FromInt32(65536);
+internal static uint16 evalᴛ222ʗ = Uint16FromInt32(rem((quo(evalᴛ217ʗ, evalᴛ218ʗ) | evalᴛ219ʗ * evalᴛ220ʗ), evalᴛ221ʗ));
+internal static int32 evalᴛ223ʗ = Int32FromInt32(0x4c0);
+internal static int32 evalᴛ224ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ225ʗ = Int32FromInt32(0x4c0);
+internal static int32 evalᴛ226ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ227ʗ = Int32FromInt32(65536);
+internal static uint16 evalᴛ228ʗ = Uint16FromInt32(rem((quo(evalᴛ223ʗ, evalᴛ224ʗ) | evalᴛ225ʗ * evalᴛ226ʗ), evalᴛ227ʗ));
+internal static int32 evalᴛ229ʗ = Int32FromInt32(0x4c0);
+internal static int32 evalᴛ230ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ231ʗ = Int32FromInt32(0x4c0);
+internal static int32 evalᴛ232ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ233ʗ = Int32FromInt32(65536);
+internal static uint16 evalᴛ234ʗ = Uint16FromInt32(rem((quo(evalᴛ229ʗ, evalᴛ230ʗ) | evalᴛ231ʗ * evalᴛ232ʗ), evalᴛ233ʗ));
+internal static int32 evalᴛ235ʗ = Int32FromInt32(0x4c0);
+internal static int32 evalᴛ236ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ237ʗ = Int32FromInt32(0x4c0);
+internal static int32 evalᴛ238ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ239ʗ = Int32FromInt32(65536);
+internal static uint16 evalᴛ240ʗ = Uint16FromInt32(rem((quo(evalᴛ235ʗ, evalᴛ236ʗ) | evalᴛ237ʗ * evalᴛ238ʗ), evalᴛ239ʗ));
+internal static int32 evalᴛ241ʗ = Int32FromInt32(0x4c0);
+internal static int32 evalᴛ242ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ243ʗ = Int32FromInt32(0x4c0);
+internal static int32 evalᴛ244ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ245ʗ = Int32FromInt32(65536);
+internal static uint16 evalᴛ246ʗ = Uint16FromInt32(rem((quo(evalᴛ241ʗ, evalᴛ242ʗ) | evalᴛ243ʗ * evalᴛ244ʗ), evalᴛ245ʗ));
+internal static int32 evalᴛ247ʗ = Int32FromInt32(0x4c0);
+internal static int32 evalᴛ248ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ249ʗ = Int32FromInt32(0x4c0);
+internal static int32 evalᴛ250ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ251ʗ = Int32FromInt32(65536);
+internal static uint16 evalᴛ252ʗ = Uint16FromInt32(rem((quo(evalᴛ247ʗ, evalᴛ248ʗ) | evalᴛ249ʗ * evalᴛ250ʗ), evalᴛ251ʗ));
+internal static int32 evalᴛ253ʗ = Int32FromInt32(0x4c0);
+internal static int32 evalᴛ254ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ255ʗ = Int32FromInt32(0x4c0);
+internal static int32 evalᴛ256ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ257ʗ = Int32FromInt32(65536);
+internal static uint16 evalᴛ258ʗ = Uint16FromInt32(rem((quo(evalᴛ253ʗ, evalᴛ254ʗ) | evalᴛ255ʗ * evalᴛ256ʗ), evalᴛ257ʗ));
+internal static int32 evalᴛ259ʗ = Int32FromInt32(0x4c0);
+internal static int32 evalᴛ260ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ261ʗ = Int32FromInt32(0x4c0);
+internal static int32 evalᴛ262ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ263ʗ = Int32FromInt32(65536);
+internal static uint16 evalᴛ264ʗ = Uint16FromInt32(rem((quo(evalᴛ259ʗ, evalᴛ260ʗ) | evalᴛ261ʗ * evalᴛ262ʗ), evalᴛ263ʗ));
+internal static int32 evalᴛ265ʗ = Int32FromInt32(0x4c0);
+internal static int32 evalᴛ266ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ267ʗ = Int32FromInt32(0x4c0);
+internal static int32 evalᴛ268ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ269ʗ = Int32FromInt32(65536);
+internal static uint16 evalᴛ270ʗ = Uint16FromInt32(rem((quo(evalᴛ265ʗ, evalᴛ266ʗ) | evalᴛ267ʗ * evalᴛ268ʗ), evalᴛ269ʗ));
+internal static int32 evalᴛ271ʗ = Int32FromInt32(0x4c0);
+internal static int32 evalᴛ272ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ273ʗ = Int32FromInt32(0x4c0);
+internal static int32 evalᴛ274ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ275ʗ = Int32FromInt32(65536);
+internal static uint16 evalᴛ276ʗ = Uint16FromInt32(rem((quo(evalᴛ271ʗ, evalᴛ272ʗ) | evalᴛ273ʗ * evalᴛ274ʗ), evalᴛ275ʗ));
+internal static int32 evalᴛ277ʗ = Int32FromInt32(0x4c0);
+internal static int32 evalᴛ278ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ279ʗ = Int32FromInt32(0x4c0);
+internal static int32 evalᴛ280ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ281ʗ = Int32FromInt32(65536);
+internal static uint16 evalᴛ282ʗ = Uint16FromInt32(rem((quo(evalᴛ277ʗ, evalᴛ278ʗ) | evalᴛ279ʗ * evalᴛ280ʗ), evalᴛ281ʗ));
+internal static int32 evalᴛ283ʗ = Int32FromInt32(0x4c0);
+internal static int32 evalᴛ284ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ285ʗ = Int32FromInt32(0x4c0);
+internal static int32 evalᴛ286ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ287ʗ = Int32FromInt32(65536);
+internal static uint16 evalᴛ288ʗ = Uint16FromInt32(rem((quo(evalᴛ283ʗ, evalᴛ284ʗ) | evalᴛ285ʗ * evalᴛ286ʗ), evalᴛ287ʗ));
+internal static int32 evalᴛ289ʗ = Int32FromInt32(0x8d8);
+internal static int32 evalᴛ290ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ291ʗ = Int32FromInt32(0x8d8);
+internal static int32 evalᴛ292ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ293ʗ = Int32FromInt32(65536);
+internal static uint16 evalᴛ294ʗ = Uint16FromInt32(rem((quo(evalᴛ289ʗ, evalᴛ290ʗ) | evalᴛ291ʗ * evalᴛ292ʗ), evalᴛ293ʗ));
+internal static int32 evalᴛ295ʗ = Int32FromInt32(0x8d8);
+internal static int32 evalᴛ296ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ297ʗ = Int32FromInt32(0x8d8);
+internal static int32 evalᴛ298ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ299ʗ = Int32FromInt32(65536);
+internal static uint16 evalᴛ300ʗ = Uint16FromInt32(rem((quo(evalᴛ295ʗ, evalᴛ296ʗ) | evalᴛ297ʗ * evalᴛ298ʗ), evalᴛ299ʗ));
+internal static int32 evalᴛ301ʗ = Int32FromInt32(0x8d8);
+internal static int32 evalᴛ302ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ303ʗ = Int32FromInt32(0x8d8);
+internal static int32 evalᴛ304ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ305ʗ = Int32FromInt32(65536);
+internal static uint16 evalᴛ306ʗ = Uint16FromInt32(rem((quo(evalᴛ301ʗ, evalᴛ302ʗ) | evalᴛ303ʗ * evalᴛ304ʗ), evalᴛ305ʗ));
+internal static int32 evalᴛ307ʗ = Int32FromInt32(0x8d8);
+internal static int32 evalᴛ308ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ309ʗ = Int32FromInt32(0x8d8);
+internal static int32 evalᴛ310ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ311ʗ = Int32FromInt32(65536);
+internal static uint16 evalᴛ312ʗ = Uint16FromInt32(rem((quo(evalᴛ307ʗ, evalᴛ308ʗ) | evalᴛ309ʗ * evalᴛ310ʗ), evalᴛ311ʗ));
+internal static int32 evalᴛ313ʗ = Int32FromInt32(0x8d8);
+internal static int32 evalᴛ314ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ315ʗ = Int32FromInt32(0x8d8);
+internal static int32 evalᴛ316ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ317ʗ = Int32FromInt32(65536);
+internal static uint16 evalᴛ318ʗ = Uint16FromInt32(rem((quo(evalᴛ313ʗ, evalᴛ314ʗ) | evalᴛ315ʗ * evalᴛ316ʗ), evalᴛ317ʗ));
+internal static int32 evalᴛ319ʗ = Int32FromInt32(0x8d8);
+internal static int32 evalᴛ320ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ321ʗ = Int32FromInt32(0x8d8);
+internal static int32 evalᴛ322ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ323ʗ = Int32FromInt32(65536);
+internal static uint16 evalᴛ324ʗ = Uint16FromInt32(rem((quo(evalᴛ319ʗ, evalᴛ320ʗ) | evalᴛ321ʗ * evalᴛ322ʗ), evalᴛ323ʗ));
+internal static int32 evalᴛ325ʗ = Int32FromInt32(0x8d8);
+internal static int32 evalᴛ326ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ327ʗ = Int32FromInt32(0x8d8);
+internal static int32 evalᴛ328ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ329ʗ = Int32FromInt32(65536);
+internal static uint16 evalᴛ330ʗ = Uint16FromInt32(rem((quo(evalᴛ325ʗ, evalᴛ326ʗ) | evalᴛ327ʗ * evalᴛ328ʗ), evalᴛ329ʗ));
+internal static int32 evalᴛ331ʗ = Int32FromInt32(0x8d8);
+internal static int32 evalᴛ332ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ333ʗ = Int32FromInt32(0x8d8);
+internal static int32 evalᴛ334ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ335ʗ = Int32FromInt32(65536);
+internal static uint16 evalᴛ336ʗ = Uint16FromInt32(rem((quo(evalᴛ331ʗ, evalᴛ332ʗ) | evalᴛ333ʗ * evalᴛ334ʗ), evalᴛ335ʗ));
+internal static int32 evalᴛ337ʗ = Int32FromInt32(0x8d8);
+internal static int32 evalᴛ338ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ339ʗ = Int32FromInt32(0x8d8);
+internal static int32 evalᴛ340ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ341ʗ = Int32FromInt32(65536);
+internal static uint16 evalᴛ342ʗ = Uint16FromInt32(rem((quo(evalᴛ337ʗ, evalᴛ338ʗ) | evalᴛ339ʗ * evalᴛ340ʗ), evalᴛ341ʗ));
+internal static int32 evalᴛ343ʗ = Int32FromInt32(0x8d8);
+internal static int32 evalᴛ344ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ345ʗ = Int32FromInt32(0x8d8);
+internal static int32 evalᴛ346ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ347ʗ = Int32FromInt32(65536);
+internal static uint16 evalᴛ348ʗ = Uint16FromInt32(rem((quo(evalᴛ343ʗ, evalᴛ344ʗ) | evalᴛ345ʗ * evalᴛ346ʗ), evalᴛ347ʗ));
+internal static int32 evalᴛ349ʗ = Int32FromInt32(0x4c0);
+internal static int32 evalᴛ350ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ351ʗ = Int32FromInt32(0x4c0);
+internal static int32 evalᴛ352ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ353ʗ = Int32FromInt32(65536);
+internal static uint16 evalᴛ354ʗ = Uint16FromInt32(rem((quo(evalᴛ349ʗ, evalᴛ350ʗ) | evalᴛ351ʗ * evalᴛ352ʗ), evalᴛ353ʗ));
+internal static int32 evalᴛ355ʗ = Int32FromInt32(0x4c0);
+internal static int32 evalᴛ356ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ357ʗ = Int32FromInt32(0x4c0);
+internal static int32 evalᴛ358ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ359ʗ = Int32FromInt32(65536);
+internal static uint16 evalᴛ360ʗ = Uint16FromInt32(rem((quo(evalᴛ355ʗ, evalᴛ356ʗ) | evalᴛ357ʗ * evalᴛ358ʗ), evalᴛ359ʗ));
+internal static int32 evalᴛ361ʗ = Int32FromInt32(0x4c0);
+internal static int32 evalᴛ362ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ363ʗ = Int32FromInt32(0x4c0);
+internal static int32 evalᴛ364ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ365ʗ = Int32FromInt32(65536);
+internal static uint16 evalᴛ366ʗ = Uint16FromInt32(rem((quo(evalᴛ361ʗ, evalᴛ362ʗ) | evalᴛ363ʗ * evalᴛ364ʗ), evalᴛ365ʗ));
+internal static int32 evalᴛ367ʗ = Int32FromInt32(0x4c0);
+internal static int32 evalᴛ368ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ369ʗ = Int32FromInt32(0x4c0);
+internal static int32 evalᴛ370ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ371ʗ = Int32FromInt32(65536);
+internal static uint16 evalᴛ372ʗ = Uint16FromInt32(rem((quo(evalᴛ367ʗ, evalᴛ368ʗ) | evalᴛ369ʗ * evalᴛ370ʗ), evalᴛ371ʗ));
+internal static int32 evalᴛ373ʗ = Int32FromInt32(0x4c0);
+internal static int32 evalᴛ374ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ375ʗ = Int32FromInt32(0x4c0);
+internal static int32 evalᴛ376ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ377ʗ = Int32FromInt32(65536);
+internal static uint16 evalᴛ378ʗ = Uint16FromInt32(rem((quo(evalᴛ373ʗ, evalᴛ374ʗ) | evalᴛ375ʗ * evalᴛ376ʗ), evalᴛ377ʗ));
+internal static int32 evalᴛ379ʗ = Int32FromInt32(0x4c0);
+internal static int32 evalᴛ380ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ381ʗ = Int32FromInt32(0x4c0);
+internal static int32 evalᴛ382ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ383ʗ = Int32FromInt32(65536);
+internal static uint16 evalᴛ384ʗ = Uint16FromInt32(rem((quo(evalᴛ379ʗ, evalᴛ380ʗ) | evalᴛ381ʗ * evalᴛ382ʗ), evalᴛ383ʗ));
+internal static int32 evalᴛ385ʗ = Int32FromInt32(0x4c0);
+internal static int32 evalᴛ386ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ387ʗ = Int32FromInt32(0x4c0);
+internal static int32 evalᴛ388ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ389ʗ = Int32FromInt32(65536);
+internal static uint16 evalᴛ390ʗ = Uint16FromInt32(rem((quo(evalᴛ385ʗ, evalᴛ386ʗ) | evalᴛ387ʗ * evalᴛ388ʗ), evalᴛ389ʗ));
+internal static int32 evalᴛ391ʗ = Int32FromInt32(0x8d5);
+internal static int32 evalᴛ392ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ393ʗ = Int32FromInt32(0x8d5);
+internal static int32 evalᴛ394ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ395ʗ = Int32FromInt32(65536);
+internal static uint16 evalᴛ396ʗ = Uint16FromInt32(rem((quo(evalᴛ391ʗ, evalᴛ392ʗ) | evalᴛ393ʗ * evalᴛ394ʗ), evalᴛ395ʗ));
+internal static int32 evalᴛ397ʗ = Int32FromInt32(0x8d5);
+internal static int32 evalᴛ398ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ399ʗ = Int32FromInt32(0x8d5);
+internal static int32 evalᴛ400ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ401ʗ = Int32FromInt32(65536);
+internal static uint16 evalᴛ402ʗ = Uint16FromInt32(rem((quo(evalᴛ397ʗ, evalᴛ398ʗ) | evalᴛ399ʗ * evalᴛ400ʗ), evalᴛ401ʗ));
+internal static int32 evalᴛ403ʗ = Int32FromInt32(0x8d5);
+internal static int32 evalᴛ404ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ405ʗ = Int32FromInt32(0x8d5);
+internal static int32 evalᴛ406ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ407ʗ = Int32FromInt32(65536);
+internal static uint16 evalᴛ408ʗ = Uint16FromInt32(rem((quo(evalᴛ403ʗ, evalᴛ404ʗ) | evalᴛ405ʗ * evalᴛ406ʗ), evalᴛ407ʗ));
+internal static int32 evalᴛ409ʗ = Int32FromInt32(0x8d5);
+internal static int32 evalᴛ410ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ411ʗ = Int32FromInt32(0x8d5);
+internal static int32 evalᴛ412ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ413ʗ = Int32FromInt32(65536);
+internal static uint16 evalᴛ414ʗ = Uint16FromInt32(rem((quo(evalᴛ409ʗ, evalᴛ410ʗ) | evalᴛ411ʗ * evalᴛ412ʗ), evalᴛ413ʗ));
+internal static int32 evalᴛ415ʗ = Int32FromInt32(0x8d5);
+internal static int32 evalᴛ416ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ417ʗ = Int32FromInt32(0x8d5);
+internal static int32 evalᴛ418ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ419ʗ = Int32FromInt32(65536);
+internal static uint16 evalᴛ420ʗ = Uint16FromInt32(rem((quo(evalᴛ415ʗ, evalᴛ416ʗ) | evalᴛ417ʗ * evalᴛ418ʗ), evalᴛ419ʗ));
+internal static int32 evalᴛ421ʗ = Int32FromInt32(0x8d5);
+internal static int32 evalᴛ422ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ423ʗ = Int32FromInt32(0x8d5);
+internal static int32 evalᴛ424ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ425ʗ = Int32FromInt32(65536);
+internal static uint16 evalᴛ426ʗ = Uint16FromInt32(rem((quo(evalᴛ421ʗ, evalᴛ422ʗ) | evalᴛ423ʗ * evalᴛ424ʗ), evalᴛ425ʗ));
+internal static int32 evalᴛ427ʗ = Int32FromInt32(0x8c5);
+internal static int32 evalᴛ428ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ429ʗ = Int32FromInt32(0x8c5);
+internal static int32 evalᴛ430ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ431ʗ = Int32FromInt32(65536);
+internal static uint16 evalᴛ432ʗ = Uint16FromInt32(rem((quo(evalᴛ427ʗ, evalᴛ428ʗ) | evalᴛ429ʗ * evalᴛ430ʗ), evalᴛ431ʗ));
+internal static int32 evalᴛ433ʗ = Int32FromInt32(0x8c5);
+internal static int32 evalᴛ434ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ435ʗ = Int32FromInt32(0x8c5);
+internal static int32 evalᴛ436ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ437ʗ = Int32FromInt32(65536);
+internal static uint16 evalᴛ438ʗ = Uint16FromInt32(rem((quo(evalᴛ433ʗ, evalᴛ434ʗ) | evalᴛ435ʗ * evalᴛ436ʗ), evalᴛ437ʗ));
+internal static int32 evalᴛ439ʗ = Int32FromInt32(0x8c5);
+internal static int32 evalᴛ440ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ441ʗ = Int32FromInt32(0x8c5);
+internal static int32 evalᴛ442ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ443ʗ = Int32FromInt32(65536);
+internal static uint16 evalᴛ444ʗ = Uint16FromInt32(rem((quo(evalᴛ439ʗ, evalᴛ440ʗ) | evalᴛ441ʗ * evalᴛ442ʗ), evalᴛ443ʗ));
+internal static int32 evalᴛ445ʗ = Int32FromInt32(0x8c5);
+internal static int32 evalᴛ446ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ447ʗ = Int32FromInt32(0x8c5);
+internal static int32 evalᴛ448ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ449ʗ = Int32FromInt32(65536);
+internal static uint16 evalᴛ450ʗ = Uint16FromInt32(rem((quo(evalᴛ445ʗ, evalᴛ446ʗ) | evalᴛ447ʗ * evalᴛ448ʗ), evalᴛ449ʗ));
+internal static int32 evalᴛ451ʗ = Int32FromInt32(0x8c5);
+internal static int32 evalᴛ452ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ453ʗ = Int32FromInt32(0x8c5);
+internal static int32 evalᴛ454ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ455ʗ = Int32FromInt32(65536);
+internal static uint16 evalᴛ456ʗ = Uint16FromInt32(rem((quo(evalᴛ451ʗ, evalᴛ452ʗ) | evalᴛ453ʗ * evalᴛ454ʗ), evalᴛ455ʗ));
+internal static int32 evalᴛ457ʗ = Int32FromInt32(0x8c5);
+internal static int32 evalᴛ458ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ459ʗ = Int32FromInt32(0x8c5);
+internal static int32 evalᴛ460ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ461ʗ = Int32FromInt32(65536);
+internal static uint16 evalᴛ462ʗ = Uint16FromInt32(rem((quo(evalᴛ457ʗ, evalᴛ458ʗ) | evalᴛ459ʗ * evalᴛ460ʗ), evalᴛ461ʗ));
+internal static int32 evalᴛ463ʗ = Int32FromInt32(0x8c5);
+internal static int32 evalᴛ464ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ465ʗ = Int32FromInt32(0x8c5);
+internal static int32 evalᴛ466ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ467ʗ = Int32FromInt32(65536);
+internal static uint16 evalᴛ468ʗ = Uint16FromInt32(rem((quo(evalᴛ463ʗ, evalᴛ464ʗ) | evalᴛ465ʗ * evalᴛ466ʗ), evalᴛ467ʗ));
+internal static int32 evalᴛ469ʗ = Int32FromInt32(0x8c5);
+internal static int32 evalᴛ470ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ471ʗ = Int32FromInt32(0x8c5);
+internal static int32 evalᴛ472ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ473ʗ = Int32FromInt32(65536);
+internal static uint16 evalᴛ474ʗ = Uint16FromInt32(rem((quo(evalᴛ469ʗ, evalᴛ470ʗ) | evalᴛ471ʗ * evalᴛ472ʗ), evalᴛ473ʗ));
+internal static int32 evalᴛ475ʗ = Int32FromInt32(0x8c5);
+internal static int32 evalᴛ476ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ477ʗ = Int32FromInt32(0x8c5);
+internal static int32 evalᴛ478ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ479ʗ = Int32FromInt32(65536);
+internal static uint16 evalᴛ480ʗ = Uint16FromInt32(rem((quo(evalᴛ475ʗ, evalᴛ476ʗ) | evalᴛ477ʗ * evalᴛ478ʗ), evalᴛ479ʗ));
+internal static int32 evalᴛ481ʗ = Int32FromInt32(0x8c5);
+internal static int32 evalᴛ482ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ483ʗ = Int32FromInt32(0x8c5);
+internal static int32 evalᴛ484ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ485ʗ = Int32FromInt32(65536);
+internal static uint16 evalᴛ486ʗ = Uint16FromInt32(rem((quo(evalᴛ481ʗ, evalᴛ482ʗ) | evalᴛ483ʗ * evalᴛ484ʗ), evalᴛ485ʗ));
+internal static int32 evalᴛ487ʗ = Int32FromInt32(0x8c5);
+internal static int32 evalᴛ488ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ489ʗ = Int32FromInt32(0x8c5);
+internal static int32 evalᴛ490ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ491ʗ = Int32FromInt32(65536);
+internal static uint16 evalᴛ492ʗ = Uint16FromInt32(rem((quo(evalᴛ487ʗ, evalᴛ488ʗ) | evalᴛ489ʗ * evalᴛ490ʗ), evalᴛ491ʗ));
+internal static int32 evalᴛ493ʗ = Int32FromInt32(0x8c5);
+internal static int32 evalᴛ494ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ495ʗ = Int32FromInt32(0x8c5);
+internal static int32 evalᴛ496ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ497ʗ = Int32FromInt32(65536);
+internal static uint16 evalᴛ498ʗ = Uint16FromInt32(rem((quo(evalᴛ493ʗ, evalᴛ494ʗ) | evalᴛ495ʗ * evalᴛ496ʗ), evalᴛ497ʗ));
+internal static int32 evalᴛ499ʗ = Int32FromInt32(0x8c5);
+internal static int32 evalᴛ500ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ501ʗ = Int32FromInt32(0x8c5);
+internal static int32 evalᴛ502ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ503ʗ = Int32FromInt32(65536);
+internal static uint16 evalᴛ504ʗ = Uint16FromInt32(rem((quo(evalᴛ499ʗ, evalᴛ500ʗ) | evalᴛ501ʗ * evalᴛ502ʗ), evalᴛ503ʗ));
+internal static int32 evalᴛ505ʗ = Int32FromInt32(0x8c5);
+internal static int32 evalᴛ506ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ507ʗ = Int32FromInt32(0x8c5);
+internal static int32 evalᴛ508ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ509ʗ = Int32FromInt32(65536);
+internal static uint16 evalᴛ510ʗ = Uint16FromInt32(rem((quo(evalᴛ505ʗ, evalᴛ506ʗ) | evalᴛ507ʗ * evalᴛ508ʗ), evalᴛ509ʗ));
+internal static int32 evalᴛ511ʗ = Int32FromInt32(0x8c5);
+internal static int32 evalᴛ512ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ513ʗ = Int32FromInt32(0x8c5);
+internal static int32 evalᴛ514ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ515ʗ = Int32FromInt32(65536);
+internal static uint16 evalᴛ516ʗ = Uint16FromInt32(rem((quo(evalᴛ511ʗ, evalᴛ512ʗ) | evalᴛ513ʗ * evalᴛ514ʗ), evalᴛ515ʗ));
+internal static int32 evalᴛ517ʗ = Int32FromInt32(0x8c5);
+internal static int32 evalᴛ518ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ519ʗ = Int32FromInt32(0x8c5);
+internal static int32 evalᴛ520ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ521ʗ = Int32FromInt32(65536);
+internal static uint16 evalᴛ522ʗ = Uint16FromInt32(rem((quo(evalᴛ517ʗ, evalᴛ518ʗ) | evalᴛ519ʗ * evalᴛ520ʗ), evalᴛ521ʗ));
+internal static int32 evalᴛ523ʗ = Int32FromInt32(0x8c5);
+internal static int32 evalᴛ524ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ525ʗ = Int32FromInt32(0x8c5);
+internal static int32 evalᴛ526ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ527ʗ = Int32FromInt32(65536);
+internal static uint16 evalᴛ528ʗ = Uint16FromInt32(rem((quo(evalᴛ523ʗ, evalᴛ524ʗ) | evalᴛ525ʗ * evalᴛ526ʗ), evalᴛ527ʗ));
+internal static int32 evalᴛ529ʗ = Int32FromInt32(0x8c5);
+internal static int32 evalᴛ530ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ531ʗ = Int32FromInt32(0x8c5);
+internal static int32 evalᴛ532ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ533ʗ = Int32FromInt32(65536);
+internal static uint16 evalᴛ534ʗ = Uint16FromInt32(rem((quo(evalᴛ529ʗ, evalᴛ530ʗ) | evalᴛ531ʗ * evalᴛ532ʗ), evalᴛ533ʗ));
+internal static int32 evalᴛ535ʗ = Int32FromInt32(0x8c5);
+internal static int32 evalᴛ536ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ537ʗ = Int32FromInt32(0x8c5);
+internal static int32 evalᴛ538ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ539ʗ = Int32FromInt32(65536);
+internal static uint16 evalᴛ540ʗ = Uint16FromInt32(rem((quo(evalᴛ535ʗ, evalᴛ536ʗ) | evalᴛ537ʗ * evalᴛ538ʗ), evalᴛ539ʗ));
+internal static int32 evalᴛ541ʗ = Int32FromInt32(0x8c5);
+internal static int32 evalᴛ542ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ543ʗ = Int32FromInt32(0x8c5);
+internal static int32 evalᴛ544ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ545ʗ = Int32FromInt32(65536);
+internal static uint16 evalᴛ546ʗ = Uint16FromInt32(rem((quo(evalᴛ541ʗ, evalᴛ542ʗ) | evalᴛ543ʗ * evalᴛ544ʗ), evalᴛ545ʗ));
+internal static int32 evalᴛ547ʗ = Int32FromInt32(0x4c0);
+internal static int32 evalᴛ548ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ549ʗ = Int32FromInt32(0x4c0);
+internal static int32 evalᴛ550ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ551ʗ = Int32FromInt32(65536);
+internal static uint16 evalᴛ552ʗ = Uint16FromInt32(rem((quo(evalᴛ547ʗ, evalᴛ548ʗ) | evalᴛ549ʗ * evalᴛ550ʗ), evalᴛ551ʗ));
+internal static int32 evalᴛ553ʗ = Int32FromInt32(0x4c0);
+internal static int32 evalᴛ554ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ555ʗ = Int32FromInt32(0x4c0);
+internal static int32 evalᴛ556ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ557ʗ = Int32FromInt32(65536);
+internal static uint16 evalᴛ558ʗ = Uint16FromInt32(rem((quo(evalᴛ553ʗ, evalᴛ554ʗ) | evalᴛ555ʗ * evalᴛ556ʗ), evalᴛ557ʗ));
+internal static int32 evalᴛ559ʗ = Int32FromInt32(0x4c0);
+internal static int32 evalᴛ560ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ561ʗ = Int32FromInt32(0x4c0);
+internal static int32 evalᴛ562ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ563ʗ = Int32FromInt32(65536);
+internal static uint16 evalᴛ564ʗ = Uint16FromInt32(rem((quo(evalᴛ559ʗ, evalᴛ560ʗ) | evalᴛ561ʗ * evalᴛ562ʗ), evalᴛ563ʗ));
+internal static int32 evalᴛ565ʗ = Int32FromInt32(0x4c0);
+internal static int32 evalᴛ566ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ567ʗ = Int32FromInt32(0x4c0);
+internal static int32 evalᴛ568ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ569ʗ = Int32FromInt32(65536);
+internal static uint16 evalᴛ570ʗ = Uint16FromInt32(rem((quo(evalᴛ565ʗ, evalᴛ566ʗ) | evalᴛ567ʗ * evalᴛ568ʗ), evalᴛ569ʗ));
+internal static int32 evalᴛ571ʗ = Int32FromInt32(0x4c0);
+internal static int32 evalᴛ572ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ573ʗ = Int32FromInt32(0x4c0);
+internal static int32 evalᴛ574ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ575ʗ = Int32FromInt32(65536);
+internal static uint16 evalᴛ576ʗ = Uint16FromInt32(rem((quo(evalᴛ571ʗ, evalᴛ572ʗ) | evalᴛ573ʗ * evalᴛ574ʗ), evalᴛ575ʗ));
+internal static int32 evalᴛ577ʗ = Int32FromInt32(0x4c0);
+internal static int32 evalᴛ578ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ579ʗ = Int32FromInt32(0x4c0);
+internal static int32 evalᴛ580ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ581ʗ = Int32FromInt32(65536);
+internal static uint16 evalᴛ582ʗ = Uint16FromInt32(rem((quo(evalᴛ577ʗ, evalᴛ578ʗ) | evalᴛ579ʗ * evalᴛ580ʗ), evalᴛ581ʗ));
+internal static int32 evalᴛ583ʗ = Int32FromInt32(0x8d6);
+internal static int32 evalᴛ584ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ585ʗ = Int32FromInt32(0x8d6);
+internal static int32 evalᴛ586ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ587ʗ = Int32FromInt32(65536);
+internal static uint16 evalᴛ588ʗ = Uint16FromInt32(rem((quo(evalᴛ583ʗ, evalᴛ584ʗ) | evalᴛ585ʗ * evalᴛ586ʗ), evalᴛ587ʗ));
+internal static int32 evalᴛ589ʗ = Int32FromInt32(0x8d6);
+internal static int32 evalᴛ590ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ591ʗ = Int32FromInt32(0x8d6);
+internal static int32 evalᴛ592ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ593ʗ = Int32FromInt32(65536);
+internal static uint16 evalᴛ594ʗ = Uint16FromInt32(rem((quo(evalᴛ589ʗ, evalᴛ590ʗ) | evalᴛ591ʗ * evalᴛ592ʗ), evalᴛ593ʗ));
+internal static int32 evalᴛ595ʗ = Int32FromInt32(0x8d6);
+internal static int32 evalᴛ596ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ597ʗ = Int32FromInt32(0x8d6);
+internal static int32 evalᴛ598ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ599ʗ = Int32FromInt32(65536);
+internal static uint16 evalᴛ600ʗ = Uint16FromInt32(rem((quo(evalᴛ595ʗ, evalᴛ596ʗ) | evalᴛ597ʗ * evalᴛ598ʗ), evalᴛ599ʗ));
+internal static int32 evalᴛ601ʗ = Int32FromInt32(0x8d6);
+internal static int32 evalᴛ602ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ603ʗ = Int32FromInt32(0x8d6);
+internal static int32 evalᴛ604ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ605ʗ = Int32FromInt32(65536);
+internal static uint16 evalᴛ606ʗ = Uint16FromInt32(rem((quo(evalᴛ601ʗ, evalᴛ602ʗ) | evalᴛ603ʗ * evalᴛ604ʗ), evalᴛ605ʗ));
+internal static int32 evalᴛ607ʗ = Int32FromInt32(0x8d6);
+internal static int32 evalᴛ608ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ609ʗ = Int32FromInt32(0x8d6);
+internal static int32 evalᴛ610ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ611ʗ = Int32FromInt32(65536);
+internal static uint16 evalᴛ612ʗ = Uint16FromInt32(rem((quo(evalᴛ607ʗ, evalᴛ608ʗ) | evalᴛ609ʗ * evalᴛ610ʗ), evalᴛ611ʗ));
+internal static int32 evalᴛ613ʗ = Int32FromInt32(0x8d6);
+internal static int32 evalᴛ614ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ615ʗ = Int32FromInt32(0x8d6);
+internal static int32 evalᴛ616ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ617ʗ = Int32FromInt32(65536);
+internal static uint16 evalᴛ618ʗ = Uint16FromInt32(rem((quo(evalᴛ613ʗ, evalᴛ614ʗ) | evalᴛ615ʗ * evalᴛ616ʗ), evalᴛ617ʗ));
+internal static int32 evalᴛ619ʗ = Int32FromInt32(0x8c6);
+internal static int32 evalᴛ620ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ621ʗ = Int32FromInt32(0x8c6);
+internal static int32 evalᴛ622ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ623ʗ = Int32FromInt32(65536);
+internal static uint16 evalᴛ624ʗ = Uint16FromInt32(rem((quo(evalᴛ619ʗ, evalᴛ620ʗ) | evalᴛ621ʗ * evalᴛ622ʗ), evalᴛ623ʗ));
+internal static int32 evalᴛ625ʗ = Int32FromInt32(0x8c6);
+internal static int32 evalᴛ626ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ627ʗ = Int32FromInt32(0x8c6);
+internal static int32 evalᴛ628ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ629ʗ = Int32FromInt32(65536);
+internal static uint16 evalᴛ630ʗ = Uint16FromInt32(rem((quo(evalᴛ625ʗ, evalᴛ626ʗ) | evalᴛ627ʗ * evalᴛ628ʗ), evalᴛ629ʗ));
+internal static int32 evalᴛ631ʗ = Int32FromInt32(0x8c6);
+internal static int32 evalᴛ632ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ633ʗ = Int32FromInt32(0x8c6);
+internal static int32 evalᴛ634ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ635ʗ = Int32FromInt32(65536);
+internal static uint16 evalᴛ636ʗ = Uint16FromInt32(rem((quo(evalᴛ631ʗ, evalᴛ632ʗ) | evalᴛ633ʗ * evalᴛ634ʗ), evalᴛ635ʗ));
+internal static int32 evalᴛ637ʗ = Int32FromInt32(0x8c6);
+internal static int32 evalᴛ638ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ639ʗ = Int32FromInt32(0x8c6);
+internal static int32 evalᴛ640ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ641ʗ = Int32FromInt32(65536);
+internal static uint16 evalᴛ642ʗ = Uint16FromInt32(rem((quo(evalᴛ637ʗ, evalᴛ638ʗ) | evalᴛ639ʗ * evalᴛ640ʗ), evalᴛ641ʗ));
+internal static int32 evalᴛ643ʗ = Int32FromInt32(0x8c6);
+internal static int32 evalᴛ644ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ645ʗ = Int32FromInt32(0x8c6);
+internal static int32 evalᴛ646ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ647ʗ = Int32FromInt32(65536);
+internal static uint16 evalᴛ648ʗ = Uint16FromInt32(rem((quo(evalᴛ643ʗ, evalᴛ644ʗ) | evalᴛ645ʗ * evalᴛ646ʗ), evalᴛ647ʗ));
+internal static int32 evalᴛ649ʗ = Int32FromInt32(0x8c6);
+internal static int32 evalᴛ650ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ651ʗ = Int32FromInt32(0x8c6);
+internal static int32 evalᴛ652ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ653ʗ = Int32FromInt32(65536);
+internal static uint16 evalᴛ654ʗ = Uint16FromInt32(rem((quo(evalᴛ649ʗ, evalᴛ650ʗ) | evalᴛ651ʗ * evalᴛ652ʗ), evalᴛ653ʗ));
+internal static int32 evalᴛ655ʗ = Int32FromInt32(0x8c6);
+internal static int32 evalᴛ656ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ657ʗ = Int32FromInt32(0x8c6);
+internal static int32 evalᴛ658ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ659ʗ = Int32FromInt32(65536);
+internal static uint16 evalᴛ660ʗ = Uint16FromInt32(rem((quo(evalᴛ655ʗ, evalᴛ656ʗ) | evalᴛ657ʗ * evalᴛ658ʗ), evalᴛ659ʗ));
+internal static int32 evalᴛ661ʗ = Int32FromInt32(0x8c6);
+internal static int32 evalᴛ662ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ663ʗ = Int32FromInt32(0x8c6);
+internal static int32 evalᴛ664ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ665ʗ = Int32FromInt32(65536);
+internal static uint16 evalᴛ666ʗ = Uint16FromInt32(rem((quo(evalᴛ661ʗ, evalᴛ662ʗ) | evalᴛ663ʗ * evalᴛ664ʗ), evalᴛ665ʗ));
+internal static int32 evalᴛ667ʗ = Int32FromInt32(0x8c6);
+internal static int32 evalᴛ668ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ669ʗ = Int32FromInt32(0x8c6);
+internal static int32 evalᴛ670ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ671ʗ = Int32FromInt32(65536);
+internal static uint16 evalᴛ672ʗ = Uint16FromInt32(rem((quo(evalᴛ667ʗ, evalᴛ668ʗ) | evalᴛ669ʗ * evalᴛ670ʗ), evalᴛ671ʗ));
+internal static int32 evalᴛ673ʗ = Int32FromInt32(0x8c6);
+internal static int32 evalᴛ674ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ675ʗ = Int32FromInt32(0x8c6);
+internal static int32 evalᴛ676ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ677ʗ = Int32FromInt32(65536);
+internal static uint16 evalᴛ678ʗ = Uint16FromInt32(rem((quo(evalᴛ673ʗ, evalᴛ674ʗ) | evalᴛ675ʗ * evalᴛ676ʗ), evalᴛ677ʗ));
+internal static int32 evalᴛ679ʗ = Int32FromInt32(0x8c6);
+internal static int32 evalᴛ680ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ681ʗ = Int32FromInt32(0x8c6);
+internal static int32 evalᴛ682ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ683ʗ = Int32FromInt32(65536);
+internal static uint16 evalᴛ684ʗ = Uint16FromInt32(rem((quo(evalᴛ679ʗ, evalᴛ680ʗ) | evalᴛ681ʗ * evalᴛ682ʗ), evalᴛ683ʗ));
+internal static int32 evalᴛ685ʗ = Int32FromInt32(0x8c6);
+internal static int32 evalᴛ686ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ687ʗ = Int32FromInt32(0x8c6);
+internal static int32 evalᴛ688ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ689ʗ = Int32FromInt32(65536);
+internal static uint16 evalᴛ690ʗ = Uint16FromInt32(rem((quo(evalᴛ685ʗ, evalᴛ686ʗ) | evalᴛ687ʗ * evalᴛ688ʗ), evalᴛ689ʗ));
+internal static int32 evalᴛ691ʗ = Int32FromInt32(0x8c6);
+internal static int32 evalᴛ692ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ693ʗ = Int32FromInt32(0x8c6);
+internal static int32 evalᴛ694ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ695ʗ = Int32FromInt32(65536);
+internal static uint16 evalᴛ696ʗ = Uint16FromInt32(rem((quo(evalᴛ691ʗ, evalᴛ692ʗ) | evalᴛ693ʗ * evalᴛ694ʗ), evalᴛ695ʗ));
+internal static int32 evalᴛ697ʗ = Int32FromInt32(0x8c6);
+internal static int32 evalᴛ698ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ699ʗ = Int32FromInt32(0x8c6);
+internal static int32 evalᴛ700ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ701ʗ = Int32FromInt32(65536);
+internal static uint16 evalᴛ702ʗ = Uint16FromInt32(rem((quo(evalᴛ697ʗ, evalᴛ698ʗ) | evalᴛ699ʗ * evalᴛ700ʗ), evalᴛ701ʗ));
+internal static int32 evalᴛ703ʗ = Int32FromInt32(0x8c6);
+internal static int32 evalᴛ704ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ705ʗ = Int32FromInt32(0x8c6);
+internal static int32 evalᴛ706ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ707ʗ = Int32FromInt32(65536);
+internal static uint16 evalᴛ708ʗ = Uint16FromInt32(rem((quo(evalᴛ703ʗ, evalᴛ704ʗ) | evalᴛ705ʗ * evalᴛ706ʗ), evalᴛ707ʗ));
+internal static int32 evalᴛ709ʗ = Int32FromInt32(0x8c6);
+internal static int32 evalᴛ710ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ711ʗ = Int32FromInt32(0x8c6);
+internal static int32 evalᴛ712ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ713ʗ = Int32FromInt32(65536);
+internal static uint16 evalᴛ714ʗ = Uint16FromInt32(rem((quo(evalᴛ709ʗ, evalᴛ710ʗ) | evalᴛ711ʗ * evalᴛ712ʗ), evalᴛ713ʗ));
+internal static int32 evalᴛ715ʗ = Int32FromInt32(0x8c6);
+internal static int32 evalᴛ716ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ717ʗ = Int32FromInt32(0x8c6);
+internal static int32 evalᴛ718ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ719ʗ = Int32FromInt32(65536);
+internal static uint16 evalᴛ720ʗ = Uint16FromInt32(rem((quo(evalᴛ715ʗ, evalᴛ716ʗ) | evalᴛ717ʗ * evalᴛ718ʗ), evalᴛ719ʗ));
+internal static int32 evalᴛ721ʗ = Int32FromInt32(0x8c6);
+internal static int32 evalᴛ722ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ723ʗ = Int32FromInt32(0x8c6);
+internal static int32 evalᴛ724ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ725ʗ = Int32FromInt32(65536);
+internal static uint16 evalᴛ726ʗ = Uint16FromInt32(rem((quo(evalᴛ721ʗ, evalᴛ722ʗ) | evalᴛ723ʗ * evalᴛ724ʗ), evalᴛ725ʗ));
+internal static int32 evalᴛ727ʗ = Int32FromInt32(0x8c6);
+internal static int32 evalᴛ728ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ729ʗ = Int32FromInt32(0x8c6);
+internal static int32 evalᴛ730ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ731ʗ = Int32FromInt32(65536);
+internal static uint16 evalᴛ732ʗ = Uint16FromInt32(rem((quo(evalᴛ727ʗ, evalᴛ728ʗ) | evalᴛ729ʗ * evalᴛ730ʗ), evalᴛ731ʗ));
+internal static int32 evalᴛ733ʗ = Int32FromInt32(0x8c6);
+internal static int32 evalᴛ734ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ735ʗ = Int32FromInt32(0x8c6);
+internal static int32 evalᴛ736ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ737ʗ = Int32FromInt32(65536);
+internal static uint16 evalᴛ738ʗ = Uint16FromInt32(rem((quo(evalᴛ733ʗ, evalᴛ734ʗ) | evalᴛ735ʗ * evalᴛ736ʗ), evalᴛ737ʗ));
+internal static int32 evalᴛ739ʗ = Int32FromInt32(0x4c0);
+internal static int32 evalᴛ740ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ741ʗ = Int32FromInt32(0x4c0);
+internal static int32 evalᴛ742ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ743ʗ = Int32FromInt32(65536);
+internal static uint16 evalᴛ744ʗ = Uint16FromInt32(rem((quo(evalᴛ739ʗ, evalᴛ740ʗ) | evalᴛ741ʗ * evalᴛ742ʗ), evalᴛ743ʗ));
+internal static int32 evalᴛ745ʗ = Int32FromInt32(0x4c0);
+internal static int32 evalᴛ746ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ747ʗ = Int32FromInt32(0x4c0);
+internal static int32 evalᴛ748ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ749ʗ = Int32FromInt32(65536);
+internal static uint16 evalᴛ750ʗ = Uint16FromInt32(rem((quo(evalᴛ745ʗ, evalᴛ746ʗ) | evalᴛ747ʗ * evalᴛ748ʗ), evalᴛ749ʗ));
+internal static int32 evalᴛ751ʗ = Int32FromInt32(0x4c0);
+internal static int32 evalᴛ752ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ753ʗ = Int32FromInt32(0x4c0);
+internal static int32 evalᴛ754ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ755ʗ = Int32FromInt32(65536);
+internal static uint16 evalᴛ756ʗ = Uint16FromInt32(rem((quo(evalᴛ751ʗ, evalᴛ752ʗ) | evalᴛ753ʗ * evalᴛ754ʗ), evalᴛ755ʗ));
+internal static int32 evalᴛ757ʗ = Int32FromInt32(0x4c0);
+internal static int32 evalᴛ758ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ759ʗ = Int32FromInt32(0x4c0);
+internal static int32 evalᴛ760ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ761ʗ = Int32FromInt32(65536);
+internal static uint16 evalᴛ762ʗ = Uint16FromInt32(rem((quo(evalᴛ757ʗ, evalᴛ758ʗ) | evalᴛ759ʗ * evalᴛ760ʗ), evalᴛ761ʗ));
+internal static int32 evalᴛ763ʗ = Int32FromInt32(0x200);
+internal static int32 evalᴛ764ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ765ʗ = Int32FromInt32(0x200);
+internal static int32 evalᴛ766ʗ = Int32FromInt32(256);
+internal static int32 evalᴛ767ʗ = Int32FromInt32(65536);
 internal static readonly ж<array<uint16>> Ꮡ_table = new StaticBox<array<uint16>>(new array<uint16>(384){
-    [128] = Uint16FromInt32(rem((quo(Int32FromInt32(0x200), Int32FromInt32(256)) | Int32FromInt32(0x200) * Int32FromInt32(256)), Int32FromInt32(65536))),
-    [129] = Uint16FromInt32(rem((quo(Int32FromInt32(0x200), Int32FromInt32(256)) | Int32FromInt32(0x200) * Int32FromInt32(256)), Int32FromInt32(65536))),
-    [130] = Uint16FromInt32(rem((quo(Int32FromInt32(0x200), Int32FromInt32(256)) | Int32FromInt32(0x200) * Int32FromInt32(256)), Int32FromInt32(65536))),
-    [131] = Uint16FromInt32(rem((quo(Int32FromInt32(0x200), Int32FromInt32(256)) | Int32FromInt32(0x200) * Int32FromInt32(256)), Int32FromInt32(65536))),
-    [132] = Uint16FromInt32(rem((quo(Int32FromInt32(0x200), Int32FromInt32(256)) | Int32FromInt32(0x200) * Int32FromInt32(256)), Int32FromInt32(65536))),
-    [133] = Uint16FromInt32(rem((quo(Int32FromInt32(0x200), Int32FromInt32(256)) | Int32FromInt32(0x200) * Int32FromInt32(256)), Int32FromInt32(65536))),
-    [134] = Uint16FromInt32(rem((quo(Int32FromInt32(0x200), Int32FromInt32(256)) | Int32FromInt32(0x200) * Int32FromInt32(256)), Int32FromInt32(65536))),
-    [135] = Uint16FromInt32(rem((quo(Int32FromInt32(0x200), Int32FromInt32(256)) | Int32FromInt32(0x200) * Int32FromInt32(256)), Int32FromInt32(65536))),
-    [136] = Uint16FromInt32(rem((quo(Int32FromInt32(0x200), Int32FromInt32(256)) | Int32FromInt32(0x200) * Int32FromInt32(256)), Int32FromInt32(65536))),
-    [137] = Uint16FromInt32(rem((quo(Int32FromInt32(0x320), Int32FromInt32(256)) | Int32FromInt32(0x320) * Int32FromInt32(256)), Int32FromInt32(65536))),
-    [138] = Uint16FromInt32(rem((quo(Int32FromInt32(0x220), Int32FromInt32(256)) | Int32FromInt32(0x220) * Int32FromInt32(256)), Int32FromInt32(65536))),
-    [139] = Uint16FromInt32(rem((quo(Int32FromInt32(0x220), Int32FromInt32(256)) | Int32FromInt32(0x220) * Int32FromInt32(256)), Int32FromInt32(65536))),
-    [140] = Uint16FromInt32(rem((quo(Int32FromInt32(0x220), Int32FromInt32(256)) | Int32FromInt32(0x220) * Int32FromInt32(256)), Int32FromInt32(65536))),
-    [141] = Uint16FromInt32(rem((quo(Int32FromInt32(0x220), Int32FromInt32(256)) | Int32FromInt32(0x220) * Int32FromInt32(256)), Int32FromInt32(65536))),
-    [142] = Uint16FromInt32(rem((quo(Int32FromInt32(0x200), Int32FromInt32(256)) | Int32FromInt32(0x200) * Int32FromInt32(256)), Int32FromInt32(65536))),
-    [143] = Uint16FromInt32(rem((quo(Int32FromInt32(0x200), Int32FromInt32(256)) | Int32FromInt32(0x200) * Int32FromInt32(256)), Int32FromInt32(65536))),
-    [144] = Uint16FromInt32(rem((quo(Int32FromInt32(0x200), Int32FromInt32(256)) | Int32FromInt32(0x200) * Int32FromInt32(256)), Int32FromInt32(65536))),
-    [145] = Uint16FromInt32(rem((quo(Int32FromInt32(0x200), Int32FromInt32(256)) | Int32FromInt32(0x200) * Int32FromInt32(256)), Int32FromInt32(65536))),
-    [146] = Uint16FromInt32(rem((quo(Int32FromInt32(0x200), Int32FromInt32(256)) | Int32FromInt32(0x200) * Int32FromInt32(256)), Int32FromInt32(65536))),
-    [147] = Uint16FromInt32(rem((quo(Int32FromInt32(0x200), Int32FromInt32(256)) | Int32FromInt32(0x200) * Int32FromInt32(256)), Int32FromInt32(65536))),
-    [148] = Uint16FromInt32(rem((quo(Int32FromInt32(0x200), Int32FromInt32(256)) | Int32FromInt32(0x200) * Int32FromInt32(256)), Int32FromInt32(65536))),
-    [149] = Uint16FromInt32(rem((quo(Int32FromInt32(0x200), Int32FromInt32(256)) | Int32FromInt32(0x200) * Int32FromInt32(256)), Int32FromInt32(65536))),
-    [150] = Uint16FromInt32(rem((quo(Int32FromInt32(0x200), Int32FromInt32(256)) | Int32FromInt32(0x200) * Int32FromInt32(256)), Int32FromInt32(65536))),
-    [151] = Uint16FromInt32(rem((quo(Int32FromInt32(0x200), Int32FromInt32(256)) | Int32FromInt32(0x200) * Int32FromInt32(256)), Int32FromInt32(65536))),
-    [152] = Uint16FromInt32(rem((quo(Int32FromInt32(0x200), Int32FromInt32(256)) | Int32FromInt32(0x200) * Int32FromInt32(256)), Int32FromInt32(65536))),
-    [153] = Uint16FromInt32(rem((quo(Int32FromInt32(0x200), Int32FromInt32(256)) | Int32FromInt32(0x200) * Int32FromInt32(256)), Int32FromInt32(65536))),
-    [154] = Uint16FromInt32(rem((quo(Int32FromInt32(0x200), Int32FromInt32(256)) | Int32FromInt32(0x200) * Int32FromInt32(256)), Int32FromInt32(65536))),
-    [155] = Uint16FromInt32(rem((quo(Int32FromInt32(0x200), Int32FromInt32(256)) | Int32FromInt32(0x200) * Int32FromInt32(256)), Int32FromInt32(65536))),
-    [156] = Uint16FromInt32(rem((quo(Int32FromInt32(0x200), Int32FromInt32(256)) | Int32FromInt32(0x200) * Int32FromInt32(256)), Int32FromInt32(65536))),
-    [157] = Uint16FromInt32(rem((quo(Int32FromInt32(0x200), Int32FromInt32(256)) | Int32FromInt32(0x200) * Int32FromInt32(256)), Int32FromInt32(65536))),
-    [158] = Uint16FromInt32(rem((quo(Int32FromInt32(0x200), Int32FromInt32(256)) | Int32FromInt32(0x200) * Int32FromInt32(256)), Int32FromInt32(65536))),
-    [159] = Uint16FromInt32(rem((quo(Int32FromInt32(0x200), Int32FromInt32(256)) | Int32FromInt32(0x200) * Int32FromInt32(256)), Int32FromInt32(65536))),
-    [160] = Uint16FromInt32(rem((quo(Int32FromInt32(0x160), Int32FromInt32(256)) | Int32FromInt32(0x160) * Int32FromInt32(256)), Int32FromInt32(65536))),
-    [161] = Uint16FromInt32(rem((quo(Int32FromInt32(0x4c0), Int32FromInt32(256)) | Int32FromInt32(0x4c0) * Int32FromInt32(256)), Int32FromInt32(65536))),
-    [162] = Uint16FromInt32(rem((quo(Int32FromInt32(0x4c0), Int32FromInt32(256)) | Int32FromInt32(0x4c0) * Int32FromInt32(256)), Int32FromInt32(65536))),
-    [163] = Uint16FromInt32(rem((quo(Int32FromInt32(0x4c0), Int32FromInt32(256)) | Int32FromInt32(0x4c0) * Int32FromInt32(256)), Int32FromInt32(65536))),
-    [164] = Uint16FromInt32(rem((quo(Int32FromInt32(0x4c0), Int32FromInt32(256)) | Int32FromInt32(0x4c0) * Int32FromInt32(256)), Int32FromInt32(65536))),
-    [165] = Uint16FromInt32(rem((quo(Int32FromInt32(0x4c0), Int32FromInt32(256)) | Int32FromInt32(0x4c0) * Int32FromInt32(256)), Int32FromInt32(65536))),
-    [166] = Uint16FromInt32(rem((quo(Int32FromInt32(0x4c0), Int32FromInt32(256)) | Int32FromInt32(0x4c0) * Int32FromInt32(256)), Int32FromInt32(65536))),
-    [167] = Uint16FromInt32(rem((quo(Int32FromInt32(0x4c0), Int32FromInt32(256)) | Int32FromInt32(0x4c0) * Int32FromInt32(256)), Int32FromInt32(65536))),
-    [168] = Uint16FromInt32(rem((quo(Int32FromInt32(0x4c0), Int32FromInt32(256)) | Int32FromInt32(0x4c0) * Int32FromInt32(256)), Int32FromInt32(65536))),
-    [169] = Uint16FromInt32(rem((quo(Int32FromInt32(0x4c0), Int32FromInt32(256)) | Int32FromInt32(0x4c0) * Int32FromInt32(256)), Int32FromInt32(65536))),
-    [170] = Uint16FromInt32(rem((quo(Int32FromInt32(0x4c0), Int32FromInt32(256)) | Int32FromInt32(0x4c0) * Int32FromInt32(256)), Int32FromInt32(65536))),
-    [171] = Uint16FromInt32(rem((quo(Int32FromInt32(0x4c0), Int32FromInt32(256)) | Int32FromInt32(0x4c0) * Int32FromInt32(256)), Int32FromInt32(65536))),
-    [172] = Uint16FromInt32(rem((quo(Int32FromInt32(0x4c0), Int32FromInt32(256)) | Int32FromInt32(0x4c0) * Int32FromInt32(256)), Int32FromInt32(65536))),
-    [173] = Uint16FromInt32(rem((quo(Int32FromInt32(0x4c0), Int32FromInt32(256)) | Int32FromInt32(0x4c0) * Int32FromInt32(256)), Int32FromInt32(65536))),
-    [174] = Uint16FromInt32(rem((quo(Int32FromInt32(0x4c0), Int32FromInt32(256)) | Int32FromInt32(0x4c0) * Int32FromInt32(256)), Int32FromInt32(65536))),
-    [175] = Uint16FromInt32(rem((quo(Int32FromInt32(0x4c0), Int32FromInt32(256)) | Int32FromInt32(0x4c0) * Int32FromInt32(256)), Int32FromInt32(65536))),
-    [176] = Uint16FromInt32(rem((quo(Int32FromInt32(0x8d8), Int32FromInt32(256)) | Int32FromInt32(0x8d8) * Int32FromInt32(256)), Int32FromInt32(65536))),
-    [177] = Uint16FromInt32(rem((quo(Int32FromInt32(0x8d8), Int32FromInt32(256)) | Int32FromInt32(0x8d8) * Int32FromInt32(256)), Int32FromInt32(65536))),
-    [178] = Uint16FromInt32(rem((quo(Int32FromInt32(0x8d8), Int32FromInt32(256)) | Int32FromInt32(0x8d8) * Int32FromInt32(256)), Int32FromInt32(65536))),
-    [179] = Uint16FromInt32(rem((quo(Int32FromInt32(0x8d8), Int32FromInt32(256)) | Int32FromInt32(0x8d8) * Int32FromInt32(256)), Int32FromInt32(65536))),
-    [180] = Uint16FromInt32(rem((quo(Int32FromInt32(0x8d8), Int32FromInt32(256)) | Int32FromInt32(0x8d8) * Int32FromInt32(256)), Int32FromInt32(65536))),
-    [181] = Uint16FromInt32(rem((quo(Int32FromInt32(0x8d8), Int32FromInt32(256)) | Int32FromInt32(0x8d8) * Int32FromInt32(256)), Int32FromInt32(65536))),
-    [182] = Uint16FromInt32(rem((quo(Int32FromInt32(0x8d8), Int32FromInt32(256)) | Int32FromInt32(0x8d8) * Int32FromInt32(256)), Int32FromInt32(65536))),
-    [183] = Uint16FromInt32(rem((quo(Int32FromInt32(0x8d8), Int32FromInt32(256)) | Int32FromInt32(0x8d8) * Int32FromInt32(256)), Int32FromInt32(65536))),
-    [184] = Uint16FromInt32(rem((quo(Int32FromInt32(0x8d8), Int32FromInt32(256)) | Int32FromInt32(0x8d8) * Int32FromInt32(256)), Int32FromInt32(65536))),
-    [185] = Uint16FromInt32(rem((quo(Int32FromInt32(0x8d8), Int32FromInt32(256)) | Int32FromInt32(0x8d8) * Int32FromInt32(256)), Int32FromInt32(65536))),
-    [186] = Uint16FromInt32(rem((quo(Int32FromInt32(0x4c0), Int32FromInt32(256)) | Int32FromInt32(0x4c0) * Int32FromInt32(256)), Int32FromInt32(65536))),
-    [187] = Uint16FromInt32(rem((quo(Int32FromInt32(0x4c0), Int32FromInt32(256)) | Int32FromInt32(0x4c0) * Int32FromInt32(256)), Int32FromInt32(65536))),
-    [188] = Uint16FromInt32(rem((quo(Int32FromInt32(0x4c0), Int32FromInt32(256)) | Int32FromInt32(0x4c0) * Int32FromInt32(256)), Int32FromInt32(65536))),
-    [189] = Uint16FromInt32(rem((quo(Int32FromInt32(0x4c0), Int32FromInt32(256)) | Int32FromInt32(0x4c0) * Int32FromInt32(256)), Int32FromInt32(65536))),
-    [190] = Uint16FromInt32(rem((quo(Int32FromInt32(0x4c0), Int32FromInt32(256)) | Int32FromInt32(0x4c0) * Int32FromInt32(256)), Int32FromInt32(65536))),
-    [191] = Uint16FromInt32(rem((quo(Int32FromInt32(0x4c0), Int32FromInt32(256)) | Int32FromInt32(0x4c0) * Int32FromInt32(256)), Int32FromInt32(65536))),
-    [192] = Uint16FromInt32(rem((quo(Int32FromInt32(0x4c0), Int32FromInt32(256)) | Int32FromInt32(0x4c0) * Int32FromInt32(256)), Int32FromInt32(65536))),
-    [193] = Uint16FromInt32(rem((quo(Int32FromInt32(0x8d5), Int32FromInt32(256)) | Int32FromInt32(0x8d5) * Int32FromInt32(256)), Int32FromInt32(65536))),
-    [194] = Uint16FromInt32(rem((quo(Int32FromInt32(0x8d5), Int32FromInt32(256)) | Int32FromInt32(0x8d5) * Int32FromInt32(256)), Int32FromInt32(65536))),
-    [195] = Uint16FromInt32(rem((quo(Int32FromInt32(0x8d5), Int32FromInt32(256)) | Int32FromInt32(0x8d5) * Int32FromInt32(256)), Int32FromInt32(65536))),
-    [196] = Uint16FromInt32(rem((quo(Int32FromInt32(0x8d5), Int32FromInt32(256)) | Int32FromInt32(0x8d5) * Int32FromInt32(256)), Int32FromInt32(65536))),
-    [197] = Uint16FromInt32(rem((quo(Int32FromInt32(0x8d5), Int32FromInt32(256)) | Int32FromInt32(0x8d5) * Int32FromInt32(256)), Int32FromInt32(65536))),
-    [198] = Uint16FromInt32(rem((quo(Int32FromInt32(0x8d5), Int32FromInt32(256)) | Int32FromInt32(0x8d5) * Int32FromInt32(256)), Int32FromInt32(65536))),
-    [199] = Uint16FromInt32(rem((quo(Int32FromInt32(0x8c5), Int32FromInt32(256)) | Int32FromInt32(0x8c5) * Int32FromInt32(256)), Int32FromInt32(65536))),
-    [200] = Uint16FromInt32(rem((quo(Int32FromInt32(0x8c5), Int32FromInt32(256)) | Int32FromInt32(0x8c5) * Int32FromInt32(256)), Int32FromInt32(65536))),
-    [201] = Uint16FromInt32(rem((quo(Int32FromInt32(0x8c5), Int32FromInt32(256)) | Int32FromInt32(0x8c5) * Int32FromInt32(256)), Int32FromInt32(65536))),
-    [202] = Uint16FromInt32(rem((quo(Int32FromInt32(0x8c5), Int32FromInt32(256)) | Int32FromInt32(0x8c5) * Int32FromInt32(256)), Int32FromInt32(65536))),
-    [203] = Uint16FromInt32(rem((quo(Int32FromInt32(0x8c5), Int32FromInt32(256)) | Int32FromInt32(0x8c5) * Int32FromInt32(256)), Int32FromInt32(65536))),
-    [204] = Uint16FromInt32(rem((quo(Int32FromInt32(0x8c5), Int32FromInt32(256)) | Int32FromInt32(0x8c5) * Int32FromInt32(256)), Int32FromInt32(65536))),
-    [205] = Uint16FromInt32(rem((quo(Int32FromInt32(0x8c5), Int32FromInt32(256)) | Int32FromInt32(0x8c5) * Int32FromInt32(256)), Int32FromInt32(65536))),
-    [206] = Uint16FromInt32(rem((quo(Int32FromInt32(0x8c5), Int32FromInt32(256)) | Int32FromInt32(0x8c5) * Int32FromInt32(256)), Int32FromInt32(65536))),
-    [207] = Uint16FromInt32(rem((quo(Int32FromInt32(0x8c5), Int32FromInt32(256)) | Int32FromInt32(0x8c5) * Int32FromInt32(256)), Int32FromInt32(65536))),
-    [208] = Uint16FromInt32(rem((quo(Int32FromInt32(0x8c5), Int32FromInt32(256)) | Int32FromInt32(0x8c5) * Int32FromInt32(256)), Int32FromInt32(65536))),
-    [209] = Uint16FromInt32(rem((quo(Int32FromInt32(0x8c5), Int32FromInt32(256)) | Int32FromInt32(0x8c5) * Int32FromInt32(256)), Int32FromInt32(65536))),
-    [210] = Uint16FromInt32(rem((quo(Int32FromInt32(0x8c5), Int32FromInt32(256)) | Int32FromInt32(0x8c5) * Int32FromInt32(256)), Int32FromInt32(65536))),
-    [211] = Uint16FromInt32(rem((quo(Int32FromInt32(0x8c5), Int32FromInt32(256)) | Int32FromInt32(0x8c5) * Int32FromInt32(256)), Int32FromInt32(65536))),
-    [212] = Uint16FromInt32(rem((quo(Int32FromInt32(0x8c5), Int32FromInt32(256)) | Int32FromInt32(0x8c5) * Int32FromInt32(256)), Int32FromInt32(65536))),
-    [213] = Uint16FromInt32(rem((quo(Int32FromInt32(0x8c5), Int32FromInt32(256)) | Int32FromInt32(0x8c5) * Int32FromInt32(256)), Int32FromInt32(65536))),
-    [214] = Uint16FromInt32(rem((quo(Int32FromInt32(0x8c5), Int32FromInt32(256)) | Int32FromInt32(0x8c5) * Int32FromInt32(256)), Int32FromInt32(65536))),
-    [215] = Uint16FromInt32(rem((quo(Int32FromInt32(0x8c5), Int32FromInt32(256)) | Int32FromInt32(0x8c5) * Int32FromInt32(256)), Int32FromInt32(65536))),
-    [216] = Uint16FromInt32(rem((quo(Int32FromInt32(0x8c5), Int32FromInt32(256)) | Int32FromInt32(0x8c5) * Int32FromInt32(256)), Int32FromInt32(65536))),
-    [217] = Uint16FromInt32(rem((quo(Int32FromInt32(0x8c5), Int32FromInt32(256)) | Int32FromInt32(0x8c5) * Int32FromInt32(256)), Int32FromInt32(65536))),
-    [218] = Uint16FromInt32(rem((quo(Int32FromInt32(0x8c5), Int32FromInt32(256)) | Int32FromInt32(0x8c5) * Int32FromInt32(256)), Int32FromInt32(65536))),
-    [219] = Uint16FromInt32(rem((quo(Int32FromInt32(0x4c0), Int32FromInt32(256)) | Int32FromInt32(0x4c0) * Int32FromInt32(256)), Int32FromInt32(65536))),
-    [220] = Uint16FromInt32(rem((quo(Int32FromInt32(0x4c0), Int32FromInt32(256)) | Int32FromInt32(0x4c0) * Int32FromInt32(256)), Int32FromInt32(65536))),
-    [221] = Uint16FromInt32(rem((quo(Int32FromInt32(0x4c0), Int32FromInt32(256)) | Int32FromInt32(0x4c0) * Int32FromInt32(256)), Int32FromInt32(65536))),
-    [222] = Uint16FromInt32(rem((quo(Int32FromInt32(0x4c0), Int32FromInt32(256)) | Int32FromInt32(0x4c0) * Int32FromInt32(256)), Int32FromInt32(65536))),
-    [223] = Uint16FromInt32(rem((quo(Int32FromInt32(0x4c0), Int32FromInt32(256)) | Int32FromInt32(0x4c0) * Int32FromInt32(256)), Int32FromInt32(65536))),
-    [224] = Uint16FromInt32(rem((quo(Int32FromInt32(0x4c0), Int32FromInt32(256)) | Int32FromInt32(0x4c0) * Int32FromInt32(256)), Int32FromInt32(65536))),
-    [225] = Uint16FromInt32(rem((quo(Int32FromInt32(0x8d6), Int32FromInt32(256)) | Int32FromInt32(0x8d6) * Int32FromInt32(256)), Int32FromInt32(65536))),
-    [226] = Uint16FromInt32(rem((quo(Int32FromInt32(0x8d6), Int32FromInt32(256)) | Int32FromInt32(0x8d6) * Int32FromInt32(256)), Int32FromInt32(65536))),
-    [227] = Uint16FromInt32(rem((quo(Int32FromInt32(0x8d6), Int32FromInt32(256)) | Int32FromInt32(0x8d6) * Int32FromInt32(256)), Int32FromInt32(65536))),
-    [228] = Uint16FromInt32(rem((quo(Int32FromInt32(0x8d6), Int32FromInt32(256)) | Int32FromInt32(0x8d6) * Int32FromInt32(256)), Int32FromInt32(65536))),
-    [229] = Uint16FromInt32(rem((quo(Int32FromInt32(0x8d6), Int32FromInt32(256)) | Int32FromInt32(0x8d6) * Int32FromInt32(256)), Int32FromInt32(65536))),
-    [230] = Uint16FromInt32(rem((quo(Int32FromInt32(0x8d6), Int32FromInt32(256)) | Int32FromInt32(0x8d6) * Int32FromInt32(256)), Int32FromInt32(65536))),
-    [231] = Uint16FromInt32(rem((quo(Int32FromInt32(0x8c6), Int32FromInt32(256)) | Int32FromInt32(0x8c6) * Int32FromInt32(256)), Int32FromInt32(65536))),
-    [232] = Uint16FromInt32(rem((quo(Int32FromInt32(0x8c6), Int32FromInt32(256)) | Int32FromInt32(0x8c6) * Int32FromInt32(256)), Int32FromInt32(65536))),
-    [233] = Uint16FromInt32(rem((quo(Int32FromInt32(0x8c6), Int32FromInt32(256)) | Int32FromInt32(0x8c6) * Int32FromInt32(256)), Int32FromInt32(65536))),
-    [234] = Uint16FromInt32(rem((quo(Int32FromInt32(0x8c6), Int32FromInt32(256)) | Int32FromInt32(0x8c6) * Int32FromInt32(256)), Int32FromInt32(65536))),
-    [235] = Uint16FromInt32(rem((quo(Int32FromInt32(0x8c6), Int32FromInt32(256)) | Int32FromInt32(0x8c6) * Int32FromInt32(256)), Int32FromInt32(65536))),
-    [236] = Uint16FromInt32(rem((quo(Int32FromInt32(0x8c6), Int32FromInt32(256)) | Int32FromInt32(0x8c6) * Int32FromInt32(256)), Int32FromInt32(65536))),
-    [237] = Uint16FromInt32(rem((quo(Int32FromInt32(0x8c6), Int32FromInt32(256)) | Int32FromInt32(0x8c6) * Int32FromInt32(256)), Int32FromInt32(65536))),
-    [238] = Uint16FromInt32(rem((quo(Int32FromInt32(0x8c6), Int32FromInt32(256)) | Int32FromInt32(0x8c6) * Int32FromInt32(256)), Int32FromInt32(65536))),
-    [239] = Uint16FromInt32(rem((quo(Int32FromInt32(0x8c6), Int32FromInt32(256)) | Int32FromInt32(0x8c6) * Int32FromInt32(256)), Int32FromInt32(65536))),
-    [240] = Uint16FromInt32(rem((quo(Int32FromInt32(0x8c6), Int32FromInt32(256)) | Int32FromInt32(0x8c6) * Int32FromInt32(256)), Int32FromInt32(65536))),
-    [241] = Uint16FromInt32(rem((quo(Int32FromInt32(0x8c6), Int32FromInt32(256)) | Int32FromInt32(0x8c6) * Int32FromInt32(256)), Int32FromInt32(65536))),
-    [242] = Uint16FromInt32(rem((quo(Int32FromInt32(0x8c6), Int32FromInt32(256)) | Int32FromInt32(0x8c6) * Int32FromInt32(256)), Int32FromInt32(65536))),
-    [243] = Uint16FromInt32(rem((quo(Int32FromInt32(0x8c6), Int32FromInt32(256)) | Int32FromInt32(0x8c6) * Int32FromInt32(256)), Int32FromInt32(65536))),
-    [244] = Uint16FromInt32(rem((quo(Int32FromInt32(0x8c6), Int32FromInt32(256)) | Int32FromInt32(0x8c6) * Int32FromInt32(256)), Int32FromInt32(65536))),
-    [245] = Uint16FromInt32(rem((quo(Int32FromInt32(0x8c6), Int32FromInt32(256)) | Int32FromInt32(0x8c6) * Int32FromInt32(256)), Int32FromInt32(65536))),
-    [246] = Uint16FromInt32(rem((quo(Int32FromInt32(0x8c6), Int32FromInt32(256)) | Int32FromInt32(0x8c6) * Int32FromInt32(256)), Int32FromInt32(65536))),
-    [247] = Uint16FromInt32(rem((quo(Int32FromInt32(0x8c6), Int32FromInt32(256)) | Int32FromInt32(0x8c6) * Int32FromInt32(256)), Int32FromInt32(65536))),
-    [248] = Uint16FromInt32(rem((quo(Int32FromInt32(0x8c6), Int32FromInt32(256)) | Int32FromInt32(0x8c6) * Int32FromInt32(256)), Int32FromInt32(65536))),
-    [249] = Uint16FromInt32(rem((quo(Int32FromInt32(0x8c6), Int32FromInt32(256)) | Int32FromInt32(0x8c6) * Int32FromInt32(256)), Int32FromInt32(65536))),
-    [250] = Uint16FromInt32(rem((quo(Int32FromInt32(0x8c6), Int32FromInt32(256)) | Int32FromInt32(0x8c6) * Int32FromInt32(256)), Int32FromInt32(65536))),
-    [251] = Uint16FromInt32(rem((quo(Int32FromInt32(0x4c0), Int32FromInt32(256)) | Int32FromInt32(0x4c0) * Int32FromInt32(256)), Int32FromInt32(65536))),
-    [252] = Uint16FromInt32(rem((quo(Int32FromInt32(0x4c0), Int32FromInt32(256)) | Int32FromInt32(0x4c0) * Int32FromInt32(256)), Int32FromInt32(65536))),
-    [253] = Uint16FromInt32(rem((quo(Int32FromInt32(0x4c0), Int32FromInt32(256)) | Int32FromInt32(0x4c0) * Int32FromInt32(256)), Int32FromInt32(65536))),
-    [254] = Uint16FromInt32(rem((quo(Int32FromInt32(0x4c0), Int32FromInt32(256)) | Int32FromInt32(0x4c0) * Int32FromInt32(256)), Int32FromInt32(65536))),
-    [255] = Uint16FromInt32(rem((quo(Int32FromInt32(0x200), Int32FromInt32(256)) | Int32FromInt32(0x200) * Int32FromInt32(256)), Int32FromInt32(65536)))
+    [128] = evalᴛ6ʗ,
+    [129] = evalᴛ12ʗ,
+    [130] = evalᴛ18ʗ,
+    [131] = evalᴛ24ʗ,
+    [132] = evalᴛ30ʗ,
+    [133] = evalᴛ36ʗ,
+    [134] = evalᴛ42ʗ,
+    [135] = evalᴛ48ʗ,
+    [136] = evalᴛ54ʗ,
+    [137] = evalᴛ60ʗ,
+    [138] = evalᴛ66ʗ,
+    [139] = evalᴛ72ʗ,
+    [140] = evalᴛ78ʗ,
+    [141] = evalᴛ84ʗ,
+    [142] = evalᴛ90ʗ,
+    [143] = evalᴛ96ʗ,
+    [144] = evalᴛ102ʗ,
+    [145] = evalᴛ108ʗ,
+    [146] = evalᴛ114ʗ,
+    [147] = evalᴛ120ʗ,
+    [148] = evalᴛ126ʗ,
+    [149] = evalᴛ132ʗ,
+    [150] = evalᴛ138ʗ,
+    [151] = evalᴛ144ʗ,
+    [152] = evalᴛ150ʗ,
+    [153] = evalᴛ156ʗ,
+    [154] = evalᴛ162ʗ,
+    [155] = evalᴛ168ʗ,
+    [156] = evalᴛ174ʗ,
+    [157] = evalᴛ180ʗ,
+    [158] = evalᴛ186ʗ,
+    [159] = evalᴛ192ʗ,
+    [160] = evalᴛ198ʗ,
+    [161] = evalᴛ204ʗ,
+    [162] = evalᴛ210ʗ,
+    [163] = evalᴛ216ʗ,
+    [164] = evalᴛ222ʗ,
+    [165] = evalᴛ228ʗ,
+    [166] = evalᴛ234ʗ,
+    [167] = evalᴛ240ʗ,
+    [168] = evalᴛ246ʗ,
+    [169] = evalᴛ252ʗ,
+    [170] = evalᴛ258ʗ,
+    [171] = evalᴛ264ʗ,
+    [172] = evalᴛ270ʗ,
+    [173] = evalᴛ276ʗ,
+    [174] = evalᴛ282ʗ,
+    [175] = evalᴛ288ʗ,
+    [176] = evalᴛ294ʗ,
+    [177] = evalᴛ300ʗ,
+    [178] = evalᴛ306ʗ,
+    [179] = evalᴛ312ʗ,
+    [180] = evalᴛ318ʗ,
+    [181] = evalᴛ324ʗ,
+    [182] = evalᴛ330ʗ,
+    [183] = evalᴛ336ʗ,
+    [184] = evalᴛ342ʗ,
+    [185] = evalᴛ348ʗ,
+    [186] = evalᴛ354ʗ,
+    [187] = evalᴛ360ʗ,
+    [188] = evalᴛ366ʗ,
+    [189] = evalᴛ372ʗ,
+    [190] = evalᴛ378ʗ,
+    [191] = evalᴛ384ʗ,
+    [192] = evalᴛ390ʗ,
+    [193] = evalᴛ396ʗ,
+    [194] = evalᴛ402ʗ,
+    [195] = evalᴛ408ʗ,
+    [196] = evalᴛ414ʗ,
+    [197] = evalᴛ420ʗ,
+    [198] = evalᴛ426ʗ,
+    [199] = evalᴛ432ʗ,
+    [200] = evalᴛ438ʗ,
+    [201] = evalᴛ444ʗ,
+    [202] = evalᴛ450ʗ,
+    [203] = evalᴛ456ʗ,
+    [204] = evalᴛ462ʗ,
+    [205] = evalᴛ468ʗ,
+    [206] = evalᴛ474ʗ,
+    [207] = evalᴛ480ʗ,
+    [208] = evalᴛ486ʗ,
+    [209] = evalᴛ492ʗ,
+    [210] = evalᴛ498ʗ,
+    [211] = evalᴛ504ʗ,
+    [212] = evalᴛ510ʗ,
+    [213] = evalᴛ516ʗ,
+    [214] = evalᴛ522ʗ,
+    [215] = evalᴛ528ʗ,
+    [216] = evalᴛ534ʗ,
+    [217] = evalᴛ540ʗ,
+    [218] = evalᴛ546ʗ,
+    [219] = evalᴛ552ʗ,
+    [220] = evalᴛ558ʗ,
+    [221] = evalᴛ564ʗ,
+    [222] = evalᴛ570ʗ,
+    [223] = evalᴛ576ʗ,
+    [224] = evalᴛ582ʗ,
+    [225] = evalᴛ588ʗ,
+    [226] = evalᴛ594ʗ,
+    [227] = evalᴛ600ʗ,
+    [228] = evalᴛ606ʗ,
+    [229] = evalᴛ612ʗ,
+    [230] = evalᴛ618ʗ,
+    [231] = evalᴛ624ʗ,
+    [232] = evalᴛ630ʗ,
+    [233] = evalᴛ636ʗ,
+    [234] = evalᴛ642ʗ,
+    [235] = evalᴛ648ʗ,
+    [236] = evalᴛ654ʗ,
+    [237] = evalᴛ660ʗ,
+    [238] = evalᴛ666ʗ,
+    [239] = evalᴛ672ʗ,
+    [240] = evalᴛ678ʗ,
+    [241] = evalᴛ684ʗ,
+    [242] = evalᴛ690ʗ,
+    [243] = evalᴛ696ʗ,
+    [244] = evalᴛ702ʗ,
+    [245] = evalᴛ708ʗ,
+    [246] = evalᴛ714ʗ,
+    [247] = evalᴛ720ʗ,
+    [248] = evalᴛ726ʗ,
+    [249] = evalᴛ732ʗ,
+    [250] = evalᴛ738ʗ,
+    [251] = evalᴛ744ʗ,
+    [252] = evalᴛ750ʗ,
+    [253] = evalᴛ756ʗ,
+    [254] = evalᴛ762ʗ,
+    [255] = Uint16FromInt32(rem((quo(evalᴛ763ʗ, evalᴛ764ʗ) | evalᴛ765ʗ * evalᴛ766ʗ), evalᴛ767ʗ))
 });
 internal static ref array<uint16> _table => ref ((StaticBox<array<uint16>>)Ꮡ_table).ValueSlot;
 
@@ -17030,7 +17853,9 @@ public static partial Twctype_t /*r*/ Xwctype(ж<TLS> tls, uintptr s) { Twctype_
         if (!(~@unsafe.Pointer.To<int8>(__ccgo_ptr(p)) != 0)) {
             break;
         }
-        if ((int32)(~@unsafe.Pointer.To<int8>(__ccgo_ptr(s))) == (int32)(~@unsafe.Pointer.To<int8>(__ccgo_ptr(p))) && !(Xstrcmp(tls, s, p) != 0)) {
+        var evalᴛ1 = __ccgo_ptr(s);
+        var evalᴛ2 = __ccgo_ptr(p);
+        if ((int32)(~@unsafe.Pointer.To<int8>(evalᴛ1)) == (int32)(~@unsafe.Pointer.To<int8>(evalᴛ2)) && !(Xstrcmp(tls, s, p) != 0)) {
             r = Uint64FromInt32(i); goto ᒐdone;
         }
         goto _1;
@@ -26241,7 +27066,10 @@ _11:;
             if (dc < (int64)8) {
                 x = x * (uint32)16 + Uint32FromInt32(d);
             } else {
-                if (dc < (int64)(quo(Int32FromInt32(LDBL_MANT_DIG), Int32FromInt32(4)) + Int32FromInt32(1))) {
+                var evalᴛ1 = Int32FromInt32(LDBL_MANT_DIG);
+                var evalᴛ2 = Int32FromInt32(4);
+                var evalᴛ3 = Int32FromInt32(1);
+                if (dc < (int64)(quo(evalᴛ1, evalᴛ2) + evalᴛ3)) {
                     scale = scale / Float64FromInt32(16);
                     y = y + (float64)((float64)d * scale);
                 } else {
@@ -26949,7 +27777,7 @@ _7:
     if (@base == (uint32)10) {
         x = (uint32)0;
         for (;;) {
-            if (!(Uint32FromInt32(c - (int32)'0') < (uint32)10 && x <= Uint32FromUint32(0xffffffffU) / Uint32FromInt32(10) - Uint32FromInt32(1))) {
+            if (!(Uint32FromInt32(c - (int32)'0') < (uint32)10 && ((Uint32FromUint32(0xffffffffU)) is var evalᴛ1 && (Uint32FromInt32(10)) is var evalᴛ2 && (Uint32FromInt32(1)) is var evalᴛ3 && x <= evalᴛ1 / evalᴛ2 - evalᴛ3))) {
                 break;
             }
             x = x * (uint32)10 + Uint32FromInt32(c - Int32FromUint8((uint8)'0'));
@@ -26994,7 +27822,8 @@ _21:;
                 if (!((uint32)(~@unsafe.Pointer.To<uint8>(__ccgo_ptr(val + (uintptr)c))) < @base && x <= Uint32FromUint32(0xffffffffU) / Uint32FromInt32(32))) {
                     break;
                 }
-                x = x.Lsh((int64)(bs)) | (uint32)(~@unsafe.Pointer.To<uint8>(__ccgo_ptr(val + (uintptr)c)));
+                var evalᴛ4 = __ccgo_ptr(val + (uintptr)c);
+                x = x.Lsh((int64)(bs)) | (uint32)(~@unsafe.Pointer.To<uint8>(evalᴛ4));
                 goto _25;
 _25:;
                 if ((@unsafe.Pointer.To<TFILE>((@unsafe.Pointer)f)).Value.Frpos != (@unsafe.Pointer.To<TFILE>((@unsafe.Pointer)f)).Value.Fshend) {
@@ -27012,7 +27841,8 @@ _25:;
                 if (!((uint32)(~@unsafe.Pointer.To<uint8>(__ccgo_ptr(val + (uintptr)c))) < @base && y <= (Uint64FromUint64(2) * Uint64FromInt64(0x7fffffffffffffffL) + Uint64FromInt32(1)).Rsh((int64)(bs)))) {
                     break;
                 }
-                y = y.Lsh((int64)(bs)) | (uint64)(~@unsafe.Pointer.To<uint8>(__ccgo_ptr(val + (uintptr)c)));
+                var evalᴛ5 = __ccgo_ptr(val + (uintptr)c);
+                y = y.Lsh((int64)(bs)) | (uint64)(~@unsafe.Pointer.To<uint8>(evalᴛ5));
                 goto _29;
 _29:;
                 if ((@unsafe.Pointer.To<TFILE>((@unsafe.Pointer)f)).Value.Frpos != (@unsafe.Pointer.To<TFILE>((@unsafe.Pointer)f)).Value.Fshend) {
@@ -27028,7 +27858,7 @@ _29:;
         } else {
             x = (uint32)0;
             for (;;) {
-                if (!((uint32)(~@unsafe.Pointer.To<uint8>(__ccgo_ptr(val + (uintptr)c))) < @base && x <= Uint32FromUint32(0xffffffffU) / Uint32FromInt32(36) - Uint32FromInt32(1))) {
+                if (!((uint32)(~@unsafe.Pointer.To<uint8>(__ccgo_ptr(val + (uintptr)c))) < @base && ((Uint32FromUint32(0xffffffffU)) is var evalᴛ6 && (Uint32FromInt32(36)) is var evalᴛ7 && (Uint32FromInt32(1)) is var evalᴛ8 && x <= evalᴛ6 / evalᴛ7 - evalᴛ8))) {
                     break;
                 }
                 x = x * @base + (uint32)(~@unsafe.Pointer.To<uint8>(__ccgo_ptr(val + (uintptr)c)));
@@ -27961,7 +28791,12 @@ public static partial int32 /*r*/ Xgetloadavg(ж<TLS> tls, uintptr a, int32 n) {
         if (!(i < n)) {
             break;
         }
-        (@unsafe.Pointer.To<float64>(__ccgo_ptr(a + (uintptr)i * 8))).Value = (float64)(Float64FromFloat64(1D) / (float64)(Int32FromInt32(1).Lsh((int64)(Int32FromInt32(SI_LOAD_SHIFT)))) * (float64)(~@unsafe.Pointer.To<uint64>(__ccgo_ptr(bp + 8 + (uintptr)i * 8))));
+        var evalᴛ1 = __ccgo_ptr(a + (uintptr)i * 8);
+        var evalᴛ2 = Float64FromFloat64(1D);
+        var evalᴛ3 = Int32FromInt32(1);
+        var evalᴛ4 = Int32FromInt32(SI_LOAD_SHIFT);
+        var evalᴛ5 = __ccgo_ptr(bp + 8 + (uintptr)i * 8);
+        (@unsafe.Pointer.To<float64>(evalᴛ1)).Value = (float64)(evalᴛ2 / (float64)(evalᴛ3.Lsh((int64)(evalᴛ4))) * (float64)(~@unsafe.Pointer.To<uint64>(evalᴛ5)));
         goto _2;
 _2:;
         i = i + 1;
@@ -31453,7 +32288,10 @@ public static partial Tnl_catd /*r*/ Xcatopen(ж<TLS> tls, uintptr name, int32 o
         r = (uintptr)(-Int32FromInt32(1)); goto ᒐdone;
     }
     if (oflag != 0) {
-        v1 = Xnl_langinfo(tls, Int32FromInt32(LC_MESSAGES).Lsh((int64)(Int32FromInt32(16))) | Int32FromInt32(0xffff));
+        var evalᴛ1 = Int32FromInt32(LC_MESSAGES);
+        var evalᴛ2 = Int32FromInt32(16);
+        var evalᴛ3 = Int32FromInt32(0xffff);
+        v1 = Xnl_langinfo(tls, evalᴛ1.Lsh((int64)(evalᴛ2)) | evalᴛ3);
     } else {
         v1 = Xgetenv(tls, __ccgo_ts + 336);
     }
@@ -31536,7 +32374,7 @@ _5:;
         if (~@unsafe.Pointer.To<int8>(__ccgo_ptr(z)) != 0) {
             z = z + 1;
         }
-        @unsafe.Pointer.ElementRef<int8>(__ccgo_ptr(bp), (nint)(i), 4096) = 0;
+        @unsafe.Pointer.ElementRef<int8>(__ccgo_ptr(bp), i, 4096) = 0;
         if (i != 0) {
             v1 = bp;
         } else {
@@ -97849,7 +98687,10 @@ partial struct Tstateful_cdᴛ1 /*dyn*/ {
 }
 
 internal static Ticonv_t /*r*/ _combine_to_from(ref TLS tls, Tsize_t t, Tsize_t f) {
-    return (uintptr)((Tsize_t)((Tsize_t)(f << (int)(Int32FromInt32(16)) | t << (int)(Int32FromInt32(1))) | Uint64FromInt32(1)));
+    var evalᴛ1 = Int32FromInt32(16);
+    var evalᴛ2 = Int32FromInt32(1);
+    var evalᴛ3 = Uint64FromInt32(1);
+    return (uintptr)((Tsize_t)((Tsize_t)(f << (int)(evalᴛ1) | t << (int)(evalᴛ2)) | evalᴛ3));
 }
 
 internal static Tsize_t /*r*/ _extract_from(ref TLS tls, Ticonv_t cd) {
@@ -99338,9 +100179,9 @@ _9:;
                 goto _10;
             }
             Xmemcpy(tls, bp, path, l);
-            @unsafe.Pointer.ElementRef<int8>(__ccgo_ptr(bp), (nint)(l), 256) = (int8)'/';
+            @unsafe.Pointer.ElementRef<int8>(__ccgo_ptr(bp), l, 256) = (int8)'/';
             Xmemcpy(tls, bp + (uintptr)l + (uintptr)1, val, n);
-            @unsafe.Pointer.ElementRef<int8>(__ccgo_ptr(bp), (nint)(l + (uint64)1 + n), 256) = 0;
+            @unsafe.Pointer.ElementRef<int8>(__ccgo_ptr(bp), l + (uint64)1 + n, 256) = 0;
             map1 = X__map_file(tls, bp, bp + 256);
             if (map1 != 0) {
                 new1 = Xmalloc(tls, (uint64)48);
@@ -99572,7 +100413,7 @@ internal static uintptr /*r*/ _evalprim(ж<TLS> tls, @unsafe.Pointer st, uintptr
     s = _skipspace(ref (tls).DerefOrNull(), s);
     if (BoolInt32(Uint32FromInt8(~@unsafe.Pointer.To<int8>(__ccgo_ptr(s))) - (uint32)'0' < (uint32)10) != 0) {
         (@unsafe.Pointer.To<uint64>(st)).Value = Xstrtoul(tls, s, bp, (int32)10);
-        if (~@unsafe.Pointer.To<uintptr>(__ccgo_ptr(bp)) == s || ~@unsafe.Pointer.To<uint64>(st) == Uint64FromInt32(-Int32FromInt32(1))) {
+        if (~@unsafe.Pointer.To<uintptr>(__ccgo_ptr(bp)) == s || ((Int32FromInt32(1)) is var evalᴛ1 && (Uint64FromInt32(-evalᴛ1)) is var evalᴛ2 && ~@unsafe.Pointer.To<uint64>(st) == evalᴛ2)) {
             r = __ccgo_ts; goto ᒐdone;
         }
         r = _skipspace(ref (tls).DerefOrNull(), ~@unsafe.Pointer.To<uintptr>(__ccgo_ptr(bp))); goto ᒐdone;
@@ -100473,7 +101314,12 @@ public static partial float64 /*r*/ X__expo2(ж<TLS> tls, float64 x, float64 sig
     _ = v1;
     var evalᴛ1 = Int32FromInt32(0x3ff);
     var evalᴛ2 = Int32FromInt32(2);
-    v1 = ((uint64)(Uint32FromInt32(evalᴛ1 + quo(_k2, evalᴛ2)).Lsh((int64)(Int32FromInt32(20))))).Lsh((int64)(Int32FromInt32(32))) | (uint64)Uint32FromInt32(Int32FromInt32(0));
+    var evalᴛ3 = Uint32FromInt32(evalᴛ1 + quo(_k2, evalᴛ2));
+    var evalᴛ4 = Int32FromInt32(20);
+    var evalᴛ5 = Int32FromInt32(32);
+    var evalᴛ6 = Int32FromInt32(0);
+    var evalᴛ7 = Uint32FromInt32(evalᴛ6);
+    v1 = ((uint64)(evalᴛ3.Lsh((int64)(evalᴛ4)))).Lsh((int64)(evalᴛ5)) | (uint64)evalᴛ7;
     scale = builtin.bitcast<Tuint64_t, float64>(v1);
     r = (float64)((float64)(Xexp(tls, x - _kln22) * (float64)(sign * scale)) * scale);
 } catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } return r; }
@@ -100900,7 +101746,7 @@ public static partial int32 /*r1*/ X__rem_pio2(ж<TLS> tls, float64 x, uintptr y
     goto medium;
 medium:;
     fn = ((Tdouble_t)(x * _invpio2)) + _toint - _toint;
-    n = (int32)fn;
+    n = trunc<int32>(fn);
     r = x - (float64)(fn * _pio2_1);
     w = (Tdouble_t)(fn * _pio2_1t);
     if (r - w < -_pio4) {
@@ -100961,7 +101807,7 @@ _1:;
         if (!(i < (int32)2)) {
             break;
         }
-        @unsafe.Pointer.ElementRef<float64>(__ccgo_ptr(bp), i, 3) = (float64)(int32)z;
+        @unsafe.Pointer.ElementRef<float64>(__ccgo_ptr(bp), i, 3) = (float64)trunc<int32>(z);
         z = (Tdouble_t)((z - @unsafe.Pointer.ElementRef<float64>(__ccgo_ptr(bp), i, 3)) * (float64)1.6777216e+07D);
         goto _3;
 _3:;
@@ -101158,8 +102004,8 @@ recompute:;
         if (!(j > 0)) {
             break;
         }
-        fw = (float64)(int32)(float64)(Float64FromFloat64(5.960464477539063e-08D) * z);
-        @unsafe.Pointer.ElementRef<Tint32_t>(__ccgo_ptr(bp), i, 20) = (int32)(z - (float64)(Float64FromFloat64(1.6777216e+07D) * fw));
+        fw = (float64)trunc<int32>((float64)(Float64FromFloat64(5.960464477539063e-08D) * z));
+        @unsafe.Pointer.ElementRef<Tint32_t>(__ccgo_ptr(bp), i, 20) = trunc<int32>(z - (float64)(Float64FromFloat64(1.6777216e+07D) * fw));
         z = q[j - (int32)1] + fw;
         goto _5;
 _5:;
@@ -101168,7 +102014,7 @@ _5:;
     }
     z = Xscalbn(tls, z, q0);
     z = z - (float64)((float64)8D * Xfloor(tls, (float64)(z * (float64)0.125D)));
-    n = (int32)z;
+    n = trunc<int32>(z);
     z = z - (float64)n;
     ih = 0;
     if (q0 > 0) {
@@ -101284,13 +102130,13 @@ _9:;
     } else {
         z = Xscalbn(tls, z, -q0);
         if (z >= (float64)1.6777216e+07D) {
-            fw = (float64)(int32)(float64)(Float64FromFloat64(5.960464477539063e-08D) * z);
-            @unsafe.Pointer.ElementRef<Tint32_t>(__ccgo_ptr(bp), jz, 20) = (int32)(z - (float64)(Float64FromFloat64(1.6777216e+07D) * fw));
+            fw = (float64)trunc<int32>((float64)(Float64FromFloat64(5.960464477539063e-08D) * z));
+            @unsafe.Pointer.ElementRef<Tint32_t>(__ccgo_ptr(bp), jz, 20) = trunc<int32>(z - (float64)(Float64FromFloat64(1.6777216e+07D) * fw));
             jz = jz + (int32)1;
             q0 = q0 + (int32)24;
-            @unsafe.Pointer.ElementRef<Tint32_t>(__ccgo_ptr(bp), jz, 20) = (int32)fw;
+            @unsafe.Pointer.ElementRef<Tint32_t>(__ccgo_ptr(bp), jz, 20) = trunc<int32>(fw);
         } else {
-            @unsafe.Pointer.ElementRef<Tint32_t>(__ccgo_ptr(bp), jz, 20) = (int32)z;
+            @unsafe.Pointer.ElementRef<Tint32_t>(__ccgo_ptr(bp), jz, 20) = trunc<int32>(z);
         }
     }
     fw = Xscalbn(tls, (float64)1D, q0);
@@ -101501,7 +102347,7 @@ public static partial int32 /*r*/ X__rem_pio2f(ж<TLS> tls, float32 x, uintptr y
     ix = (Tuint32_t)(~Ꮡu.Reinterpret<X__rem_pio2f_u, Tuint32_t>() & (uint32)0x7fffffff);
     if (ix < (uint32)0x4dc90fdb) {
         fn = ((Tdouble_t)((float64)x * _invpio21)) + _toint1 - _toint1;
-        n = (int32)fn;
+        n = trunc<int32>(fn);
         (@unsafe.Pointer.To<float64>(__ccgo_ptr(y))).Value = (float64)x - ((Tdouble_t)(fn * _pio2_11)) - ((Tdouble_t)(fn * _pio2_1t1));
         if (~@unsafe.Pointer.To<float64>(__ccgo_ptr(y)) < -_pio41) {
             n = n - 1;
@@ -101521,7 +102367,11 @@ public static partial int32 /*r*/ X__rem_pio2f(ж<TLS> tls, float32 x, uintptr y
         r = 0; goto ᒐdone;
     }
     sign = Int32FromUint32((~Ꮡu.Reinterpret<X__rem_pio2f_u, Tuint32_t>() >> (int)((int32)31)));
-    e0 = Int32FromUint32((ix >> (int)(Int32FromInt32(23))) - Uint32FromInt32(Int32FromInt32(0x7f) + Int32FromInt32(23)));
+    var evalᴛ1 = Int32FromInt32(23);
+    var evalᴛ2 = Int32FromInt32(0x7f);
+    var evalᴛ3 = Int32FromInt32(23);
+    var evalᴛ4 = Uint32FromInt32(evalᴛ2 + evalᴛ3);
+    e0 = Int32FromUint32((ix >> (int)(evalᴛ1)) - evalᴛ4);
     (Ꮡu.Reinterpret<X__rem_pio2f_u, Tuint32_t>()).Value = ix - Uint32FromInt32(e0.Lsh((int64)(Int32FromInt32(23))));
     @unsafe.Pointer.ElementRef<float64>(__ccgo_ptr(bp), 0, 1) = (float64)(~Ꮡu.Reinterpret<X__rem_pio2f_u, float32>());
     n = X__rem_pio2_large(tls, bp, bp + 8, e0, (int32)1, 0);
@@ -102380,11 +103230,15 @@ public static partial float64 /*r*/ Xatan(ж<TLS> tls, float64 x3) { float64 r =
         v1 = ~Ꮡ__u.Reinterpret<Xatan___u, uint64>();
         goto _2;
 _2:
-        if (BoolInt32((v1 & ((((uint64)0 - Uint64FromUint64(1))).Rsh((int64)(Int32FromInt32(1))))) > Uint64FromUint64(0x7ff).Lsh((int64)(Int32FromInt32(52)))) != 0) {
+        var evalᴛ2 = Uint64FromUint64(1);
+        var evalᴛ3 = Int32FromInt32(1);
+        var evalᴛ4 = Uint64FromUint64(0x7ff);
+        var evalᴛ5 = Int32FromInt32(52);
+        if (BoolInt32((v1 & ((((uint64)0 - evalᴛ2)).Rsh((int64)(evalᴛ3)))) > evalᴛ4.Lsh((int64)(evalᴛ5))) != 0) {
             r = x3; goto ᒐdone;
         }
-        var evalᴛ2 = Float64FromFloat32(7.52316384526264e-37F);
-        z = _atanhi[(int32)3] + evalᴛ2;
+        var evalᴛ6 = Float64FromFloat32(7.52316384526264e-37F);
+        z = _atanhi[(int32)3] + evalᴛ6;
         if (sign != 0) {
             v3 = -z;
         } else {
@@ -102483,13 +103337,17 @@ public static partial float64 /*r*/ Xatan2(ж<TLS> tls, float64 y, float64 x) { 
     v1 = ~Ꮡ__u.Reinterpret<Xatan2___u, uint64>();
     goto _2;
 _2:;
-    v5 = BoolInt32((v1 & ((((uint64)0 - Uint64FromUint64(1))).Rsh((int64)(Int32FromInt32(1))))) > Uint64FromUint64(0x7ff).Lsh((int64)(Int32FromInt32(52)))) != 0; if (!v5) {
+    var evalᴛ2 = Uint64FromUint64(1);
+    var evalᴛ3 = Int32FromInt32(1);
+    var evalᴛ4 = Uint64FromUint64(0x7ff);
+    var evalᴛ5 = Int32FromInt32(52);
+    v5 = BoolInt32((v1 & ((((uint64)0 - evalᴛ2)).Rsh((int64)(evalᴛ3)))) > evalᴛ4.Lsh((int64)(evalᴛ5))) != 0; if (!v5) {
         (Ꮡ__u.Reinterpret<Xatan2___u, float64>()).Value = y;
         v3 = ~Ꮡ__u.Reinterpret<Xatan2___u, uint64>();
         goto _4;
 _4:;
     }
-    if (v5 || BoolInt32((v3 & ((((uint64)0 - Uint64FromUint64(1))).Rsh((int64)(Int32FromInt32(1))))) > Uint64FromUint64(0x7ff).Lsh((int64)(Int32FromInt32(52)))) != 0) {
+    if (v5 || ((Uint64FromUint64(1)) is var evalᴛ6 && (Int32FromInt32(1)) is var evalᴛ7 && (Uint64FromUint64(0x7ff)) is var evalᴛ8 && (Int32FromInt32(52)) is var evalᴛ9 && BoolInt32((v3 & ((((uint64)0 - evalᴛ6)).Rsh((int64)(evalᴛ7)))) > evalᴛ8.Lsh((int64)(evalᴛ9))) != 0)) {
         r = x + y; goto ᒐdone;
     }
     __u1 = builtin.bitcast<float64, Tuint64_t>(x);
@@ -102501,7 +103359,9 @@ _4:;
     if ((Tuint32_t)(ix - (uint32)0x3ff00000 | lx) == (uint32)0) {
         r = Xatan(tls, y); goto ᒐdone;
     }
-    m = (Tuint32_t)((Tuint32_t)(iy >> (int)(Int32FromInt32(31)) & (uint32)1) | (Tuint32_t)(ix >> (int)(Int32FromInt32(30)) & (uint32)2));
+    var evalᴛ10 = Int32FromInt32(31);
+    var evalᴛ11 = Int32FromInt32(30);
+    m = (Tuint32_t)((Tuint32_t)(iy >> (int)(evalᴛ10) & (uint32)1) | (Tuint32_t)(ix >> (int)(evalᴛ11) & (uint32)2));
     ix = (Tuint32_t)(ix & (uint32)0x7fffffff);
     iy = (Tuint32_t)(iy & (uint32)0x7fffffff);
     if ((Tuint32_t)(iy | ly) == (uint32)0) {
@@ -102522,11 +103382,11 @@ _4:;
     }
     if ((Tuint32_t)(ix | lx) == (uint32)0) {
         if ((Tuint32_t)(m & (uint32)1) != 0) {
-            var evalᴛ2 = Float64FromInt32(2);
-            v6 = -_pi / evalᴛ2;
+            var evalᴛ12 = Float64FromInt32(2);
+            v6 = -_pi / evalᴛ12;
         } else {
-            var evalᴛ3 = Float64FromInt32(2);
-            v6 = _pi / evalᴛ3;
+            var evalᴛ13 = Float64FromInt32(2);
+            v6 = _pi / evalᴛ13;
         }
         r = v6; goto ᒐdone;
     }
@@ -102534,22 +103394,22 @@ _4:;
         if (iy == (uint32)0x7ff00000) {
             switch (m) {
             case var ᴛ when ᴛ == (uint32)0: {
-                var evalᴛ4 = Float64FromInt32(4);
-                r = _pi / evalᴛ4; goto ᒐdone;
+                var evalᴛ14 = Float64FromInt32(4);
+                r = _pi / evalᴛ14; goto ᒐdone;
             }
             case var ᴛ when ᴛ == (uint32)1: {
-                var evalᴛ5 = Float64FromInt32(4);
-                r = -_pi / evalᴛ5; goto ᒐdone;
+                var evalᴛ15 = Float64FromInt32(4);
+                r = -_pi / evalᴛ15; goto ᒐdone;
             }
             case var ᴛ when ᴛ == (uint32)2: {
-                var evalᴛ6 = Float64FromInt32(3);
-                var evalᴛ7 = Float64FromInt32(4);
-                r = (float64)(evalᴛ6 * _pi) / evalᴛ7; goto ᒐdone;
+                var evalᴛ16 = Float64FromInt32(3);
+                var evalᴛ17 = Float64FromInt32(4);
+                r = (float64)(evalᴛ16 * _pi) / evalᴛ17; goto ᒐdone;
             }
             case var ᴛ when ᴛ == (uint32)3: {
-                var evalᴛ8 = Int32FromInt32(3);
-                var evalᴛ9 = Float64FromInt32(4);
-                r = (float64)((float64)(-evalᴛ8) * _pi) / evalᴛ9; goto ᒐdone;
+                var evalᴛ18 = Int32FromInt32(3);
+                var evalᴛ19 = Float64FromInt32(4);
+                r = (float64)((float64)(-evalᴛ18) * _pi) / evalᴛ19; goto ᒐdone;
             }}
 
         } else {
@@ -102571,11 +103431,11 @@ _4:;
     }
     if (ix + Uint32FromInt32(Int32FromInt32(64).Lsh((int64)(Int32FromInt32(20)))) < iy || iy == (uint32)0x7ff00000) {
         if ((Tuint32_t)(m & (uint32)1) != 0) {
-            var evalᴛ10 = Float64FromInt32(2);
-            v6 = -_pi / evalᴛ10;
+            var evalᴛ20 = Float64FromInt32(2);
+            v6 = -_pi / evalᴛ20;
         } else {
-            var evalᴛ11 = Float64FromInt32(2);
-            v6 = _pi / evalᴛ11;
+            var evalᴛ21 = Float64FromInt32(2);
+            v6 = _pi / evalᴛ21;
         }
         r = v6; goto ᒐdone;
     }
@@ -102648,7 +103508,9 @@ _4:;
     if (ix == (uint32)0x3f800000) {
         r = Xatanf(tls, y); goto ᒐdone;
     }
-    m = (Tuint32_t)((Tuint32_t)(iy >> (int)(Int32FromInt32(31)) & (uint32)1) | (Tuint32_t)(ix >> (int)(Int32FromInt32(30)) & (uint32)2));
+    var evalᴛ2 = Int32FromInt32(31);
+    var evalᴛ3 = Int32FromInt32(30);
+    m = (Tuint32_t)((Tuint32_t)(iy >> (int)(evalᴛ2) & (uint32)1) | (Tuint32_t)(ix >> (int)(evalᴛ3) & (uint32)2));
     ix = (Tuint32_t)(ix & (uint32)0x7fffffff);
     iy = (Tuint32_t)(iy & (uint32)0x7fffffff);
     if (iy == (uint32)0) {
@@ -102669,11 +103531,11 @@ _4:;
     }
     if (ix == (uint32)0) {
         if ((Tuint32_t)(m & (uint32)1) != 0) {
-            var evalᴛ2 = Float32FromInt32(2);
-            v6 = -_pi1 / evalᴛ2;
+            var evalᴛ4 = Float32FromInt32(2);
+            v6 = -_pi1 / evalᴛ4;
         } else {
-            var evalᴛ3 = Float32FromInt32(2);
-            v6 = _pi1 / evalᴛ3;
+            var evalᴛ5 = Float32FromInt32(2);
+            v6 = _pi1 / evalᴛ5;
         }
         r = v6; goto ᒐdone;
     }
@@ -102681,22 +103543,22 @@ _4:;
         if (iy == (uint32)0x7f800000) {
             switch (m) {
             case var ᴛ when ᴛ == (uint32)0: {
-                var evalᴛ4 = Float32FromInt32(4);
-                r = _pi1 / evalᴛ4; goto ᒐdone;
+                var evalᴛ6 = Float32FromInt32(4);
+                r = _pi1 / evalᴛ6; goto ᒐdone;
             }
             case var ᴛ when ᴛ == (uint32)1: {
-                var evalᴛ5 = Float32FromInt32(4);
-                r = -_pi1 / evalᴛ5; goto ᒐdone;
+                var evalᴛ7 = Float32FromInt32(4);
+                r = -_pi1 / evalᴛ7; goto ᒐdone;
             }
             case var ᴛ when ᴛ == (uint32)2: {
-                var evalᴛ6 = Float32FromInt32(3);
-                var evalᴛ7 = Float32FromInt32(4);
-                r = (float32)(evalᴛ6 * _pi1) / evalᴛ7; goto ᒐdone;
+                var evalᴛ8 = Float32FromInt32(3);
+                var evalᴛ9 = Float32FromInt32(4);
+                r = (float32)(evalᴛ8 * _pi1) / evalᴛ9; goto ᒐdone;
             }
             case var ᴛ when ᴛ == (uint32)3: {
-                var evalᴛ8 = Int32FromInt32(3);
-                var evalᴛ9 = Float32FromInt32(4);
-                r = (float32)((float32)(-evalᴛ8) * _pi1) / evalᴛ9; goto ᒐdone;
+                var evalᴛ10 = Int32FromInt32(3);
+                var evalᴛ11 = Float32FromInt32(4);
+                r = (float32)((float32)(-evalᴛ10) * _pi1) / evalᴛ11; goto ᒐdone;
             }}
 
         } else {
@@ -102718,11 +103580,11 @@ _4:;
     }
     if (ix + Uint32FromInt32(Int32FromInt32(26).Lsh((int64)(Int32FromInt32(23)))) < iy || iy == (uint32)0x7f800000) {
         if ((Tuint32_t)(m & (uint32)1) != 0) {
-            var evalᴛ10 = Float32FromInt32(2);
-            v6 = -_pi1 / evalᴛ10;
+            var evalᴛ12 = Float32FromInt32(2);
+            v6 = -_pi1 / evalᴛ12;
         } else {
-            var evalᴛ11 = Float32FromInt32(2);
-            v6 = _pi1 / evalᴛ11;
+            var evalᴛ13 = Float32FromInt32(2);
+            v6 = _pi1 / evalᴛ13;
         }
         r = v6; goto ᒐdone;
     }
@@ -104297,11 +105159,11 @@ public static partial float64 /*r*/ Xexp10(ж<TLS> tls, float64 x) { float64 r =
     if ((Tuint64_t)((~Ꮡu.Reinterpret<Xexp10_u, Tuint64_t>() >> (int)((int32)52)) & (uint64)0x7ff) < evalᴛ3) {
         if (!(y != 0D)) {
             var evalᴛ4 = __ccgo_ptr(bp);
-            r = _p10[(int32)(~@unsafe.Pointer.To<float64>(evalᴛ4)) + (int32)15]; goto ᒐdone;
+            r = _p10[trunc<int32>(~@unsafe.Pointer.To<float64>(evalᴛ4)) + (int32)15]; goto ᒐdone;
         }
         y = Xexp2(tls, (float64)((float64)3.321928094887362D * y));
         var evalᴛ5 = __ccgo_ptr(bp);
-        r = (float64)(y * _p10[(int32)(~@unsafe.Pointer.To<float64>(evalᴛ5)) + (int32)15]); goto ᒐdone;
+        r = (float64)(y * _p10[trunc<int32>(~@unsafe.Pointer.To<float64>(evalᴛ5)) + (int32)15]); goto ᒐdone;
     }
     r = Xpow(tls, (float64)10D, x);
 } catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } ᒐdone: return r; }
@@ -104381,11 +105243,11 @@ public static partial float32 /*r*/ Xexp10f(ж<TLS> tls, float32 x) { float32 r 
     if ((Tuint32_t)((~Ꮡu.Reinterpret<Xexp10f_u, Tuint32_t>() >> (int)((int32)23)) & (uint32)0xff) < evalᴛ3) {
         if (!(y != 0F)) {
             var evalᴛ4 = __ccgo_ptr(bp);
-            r = _p101[(int32)(~@unsafe.Pointer.To<float32>(evalᴛ4)) + (int32)7]; goto ᒐdone;
+            r = _p101[trunc<int32>(~@unsafe.Pointer.To<float32>(evalᴛ4)) + (int32)7]; goto ᒐdone;
         }
         y = Xexp2f(tls, (float32)(Float32FromFloat32(3.321928024291992F) * y));
         var evalᴛ5 = __ccgo_ptr(bp);
-        r = (float32)(y * _p101[(int32)(~@unsafe.Pointer.To<float32>(evalᴛ5)) + (int32)7]); goto ᒐdone;
+        r = (float32)(y * _p101[trunc<int32>(~@unsafe.Pointer.To<float32>(evalᴛ5)) + (int32)7]); goto ᒐdone;
     }
     r = (float32)Xexp2(tls, (float64)((float64)3.321928094887362D * (float64)x));
 } catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } ᒐdone: return r; }
@@ -104858,7 +105720,11 @@ public static partial float64 /*r*/ Xexpm1(ж<TLS> tls, float64 x3) { float64 r 
         v1 = ~Ꮡ__u.Reinterpret<Xexpm1___u, uint64>();
         goto _2;
 _2:
-        if (BoolInt32((v1 & ((((uint64)0 - Uint64FromUint64(1))).Rsh((int64)(Int32FromInt32(1))))) > Uint64FromUint64(0x7ff).Lsh((int64)(Int32FromInt32(52)))) != 0) {
+        var evalᴛ1 = Uint64FromUint64(1);
+        var evalᴛ2 = Int32FromInt32(1);
+        var evalᴛ3 = Uint64FromUint64(0x7ff);
+        var evalᴛ4 = Int32FromInt32(52);
+        if (BoolInt32((v1 & ((((uint64)0 - evalᴛ1)).Rsh((int64)(evalᴛ2)))) > evalᴛ3.Lsh((int64)(evalᴛ4))) != 0) {
             r = x3; goto ᒐdone;
         }
         if (sign != 0) {
@@ -104886,7 +105752,7 @@ _2:
             } else {
                 v3 = (float64)0.5D;
             }
-            k = (int32)((float64)(_invln2 * x3) + v3);
+            k = trunc<int32>((float64)(_invln2 * x3) + v3);
             t = (float64)k;
             hi = x3 - (float64)(t * _ln2_hi);
             lo = (Tdouble_t)(t * _ln2_lo);
@@ -104945,8 +105811,8 @@ _2:
     if (k < (int32)20) {
         y3 = (Tdouble_t)((x3 - e + (Float64FromInt32(1) - ~Ꮡu.Reinterpret<Xexpm1_u, float64>())) * twopk);
     } else {
-        var evalᴛ1 = Float64FromInt32(1);
-        y3 = (Tdouble_t)((x3 - (e + ~Ꮡu.Reinterpret<Xexpm1_u, float64>()) + evalᴛ1) * twopk);
+        var evalᴛ5 = Float64FromInt32(1);
+        y3 = (Tdouble_t)((x3 - (e + ~Ꮡu.Reinterpret<Xexpm1_u, float64>()) + evalᴛ5) * twopk);
     }
     r = y3;
 } catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } ᒐdone: return r; }
@@ -105029,7 +105895,7 @@ public static partial float32 /*r*/ Xexpm1f(ж<TLS> tls, float32 x3) { float32 r
             } else {
                 v1 = Float32FromFloat32(0.5F);
             }
-            k = (int32)((float32)(_invln21 * x3) + v1);
+            k = trunc<int32>((float32)(_invln21 * x3) + v1);
             t = (float32)k;
             hi = x3 - (float32)(t * _ln2_hi1);
             lo = (Tfloat_t)(t * _ln2_lo1);
@@ -105185,14 +106051,22 @@ public static partial float64 /*r*/ Xfdim(ж<TLS> tls, float64 x, float64 y) { f
     v1 = ~Ꮡ__u.Reinterpret<Xfdim___u, uint64>();
     goto _2;
 _2:
-    if (BoolInt32((v1 & ((((uint64)0 - Uint64FromUint64(1))).Rsh((int64)(Int32FromInt32(1))))) > Uint64FromUint64(0x7ff).Lsh((int64)(Int32FromInt32(52)))) != 0) {
+    var evalᴛ1 = Uint64FromUint64(1);
+    var evalᴛ2 = Int32FromInt32(1);
+    var evalᴛ3 = Uint64FromUint64(0x7ff);
+    var evalᴛ4 = Int32FromInt32(52);
+    if (BoolInt32((v1 & ((((uint64)0 - evalᴛ1)).Rsh((int64)(evalᴛ2)))) > evalᴛ3.Lsh((int64)(evalᴛ4))) != 0) {
         r = x; goto ᒐdone;
     }
     (Ꮡ__u.Reinterpret<Xfdim___u, float64>()).Value = y;
     v1 = ~Ꮡ__u.Reinterpret<Xfdim___u, uint64>();
     goto _4;
 _4:
-    if (BoolInt32((v1 & ((((uint64)0 - Uint64FromUint64(1))).Rsh((int64)(Int32FromInt32(1))))) > Uint64FromUint64(0x7ff).Lsh((int64)(Int32FromInt32(52)))) != 0) {
+    var evalᴛ5 = Uint64FromUint64(1);
+    var evalᴛ6 = Int32FromInt32(1);
+    var evalᴛ7 = Uint64FromUint64(0x7ff);
+    var evalᴛ8 = Int32FromInt32(52);
+    if (BoolInt32((v1 & ((((uint64)0 - evalᴛ5)).Rsh((int64)(evalᴛ6)))) > evalᴛ7.Lsh((int64)(evalᴛ8))) != 0) {
         r = y; goto ᒐdone;
     }
     if (x > y) {
@@ -105273,7 +106147,11 @@ public static partial int32 /*r*/ Xfinite(ж<TLS> tls, float64 x) { int32 r = de
     v1 = ~Ꮡ__u.Reinterpret<Xfinite___u, uint64>();
     goto _2;
 _2:
-    r = BoolInt32((v1 & ((((uint64)0 - Uint64FromUint64(1))).Rsh((int64)(Int32FromInt32(1))))) < Uint64FromUint64(0x7ff).Lsh((int64)(Int32FromInt32(52)))); goto ᒐdone;
+    var evalᴛ1 = Uint64FromUint64(1);
+    var evalᴛ2 = Int32FromInt32(1);
+    var evalᴛ3 = Uint64FromUint64(0x7ff);
+    var evalᴛ4 = Int32FromInt32(52);
+    r = BoolInt32((v1 & ((((uint64)0 - evalᴛ1)).Rsh((int64)(evalᴛ2)))) < evalᴛ3.Lsh((int64)(evalᴛ4))); goto ᒐdone;
 } catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } ᒐdone: return r; }
 
 [global::go.golib.GoInlineLayout(Size = 4, Align = 4), StructLayout(LayoutKind.Explicit, Size = 4)] internal partial struct Xfinitef___u /*dyn*/ {
@@ -105477,7 +106355,10 @@ internal static Tnum /*r*/ _normalize(ref TLS tls, float64 x) {
         }
         e = v2;
     }
-    ix = (uint64)((Tuint64_t)(ix & (Uint64FromUint64(1).Lsh((int64)(Int32FromInt32(52))) - Uint64FromInt32(1))));
+    var evalᴛ1 = Uint64FromUint64(1);
+    var evalᴛ2 = Int32FromInt32(52);
+    var evalᴛ3 = Uint64FromInt32(1);
+    ix = (uint64)((Tuint64_t)(ix & (evalᴛ1.Lsh((int64)(evalᴛ2)) - evalᴛ3)));
     ix = (uint64)((Tuint64_t)(ix | Uint64FromUint64(1).Lsh((int64)(Int32FromInt32(52)))));
     ix = ix << (int)((uint64)1);
     e = e - (Int32FromInt32(0x3ff) + Int32FromInt32(52) + Int32FromInt32(1));
@@ -105505,7 +106386,9 @@ internal static void _mul(ref TLS tls, @unsafe.Pointer hi, @unsafe.Pointer lo, T
     t2 = xlo * yhi + xhi * ylo;
     t3 = xhi * yhi;
     (@unsafe.Pointer.To<Tuint64_t>(lo)).Value = t1 + (t2 << (int)(Int32FromInt32(32)));
-    (@unsafe.Pointer.To<Tuint64_t>(hi)).Value = t3 + (t2 >> (int)(Int32FromInt32(32))) + BoolUint64(t1 > ~@unsafe.Pointer.To<Tuint64_t>(lo));
+    var evalᴛ1 = Int32FromInt32(32);
+    var evalᴛ2 = BoolUint64(t1 > ~@unsafe.Pointer.To<Tuint64_t>(lo));
+    (@unsafe.Pointer.To<Tuint64_t>(hi)).Value = t3 + (t2 >> (int)(evalᴛ1)) + evalᴛ2;
 }
 
 public static partial float64 /*r1*/ Xfma(ж<TLS> tls, float64 x, float64 y, float64 z) { float64 r1 = default; GoFrame ᒐ = default; try {
@@ -105586,7 +106469,9 @@ public static partial float64 /*r1*/ Xfma(ж<TLS> tls, float64 x, float64 y, flo
             zlo = nz.Fm;
         } else {
             if (d < (int32)64) {
-                zlo = (Tuint64_t)(nz.Fm >> (int)(d) | BoolUint64(!!(nz.Fm << (int)(Int32FromInt32(64) - d) != 0)));
+                var evalᴛ3 = Int32FromInt32(64);
+                var evalᴛ4 = BoolUint64(!!(nz.Fm << (int)(evalᴛ3 - d) != 0));
+                zlo = (Tuint64_t)(nz.Fm >> (int)(d) | evalᴛ4);
             } else {
                 zlo = (uint64)1;
             }
@@ -105597,17 +106482,17 @@ public static partial float64 /*r1*/ Xfma(ж<TLS> tls, float64 x, float64 y, flo
     nonzero = (int32)1;
     if (samesign != 0) {
         rlo = rlo + zlo;
-        var evalᴛ3 = BoolUint64(rlo < zlo);
-        rhi = rhi + (zhi + evalᴛ3);
+        var evalᴛ5 = BoolUint64(rlo < zlo);
+        rhi = rhi + (zhi + evalᴛ5);
     } else {
         t = rlo;
         rlo = rlo - zlo;
-        var evalᴛ4 = BoolUint64(t < rlo);
-        rhi = rhi - zhi - evalᴛ4;
+        var evalᴛ6 = BoolUint64(t < rlo);
+        rhi = rhi - zhi - evalᴛ6;
         if (rhi >> (int)((int32)63) != 0) {
             rlo = ((Tuint64_t)0 - rlo);
-            var evalᴛ5 = BoolUint64(!!(rlo != 0));
-            rhi = ((Tuint64_t)0 - rhi) - evalᴛ5;
+            var evalᴛ7 = BoolUint64(!!(rlo != 0));
+            rhi = ((Tuint64_t)0 - rhi) - evalᴛ7;
             sign = BoolInt32(!(sign != 0));
         }
         nonzero = BoolInt32(!!(rhi != 0));
@@ -105615,8 +106500,8 @@ public static partial float64 /*r1*/ Xfma(ж<TLS> tls, float64 x, float64 y, flo
     if (nonzero != 0) {
         e = e + (int32)64;
         d = _a_clz_64(ref (tls).DerefOrNull(), rhi) - (int32)1;
-        var evalᴛ6 = BoolUint64(!!(rlo << (int)(d) != 0));
-        rhi = (Tuint64_t)((Tuint64_t)(rhi << (int)(d) | rlo >> (int)((int32)64 - d)) | evalᴛ6);
+        var evalᴛ8 = BoolUint64(!!(rlo << (int)(d) != 0));
+        rhi = (Tuint64_t)((Tuint64_t)(rhi << (int)(d) | rlo >> (int)((int32)64 - d)) | evalᴛ8);
     } else {
         if (rlo != 0) {
             d = _a_clz_64(ref (tls).DerefOrNull(), rlo) - (int32)1;
@@ -105646,9 +106531,9 @@ public static partial float64 /*r1*/ Xfma(ж<TLS> tls, float64 x, float64 y, flo
                 r1 = (float64)(Float64FromFloat64(2.2250738585072014e-308D) / Float64FromFloat32(1.1754943508222875e-38F) * (float64)fltmin); goto ᒐdone;
             }
             if (rhi << (int)((int32)53) != 0) {
-                var evalᴛ7 = Uint64FromUint64(1);
-                var evalᴛ8 = Int32FromInt32(62);
-                i = Int64FromUint64((Tuint64_t)((Tuint64_t)(rhi >> (int)((int32)1) | (Tuint64_t)(rhi & (uint64)1)) | evalᴛ7.Lsh((int64)(evalᴛ8))));
+                var evalᴛ9 = Uint64FromUint64(1);
+                var evalᴛ10 = Int32FromInt32(62);
+                i = Int64FromUint64((Tuint64_t)((Tuint64_t)(rhi >> (int)((int32)1) | (Tuint64_t)(rhi & (uint64)1)) | evalᴛ9.Lsh((int64)(evalᴛ10))));
                 if (sign != 0) {
                     i = -i;
                 }
@@ -105659,9 +106544,9 @@ public static partial float64 /*r1*/ Xfma(ж<TLS> tls, float64 x, float64 y, flo
             }
         } else {
             d = (int32)10;
-            var evalᴛ9 = Int32FromInt32(64);
-            var evalᴛ10 = BoolUint64(!!(rhi << (int)(evalᴛ9 - d) != 0));
-            i = Int64FromUint64(((Tuint64_t)(rhi >> (int)(d) | evalᴛ10)) << (int)(d));
+            var evalᴛ11 = Int32FromInt32(64);
+            var evalᴛ12 = BoolUint64(!!(rhi << (int)(evalᴛ11 - d) != 0));
+            i = Int64FromUint64(((Tuint64_t)(rhi >> (int)(d) | evalᴛ12)) << (int)(d));
             if (sign != 0) {
                 i = -i;
             }
@@ -105705,14 +106590,22 @@ public static partial float64 /*r*/ Xfmax(ж<TLS> tls, float64 x, float64 y) { f
     v1 = ~Ꮡ__u.Reinterpret<Xfmax___u, uint64>();
     goto _2;
 _2:
-    if (BoolInt32((v1 & ((((uint64)0 - Uint64FromUint64(1))).Rsh((int64)(Int32FromInt32(1))))) > Uint64FromUint64(0x7ff).Lsh((int64)(Int32FromInt32(52)))) != 0) {
+    var evalᴛ1 = Uint64FromUint64(1);
+    var evalᴛ2 = Int32FromInt32(1);
+    var evalᴛ3 = Uint64FromUint64(0x7ff);
+    var evalᴛ4 = Int32FromInt32(52);
+    if (BoolInt32((v1 & ((((uint64)0 - evalᴛ1)).Rsh((int64)(evalᴛ2)))) > evalᴛ3.Lsh((int64)(evalᴛ4))) != 0) {
         r = y; goto ᒐdone;
     }
     (Ꮡ__u.Reinterpret<Xfmax___u, float64>()).Value = y;
     v1 = ~Ꮡ__u.Reinterpret<Xfmax___u, uint64>();
     goto _4;
 _4:
-    if (BoolInt32((v1 & ((((uint64)0 - Uint64FromUint64(1))).Rsh((int64)(Int32FromInt32(1))))) > Uint64FromUint64(0x7ff).Lsh((int64)(Int32FromInt32(52)))) != 0) {
+    var evalᴛ5 = Uint64FromUint64(1);
+    var evalᴛ6 = Int32FromInt32(1);
+    var evalᴛ7 = Uint64FromUint64(0x7ff);
+    var evalᴛ8 = Int32FromInt32(52);
+    if (BoolInt32((v1 & ((((uint64)0 - evalᴛ5)).Rsh((int64)(evalᴛ6)))) > evalᴛ7.Lsh((int64)(evalᴛ8))) != 0) {
         r = x; goto ᒐdone;
     }
     (Ꮡ__u.Reinterpret<Xfmax___u, float64>()).Value = x;
@@ -105839,14 +106732,22 @@ public static partial float64 /*r*/ Xfmin(ж<TLS> tls, float64 x, float64 y) { f
     v1 = ~Ꮡ__u.Reinterpret<Xfmin___u, uint64>();
     goto _2;
 _2:
-    if (BoolInt32((v1 & ((((uint64)0 - Uint64FromUint64(1))).Rsh((int64)(Int32FromInt32(1))))) > Uint64FromUint64(0x7ff).Lsh((int64)(Int32FromInt32(52)))) != 0) {
+    var evalᴛ1 = Uint64FromUint64(1);
+    var evalᴛ2 = Int32FromInt32(1);
+    var evalᴛ3 = Uint64FromUint64(0x7ff);
+    var evalᴛ4 = Int32FromInt32(52);
+    if (BoolInt32((v1 & ((((uint64)0 - evalᴛ1)).Rsh((int64)(evalᴛ2)))) > evalᴛ3.Lsh((int64)(evalᴛ4))) != 0) {
         r = y; goto ᒐdone;
     }
     (Ꮡ__u.Reinterpret<Xfmin___u, float64>()).Value = y;
     v1 = ~Ꮡ__u.Reinterpret<Xfmin___u, uint64>();
     goto _4;
 _4:
-    if (BoolInt32((v1 & ((((uint64)0 - Uint64FromUint64(1))).Rsh((int64)(Int32FromInt32(1))))) > Uint64FromUint64(0x7ff).Lsh((int64)(Int32FromInt32(52)))) != 0) {
+    var evalᴛ5 = Uint64FromUint64(1);
+    var evalᴛ6 = Int32FromInt32(1);
+    var evalᴛ7 = Uint64FromUint64(0x7ff);
+    var evalᴛ8 = Int32FromInt32(52);
+    if (BoolInt32((v1 & ((((uint64)0 - evalᴛ5)).Rsh((int64)(evalᴛ6)))) > evalᴛ7.Lsh((int64)(evalᴛ8))) != 0) {
         r = x; goto ᒐdone;
     }
     (Ꮡ__u.Reinterpret<Xfmin___u, float64>()).Value = x;
@@ -106003,7 +106904,7 @@ public static partial float64 /*r*/ Xfmod(ж<TLS> tls, float64 x, float64 y) { f
         goto _2;
 _2:;
     }
-    if (v3 || BoolInt32((v1 & ((((uint64)0 - Uint64FromUint64(1))).Rsh((int64)(Int32FromInt32(1))))) > Uint64FromUint64(0x7ff).Lsh((int64)(Int32FromInt32(52)))) != 0 || ex == (int32)0x7ff) {
+    if (v3 || ((Uint64FromUint64(1)) is var evalᴛ1 && (Int32FromInt32(1)) is var evalᴛ2 && (Uint64FromUint64(0x7ff)) is var evalᴛ3 && (Int32FromInt32(52)) is var evalᴛ4 && BoolInt32((v1 & ((((uint64)0 - evalᴛ1)).Rsh((int64)(evalᴛ2)))) > evalᴛ3.Lsh((int64)(evalᴛ4))) != 0) || ex == (int32)0x7ff) {
         r = (float64)(x * y) / (float64)(x * y); goto ᒐdone;
     }
     if (uxi << (int)((int32)1) <= (~@unsafe.Pointer.To<Xfmod_ux>(__ccgo_ptr(bp)).nilcheck().Reinterpret<Xfmod_ux, Tuint64_t>() << (int)((int32)1))) {
@@ -106039,18 +106940,18 @@ _5:;
             ey = ey - 1;
             i = i << (int)((uint64)1);
         }
-        var evalᴛ1 = __ccgo_ptr(bp);
-        var evalᴛ2 = Uint64FromInt32(-ey + (int32)1);
-        (@unsafe.Pointer.To<Xfmod_ux>(evalᴛ1).nilcheck().Reinterpret<Xfmod_ux, Tuint64_t>()).Value.LshAssign(evalᴛ2);
+        var evalᴛ5 = __ccgo_ptr(bp);
+        var evalᴛ6 = Uint64FromInt32(-ey + (int32)1);
+        (@unsafe.Pointer.To<Xfmod_ux>(evalᴛ5).nilcheck().Reinterpret<Xfmod_ux, Tuint64_t>()).Value.LshAssign(evalᴛ6);
     } else {
         v6 = bp;
-        var evalᴛ3 = Uint64FromUint64(1);
-        var evalᴛ4 = Int32FromInt32(12);
-        (@unsafe.Pointer.To<Tuint64_t>((@unsafe.Pointer)v6)).Value = (Tuint64_t)((Tuint64_t)(~@unsafe.Pointer.To<Tuint64_t>((@unsafe.Pointer)v6) & ((((uint64)0 - evalᴛ3)).Rsh((int64)(evalᴛ4)))));
+        var evalᴛ7 = Uint64FromUint64(1);
+        var evalᴛ8 = Int32FromInt32(12);
+        (@unsafe.Pointer.To<Tuint64_t>((@unsafe.Pointer)v6)).Value = (Tuint64_t)((Tuint64_t)(~@unsafe.Pointer.To<Tuint64_t>((@unsafe.Pointer)v6) & ((((uint64)0 - evalᴛ7)).Rsh((int64)(evalᴛ8)))));
         v6 = bp;
-        var evalᴛ5 = Uint64FromUint64(1);
-        var evalᴛ6 = Int32FromInt32(52);
-        (@unsafe.Pointer.To<Tuint64_t>((@unsafe.Pointer)v6)).Value = (Tuint64_t)((Tuint64_t)(~@unsafe.Pointer.To<Tuint64_t>((@unsafe.Pointer)v6) | evalᴛ5.Lsh((int64)(evalᴛ6))));
+        var evalᴛ9 = Uint64FromUint64(1);
+        var evalᴛ10 = Int32FromInt32(52);
+        (@unsafe.Pointer.To<Tuint64_t>((@unsafe.Pointer)v6)).Value = (Tuint64_t)((Tuint64_t)(~@unsafe.Pointer.To<Tuint64_t>((@unsafe.Pointer)v6) | evalᴛ9.Lsh((int64)(evalᴛ10))));
     }
     for (;;) {
         if (!(ex > ey)) {
@@ -106486,24 +107387,27 @@ public static partial float32 /*r*/ Xhypotf(ж<TLS> tls, float32 x, float32 y) {
     if (~Ꮡuy.Reinterpret<Xhypotf_ut, Tuint32_t>() == evalᴛ7) {
         r = y; goto ᒐdone;
     }
-    if (~Ꮡux.Reinterpret<Xhypotf_ut, Tuint32_t>() >= Uint32FromInt32(Int32FromInt32(0xff).Lsh((int64)(Int32FromInt32(23)))) || ~Ꮡuy.Reinterpret<Xhypotf_ut, Tuint32_t>() == (uint32)0 || ~Ꮡux.Reinterpret<Xhypotf_ut, Tuint32_t>() - ~Ꮡuy.Reinterpret<Xhypotf_ut, Tuint32_t>() >= Uint32FromInt32(Int32FromInt32(25).Lsh((int64)(Int32FromInt32(23))))) {
+    var evalᴛ8 = Int32FromInt32(0xff);
+    var evalᴛ9 = Int32FromInt32(23);
+    var evalᴛ10 = Uint32FromInt32(evalᴛ8.Lsh((int64)(evalᴛ9)));
+    if (~Ꮡux.Reinterpret<Xhypotf_ut, Tuint32_t>() >= evalᴛ10 || ~Ꮡuy.Reinterpret<Xhypotf_ut, Tuint32_t>() == (uint32)0 || ((Int32FromInt32(25)) is var evalᴛ11 && (Int32FromInt32(23)) is var evalᴛ12 && (Uint32FromInt32(evalᴛ11.Lsh((int64)(evalᴛ12)))) is var evalᴛ13 && ~Ꮡux.Reinterpret<Xhypotf_ut, Tuint32_t>() - ~Ꮡuy.Reinterpret<Xhypotf_ut, Tuint32_t>() >= evalᴛ13)) {
         r = x + y; goto ᒐdone;
     }
     z = Float32FromInt32(1);
-    var evalᴛ8 = Int32FromInt32(0x7f);
-    var evalᴛ9 = Int32FromInt32(60);
-    var evalᴛ10 = Int32FromInt32(23);
-    var evalᴛ11 = Uint32FromInt32((evalᴛ8 + evalᴛ9).Lsh((int64)(evalᴛ10)));
-    if (~Ꮡux.Reinterpret<Xhypotf_ut, Tuint32_t>() >= evalᴛ11) {
+    var evalᴛ14 = Int32FromInt32(0x7f);
+    var evalᴛ15 = Int32FromInt32(60);
+    var evalᴛ16 = Int32FromInt32(23);
+    var evalᴛ17 = Uint32FromInt32((evalᴛ14 + evalᴛ15).Lsh((int64)(evalᴛ16)));
+    if (~Ꮡux.Reinterpret<Xhypotf_ut, Tuint32_t>() >= evalᴛ17) {
         z = Float32FromFloat32(1.2379400392853803e+27F);
         x = (float32)(x * Float32FromFloat32(8.077935669463161e-28F));
         y = (float32)(y * Float32FromFloat32(8.077935669463161e-28F));
     } else {
-        var evalᴛ12 = Int32FromInt32(0x7f);
-        var evalᴛ13 = Int32FromInt32(60);
-        var evalᴛ14 = Int32FromInt32(23);
-        var evalᴛ15 = Uint32FromInt32((evalᴛ12 - evalᴛ13).Lsh((int64)(evalᴛ14)));
-        if (~Ꮡuy.Reinterpret<Xhypotf_ut, Tuint32_t>() < evalᴛ15) {
+        var evalᴛ18 = Int32FromInt32(0x7f);
+        var evalᴛ19 = Int32FromInt32(60);
+        var evalᴛ20 = Int32FromInt32(23);
+        var evalᴛ21 = Uint32FromInt32((evalᴛ18 - evalᴛ19).Lsh((int64)(evalᴛ20)));
+        if (~Ꮡuy.Reinterpret<Xhypotf_ut, Tuint32_t>() < evalᴛ21) {
             z = Float32FromFloat32(8.077935669463161e-28F);
             x = (float32)(x * Float32FromFloat32(1.2379400392853803e+27F));
             y = (float32)(y * Float32FromFloat32(1.2379400392853803e+27F));
@@ -108855,7 +109759,7 @@ internal static float64 /*r*/ _sin_pi(ж<TLS> tls, float64 x) {
     int32 n = default;
     _ = n;
     x = (float64)((float64)2D * ((float64)(x * (float64)0.5D) - Xfloor(tls, (float64)(x * (float64)0.5D))));
-    n = (int32)(float64)(x * Float64FromFloat64(4D));
+    n = trunc<int32>((float64)(x * Float64FromFloat64(4D)));
     n = (n + (int32)1) / (int32)2;
     x = x - (float64)((float32)n * Float32FromFloat32(0.5F));
     x = (float64)(x * _pi2);
@@ -109005,7 +109909,7 @@ public static partial float64 /*r1*/ X__lgamma_r(ж<TLS> tls, float64 x, uintptr
 
         } else {
             if (ix < (uint32)0x40200000) {
-                i = (int32)x;
+                i = trunc<int32>(x);
                 y = x - (float64)i;
                 p = (Tdouble_t)(y * (_s0 + (float64)(y * (_s1 + (float64)(y * (_s2 + (float64)(y * (_s3 + (float64)(y * (_s4 + (float64)(y * (_s5 + (float64)(y * _s6)))))))))))));
                 q = (float64)1D + (float64)(y * (_r1 + (float64)(y * (_r2 + (float64)(y * (_r3 + (float64)(y * (_r4 + (float64)(y * (_r5 + (float64)(y * _r6)))))))))));
@@ -109146,7 +110050,7 @@ internal static float32 /*r*/ _sin_pi1(ж<TLS> tls, float32 x) {
     _ = n;
     _ = y;
     x = (float32)(Float32FromInt32(2) * ((float32)(x * Float32FromFloat32(0.5F)) - Xfloorf(tls, (float32)(x * Float32FromFloat32(0.5F)))));
-    n = (int32)(float32)(x * Float32FromInt32(4));
+    n = trunc<int32>((float32)(x * Float32FromInt32(4)));
     n = (n + (int32)1) / (int32)2;
     y = (float64)(x - (float32)((float32)n * Float32FromFloat32(0.5F)));
     y = (Tdouble_t)(y * (float64)3.141592653589793D);
@@ -109296,7 +110200,7 @@ public static partial float32 /*r1*/ X__lgammaf_r(ж<TLS> tls, float32 x, uintpt
 
         } else {
             if (ix < (uint32)0x41000000) {
-                i = (int32)x;
+                i = trunc<int32>(x);
                 y = x - (float32)i;
                 p = (float32)(y * (_s06 + (float32)(y * (_s11 + (float32)(y * (_s21 + (float32)(y * (_s31 + (float32)(y * (_s41 + (float32)(y * (_s51 + (float32)(y * _s61)))))))))))));
                 q = Float32FromFloat32(1F) + (float32)(y * (_r11 + (float32)(y * (_r21 + (float32)(y * (_r31 + (float32)(y * (_r41 + (float32)(y * (_r51 + (float32)(y * _r61)))))))))));
@@ -109393,7 +110297,7 @@ public static partial int64 /*r*/ Xllrint(ж<TLS> tls, float64 x) { int64 r = de
             trc("-> %v", r);
         }, ref ᒐ);
     }
-    r = (int64)Xrint(tls, x);
+    r = trunc<int64>(Xrint(tls, x));
 } catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } return r; }
 
 public static partial int64 /*r*/ Xllrintf(ж<TLS> tls, float32 x) { int64 r = default; GoFrame ᒐ = default; try {
@@ -109403,7 +110307,7 @@ public static partial int64 /*r*/ Xllrintf(ж<TLS> tls, float32 x) { int64 r = d
             trc("-> %v", r);
         }, ref ᒐ);
     }
-    r = (int64)Xrintf(tls, x);
+    r = trunc<int64>(Xrintf(tls, x));
 } catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } return r; }
 
 public static partial int64 /*r*/ Xllrintl(ж<TLS> tls, float64 x) { int64 r = default; GoFrame ᒐ = default; try {
@@ -109423,7 +110327,7 @@ public static partial int64 /*r*/ Xllround(ж<TLS> tls, float64 x) { int64 r = d
             trc("-> %v", r);
         }, ref ᒐ);
     }
-    r = (int64)Xround(tls, x);
+    r = trunc<int64>(Xround(tls, x));
 } catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } return r; }
 
 public static partial int64 /*r*/ Xllroundf(ж<TLS> tls, float32 x) { int64 r = default; GoFrame ᒐ = default; try {
@@ -109433,7 +110337,7 @@ public static partial int64 /*r*/ Xllroundf(ж<TLS> tls, float32 x) { int64 r = 
             trc("-> %v", r);
         }, ref ᒐ);
     }
-    r = (int64)Xroundf(tls, x);
+    r = trunc<int64>(Xroundf(tls, x));
 } catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } return r; }
 
 public static partial int64 /*r*/ Xllroundl(ж<TLS> tls, float64 x) { int64 r = default; GoFrame ᒐ = default; try {
@@ -109443,7 +110347,7 @@ public static partial int64 /*r*/ Xllroundl(ж<TLS> tls, float64 x) { int64 r = 
             trc("-> %v", r);
         }, ref ᒐ);
     }
-    r = (int64)Xroundl(tls, x);
+    r = trunc<int64>(Xroundl(tls, x));
 } catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } return r; }
 
 public static UntypedInt LOG_POLY1_ORDER => 12;
@@ -109562,26 +110466,31 @@ _7:
         ix = (uint64)(ix - Uint64FromUint64(52).Lsh((int64)(Int32FromInt32(52))));
     }
     tmp = ix - (uint64)OFF;
-    i = Int32FromUint64((tmp >> (int)(Int32FromInt32(52) - Int32FromInt32(LOG_TABLE_BITS))) % Uint64FromInt32(Int32FromInt32(1).Lsh((int64)(Int32FromInt32(LOG_TABLE_BITS)))));
+    var evalᴛ12 = Int32FromInt32(52);
+    var evalᴛ13 = Int32FromInt32(LOG_TABLE_BITS);
+    var evalᴛ14 = Int32FromInt32(1);
+    var evalᴛ15 = Int32FromInt32(LOG_TABLE_BITS);
+    var evalᴛ16 = Uint64FromInt32(evalᴛ14.Lsh((int64)(evalᴛ15)));
+    i = Int32FromUint64((tmp >> (int)(evalᴛ12 - evalᴛ13)) % evalᴛ16);
     k = (int32)(Int64FromUint64(tmp) >> (int)((int32)52));
     iz = (uint64)(ix - (Tuint64_t)(tmp & (Uint64FromUint64(0xfff).Lsh((int64)(Int32FromInt32(52))))));
     invc = (@unsafe.Pointer.To<Xlog_type>(__ccgo_ptr((uintptr)ᏑX__log_data + 144 + (uintptr)i * 16))).Value.Finvc;
     logc = (@unsafe.Pointer.To<Xlog_type>(__ccgo_ptr((uintptr)ᏑX__log_data + 144 + (uintptr)i * 16))).Value.Flogc;
     z = builtin.bitcast<Tuint64_t, float64>(iz);
-    var evalᴛ12 = __ccgo_ptr((uintptr)ᏑX__log_data + 2192 + (uintptr)i * 16);
-    var evalᴛ13 = __ccgo_ptr((uintptr)ᏑX__log_data + 2192 + (uintptr)i * 16);
-    r = (Tdouble_t)((z - (@unsafe.Pointer.To<Xlog_typeᴛ1>(evalᴛ12)).Value.Fchi - (@unsafe.Pointer.To<Xlog_typeᴛ1>(evalᴛ13)).Value.Fclo) * invc);
+    var evalᴛ17 = __ccgo_ptr((uintptr)ᏑX__log_data + 2192 + (uintptr)i * 16);
+    var evalᴛ18 = __ccgo_ptr((uintptr)ᏑX__log_data + 2192 + (uintptr)i * 16);
+    r = (Tdouble_t)((z - (@unsafe.Pointer.To<Xlog_typeᴛ1>(evalᴛ17)).Value.Fchi - (@unsafe.Pointer.To<Xlog_typeᴛ1>(evalᴛ18)).Value.Fclo) * invc);
     kd = (float64)k;
     w = ((Tdouble_t)(kd * X__log_data.Fln2hi)) + logc;
     hi = w + r;
     lo = w - hi + r + ((Tdouble_t)(kd * X__log_data.Fln2lo));
     r2 = (Tdouble_t)(r * r);
-    var evalᴛ14 = __ccgo_ptr((uintptr)ᏑX__log_data + 16);
-    var evalᴛ15 = __ccgo_ptr((uintptr)ᏑX__log_data + 16 + 1 * 8);
-    var evalᴛ16 = __ccgo_ptr((uintptr)ᏑX__log_data + 16 + 2 * 8);
-    var evalᴛ17 = __ccgo_ptr((uintptr)ᏑX__log_data + 16 + 3 * 8);
-    var evalᴛ18 = __ccgo_ptr((uintptr)ᏑX__log_data + 16 + 4 * 8);
-    y1 = lo + ((Tdouble_t)(r2 * ~@unsafe.Pointer.To<float64>(evalᴛ14))) + ((Tdouble_t)(((Tdouble_t)(r * r2)) * (~@unsafe.Pointer.To<float64>(evalᴛ15) + (float64)(r * ~@unsafe.Pointer.To<float64>(evalᴛ16)) + (float64)(r2 * (~@unsafe.Pointer.To<float64>(evalᴛ17) + (float64)(r * ~@unsafe.Pointer.To<float64>(evalᴛ18))))))) + hi;
+    var evalᴛ19 = __ccgo_ptr((uintptr)ᏑX__log_data + 16);
+    var evalᴛ20 = __ccgo_ptr((uintptr)ᏑX__log_data + 16 + 1 * 8);
+    var evalᴛ21 = __ccgo_ptr((uintptr)ᏑX__log_data + 16 + 2 * 8);
+    var evalᴛ22 = __ccgo_ptr((uintptr)ᏑX__log_data + 16 + 3 * 8);
+    var evalᴛ23 = __ccgo_ptr((uintptr)ᏑX__log_data + 16 + 4 * 8);
+    y1 = lo + ((Tdouble_t)(r2 * ~@unsafe.Pointer.To<float64>(evalᴛ19))) + ((Tdouble_t)(((Tdouble_t)(r * r2)) * (~@unsafe.Pointer.To<float64>(evalᴛ20) + (float64)(r * ~@unsafe.Pointer.To<float64>(evalᴛ21)) + (float64)(r2 * (~@unsafe.Pointer.To<float64>(evalᴛ22) + (float64)(r * ~@unsafe.Pointer.To<float64>(evalᴛ23))))))) + hi;
     y = y1;
     v1 = y;
     goto _11;
@@ -110145,20 +111054,25 @@ _9:
         ix = (uint64)(ix - Uint64FromUint64(52).Lsh((int64)(Int32FromInt32(52))));
     }
     tmp = ix - (uint64)OFF;
-    i = Int32FromUint64((tmp >> (int)(Int32FromInt32(52) - Int32FromInt32(LOG2_TABLE_BITS))) % Uint64FromInt32(Int32FromInt32(1).Lsh((int64)(Int32FromInt32(LOG2_TABLE_BITS)))));
+    var evalᴛ14 = Int32FromInt32(52);
+    var evalᴛ15 = Int32FromInt32(LOG2_TABLE_BITS);
+    var evalᴛ16 = Int32FromInt32(1);
+    var evalᴛ17 = Int32FromInt32(LOG2_TABLE_BITS);
+    var evalᴛ18 = Uint64FromInt32(evalᴛ16.Lsh((int64)(evalᴛ17)));
+    i = Int32FromUint64((tmp >> (int)(evalᴛ14 - evalᴛ15)) % evalᴛ18);
     k = (int32)(Int64FromUint64(tmp) >> (int)((int32)52));
     iz = (uint64)(ix - (Tuint64_t)(tmp & (Uint64FromUint64(0xfff).Lsh((int64)(Int32FromInt32(52))))));
     invc = (@unsafe.Pointer.To<Xlog_type>(__ccgo_ptr((uintptr)ᏑX__log2_data + 144 + (uintptr)i * 16))).Value.Finvc;
     logc = (@unsafe.Pointer.To<Xlog_type>(__ccgo_ptr((uintptr)ᏑX__log2_data + 144 + (uintptr)i * 16))).Value.Flogc;
     z = builtin.bitcast<Tuint64_t, float64>(iz);
     kd = (float64)k;
-    var evalᴛ14 = __ccgo_ptr((uintptr)ᏑX__log2_data + 1168 + (uintptr)i * 16);
-    var evalᴛ15 = __ccgo_ptr((uintptr)ᏑX__log2_data + 1168 + (uintptr)i * 16);
-    r = (Tdouble_t)((z - (@unsafe.Pointer.To<Xlog_typeᴛ1>(evalᴛ14)).Value.Fchi - (@unsafe.Pointer.To<Xlog_typeᴛ1>(evalᴛ15)).Value.Fclo) * invc);
+    var evalᴛ19 = __ccgo_ptr((uintptr)ᏑX__log2_data + 1168 + (uintptr)i * 16);
+    var evalᴛ20 = __ccgo_ptr((uintptr)ᏑX__log2_data + 1168 + (uintptr)i * 16);
+    r = (Tdouble_t)((z - (@unsafe.Pointer.To<Xlog_typeᴛ1>(evalᴛ19)).Value.Fchi - (@unsafe.Pointer.To<Xlog_typeᴛ1>(evalᴛ20)).Value.Fclo) * invc);
     v1 = r;
-    var evalᴛ16 = Uint64FromUint64(1);
-    var evalᴛ17 = Int32FromInt32(32);
-    v6 = (uint64)((Tuint64_t)(builtin.bitcast<float64, Tuint64_t>(v1) & ((((uint64)0 - evalᴛ16)).Lsh((int64)(evalᴛ17)))));
+    var evalᴛ21 = Uint64FromUint64(1);
+    var evalᴛ22 = Int32FromInt32(32);
+    v6 = (uint64)((Tuint64_t)(builtin.bitcast<float64, Tuint64_t>(v1) & ((((uint64)0 - evalᴛ21)).Lsh((int64)(evalᴛ22)))));
     rhi1 = builtin.bitcast<Tuint64_t, float64>(v6);
     rlo1 = r - rhi1;
     t1 = (Tdouble_t)(rhi1 * X__log2_data.Finvln2hi);
@@ -110168,13 +111082,13 @@ _9:
     lo = t3 - hi + t1 + t2;
     r2 = (Tdouble_t)(r * r);
     r4 = (Tdouble_t)(r2 * r2);
-    var evalᴛ18 = __ccgo_ptr((uintptr)ᏑX__log2_data + 16);
-    var evalᴛ19 = __ccgo_ptr((uintptr)ᏑX__log2_data + 16 + 1 * 8);
-    var evalᴛ20 = __ccgo_ptr((uintptr)ᏑX__log2_data + 16 + 2 * 8);
-    var evalᴛ21 = __ccgo_ptr((uintptr)ᏑX__log2_data + 16 + 3 * 8);
-    var evalᴛ22 = __ccgo_ptr((uintptr)ᏑX__log2_data + 16 + 4 * 8);
-    var evalᴛ23 = __ccgo_ptr((uintptr)ᏑX__log2_data + 16 + 5 * 8);
-    p = ~@unsafe.Pointer.To<float64>(evalᴛ18) + (float64)(r * ~@unsafe.Pointer.To<float64>(evalᴛ19)) + (float64)(r2 * (~@unsafe.Pointer.To<float64>(evalᴛ20) + (float64)(r * ~@unsafe.Pointer.To<float64>(evalᴛ21)))) + (float64)(r4 * (~@unsafe.Pointer.To<float64>(evalᴛ22) + (float64)(r * ~@unsafe.Pointer.To<float64>(evalᴛ23))));
+    var evalᴛ23 = __ccgo_ptr((uintptr)ᏑX__log2_data + 16);
+    var evalᴛ24 = __ccgo_ptr((uintptr)ᏑX__log2_data + 16 + 1 * 8);
+    var evalᴛ25 = __ccgo_ptr((uintptr)ᏑX__log2_data + 16 + 2 * 8);
+    var evalᴛ26 = __ccgo_ptr((uintptr)ᏑX__log2_data + 16 + 3 * 8);
+    var evalᴛ27 = __ccgo_ptr((uintptr)ᏑX__log2_data + 16 + 4 * 8);
+    var evalᴛ28 = __ccgo_ptr((uintptr)ᏑX__log2_data + 16 + 5 * 8);
+    p = ~@unsafe.Pointer.To<float64>(evalᴛ23) + (float64)(r * ~@unsafe.Pointer.To<float64>(evalᴛ24)) + (float64)(r2 * (~@unsafe.Pointer.To<float64>(evalᴛ25) + (float64)(r * ~@unsafe.Pointer.To<float64>(evalᴛ26)))) + (float64)(r4 * (~@unsafe.Pointer.To<float64>(evalᴛ27) + (float64)(r * ~@unsafe.Pointer.To<float64>(evalᴛ28))));
     y1 = lo + ((Tdouble_t)(r2 * p)) + hi;
     y = y1;
     v1 = y;
@@ -110247,7 +111161,12 @@ public static partial float32 /*r1*/ Xlog2f(ж<TLS> tls, float32 x1) { float32 r
         ix = ix - Uint32FromInt32(Int32FromInt32(23).Lsh((int64)(Int32FromInt32(23))));
     }
     tmp = ix - (uint32)OFF1;
-    i = Int32FromUint32((tmp >> (int)(Int32FromInt32(23) - Int32FromInt32(LOG2F_TABLE_BITS))) % Uint32FromInt32(Int32FromInt32(1).Lsh((int64)(Int32FromInt32(LOG2F_TABLE_BITS)))));
+    var evalᴛ3 = Int32FromInt32(23);
+    var evalᴛ4 = Int32FromInt32(LOG2F_TABLE_BITS);
+    var evalᴛ5 = Int32FromInt32(1);
+    var evalᴛ6 = Int32FromInt32(LOG2F_TABLE_BITS);
+    var evalᴛ7 = Uint32FromInt32(evalᴛ5.Lsh((int64)(evalᴛ6)));
+    i = Int32FromUint32((tmp >> (int)(evalᴛ3 - evalᴛ4)) % evalᴛ7);
     top = (Tuint32_t)(tmp & (uint32)0xff800000U);
     iz = ix - top;
     k = Int32FromUint32(tmp) >> (int)((int32)23);
@@ -110257,9 +111176,9 @@ public static partial float32 /*r1*/ Xlog2f(ж<TLS> tls, float32 x1) { float32 r
     r = ((Tdouble_t)(z * invc)) - Float64FromInt32(1);
     y0 = logc + (float64)k;
     r2 = (Tdouble_t)(r * r);
-    var evalᴛ3 = __ccgo_ptr((uintptr)ᏑX__log2f_data + 256 + 1 * 8);
-    var evalᴛ4 = __ccgo_ptr((uintptr)ᏑX__log2f_data + 256 + 2 * 8);
-    y1 = (float64)(~@unsafe.Pointer.To<float64>(evalᴛ3) * r) + ~@unsafe.Pointer.To<float64>(evalᴛ4);
+    var evalᴛ8 = __ccgo_ptr((uintptr)ᏑX__log2f_data + 256 + 1 * 8);
+    var evalᴛ9 = __ccgo_ptr((uintptr)ᏑX__log2f_data + 256 + 2 * 8);
+    y1 = (float64)(~@unsafe.Pointer.To<float64>(evalᴛ8) * r) + ~@unsafe.Pointer.To<float64>(evalᴛ9);
     y1 = (float64)(~@unsafe.Pointer.To<float64>(__ccgo_ptr((uintptr)ᏑX__log2f_data + 256)) * r2) + y1;
     p = (float64)(~@unsafe.Pointer.To<float64>(__ccgo_ptr((uintptr)ᏑX__log2f_data + 256 + 3 * 8)) * r) + y0;
     y1 = ((Tdouble_t)(y1 * r2)) + p;
@@ -110319,7 +111238,11 @@ public static partial float64 /*r*/ Xlogb(ж<TLS> tls, float64 x) { float64 r = 
     v1 = ~Ꮡ__u.Reinterpret<Xlogb___u, uint64>();
     goto _2;
 _2:
-    if (!(BoolInt32((v1 & ((((uint64)0 - Uint64FromUint64(1))).Rsh((int64)(Int32FromInt32(1))))) < Uint64FromUint64(0x7ff).Lsh((int64)(Int32FromInt32(52)))) != 0)) {
+    var evalᴛ1 = Uint64FromUint64(1);
+    var evalᴛ2 = Int32FromInt32(1);
+    var evalᴛ3 = Uint64FromUint64(0x7ff);
+    var evalᴛ4 = Int32FromInt32(52);
+    if (!(BoolInt32((v1 & ((((uint64)0 - evalᴛ1)).Rsh((int64)(evalᴛ2)))) < evalᴛ3.Lsh((int64)(evalᴛ4))) != 0)) {
         r = (float64)(x * x); goto ᒐdone;
     }
     if (x == Float64FromInt32(0)) {
@@ -110377,7 +111300,11 @@ public static partial float64 /*r*/ Xlogbl(ж<TLS> tls, float64 x) { float64 r =
     v1 = ~Ꮡ__u.Reinterpret<Xlogbl___u, uint64>();
     goto _2;
 _2:
-    if (!(BoolInt32((v1 & ((((uint64)0 - Uint64FromUint64(1))).Rsh((int64)(Int32FromInt32(1))))) < Uint64FromUint64(0x7ff).Lsh((int64)(Int32FromInt32(52)))) != 0)) {
+    var evalᴛ1 = Uint64FromUint64(1);
+    var evalᴛ2 = Int32FromInt32(1);
+    var evalᴛ3 = Uint64FromUint64(0x7ff);
+    var evalᴛ4 = Int32FromInt32(52);
+    if (!(BoolInt32((v1 & ((((uint64)0 - evalᴛ1)).Rsh((int64)(evalᴛ2)))) < evalᴛ3.Lsh((int64)(evalᴛ4))) != 0)) {
         r = (float64)(x * x); goto ᒐdone;
     }
     if (x == Float64FromInt32(0)) {
@@ -110436,7 +111363,12 @@ public static partial float32 /*r1*/ Xlogf(ж<TLS> tls, float32 x1) { float32 r1
         ix = ix - Uint32FromInt32(Int32FromInt32(23).Lsh((int64)(Int32FromInt32(23))));
     }
     tmp = ix - (uint32)OFF1;
-    i = Int32FromUint32((tmp >> (int)(Int32FromInt32(23) - Int32FromInt32(LOGF_TABLE_BITS))) % Uint32FromInt32(Int32FromInt32(1).Lsh((int64)(Int32FromInt32(LOGF_TABLE_BITS)))));
+    var evalᴛ3 = Int32FromInt32(23);
+    var evalᴛ4 = Int32FromInt32(LOGF_TABLE_BITS);
+    var evalᴛ5 = Int32FromInt32(1);
+    var evalᴛ6 = Int32FromInt32(LOGF_TABLE_BITS);
+    var evalᴛ7 = Uint32FromInt32(evalᴛ5.Lsh((int64)(evalᴛ6)));
+    i = Int32FromUint32((tmp >> (int)(evalᴛ3 - evalᴛ4)) % evalᴛ7);
     k = Int32FromUint32(tmp) >> (int)((int32)23);
     iz = ix - (Tuint32_t)(tmp & (uint32)0xff800000U);
     invc = (@unsafe.Pointer.To<Xlog_type>(__ccgo_ptr((uintptr)ᏑX__logf_data + (uintptr)i * 16))).Value.Finvc;
@@ -110445,9 +111377,9 @@ public static partial float32 /*r1*/ Xlogf(ж<TLS> tls, float32 x1) { float32 r1
     r = ((Tdouble_t)(z * invc)) - Float64FromInt32(1);
     y0 = logc + ((Tdouble_t)((float64)k * X__logf_data.Fln2));
     r2 = (Tdouble_t)(r * r);
-    var evalᴛ3 = __ccgo_ptr((uintptr)ᏑX__logf_data + 264 + 1 * 8);
-    var evalᴛ4 = __ccgo_ptr((uintptr)ᏑX__logf_data + 264 + 2 * 8);
-    y1 = (float64)(~@unsafe.Pointer.To<float64>(evalᴛ3) * r) + ~@unsafe.Pointer.To<float64>(evalᴛ4);
+    var evalᴛ8 = __ccgo_ptr((uintptr)ᏑX__logf_data + 264 + 1 * 8);
+    var evalᴛ9 = __ccgo_ptr((uintptr)ᏑX__logf_data + 264 + 2 * 8);
+    y1 = (float64)(~@unsafe.Pointer.To<float64>(evalᴛ8) * r) + ~@unsafe.Pointer.To<float64>(evalᴛ9);
     y1 = (float64)(~@unsafe.Pointer.To<float64>(__ccgo_ptr((uintptr)ᏑX__logf_data + 264)) * r2) + y1;
     y1 = ((Tdouble_t)(y1 * r2)) + (y0 + r);
     y = (float32)y1;
@@ -110481,7 +111413,7 @@ public static partial int64 /*r*/ Xlrint(ж<TLS> tls, float64 x) { int64 r = def
             trc("-> %v", r);
         }, ref ᒐ);
     }
-    r = (int64)Xrint(tls, x);
+    r = trunc<int64>(Xrint(tls, x));
 } catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } return r; }
 
 public static partial int64 /*r*/ Xlrintf(ж<TLS> tls, float32 x) { int64 r = default; GoFrame ᒐ = default; try {
@@ -110491,7 +111423,7 @@ public static partial int64 /*r*/ Xlrintf(ж<TLS> tls, float32 x) { int64 r = de
             trc("-> %v", r);
         }, ref ᒐ);
     }
-    r = (int64)Xrintf(tls, x);
+    r = trunc<int64>(Xrintf(tls, x));
 } catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } return r; }
 
 public static partial int64 /*r*/ Xlrintl(ж<TLS> tls, float64 x) { int64 r = default; GoFrame ᒐ = default; try {
@@ -110511,7 +111443,7 @@ public static partial int64 /*r*/ Xlround(ж<TLS> tls, float64 x) { int64 r = de
             trc("-> %v", r);
         }, ref ᒐ);
     }
-    r = (int64)Xround(tls, x);
+    r = trunc<int64>(Xround(tls, x));
 } catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } return r; }
 
 public static partial int64 /*r*/ Xlroundf(ж<TLS> tls, float32 x) { int64 r = default; GoFrame ᒐ = default; try {
@@ -110521,7 +111453,7 @@ public static partial int64 /*r*/ Xlroundf(ж<TLS> tls, float32 x) { int64 r = d
             trc("-> %v", r);
         }, ref ᒐ);
     }
-    r = (int64)Xroundf(tls, x);
+    r = trunc<int64>(Xroundf(tls, x));
 } catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } return r; }
 
 public static partial int64 /*r*/ Xlroundl(ж<TLS> tls, float64 x) { int64 r = default; GoFrame ᒐ = default; try {
@@ -110531,7 +111463,7 @@ public static partial int64 /*r*/ Xlroundl(ж<TLS> tls, float64 x) { int64 r = d
             trc("-> %v", r);
         }, ref ᒐ);
     }
-    r = (int64)Xroundl(tls, x);
+    r = trunc<int64>(Xroundl(tls, x));
 } catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } return r; }
 
 [global::go.golib.GoInlineLayout(Size = 8, Align = 8), StructLayout(LayoutKind.Explicit, Size = 8)] internal partial struct Xmodf__ᴛ1 /*dyn*/ {
@@ -110739,33 +111671,37 @@ public static partial float64 /*r*/ Xnextafter(ж<TLS> tls, float64 x3, float64 
     v1 = ~Ꮡ__u.Reinterpret<Xnextafter___u, uint64>();
     goto _2;
 _2:;
-    v5 = BoolInt32((v1 & ((((uint64)0 - Uint64FromUint64(1))).Rsh((int64)(Int32FromInt32(1))))) > Uint64FromUint64(0x7ff).Lsh((int64)(Int32FromInt32(52)))) != 0; if (!v5) {
+    var evalᴛ1 = Uint64FromUint64(1);
+    var evalᴛ2 = Int32FromInt32(1);
+    var evalᴛ3 = Uint64FromUint64(0x7ff);
+    var evalᴛ4 = Int32FromInt32(52);
+    v5 = BoolInt32((v1 & ((((uint64)0 - evalᴛ1)).Rsh((int64)(evalᴛ2)))) > evalᴛ3.Lsh((int64)(evalᴛ4))) != 0; if (!v5) {
         (Ꮡ__u.Reinterpret<Xnextafter___u, float64>()).Value = y3;
         v3 = ~Ꮡ__u.Reinterpret<Xnextafter___u, uint64>();
         goto _4;
 _4:;
     }
-    if (v5 || BoolInt32((v3 & ((((uint64)0 - Uint64FromUint64(1))).Rsh((int64)(Int32FromInt32(1))))) > Uint64FromUint64(0x7ff).Lsh((int64)(Int32FromInt32(52)))) != 0) {
+    if (v5 || ((Uint64FromUint64(1)) is var evalᴛ5 && (Int32FromInt32(1)) is var evalᴛ6 && (Uint64FromUint64(0x7ff)) is var evalᴛ7 && (Int32FromInt32(52)) is var evalᴛ8 && BoolInt32((v3 & ((((uint64)0 - evalᴛ5)).Rsh((int64)(evalᴛ6)))) > evalᴛ7.Lsh((int64)(evalᴛ8))) != 0)) {
         r = x3 + y3; goto ᒐdone;
     }
     if (~Ꮡux.Reinterpret<Xnextafter_ux, Tuint64_t>() == ~Ꮡuy.Reinterpret<Xnextafter_ux, Tuint64_t>()) {
         r = y3; goto ᒐdone;
     }
-    var evalᴛ1 = Uint64FromUint64(1);
-    var evalᴛ2 = Uint64FromInt32(2);
-    ax = (uint64)((Tuint64_t)(~Ꮡux.Reinterpret<Xnextafter_ux, Tuint64_t>() & (((uint64)0 - evalᴛ1) / evalᴛ2)));
-    var evalᴛ3 = Uint64FromUint64(1);
-    var evalᴛ4 = Uint64FromInt32(2);
-    ay = (uint64)((Tuint64_t)(~Ꮡuy.Reinterpret<Xnextafter_ux, Tuint64_t>() & (((uint64)0 - evalᴛ3) / evalᴛ4)));
+    var evalᴛ9 = Uint64FromUint64(1);
+    var evalᴛ10 = Uint64FromInt32(2);
+    ax = (uint64)((Tuint64_t)(~Ꮡux.Reinterpret<Xnextafter_ux, Tuint64_t>() & (((uint64)0 - evalᴛ9) / evalᴛ10)));
+    var evalᴛ11 = Uint64FromUint64(1);
+    var evalᴛ12 = Uint64FromInt32(2);
+    ay = (uint64)((Tuint64_t)(~Ꮡuy.Reinterpret<Xnextafter_ux, Tuint64_t>() & (((uint64)0 - evalᴛ11) / evalᴛ12)));
     if (ax == (uint64)0) {
         if (ay == (uint64)0) {
             r = y3; goto ᒐdone;
         }
-        var evalᴛ5 = Uint64FromUint64(1);
-        var evalᴛ6 = Int32FromInt32(63);
-        (Ꮡux.Reinterpret<Xnextafter_ux, Tuint64_t>()).Value = (uint64)((Tuint64_t)((Tuint64_t)(~Ꮡuy.Reinterpret<Xnextafter_ux, Tuint64_t>() & (evalᴛ5.Lsh((int64)(evalᴛ6)))) | (uint64)1));
+        var evalᴛ13 = Uint64FromUint64(1);
+        var evalᴛ14 = Int32FromInt32(63);
+        (Ꮡux.Reinterpret<Xnextafter_ux, Tuint64_t>()).Value = (uint64)((Tuint64_t)((Tuint64_t)(~Ꮡuy.Reinterpret<Xnextafter_ux, Tuint64_t>() & (evalᴛ13.Lsh((int64)(evalᴛ14)))) | (uint64)1));
     } else {
-        if (ax > ay || (Tuint64_t)(((Tuint64_t)(~Ꮡux.Reinterpret<Xnextafter_ux, Tuint64_t>() ^ ~Ꮡuy.Reinterpret<Xnextafter_ux, Tuint64_t>())) & (Uint64FromUint64(1).Lsh((int64)(Int32FromInt32(63))))) != 0) {
+        if (ax > ay || ((Uint64FromUint64(1)) is var evalᴛ15 && (Int32FromInt32(63)) is var evalᴛ16 && (Tuint64_t)(((Tuint64_t)(~Ꮡux.Reinterpret<Xnextafter_ux, Tuint64_t>() ^ ~Ꮡuy.Reinterpret<Xnextafter_ux, Tuint64_t>())) & (evalᴛ15.Lsh((int64)(evalᴛ16)))) != 0)) {
             (Ꮡux.Reinterpret<Xnextafter_ux, Tuint64_t>()).Value = ~Ꮡux.Reinterpret<Xnextafter_ux, Tuint64_t>() - 1;
         } else {
             (Ꮡux.Reinterpret<Xnextafter_ux, Tuint64_t>()).Value = ~Ꮡux.Reinterpret<Xnextafter_ux, Tuint64_t>() + 1;
@@ -110972,7 +111908,7 @@ _2:;
         goto _4;
 _4:;
     }
-    if (v5 || BoolInt32((v3 & ((((uint64)0 - Uint64FromUint64(1))).Rsh((int64)(Int32FromInt32(1))))) > Uint64FromUint64(0x7ff).Lsh((int64)(Int32FromInt32(52)))) != 0) {
+    if (v5 || ((Uint64FromUint64(1)) is var evalᴛ1 && (Int32FromInt32(1)) is var evalᴛ2 && (Uint64FromUint64(0x7ff)) is var evalᴛ3 && (Int32FromInt32(52)) is var evalᴛ4 && BoolInt32((v3 & ((((uint64)0 - evalᴛ1)).Rsh((int64)(evalᴛ2)))) > evalᴛ3.Lsh((int64)(evalᴛ4))) != 0)) {
         r = (float32)((float64)x3 + y3); goto ᒐdone;
     }
     if ((float64)x3 == y3) {
@@ -111097,7 +112033,12 @@ internal static Tdouble_t /*r1*/ _log_inline(ref TLS tls, Tuint64_t ix, @unsafe.
     _ = zlo;
     _ = v1;
     tmp = ix - (uint64)OFF2;
-    i = Int32FromUint64((tmp >> (int)(Int32FromInt32(52) - Int32FromInt32(POW_LOG_TABLE_BITS))) % Uint64FromInt32(Int32FromInt32(1).Lsh((int64)(Int32FromInt32(POW_LOG_TABLE_BITS)))));
+    var evalᴛ1 = Int32FromInt32(52);
+    var evalᴛ2 = Int32FromInt32(POW_LOG_TABLE_BITS);
+    var evalᴛ3 = Int32FromInt32(1);
+    var evalᴛ4 = Int32FromInt32(POW_LOG_TABLE_BITS);
+    var evalᴛ5 = Uint64FromInt32(evalᴛ3.Lsh((int64)(evalᴛ4)));
+    i = Int32FromUint64((tmp >> (int)(evalᴛ1 - evalᴛ2)) % evalᴛ5);
     k = (int32)(Int64FromUint64(tmp) >> (int)((int32)52));
     iz = (uint64)(ix - (Tuint64_t)(tmp & (Uint64FromUint64(0xfff).Lsh((int64)(Int32FromInt32(52))))));
     z = builtin.bitcast<Tuint64_t, float64>(iz);
@@ -111105,11 +112046,11 @@ internal static Tdouble_t /*r1*/ _log_inline(ref TLS tls, Tuint64_t ix, @unsafe.
     invc = (@unsafe.Pointer.To<_log_inline_type>(__ccgo_ptr((uintptr)ᏑX__pow_log_data + 72 + (uintptr)i * 32))).Value.Finvc;
     logc = (@unsafe.Pointer.To<_log_inline_type>(__ccgo_ptr((uintptr)ᏑX__pow_log_data + 72 + (uintptr)i * 32))).Value.Flogc;
     logctail = (@unsafe.Pointer.To<_log_inline_type>(__ccgo_ptr((uintptr)ᏑX__pow_log_data + 72 + (uintptr)i * 32))).Value.Flogctail;
-    var evalᴛ1 = Uint64FromUint64(1);
-    var evalᴛ2 = Int32FromInt32(31);
-    var evalᴛ3 = Uint64FromUint64(1);
-    var evalᴛ4 = Int32FromInt32(32);
-    v1 = (uint64)((Tuint64_t)((iz + evalᴛ1.Lsh((int64)(evalᴛ2))) & ((((uint64)0 - evalᴛ3)).Lsh((int64)(evalᴛ4)))));
+    var evalᴛ6 = Uint64FromUint64(1);
+    var evalᴛ7 = Int32FromInt32(31);
+    var evalᴛ8 = Uint64FromUint64(1);
+    var evalᴛ9 = Int32FromInt32(32);
+    v1 = (uint64)((Tuint64_t)((iz + evalᴛ6.Lsh((int64)(evalᴛ7))) & ((((uint64)0 - evalᴛ8)).Lsh((int64)(evalᴛ9)))));
     zhi = builtin.bitcast<Tuint64_t, float64>(v1);
     zlo = z - zhi;
     rhi = ((Tdouble_t)(zhi * invc)) - (float64)1D;
@@ -111127,13 +112068,13 @@ internal static Tdouble_t /*r1*/ _log_inline(ref TLS tls, Tuint64_t ix, @unsafe.
     hi = t2 + arhi2;
     lo3 = (Tdouble_t)(rlo * (ar + arhi));
     lo4 = t2 - hi + arhi2;
-    var evalᴛ5 = __ccgo_ptr((uintptr)ᏑX__pow_log_data + 16 + 1 * 8);
-    var evalᴛ6 = __ccgo_ptr((uintptr)ᏑX__pow_log_data + 16 + 2 * 8);
-    var evalᴛ7 = __ccgo_ptr((uintptr)ᏑX__pow_log_data + 16 + 3 * 8);
-    var evalᴛ8 = __ccgo_ptr((uintptr)ᏑX__pow_log_data + 16 + 4 * 8);
-    var evalᴛ9 = __ccgo_ptr((uintptr)ᏑX__pow_log_data + 16 + 5 * 8);
-    var evalᴛ10 = __ccgo_ptr((uintptr)ᏑX__pow_log_data + 16 + 6 * 8);
-    p = (Tdouble_t)(ar3 * (~@unsafe.Pointer.To<float64>(evalᴛ5) + (float64)(r * ~@unsafe.Pointer.To<float64>(evalᴛ6)) + (float64)(ar2 * (~@unsafe.Pointer.To<float64>(evalᴛ7) + (float64)(r * ~@unsafe.Pointer.To<float64>(evalᴛ8)) + (float64)(ar2 * (~@unsafe.Pointer.To<float64>(evalᴛ9) + (float64)(r * ~@unsafe.Pointer.To<float64>(evalᴛ10))))))));
+    var evalᴛ10 = __ccgo_ptr((uintptr)ᏑX__pow_log_data + 16 + 1 * 8);
+    var evalᴛ11 = __ccgo_ptr((uintptr)ᏑX__pow_log_data + 16 + 2 * 8);
+    var evalᴛ12 = __ccgo_ptr((uintptr)ᏑX__pow_log_data + 16 + 3 * 8);
+    var evalᴛ13 = __ccgo_ptr((uintptr)ᏑX__pow_log_data + 16 + 4 * 8);
+    var evalᴛ14 = __ccgo_ptr((uintptr)ᏑX__pow_log_data + 16 + 5 * 8);
+    var evalᴛ15 = __ccgo_ptr((uintptr)ᏑX__pow_log_data + 16 + 6 * 8);
+    p = (Tdouble_t)(ar3 * (~@unsafe.Pointer.To<float64>(evalᴛ10) + (float64)(r * ~@unsafe.Pointer.To<float64>(evalᴛ11)) + (float64)(ar2 * (~@unsafe.Pointer.To<float64>(evalᴛ12) + (float64)(r * ~@unsafe.Pointer.To<float64>(evalᴛ13)) + (float64)(ar2 * (~@unsafe.Pointer.To<float64>(evalᴛ14) + (float64)(r * ~@unsafe.Pointer.To<float64>(evalᴛ15))))))));
     lo = lo1 + lo2 + lo3 + lo4 + p;
     y = hi + lo;
     (@unsafe.Pointer.To<Tdouble_t>(tail)).Value = hi - y + lo;
@@ -111492,7 +112433,12 @@ internal static Tdouble_t /*r1*/ _log2_inline(ref TLS tls, Tuint32_t ix) {
     _ = y0;
     _ = z;
     tmp = ix - (uint32)OFF3;
-    i = Int32FromUint32((tmp >> (int)(Int32FromInt32(23) - Int32FromInt32(POWF_LOG2_TABLE_BITS))) % Uint32FromInt32(Int32FromInt32(1).Lsh((int64)(Int32FromInt32(POWF_LOG2_TABLE_BITS)))));
+    var evalᴛ1 = Int32FromInt32(23);
+    var evalᴛ2 = Int32FromInt32(POWF_LOG2_TABLE_BITS);
+    var evalᴛ3 = Int32FromInt32(1);
+    var evalᴛ4 = Int32FromInt32(POWF_LOG2_TABLE_BITS);
+    var evalᴛ5 = Uint32FromInt32(evalᴛ3.Lsh((int64)(evalᴛ4)));
+    i = Int32FromUint32((tmp >> (int)(evalᴛ1 - evalᴛ2)) % evalᴛ5);
     top = (Tuint32_t)(tmp & (uint32)0xff800000U);
     iz = ix - top;
     k = Int32FromUint32(top).Rsh((int64)(Int32FromInt32(23) - Int32FromInt32(POWF_SCALE_BITS)));
@@ -111502,12 +112448,12 @@ internal static Tdouble_t /*r1*/ _log2_inline(ref TLS tls, Tuint32_t ix) {
     r = ((Tdouble_t)(z * invc)) - Float64FromInt32(1);
     y0 = logc + (float64)k;
     r2 = (Tdouble_t)(r * r);
-    var evalᴛ1 = __ccgo_ptr((uintptr)ᏑX__powf_log2_data + 256);
-    var evalᴛ2 = __ccgo_ptr((uintptr)ᏑX__powf_log2_data + 256 + 1 * 8);
-    y = (float64)(~@unsafe.Pointer.To<float64>(evalᴛ1) * r) + ~@unsafe.Pointer.To<float64>(evalᴛ2);
-    var evalᴛ3 = __ccgo_ptr((uintptr)ᏑX__powf_log2_data + 256 + 2 * 8);
-    var evalᴛ4 = __ccgo_ptr((uintptr)ᏑX__powf_log2_data + 256 + 3 * 8);
-    p = (float64)(~@unsafe.Pointer.To<float64>(evalᴛ3) * r) + ~@unsafe.Pointer.To<float64>(evalᴛ4);
+    var evalᴛ6 = __ccgo_ptr((uintptr)ᏑX__powf_log2_data + 256);
+    var evalᴛ7 = __ccgo_ptr((uintptr)ᏑX__powf_log2_data + 256 + 1 * 8);
+    y = (float64)(~@unsafe.Pointer.To<float64>(evalᴛ6) * r) + ~@unsafe.Pointer.To<float64>(evalᴛ7);
+    var evalᴛ8 = __ccgo_ptr((uintptr)ᏑX__powf_log2_data + 256 + 2 * 8);
+    var evalᴛ9 = __ccgo_ptr((uintptr)ᏑX__powf_log2_data + 256 + 3 * 8);
+    p = (float64)(~@unsafe.Pointer.To<float64>(evalᴛ8) * r) + ~@unsafe.Pointer.To<float64>(evalᴛ9);
     r4 = (Tdouble_t)(r2 * r2);
     q = (float64)(~@unsafe.Pointer.To<float64>(__ccgo_ptr((uintptr)ᏑX__powf_log2_data + 256 + 4 * 8)) * r) + y0;
     q = ((Tdouble_t)(p * r2)) + q;
@@ -111574,7 +112520,11 @@ internal static int32 /*r*/ _checkint1(ref TLS tls, Tuint32_t iy) {
     if (e > Int32FromInt32(0x7f) + Int32FromInt32(23)) {
         return (int32)2;
     }
-    if ((Tuint32_t)(iy & Uint32FromInt32(Int32FromInt32(1).Lsh((int64)(Int32FromInt32(0x7f) + Int32FromInt32(23) - e)) - Int32FromInt32(1))) != 0) {
+    var evalᴛ1 = Int32FromInt32(1);
+    var evalᴛ2 = Int32FromInt32(0x7f);
+    var evalᴛ3 = Int32FromInt32(23);
+    var evalᴛ4 = Int32FromInt32(1);
+    if ((Tuint32_t)(iy & Uint32FromInt32(evalᴛ1.Lsh((int64)(evalᴛ2 + evalᴛ3 - e)) - evalᴛ4)) != 0) {
         return 0;
     }
     if ((Tuint32_t)(iy & Uint32FromInt32(Int32FromInt32(1).Lsh((int64)(Int32FromInt32(0x7f) + Int32FromInt32(23) - e)))) != 0) {
@@ -111818,7 +112768,7 @@ public static partial float64 /*r*/ Xremquo(ж<TLS> tls, float64 x, float64 y, u
         goto _2;
 _2:;
     }
-    if (v3 || BoolInt32((v1 & ((((uint64)0 - Uint64FromUint64(1))).Rsh((int64)(Int32FromInt32(1))))) > Uint64FromUint64(0x7ff).Lsh((int64)(Int32FromInt32(52)))) != 0 || ex == (int32)0x7ff) {
+    if (v3 || ((Uint64FromUint64(1)) is var evalᴛ1 && (Int32FromInt32(1)) is var evalᴛ2 && (Uint64FromUint64(0x7ff)) is var evalᴛ3 && (Int32FromInt32(52)) is var evalᴛ4 && BoolInt32((v1 & ((((uint64)0 - evalᴛ1)).Rsh((int64)(evalᴛ2)))) > evalᴛ3.Lsh((int64)(evalᴛ4))) != 0) || ex == (int32)0x7ff) {
         r = (float64)(x * y) / (float64)(x * y); goto ᒐdone;
     }
     if ((~Ꮡux.Reinterpret<Xremquo_ux, Tuint64_t>() << (int)((int32)1)) == (uint64)0) {
@@ -111851,18 +112801,18 @@ _5:;
             ey = ey - 1;
             i = i << (int)((uint64)1);
         }
-        var evalᴛ1 = __ccgo_ptr(bp);
-        var evalᴛ2 = Uint64FromInt32(-ey + (int32)1);
-        (@unsafe.Pointer.To<Xremquo_ux>(evalᴛ1).nilcheck().Reinterpret<Xremquo_ux, Tuint64_t>()).Value.LshAssign(evalᴛ2);
+        var evalᴛ5 = __ccgo_ptr(bp);
+        var evalᴛ6 = Uint64FromInt32(-ey + (int32)1);
+        (@unsafe.Pointer.To<Xremquo_ux>(evalᴛ5).nilcheck().Reinterpret<Xremquo_ux, Tuint64_t>()).Value.LshAssign(evalᴛ6);
     } else {
         v6 = bp;
-        var evalᴛ3 = Uint64FromUint64(1);
-        var evalᴛ4 = Int32FromInt32(12);
-        (@unsafe.Pointer.To<Tuint64_t>((@unsafe.Pointer)v6)).Value = (Tuint64_t)((Tuint64_t)(~@unsafe.Pointer.To<Tuint64_t>((@unsafe.Pointer)v6) & ((((uint64)0 - evalᴛ3)).Rsh((int64)(evalᴛ4)))));
+        var evalᴛ7 = Uint64FromUint64(1);
+        var evalᴛ8 = Int32FromInt32(12);
+        (@unsafe.Pointer.To<Tuint64_t>((@unsafe.Pointer)v6)).Value = (Tuint64_t)((Tuint64_t)(~@unsafe.Pointer.To<Tuint64_t>((@unsafe.Pointer)v6) & ((((uint64)0 - evalᴛ7)).Rsh((int64)(evalᴛ8)))));
         v6 = bp;
-        var evalᴛ5 = Uint64FromUint64(1);
-        var evalᴛ6 = Int32FromInt32(52);
-        (@unsafe.Pointer.To<Tuint64_t>((@unsafe.Pointer)v6)).Value = (Tuint64_t)((Tuint64_t)(~@unsafe.Pointer.To<Tuint64_t>((@unsafe.Pointer)v6) | evalᴛ5.Lsh((int64)(evalᴛ6))));
+        var evalᴛ9 = Uint64FromUint64(1);
+        var evalᴛ10 = Int32FromInt32(52);
+        (@unsafe.Pointer.To<Tuint64_t>((@unsafe.Pointer)v6)).Value = (Tuint64_t)((Tuint64_t)(~@unsafe.Pointer.To<Tuint64_t>((@unsafe.Pointer)v6) | evalᴛ9.Lsh((int64)(evalᴛ10))));
     }
     q = (uint32)0;
     if (ex < ey) {
@@ -112395,20 +113345,28 @@ public static partial float64 /*r*/ Xscalb(ж<TLS> tls, float64 x, float64 fn) {
     v1 = ~Ꮡ__u.Reinterpret<Xscalb___u, uint64>();
     goto _2;
 _2:;
-    v5 = BoolInt32((v1 & ((((uint64)0 - Uint64FromUint64(1))).Rsh((int64)(Int32FromInt32(1))))) > Uint64FromUint64(0x7ff).Lsh((int64)(Int32FromInt32(52)))) != 0; if (!v5) {
+    var evalᴛ1 = Uint64FromUint64(1);
+    var evalᴛ2 = Int32FromInt32(1);
+    var evalᴛ3 = Uint64FromUint64(0x7ff);
+    var evalᴛ4 = Int32FromInt32(52);
+    v5 = BoolInt32((v1 & ((((uint64)0 - evalᴛ1)).Rsh((int64)(evalᴛ2)))) > evalᴛ3.Lsh((int64)(evalᴛ4))) != 0; if (!v5) {
         (Ꮡ__u.Reinterpret<Xscalb___u, float64>()).Value = fn;
         v3 = ~Ꮡ__u.Reinterpret<Xscalb___u, uint64>();
         goto _4;
 _4:;
     }
-    if (v5 || BoolInt32((v3 & ((((uint64)0 - Uint64FromUint64(1))).Rsh((int64)(Int32FromInt32(1))))) > Uint64FromUint64(0x7ff).Lsh((int64)(Int32FromInt32(52)))) != 0) {
+    if (v5 || ((Uint64FromUint64(1)) is var evalᴛ5 && (Int32FromInt32(1)) is var evalᴛ6 && (Uint64FromUint64(0x7ff)) is var evalᴛ7 && (Int32FromInt32(52)) is var evalᴛ8 && BoolInt32((v3 & ((((uint64)0 - evalᴛ5)).Rsh((int64)(evalᴛ6)))) > evalᴛ7.Lsh((int64)(evalᴛ8))) != 0)) {
         r = (float64)(x * fn); goto ᒐdone;
     }
     (Ꮡ__u.Reinterpret<Xscalb___u, float64>()).Value = fn;
     v1 = ~Ꮡ__u.Reinterpret<Xscalb___u, uint64>();
     goto _7;
 _7:
-    if (!(BoolInt32((v1 & ((((uint64)0 - Uint64FromUint64(1))).Rsh((int64)(Int32FromInt32(1))))) < Uint64FromUint64(0x7ff).Lsh((int64)(Int32FromInt32(52)))) != 0)) {
+    var evalᴛ9 = Uint64FromUint64(1);
+    var evalᴛ10 = Int32FromInt32(1);
+    var evalᴛ11 = Uint64FromUint64(0x7ff);
+    var evalᴛ12 = Int32FromInt32(52);
+    if (!(BoolInt32((v1 & ((((uint64)0 - evalᴛ9)).Rsh((int64)(evalᴛ10)))) < evalᴛ11.Lsh((int64)(evalᴛ12))) != 0)) {
         if (fn > (float64)0D) {
             r = (float64)(x * fn); goto ᒐdone;
         } else {
@@ -112424,7 +113382,7 @@ _7:
     if (-fn > (float64)65000D) {
         r = Xscalbn(tls, x, -(int32)65000); goto ᒐdone;
     }
-    r = Xscalbn(tls, x, (int32)fn);
+    r = Xscalbn(tls, x, trunc<int32>(fn));
 } catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } ᒐdone: return r; }
 
 [global::go.golib.GoInlineLayout(Size = 4, Align = 4), StructLayout(LayoutKind.Explicit, Size = 4)] internal partial struct Xscalbf___u /*dyn*/ {
@@ -112479,7 +113437,7 @@ _7:
     if (-fn > Float32FromFloat32(65000F)) {
         r = Xscalbnf(tls, x, -(int32)65000); goto ᒐdone;
     }
-    r = Xscalbnf(tls, x, (int32)fn);
+    r = Xscalbnf(tls, x, trunc<int32>(fn));
 } catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } ᒐdone: return r; }
 
 public static partial float64 /*r*/ Xscalbln(ж<TLS> tls, float64 x, int64 n) { float64 r = default; GoFrame ᒐ = default; try {
@@ -113822,7 +114780,7 @@ internal static float64 /*r*/ _sinpi(ж<TLS> tls, float64 x) {
     _ = n;
     x = (float64)(x * (float64)0.5D);
     x = (float64)(Float64FromInt32(2) * (x - Xfloor(tls, x)));
-    n = (int32)(Float64FromInt32(4) * x);
+    n = trunc<int32>(Float64FromInt32(4) * x);
     n = (n + (int32)1) / (int32)2;
     x = x - (float64)((float64)n * (float64)0.5D);
     x = (float64)(x * _pi4);
@@ -113989,7 +114947,7 @@ public static partial float64 /*r1*/ Xtgamma(ж<TLS> tls, float64 x3) { float64 
             r1 = Float64FromInt32(0) / Float64FromFloat64(0D); goto ᒐdone;
         }
         if (x3 <= (float64)(Uint64FromInt64(184) / Uint64FromInt64(8))) {
-            r1 = _fact[(int32)x3 - (int32)1]; goto ᒐdone;
+            r1 = _fact[trunc<int32>(x3) - (int32)1]; goto ᒐdone;
         }
     }
     if (ix >= (uint32)0x40670000) {
@@ -114417,7 +115375,7 @@ internal static int32 /*r*/ __strcolcmp(ref TLS tls, uintptr lstr, uintptr bstr)
     Tsize_t i = default;
     _ = i;
     i = (uint64)0;
-    while (~@unsafe.Pointer.To<int8>(__ccgo_ptr(lstr + (uintptr)i)) != 0 && ~@unsafe.Pointer.To<int8>(__ccgo_ptr(bstr + (uintptr)i)) != 0 && (int32)(~@unsafe.Pointer.To<int8>(__ccgo_ptr(bstr + (uintptr)i))) == (int32)(~@unsafe.Pointer.To<int8>(__ccgo_ptr(lstr + (uintptr)i)))) {
+    while (~@unsafe.Pointer.To<int8>(__ccgo_ptr(lstr + (uintptr)i)) != 0 && ~@unsafe.Pointer.To<int8>(__ccgo_ptr(bstr + (uintptr)i)) != 0 && ((__ccgo_ptr(bstr + (uintptr)i)) is var evalᴛ1 && (__ccgo_ptr(lstr + (uintptr)i)) is var evalᴛ2 && (int32)(~@unsafe.Pointer.To<int8>(evalᴛ1)) == (int32)(~@unsafe.Pointer.To<int8>(evalᴛ2)))) {
         i = i + 1;
     }
     if (~@unsafe.Pointer.To<int8>(__ccgo_ptr(lstr + (uintptr)i)) != 0 || ~@unsafe.Pointer.To<int8>(__ccgo_ptr(bstr + (uintptr)i)) != 0 && (int32)(~@unsafe.Pointer.To<int8>(__ccgo_ptr(bstr + (uintptr)i))) != (int32)':') {
@@ -114549,7 +115507,8 @@ public static partial int32 /*r*/ Xfmtmsg(ж<TLS> tls, int64 classification, uin
 _9:;
                 i = i + 1;
             }
-            if (msgs[i] == UintptrFromInt32(0)) {
+            var evalᴛ3 = UintptrFromInt32(0);
+            if (msgs[i] == evalᴛ3) {
                 verb = (int32)0xFF;
                 break;
             } else {
@@ -114603,8 +115562,8 @@ _9:;
         } else {
             v8 = __ccgo_ts;
         }
-        var evalᴛ3 = VaList(bp + 16, v1, v2, v3, v4, v5, v6, v7, v8);
-        if (Xdprintf(tls, (int32)2, __ccgo_ts + 589, evalᴛ3) < (int32)1) {
+        var evalᴛ4 = VaList(bp + 16, v1, v2, v3, v4, v5, v6, v7, v8);
+        if (Xdprintf(tls, (int32)2, __ccgo_ts + 589, evalᴛ4) < (int32)1) {
             ret = ret | (int32)MM_NOMSG;
         }
     }
@@ -114629,7 +115588,7 @@ public static partial uintptr /*r*/ Xget_current_dir_name(ж<TLS> tls) { uintptr
     Tstat _ᴛ2 = new();
     _ = res;
     res = Xgetenv(tls, __ccgo_ts + 607);
-    if (res != 0 && ~@unsafe.Pointer.To<int8>(__ccgo_ptr(res)) != 0 && !(Xstat(tls, res, bp) != 0) && !(Xstat(tls, __ccgo_ts + 483, bp + 144) != 0) && (@unsafe.Pointer.To<Tstat>(__ccgo_ptr(bp))).Value.Fst_dev == (@unsafe.Pointer.To<Tstat>(__ccgo_ptr(bp + 144))).Value.Fst_dev && (@unsafe.Pointer.To<Tstat>(__ccgo_ptr(bp))).Value.Fst_ino == (@unsafe.Pointer.To<Tstat>(__ccgo_ptr(bp + 144))).Value.Fst_ino) {
+    if (res != 0 && ~@unsafe.Pointer.To<int8>(__ccgo_ptr(res)) != 0 && !(Xstat(tls, res, bp) != 0) && !(Xstat(tls, __ccgo_ts + 483, bp + 144) != 0) && ((__ccgo_ptr(bp)) is var evalᴛ1 && (__ccgo_ptr(bp + 144)) is var evalᴛ2 && (@unsafe.Pointer.To<Tstat>(evalᴛ1)).Value.Fst_dev == (@unsafe.Pointer.To<Tstat>(evalᴛ2)).Value.Fst_dev) && ((__ccgo_ptr(bp)) is var evalᴛ3 && (__ccgo_ptr(bp + 144)) is var evalᴛ4 && (@unsafe.Pointer.To<Tstat>(evalᴛ3)).Value.Fst_ino == (@unsafe.Pointer.To<Tstat>(evalᴛ4)).Value.Fst_ino)) {
         r = Xstrdup(tls, res); goto ᒐdone;
     }
     r = Xgetcwd(tls, (uintptr)0, (uint64)0);
@@ -114836,7 +115795,7 @@ public static partial int32 /*r*/ Xgetopt(ж<TLS> tls, int32 argc, uintptr argv,
     }
     i = 0;
     (@unsafe.Pointer.To<Twchar_t>(__ccgo_ptr(bp + 4))).Value = 0;
-    for (var cond = true; cond; cond = l != 0 && ~@unsafe.Pointer.To<Twchar_t>(__ccgo_ptr(bp + 4)) != ~@unsafe.Pointer.To<Twchar_t>(__ccgo_ptr(bp))) {
+    for (var cond = true; cond; cond = l != 0 && ((__ccgo_ptr(bp + 4)) is var evalᴛ1 && (__ccgo_ptr(bp)) is var evalᴛ2 && ~@unsafe.Pointer.To<Twchar_t>(evalᴛ1) != ~@unsafe.Pointer.To<Twchar_t>(evalᴛ2))) {
         l = Xmbtowc(tls, bp + 4, optstring + (uintptr)i, (uint64)MB_LEN_MAX);
         if (l > 0) {
             i = i + l;
@@ -114844,12 +115803,14 @@ public static partial int32 /*r*/ Xgetopt(ж<TLS> tls, int32 argc, uintptr argv,
             i = i + 1;
         }
     }
-    if (~@unsafe.Pointer.To<Twchar_t>(__ccgo_ptr(bp + 4)) != ~@unsafe.Pointer.To<Twchar_t>(__ccgo_ptr(bp)) || ~@unsafe.Pointer.To<Twchar_t>(__ccgo_ptr(bp)) == (int32)':') {
+    var evalᴛ3 = __ccgo_ptr(bp + 4);
+    var evalᴛ4 = __ccgo_ptr(bp);
+    if (~@unsafe.Pointer.To<Twchar_t>(evalᴛ3) != ~@unsafe.Pointer.To<Twchar_t>(evalᴛ4) || ~@unsafe.Pointer.To<Twchar_t>(__ccgo_ptr(bp)) == (int32)':') {
         Xoptopt = ~@unsafe.Pointer.To<Twchar_t>(__ccgo_ptr(bp));
         if ((int32)(~@unsafe.Pointer.To<int8>(__ccgo_ptr(optstring))) != (int32)':' && Xopterr != 0) {
-            var evalᴛ1 = __ccgo_ptr(argv);
-            var evalᴛ2 = Uint64FromInt32(k);
-            X__getopt_msg(tls, ~@unsafe.Pointer.To<uintptr>(evalᴛ1), __ccgo_ts + 611, optchar, evalᴛ2);
+            var evalᴛ5 = __ccgo_ptr(argv);
+            var evalᴛ6 = Uint64FromInt32(k);
+            X__getopt_msg(tls, ~@unsafe.Pointer.To<uintptr>(evalᴛ5), __ccgo_ts + 611, optchar, evalᴛ6);
         }
         r = (int32)'?'; goto ᒐdone;
     }
@@ -114870,9 +115831,9 @@ public static partial int32 /*r*/ Xgetopt(ж<TLS> tls, int32 argc, uintptr argv,
                 r = (int32)':'; goto ᒐdone;
             }
             if (Xopterr != 0) {
-                var evalᴛ3 = __ccgo_ptr(argv);
-                var evalᴛ4 = Uint64FromInt32(k);
-                X__getopt_msg(tls, ~@unsafe.Pointer.To<uintptr>(evalᴛ3), __ccgo_ts + 635, optchar, evalᴛ4);
+                var evalᴛ7 = __ccgo_ptr(argv);
+                var evalᴛ8 = Uint64FromInt32(k);
+                X__getopt_msg(tls, ~@unsafe.Pointer.To<uintptr>(evalᴛ7), __ccgo_ts + 635, optchar, evalᴛ8);
             }
             r = (int32)'?'; goto ᒐdone;
         }
@@ -115004,7 +115965,7 @@ internal static int32 /*r*/ ___getopt_long_core(ж<TLS> tls, int32 argc, uintptr
             if ((int32)(~@unsafe.Pointer.To<int8>(__ccgo_ptr(opt))) == (int32)'-') {
                 opt = opt + 1;
             }
-            while (~@unsafe.Pointer.To<int8>(__ccgo_ptr(opt)) != 0 && (int32)(~@unsafe.Pointer.To<int8>(__ccgo_ptr(opt))) != (int32)'=' && (int32)(~@unsafe.Pointer.To<int8>(__ccgo_ptr(opt))) == (int32)(~@unsafe.Pointer.To<int8>(__ccgo_ptr(name)))) {
+            while (~@unsafe.Pointer.To<int8>(__ccgo_ptr(opt)) != 0 && (int32)(~@unsafe.Pointer.To<int8>(__ccgo_ptr(opt))) != (int32)'=' && ((__ccgo_ptr(opt)) is var evalᴛ1 && (__ccgo_ptr(name)) is var evalᴛ2 && (int32)(~@unsafe.Pointer.To<int8>(evalᴛ1)) == (int32)(~@unsafe.Pointer.To<int8>(evalᴛ2)))) {
                 name = name + 1;
                 opt = opt + 1;
             }
@@ -115031,7 +115992,7 @@ _1:;
                 }
                 j = 0;
                 for (;;) {
-                    if (!(j < l && (int32)(~@unsafe.Pointer.To<int8>(__ccgo_ptr(start + (uintptr)j))) == (int32)(~@unsafe.Pointer.To<int8>(__ccgo_ptr(optstring + (uintptr)(i + j)))))) {
+                    if (!(j < l && ((__ccgo_ptr(start + (uintptr)j)) is var evalᴛ3 && (__ccgo_ptr(optstring + (uintptr)(i + j))) is var evalᴛ4 && (int32)(~@unsafe.Pointer.To<int8>(evalᴛ3)) == (int32)(~@unsafe.Pointer.To<int8>(evalᴛ4))))) {
                         break;
                     }
                     goto _4;
@@ -115057,11 +116018,11 @@ _3:;
                     if (colon != 0 || !(Xopterr != 0)) {
                         return (int32)'?';
                     }
-                    var evalᴛ1 = __ccgo_ptr(argv);
-                    var evalᴛ2 = __ccgo_ptr(longopts + (uintptr)i * 32);
-                    var evalᴛ3 = __ccgo_ptr(longopts + (uintptr)i * 32);
-                    var evalᴛ4 = _strlen(ref (tls).DerefOrNull(), (@unsafe.Pointer.To<Toption>(evalᴛ3)).Value.Fname);
-                    X__getopt_msg(tls, ~@unsafe.Pointer.To<uintptr>(evalᴛ1), __ccgo_ts + 667, (@unsafe.Pointer.To<Toption>(evalᴛ2)).Value.Fname, evalᴛ4);
+                    var evalᴛ5 = __ccgo_ptr(argv);
+                    var evalᴛ6 = __ccgo_ptr(longopts + (uintptr)i * 32);
+                    var evalᴛ7 = __ccgo_ptr(longopts + (uintptr)i * 32);
+                    var evalᴛ8 = _strlen(ref (tls).DerefOrNull(), (@unsafe.Pointer.To<Toption>(evalᴛ7)).Value.Fname);
+                    X__getopt_msg(tls, ~@unsafe.Pointer.To<uintptr>(evalᴛ5), __ccgo_ts + 667, (@unsafe.Pointer.To<Toption>(evalᴛ6)).Value.Fname, evalᴛ8);
                     return (int32)'?';
                 }
                 Xoptarg = opt + (uintptr)1;
@@ -115077,11 +116038,11 @@ _3:;
                         if (!(Xopterr != 0)) {
                             return (int32)'?';
                         }
-                        var evalᴛ5 = __ccgo_ptr(argv);
-                        var evalᴛ6 = __ccgo_ptr(longopts + (uintptr)i * 32);
-                        var evalᴛ7 = __ccgo_ptr(longopts + (uintptr)i * 32);
-                        var evalᴛ8 = _strlen(ref (tls).DerefOrNull(), (@unsafe.Pointer.To<Toption>(evalᴛ7)).Value.Fname);
-                        X__getopt_msg(tls, ~@unsafe.Pointer.To<uintptr>(evalᴛ5), __ccgo_ts + 635, (@unsafe.Pointer.To<Toption>(evalᴛ6)).Value.Fname, evalᴛ8);
+                        var evalᴛ9 = __ccgo_ptr(argv);
+                        var evalᴛ10 = __ccgo_ptr(longopts + (uintptr)i * 32);
+                        var evalᴛ11 = __ccgo_ptr(longopts + (uintptr)i * 32);
+                        var evalᴛ12 = _strlen(ref (tls).DerefOrNull(), (@unsafe.Pointer.To<Toption>(evalᴛ11)).Value.Fname);
+                        X__getopt_msg(tls, ~@unsafe.Pointer.To<uintptr>(evalᴛ9), __ccgo_ts + 635, (@unsafe.Pointer.To<Toption>(evalᴛ10)).Value.Fname, evalᴛ12);
                         return (int32)'?';
                     }
                     Xoptind = Xoptind + 1;
@@ -115104,11 +116065,11 @@ _3:;
                 } else {
                     v5 = __ccgo_ts + 611;
                 }
-                var evalᴛ9 = __ccgo_ptr(argv);
-                var evalᴛ10 = __ccgo_ptr(argv + (uintptr)Xoptind * 8);
-                var evalᴛ11 = __ccgo_ptr(argv + (uintptr)Xoptind * 8);
-                var evalᴛ12 = _strlen(ref (tls).DerefOrNull(), ~@unsafe.Pointer.To<uintptr>(evalᴛ11) + (uintptr)2);
-                X__getopt_msg(tls, ~@unsafe.Pointer.To<uintptr>(evalᴛ9), v5, ~@unsafe.Pointer.To<uintptr>(evalᴛ10) + (uintptr)2, evalᴛ12);
+                var evalᴛ13 = __ccgo_ptr(argv);
+                var evalᴛ14 = __ccgo_ptr(argv + (uintptr)Xoptind * 8);
+                var evalᴛ15 = __ccgo_ptr(argv + (uintptr)Xoptind * 8);
+                var evalᴛ16 = _strlen(ref (tls).DerefOrNull(), ~@unsafe.Pointer.To<uintptr>(evalᴛ15) + (uintptr)2);
+                X__getopt_msg(tls, ~@unsafe.Pointer.To<uintptr>(evalᴛ13), v5, ~@unsafe.Pointer.To<uintptr>(evalᴛ14) + (uintptr)2, evalᴛ16);
             }
             Xoptind = Xoptind + 1;
             return (int32)'?';
@@ -115337,6 +116298,315 @@ partial struct Tv4l2_eventᴛ1 /*dyn*/ {
     public array<Tuint32_t> Fd = new(9);
 }
 
+internal static uint32 evalᴛ768ʗ = Uint32FromUint32(2);
+internal static int32 evalᴛ769ʗ = Int32FromInt32(30);
+internal static int32 evalᴛ770ʗ = Int32FromUint8((uint8)'T');
+internal static int32 evalᴛ771ʗ = Int32FromInt32(8);
+internal static uint32 evalᴛ772ʗ = Uint32FromInt32(evalᴛ770ʗ.Lsh((int64)(evalᴛ771ʗ)));
+internal static int32 evalᴛ773ʗ = Int32FromInt32(0x14);
+internal static uint32 evalᴛ774ʗ = Uint32FromInt32(evalᴛ773ʗ);
+internal static uint64 evalᴛ775ʗ = Uint64FromInt64(96);
+internal static int32 evalᴛ776ʗ = Int32FromInt32(16);
+internal static int32 evalᴛ777ʗ = Int32FromUint64((uint64)(evalᴛ768ʗ.Lsh((int64)(evalᴛ769ʗ)) | evalᴛ772ʗ | evalᴛ774ʗ) | evalᴛ775ʗ.Lsh((int64)(evalᴛ776ʗ)));
+internal static uint32 evalᴛ778ʗ = Uint32FromUint32(2);
+internal static int32 evalᴛ779ʗ = Int32FromInt32(30);
+internal static int32 evalᴛ780ʗ = Int32FromUint8((uint8)'T');
+internal static int32 evalᴛ781ʗ = Int32FromInt32(8);
+internal static uint32 evalᴛ782ʗ = Uint32FromInt32(evalᴛ780ʗ.Lsh((int64)(evalᴛ781ʗ)));
+internal static int32 evalᴛ783ʗ = Int32FromInt32(0x14);
+internal static uint32 evalᴛ784ʗ = Uint32FromInt32(evalᴛ783ʗ);
+internal static uint64 evalᴛ785ʗ = Uint64FromInt64(4);
+internal static int32 evalᴛ786ʗ = Int32FromInt32(16);
+internal static int32 evalᴛ787ʗ = Int32FromUint64((uint64)(evalᴛ778ʗ.Lsh((int64)(evalᴛ779ʗ)) | evalᴛ782ʗ | evalᴛ784ʗ) | evalᴛ785ʗ.Lsh((int64)(evalᴛ786ʗ)));
+internal static uint32 evalᴛ788ʗ = Uint32FromUint32(2);
+internal static int32 evalᴛ789ʗ = Int32FromInt32(30);
+internal static int32 evalᴛ790ʗ = Int32FromUint8((uint8)'A');
+internal static int32 evalᴛ791ʗ = Int32FromInt32(8);
+internal static uint32 evalᴛ792ʗ = Uint32FromInt32(evalᴛ790ʗ.Lsh((int64)(evalᴛ791ʗ)));
+internal static int32 evalᴛ793ʗ = Int32FromInt32(0x20);
+internal static uint32 evalᴛ794ʗ = Uint32FromInt32(evalᴛ793ʗ);
+internal static uint64 evalᴛ795ʗ = Uint64FromInt64(128);
+internal static int32 evalᴛ796ʗ = Int32FromInt32(16);
+internal static int32 evalᴛ797ʗ = Int32FromUint64((uint64)(evalᴛ788ʗ.Lsh((int64)(evalᴛ789ʗ)) | evalᴛ792ʗ | evalᴛ794ʗ) | evalᴛ795ʗ.Lsh((int64)(evalᴛ796ʗ)));
+internal static uint32 evalᴛ798ʗ = Uint32FromUint32(2);
+internal static int32 evalᴛ799ʗ = Int32FromInt32(30);
+internal static int32 evalᴛ800ʗ = Int32FromUint8((uint8)'A');
+internal static int32 evalᴛ801ʗ = Int32FromInt32(8);
+internal static uint32 evalᴛ802ʗ = Uint32FromInt32(evalᴛ800ʗ.Lsh((int64)(evalᴛ801ʗ)));
+internal static int32 evalᴛ803ʗ = Int32FromInt32(0x20);
+internal static uint32 evalᴛ804ʗ = Uint32FromInt32(evalᴛ803ʗ);
+internal static uint64 evalᴛ805ʗ = Uint64FromInt64(108);
+internal static int32 evalᴛ806ʗ = Int32FromInt32(16);
+internal static int32 evalᴛ807ʗ = Int32FromUint64((uint64)(evalᴛ798ʗ.Lsh((int64)(evalᴛ799ʗ)) | evalᴛ802ʗ | evalᴛ804ʗ) | evalᴛ805ʗ.Lsh((int64)(evalᴛ806ʗ)));
+internal static uint32 evalᴛ808ʗ = Uint32FromUint32(2);
+internal static uint32 evalᴛ809ʗ = Uint32FromUint32(1);
+internal static int32 evalᴛ810ʗ = Int32FromInt32(30);
+internal static int32 evalᴛ811ʗ = Int32FromUint8((uint8)'A');
+internal static int32 evalᴛ812ʗ = Int32FromInt32(8);
+internal static uint32 evalᴛ813ʗ = Uint32FromInt32(evalᴛ811ʗ.Lsh((int64)(evalᴛ812ʗ)));
+internal static int32 evalᴛ814ʗ = Int32FromInt32(0x24);
+internal static uint32 evalᴛ815ʗ = Uint32FromInt32(evalᴛ814ʗ);
+internal static uint64 evalᴛ816ʗ = Uint64FromInt64(128);
+internal static int32 evalᴛ817ʗ = Int32FromInt32(16);
+internal static int32 evalᴛ818ʗ = Int32FromUint64((uint64)((evalᴛ808ʗ | evalᴛ809ʗ).Lsh((int64)(evalᴛ810ʗ)) | evalᴛ813ʗ | evalᴛ815ʗ) | evalᴛ816ʗ.Lsh((int64)(evalᴛ817ʗ)));
+internal static uint32 evalᴛ819ʗ = Uint32FromUint32(2);
+internal static uint32 evalᴛ820ʗ = Uint32FromUint32(1);
+internal static int32 evalᴛ821ʗ = Int32FromInt32(30);
+internal static int32 evalᴛ822ʗ = Int32FromUint8((uint8)'A');
+internal static int32 evalᴛ823ʗ = Int32FromInt32(8);
+internal static uint32 evalᴛ824ʗ = Uint32FromInt32(evalᴛ822ʗ.Lsh((int64)(evalᴛ823ʗ)));
+internal static int32 evalᴛ825ʗ = Int32FromInt32(0x24);
+internal static uint32 evalᴛ826ʗ = Uint32FromInt32(evalᴛ825ʗ);
+internal static uint64 evalᴛ827ʗ = Uint64FromInt64(108);
+internal static int32 evalᴛ828ʗ = Int32FromInt32(16);
+internal static int32 evalᴛ829ʗ = Int32FromUint64((uint64)((evalᴛ819ʗ | evalᴛ820ʗ).Lsh((int64)(evalᴛ821ʗ)) | evalᴛ824ʗ | evalᴛ826ʗ) | evalᴛ827ʗ.Lsh((int64)(evalᴛ828ʗ)));
+internal static uint32 evalᴛ830ʗ = Uint32FromUint32(2);
+internal static uint32 evalᴛ831ʗ = Uint32FromUint32(1);
+internal static int32 evalᴛ832ʗ = Int32FromInt32(30);
+internal static int32 evalᴛ833ʗ = Int32FromUint8((uint8)'W');
+internal static int32 evalᴛ834ʗ = Int32FromInt32(8);
+internal static uint32 evalᴛ835ʗ = Uint32FromInt32(evalᴛ833ʗ.Lsh((int64)(evalᴛ834ʗ)));
+internal static int32 evalᴛ836ʗ = Int32FromInt32(0x20);
+internal static uint32 evalᴛ837ʗ = Uint32FromInt32(evalᴛ836ʗ);
+internal static uint64 evalᴛ838ʗ = Uint64FromInt64(48);
+internal static int32 evalᴛ839ʗ = Int32FromInt32(16);
+internal static int32 evalᴛ840ʗ = Int32FromUint64((uint64)((evalᴛ830ʗ | evalᴛ831ʗ).Lsh((int64)(evalᴛ832ʗ)) | evalᴛ835ʗ | evalᴛ837ʗ) | evalᴛ838ʗ.Lsh((int64)(evalᴛ839ʗ)));
+internal static uint32 evalᴛ841ʗ = Uint32FromUint32(2);
+internal static uint32 evalᴛ842ʗ = Uint32FromUint32(1);
+internal static int32 evalᴛ843ʗ = Int32FromInt32(30);
+internal static int32 evalᴛ844ʗ = Int32FromUint8((uint8)'W');
+internal static int32 evalᴛ845ʗ = Int32FromInt32(8);
+internal static uint32 evalᴛ846ʗ = Uint32FromInt32(evalᴛ844ʗ.Lsh((int64)(evalᴛ845ʗ)));
+internal static int32 evalᴛ847ʗ = Int32FromInt32(0x20);
+internal static uint32 evalᴛ848ʗ = Uint32FromInt32(evalᴛ847ʗ);
+internal static uint64 evalᴛ849ʗ = Uint64FromInt64(36);
+internal static int32 evalᴛ850ʗ = Int32FromInt32(16);
+internal static int32 evalᴛ851ʗ = Int32FromUint64((uint64)((evalᴛ841ʗ | evalᴛ842ʗ).Lsh((int64)(evalᴛ843ʗ)) | evalᴛ846ʗ | evalᴛ848ʗ) | evalᴛ849ʗ.Lsh((int64)(evalᴛ850ʗ)));
+internal static uint32 evalᴛ852ʗ = Uint32FromUint32(2);
+internal static uint32 evalᴛ853ʗ = Uint32FromUint32(1);
+internal static int32 evalᴛ854ʗ = Int32FromInt32(30);
+internal static int32 evalᴛ855ʗ = Int32FromUint8((uint8)'A');
+internal static int32 evalᴛ856ʗ = Int32FromInt32(8);
+internal static uint32 evalᴛ857ʗ = Uint32FromInt32(evalᴛ855ʗ.Lsh((int64)(evalᴛ856ʗ)));
+internal static int32 evalᴛ858ʗ = Int32FromInt32(0x23);
+internal static uint32 evalᴛ859ʗ = Uint32FromInt32(evalᴛ858ʗ);
+internal static uint64 evalᴛ860ʗ = Uint64FromInt64(136);
+internal static int32 evalᴛ861ʗ = Int32FromInt32(16);
+internal static int32 evalᴛ862ʗ = Int32FromUint64((uint64)((evalᴛ852ʗ | evalᴛ853ʗ).Lsh((int64)(evalᴛ854ʗ)) | evalᴛ857ʗ | evalᴛ859ʗ) | evalᴛ860ʗ.Lsh((int64)(evalᴛ861ʗ)));
+internal static uint32 evalᴛ863ʗ = Uint32FromUint32(2);
+internal static uint32 evalᴛ864ʗ = Uint32FromUint32(1);
+internal static int32 evalᴛ865ʗ = Int32FromInt32(30);
+internal static int32 evalᴛ866ʗ = Int32FromUint8((uint8)'A');
+internal static int32 evalᴛ867ʗ = Int32FromInt32(8);
+internal static uint32 evalᴛ868ʗ = Uint32FromInt32(evalᴛ866ʗ.Lsh((int64)(evalᴛ867ʗ)));
+internal static int32 evalᴛ869ʗ = Int32FromInt32(0x23);
+internal static uint32 evalᴛ870ʗ = Uint32FromInt32(evalᴛ869ʗ);
+internal static uint64 evalᴛ871ʗ = Uint64FromInt64(132);
+internal static int32 evalᴛ872ʗ = Int32FromInt32(16);
+internal static int32 evalᴛ873ʗ = Int32FromUint64((uint64)((evalᴛ863ʗ | evalᴛ864ʗ).Lsh((int64)(evalᴛ865ʗ)) | evalᴛ868ʗ | evalᴛ870ʗ) | evalᴛ871ʗ.Lsh((int64)(evalᴛ872ʗ)));
+internal static uint32 evalᴛ874ʗ = Uint32FromUint32(2);
+internal static uint32 evalᴛ875ʗ = Uint32FromUint32(1);
+internal static int32 evalᴛ876ʗ = Int32FromInt32(30);
+internal static int32 evalᴛ877ʗ = Int32FromUint8((uint8)'V');
+internal static int32 evalᴛ878ʗ = Int32FromInt32(8);
+internal static uint32 evalᴛ879ʗ = Uint32FromInt32(evalᴛ877ʗ.Lsh((int64)(evalᴛ878ʗ)));
+internal static int32 evalᴛ880ʗ = Int32FromInt32(9);
+internal static uint32 evalᴛ881ʗ = Uint32FromInt32(evalᴛ880ʗ);
+internal static uint64 evalᴛ882ʗ = Uint64FromInt64(80);
+internal static int32 evalᴛ883ʗ = Int32FromInt32(16);
+internal static int32 evalᴛ884ʗ = Int32FromUint64((uint64)((evalᴛ874ʗ | evalᴛ875ʗ).Lsh((int64)(evalᴛ876ʗ)) | evalᴛ879ʗ | evalᴛ881ʗ) | evalᴛ882ʗ.Lsh((int64)(evalᴛ883ʗ)));
+internal static uint32 evalᴛ885ʗ = Uint32FromUint32(2);
+internal static uint32 evalᴛ886ʗ = Uint32FromUint32(1);
+internal static int32 evalᴛ887ʗ = Int32FromInt32(30);
+internal static int32 evalᴛ888ʗ = Int32FromUint8((uint8)'V');
+internal static int32 evalᴛ889ʗ = Int32FromInt32(8);
+internal static uint32 evalᴛ890ʗ = Uint32FromInt32(evalᴛ888ʗ.Lsh((int64)(evalᴛ889ʗ)));
+internal static int32 evalᴛ891ʗ = Int32FromInt32(9);
+internal static uint32 evalᴛ892ʗ = Uint32FromInt32(evalᴛ891ʗ);
+internal static uint64 evalᴛ893ʗ = Uint64FromInt64(68);
+internal static int32 evalᴛ894ʗ = Int32FromInt32(16);
+internal static int32 evalᴛ895ʗ = Int32FromUint64((uint64)((evalᴛ885ʗ | evalᴛ886ʗ).Lsh((int64)(evalᴛ887ʗ)) | evalᴛ890ʗ | evalᴛ892ʗ) | evalᴛ893ʗ.Lsh((int64)(evalᴛ894ʗ)));
+internal static uint32 evalᴛ896ʗ = Uint32FromUint32(2);
+internal static uint32 evalᴛ897ʗ = Uint32FromUint32(1);
+internal static int32 evalᴛ898ʗ = Int32FromInt32(30);
+internal static int32 evalᴛ899ʗ = Int32FromUint8((uint8)'V');
+internal static int32 evalᴛ900ʗ = Int32FromInt32(8);
+internal static uint32 evalᴛ901ʗ = Uint32FromInt32(evalᴛ899ʗ.Lsh((int64)(evalᴛ900ʗ)));
+internal static int32 evalᴛ902ʗ = Int32FromInt32(15);
+internal static uint32 evalᴛ903ʗ = Uint32FromInt32(evalᴛ902ʗ);
+internal static uint64 evalᴛ904ʗ = Uint64FromInt64(80);
+internal static int32 evalᴛ905ʗ = Int32FromInt32(16);
+internal static int32 evalᴛ906ʗ = Int32FromUint64((uint64)((evalᴛ896ʗ | evalᴛ897ʗ).Lsh((int64)(evalᴛ898ʗ)) | evalᴛ901ʗ | evalᴛ903ʗ) | evalᴛ904ʗ.Lsh((int64)(evalᴛ905ʗ)));
+internal static uint32 evalᴛ907ʗ = Uint32FromUint32(2);
+internal static uint32 evalᴛ908ʗ = Uint32FromUint32(1);
+internal static int32 evalᴛ909ʗ = Int32FromInt32(30);
+internal static int32 evalᴛ910ʗ = Int32FromUint8((uint8)'V');
+internal static int32 evalᴛ911ʗ = Int32FromInt32(8);
+internal static uint32 evalᴛ912ʗ = Uint32FromInt32(evalᴛ910ʗ.Lsh((int64)(evalᴛ911ʗ)));
+internal static int32 evalᴛ913ʗ = Int32FromInt32(15);
+internal static uint32 evalᴛ914ʗ = Uint32FromInt32(evalᴛ913ʗ);
+internal static uint64 evalᴛ915ʗ = Uint64FromInt64(68);
+internal static int32 evalᴛ916ʗ = Int32FromInt32(16);
+internal static int32 evalᴛ917ʗ = Int32FromUint64((uint64)((evalᴛ907ʗ | evalᴛ908ʗ).Lsh((int64)(evalᴛ909ʗ)) | evalᴛ912ʗ | evalᴛ914ʗ) | evalᴛ915ʗ.Lsh((int64)(evalᴛ916ʗ)));
+internal static uint32 evalᴛ918ʗ = Uint32FromUint32(2);
+internal static uint32 evalᴛ919ʗ = Uint32FromUint32(1);
+internal static int32 evalᴛ920ʗ = Int32FromInt32(30);
+internal static int32 evalᴛ921ʗ = Int32FromUint8((uint8)'V');
+internal static int32 evalᴛ922ʗ = Int32FromInt32(8);
+internal static uint32 evalᴛ923ʗ = Uint32FromInt32(evalᴛ921ʗ.Lsh((int64)(evalᴛ922ʗ)));
+internal static int32 evalᴛ924ʗ = Int32FromInt32(17);
+internal static uint32 evalᴛ925ʗ = Uint32FromInt32(evalᴛ924ʗ);
+internal static uint64 evalᴛ926ʗ = Uint64FromInt64(80);
+internal static int32 evalᴛ927ʗ = Int32FromInt32(16);
+internal static int32 evalᴛ928ʗ = Int32FromUint64((uint64)((evalᴛ918ʗ | evalᴛ919ʗ).Lsh((int64)(evalᴛ920ʗ)) | evalᴛ923ʗ | evalᴛ925ʗ) | evalᴛ926ʗ.Lsh((int64)(evalᴛ927ʗ)));
+internal static uint32 evalᴛ929ʗ = Uint32FromUint32(2);
+internal static uint32 evalᴛ930ʗ = Uint32FromUint32(1);
+internal static int32 evalᴛ931ʗ = Int32FromInt32(30);
+internal static int32 evalᴛ932ʗ = Int32FromUint8((uint8)'V');
+internal static int32 evalᴛ933ʗ = Int32FromInt32(8);
+internal static uint32 evalᴛ934ʗ = Uint32FromInt32(evalᴛ932ʗ.Lsh((int64)(evalᴛ933ʗ)));
+internal static int32 evalᴛ935ʗ = Int32FromInt32(17);
+internal static uint32 evalᴛ936ʗ = Uint32FromInt32(evalᴛ935ʗ);
+internal static uint64 evalᴛ937ʗ = Uint64FromInt64(68);
+internal static int32 evalᴛ938ʗ = Int32FromInt32(16);
+internal static int32 evalᴛ939ʗ = Int32FromUint64((uint64)((evalᴛ929ʗ | evalᴛ930ʗ).Lsh((int64)(evalᴛ931ʗ)) | evalᴛ934ʗ | evalᴛ936ʗ) | evalᴛ937ʗ.Lsh((int64)(evalᴛ938ʗ)));
+internal static uint32 evalᴛ940ʗ = Uint32FromUint32(2);
+internal static uint32 evalᴛ941ʗ = Uint32FromUint32(1);
+internal static int32 evalᴛ942ʗ = Int32FromInt32(30);
+internal static int32 evalᴛ943ʗ = Int32FromUint8((uint8)'V');
+internal static int32 evalᴛ944ʗ = Int32FromInt32(8);
+internal static uint32 evalᴛ945ʗ = Uint32FromInt32(evalᴛ943ʗ.Lsh((int64)(evalᴛ944ʗ)));
+internal static int32 evalᴛ946ʗ = Int32FromInt32(93);
+internal static uint32 evalᴛ947ʗ = Uint32FromInt32(evalᴛ946ʗ);
+internal static uint64 evalᴛ948ʗ = Uint64FromInt64(80);
+internal static int32 evalᴛ949ʗ = Int32FromInt32(16);
+internal static int32 evalᴛ950ʗ = Int32FromUint64((uint64)((evalᴛ940ʗ | evalᴛ941ʗ).Lsh((int64)(evalᴛ942ʗ)) | evalᴛ945ʗ | evalᴛ947ʗ) | evalᴛ948ʗ.Lsh((int64)(evalᴛ949ʗ)));
+internal static uint32 evalᴛ951ʗ = Uint32FromUint32(2);
+internal static uint32 evalᴛ952ʗ = Uint32FromUint32(1);
+internal static int32 evalᴛ953ʗ = Int32FromInt32(30);
+internal static int32 evalᴛ954ʗ = Int32FromUint8((uint8)'V');
+internal static int32 evalᴛ955ʗ = Int32FromInt32(8);
+internal static uint32 evalᴛ956ʗ = Uint32FromInt32(evalᴛ954ʗ.Lsh((int64)(evalᴛ955ʗ)));
+internal static int32 evalᴛ957ʗ = Int32FromInt32(93);
+internal static uint32 evalᴛ958ʗ = Uint32FromInt32(evalᴛ957ʗ);
+internal static uint64 evalᴛ959ʗ = Uint64FromInt64(68);
+internal static int32 evalᴛ960ʗ = Int32FromInt32(16);
+internal static int32 evalᴛ961ʗ = Int32FromUint64((uint64)((evalᴛ951ʗ | evalᴛ952ʗ).Lsh((int64)(evalᴛ953ʗ)) | evalᴛ956ʗ | evalᴛ958ʗ) | evalᴛ959ʗ.Lsh((int64)(evalᴛ960ʗ)));
+internal static uint32 evalᴛ962ʗ = Uint32FromUint32(2);
+internal static int32 evalᴛ963ʗ = Int32FromInt32(30);
+internal static int32 evalᴛ964ʗ = Int32FromUint8((uint8)'V');
+internal static int32 evalᴛ965ʗ = Int32FromInt32(8);
+internal static uint32 evalᴛ966ʗ = Uint32FromInt32(evalᴛ964ʗ.Lsh((int64)(evalᴛ965ʗ)));
+internal static int32 evalᴛ967ʗ = Int32FromInt32(89);
+internal static uint32 evalᴛ968ʗ = Uint32FromInt32(evalᴛ967ʗ);
+internal static uint64 evalᴛ969ʗ = Uint64FromInt64(136);
+internal static int32 evalᴛ970ʗ = Int32FromInt32(16);
+internal static int32 evalᴛ971ʗ = Int32FromUint64((uint64)(evalᴛ962ʗ.Lsh((int64)(evalᴛ963ʗ)) | evalᴛ966ʗ | evalᴛ968ʗ) | evalᴛ969ʗ.Lsh((int64)(evalᴛ970ʗ)));
+internal static uint32 evalᴛ972ʗ = Uint32FromUint32(2);
+internal static int32 evalᴛ973ʗ = Int32FromInt32(30);
+internal static int32 evalᴛ974ʗ = Int32FromUint8((uint8)'V');
+internal static int32 evalᴛ975ʗ = Int32FromInt32(8);
+internal static uint32 evalᴛ976ʗ = Uint32FromInt32(evalᴛ974ʗ.Lsh((int64)(evalᴛ975ʗ)));
+internal static int32 evalᴛ977ʗ = Int32FromInt32(89);
+internal static uint32 evalᴛ978ʗ = Uint32FromInt32(evalᴛ977ʗ);
+internal static uint64 evalᴛ979ʗ = Uint64FromInt64(128);
+internal static int32 evalᴛ980ʗ = Int32FromInt32(16);
+internal static int32 evalᴛ981ʗ = Int32FromUint64((uint64)(evalᴛ972ʗ.Lsh((int64)(evalᴛ973ʗ)) | evalᴛ976ʗ | evalᴛ978ʗ) | evalᴛ979ʗ.Lsh((int64)(evalᴛ980ʗ)));
+internal static uint8 evalᴛ982ʗ = (uint8)(uint64)(UintptrFromInt32(0) + 80);
+internal static uint8 evalᴛ983ʗ = (uint8)(uint64)(UintptrFromInt32(0) + 80 + 1 * 4);
+internal static uint32 evalᴛ984ʗ = Uint32FromUint32(2);
+internal static uint32 evalᴛ985ʗ = Uint32FromUint32(1);
+internal static int32 evalᴛ986ʗ = Int32FromInt32(30);
+internal static int32 evalᴛ987ʗ = Int32FromUint8((uint8)'V');
+internal static int32 evalᴛ988ʗ = Int32FromInt32(8);
+internal static uint32 evalᴛ989ʗ = Uint32FromInt32(evalᴛ987ʗ.Lsh((int64)(evalᴛ988ʗ)));
+internal static int32 evalᴛ990ʗ = Int32FromInt32(192);
+internal static int32 evalᴛ991ʗ = Int32FromInt32(6);
+internal static uint32 evalᴛ992ʗ = Uint32FromInt32(evalᴛ990ʗ + evalᴛ991ʗ);
+internal static uint64 evalᴛ993ʗ = Uint64FromInt64(32);
+internal static int32 evalᴛ994ʗ = Int32FromInt32(16);
+internal static int32 evalᴛ995ʗ = Int32FromUint64((uint64)((evalᴛ984ʗ | evalᴛ985ʗ).Lsh((int64)(evalᴛ986ʗ)) | evalᴛ989ʗ | evalᴛ992ʗ) | evalᴛ993ʗ.Lsh((int64)(evalᴛ994ʗ)));
+internal static uint32 evalᴛ996ʗ = Uint32FromUint32(2);
+internal static uint32 evalᴛ997ʗ = Uint32FromUint32(1);
+internal static int32 evalᴛ998ʗ = Int32FromInt32(30);
+internal static int32 evalᴛ999ʗ = Int32FromUint8((uint8)'V');
+internal static int32 evalᴛ1000ʗ = Int32FromInt32(8);
+internal static uint32 evalᴛ1001ʗ = Uint32FromInt32(evalᴛ999ʗ.Lsh((int64)(evalᴛ1000ʗ)));
+internal static int32 evalᴛ1002ʗ = Int32FromInt32(192);
+internal static int32 evalᴛ1003ʗ = Int32FromInt32(6);
+internal static uint32 evalᴛ1004ʗ = Uint32FromInt32(evalᴛ1002ʗ + evalᴛ1003ʗ);
+internal static uint64 evalᴛ1005ʗ = Uint64FromInt64(24);
+internal static int32 evalᴛ1006ʗ = Int32FromInt32(16);
+internal static int32 evalᴛ1007ʗ = Int32FromUint64((uint64)((evalᴛ996ʗ | evalᴛ997ʗ).Lsh((int64)(evalᴛ998ʗ)) | evalᴛ1001ʗ | evalᴛ1004ʗ) | evalᴛ1005ʗ.Lsh((int64)(evalᴛ1006ʗ)));
+internal static uint32 evalᴛ1008ʗ = Uint32FromUint32(2);
+internal static int32 evalᴛ1009ʗ = Int32FromInt32(30);
+internal static int32 evalᴛ1010ʗ = Int32FromUint8((uint8)'t');
+internal static int32 evalᴛ1011ʗ = Int32FromInt32(8);
+internal static uint32 evalᴛ1012ʗ = Uint32FromInt32(evalᴛ1010ʗ.Lsh((int64)(evalᴛ1011ʗ)));
+internal static int32 evalᴛ1013ʗ = Int32FromInt32(63);
+internal static uint32 evalᴛ1014ʗ = Uint32FromInt32(evalᴛ1013ʗ);
+internal static uint64 evalᴛ1015ʗ = Uint64FromInt64(16);
+internal static int32 evalᴛ1016ʗ = Int32FromInt32(16);
+internal static int32 evalᴛ1017ʗ = Int32FromUint64((uint64)(evalᴛ1008ʗ.Lsh((int64)(evalᴛ1009ʗ)) | evalᴛ1012ʗ | evalᴛ1014ʗ) | evalᴛ1015ʗ.Lsh((int64)(evalᴛ1016ʗ)));
+internal static uint32 evalᴛ1018ʗ = Uint32FromUint32(2);
+internal static int32 evalᴛ1019ʗ = Int32FromInt32(30);
+internal static int32 evalᴛ1020ʗ = Int32FromUint8((uint8)'t');
+internal static int32 evalᴛ1021ʗ = Int32FromInt32(8);
+internal static uint32 evalᴛ1022ʗ = Uint32FromInt32(evalᴛ1020ʗ.Lsh((int64)(evalᴛ1021ʗ)));
+internal static int32 evalᴛ1023ʗ = Int32FromInt32(63);
+internal static uint32 evalᴛ1024ʗ = Uint32FromInt32(evalᴛ1023ʗ);
+internal static uint64 evalᴛ1025ʗ = Uint64FromInt64(8);
+internal static int32 evalᴛ1026ʗ = Int32FromInt32(16);
+internal static int32 evalᴛ1027ʗ = Int32FromUint64((uint64)(evalᴛ1018ʗ.Lsh((int64)(evalᴛ1019ʗ)) | evalᴛ1022ʗ | evalᴛ1024ʗ) | evalᴛ1025ʗ.Lsh((int64)(evalᴛ1026ʗ)));
+internal static uint32 evalᴛ1028ʗ = Uint32FromUint32(2);
+internal static int32 evalᴛ1029ʗ = Int32FromInt32(30);
+internal static int32 evalᴛ1030ʗ = Int32FromUint8((uint8)'p');
+internal static int32 evalᴛ1031ʗ = Int32FromInt32(8);
+internal static uint32 evalᴛ1032ʗ = Uint32FromInt32(evalᴛ1030ʗ.Lsh((int64)(evalᴛ1031ʗ)));
+internal static int32 evalᴛ1033ʗ = Int32FromInt32(0x95);
+internal static uint32 evalᴛ1034ʗ = Uint32FromInt32(evalᴛ1033ʗ);
+internal static uint64 evalᴛ1035ʗ = Uint64FromInt64(16);
+internal static int32 evalᴛ1036ʗ = Int32FromInt32(16);
+internal static int32 evalᴛ1037ʗ = Int32FromUint64((uint64)(evalᴛ1028ʗ.Lsh((int64)(evalᴛ1029ʗ)) | evalᴛ1032ʗ | evalᴛ1034ʗ) | evalᴛ1035ʗ.Lsh((int64)(evalᴛ1036ʗ)));
+internal static uint32 evalᴛ1038ʗ = Uint32FromUint32(2);
+internal static int32 evalᴛ1039ʗ = Int32FromInt32(30);
+internal static int32 evalᴛ1040ʗ = Int32FromUint8((uint8)'p');
+internal static int32 evalᴛ1041ʗ = Int32FromInt32(8);
+internal static uint32 evalᴛ1042ʗ = Uint32FromInt32(evalᴛ1040ʗ.Lsh((int64)(evalᴛ1041ʗ)));
+internal static int32 evalᴛ1043ʗ = Int32FromInt32(0x95);
+internal static uint32 evalᴛ1044ʗ = Uint32FromInt32(evalᴛ1043ʗ);
+internal static uint64 evalᴛ1045ʗ = Uint64FromInt64(8);
+internal static int32 evalᴛ1046ʗ = Int32FromInt32(16);
+internal static int32 evalᴛ1047ʗ = Int32FromUint64((uint64)(evalᴛ1038ʗ.Lsh((int64)(evalᴛ1039ʗ)) | evalᴛ1042ʗ | evalᴛ1044ʗ) | evalᴛ1045ʗ.Lsh((int64)(evalᴛ1046ʗ)));
+internal static uint32 evalᴛ1048ʗ = Uint32FromUint32(1);
+internal static int32 evalᴛ1049ʗ = Int32FromInt32(30);
+internal static int32 evalᴛ1050ʗ = Int32FromUint8((uint8)'p');
+internal static int32 evalᴛ1051ʗ = Int32FromInt32(8);
+internal static uint32 evalᴛ1052ʗ = Uint32FromInt32(evalᴛ1050ʗ.Lsh((int64)(evalᴛ1051ʗ)));
+internal static int32 evalᴛ1053ʗ = Int32FromInt32(0x96);
+internal static uint32 evalᴛ1054ʗ = Uint32FromInt32(evalᴛ1053ʗ);
+internal static uint64 evalᴛ1055ʗ = Uint64FromInt64(16);
+internal static int32 evalᴛ1056ʗ = Int32FromInt32(16);
+internal static int32 evalᴛ1057ʗ = Int32FromUint64((uint64)(evalᴛ1048ʗ.Lsh((int64)(evalᴛ1049ʗ)) | evalᴛ1052ʗ | evalᴛ1054ʗ) | evalᴛ1055ʗ.Lsh((int64)(evalᴛ1056ʗ)));
+internal static uint32 evalᴛ1058ʗ = Uint32FromUint32(1);
+internal static int32 evalᴛ1059ʗ = Int32FromInt32(30);
+internal static int32 evalᴛ1060ʗ = Int32FromUint8((uint8)'p');
+internal static int32 evalᴛ1061ʗ = Int32FromInt32(8);
+internal static uint32 evalᴛ1062ʗ = Uint32FromInt32(evalᴛ1060ʗ.Lsh((int64)(evalᴛ1061ʗ)));
+internal static int32 evalᴛ1063ʗ = Int32FromInt32(0x96);
+internal static uint32 evalᴛ1064ʗ = Uint32FromInt32(evalᴛ1063ʗ);
+internal static uint64 evalᴛ1065ʗ = Uint64FromInt64(8);
+internal static int32 evalᴛ1066ʗ = Int32FromInt32(16);
+internal static int32 evalᴛ1067ʗ = Int32FromUint64((uint64)(evalᴛ1058ʗ.Lsh((int64)(evalᴛ1059ʗ)) | evalᴛ1062ʗ | evalᴛ1064ʗ) | evalᴛ1065ʗ.Lsh((int64)(evalᴛ1066ʗ)));
+internal static uint32 evalᴛ1068ʗ = Uint32FromUint32(1);
+internal static int32 evalᴛ1069ʗ = Int32FromInt32(30);
+internal static int32 evalᴛ1070ʗ = Int32FromInt32(0x6);
+internal static int32 evalᴛ1071ʗ = Int32FromInt32(8);
+internal static uint32 evalᴛ1072ʗ = Uint32FromInt32(evalᴛ1070ʗ.Lsh((int64)(evalᴛ1071ʗ)));
+internal static int32 evalᴛ1073ʗ = Int32FromInt32(0xf);
+internal static uint32 evalᴛ1074ʗ = Uint32FromInt32(evalᴛ1073ʗ);
+internal static uint64 evalᴛ1075ʗ = Uint64FromInt64(16);
+internal static int32 evalᴛ1076ʗ = Int32FromInt32(16);
 internal static readonly ж<array<Tioctl_compat_map>> Ꮡ_compat_map = new StaticBox<array<Tioctl_compat_map>>(new array<Tioctl_compat_map>(20, () => new()){
     [0] = new(
         Fnew_req: (int32)SIOCGSTAMP,
@@ -115357,8 +116627,8 @@ internal static readonly ж<array<Tioctl_compat_map>> Ꮡ_compat_map = new Stati
             (uint8)4)
     ),
     [2] = new(
-        Fnew_req: Int32FromUint64((uint64)(Uint32FromUint32(2).Lsh((int64)(Int32FromInt32(30))) | Uint32FromInt32(Int32FromUint8((uint8)'T').Lsh((int64)(Int32FromInt32(8)))) | Uint32FromInt32(Int32FromInt32(0x14))) | Uint64FromInt64(96).Lsh((int64)(Int32FromInt32(16)))),
-        Fold_req: Int32FromUint64((uint64)(Uint32FromUint32(2).Lsh((int64)(Int32FromInt32(30))) | Uint32FromInt32(Int32FromUint8((uint8)'T').Lsh((int64)(Int32FromInt32(8)))) | Uint32FromInt32(Int32FromInt32(0x14))) | Uint64FromInt64(4).Lsh((int64)(Int32FromInt32(16)))),
+        Fnew_req: evalᴛ777ʗ,
+        Fold_req: evalᴛ787ʗ,
         Fold_size: (uint8)88,
         Fdir: (uint8)R,
         Fnoffs: (uint8)2,
@@ -115366,8 +116636,8 @@ internal static readonly ж<array<Tioctl_compat_map>> Ꮡ_compat_map = new Stati
             (uint8)4)
     ),
     [3] = new(
-        Fnew_req: Int32FromUint64((uint64)(Uint32FromUint32(2).Lsh((int64)(Int32FromInt32(30))) | Uint32FromInt32(Int32FromUint8((uint8)'A').Lsh((int64)(Int32FromInt32(8)))) | Uint32FromInt32(Int32FromInt32(0x20))) | Uint64FromInt64(128).Lsh((int64)(Int32FromInt32(16)))),
-        Fold_req: Int32FromUint64((uint64)(Uint32FromUint32(2).Lsh((int64)(Int32FromInt32(30))) | Uint32FromInt32(Int32FromUint8((uint8)'A').Lsh((int64)(Int32FromInt32(8)))) | Uint32FromInt32(Int32FromInt32(0x20))) | Uint64FromInt64(108).Lsh((int64)(Int32FromInt32(16)))),
+        Fnew_req: evalᴛ797ʗ,
+        Fold_req: evalᴛ807ʗ,
         Fold_size: (uint8)108,
         Fdir: (uint8)R,
         Fforce_align: (uint8)1,
@@ -115383,8 +116653,8 @@ internal static readonly ж<array<Tioctl_compat_map>> Ꮡ_compat_map = new Stati
             (uint8)64)
     ),
     [4] = new(
-        Fnew_req: Int32FromUint64((uint64)((Uint32FromUint32(2) | Uint32FromUint32(1)).Lsh((int64)(Int32FromInt32(30))) | Uint32FromInt32(Int32FromUint8((uint8)'A').Lsh((int64)(Int32FromInt32(8)))) | Uint32FromInt32(Int32FromInt32(0x24))) | Uint64FromInt64(128).Lsh((int64)(Int32FromInt32(16)))),
-        Fold_req: Int32FromUint64((uint64)((Uint32FromUint32(2) | Uint32FromUint32(1)).Lsh((int64)(Int32FromInt32(30))) | Uint32FromInt32(Int32FromUint8((uint8)'A').Lsh((int64)(Int32FromInt32(8)))) | Uint32FromInt32(Int32FromInt32(0x24))) | Uint64FromInt64(108).Lsh((int64)(Int32FromInt32(16)))),
+        Fnew_req: evalᴛ818ʗ,
+        Fold_req: evalᴛ829ʗ,
         Fold_size: (uint8)108,
         Fdir: (uint8)WR,
         Fforce_align: (uint8)1,
@@ -115400,8 +116670,8 @@ internal static readonly ж<array<Tioctl_compat_map>> Ꮡ_compat_map = new Stati
             (uint8)64)
     ),
     [5] = new(
-        Fnew_req: Int32FromUint64((uint64)((Uint32FromUint32(2) | Uint32FromUint32(1)).Lsh((int64)(Int32FromInt32(30))) | Uint32FromInt32(Int32FromUint8((uint8)'W').Lsh((int64)(Int32FromInt32(8)))) | Uint32FromInt32(Int32FromInt32(0x20))) | Uint64FromInt64(48).Lsh((int64)(Int32FromInt32(16)))),
-        Fold_req: Int32FromUint64((uint64)((Uint32FromUint32(2) | Uint32FromUint32(1)).Lsh((int64)(Int32FromInt32(30))) | Uint32FromInt32(Int32FromUint8((uint8)'W').Lsh((int64)(Int32FromInt32(8)))) | Uint32FromInt32(Int32FromInt32(0x20))) | Uint64FromInt64(36).Lsh((int64)(Int32FromInt32(16)))),
+        Fnew_req: evalᴛ840ʗ,
+        Fold_req: evalᴛ851ʗ,
         Fold_size: (uint8)36,
         Fdir: (uint8)WR,
         Fforce_align: (uint8)1,
@@ -115411,8 +116681,8 @@ internal static readonly ж<array<Tioctl_compat_map>> Ꮡ_compat_map = new Stati
             (uint8)8)
     ),
     [6] = new(
-        Fnew_req: Int32FromUint64((uint64)((Uint32FromUint32(2) | Uint32FromUint32(1)).Lsh((int64)(Int32FromInt32(30))) | Uint32FromInt32(Int32FromUint8((uint8)'A').Lsh((int64)(Int32FromInt32(8)))) | Uint32FromInt32(Int32FromInt32(0x23))) | Uint64FromInt64(136).Lsh((int64)(Int32FromInt32(16)))),
-        Fold_req: Int32FromUint64((uint64)((Uint32FromUint32(2) | Uint32FromUint32(1)).Lsh((int64)(Int32FromInt32(30))) | Uint32FromInt32(Int32FromUint8((uint8)'A').Lsh((int64)(Int32FromInt32(8)))) | Uint32FromInt32(Int32FromInt32(0x23))) | Uint64FromInt64(132).Lsh((int64)(Int32FromInt32(16)))),
+        Fnew_req: evalᴛ862ʗ,
+        Fold_req: evalᴛ873ʗ,
         Fdir: (uint8)WR,
         Fforce_align: (uint8)1
     ),
@@ -115439,8 +116709,8 @@ internal static readonly ж<array<Tioctl_compat_map>> Ꮡ_compat_map = new Stati
         Fforce_align: (uint8)1
     ),
     [10] = new(
-        Fnew_req: Int32FromUint64((uint64)((Uint32FromUint32(2) | Uint32FromUint32(1)).Lsh((int64)(Int32FromInt32(30))) | Uint32FromInt32(Int32FromUint8((uint8)'V').Lsh((int64)(Int32FromInt32(8)))) | Uint32FromInt32(Int32FromInt32(9))) | Uint64FromInt64(80).Lsh((int64)(Int32FromInt32(16)))),
-        Fold_req: Int32FromUint64((uint64)((Uint32FromUint32(2) | Uint32FromUint32(1)).Lsh((int64)(Int32FromInt32(30))) | Uint32FromInt32(Int32FromUint8((uint8)'V').Lsh((int64)(Int32FromInt32(8)))) | Uint32FromInt32(Int32FromInt32(9))) | Uint64FromInt64(68).Lsh((int64)(Int32FromInt32(16)))),
+        Fnew_req: evalᴛ884ʗ,
+        Fold_req: evalᴛ895ʗ,
         Fold_size: (uint8)68,
         Fdir: (uint8)WR,
         Fforce_align: (uint8)1,
@@ -115450,8 +116720,8 @@ internal static readonly ж<array<Tioctl_compat_map>> Ꮡ_compat_map = new Stati
             (uint8)24)
     ),
     [11] = new(
-        Fnew_req: Int32FromUint64((uint64)((Uint32FromUint32(2) | Uint32FromUint32(1)).Lsh((int64)(Int32FromInt32(30))) | Uint32FromInt32(Int32FromUint8((uint8)'V').Lsh((int64)(Int32FromInt32(8)))) | Uint32FromInt32(Int32FromInt32(15))) | Uint64FromInt64(80).Lsh((int64)(Int32FromInt32(16)))),
-        Fold_req: Int32FromUint64((uint64)((Uint32FromUint32(2) | Uint32FromUint32(1)).Lsh((int64)(Int32FromInt32(30))) | Uint32FromInt32(Int32FromUint8((uint8)'V').Lsh((int64)(Int32FromInt32(8)))) | Uint32FromInt32(Int32FromInt32(15))) | Uint64FromInt64(68).Lsh((int64)(Int32FromInt32(16)))),
+        Fnew_req: evalᴛ906ʗ,
+        Fold_req: evalᴛ917ʗ,
         Fold_size: (uint8)68,
         Fdir: (uint8)WR,
         Fforce_align: (uint8)1,
@@ -115461,8 +116731,8 @@ internal static readonly ж<array<Tioctl_compat_map>> Ꮡ_compat_map = new Stati
             (uint8)24)
     ),
     [12] = new(
-        Fnew_req: Int32FromUint64((uint64)((Uint32FromUint32(2) | Uint32FromUint32(1)).Lsh((int64)(Int32FromInt32(30))) | Uint32FromInt32(Int32FromUint8((uint8)'V').Lsh((int64)(Int32FromInt32(8)))) | Uint32FromInt32(Int32FromInt32(17))) | Uint64FromInt64(80).Lsh((int64)(Int32FromInt32(16)))),
-        Fold_req: Int32FromUint64((uint64)((Uint32FromUint32(2) | Uint32FromUint32(1)).Lsh((int64)(Int32FromInt32(30))) | Uint32FromInt32(Int32FromUint8((uint8)'V').Lsh((int64)(Int32FromInt32(8)))) | Uint32FromInt32(Int32FromInt32(17))) | Uint64FromInt64(68).Lsh((int64)(Int32FromInt32(16)))),
+        Fnew_req: evalᴛ928ʗ,
+        Fold_req: evalᴛ939ʗ,
         Fold_size: (uint8)68,
         Fdir: (uint8)WR,
         Fforce_align: (uint8)1,
@@ -115472,8 +116742,8 @@ internal static readonly ж<array<Tioctl_compat_map>> Ꮡ_compat_map = new Stati
             (uint8)24)
     ),
     [13] = new(
-        Fnew_req: Int32FromUint64((uint64)((Uint32FromUint32(2) | Uint32FromUint32(1)).Lsh((int64)(Int32FromInt32(30))) | Uint32FromInt32(Int32FromUint8((uint8)'V').Lsh((int64)(Int32FromInt32(8)))) | Uint32FromInt32(Int32FromInt32(93))) | Uint64FromInt64(80).Lsh((int64)(Int32FromInt32(16)))),
-        Fold_req: Int32FromUint64((uint64)((Uint32FromUint32(2) | Uint32FromUint32(1)).Lsh((int64)(Int32FromInt32(30))) | Uint32FromInt32(Int32FromUint8((uint8)'V').Lsh((int64)(Int32FromInt32(8)))) | Uint32FromInt32(Int32FromInt32(93))) | Uint64FromInt64(68).Lsh((int64)(Int32FromInt32(16)))),
+        Fnew_req: evalᴛ950ʗ,
+        Fold_req: evalᴛ961ʗ,
         Fold_size: (uint8)68,
         Fdir: (uint8)WR,
         Fforce_align: (uint8)1,
@@ -115483,18 +116753,18 @@ internal static readonly ж<array<Tioctl_compat_map>> Ꮡ_compat_map = new Stati
             (uint8)24)
     ),
     [14] = new(
-        Fnew_req: Int32FromUint64((uint64)(Uint32FromUint32(2).Lsh((int64)(Int32FromInt32(30))) | Uint32FromInt32(Int32FromUint8((uint8)'V').Lsh((int64)(Int32FromInt32(8)))) | Uint32FromInt32(Int32FromInt32(89))) | Uint64FromInt64(136).Lsh((int64)(Int32FromInt32(16)))),
-        Fold_req: Int32FromUint64((uint64)(Uint32FromUint32(2).Lsh((int64)(Int32FromInt32(30))) | Uint32FromInt32(Int32FromUint8((uint8)'V').Lsh((int64)(Int32FromInt32(8)))) | Uint32FromInt32(Int32FromInt32(89))) | Uint64FromInt64(128).Lsh((int64)(Int32FromInt32(16)))),
+        Fnew_req: evalᴛ971ʗ,
+        Fold_req: evalᴛ981ʗ,
         Fold_size: (uint8)128,
         Fdir: (uint8)R,
         Fnoffs: (uint8)2,
         Foffsets: new array8<uint8>(
-            (uint8)(uint64)(UintptrFromInt32(0) + 80), 
-            (uint8)(uint64)(UintptrFromInt32(0) + 80 + 1 * 4))
+            evalᴛ982ʗ, 
+            evalᴛ983ʗ)
     ),
     [15] = new(
-        Fnew_req: Int32FromUint64((uint64)((Uint32FromUint32(2) | Uint32FromUint32(1)).Lsh((int64)(Int32FromInt32(30))) | Uint32FromInt32(Int32FromUint8((uint8)'V').Lsh((int64)(Int32FromInt32(8)))) | Uint32FromInt32(Int32FromInt32(192) + Int32FromInt32(6))) | Uint64FromInt64(32).Lsh((int64)(Int32FromInt32(16)))),
-        Fold_req: Int32FromUint64((uint64)((Uint32FromUint32(2) | Uint32FromUint32(1)).Lsh((int64)(Int32FromInt32(30))) | Uint32FromInt32(Int32FromUint8((uint8)'V').Lsh((int64)(Int32FromInt32(8)))) | Uint32FromInt32(Int32FromInt32(192) + Int32FromInt32(6))) | Uint64FromInt64(24).Lsh((int64)(Int32FromInt32(16)))),
+        Fnew_req: evalᴛ995ʗ,
+        Fold_req: evalᴛ1007ʗ,
         Fold_size: (uint8)22,
         Fdir: (uint8)WR,
         Fnoffs: (uint8)2,
@@ -115502,8 +116772,8 @@ internal static readonly ж<array<Tioctl_compat_map>> Ꮡ_compat_map = new Stati
             (uint8)4)
     ),
     [16] = new(
-        Fnew_req: Int32FromUint64((uint64)(Uint32FromUint32(2).Lsh((int64)(Int32FromInt32(30))) | Uint32FromInt32(Int32FromUint8((uint8)'t').Lsh((int64)(Int32FromInt32(8)))) | Uint32FromInt32(Int32FromInt32(63))) | Uint64FromInt64(16).Lsh((int64)(Int32FromInt32(16)))),
-        Fold_req: Int32FromUint64((uint64)(Uint32FromUint32(2).Lsh((int64)(Int32FromInt32(30))) | Uint32FromInt32(Int32FromUint8((uint8)'t').Lsh((int64)(Int32FromInt32(8)))) | Uint32FromInt32(Int32FromInt32(63))) | Uint64FromInt64(8).Lsh((int64)(Int32FromInt32(16)))),
+        Fnew_req: evalᴛ1017ʗ,
+        Fold_req: evalᴛ1027ʗ,
         Fold_size: (uint8)8,
         Fdir: (uint8)R,
         Fnoffs: (uint8)2,
@@ -115511,8 +116781,8 @@ internal static readonly ж<array<Tioctl_compat_map>> Ꮡ_compat_map = new Stati
             (uint8)4)
     ),
     [17] = new(
-        Fnew_req: Int32FromUint64((uint64)(Uint32FromUint32(2).Lsh((int64)(Int32FromInt32(30))) | Uint32FromInt32(Int32FromUint8((uint8)'p').Lsh((int64)(Int32FromInt32(8)))) | Uint32FromInt32(Int32FromInt32(0x95))) | Uint64FromInt64(16).Lsh((int64)(Int32FromInt32(16)))),
-        Fold_req: Int32FromUint64((uint64)(Uint32FromUint32(2).Lsh((int64)(Int32FromInt32(30))) | Uint32FromInt32(Int32FromUint8((uint8)'p').Lsh((int64)(Int32FromInt32(8)))) | Uint32FromInt32(Int32FromInt32(0x95))) | Uint64FromInt64(8).Lsh((int64)(Int32FromInt32(16)))),
+        Fnew_req: evalᴛ1037ʗ,
+        Fold_req: evalᴛ1047ʗ,
         Fold_size: (uint8)8,
         Fdir: (uint8)R,
         Fnoffs: (uint8)2,
@@ -115520,8 +116790,8 @@ internal static readonly ж<array<Tioctl_compat_map>> Ꮡ_compat_map = new Stati
             (uint8)4)
     ),
     [18] = new(
-        Fnew_req: Int32FromUint64((uint64)(Uint32FromUint32(1).Lsh((int64)(Int32FromInt32(30))) | Uint32FromInt32(Int32FromUint8((uint8)'p').Lsh((int64)(Int32FromInt32(8)))) | Uint32FromInt32(Int32FromInt32(0x96))) | Uint64FromInt64(16).Lsh((int64)(Int32FromInt32(16)))),
-        Fold_req: Int32FromUint64((uint64)(Uint32FromUint32(1).Lsh((int64)(Int32FromInt32(30))) | Uint32FromInt32(Int32FromUint8((uint8)'p').Lsh((int64)(Int32FromInt32(8)))) | Uint32FromInt32(Int32FromInt32(0x96))) | Uint64FromInt64(8).Lsh((int64)(Int32FromInt32(16)))),
+        Fnew_req: evalᴛ1057ʗ,
+        Fold_req: evalᴛ1067ʗ,
         Fold_size: (uint8)8,
         Fdir: (uint8)W,
         Fnoffs: (uint8)2,
@@ -115529,7 +116799,7 @@ internal static readonly ж<array<Tioctl_compat_map>> Ꮡ_compat_map = new Stati
             (uint8)4)
     ),
     [19] = new(
-        Fnew_req: Int32FromUint64((uint64)(Uint32FromUint32(1).Lsh((int64)(Int32FromInt32(30))) | Uint32FromInt32(Int32FromInt32(0x6).Lsh((int64)(Int32FromInt32(8)))) | Uint32FromInt32(Int32FromInt32(0xf))) | Uint64FromInt64(16).Lsh((int64)(Int32FromInt32(16)))),
+        Fnew_req: Int32FromUint64((uint64)(evalᴛ1068ʗ.Lsh((int64)(evalᴛ1069ʗ)) | evalᴛ1072ʗ | evalᴛ1074ʗ) | evalᴛ1075ʗ.Lsh((int64)(evalᴛ1076ʗ))),
         Fold_req: (int32)0x060f,
         Fold_size: (uint8)8,
         Fdir: (uint8)W,
@@ -115695,7 +116965,7 @@ public static partial int32 /*r*/ Xlockf(ж<TLS> tls, int32 fd, int32 op, Toff_t
         if (Xfcntl(tls, fd, (int32)F_GETLK, VaList(bp + 40, bp)) < 0) {
             r = -(int32)1; goto ᒐdone;
         }
-        if ((int32)(@unsafe.Pointer.To<Tflock>(__ccgo_ptr(bp))).Value.Fl_type == (int32)F_UNLCK || (@unsafe.Pointer.To<Tflock>(__ccgo_ptr(bp))).Value.Fl_pid == Xgetpid(tls)) {
+        if ((int32)(@unsafe.Pointer.To<Tflock>(__ccgo_ptr(bp))).Value.Fl_type == (int32)F_UNLCK || ((__ccgo_ptr(bp)) is var evalᴛ1 && (Xgetpid(tls)) is var evalᴛ2 && (@unsafe.Pointer.To<Tflock>(evalᴛ1)).Value.Fl_pid == evalᴛ2)) {
             r = 0; goto ᒐdone;
         }
         (@unsafe.Pointer.To<int32>(__ccgo_ptr(X__errno_location(tls)))).Value = (int32)EACCES;
@@ -115916,7 +117186,7 @@ public static partial uintptr /*r*/ Xgetmntent_r(ж<TLS> tls, uintptr f, uintptr
             if (!(i < Uint64FromInt64(32) / Uint64FromInt64(4))) {
                 break;
             }
-            @unsafe.Pointer.ElementRef<int32>(__ccgo_ptr(bp), (nint)(i), 8) = Int32FromUint64(len1);
+            @unsafe.Pointer.ElementRef<int32>(__ccgo_ptr(bp), i, 8) = Int32FromUint64(len1);
             goto _1;
 _1:;
             i = i + 1;
@@ -116109,7 +117379,8 @@ _6:;
         if (!(h != 0)) {
             break;
         }
-        if ((@unsafe.Pointer.To<Thistory>((@unsafe.Pointer)h)).Value.Fdev == (@unsafe.Pointer.To<Tstat>(__ccgo_ptr(bp))).Value.Fst_dev && (@unsafe.Pointer.To<Thistory>((@unsafe.Pointer)h)).Value.Fino == (@unsafe.Pointer.To<Tstat>(__ccgo_ptr(bp))).Value.Fst_ino) {
+        var evalᴛ1 = __ccgo_ptr(bp);
+        if ((@unsafe.Pointer.To<Thistory>((@unsafe.Pointer)h)).Value.Fdev == (@unsafe.Pointer.To<Tstat>(evalᴛ1)).Value.Fst_dev && ((__ccgo_ptr(bp)) is var evalᴛ2 && (@unsafe.Pointer.To<Thistory>((@unsafe.Pointer)h)).Value.Fino == (@unsafe.Pointer.To<Tstat>(evalᴛ2)).Value.Fst_ino)) {
             r1 = 0; goto ᒐdone;
         }
         goto _9;
@@ -116404,18 +117675,18 @@ public static partial uintptr /*r*/ Xrealpath(ж<TLS> tls, uintptr filename, uin
     goto restart;
 restart:;
 _3:;
-    if ((int32)@unsafe.Pointer.ElementRef<int8>(__ccgo_ptr(bp), (nint)(p), 4097) == (int32)'/') {
+    if ((int32)@unsafe.Pointer.ElementRef<int8>(__ccgo_ptr(bp), p, 4097) == (int32)'/') {
         check_dir = 0;
         nup = (uint64)0;
         q = (uint64)0;
         v4 = q;
         q = q + 1;
-        @unsafe.Pointer.ElementRef<int8>(__ccgo_ptr(bp + 4097), (nint)(v4), 4096) = (int8)'/';
+        @unsafe.Pointer.ElementRef<int8>(__ccgo_ptr(bp + 4097), v4, 4096) = (int8)'/';
         p = p + 1;
-        if ((int32)@unsafe.Pointer.ElementRef<int8>(__ccgo_ptr(bp), (nint)(p), 4097) == (int32)'/' && (int32)@unsafe.Pointer.ElementRef<int8>(__ccgo_ptr(bp), (nint)(p + (uint64)1), 4097) != (int32)'/') {
+        if ((int32)@unsafe.Pointer.ElementRef<int8>(__ccgo_ptr(bp), p, 4097) == (int32)'/' && (int32)@unsafe.Pointer.ElementRef<int8>(__ccgo_ptr(bp), p + (uint64)1, 4097) != (int32)'/') {
             v4 = q;
             q = q + 1;
-            @unsafe.Pointer.ElementRef<int8>(__ccgo_ptr(bp + 4097), (nint)(v4), 4096) = (int8)'/';
+            @unsafe.Pointer.ElementRef<int8>(__ccgo_ptr(bp + 4097), v4, 4096) = (int8)'/';
         }
         goto _2;
     }
@@ -116426,27 +117697,27 @@ _3:;
     if (!(l != 0) && !(check_dir != 0)) {
         goto _1;
     }
-    if (l == (uint64)1 && (int32)@unsafe.Pointer.ElementRef<int8>(__ccgo_ptr(bp), (nint)(p), 4097) == (int32)'.') {
+    if (l == (uint64)1 && (int32)@unsafe.Pointer.ElementRef<int8>(__ccgo_ptr(bp), p, 4097) == (int32)'.') {
         p = p + l;
         goto _2;
     }
-    if (q != 0 && (int32)@unsafe.Pointer.ElementRef<int8>(__ccgo_ptr(bp + 4097), (nint)(q - (uint64)1), 4096) != (int32)'/') {
+    if (q != 0 && (int32)@unsafe.Pointer.ElementRef<int8>(__ccgo_ptr(bp + 4097), q - (uint64)1, 4096) != (int32)'/') {
         if (!(p != 0)) {
             goto toolong;
         }
         p = p - 1;
         v4 = p;
-        @unsafe.Pointer.ElementRef<int8>(__ccgo_ptr(bp), (nint)(v4), 4097) = (int8)'/';
+        @unsafe.Pointer.ElementRef<int8>(__ccgo_ptr(bp), v4, 4097) = (int8)'/';
         l = l + 1;
     }
     if (q + l >= (uint64)PATH_MAX) {
         goto toolong;
     }
     Xmemcpy(tls, bp + 4097 + (uintptr)q, bp + (uintptr)p, l);
-    @unsafe.Pointer.ElementRef<int8>(__ccgo_ptr(bp + 4097), (nint)(q + l), 4096) = 0;
+    @unsafe.Pointer.ElementRef<int8>(__ccgo_ptr(bp + 4097), q + l, 4096) = 0;
     p = p + l;
     up = 0;
-    if (l0 == (uint64)2 && (int32)@unsafe.Pointer.ElementRef<int8>(__ccgo_ptr(bp), (nint)(p - (uint64)2), 4097) == (int32)'.' && (int32)@unsafe.Pointer.ElementRef<int8>(__ccgo_ptr(bp), (nint)(p - (uint64)1), 4097) == (int32)'.') {
+    if (l0 == (uint64)2 && (int32)@unsafe.Pointer.ElementRef<int8>(__ccgo_ptr(bp), p - (uint64)2, 4097) == (int32)'.' && (int32)@unsafe.Pointer.ElementRef<int8>(__ccgo_ptr(bp), p - (uint64)1, 4097) == (int32)'.') {
         up = (int32)1;
         if (q <= (uint64)3 * nup) {
             nup = nup + 1;
@@ -116475,7 +117746,7 @@ _3:;
 skip_readlink:;
     check_dir = 0;
     if (up != 0) {
-        while (q != 0 && (int32)@unsafe.Pointer.ElementRef<int8>(__ccgo_ptr(bp + 4097), (nint)(q - (uint64)1), 4096) != (int32)'/') {
+        while (q != 0 && (int32)@unsafe.Pointer.ElementRef<int8>(__ccgo_ptr(bp + 4097), q - (uint64)1, 4096) != (int32)'/') {
             q = q - 1;
         }
         if (q > (uint64)1 && (q > (uint64)2 || (int32)@unsafe.Pointer.ElementRef<int8>(__ccgo_ptr(bp + 4097), 0, 4096) != (int32)'/')) {
@@ -116486,7 +117757,7 @@ skip_readlink:;
     if (l0 != 0) {
         q = q + l;
     }
-    check_dir = (int32)@unsafe.Pointer.ElementRef<int8>(__ccgo_ptr(bp), (nint)(p), 4097);
+    check_dir = (int32)@unsafe.Pointer.ElementRef<int8>(__ccgo_ptr(bp), p, 4097);
     goto _2;
 _8:;
     cnt = cnt + 1;
@@ -116496,7 +117767,7 @@ _8:;
         r = (uintptr)0; goto ᒐdone;
     }
     if ((int32)@unsafe.Pointer.ElementRef<int8>(__ccgo_ptr(bp), (nint)(k - (int64)1), 4097) == (int32)'/') {
-        while ((int32)@unsafe.Pointer.ElementRef<int8>(__ccgo_ptr(bp), (nint)(p), 4097) == (int32)'/') {
+        while ((int32)@unsafe.Pointer.ElementRef<int8>(__ccgo_ptr(bp), p, 4097) == (int32)'/') {
             p = p + 1;
         }
     }
@@ -116509,7 +117780,7 @@ _2:;
     goto _3;
     goto _1;
 _1:;
-    @unsafe.Pointer.ElementRef<int8>(__ccgo_ptr(bp + 4097), (nint)(q), 4096) = 0;
+    @unsafe.Pointer.ElementRef<int8>(__ccgo_ptr(bp + 4097), q, 4096) = 0;
     if ((int32)@unsafe.Pointer.ElementRef<int8>(__ccgo_ptr(bp + 4097), 0, 4096) != (int32)'/') {
         if (!(Xgetcwd(tls, bp, (uint64)4097) != 0)) {
             r = (uintptr)0; goto ᒐdone;
@@ -116522,7 +117793,7 @@ _1:;
             if (!(v4 != 0)) {
                 break;
             }
-            while (l > (uint64)1 && (int32)@unsafe.Pointer.ElementRef<int8>(__ccgo_ptr(bp), (nint)(l - (uint64)1), 4097) != (int32)'/') {
+            while (l > (uint64)1 && (int32)@unsafe.Pointer.ElementRef<int8>(__ccgo_ptr(bp), l - (uint64)1, 4097) != (int32)'/') {
                 l = l - 1;
             }
             if (l > (uint64)1) {
@@ -116533,10 +117804,10 @@ _1:;
                 p = p + 1;
             }
         }
-        if (q - p != 0 && (int32)@unsafe.Pointer.ElementRef<int8>(__ccgo_ptr(bp), (nint)(l - (uint64)1), 4097) != (int32)'/') {
+        if (q - p != 0 && (int32)@unsafe.Pointer.ElementRef<int8>(__ccgo_ptr(bp), l - (uint64)1, 4097) != (int32)'/') {
             v4 = l;
             l = l + 1;
-            @unsafe.Pointer.ElementRef<int8>(__ccgo_ptr(bp), (nint)(v4), 4097) = (int8)'/';
+            @unsafe.Pointer.ElementRef<int8>(__ccgo_ptr(bp), v4, 4097) = (int8)'/';
         }
         if (l + (q - p) + (uint64)1 >= (uint64)PATH_MAX) {
             goto toolong;
@@ -117128,24 +118399,25 @@ internal static void __vsyslog(ж<TLS> tls, int32 priority, uintptr message, Tva
             l = l + 1;
             @unsafe.Pointer.ElementRef<int8>(__ccgo_ptr(bp + 80), v1, 1024) = (int8)'\n';
         }
-        if (Xsend(tls, _log_fd, bp + 80, Uint64FromInt32(l), 0) < 0 && (!(_is_lost_conn(ref (tls).DerefOrNull(), ~@unsafe.Pointer.To<int32>(__ccgo_ptr(X__errno_location(tls)))) != 0) || Xconnect(tls, _log_fd, (uintptr)Ꮡ_log_addr, (uint32)12) < 0 || Xsend(tls, _log_fd, bp + 80, Uint64FromInt32(l), 0) < 0) && (_log_opt & (int32)LOG_CONS) != 0) {
-            var evalᴛ4 = Int32FromInt32(O_WRONLY);
-            var evalᴛ5 = Int32FromInt32(O_NOCTTY);
-            var evalᴛ6 = Int32FromInt32(O_CLOEXEC);
-            fd = Xopen(tls, __ccgo_ts + 564, evalᴛ4 | evalᴛ5 | evalᴛ6, 0);
+        var evalᴛ4 = Uint64FromInt32(l);
+        if (Xsend(tls, _log_fd, bp + 80, evalᴛ4, 0) < 0 && (!(_is_lost_conn(ref (tls).DerefOrNull(), ~@unsafe.Pointer.To<int32>(__ccgo_ptr(X__errno_location(tls)))) != 0) || Xconnect(tls, _log_fd, (uintptr)Ꮡ_log_addr, (uint32)12) < 0 || ((Uint64FromInt32(l)) is var evalᴛ5 && Xsend(tls, _log_fd, bp + 80, evalᴛ5, 0) < 0)) && (_log_opt & (int32)LOG_CONS) != 0) {
+            var evalᴛ6 = Int32FromInt32(O_WRONLY);
+            var evalᴛ7 = Int32FromInt32(O_NOCTTY);
+            var evalᴛ8 = Int32FromInt32(O_CLOEXEC);
+            fd = Xopen(tls, __ccgo_ts + 564, evalᴛ6 | evalᴛ7 | evalᴛ8, 0);
             if (fd >= 0) {
-                var evalᴛ7 = __ccgo_ptr(bp + 1104);
-                var evalᴛ8 = __ccgo_ptr(bp + 1104);
-                var evalᴛ9 = VaList(bp + 1120, l - ~@unsafe.Pointer.To<int32>(evalᴛ7), bp + 80 + (uintptr)(~@unsafe.Pointer.To<int32>(evalᴛ8)));
-                Xdprintf(tls, fd, __ccgo_ts + 871, evalᴛ9);
+                var evalᴛ9 = __ccgo_ptr(bp + 1104);
+                var evalᴛ10 = __ccgo_ptr(bp + 1104);
+                var evalᴛ11 = VaList(bp + 1120, l - ~@unsafe.Pointer.To<int32>(evalᴛ9), bp + 80 + (uintptr)(~@unsafe.Pointer.To<int32>(evalᴛ10)));
+                Xdprintf(tls, fd, __ccgo_ts + 871, evalᴛ11);
                 Xclose(tls, fd);
             }
         }
         if ((_log_opt & (int32)LOG_PERROR) != 0) {
-            var evalᴛ10 = __ccgo_ptr(bp + 1104);
-            var evalᴛ11 = __ccgo_ptr(bp + 1104);
-            var evalᴛ12 = VaList(bp + 1120, l - ~@unsafe.Pointer.To<int32>(evalᴛ10), bp + 80 + (uintptr)(~@unsafe.Pointer.To<int32>(evalᴛ11)));
-            Xdprintf(tls, (int32)2, __ccgo_ts + 871, evalᴛ12);
+            var evalᴛ12 = __ccgo_ptr(bp + 1104);
+            var evalᴛ13 = __ccgo_ptr(bp + 1104);
+            var evalᴛ14 = VaList(bp + 1120, l - ~@unsafe.Pointer.To<int32>(evalᴛ12), bp + 80 + (uintptr)(~@unsafe.Pointer.To<int32>(evalᴛ13)));
+            Xdprintf(tls, (int32)2, __ccgo_ts + 871, evalᴛ14);
         }
     }
 } catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } }
@@ -117154,7 +118426,9 @@ internal static void ___vsyslog(ж<TLS> tls, int32 priority, uintptr message, Tv
     var bp = tls.Alloc(16);
     defer(tls.Free, (nint)16, ref ᒐ);
     int32 _ᴛ1 = default;
-    if (!((_log_mask & (Int32FromInt32(1).Lsh((int64)(priority & Int32FromInt32(7))))) != 0) || (priority & ~Int32FromInt32(0x3ff)) != 0) {
+    var evalᴛ1 = Int32FromInt32(1);
+    var evalᴛ2 = Int32FromInt32(7);
+    if (!((_log_mask & (evalᴛ1.Lsh((int64)(priority & evalᴛ2)))) != 0) || (priority & ~Int32FromInt32(0x3ff)) != 0) {
         return;
     }
     _pthread_setcancelstate(ref (tls).DerefOrNull(), (int32)PTHREAD_CANCEL_DISABLE, bp);
@@ -117750,7 +119024,14 @@ internal static Tsize_t /*r*/ _mbrtowc__ccgo_gp(ж<TLS> tls, @unsafe.Pointer wc,
         n = n - 1;
     }
     if (n != 0) {
-        if ((((Int32FromUint8(~@unsafe.Pointer.To<uint8>(__ccgo_ptr(s))) >> (int)((int32)3)) - (int32)0x10 | ((Int32FromUint8(~@unsafe.Pointer.To<uint8>(__ccgo_ptr(s))) >> (int)((int32)3)) + Int32FromUint32(c).Rsh((int64)(Int32FromInt32(26))))) & ~Int32FromInt32(7)) != 0) {
+        var evalᴛ5 = __ccgo_ptr(s);
+        var evalᴛ6 = Int32FromUint8(~@unsafe.Pointer.To<uint8>(evalᴛ5));
+        var evalᴛ7 = __ccgo_ptr(s);
+        var evalᴛ8 = Int32FromUint8(~@unsafe.Pointer.To<uint8>(evalᴛ7));
+        var evalᴛ9 = Int32FromUint32(c);
+        var evalᴛ10 = Int32FromInt32(26);
+        var evalᴛ11 = Int32FromInt32(7);
+        if ((((evalᴛ6 >> (int)((int32)3)) - (int32)0x10 | ((evalᴛ8 >> (int)((int32)3)) + evalᴛ9.Rsh((int64)(evalᴛ10)))) & ~evalᴛ11) != 0) {
             goto ilseq;
         }
         goto loop;
@@ -117987,7 +119268,14 @@ _11:;
     c = X__fsmu8[(uint32)(~@unsafe.Pointer.To<uint8>(evalᴛ8)) - (uint32)0xc2];
     goto resume0;
 resume0:;
-    if ((((Int32FromUint8(~@unsafe.Pointer.To<uint8>(__ccgo_ptr(s))) >> (int)((int32)3)) - (int32)0x10 | ((Int32FromUint8(~@unsafe.Pointer.To<uint8>(__ccgo_ptr(s))) >> (int)((int32)3)) + Int32FromUint32(c).Rsh((int64)(Int32FromInt32(26))))) & ~Int32FromInt32(7)) != 0) {
+    var evalᴛ9 = __ccgo_ptr(s);
+    var evalᴛ10 = Int32FromUint8(~@unsafe.Pointer.To<uint8>(evalᴛ9));
+    var evalᴛ11 = __ccgo_ptr(s);
+    var evalᴛ12 = Int32FromUint8(~@unsafe.Pointer.To<uint8>(evalᴛ11));
+    var evalᴛ13 = Int32FromUint32(c);
+    var evalᴛ14 = Int32FromInt32(26);
+    var evalᴛ15 = Int32FromInt32(7);
+    if ((((evalᴛ10 >> (int)((int32)3)) - (int32)0x10 | ((evalᴛ12 >> (int)((int32)3)) + evalᴛ13.Rsh((int64)(evalᴛ14)))) & ~evalᴛ15) != 0) {
         s = s - 1;
         goto _9;
     }
@@ -118021,7 +119309,7 @@ _15:;
         r = wn0; goto ᒐdone;
     }
     if ((uint32)(~@unsafe.Pointer.To<uint8>(__ccgo_ptr(s))) - (uint32)1 < (uint32)0x7f && (uint64)s % (uint64)4 == (uint64)0) {
-        while (wn >= (uint64)5 && !(((~@unsafe.Pointer.To<uint32>(__ccgo_ptr(s)) | (~@unsafe.Pointer.To<uint32>(__ccgo_ptr(s)) - Uint32FromInt32(0x01010101))) & Uint32FromUint32(0x80808080U)) != 0)) {
+        while (wn >= (uint64)5 && ((__ccgo_ptr(s)) is var evalᴛ16 && (__ccgo_ptr(s)) is var evalᴛ17 && (Uint32FromInt32(0x01010101)) is var evalᴛ18 && (Uint32FromUint32(0x80808080U)) is var evalᴛ19 && !(((~@unsafe.Pointer.To<uint32>(evalᴛ16) | (~@unsafe.Pointer.To<uint32>(evalᴛ17) - evalᴛ18)) & evalᴛ19) != 0))) {
             v5 = ws;
             ws += 4;
             v6 = s;
@@ -118054,19 +119342,26 @@ _15:;
         wn = wn - 1;
         goto _14;
     }
-    var evalᴛ9 = __ccgo_ptr(s);
-    var evalᴛ10 = Uint32FromUint32(0xf4);
-    var evalᴛ11 = Uint32FromUint32(0xc2);
-    if ((uint32)(~@unsafe.Pointer.To<uint8>(evalᴛ9)) - (uint32)0xc2 > evalᴛ10 - evalᴛ11) {
+    var evalᴛ20 = __ccgo_ptr(s);
+    var evalᴛ21 = Uint32FromUint32(0xf4);
+    var evalᴛ22 = Uint32FromUint32(0xc2);
+    if ((uint32)(~@unsafe.Pointer.To<uint8>(evalᴛ20)) - (uint32)0xc2 > evalᴛ21 - evalᴛ22) {
         goto _13;
     }
     v5 = s;
     s = s + 1;
-    var evalᴛ12 = __ccgo_ptr(v5);
-    c = X__fsmu8[(uint32)(~@unsafe.Pointer.To<uint8>(evalᴛ12)) - (uint32)0xc2];
+    var evalᴛ23 = __ccgo_ptr(v5);
+    c = X__fsmu8[(uint32)(~@unsafe.Pointer.To<uint8>(evalᴛ23)) - (uint32)0xc2];
     goto resume;
 resume:;
-    if ((((Int32FromUint8(~@unsafe.Pointer.To<uint8>(__ccgo_ptr(s))) >> (int)((int32)3)) - (int32)0x10 | ((Int32FromUint8(~@unsafe.Pointer.To<uint8>(__ccgo_ptr(s))) >> (int)((int32)3)) + Int32FromUint32(c).Rsh((int64)(Int32FromInt32(26))))) & ~Int32FromInt32(7)) != 0) {
+    var evalᴛ24 = __ccgo_ptr(s);
+    var evalᴛ25 = Int32FromUint8(~@unsafe.Pointer.To<uint8>(evalᴛ24));
+    var evalᴛ26 = __ccgo_ptr(s);
+    var evalᴛ27 = Int32FromUint8(~@unsafe.Pointer.To<uint8>(evalᴛ26));
+    var evalᴛ28 = Int32FromUint32(c);
+    var evalᴛ29 = Int32FromInt32(26);
+    var evalᴛ30 = Int32FromInt32(7);
+    if ((((evalᴛ25 >> (int)((int32)3)) - (int32)0x10 | ((evalᴛ27 >> (int)((int32)3)) + evalᴛ28.Rsh((int64)(evalᴛ29)))) & ~evalᴛ30) != 0) {
         s = s - 1;
         goto _13;
     }
@@ -118178,7 +119473,14 @@ internal static int32 /*r*/ _mbtowc__ccgo_gp(ж<TLS> tls, @unsafe.Pointer wc, ui
     if (n < (uint64)4 && (c.Lsh(((uint64)6 * n - (uint64)6)) & (Uint32FromUint32(1).Lsh((int64)(Int32FromInt32(31))))) != 0) {
         goto ilseq;
     }
-    if ((((Int32FromUint8(~@unsafe.Pointer.To<uint8>(__ccgo_ptr(s))) >> (int)((int32)3)) - (int32)0x10 | ((Int32FromUint8(~@unsafe.Pointer.To<uint8>(__ccgo_ptr(s))) >> (int)((int32)3)) + Int32FromUint32(c).Rsh((int64)(Int32FromInt32(26))))) & ~Int32FromInt32(7)) != 0) {
+    var evalᴛ5 = __ccgo_ptr(s);
+    var evalᴛ6 = Int32FromUint8(~@unsafe.Pointer.To<uint8>(evalᴛ5));
+    var evalᴛ7 = __ccgo_ptr(s);
+    var evalᴛ8 = Int32FromUint8(~@unsafe.Pointer.To<uint8>(evalᴛ7));
+    var evalᴛ9 = Int32FromUint32(c);
+    var evalᴛ10 = Int32FromInt32(26);
+    var evalᴛ11 = Int32FromInt32(7);
+    if ((((evalᴛ6 >> (int)((int32)3)) - (int32)0x10 | ((evalᴛ8 >> (int)((int32)3)) + evalᴛ9.Rsh((int64)(evalᴛ10)))) & ~evalᴛ11) != 0) {
         goto ilseq;
     }
     v3 = s;
@@ -119596,7 +120898,13 @@ internal static int32 /*r*/ _getoffs(ref TLS tls, @unsafe.Pointer offs, uintptr 
             if ((Int32FromUint8(~@unsafe.Pointer.To<uint8>(__ccgo_ptr(s))) & (int32)0xc0) != (int32)0xc0) {
                 return 0;
             }
-            s = @base + (uintptr)(((Int32FromUint8(~@unsafe.Pointer.To<uint8>(__ccgo_ptr(s))) & Int32FromInt32(0x3f))).Lsh((int64)(Int32FromInt32(8))) | Int32FromUint8(~@unsafe.Pointer.To<uint8>(__ccgo_ptr(s + 1))));
+            var evalᴛ1 = __ccgo_ptr(s);
+            var evalᴛ2 = Int32FromUint8(~@unsafe.Pointer.To<uint8>(evalᴛ1));
+            var evalᴛ3 = Int32FromInt32(0x3f);
+            var evalᴛ4 = Int32FromInt32(8);
+            var evalᴛ5 = __ccgo_ptr(s + 1);
+            var evalᴛ6 = Int32FromUint8(~@unsafe.Pointer.To<uint8>(evalᴛ5));
+            s = @base + (uintptr)(((evalᴛ2 & evalᴛ3)).Lsh((int64)(evalᴛ4)) | evalᴛ6);
         }
         if (!(~@unsafe.Pointer.To<uint8>(__ccgo_ptr(s)) != 0)) {
             return i;
@@ -120707,7 +122015,9 @@ public static partial int32 /*r1*/ Xgetaddrinfo(ж<TLS> tls, uintptr host, uintp
             if (family == tf[(int32)1 - i]) {
                 goto _1;
             }
-            s = Xsocket(tls, tf[i], Int32FromInt32(SOCK_CLOEXEC) | Int32FromInt32(SOCK_DGRAM), (int32)IPPROTO_UDP);
+            var evalᴛ1 = Int32FromInt32(SOCK_CLOEXEC);
+            var evalᴛ2 = Int32FromInt32(SOCK_DGRAM);
+            s = Xsocket(tls, tf[i], evalᴛ1 | evalᴛ2, (int32)IPPROTO_UDP);
             if (s >= 0) {
                 _pthread_setcancelstate(ref (tls).DerefOrNull(), (int32)PTHREAD_CANCEL_DISABLE, bp + 1608);
                 r = Xconnect(tls, s, ta[i], tl[i]);
@@ -120789,16 +122099,16 @@ _1:;
             } else {
                 v5 = (uint64)28;
             }
-            var evalᴛ1 = __ccgo_ptr(@out + (uintptr)k * 88);
-            var evalᴛ2 = __ccgo_ptr(bp + 8);
-            var evalᴛ3 = __ccgo_ptr(bp);
-            var evalᴛ4 = Int32FromUint8(@unsafe.Pointer.ElementRef<Tservice>(evalᴛ3, j, 2).Fsocktype);
+            var evalᴛ3 = __ccgo_ptr(@out + (uintptr)k * 88);
+            var evalᴛ4 = __ccgo_ptr(bp + 8);
             var evalᴛ5 = __ccgo_ptr(bp);
-            var evalᴛ6 = Int32FromUint8(@unsafe.Pointer.ElementRef<Tservice>(evalᴛ5, j, 2).Fproto);
-            (@unsafe.Pointer.To<Taibuf>(evalᴛ1)).Value.Fai = new Taddrinfo(
-                Fai_family: @unsafe.Pointer.ElementRef<Taddress>(evalᴛ2, i, 48).Ffamily,
-                Fai_socktype: evalᴛ4,
-                Fai_protocol: evalᴛ6,
+            var evalᴛ6 = Int32FromUint8(@unsafe.Pointer.ElementRef<Tservice>(evalᴛ5, j, 2).Fsocktype);
+            var evalᴛ7 = __ccgo_ptr(bp);
+            var evalᴛ8 = Int32FromUint8(@unsafe.Pointer.ElementRef<Tservice>(evalᴛ7, j, 2).Fproto);
+            (@unsafe.Pointer.To<Taibuf>(evalᴛ3)).Value.Fai = new Taddrinfo(
+                Fai_family: @unsafe.Pointer.ElementRef<Taddress>(evalᴛ4, i, 48).Ffamily,
+                Fai_socktype: evalᴛ6,
+                Fai_protocol: evalᴛ8,
                 Fai_addrlen: (uint32)v5,
                 Fai_addr: @out + (uintptr)k * 88 + 48,
                 Fai_canonname: outcanon
@@ -122559,7 +123869,9 @@ public static partial uintptr /*r1*/ Xif_indextoname(ж<TLS> tls, uint32 index, 
     if (v1 < 0) {
         r1 = (uintptr)0; goto ᒐdone;
     }
-    (@unsafe.Pointer.To<int32>(@unsafe.Add(@unsafe.Pointer.FromPinnedBox(@unsafe.Pointer.To<Tifreq>(__ccgo_ptr(bp)).of(Tifreq.ᏑFifr_ifru)), 0))).Value = Int32FromUint32(index);
+    var evalᴛ1 = __ccgo_ptr(bp);
+    var evalᴛ2 = Int32FromUint32(index);
+    (@unsafe.Pointer.To<int32>(@unsafe.Add(@unsafe.Pointer.FromPinnedBox(@unsafe.Pointer.To<Tifreq>(evalᴛ1).of(Tifreq.ᏑFifr_ifru)), 0))).Value = evalᴛ2;
     r = Xioctl(tls, fd, (int32)SIOCGIFNAME, VaList(bp + 48, bp));
     X__syscall1(tls, (int64)SYS_close, (int64)fd);
     if (r < 0) {
@@ -122630,7 +123942,8 @@ internal static int32 /*r*/ _netlink_msg_to_nameindex(ж<TLS> tls, uintptr pctx,
         i = ~@unsafe.Pointer.To<uint32>(__ccgo_ptr(ctx + 24 + (uintptr)bucket * 4));
         while (i != 0) {
             map1 = (@unsafe.Pointer.To<Tifnameindexctx>((@unsafe.Pointer)ctx)).Value.Flist + (uintptr)(i - (uint32)1) * 28;
-            if ((@unsafe.Pointer.To<Tifnamemap>((@unsafe.Pointer)map1)).Value.Findex == Uint32FromInt32(index) && Int32FromUint8((@unsafe.Pointer.To<Tifnamemap>((@unsafe.Pointer)map1)).Value.Fnamelen) == namelen && Xmemcmp(tls, map1 + 9, rta + UintptrFromInt64(4), Uint64FromInt32(namelen)) == 0) {
+            var evalᴛ1 = Uint32FromInt32(index);
+            if ((@unsafe.Pointer.To<Tifnamemap>((@unsafe.Pointer)map1)).Value.Findex == evalᴛ1 && Int32FromUint8((@unsafe.Pointer.To<Tifnamemap>((@unsafe.Pointer)map1)).Value.Fnamelen) == namelen && Xmemcmp(tls, map1 + 9, rta + UintptrFromInt64(4), Uint64FromInt32(namelen)) == 0) {
                 return 0;
             }
             i = (@unsafe.Pointer.To<Tifnamemap>((@unsafe.Pointer)map1)).Value.Fhash_next;
@@ -122656,9 +123969,9 @@ internal static int32 /*r*/ _netlink_msg_to_nameindex(ж<TLS> tls, uintptr pctx,
         (@unsafe.Pointer.To<Tifnamemap>((@unsafe.Pointer)map1)).Value.Findex = Uint32FromInt32(index);
         (@unsafe.Pointer.To<Tifnamemap>((@unsafe.Pointer)map1)).Value.Fnamelen = Uint8FromInt32(namelen);
         Xmemcpy(tls, map1 + 9, rta + UintptrFromInt64(4), Uint64FromInt32(namelen));
-        var evalᴛ1 = __ccgo_ptr(ctx + 8);
-        var evalᴛ2 = Uint32FromInt32(namelen + (int32)1);
-        (@unsafe.Pointer.To<uint32>(evalᴛ1)).Value += evalᴛ2;
+        var evalᴛ2 = __ccgo_ptr(ctx + 8);
+        var evalᴛ3 = Uint32FromInt32(namelen + (int32)1);
+        (@unsafe.Pointer.To<uint32>(evalᴛ2)).Value += evalᴛ3;
         (@unsafe.Pointer.To<Tifnameindexctx>((@unsafe.Pointer)ctx)).Value.Fnum = (@unsafe.Pointer.To<Tifnameindexctx>((@unsafe.Pointer)ctx)).Value.Fnum + 1;
         (@unsafe.Pointer.To<Tifnamemap>((@unsafe.Pointer)map1)).Value.Fhash_next = ~@unsafe.Pointer.To<uint32>(__ccgo_ptr(ctx + 24 + (uintptr)bucket * 4));
         (@unsafe.Pointer.To<uint32>(__ccgo_ptr(ctx + 24 + (uintptr)bucket * 4))).Value = (@unsafe.Pointer.To<Tifnameindexctx>((@unsafe.Pointer)ctx)).Value.Fnum;
@@ -124455,10 +125768,19 @@ internal static int32 /*r1*/ ___netlink_enumerate(ж<TLS> tls, int32 fd, uint32 
     _ = ret;
     Xmemset(tls, bp, 0, (uint64)20);
     (@unsafe.Pointer.To<___netlink_enumerate__ᴛ1>(__ccgo_ptr(bp)).nilcheck().Reinterpret<___netlink_enumerate__ᴛ1, ___netlink_enumerate__ᴛ1_Freq>()).Value.Fnlh.Fnlmsg_len = (uint32)20;
-    (@unsafe.Pointer.To<___netlink_enumerate__ᴛ1>(__ccgo_ptr(bp)).nilcheck().Reinterpret<___netlink_enumerate__ᴛ1, ___netlink_enumerate__ᴛ1_Freq>()).Value.Fnlh.Fnlmsg_type = Uint16FromInt32(type1);
-    (@unsafe.Pointer.To<___netlink_enumerate__ᴛ1>(__ccgo_ptr(bp)).nilcheck().Reinterpret<___netlink_enumerate__ᴛ1, ___netlink_enumerate__ᴛ1_Freq>()).Value.Fnlh.Fnlmsg_flags = Uint16FromInt32(Int32FromInt32(NLM_F_ROOT) | Int32FromInt32(NLM_F_MATCH) | Int32FromInt32(NLM_F_REQUEST));
+    var evalᴛ1 = __ccgo_ptr(bp);
+    var evalᴛ2 = Uint16FromInt32(type1);
+    (@unsafe.Pointer.To<___netlink_enumerate__ᴛ1>(evalᴛ1).nilcheck().Reinterpret<___netlink_enumerate__ᴛ1, ___netlink_enumerate__ᴛ1_Freq>()).Value.Fnlh.Fnlmsg_type = evalᴛ2;
+    var evalᴛ3 = __ccgo_ptr(bp);
+    var evalᴛ4 = Int32FromInt32(NLM_F_ROOT);
+    var evalᴛ5 = Int32FromInt32(NLM_F_MATCH);
+    var evalᴛ6 = Int32FromInt32(NLM_F_REQUEST);
+    var evalᴛ7 = Uint16FromInt32(evalᴛ4 | evalᴛ5 | evalᴛ6);
+    (@unsafe.Pointer.To<___netlink_enumerate__ᴛ1>(evalᴛ3).nilcheck().Reinterpret<___netlink_enumerate__ᴛ1, ___netlink_enumerate__ᴛ1_Freq>()).Value.Fnlh.Fnlmsg_flags = evalᴛ7;
     (@unsafe.Pointer.To<___netlink_enumerate__ᴛ1>(__ccgo_ptr(bp)).nilcheck().Reinterpret<___netlink_enumerate__ᴛ1, ___netlink_enumerate__ᴛ1_Freq>()).Value.Fnlh.Fnlmsg_seq = seq;
-    (@unsafe.Pointer.To<___netlink_enumerate__ᴛ1>(__ccgo_ptr(bp)).nilcheck().Reinterpret<___netlink_enumerate__ᴛ1, ___netlink_enumerate__ᴛ1_Freq>()).Value.Fg.Frtgen_family = Uint8FromInt32(af);
+    var evalᴛ8 = __ccgo_ptr(bp);
+    var evalᴛ9 = Uint8FromInt32(af);
+    (@unsafe.Pointer.To<___netlink_enumerate__ᴛ1>(evalᴛ8).nilcheck().Reinterpret<___netlink_enumerate__ᴛ1, ___netlink_enumerate__ᴛ1_Freq>()).Value.Fg.Frtgen_family = evalᴛ9;
     r = (int32)Xsend(tls, fd, bp, (uint64)20, 0);
     if (r < 0) {
         r1 = r; goto ᒐdone;
@@ -124485,10 +125807,10 @@ internal static int32 /*r1*/ ___netlink_enumerate(ж<TLS> tls, int32 fd, uint32 
             }
             goto _1;
 _1:;
-            var evalᴛ1 = Uint32FromInt32(3);
-            var evalᴛ2 = Int32FromInt32(3);
-            var evalᴛ3 = Uint32FromInt32(~evalᴛ2);
-            h = h + (uintptr)((Tuint32_t)(((@unsafe.Pointer.To<Tnlmsghdr>((@unsafe.Pointer)h)).Value.Fnlmsg_len + evalᴛ1) & evalᴛ3));
+            var evalᴛ10 = Uint32FromInt32(3);
+            var evalᴛ11 = Int32FromInt32(3);
+            var evalᴛ12 = Uint32FromInt32(~evalᴛ11);
+            h = h + (uintptr)((Tuint32_t)(((@unsafe.Pointer.To<Tnlmsghdr>((@unsafe.Pointer)h)).Value.Fnlmsg_len + evalᴛ10) & evalᴛ12));
         }
     }
 } catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } ᒐdone: return r1; }
@@ -125103,16 +126425,16 @@ _5:;
         last = cmsg;
         goto _1;
 _1:;
-        if ((uint64)(@unsafe.Pointer.To<Tcmsghdr>((@unsafe.Pointer)cmsg)).Value.Fcmsg_len < (uint64)16 || (((uint64)(@unsafe.Pointer.To<Tcmsghdr>((@unsafe.Pointer)cmsg)).Value.Fcmsg_len + (uint64)8 - (uint64)1) & Uint64FromInt64(~Int64FromUint64(Uint64FromInt64(8) - Uint64FromInt32(1)))) + (uint64)16 >= Uint64FromInt64((int64)((@unsafe.Pointer.To<Tmsghdr>((@unsafe.Pointer)msg)).Value.Fmsg_control + (uintptr)(@unsafe.Pointer.To<Tmsghdr>((@unsafe.Pointer)msg)).Value.Fmsg_controllen) - (int64)cmsg)) {
+        if ((uint64)(@unsafe.Pointer.To<Tcmsghdr>((@unsafe.Pointer)cmsg)).Value.Fcmsg_len < (uint64)16 || ((Uint64FromInt64(8)) is var evalᴛ1 && (Uint64FromInt32(1)) is var evalᴛ2 && (Int64FromUint64(evalᴛ1 - evalᴛ2)) is var evalᴛ3 && (Uint64FromInt64(~evalᴛ3)) is var evalᴛ4 && (Uint64FromInt64((int64)((@unsafe.Pointer.To<Tmsghdr>((@unsafe.Pointer)msg)).Value.Fmsg_control + (uintptr)(@unsafe.Pointer.To<Tmsghdr>((@unsafe.Pointer)msg)).Value.Fmsg_controllen) - (int64)cmsg)) is var evalᴛ5 && (((uint64)(@unsafe.Pointer.To<Tcmsghdr>((@unsafe.Pointer)cmsg)).Value.Fcmsg_len + (uint64)8 - (uint64)1) & evalᴛ4) + (uint64)16 >= evalᴛ5)) {
             v2 = (uintptr)0;
         } else {
-            var evalᴛ1 = Uint64FromInt64(8);
-            var evalᴛ2 = Uint64FromInt32(1);
-            var evalᴛ3 = Uint64FromInt64(8);
-            var evalᴛ4 = Uint64FromInt32(1);
-            var evalᴛ5 = Int64FromUint64(evalᴛ3 - evalᴛ4);
-            var evalᴛ6 = Uint64FromInt64(~evalᴛ5);
-            v2 = cmsg + (uintptr)(((uint64)(@unsafe.Pointer.To<Tcmsghdr>((@unsafe.Pointer)cmsg)).Value.Fcmsg_len + evalᴛ1 - evalᴛ2) & evalᴛ6);
+            var evalᴛ6 = Uint64FromInt64(8);
+            var evalᴛ7 = Uint64FromInt32(1);
+            var evalᴛ8 = Uint64FromInt64(8);
+            var evalᴛ9 = Uint64FromInt32(1);
+            var evalᴛ10 = Int64FromUint64(evalᴛ8 - evalᴛ9);
+            var evalᴛ11 = Uint64FromInt64(~evalᴛ10);
+            v2 = cmsg + (uintptr)(((uint64)(@unsafe.Pointer.To<Tcmsghdr>((@unsafe.Pointer)cmsg)).Value.Fcmsg_len + evalᴛ6 - evalᴛ7) & evalᴛ11);
         }
         cmsg = v2;
     }
@@ -125124,27 +126446,27 @@ _1:;
         return;
     }
     v2 = msg + 40;
-    var evalᴛ7 = Uint64FromInt64(16);
-    var evalᴛ8 = Uint64FromInt64(8);
-    var evalᴛ9 = Uint64FromInt32(1);
-    var evalᴛ10 = Uint64FromInt64(8);
-    var evalᴛ11 = Uint64FromInt32(1);
     var evalᴛ12 = Uint64FromInt64(16);
     var evalᴛ13 = Uint64FromInt64(8);
     var evalᴛ14 = Uint64FromInt32(1);
     var evalᴛ15 = Uint64FromInt64(8);
     var evalᴛ16 = Uint64FromInt32(1);
-    (@unsafe.Pointer.To<Tsocklen_t>((@unsafe.Pointer)v2)).Value = (Tsocklen_t)((uint64)(~@unsafe.Pointer.To<Tsocklen_t>((@unsafe.Pointer)v2)) + (((evalᴛ7 + evalᴛ8 - evalᴛ9) & ~(evalᴛ10 - evalᴛ11)) + ((evalᴛ12 + evalᴛ13 - evalᴛ14) & ~(evalᴛ15 - evalᴛ16))));
-    if ((uint64)(@unsafe.Pointer.To<Tcmsghdr>((@unsafe.Pointer)last)).Value.Fcmsg_len < (uint64)16 || (((uint64)(@unsafe.Pointer.To<Tcmsghdr>((@unsafe.Pointer)last)).Value.Fcmsg_len + (uint64)8 - (uint64)1) & Uint64FromInt64(~Int64FromUint64(Uint64FromInt64(8) - Uint64FromInt32(1)))) + (uint64)16 >= Uint64FromInt64((int64)((@unsafe.Pointer.To<Tmsghdr>((@unsafe.Pointer)msg)).Value.Fmsg_control + (uintptr)(@unsafe.Pointer.To<Tmsghdr>((@unsafe.Pointer)msg)).Value.Fmsg_controllen) - (int64)last)) {
+    var evalᴛ17 = Uint64FromInt64(16);
+    var evalᴛ18 = Uint64FromInt64(8);
+    var evalᴛ19 = Uint64FromInt32(1);
+    var evalᴛ20 = Uint64FromInt64(8);
+    var evalᴛ21 = Uint64FromInt32(1);
+    (@unsafe.Pointer.To<Tsocklen_t>((@unsafe.Pointer)v2)).Value = (Tsocklen_t)((uint64)(~@unsafe.Pointer.To<Tsocklen_t>((@unsafe.Pointer)v2)) + (((evalᴛ12 + evalᴛ13 - evalᴛ14) & ~(evalᴛ15 - evalᴛ16)) + ((evalᴛ17 + evalᴛ18 - evalᴛ19) & ~(evalᴛ20 - evalᴛ21))));
+    if ((uint64)(@unsafe.Pointer.To<Tcmsghdr>((@unsafe.Pointer)last)).Value.Fcmsg_len < (uint64)16 || ((Uint64FromInt64(8)) is var evalᴛ22 && (Uint64FromInt32(1)) is var evalᴛ23 && (Int64FromUint64(evalᴛ22 - evalᴛ23)) is var evalᴛ24 && (Uint64FromInt64(~evalᴛ24)) is var evalᴛ25 && (Uint64FromInt64((int64)((@unsafe.Pointer.To<Tmsghdr>((@unsafe.Pointer)msg)).Value.Fmsg_control + (uintptr)(@unsafe.Pointer.To<Tmsghdr>((@unsafe.Pointer)msg)).Value.Fmsg_controllen) - (int64)last)) is var evalᴛ26 && (((uint64)(@unsafe.Pointer.To<Tcmsghdr>((@unsafe.Pointer)last)).Value.Fcmsg_len + (uint64)8 - (uint64)1) & evalᴛ25) + (uint64)16 >= evalᴛ26)) {
         v2 = (uintptr)0;
     } else {
-        var evalᴛ17 = Uint64FromInt64(8);
-        var evalᴛ18 = Uint64FromInt32(1);
-        var evalᴛ19 = Uint64FromInt64(8);
-        var evalᴛ20 = Uint64FromInt32(1);
-        var evalᴛ21 = Int64FromUint64(evalᴛ19 - evalᴛ20);
-        var evalᴛ22 = Uint64FromInt64(~evalᴛ21);
-        v2 = last + (uintptr)(((uint64)(@unsafe.Pointer.To<Tcmsghdr>((@unsafe.Pointer)last)).Value.Fcmsg_len + evalᴛ17 - evalᴛ18) & evalᴛ22);
+        var evalᴛ27 = Uint64FromInt64(8);
+        var evalᴛ28 = Uint64FromInt32(1);
+        var evalᴛ29 = Uint64FromInt64(8);
+        var evalᴛ30 = Uint64FromInt32(1);
+        var evalᴛ31 = Int64FromUint64(evalᴛ29 - evalᴛ30);
+        var evalᴛ32 = Uint64FromInt64(~evalᴛ31);
+        v2 = last + (uintptr)(((uint64)(@unsafe.Pointer.To<Tcmsghdr>((@unsafe.Pointer)last)).Value.Fcmsg_len + evalᴛ27 - evalᴛ28) & evalᴛ32);
     }
     cmsg = v2;
     (@unsafe.Pointer.To<Tcmsghdr>((@unsafe.Pointer)cmsg)).Value.Fcmsg_level = (int32)SOL_SOCKET;
@@ -126071,7 +127393,7 @@ public static partial int32 /*r*/ X__get_resolv_conf(ж<TLS> tls, uintptr conf, 
 
     }
     while (Xfgets(tls, bp, (int32)256, f) != 0) {
-        if (!(Xstrchr(tls, bp, (int32)'\n') != 0) && !(((@unsafe.Pointer.To<TFILE>((@unsafe.Pointer)f)).Value.Fflags & Uint32FromInt32(F_EOF)) != 0)) {
+        if (!(Xstrchr(tls, bp, (int32)'\n') != 0) && ((Uint32FromInt32(F_EOF)) is var evalᴛ1 && !(((@unsafe.Pointer.To<TFILE>((@unsafe.Pointer)f)).Value.Fflags & evalᴛ1) != 0))) {
             for (var cond = true; cond; cond = c != (int32)'\n' && c != -(int32)1) {
                 c = Xgetc(tls, f);
             }
@@ -126317,16 +127639,16 @@ public static partial Tssize_t /*r1*/ Xsendmsg(ж<TLS> tls, int32 fd, uintptr ms
                 (@unsafe.Pointer.To<Tcmsghdr>((@unsafe.Pointer)c1)).Value.F__pad1 = 0;
                 goto _2;
 _2:;
-                if ((uint64)(@unsafe.Pointer.To<Tcmsghdr>((@unsafe.Pointer)c1)).Value.Fcmsg_len < (uint64)16 || (((uint64)(@unsafe.Pointer.To<Tcmsghdr>((@unsafe.Pointer)c1)).Value.Fcmsg_len + (uint64)8 - (uint64)1) & Uint64FromInt64(~Int64FromUint64(Uint64FromInt64(8) - Uint64FromInt32(1)))) + (uint64)16 >= Uint64FromInt64((int64)((@unsafe.Pointer.To<Tmsghdr>((@unsafe.Pointer)bp)).Value.Fmsg_control + (uintptr)(@unsafe.Pointer.To<Tmsghdr>((@unsafe.Pointer)bp)).Value.Fmsg_controllen) - (int64)c1)) {
+                if ((uint64)(@unsafe.Pointer.To<Tcmsghdr>((@unsafe.Pointer)c1)).Value.Fcmsg_len < (uint64)16 || ((Uint64FromInt64(8)) is var evalᴛ3 && (Uint64FromInt32(1)) is var evalᴛ4 && (Int64FromUint64(evalᴛ3 - evalᴛ4)) is var evalᴛ5 && (Uint64FromInt64(~evalᴛ5)) is var evalᴛ6 && (Uint64FromInt64((int64)((@unsafe.Pointer.To<Tmsghdr>((@unsafe.Pointer)bp)).Value.Fmsg_control + (uintptr)(@unsafe.Pointer.To<Tmsghdr>((@unsafe.Pointer)bp)).Value.Fmsg_controllen) - (int64)c1)) is var evalᴛ7 && (((uint64)(@unsafe.Pointer.To<Tcmsghdr>((@unsafe.Pointer)c1)).Value.Fcmsg_len + (uint64)8 - (uint64)1) & evalᴛ6) + (uint64)16 >= evalᴛ7)) {
                     v3 = (uintptr)0;
                 } else {
-                    var evalᴛ3 = Uint64FromInt64(8);
-                    var evalᴛ4 = Uint64FromInt32(1);
-                    var evalᴛ5 = Uint64FromInt64(8);
-                    var evalᴛ6 = Uint64FromInt32(1);
-                    var evalᴛ7 = Int64FromUint64(evalᴛ5 - evalᴛ6);
-                    var evalᴛ8 = Uint64FromInt64(~evalᴛ7);
-                    v3 = c1 + (uintptr)(((uint64)(@unsafe.Pointer.To<Tcmsghdr>((@unsafe.Pointer)c1)).Value.Fcmsg_len + evalᴛ3 - evalᴛ4) & evalᴛ8);
+                    var evalᴛ8 = Uint64FromInt64(8);
+                    var evalᴛ9 = Uint64FromInt32(1);
+                    var evalᴛ10 = Uint64FromInt64(8);
+                    var evalᴛ11 = Uint64FromInt32(1);
+                    var evalᴛ12 = Int64FromUint64(evalᴛ10 - evalᴛ11);
+                    var evalᴛ13 = Uint64FromInt64(~evalᴛ12);
+                    v3 = c1 + (uintptr)(((uint64)(@unsafe.Pointer.To<Tcmsghdr>((@unsafe.Pointer)c1)).Value.Fcmsg_len + evalᴛ8 - evalᴛ9) & evalᴛ13);
                 }
                 c1 = v3;
             }
@@ -127128,7 +128450,8 @@ _9:;
         (@unsafe.Pointer.To<Tgroup>((@unsafe.Pointer)gr)).Value.Fgr_passwd = (@unsafe.Pointer.To<Tgroup>((@unsafe.Pointer)gr)).Value.Fgr_name + (uintptr)@unsafe.Pointer.ElementRef<Tint32_t>(evalᴛ12, (int32)GRNAMELEN, 6);
         (@unsafe.Pointer.To<Tgroup>((@unsafe.Pointer)gr)).Value.Fgr_gid = Uint32FromInt32(@unsafe.Pointer.ElementRef<Tint32_t>(__ccgo_ptr(bp + 4), (int32)GRGID, 6));
         (@unsafe.Pointer.To<Tgroup>((@unsafe.Pointer)gr)).Value.Fgr_mem = ~@unsafe.Pointer.To<uintptr>(__ccgo_ptr(mem));
-        if (~@unsafe.Pointer.To<int8>(__ccgo_ptr((@unsafe.Pointer.To<Tgroup>((@unsafe.Pointer)gr)).Value.Fgr_passwd + (uintptr)(-Int32FromInt32(1)))) != 0 || ~@unsafe.Pointer.To<int8>(__ccgo_ptr((@unsafe.Pointer.To<Tgroup>((@unsafe.Pointer)gr)).Value.Fgr_passwd + (uintptr)(@unsafe.Pointer.ElementRef<Tint32_t>(__ccgo_ptr(bp + 4), (int32)GRPASSWDLEN, 6) - (int32)1))) != 0) {
+        var evalᴛ13 = Int32FromInt32(1);
+        if (~@unsafe.Pointer.To<int8>(__ccgo_ptr((@unsafe.Pointer.To<Tgroup>((@unsafe.Pointer)gr)).Value.Fgr_passwd + (uintptr)(-evalᴛ13))) != 0 || ((__ccgo_ptr(bp + 4)) is var evalᴛ14 && ~@unsafe.Pointer.To<int8>(__ccgo_ptr((@unsafe.Pointer.To<Tgroup>((@unsafe.Pointer)gr)).Value.Fgr_passwd + (uintptr)(@unsafe.Pointer.ElementRef<Tint32_t>(evalᴛ14, (int32)GRPASSWDLEN, 6) - (int32)1))) != 0)) {
             rv = (int32)EIO;
             goto cleanup_f;
         }
@@ -127170,7 +128493,7 @@ internal static int32 /*r*/ _getgr_r(ж<TLS> tls, uintptr name, Tgid_t gid, uint
     rv = 0;
     _pthread_setcancelstate(ref (tls).DerefOrNull(), (int32)PTHREAD_CANCEL_DISABLE, bp + 32);
     rv = X__getgr_a(tls, name, gid, gr, bp, bp + 8, bp + 16, bp + 24, res);
-    if (~@unsafe.Pointer.To<uintptr>(__ccgo_ptr(res)) != 0 && size < ~@unsafe.Pointer.To<Tsize_t>(__ccgo_ptr(bp + 8)) + (~@unsafe.Pointer.To<Tsize_t>(__ccgo_ptr(bp + 24)) + (uint64)1) * (uint64)8 + (uint64)32) {
+    if (~@unsafe.Pointer.To<uintptr>(__ccgo_ptr(res)) != 0 && ((__ccgo_ptr(bp + 8)) is var evalᴛ1 && (__ccgo_ptr(bp + 24)) is var evalᴛ2 && size < ~@unsafe.Pointer.To<Tsize_t>(evalᴛ1) + (~@unsafe.Pointer.To<Tsize_t>(evalᴛ2) + (uint64)1) * (uint64)8 + (uint64)32)) {
         (@unsafe.Pointer.To<uintptr>(__ccgo_ptr(res))).Value = (uintptr)0;
         rv = (int32)ERANGE;
     }
@@ -127178,23 +128501,23 @@ internal static int32 /*r*/ _getgr_r(ж<TLS> tls, uintptr name, Tgid_t gid, uint
         buf = buf + (uintptr)(((uint64)16 - (uint64)buf) % (uint64)16);
         (@unsafe.Pointer.To<Tgroup>((@unsafe.Pointer)gr)).Value.Fgr_mem = buf;
         buf = buf + (uintptr)((~@unsafe.Pointer.To<Tsize_t>(__ccgo_ptr(bp + 24)) + (uint64)1) * (uint64)8);
-        var evalᴛ1 = __ccgo_ptr(bp);
-        var evalᴛ2 = __ccgo_ptr(bp + 8);
-        Xmemcpy(tls, buf, ~@unsafe.Pointer.To<uintptr>(evalᴛ1), ~@unsafe.Pointer.To<Tsize_t>(evalᴛ2));
         var evalᴛ3 = __ccgo_ptr(bp);
-        (@unsafe.Pointer.To<Tgroup>((@unsafe.Pointer)gr)).Value.Fgr_name = (uintptr)((int64)(@unsafe.Pointer.To<Tgroup>((@unsafe.Pointer)gr)).Value.Fgr_name - (int64)(~@unsafe.Pointer.To<uintptr>(evalᴛ3))) + buf;
-        var evalᴛ4 = __ccgo_ptr(bp);
-        (@unsafe.Pointer.To<Tgroup>((@unsafe.Pointer)gr)).Value.Fgr_passwd = (uintptr)((int64)(@unsafe.Pointer.To<Tgroup>((@unsafe.Pointer)gr)).Value.Fgr_passwd - (int64)(~@unsafe.Pointer.To<uintptr>(evalᴛ4))) + buf;
+        var evalᴛ4 = __ccgo_ptr(bp + 8);
+        Xmemcpy(tls, buf, ~@unsafe.Pointer.To<uintptr>(evalᴛ3), ~@unsafe.Pointer.To<Tsize_t>(evalᴛ4));
+        var evalᴛ5 = __ccgo_ptr(bp);
+        (@unsafe.Pointer.To<Tgroup>((@unsafe.Pointer)gr)).Value.Fgr_name = (uintptr)((int64)(@unsafe.Pointer.To<Tgroup>((@unsafe.Pointer)gr)).Value.Fgr_name - (int64)(~@unsafe.Pointer.To<uintptr>(evalᴛ5))) + buf;
+        var evalᴛ6 = __ccgo_ptr(bp);
+        (@unsafe.Pointer.To<Tgroup>((@unsafe.Pointer)gr)).Value.Fgr_passwd = (uintptr)((int64)(@unsafe.Pointer.To<Tgroup>((@unsafe.Pointer)gr)).Value.Fgr_passwd - (int64)(~@unsafe.Pointer.To<uintptr>(evalᴛ6))) + buf;
         i = (uint64)0;
         for (;;) {
             if (!(~@unsafe.Pointer.To<uintptr>(__ccgo_ptr(~@unsafe.Pointer.To<uintptr>(__ccgo_ptr(bp + 16)) + (uintptr)i * 8)) != 0)) {
                 break;
             }
-            var evalᴛ5 = __ccgo_ptr((@unsafe.Pointer.To<Tgroup>((@unsafe.Pointer)gr)).Value.Fgr_mem + (uintptr)i * 8);
-            var evalᴛ6 = __ccgo_ptr(bp + 16);
-            var evalᴛ7 = __ccgo_ptr(~@unsafe.Pointer.To<uintptr>(evalᴛ6) + (uintptr)i * 8);
-            var evalᴛ8 = __ccgo_ptr(bp);
-            (@unsafe.Pointer.To<uintptr>(evalᴛ5)).Value = (uintptr)((int64)(~@unsafe.Pointer.To<uintptr>(evalᴛ7)) - (int64)(~@unsafe.Pointer.To<uintptr>(evalᴛ8))) + buf;
+            var evalᴛ7 = __ccgo_ptr((@unsafe.Pointer.To<Tgroup>((@unsafe.Pointer)gr)).Value.Fgr_mem + (uintptr)i * 8);
+            var evalᴛ8 = __ccgo_ptr(bp + 16);
+            var evalᴛ9 = __ccgo_ptr(~@unsafe.Pointer.To<uintptr>(evalᴛ8) + (uintptr)i * 8);
+            var evalᴛ10 = __ccgo_ptr(bp);
+            (@unsafe.Pointer.To<uintptr>(evalᴛ7)).Value = (uintptr)((int64)(~@unsafe.Pointer.To<uintptr>(evalᴛ9)) - (int64)(~@unsafe.Pointer.To<uintptr>(evalᴛ10))) + buf;
             goto _1;
 _1:;
             i = i + 1;
@@ -127776,7 +129099,8 @@ public static partial int32 /*r*/ X__getpw_a(ж<TLS> tls, uintptr name, Tuid_t u
         (@unsafe.Pointer.To<Tpasswd>((@unsafe.Pointer)pw)).Value.Fpw_shell = (@unsafe.Pointer.To<Tpasswd>((@unsafe.Pointer)pw)).Value.Fpw_dir + (uintptr)@unsafe.Pointer.ElementRef<Tint32_t>(evalᴛ14, (int32)PWDIRLEN, 9);
         (@unsafe.Pointer.To<Tpasswd>((@unsafe.Pointer)pw)).Value.Fpw_uid = Uint32FromInt32(@unsafe.Pointer.ElementRef<Tint32_t>(__ccgo_ptr(bp + 8), (int32)PWUID, 9));
         (@unsafe.Pointer.To<Tpasswd>((@unsafe.Pointer)pw)).Value.Fpw_gid = Uint32FromInt32(@unsafe.Pointer.ElementRef<Tint32_t>(__ccgo_ptr(bp + 8), (int32)PWGID, 9));
-        if (~@unsafe.Pointer.To<int8>(__ccgo_ptr((@unsafe.Pointer.To<Tpasswd>((@unsafe.Pointer)pw)).Value.Fpw_passwd + (uintptr)(-Int32FromInt32(1)))) != 0 || ~@unsafe.Pointer.To<int8>(__ccgo_ptr((@unsafe.Pointer.To<Tpasswd>((@unsafe.Pointer)pw)).Value.Fpw_gecos + (uintptr)(-Int32FromInt32(1)))) != 0 || ~@unsafe.Pointer.To<int8>(__ccgo_ptr((@unsafe.Pointer.To<Tpasswd>((@unsafe.Pointer)pw)).Value.Fpw_dir + (uintptr)(-Int32FromInt32(1)))) != 0 || ~@unsafe.Pointer.To<int8>(__ccgo_ptr((@unsafe.Pointer.To<Tpasswd>((@unsafe.Pointer)pw)).Value.Fpw_shell + (uintptr)(@unsafe.Pointer.ElementRef<Tint32_t>(__ccgo_ptr(bp + 8), (int32)PWSHELLLEN, 9) - (int32)1))) != 0) {
+        var evalᴛ15 = Int32FromInt32(1);
+        if (~@unsafe.Pointer.To<int8>(__ccgo_ptr((@unsafe.Pointer.To<Tpasswd>((@unsafe.Pointer)pw)).Value.Fpw_passwd + (uintptr)(-evalᴛ15))) != 0 || ((Int32FromInt32(1)) is var evalᴛ16 && ~@unsafe.Pointer.To<int8>(__ccgo_ptr((@unsafe.Pointer.To<Tpasswd>((@unsafe.Pointer)pw)).Value.Fpw_gecos + (uintptr)(-evalᴛ16))) != 0) || ((Int32FromInt32(1)) is var evalᴛ17 && ~@unsafe.Pointer.To<int8>(__ccgo_ptr((@unsafe.Pointer.To<Tpasswd>((@unsafe.Pointer)pw)).Value.Fpw_dir + (uintptr)(-evalᴛ17))) != 0) || ((__ccgo_ptr(bp + 8)) is var evalᴛ18 && ~@unsafe.Pointer.To<int8>(__ccgo_ptr((@unsafe.Pointer.To<Tpasswd>((@unsafe.Pointer)pw)).Value.Fpw_shell + (uintptr)(@unsafe.Pointer.ElementRef<Tint32_t>(evalᴛ18, (int32)PWSHELLLEN, 9) - (int32)1))) != 0)) {
             rv = (int32)EIO;
             goto cleanup_f;
         }
@@ -128196,11 +129520,11 @@ retry:;
                 if (!(i < Uint64FromInt64(12) / Uint64FromInt64(4))) {
                     break;
                 }
-                v3 = Uint32FromInt32(@unsafe.Pointer.ElementRef<Tint32_t>(__ccgo_ptr(bp + 32), (nint)(i), 3));
+                v3 = Uint32FromInt32(@unsafe.Pointer.ElementRef<Tint32_t>(__ccgo_ptr(bp + 32), i, 3));
                 v4 = (Tuint32_t)((Tuint32_t)((Tuint32_t)(v3 >> (int)((int32)24) | (Tuint32_t)(v3 >> (int)((int32)8) & (uint32)0xff00)) | (Tuint32_t)(v3 << (int)((int32)8) & (uint32)0xff0000)) | v3 << (int)((int32)24));
                 goto _5;
 _5:
-                @unsafe.Pointer.ElementRef<Tint32_t>(__ccgo_ptr(bp + 32), (nint)(i), 3) = Int32FromUint32(v4);
+                @unsafe.Pointer.ElementRef<Tint32_t>(__ccgo_ptr(bp + 32), i, 3) = Int32FromUint32(v4);
                 goto _2;
 _2:;
                 i = i + 1;
@@ -129745,7 +131069,12 @@ internal static int32 /*r*/ _match_bracket(ж<TLS> tls, uintptr p, int32 k, int3
             var evalᴛ1 = __ccgo_ptr(bp);
             var evalᴛ2 = __ccgo_ptr(bp + 4);
             if (~@unsafe.Pointer.To<Twchar_t>(evalᴛ1) <= ~@unsafe.Pointer.To<Twchar_t>(evalᴛ2)) {
-                if (Uint32FromInt32(k) - Uint32FromInt32(~@unsafe.Pointer.To<Twchar_t>(__ccgo_ptr(bp))) <= Uint32FromInt32(~@unsafe.Pointer.To<Twchar_t>(__ccgo_ptr(bp + 4)) - ~@unsafe.Pointer.To<Twchar_t>(__ccgo_ptr(bp))) || Uint32FromInt32(kfold) - Uint32FromInt32(~@unsafe.Pointer.To<Twchar_t>(__ccgo_ptr(bp))) <= Uint32FromInt32(~@unsafe.Pointer.To<Twchar_t>(__ccgo_ptr(bp + 4)) - ~@unsafe.Pointer.To<Twchar_t>(__ccgo_ptr(bp)))) {
+                var evalᴛ3 = Uint32FromInt32(k);
+                var evalᴛ4 = __ccgo_ptr(bp);
+                var evalᴛ5 = Uint32FromInt32(~@unsafe.Pointer.To<Twchar_t>(evalᴛ4));
+                var evalᴛ6 = __ccgo_ptr(bp + 4);
+                var evalᴛ7 = __ccgo_ptr(bp);
+                if (evalᴛ3 - evalᴛ5 <= Uint32FromInt32(~@unsafe.Pointer.To<Twchar_t>(evalᴛ6) - ~@unsafe.Pointer.To<Twchar_t>(evalᴛ7)) || ((Uint32FromInt32(kfold)) is var evalᴛ8 && (__ccgo_ptr(bp)) is var evalᴛ9 && (Uint32FromInt32(~@unsafe.Pointer.To<Twchar_t>(evalᴛ9))) is var evalᴛ10 && (__ccgo_ptr(bp + 4)) is var evalᴛ11 && (__ccgo_ptr(bp)) is var evalᴛ12 && evalᴛ8 - evalᴛ10 <= Uint32FromInt32(~@unsafe.Pointer.To<Twchar_t>(evalᴛ11) - ~@unsafe.Pointer.To<Twchar_t>(evalᴛ12)))) {
                     r = BoolInt32(!(inv != 0)); goto ᒐdone;
                 }
             }
@@ -130244,7 +131573,7 @@ _3:;
             }
         }
         if (!(type1 != 0) && Xlstat(tls, buf, bp) != 0) {
-            if (~@unsafe.Pointer.To<int32>(__ccgo_ptr(X__errno_location(tls))) != (int32)ENOENT && (GoFuncCookie.Func<Func<ж<TLS>, uintptr, int32, int32>>(__ccgo_fp_errfunc)(tls, buf, ~@unsafe.Pointer.To<int32>(__ccgo_ptr(X__errno_location(tls)))) != 0 || (flags & (int32)GLOB_ERR) != 0)) {
+            if (~@unsafe.Pointer.To<int32>(__ccgo_ptr(X__errno_location(tls))) != (int32)ENOENT && (((X__errno_location(tls)) is var evalᴛ1 && (__ccgo_ptr(evalᴛ1)) is var evalᴛ2 && GoFuncCookie.Func<Func<ж<TLS>, uintptr, int32, int32>>(__ccgo_fp_errfunc)(tls, buf, ~@unsafe.Pointer.To<int32>(evalᴛ2)) != 0) || (flags & (int32)GLOB_ERR) != 0)) {
                 r1 = (int32)GLOB_ABORTED; goto ᒐdone;
             }
             r1 = 0; goto ᒐdone;
@@ -130278,7 +131607,9 @@ _6:;
     }
     dir = Xopendir(tls, v2);
     if (!(dir != 0)) {
-        if (GoFuncCookie.Func<Func<ж<TLS>, uintptr, int32, int32>>(__ccgo_fp_errfunc)(tls, buf, ~@unsafe.Pointer.To<int32>(__ccgo_ptr(X__errno_location(tls)))) != 0 || (flags & (int32)GLOB_ERR) != 0) {
+        var evalᴛ3 = X__errno_location(tls);
+        var evalᴛ4 = __ccgo_ptr(evalᴛ3);
+        if (GoFuncCookie.Func<Func<ж<TLS>, uintptr, int32, int32>>(__ccgo_fp_errfunc)(tls, buf, ~@unsafe.Pointer.To<int32>(evalᴛ4)) != 0 || (flags & (int32)GLOB_ERR) != 0) {
             r1 = (int32)GLOB_ABORTED; goto ᒐdone;
         }
         r1 = 0; goto ᒐdone;
@@ -130338,7 +131669,7 @@ _6:;
         (@unsafe.Pointer.To<int8>(__ccgo_ptr(p2))).Value = saved_sep;
     }
     Xclosedir(tls, dir);
-    if (readerr != 0 && (GoFuncCookie.Func<Func<ж<TLS>, uintptr, int32, int32>>(__ccgo_fp_errfunc)(tls, buf, ~@unsafe.Pointer.To<int32>(__ccgo_ptr(X__errno_location(tls)))) != 0 || (flags & (int32)GLOB_ERR) != 0)) {
+    if (readerr != 0 && (((X__errno_location(tls)) is var evalᴛ5 && (__ccgo_ptr(evalᴛ5)) is var evalᴛ6 && GoFuncCookie.Func<Func<ж<TLS>, uintptr, int32, int32>>(__ccgo_fp_errfunc)(tls, buf, ~@unsafe.Pointer.To<int32>(evalᴛ6)) != 0) || (flags & (int32)GLOB_ERR) != 0)) {
         r1 = (int32)GLOB_ABORTED; goto ᒐdone;
     }
     (@unsafe.Pointer.To<int32>(__ccgo_ptr(X__errno_location(tls)))).Value = old_errno;
@@ -131067,7 +132398,7 @@ internal static uintptr /*r*/ _tre_expand_macro(ref TLS tls, uintptr s) {
     _ = i;
     i = 0;
     for (;;) {
-        if (!(_tre_macros[i].Fc != 0 && (int32)_tre_macros[i].Fc != (int32)(~@unsafe.Pointer.To<int8>(__ccgo_ptr(s))))) {
+        if (!(_tre_macros[i].Fc != 0 && ((__ccgo_ptr(s)) is var evalᴛ1 && (int32)_tre_macros[i].Fc != (int32)(~@unsafe.Pointer.To<int8>(evalᴛ1))))) {
             break;
         }
         goto _1;
@@ -132299,7 +133630,8 @@ _15:;
         switch ((@unsafe.Pointer.To<Ttre_ast_node_t>((@unsafe.Pointer)node)).Value.Ftype1) {
         case var ᴛ when ᴛ == (int32)_LITERAL: {
             lit = (@unsafe.Pointer.To<Ttre_ast_node_t>((@unsafe.Pointer)node)).Value.Fobj;
-            if (!((@unsafe.Pointer.To<Ttre_literal_t>((@unsafe.Pointer)lit)).Value.Fcode_min < Int64FromInt32(0)) || (@unsafe.Pointer.To<Ttre_literal_t>((@unsafe.Pointer)lit)).Value.Fcode_min == (int64)(-(int32)4)) {
+            var evalᴛ5 = Int64FromInt32(0);
+            if (!((@unsafe.Pointer.To<Ttre_literal_t>((@unsafe.Pointer)lit)).Value.Fcode_min < evalᴛ5) || (@unsafe.Pointer.To<Ttre_literal_t>((@unsafe.Pointer)lit)).Value.Fcode_min == (int64)(-(int32)4)) {
                 if (~@unsafe.Pointer.To<int32>(__ccgo_ptr(regset)) >= 0) {
                     if (!(first_pass != 0)) {
                         status = _tre_add_tag_left(tls, mem, node, tag);
@@ -132564,8 +133896,8 @@ _4:;
         minimal = 0;
         node = _tre_stack_pop_voidptr(ref (tls).DerefOrNull(), stack);
         if (first_pass != 0) {
-            var evalᴛ5 = _tre_stack_pop_int(ref (tls).DerefOrNull(), stack);
-            (@unsafe.Pointer.To<Ttre_ast_node_t>((@unsafe.Pointer)node)).Value.Fnum_tags = (@unsafe.Pointer.To<Ttre_ast_node_t>((@unsafe.Pointer)(@unsafe.Pointer.To<Ttre_iteration_t>((@unsafe.Pointer)(@unsafe.Pointer.To<Ttre_ast_node_t>((@unsafe.Pointer)node)).Value.Fobj)).Value.Farg)).Value.Fnum_tags + evalᴛ5;
+            var evalᴛ6 = _tre_stack_pop_int(ref (tls).DerefOrNull(), stack);
+            (@unsafe.Pointer.To<Ttre_ast_node_t>((@unsafe.Pointer)node)).Value.Fnum_tags = (@unsafe.Pointer.To<Ttre_ast_node_t>((@unsafe.Pointer)(@unsafe.Pointer.To<Ttre_iteration_t>((@unsafe.Pointer)(@unsafe.Pointer.To<Ttre_ast_node_t>((@unsafe.Pointer)node)).Value.Fobj)).Value.Farg)).Value.Fnum_tags + evalᴛ6;
             minimal_tag = -(int32)1;
         } else {
             minimal = _tre_stack_pop_int(ref (tls).DerefOrNull(), stack);
@@ -132717,7 +134049,8 @@ internal static Treg_errcode_t /*r*/ _tre_copy_ast(ж<TLS> tls, Ttre_mem_t mem, 
                 pos = (@unsafe.Pointer.To<Ttre_literal_t>((@unsafe.Pointer)lit)).Value.Fposition;
                 min = (int32)(@unsafe.Pointer.To<Ttre_literal_t>((@unsafe.Pointer)lit)).Value.Fcode_min;
                 max = (int32)(@unsafe.Pointer.To<Ttre_literal_t>((@unsafe.Pointer)lit)).Value.Fcode_max;
-                if (!((@unsafe.Pointer.To<Ttre_literal_t>((@unsafe.Pointer)lit)).Value.Fcode_min < Int64FromInt32(0)) || (@unsafe.Pointer.To<Ttre_literal_t>((@unsafe.Pointer)lit)).Value.Fcode_min == (int64)(-(int32)4)) {
+                var evalᴛ1 = Int64FromInt32(0);
+                if (!((@unsafe.Pointer.To<Ttre_literal_t>((@unsafe.Pointer)lit)).Value.Fcode_min < evalᴛ1) || (@unsafe.Pointer.To<Ttre_literal_t>((@unsafe.Pointer)lit)).Value.Fcode_min == (int64)(-(int32)4)) {
                     pos = pos + ~@unsafe.Pointer.To<int32>(pos_add);
                     num_copied = num_copied + 1;
                 } else {
@@ -132734,8 +134067,8 @@ internal static Treg_errcode_t /*r*/ _tre_copy_ast(ж<TLS> tls, Ttre_mem_t mem, 
                     }
                 }
                 (@unsafe.Pointer.To<uintptr>(result)).Value = _tre_ast_new_literal(tls, mem, min, max, pos);
-                var evalᴛ1 = UintptrFromInt32(0);
-                if (~@unsafe.Pointer.To<uintptr>(result) == evalᴛ1) {
+                var evalᴛ2 = UintptrFromInt32(0);
+                if (~@unsafe.Pointer.To<uintptr>(result) == evalᴛ2) {
                     status = (int32)REG_ESPACE;
                 } else {
                     p = (@unsafe.Pointer.To<Ttre_ast_node_t>((@unsafe.Pointer)(~@unsafe.Pointer.To<uintptr>(result)))).Value.Fobj;
@@ -132750,8 +134083,8 @@ internal static Treg_errcode_t /*r*/ _tre_copy_ast(ж<TLS> tls, Ttre_mem_t mem, 
             case var ᴛ2 when ᴛ2 == (int32)_UNION: {
                 uni = (@unsafe.Pointer.To<Ttre_ast_node_t>((@unsafe.Pointer)node)).Value.Fobj;
                 (@unsafe.Pointer.To<uintptr>(result)).Value = _tre_ast_new_union(tls, mem, (@unsafe.Pointer.To<Ttre_union_t>((@unsafe.Pointer)uni)).Value.Fleft, (@unsafe.Pointer.To<Ttre_union_t>((@unsafe.Pointer)uni)).Value.Fright);
-                var evalᴛ2 = UintptrFromInt32(0);
-                if (~@unsafe.Pointer.To<uintptr>(result) == evalᴛ2) {
+                var evalᴛ3 = UintptrFromInt32(0);
+                if (~@unsafe.Pointer.To<uintptr>(result) == evalᴛ3) {
                     status = (int32)REG_ESPACE;
                     break;
                 }
@@ -132786,8 +134119,8 @@ internal static Treg_errcode_t /*r*/ _tre_copy_ast(ж<TLS> tls, Ttre_mem_t mem, 
             case var ᴛ2 when ᴛ2 == (int32)_CATENATION: {
                 cat = (@unsafe.Pointer.To<Ttre_ast_node_t>((@unsafe.Pointer)node)).Value.Fobj;
                 (@unsafe.Pointer.To<uintptr>(result)).Value = _tre_ast_new_catenation(tls, mem, (@unsafe.Pointer.To<Ttre_catenation_t>((@unsafe.Pointer)cat)).Value.Fleft, (@unsafe.Pointer.To<Ttre_catenation_t>((@unsafe.Pointer)cat)).Value.Fright);
-                var evalᴛ3 = UintptrFromInt32(0);
-                if (~@unsafe.Pointer.To<uintptr>(result) == evalᴛ3) {
+                var evalᴛ4 = UintptrFromInt32(0);
+                if (~@unsafe.Pointer.To<uintptr>(result) == evalᴛ4) {
                     status = (int32)REG_ESPACE;
                     break;
                 }
@@ -132832,8 +134165,8 @@ internal static Treg_errcode_t /*r*/ _tre_copy_ast(ж<TLS> tls, Ttre_mem_t mem, 
                     break;
                 }
                 (@unsafe.Pointer.To<uintptr>(result)).Value = _tre_ast_new_iter(tls, mem, (@unsafe.Pointer.To<Ttre_iteration_t>((@unsafe.Pointer)iter)).Value.Farg, (@unsafe.Pointer.To<Ttre_iteration_t>((@unsafe.Pointer)iter)).Value.Fmin, (@unsafe.Pointer.To<Ttre_iteration_t>((@unsafe.Pointer)iter)).Value.Fmax, (int32)(uint32)((uint8)(~@unsafe.Pointer.To<uint8>((@unsafe.Pointer)(iter + 16)) & 0x1) >> 0));
-                var evalᴛ4 = UintptrFromInt32(0);
-                if (~@unsafe.Pointer.To<uintptr>(result) == evalᴛ4) {
+                var evalᴛ5 = UintptrFromInt32(0);
+                if (~@unsafe.Pointer.To<uintptr>(result) == evalᴛ5) {
                     status = (int32)REG_ESPACE;
                     break;
                 }
@@ -132921,7 +134254,8 @@ internal static Treg_errcode_t /*r*/ _tre_expand_ast(ж<TLS> tls, Ttre_mem_t mem
             switch ((@unsafe.Pointer.To<Ttre_ast_node_t>((@unsafe.Pointer)node)).Value.Ftype1) {
             case var ᴛ2 when ᴛ2 == (int32)_LITERAL: {
                 lit = (@unsafe.Pointer.To<Ttre_ast_node_t>((@unsafe.Pointer)node)).Value.Fobj;
-                if (!((@unsafe.Pointer.To<Ttre_literal_t>((@unsafe.Pointer)lit)).Value.Fcode_min < Int64FromInt32(0)) || (@unsafe.Pointer.To<Ttre_literal_t>((@unsafe.Pointer)lit)).Value.Fcode_min == (int64)(-(int32)4)) {
+                var evalᴛ1 = Int64FromInt32(0);
+                if (!((@unsafe.Pointer.To<Ttre_literal_t>((@unsafe.Pointer)lit)).Value.Fcode_min < evalᴛ1) || (@unsafe.Pointer.To<Ttre_literal_t>((@unsafe.Pointer)lit)).Value.Fcode_min == (int64)(-(int32)4)) {
                     (@unsafe.Pointer.To<int32>(__ccgo_ptr(lit + 16))).Value += pos_add;
                     if ((@unsafe.Pointer.To<Ttre_literal_t>((@unsafe.Pointer)lit)).Value.Fposition > max_pos) {
                         max_pos = (@unsafe.Pointer.To<Ttre_literal_t>((@unsafe.Pointer)lit)).Value.Fposition;
@@ -133042,14 +134376,14 @@ _1:;
                 }
                 if ((@unsafe.Pointer.To<Ttre_iteration_t>((@unsafe.Pointer)iter1)).Value.Fmax == -(int32)1) {
                     pos_add_save = pos_add;
-                    var evalᴛ1 = UintptrFromInt32(0);
-                    status = _tre_copy_ast(tls, mem, stack, (@unsafe.Pointer.To<Ttre_iteration_t>((@unsafe.Pointer)iter1)).Value.Farg, 0, @unsafe.Pointer.FromPinnedBox(Ꮡpos_add), evalᴛ1, @unsafe.Pointer.FromBox(Ꮡseq2), @unsafe.Pointer.FromPinnedBox(Ꮡmax_pos));
+                    var evalᴛ2 = UintptrFromInt32(0);
+                    status = _tre_copy_ast(tls, mem, stack, (@unsafe.Pointer.To<Ttre_iteration_t>((@unsafe.Pointer)iter1)).Value.Farg, 0, @unsafe.Pointer.FromPinnedBox(Ꮡpos_add), evalᴛ2, @unsafe.Pointer.FromBox(Ꮡseq2), @unsafe.Pointer.FromPinnedBox(Ꮡmax_pos));
                     if (status != REG_OK) {
                         return status;
                     }
                     seq2 = _tre_ast_new_iter(tls, mem, seq2, 0, -(int32)1, 0);
-                    var evalᴛ2 = UintptrFromInt32(0);
-                    if (seq2 == evalᴛ2) {
+                    var evalᴛ3 = UintptrFromInt32(0);
+                    if (seq2 == evalᴛ3) {
                         return (int32)REG_ESPACE;
                     }
                 } else {
@@ -133059,19 +134393,19 @@ _1:;
                             break;
                         }
                         pos_add_save = pos_add;
-                        var evalᴛ3 = UintptrFromInt32(0);
-                        status = _tre_copy_ast(tls, mem, stack, (@unsafe.Pointer.To<Ttre_iteration_t>((@unsafe.Pointer)iter1)).Value.Farg, 0, @unsafe.Pointer.FromPinnedBox(Ꮡpos_add), evalᴛ3, @unsafe.Pointer.FromBox(Ꮡcopy11), @unsafe.Pointer.FromPinnedBox(Ꮡmax_pos));
+                        var evalᴛ4 = UintptrFromInt32(0);
+                        status = _tre_copy_ast(tls, mem, stack, (@unsafe.Pointer.To<Ttre_iteration_t>((@unsafe.Pointer)iter1)).Value.Farg, 0, @unsafe.Pointer.FromPinnedBox(Ꮡpos_add), evalᴛ4, @unsafe.Pointer.FromBox(Ꮡcopy11), @unsafe.Pointer.FromPinnedBox(Ꮡmax_pos));
                         if (status != REG_OK) {
                             return status;
                         }
-                        var evalᴛ4 = UintptrFromInt32(0);
-                        if (seq2 != evalᴛ4) {
+                        var evalᴛ5 = UintptrFromInt32(0);
+                        if (seq2 != evalᴛ5) {
                             seq2 = _tre_ast_new_catenation(tls, mem, copy11, seq2);
                         } else {
                             seq2 = copy11;
                         }
-                        var evalᴛ5 = UintptrFromInt32(0);
-                        if (seq2 == evalᴛ5) {
+                        var evalᴛ6 = UintptrFromInt32(0);
+                        if (seq2 == evalᴛ6) {
                             return (int32)REG_ESPACE;
                         }
                         tmp = _tre_ast_new_literal(tls, mem, -(int32)1, -(int32)1, -(int32)1);
@@ -133079,8 +134413,8 @@ _1:;
                             return (int32)REG_ESPACE;
                         }
                         seq2 = _tre_ast_new_union(tls, mem, tmp, seq2);
-                        var evalᴛ6 = UintptrFromInt32(0);
-                        if (seq2 == evalᴛ6) {
+                        var evalᴛ7 = UintptrFromInt32(0);
+                        if (seq2 == evalᴛ7) {
                             return (int32)REG_ESPACE;
                         }
                         goto _3;
@@ -133092,8 +134426,8 @@ _3:;
                 if (seq1 == UintptrFromInt32(0)) {
                     seq1 = seq2;
                 } else {
-                    var evalᴛ7 = UintptrFromInt32(0);
-                    if (seq2 != evalᴛ7) {
+                    var evalᴛ8 = UintptrFromInt32(0);
+                    if (seq2 != evalᴛ8) {
                         seq1 = _tre_ast_new_catenation(tls, mem, seq1, seq2);
                     }
                 }
@@ -133208,12 +134542,16 @@ _3:;
         (@unsafe.Pointer.To<Ttre_pos_and_tags_t>(__ccgo_ptr(new_set + (uintptr)s1 * 56))).Value.Fclass = (@unsafe.Pointer.To<Ttre_pos_and_tags_t>(__ccgo_ptr(set1 + (uintptr)s1 * 56))).Value.Fclass;
         (@unsafe.Pointer.To<Ttre_pos_and_tags_t>(__ccgo_ptr(new_set + (uintptr)s1 * 56))).Value.Fneg_classes = (@unsafe.Pointer.To<Ttre_pos_and_tags_t>(__ccgo_ptr(set1 + (uintptr)s1 * 56))).Value.Fneg_classes;
         (@unsafe.Pointer.To<Ttre_pos_and_tags_t>(__ccgo_ptr(new_set + (uintptr)s1 * 56))).Value.Fbackref = (@unsafe.Pointer.To<Ttre_pos_and_tags_t>(__ccgo_ptr(set1 + (uintptr)s1 * 56))).Value.Fbackref;
-        if ((@unsafe.Pointer.To<Ttre_pos_and_tags_t>(__ccgo_ptr(set1 + (uintptr)s1 * 56))).Value.Ftags == UintptrFromInt32(0) && tags == UintptrFromInt32(0)) {
+        var evalᴛ1 = __ccgo_ptr(set1 + (uintptr)s1 * 56);
+        var evalᴛ2 = UintptrFromInt32(0);
+        if ((@unsafe.Pointer.To<Ttre_pos_and_tags_t>(evalᴛ1)).Value.Ftags == evalᴛ2 && tags == UintptrFromInt32(0)) {
             (@unsafe.Pointer.To<Ttre_pos_and_tags_t>(__ccgo_ptr(new_set + (uintptr)s1 * 56))).Value.Ftags = UintptrFromInt32(0);
         } else {
             i = 0;
             for (;;) {
-                if (!((@unsafe.Pointer.To<Ttre_pos_and_tags_t>(__ccgo_ptr(set1 + (uintptr)s1 * 56))).Value.Ftags != UintptrFromInt32(0) && ~@unsafe.Pointer.To<int32>(__ccgo_ptr((@unsafe.Pointer.To<Ttre_pos_and_tags_t>(__ccgo_ptr(set1 + (uintptr)s1 * 56))).Value.Ftags + (uintptr)i * 4)) >= 0)) {
+                var evalᴛ3 = __ccgo_ptr(set1 + (uintptr)s1 * 56);
+                var evalᴛ4 = UintptrFromInt32(0);
+                if (!((@unsafe.Pointer.To<Ttre_pos_and_tags_t>(evalᴛ3)).Value.Ftags != evalᴛ4 && ~@unsafe.Pointer.To<int32>(__ccgo_ptr((@unsafe.Pointer.To<Ttre_pos_and_tags_t>(__ccgo_ptr(set1 + (uintptr)s1 * 56))).Value.Ftags + (uintptr)i * 4)) >= 0)) {
                     break;
                 }
                 goto _5;
@@ -133263,9 +134601,9 @@ _4:;
         (@unsafe.Pointer.To<Ttre_pos_and_tags_t>(__ccgo_ptr(new_set + (uintptr)(s1 + s2) * 56))).Value.Fclass = (@unsafe.Pointer.To<Ttre_pos_and_tags_t>(__ccgo_ptr(set2 + (uintptr)s2 * 56))).Value.Fclass;
         (@unsafe.Pointer.To<Ttre_pos_and_tags_t>(__ccgo_ptr(new_set + (uintptr)(s1 + s2) * 56))).Value.Fneg_classes = (@unsafe.Pointer.To<Ttre_pos_and_tags_t>(__ccgo_ptr(set2 + (uintptr)s2 * 56))).Value.Fneg_classes;
         (@unsafe.Pointer.To<Ttre_pos_and_tags_t>(__ccgo_ptr(new_set + (uintptr)(s1 + s2) * 56))).Value.Fbackref = (@unsafe.Pointer.To<Ttre_pos_and_tags_t>(__ccgo_ptr(set2 + (uintptr)s2 * 56))).Value.Fbackref;
-        var evalᴛ1 = __ccgo_ptr(set2 + (uintptr)s2 * 56);
-        var evalᴛ2 = UintptrFromInt32(0);
-        if ((@unsafe.Pointer.To<Ttre_pos_and_tags_t>(evalᴛ1)).Value.Ftags == evalᴛ2) {
+        var evalᴛ5 = __ccgo_ptr(set2 + (uintptr)s2 * 56);
+        var evalᴛ6 = UintptrFromInt32(0);
+        if ((@unsafe.Pointer.To<Ttre_pos_and_tags_t>(evalᴛ5)).Value.Ftags == evalᴛ6) {
             (@unsafe.Pointer.To<Ttre_pos_and_tags_t>(__ccgo_ptr(new_set + (uintptr)(s1 + s2) * 56))).Value.Ftags = UintptrFromInt32(0);
         } else {
             i = 0;
@@ -134615,7 +135953,9 @@ _9:;
                         skip = (int32)1;
                         break;
                     } else {
-                        if (~@unsafe.Pointer.To<Tregoff_t>(__ccgo_ptr((@unsafe.Pointer.To<Ttre_tnfa_reach_t>((@unsafe.Pointer)reach_i)).Value.Ftags + (uintptr)start * 8)) == ~@unsafe.Pointer.To<Tregoff_t>(__ccgo_ptr(match_tags + (uintptr)start * 8)) && ~@unsafe.Pointer.To<Tregoff_t>(__ccgo_ptr((@unsafe.Pointer.To<Ttre_tnfa_reach_t>((@unsafe.Pointer)reach_i)).Value.Ftags + (uintptr)end * 8)) < ~@unsafe.Pointer.To<Tregoff_t>(__ccgo_ptr(match_tags + (uintptr)end * 8))) {
+                        var evalᴛ4 = __ccgo_ptr((@unsafe.Pointer.To<Ttre_tnfa_reach_t>((@unsafe.Pointer)reach_i)).Value.Ftags + (uintptr)start * 8);
+                        var evalᴛ5 = __ccgo_ptr(match_tags + (uintptr)start * 8);
+                        if (~@unsafe.Pointer.To<Tregoff_t>(evalᴛ4) == ~@unsafe.Pointer.To<Tregoff_t>(evalᴛ5) && ((__ccgo_ptr((@unsafe.Pointer.To<Ttre_tnfa_reach_t>((@unsafe.Pointer)reach_i)).Value.Ftags + (uintptr)end * 8)) is var evalᴛ6 && (__ccgo_ptr(match_tags + (uintptr)end * 8)) is var evalᴛ7 && ~@unsafe.Pointer.To<Tregoff_t>(evalᴛ6) < ~@unsafe.Pointer.To<Tregoff_t>(evalᴛ7))) {
                             skip = (int32)1;
                             break;
                         }
@@ -134651,8 +135991,9 @@ _11:;
                 if (!((@unsafe.Pointer.To<Ttre_tnfa_transition_t>((@unsafe.Pointer)trans_i)).Value.Fstate != 0)) {
                     break;
                 }
-                if ((@unsafe.Pointer.To<Ttre_tnfa_transition_t>((@unsafe.Pointer)trans_i)).Value.Fcode_min <= Uint32FromInt32(prev_c) && (@unsafe.Pointer.To<Ttre_tnfa_transition_t>((@unsafe.Pointer)trans_i)).Value.Fcode_max >= Uint32FromInt32(prev_c)) {
-                    if ((@unsafe.Pointer.To<Ttre_tnfa_transition_t>((@unsafe.Pointer)trans_i)).Value.Fassertions != 0 && (((@unsafe.Pointer.To<Ttre_tnfa_transition_t>((@unsafe.Pointer)trans_i)).Value.Fassertions & (int32)ASSERT_AT_BOL) != 0 && (pos > 0 || reg_notbol != 0) && (prev_c != (int32)'\n' || !(reg_newline != 0)) || ((@unsafe.Pointer.To<Ttre_tnfa_transition_t>((@unsafe.Pointer)trans_i)).Value.Fassertions & (int32)ASSERT_AT_EOL) != 0 && (~@unsafe.Pointer.To<Ttre_char_t>(__ccgo_ptr(bp)) != (int32)'\u0000' || reg_noteol != 0) && (~@unsafe.Pointer.To<Ttre_char_t>(__ccgo_ptr(bp)) != (int32)'\n' || !(reg_newline != 0)) || ((@unsafe.Pointer.To<Ttre_tnfa_transition_t>((@unsafe.Pointer)trans_i)).Value.Fassertions & (int32)ASSERT_AT_BOW) != 0 && (prev_c == (int32)'_' || Xiswalnum(tls, Uint32FromInt32(prev_c)) != 0 || !(~@unsafe.Pointer.To<Ttre_char_t>(__ccgo_ptr(bp)) == (int32)'_' || Xiswalnum(tls, Uint32FromInt32(~@unsafe.Pointer.To<Ttre_char_t>(__ccgo_ptr(bp)))) != 0)) || ((@unsafe.Pointer.To<Ttre_tnfa_transition_t>((@unsafe.Pointer)trans_i)).Value.Fassertions & (int32)ASSERT_AT_EOW) != 0 && (!(prev_c == (int32)'_' || Xiswalnum(tls, Uint32FromInt32(prev_c)) != 0) || (~@unsafe.Pointer.To<Ttre_char_t>(__ccgo_ptr(bp)) == (int32)'_' || Xiswalnum(tls, Uint32FromInt32(~@unsafe.Pointer.To<Ttre_char_t>(__ccgo_ptr(bp)))) != 0)) || ((@unsafe.Pointer.To<Ttre_tnfa_transition_t>((@unsafe.Pointer)trans_i)).Value.Fassertions & (int32)ASSERT_AT_WB) != 0 && (pos != 0 && ~@unsafe.Pointer.To<Ttre_char_t>(__ccgo_ptr(bp)) != (int32)'\u0000' && BoolInt32(prev_c == (int32)'_' || Xiswalnum(tls, Uint32FromInt32(prev_c)) != 0) == BoolInt32(~@unsafe.Pointer.To<Ttre_char_t>(__ccgo_ptr(bp)) == (int32)'_' || Xiswalnum(tls, Uint32FromInt32(~@unsafe.Pointer.To<Ttre_char_t>(__ccgo_ptr(bp)))) != 0)) || ((@unsafe.Pointer.To<Ttre_tnfa_transition_t>((@unsafe.Pointer)trans_i)).Value.Fassertions & (int32)ASSERT_AT_WB_NEG) != 0 && (pos == 0 || ~@unsafe.Pointer.To<Ttre_char_t>(__ccgo_ptr(bp)) == (int32)'\u0000' || BoolInt32(prev_c == (int32)'_' || Xiswalnum(tls, Uint32FromInt32(prev_c)) != 0) != BoolInt32(~@unsafe.Pointer.To<Ttre_char_t>(__ccgo_ptr(bp)) == (int32)'_' || Xiswalnum(tls, Uint32FromInt32(~@unsafe.Pointer.To<Ttre_char_t>(__ccgo_ptr(bp)))) != 0)) || (((@unsafe.Pointer.To<Ttre_tnfa_transition_t>((@unsafe.Pointer)trans_i)).Value.Fassertions & (int32)ASSERT_CHAR_CLASS) != 0 && !(((@unsafe.Pointer.To<Ttre_tnfa_t>((@unsafe.Pointer)tnfa)).Value.Fcflags & Int32FromInt32(REG_ICASE)) != 0) && !(Xiswctype(tls, Uint32FromInt32(prev_c), ~@unsafe.Pointer.To<Ttre_ctype_t>((@unsafe.Pointer)(trans_i + 40))) != 0) || ((@unsafe.Pointer.To<Ttre_tnfa_transition_t>((@unsafe.Pointer)trans_i)).Value.Fassertions & (int32)ASSERT_CHAR_CLASS) != 0 && ((@unsafe.Pointer.To<Ttre_tnfa_t>((@unsafe.Pointer)tnfa)).Value.Fcflags & (int32)REG_ICASE) != 0 && !(Xiswctype(tls, Xtowlower(tls, Uint32FromInt32(prev_c)), ~@unsafe.Pointer.To<Ttre_ctype_t>((@unsafe.Pointer)(trans_i + 40))) != 0) && !(Xiswctype(tls, Xtowupper(tls, Uint32FromInt32(prev_c)), ~@unsafe.Pointer.To<Ttre_ctype_t>((@unsafe.Pointer)(trans_i + 40))) != 0) || ((@unsafe.Pointer.To<Ttre_tnfa_transition_t>((@unsafe.Pointer)trans_i)).Value.Fassertions & (int32)ASSERT_CHAR_CLASS_NEG) != 0 && _tre_neg_char_classes_match(tls, (@unsafe.Pointer.To<Ttre_tnfa_transition_t>((@unsafe.Pointer)trans_i)).Value.Fneg_classes, Uint32FromInt32(prev_c), (@unsafe.Pointer.To<Ttre_tnfa_t>((@unsafe.Pointer)tnfa)).Value.Fcflags & (int32)REG_ICASE) != 0))) {
+                var evalᴛ8 = Uint32FromInt32(prev_c);
+                if ((@unsafe.Pointer.To<Ttre_tnfa_transition_t>((@unsafe.Pointer)trans_i)).Value.Fcode_min <= evalᴛ8 && ((Uint32FromInt32(prev_c)) is var evalᴛ9 && (@unsafe.Pointer.To<Ttre_tnfa_transition_t>((@unsafe.Pointer)trans_i)).Value.Fcode_max >= evalᴛ9)) {
+                    if ((@unsafe.Pointer.To<Ttre_tnfa_transition_t>((@unsafe.Pointer)trans_i)).Value.Fassertions != 0 && (((@unsafe.Pointer.To<Ttre_tnfa_transition_t>((@unsafe.Pointer)trans_i)).Value.Fassertions & (int32)ASSERT_AT_BOL) != 0 && (pos > 0 || reg_notbol != 0) && (prev_c != (int32)'\n' || !(reg_newline != 0)) || ((@unsafe.Pointer.To<Ttre_tnfa_transition_t>((@unsafe.Pointer)trans_i)).Value.Fassertions & (int32)ASSERT_AT_EOL) != 0 && (~@unsafe.Pointer.To<Ttre_char_t>(__ccgo_ptr(bp)) != (int32)'\u0000' || reg_noteol != 0) && (~@unsafe.Pointer.To<Ttre_char_t>(__ccgo_ptr(bp)) != (int32)'\n' || !(reg_newline != 0)) || ((@unsafe.Pointer.To<Ttre_tnfa_transition_t>((@unsafe.Pointer)trans_i)).Value.Fassertions & (int32)ASSERT_AT_BOW) != 0 && (prev_c == (int32)'_' || Xiswalnum(tls, Uint32FromInt32(prev_c)) != 0 || !(~@unsafe.Pointer.To<Ttre_char_t>(__ccgo_ptr(bp)) == (int32)'_' || Xiswalnum(tls, Uint32FromInt32(~@unsafe.Pointer.To<Ttre_char_t>(__ccgo_ptr(bp)))) != 0)) || ((@unsafe.Pointer.To<Ttre_tnfa_transition_t>((@unsafe.Pointer)trans_i)).Value.Fassertions & (int32)ASSERT_AT_EOW) != 0 && (!(prev_c == (int32)'_' || Xiswalnum(tls, Uint32FromInt32(prev_c)) != 0) || (~@unsafe.Pointer.To<Ttre_char_t>(__ccgo_ptr(bp)) == (int32)'_' || Xiswalnum(tls, Uint32FromInt32(~@unsafe.Pointer.To<Ttre_char_t>(__ccgo_ptr(bp)))) != 0)) || ((@unsafe.Pointer.To<Ttre_tnfa_transition_t>((@unsafe.Pointer)trans_i)).Value.Fassertions & (int32)ASSERT_AT_WB) != 0 && (pos != 0 && ~@unsafe.Pointer.To<Ttre_char_t>(__ccgo_ptr(bp)) != (int32)'\u0000' && BoolInt32(prev_c == (int32)'_' || Xiswalnum(tls, Uint32FromInt32(prev_c)) != 0) == BoolInt32(~@unsafe.Pointer.To<Ttre_char_t>(__ccgo_ptr(bp)) == (int32)'_' || Xiswalnum(tls, Uint32FromInt32(~@unsafe.Pointer.To<Ttre_char_t>(__ccgo_ptr(bp)))) != 0)) || ((@unsafe.Pointer.To<Ttre_tnfa_transition_t>((@unsafe.Pointer)trans_i)).Value.Fassertions & (int32)ASSERT_AT_WB_NEG) != 0 && (pos == 0 || ~@unsafe.Pointer.To<Ttre_char_t>(__ccgo_ptr(bp)) == (int32)'\u0000' || BoolInt32(prev_c == (int32)'_' || Xiswalnum(tls, Uint32FromInt32(prev_c)) != 0) != BoolInt32(~@unsafe.Pointer.To<Ttre_char_t>(__ccgo_ptr(bp)) == (int32)'_' || Xiswalnum(tls, Uint32FromInt32(~@unsafe.Pointer.To<Ttre_char_t>(__ccgo_ptr(bp)))) != 0)) || (((@unsafe.Pointer.To<Ttre_tnfa_transition_t>((@unsafe.Pointer)trans_i)).Value.Fassertions & (int32)ASSERT_CHAR_CLASS) != 0 && ((Int32FromInt32(REG_ICASE)) is var evalᴛ10 && !(((@unsafe.Pointer.To<Ttre_tnfa_t>((@unsafe.Pointer)tnfa)).Value.Fcflags & evalᴛ10) != 0)) && !(Xiswctype(tls, Uint32FromInt32(prev_c), ~@unsafe.Pointer.To<Ttre_ctype_t>((@unsafe.Pointer)(trans_i + 40))) != 0) || ((@unsafe.Pointer.To<Ttre_tnfa_transition_t>((@unsafe.Pointer)trans_i)).Value.Fassertions & (int32)ASSERT_CHAR_CLASS) != 0 && ((@unsafe.Pointer.To<Ttre_tnfa_t>((@unsafe.Pointer)tnfa)).Value.Fcflags & (int32)REG_ICASE) != 0 && !(Xiswctype(tls, Xtowlower(tls, Uint32FromInt32(prev_c)), ~@unsafe.Pointer.To<Ttre_ctype_t>((@unsafe.Pointer)(trans_i + 40))) != 0) && !(Xiswctype(tls, Xtowupper(tls, Uint32FromInt32(prev_c)), ~@unsafe.Pointer.To<Ttre_ctype_t>((@unsafe.Pointer)(trans_i + 40))) != 0) || ((@unsafe.Pointer.To<Ttre_tnfa_transition_t>((@unsafe.Pointer)trans_i)).Value.Fassertions & (int32)ASSERT_CHAR_CLASS_NEG) != 0 && ((Uint32FromInt32(prev_c)) is var evalᴛ11 && _tre_neg_char_classes_match(tls, (@unsafe.Pointer.To<Ttre_tnfa_transition_t>((@unsafe.Pointer)trans_i)).Value.Fneg_classes, evalᴛ11, (@unsafe.Pointer.To<Ttre_tnfa_t>((@unsafe.Pointer)tnfa)).Value.Fcflags & (int32)REG_ICASE) != 0)))) {
                         goto _14;
                     }
                     i = 0;
@@ -134681,7 +136022,7 @@ _15:;
                         tmp_tags = tmp_iptr;
                         (@unsafe.Pointer.To<Ttre_reach_pos_t>(__ccgo_ptr(reach_pos + (uintptr)(@unsafe.Pointer.To<Ttre_tnfa_transition_t>((@unsafe.Pointer)trans_i)).Value.Fstate_id * 16))).Value.Fpos = pos;
                         (@unsafe.Pointer.To<Ttre_reach_pos_t>(__ccgo_ptr(reach_pos + (uintptr)(@unsafe.Pointer.To<Ttre_tnfa_transition_t>((@unsafe.Pointer)trans_i)).Value.Fstate_id * 16))).Value.Ftags = reach_next_i + 8;
-                        if ((@unsafe.Pointer.To<Ttre_tnfa_reach_t>((@unsafe.Pointer)reach_next_i)).Value.Fstate == (@unsafe.Pointer.To<Ttre_tnfa_t>((@unsafe.Pointer)tnfa)).Value.Ffinal && (match_eo == (int64)(-(int32)1) || num_tags > 0 && ~@unsafe.Pointer.To<Tregoff_t>(__ccgo_ptr((@unsafe.Pointer.To<Ttre_tnfa_reach_t>((@unsafe.Pointer)reach_next_i)).Value.Ftags)) <= ~@unsafe.Pointer.To<Tregoff_t>(__ccgo_ptr(match_tags)))) {
+                        if ((@unsafe.Pointer.To<Ttre_tnfa_reach_t>((@unsafe.Pointer)reach_next_i)).Value.Fstate == (@unsafe.Pointer.To<Ttre_tnfa_t>((@unsafe.Pointer)tnfa)).Value.Ffinal && (match_eo == (int64)(-(int32)1) || num_tags > 0 && ((__ccgo_ptr((@unsafe.Pointer.To<Ttre_tnfa_reach_t>((@unsafe.Pointer)reach_next_i)).Value.Ftags)) is var evalᴛ12 && (__ccgo_ptr(match_tags)) is var evalᴛ13 && ~@unsafe.Pointer.To<Tregoff_t>(evalᴛ12) <= ~@unsafe.Pointer.To<Tregoff_t>(evalᴛ13)))) {
                             match_eo = pos;
                             new_match = (int32)1;
                             i = 0;
@@ -134697,9 +136038,9 @@ _16:;
                         }
                         reach_next_i += 16;
                     } else {
-                        var evalᴛ4 = __ccgo_ptr(reach_pos + (uintptr)(@unsafe.Pointer.To<Ttre_tnfa_transition_t>((@unsafe.Pointer)trans_i)).Value.Fstate_id * 16);
-                        var evalᴛ5 = __ccgo_ptr((@unsafe.Pointer.To<Ttre_reach_pos_t>(evalᴛ4)).Value.Ftags);
-                        if (_tre_tag_order(ref (tls).DerefOrNull(), num_tags, (@unsafe.Pointer.To<Ttre_tnfa_t>((@unsafe.Pointer)tnfa)).Value.Ftag_directions, tmp_tags, ~@unsafe.Pointer.To<uintptr>(evalᴛ5)) != 0) {
+                        var evalᴛ14 = __ccgo_ptr(reach_pos + (uintptr)(@unsafe.Pointer.To<Ttre_tnfa_transition_t>((@unsafe.Pointer)trans_i)).Value.Fstate_id * 16);
+                        var evalᴛ15 = __ccgo_ptr((@unsafe.Pointer.To<Ttre_reach_pos_t>(evalᴛ14)).Value.Ftags);
+                        if (_tre_tag_order(ref (tls).DerefOrNull(), num_tags, (@unsafe.Pointer.To<Ttre_tnfa_t>((@unsafe.Pointer)tnfa)).Value.Ftag_directions, tmp_tags, ~@unsafe.Pointer.To<uintptr>(evalᴛ15)) != 0) {
                             tmp_iptr = ~@unsafe.Pointer.To<uintptr>(__ccgo_ptr((@unsafe.Pointer.To<Ttre_reach_pos_t>(__ccgo_ptr(reach_pos + (uintptr)(@unsafe.Pointer.To<Ttre_tnfa_transition_t>((@unsafe.Pointer)trans_i)).Value.Fstate_id * 16))).Value.Ftags));
                             (@unsafe.Pointer.To<uintptr>(__ccgo_ptr((@unsafe.Pointer.To<Ttre_reach_pos_t>(__ccgo_ptr(reach_pos + (uintptr)(@unsafe.Pointer.To<Ttre_tnfa_transition_t>((@unsafe.Pointer)trans_i)).Value.Fstate_id * 16))).Value.Ftags))).Value = tmp_tags;
                             if ((@unsafe.Pointer.To<Ttre_tnfa_transition_t>((@unsafe.Pointer)trans_i)).Value.Fstate == (@unsafe.Pointer.To<Ttre_tnfa_t>((@unsafe.Pointer)tnfa)).Value.Ffinal) {
@@ -135070,8 +136411,9 @@ _10:;
         if (!((@unsafe.Pointer.To<Ttre_tnfa_transition_t>((@unsafe.Pointer)trans_i)).Value.Fstate != 0)) {
             break;
         }
-        if ((@unsafe.Pointer.To<Ttre_tnfa_transition_t>((@unsafe.Pointer)trans_i)).Value.Fcode_min <= Uint32FromInt32(prev_c) && (@unsafe.Pointer.To<Ttre_tnfa_transition_t>((@unsafe.Pointer)trans_i)).Value.Fcode_max >= Uint32FromInt32(prev_c)) {
-            if ((@unsafe.Pointer.To<Ttre_tnfa_transition_t>((@unsafe.Pointer)trans_i)).Value.Fassertions != 0 && (((@unsafe.Pointer.To<Ttre_tnfa_transition_t>((@unsafe.Pointer)trans_i)).Value.Fassertions & (int32)ASSERT_AT_BOL) != 0 && (pos > 0 || reg_notbol != 0) && (prev_c != (int32)'\n' || !(reg_newline != 0)) || ((@unsafe.Pointer.To<Ttre_tnfa_transition_t>((@unsafe.Pointer)trans_i)).Value.Fassertions & (int32)ASSERT_AT_EOL) != 0 && (~@unsafe.Pointer.To<Ttre_char_t>(__ccgo_ptr(bp)) != (int32)'\u0000' || reg_noteol != 0) && (~@unsafe.Pointer.To<Ttre_char_t>(__ccgo_ptr(bp)) != (int32)'\n' || !(reg_newline != 0)) || ((@unsafe.Pointer.To<Ttre_tnfa_transition_t>((@unsafe.Pointer)trans_i)).Value.Fassertions & (int32)ASSERT_AT_BOW) != 0 && (prev_c == (int32)'_' || Xiswalnum(tls, Uint32FromInt32(prev_c)) != 0 || !(~@unsafe.Pointer.To<Ttre_char_t>(__ccgo_ptr(bp)) == (int32)'_' || Xiswalnum(tls, Uint32FromInt32(~@unsafe.Pointer.To<Ttre_char_t>(__ccgo_ptr(bp)))) != 0)) || ((@unsafe.Pointer.To<Ttre_tnfa_transition_t>((@unsafe.Pointer)trans_i)).Value.Fassertions & (int32)ASSERT_AT_EOW) != 0 && (!(prev_c == (int32)'_' || Xiswalnum(tls, Uint32FromInt32(prev_c)) != 0) || (~@unsafe.Pointer.To<Ttre_char_t>(__ccgo_ptr(bp)) == (int32)'_' || Xiswalnum(tls, Uint32FromInt32(~@unsafe.Pointer.To<Ttre_char_t>(__ccgo_ptr(bp)))) != 0)) || ((@unsafe.Pointer.To<Ttre_tnfa_transition_t>((@unsafe.Pointer)trans_i)).Value.Fassertions & (int32)ASSERT_AT_WB) != 0 && (pos != 0 && ~@unsafe.Pointer.To<Ttre_char_t>(__ccgo_ptr(bp)) != (int32)'\u0000' && BoolInt32(prev_c == (int32)'_' || Xiswalnum(tls, Uint32FromInt32(prev_c)) != 0) == BoolInt32(~@unsafe.Pointer.To<Ttre_char_t>(__ccgo_ptr(bp)) == (int32)'_' || Xiswalnum(tls, Uint32FromInt32(~@unsafe.Pointer.To<Ttre_char_t>(__ccgo_ptr(bp)))) != 0)) || ((@unsafe.Pointer.To<Ttre_tnfa_transition_t>((@unsafe.Pointer)trans_i)).Value.Fassertions & (int32)ASSERT_AT_WB_NEG) != 0 && (pos == 0 || ~@unsafe.Pointer.To<Ttre_char_t>(__ccgo_ptr(bp)) == (int32)'\u0000' || BoolInt32(prev_c == (int32)'_' || Xiswalnum(tls, Uint32FromInt32(prev_c)) != 0) != BoolInt32(~@unsafe.Pointer.To<Ttre_char_t>(__ccgo_ptr(bp)) == (int32)'_' || Xiswalnum(tls, Uint32FromInt32(~@unsafe.Pointer.To<Ttre_char_t>(__ccgo_ptr(bp)))) != 0)) || (((@unsafe.Pointer.To<Ttre_tnfa_transition_t>((@unsafe.Pointer)trans_i)).Value.Fassertions & (int32)ASSERT_CHAR_CLASS) != 0 && !(((@unsafe.Pointer.To<Ttre_tnfa_t>((@unsafe.Pointer)tnfa)).Value.Fcflags & Int32FromInt32(REG_ICASE)) != 0) && !(Xiswctype(tls, Uint32FromInt32(prev_c), ~@unsafe.Pointer.To<Ttre_ctype_t>((@unsafe.Pointer)(trans_i + 40))) != 0) || ((@unsafe.Pointer.To<Ttre_tnfa_transition_t>((@unsafe.Pointer)trans_i)).Value.Fassertions & (int32)ASSERT_CHAR_CLASS) != 0 && ((@unsafe.Pointer.To<Ttre_tnfa_t>((@unsafe.Pointer)tnfa)).Value.Fcflags & (int32)REG_ICASE) != 0 && !(Xiswctype(tls, Xtowlower(tls, Uint32FromInt32(prev_c)), ~@unsafe.Pointer.To<Ttre_ctype_t>((@unsafe.Pointer)(trans_i + 40))) != 0) && !(Xiswctype(tls, Xtowupper(tls, Uint32FromInt32(prev_c)), ~@unsafe.Pointer.To<Ttre_ctype_t>((@unsafe.Pointer)(trans_i + 40))) != 0) || ((@unsafe.Pointer.To<Ttre_tnfa_transition_t>((@unsafe.Pointer)trans_i)).Value.Fassertions & (int32)ASSERT_CHAR_CLASS_NEG) != 0 && _tre_neg_char_classes_match(tls, (@unsafe.Pointer.To<Ttre_tnfa_transition_t>((@unsafe.Pointer)trans_i)).Value.Fneg_classes, Uint32FromInt32(prev_c), (@unsafe.Pointer.To<Ttre_tnfa_t>((@unsafe.Pointer)tnfa)).Value.Fcflags & (int32)REG_ICASE) != 0))) {
+        var evalᴛ4 = Uint32FromInt32(prev_c);
+        if ((@unsafe.Pointer.To<Ttre_tnfa_transition_t>((@unsafe.Pointer)trans_i)).Value.Fcode_min <= evalᴛ4 && ((Uint32FromInt32(prev_c)) is var evalᴛ5 && (@unsafe.Pointer.To<Ttre_tnfa_transition_t>((@unsafe.Pointer)trans_i)).Value.Fcode_max >= evalᴛ5)) {
+            if ((@unsafe.Pointer.To<Ttre_tnfa_transition_t>((@unsafe.Pointer)trans_i)).Value.Fassertions != 0 && (((@unsafe.Pointer.To<Ttre_tnfa_transition_t>((@unsafe.Pointer)trans_i)).Value.Fassertions & (int32)ASSERT_AT_BOL) != 0 && (pos > 0 || reg_notbol != 0) && (prev_c != (int32)'\n' || !(reg_newline != 0)) || ((@unsafe.Pointer.To<Ttre_tnfa_transition_t>((@unsafe.Pointer)trans_i)).Value.Fassertions & (int32)ASSERT_AT_EOL) != 0 && (~@unsafe.Pointer.To<Ttre_char_t>(__ccgo_ptr(bp)) != (int32)'\u0000' || reg_noteol != 0) && (~@unsafe.Pointer.To<Ttre_char_t>(__ccgo_ptr(bp)) != (int32)'\n' || !(reg_newline != 0)) || ((@unsafe.Pointer.To<Ttre_tnfa_transition_t>((@unsafe.Pointer)trans_i)).Value.Fassertions & (int32)ASSERT_AT_BOW) != 0 && (prev_c == (int32)'_' || Xiswalnum(tls, Uint32FromInt32(prev_c)) != 0 || !(~@unsafe.Pointer.To<Ttre_char_t>(__ccgo_ptr(bp)) == (int32)'_' || Xiswalnum(tls, Uint32FromInt32(~@unsafe.Pointer.To<Ttre_char_t>(__ccgo_ptr(bp)))) != 0)) || ((@unsafe.Pointer.To<Ttre_tnfa_transition_t>((@unsafe.Pointer)trans_i)).Value.Fassertions & (int32)ASSERT_AT_EOW) != 0 && (!(prev_c == (int32)'_' || Xiswalnum(tls, Uint32FromInt32(prev_c)) != 0) || (~@unsafe.Pointer.To<Ttre_char_t>(__ccgo_ptr(bp)) == (int32)'_' || Xiswalnum(tls, Uint32FromInt32(~@unsafe.Pointer.To<Ttre_char_t>(__ccgo_ptr(bp)))) != 0)) || ((@unsafe.Pointer.To<Ttre_tnfa_transition_t>((@unsafe.Pointer)trans_i)).Value.Fassertions & (int32)ASSERT_AT_WB) != 0 && (pos != 0 && ~@unsafe.Pointer.To<Ttre_char_t>(__ccgo_ptr(bp)) != (int32)'\u0000' && BoolInt32(prev_c == (int32)'_' || Xiswalnum(tls, Uint32FromInt32(prev_c)) != 0) == BoolInt32(~@unsafe.Pointer.To<Ttre_char_t>(__ccgo_ptr(bp)) == (int32)'_' || Xiswalnum(tls, Uint32FromInt32(~@unsafe.Pointer.To<Ttre_char_t>(__ccgo_ptr(bp)))) != 0)) || ((@unsafe.Pointer.To<Ttre_tnfa_transition_t>((@unsafe.Pointer)trans_i)).Value.Fassertions & (int32)ASSERT_AT_WB_NEG) != 0 && (pos == 0 || ~@unsafe.Pointer.To<Ttre_char_t>(__ccgo_ptr(bp)) == (int32)'\u0000' || BoolInt32(prev_c == (int32)'_' || Xiswalnum(tls, Uint32FromInt32(prev_c)) != 0) != BoolInt32(~@unsafe.Pointer.To<Ttre_char_t>(__ccgo_ptr(bp)) == (int32)'_' || Xiswalnum(tls, Uint32FromInt32(~@unsafe.Pointer.To<Ttre_char_t>(__ccgo_ptr(bp)))) != 0)) || (((@unsafe.Pointer.To<Ttre_tnfa_transition_t>((@unsafe.Pointer)trans_i)).Value.Fassertions & (int32)ASSERT_CHAR_CLASS) != 0 && ((Int32FromInt32(REG_ICASE)) is var evalᴛ6 && !(((@unsafe.Pointer.To<Ttre_tnfa_t>((@unsafe.Pointer)tnfa)).Value.Fcflags & evalᴛ6) != 0)) && !(Xiswctype(tls, Uint32FromInt32(prev_c), ~@unsafe.Pointer.To<Ttre_ctype_t>((@unsafe.Pointer)(trans_i + 40))) != 0) || ((@unsafe.Pointer.To<Ttre_tnfa_transition_t>((@unsafe.Pointer)trans_i)).Value.Fassertions & (int32)ASSERT_CHAR_CLASS) != 0 && ((@unsafe.Pointer.To<Ttre_tnfa_t>((@unsafe.Pointer)tnfa)).Value.Fcflags & (int32)REG_ICASE) != 0 && !(Xiswctype(tls, Xtowlower(tls, Uint32FromInt32(prev_c)), ~@unsafe.Pointer.To<Ttre_ctype_t>((@unsafe.Pointer)(trans_i + 40))) != 0) && !(Xiswctype(tls, Xtowupper(tls, Uint32FromInt32(prev_c)), ~@unsafe.Pointer.To<Ttre_ctype_t>((@unsafe.Pointer)(trans_i + 40))) != 0) || ((@unsafe.Pointer.To<Ttre_tnfa_transition_t>((@unsafe.Pointer)trans_i)).Value.Fassertions & (int32)ASSERT_CHAR_CLASS_NEG) != 0 && ((Uint32FromInt32(prev_c)) is var evalᴛ7 && _tre_neg_char_classes_match(tls, (@unsafe.Pointer.To<Ttre_tnfa_transition_t>((@unsafe.Pointer)trans_i)).Value.Fneg_classes, evalᴛ7, (@unsafe.Pointer.To<Ttre_tnfa_t>((@unsafe.Pointer)tnfa)).Value.Fcflags & (int32)REG_ICASE) != 0)))) {
                 goto _13;
             }
             if (next_state == UintptrFromInt32(0)) {
@@ -135134,8 +136476,8 @@ _14:;
                     if (!(tmp1 != 0 && ~@unsafe.Pointer.To<int32>(__ccgo_ptr(tmp1)) >= 0)) {
                         break;
                     }
-                    var evalᴛ4 = __ccgo_ptr(tmp1);
-                    (@unsafe.Pointer.To<Tregoff_t>(__ccgo_ptr((@unsafe.Pointer.To<Ttre_backtrack_struct>((@unsafe.Pointer)stack)).Value.Fitem.Ftags + (uintptr)(~@unsafe.Pointer.To<int32>(evalᴛ4)) * 8))).Value = pos;
+                    var evalᴛ8 = __ccgo_ptr(tmp1);
+                    (@unsafe.Pointer.To<Tregoff_t>(__ccgo_ptr((@unsafe.Pointer.To<Ttre_backtrack_struct>((@unsafe.Pointer)stack)).Value.Fitem.Ftags + (uintptr)(~@unsafe.Pointer.To<int32>(evalᴛ8)) * 8))).Value = pos;
                     goto _15;
 _15:;
                     tmp1 += 4;
@@ -135258,7 +136600,10 @@ internal static void _tre_fill_pmatch(ref TLS tls, Tsize_t nmatch, uintptr pmatc
                     if (!(~@unsafe.Pointer.To<int32>(__ccgo_ptr(parents + (uintptr)j * 4)) >= 0)) {
                         break;
                     }
-                    if ((@unsafe.Pointer.To<Tregmatch_t>(__ccgo_ptr(pmatch + (uintptr)i * 16))).Value.Frm_so < (@unsafe.Pointer.To<Tregmatch_t>(__ccgo_ptr(pmatch + (uintptr)(~@unsafe.Pointer.To<int32>(__ccgo_ptr(parents + (uintptr)j * 4))) * 16))).Value.Frm_so || (@unsafe.Pointer.To<Tregmatch_t>(__ccgo_ptr(pmatch + (uintptr)i * 16))).Value.Frm_eo > (@unsafe.Pointer.To<Tregmatch_t>(__ccgo_ptr(pmatch + (uintptr)(~@unsafe.Pointer.To<int32>(__ccgo_ptr(parents + (uintptr)j * 4))) * 16))).Value.Frm_eo) {
+                    var evalᴛ1 = __ccgo_ptr(pmatch + (uintptr)i * 16);
+                    var evalᴛ2 = __ccgo_ptr(parents + (uintptr)j * 4);
+                    var evalᴛ3 = __ccgo_ptr(pmatch + (uintptr)(~@unsafe.Pointer.To<int32>(evalᴛ2)) * 16);
+                    if ((@unsafe.Pointer.To<Tregmatch_t>(evalᴛ1)).Value.Frm_so < (@unsafe.Pointer.To<Tregmatch_t>(evalᴛ3)).Value.Frm_so || ((__ccgo_ptr(pmatch + (uintptr)i * 16)) is var evalᴛ4 && (__ccgo_ptr(parents + (uintptr)j * 4)) is var evalᴛ5 && (__ccgo_ptr(pmatch + (uintptr)(~@unsafe.Pointer.To<int32>(evalᴛ5)) * 16)) is var evalᴛ6 && (@unsafe.Pointer.To<Tregmatch_t>(evalᴛ4)).Value.Frm_eo > (@unsafe.Pointer.To<Tregmatch_t>(evalᴛ6)).Value.Frm_eo)) {
                         v1 = (int64)(-Int32FromInt32(1));
                         (@unsafe.Pointer.To<Tregmatch_t>(__ccgo_ptr(pmatch + (uintptr)i * 16))).Value.Frm_eo = v1;
                         (@unsafe.Pointer.To<Tregmatch_t>(__ccgo_ptr(pmatch + (uintptr)i * 16))).Value.Frm_so = v1;
@@ -135656,8 +137001,16 @@ internal static int32 /*r*/ _resize(ж<TLS> tls, Tsize_t nel, uintptr htab) {
     _ = v4;
     oldsize = (@unsafe.Pointer.To<t__tab>((@unsafe.Pointer)(@unsafe.Pointer.To<Thsearch_data>((@unsafe.Pointer)htab)).Value.F__tab)).Value.Fmask + (uint64)1;
     oldtab = (@unsafe.Pointer.To<t__tab>((@unsafe.Pointer)(@unsafe.Pointer.To<Thsearch_data>((@unsafe.Pointer)htab)).Value.F__tab)).Value.Fentries;
-    if (nel > Uint64FromInt32(-Int32FromInt32(1)) / Uint64FromInt32(2) + Uint64FromInt32(1)) {
-        nel = Uint64FromInt32(-Int32FromInt32(1)) / Uint64FromInt32(2) + Uint64FromInt32(1);
+    var evalᴛ1 = Int32FromInt32(1);
+    var evalᴛ2 = Uint64FromInt32(-evalᴛ1);
+    var evalᴛ3 = Uint64FromInt32(2);
+    var evalᴛ4 = Uint64FromInt32(1);
+    if (nel > evalᴛ2 / evalᴛ3 + evalᴛ4) {
+        var evalᴛ5 = Int32FromInt32(1);
+        var evalᴛ6 = Uint64FromInt32(-evalᴛ5);
+        var evalᴛ7 = Uint64FromInt32(2);
+        var evalᴛ8 = Uint64FromInt32(1);
+        nel = evalᴛ6 / evalᴛ7 + evalᴛ8;
     }
     newsize = (uint64)MINSIZE;
     for (;;) {
@@ -135668,8 +137021,8 @@ internal static int32 /*r*/ _resize(ж<TLS> tls, Tsize_t nel, uintptr htab) {
 _1:;
         newsize = newsize * (uint64)2;
     }
-    var evalᴛ1 = Xcalloc(tls, newsize, (uint64)16);
-    (@unsafe.Pointer.To<t__tab>((@unsafe.Pointer)(@unsafe.Pointer.To<Thsearch_data>((@unsafe.Pointer)htab)).Value.F__tab)).Value.Fentries = evalᴛ1;
+    var evalᴛ9 = Xcalloc(tls, newsize, (uint64)16);
+    (@unsafe.Pointer.To<t__tab>((@unsafe.Pointer)(@unsafe.Pointer.To<Thsearch_data>((@unsafe.Pointer)htab)).Value.F__tab)).Value.Fentries = evalᴛ9;
     if (!((@unsafe.Pointer.To<t__tab>((@unsafe.Pointer)(@unsafe.Pointer.To<Thsearch_data>((@unsafe.Pointer)htab)).Value.F__tab)).Value.Fentries != 0)) {
         (@unsafe.Pointer.To<t__tab>((@unsafe.Pointer)(@unsafe.Pointer.To<Thsearch_data>((@unsafe.Pointer)htab)).Value.F__tab)).Value.Fentries = oldtab;
         return 0;
@@ -136674,7 +138027,8 @@ public static partial int32 /*r*/ Xsigaltstack(ж<TLS> tls, uintptr ss, uintptr 
         }, ref ᒐ);
     }
     if (ss != 0) {
-        if (!(((@unsafe.Pointer.To<Tstack_t>((@unsafe.Pointer)ss)).Value.Fss_flags & Int32FromInt32(SS_DISABLE)) != 0) && (@unsafe.Pointer.To<Tstack_t>((@unsafe.Pointer)ss)).Value.Fss_size < (uint64)MINSIGSTKSZ) {
+        var evalᴛ1 = Int32FromInt32(SS_DISABLE);
+        if (!(((@unsafe.Pointer.To<Tstack_t>((@unsafe.Pointer)ss)).Value.Fss_flags & evalᴛ1) != 0) && (@unsafe.Pointer.To<Tstack_t>((@unsafe.Pointer)ss)).Value.Fss_size < (uint64)MINSIGSTKSZ) {
             (@unsafe.Pointer.To<int32>(__ccgo_ptr(X__errno_location(tls)))).Value = (int32)ENOMEM;
             r = -(int32)1; goto ᒐdone;
         }
@@ -136896,9 +138250,13 @@ public static partial int32 /*r1*/ Xsigqueue(ж<TLS> tls, Tpid_t pid, int32 sig,
     (@unsafe.Pointer.To<Tsiginfo_t>(__ccgo_ptr(bp))).Value.Fsi_signo = sig;
     (@unsafe.Pointer.To<Tsiginfo_t>(__ccgo_ptr(bp))).Value.Fsi_code = -(int32)1;
     (@unsafe.Pointer.To<Tsigval>(@unsafe.Add(@unsafe.Pointer.FromPinnedBox(@unsafe.Pointer.To<Tsiginfo_t>(__ccgo_ptr(bp)).of(Tsiginfo_t.ᏑF__si_fields)), 8))).Value = value;
-    (@unsafe.Pointer.To<Tuid_t>(@unsafe.Add(@unsafe.Pointer.FromPinnedBox(@unsafe.Pointer.To<Tsiginfo_t>(__ccgo_ptr(bp)).of(Tsiginfo_t.ᏑF__si_fields)), 4))).Value = Xgetuid(tls);
+    var evalᴛ1 = __ccgo_ptr(bp);
+    var evalᴛ2 = Xgetuid(tls);
+    (@unsafe.Pointer.To<Tuid_t>(@unsafe.Add(@unsafe.Pointer.FromPinnedBox(@unsafe.Pointer.To<Tsiginfo_t>(evalᴛ1).of(Tsiginfo_t.ᏑF__si_fields)), 4))).Value = evalᴛ2;
     X__block_app_sigs(tls, bp + 128);
-    (@unsafe.Pointer.To<Tpid_t>(@unsafe.Add(@unsafe.Pointer.FromPinnedBox(@unsafe.Pointer.To<Tsiginfo_t>(__ccgo_ptr(bp)).of(Tsiginfo_t.ᏑF__si_fields)), 0))).Value = Xgetpid(tls);
+    var evalᴛ3 = __ccgo_ptr(bp);
+    var evalᴛ4 = Xgetpid(tls);
+    (@unsafe.Pointer.To<Tpid_t>(@unsafe.Add(@unsafe.Pointer.FromPinnedBox(@unsafe.Pointer.To<Tsiginfo_t>(evalᴛ3).of(Tsiginfo_t.ᏑF__si_fields)), 0))).Value = evalᴛ4;
     r = (int32)X__syscall_ret(tls, Uint64FromInt64(X__syscall3(tls, (int64)SYS_rt_sigqueueinfo, (int64)pid, (int64)sig, (int64)bp)));
     X__restore_sigs(tls, bp + 128);
     r1 = r;
@@ -137756,7 +139114,8 @@ public static partial uintptr /*r*/ X__fdopen(ж<TLS> tls, int32 fd, uintptr mod
     (@unsafe.Pointer.To<TFILE>((@unsafe.Pointer)f)).Value.Fbuf = f + (uintptr)232 + (uintptr)UNGET;
     (@unsafe.Pointer.To<TFILE>((@unsafe.Pointer)f)).Value.Fbuf_size = (uint64)BUFSIZ;
     (@unsafe.Pointer.To<TFILE>((@unsafe.Pointer)f)).Value.Flbf = -(int32)1;
-    if (!(((@unsafe.Pointer.To<TFILE>((@unsafe.Pointer)f)).Value.Fflags & Uint32FromInt32(F_NOWR)) != 0) && !(X__syscall3(tls, (int64)SYS_ioctl, (int64)fd, (int64)Int32FromInt32(TIOCGWINSZ), (int64)bp) != 0)) {
+    var evalᴛ2 = Uint32FromInt32(F_NOWR);
+    if (!(((@unsafe.Pointer.To<TFILE>((@unsafe.Pointer)f)).Value.Fflags & evalᴛ2) != 0) && !(X__syscall3(tls, (int64)SYS_ioctl, (int64)fd, (int64)Int32FromInt32(TIOCGWINSZ), (int64)bp) != 0)) {
         (@unsafe.Pointer.To<TFILE>((@unsafe.Pointer)f)).Value.Flbf = (int32)'\n';
     }
     (@unsafe.Pointer.To<TFILE>((@unsafe.Pointer)f)).Value.Fread = __ccgo_fp(X__stdio_read);
@@ -138095,7 +139454,8 @@ public static partial Tsize_t /*r*/ X__stdout_write(ж<TLS> tls, uintptr f, uint
     defer(tls.Free, (nint)16, ref ᒐ);
     Twinsize _ᴛ1 = default;
     (@unsafe.Pointer.To<TFILE>((@unsafe.Pointer)f)).Value.Fwrite = __ccgo_fp(X__stdio_write);
-    if (!(((@unsafe.Pointer.To<TFILE>((@unsafe.Pointer)f)).Value.Fflags & Uint32FromInt32(F_SVB)) != 0) && X__syscall3(tls, (int64)SYS_ioctl, (int64)(@unsafe.Pointer.To<TFILE>((@unsafe.Pointer)f)).Value.Ffd, (int64)Int32FromInt32(TIOCGWINSZ), (int64)bp) != 0) {
+    var evalᴛ1 = Uint32FromInt32(F_SVB);
+    if (!(((@unsafe.Pointer.To<TFILE>((@unsafe.Pointer)f)).Value.Fflags & evalᴛ1) != 0) && ((Int32FromInt32(TIOCGWINSZ)) is var evalᴛ2 && X__syscall3(tls, (int64)SYS_ioctl, (int64)(@unsafe.Pointer.To<TFILE>((@unsafe.Pointer)f)).Value.Ffd, (int64)evalᴛ2, (int64)bp) != 0)) {
         (@unsafe.Pointer.To<TFILE>((@unsafe.Pointer)f)).Value.Flbf = -(int32)1;
     }
     r = X__stdio_write(tls, f, buf, len1);
@@ -138883,7 +140243,7 @@ public static partial uintptr /*r*/ Xfgets(ж<TLS> tls, uintptr s, int32 n, uint
         v1 = v4;
         c = v1;
         if (v1 < 0) {
-            if (p == s || !(((@unsafe.Pointer.To<TFILE>((@unsafe.Pointer)f)).Value.Fflags & Uint32FromInt32(F_EOF)) != 0)) {
+            if (p == s || ((Uint32FromInt32(F_EOF)) is var evalᴛ2 && !(((@unsafe.Pointer.To<TFILE>((@unsafe.Pointer)f)).Value.Fflags & evalᴛ2) != 0))) {
                 s = (uintptr)0;
             }
             break;
@@ -140778,7 +142138,7 @@ public static partial Tssize_t /*r*/ Xgetdelim(ж<TLS> tls, uintptr s, uintptr n
         v1 = v4;
         c = v1;
         if (v1 == -(int32)1) {
-            if (!(i != 0) || !(((@unsafe.Pointer.To<TFILE>((@unsafe.Pointer)f)).Value.Fflags & Uint32FromInt32(F_EOF)) != 0)) {
+            if (!(i != 0) || ((Uint32FromInt32(F_EOF)) is var evalᴛ2 && !(((@unsafe.Pointer.To<TFILE>((@unsafe.Pointer)f)).Value.Fflags & evalᴛ2) != 0))) {
                 if (__need_unlock != 0) {
                     ___unlockfile(ref (tls).DerefOrNull(), f);
                 }
@@ -140875,7 +142235,7 @@ public static partial uintptr /*r*/ Xgets(ж<TLS> tls, uintptr s) { uintptr r = 
         (@unsafe.Pointer.To<int8>(__ccgo_ptr(s + (uintptr)v6))).Value = (int8)c;
     }
     (@unsafe.Pointer.To<int8>(__ccgo_ptr(s + (uintptr)i))).Value = 0;
-    if (c != (int32)'\n' && (!(((@unsafe.Pointer.To<TFILE>((@unsafe.Pointer)(uintptr)ᏑX__stdin_FILE)).Value.Fflags & Uint32FromInt32(F_EOF)) != 0) || !(i != 0))) {
+    if (c != (int32)'\n' && (((Uint32FromInt32(F_EOF)) is var evalᴛ1 && !(((@unsafe.Pointer.To<TFILE>((@unsafe.Pointer)(uintptr)ᏑX__stdin_FILE)).Value.Fflags & evalᴛ1) != 0)) || !(i != 0))) {
         s = (uintptr)0;
     }
     if (__need_unlock != 0) {
@@ -141971,10 +143331,10 @@ public static partial uintptr /*r1*/ Xtempnam(ж<TLS> tls, uintptr dir, uintptr 
         r1 = (uintptr)0; goto ᒐdone;
     }
     Xmemcpy(tls, bp + 1, dir, dl);
-    @unsafe.Pointer.ElementRef<int8>(__ccgo_ptr(bp + 1), (nint)(dl), 4096) = (int8)'/';
+    @unsafe.Pointer.ElementRef<int8>(__ccgo_ptr(bp + 1), dl, 4096) = (int8)'/';
     Xmemcpy(tls, bp + 1 + (uintptr)dl + (uintptr)1, pfx, pl);
-    @unsafe.Pointer.ElementRef<int8>(__ccgo_ptr(bp + 1), (nint)(dl + (uint64)1 + pl), 4096) = (int8)'_';
-    @unsafe.Pointer.ElementRef<int8>(__ccgo_ptr(bp + 1), (nint)(l), 4096) = 0;
+    @unsafe.Pointer.ElementRef<int8>(__ccgo_ptr(bp + 1), dl + (uint64)1 + pl, 4096) = (int8)'_';
+    @unsafe.Pointer.ElementRef<int8>(__ccgo_ptr(bp + 1), l, 4096) = 0;
     @try = 0;
     for (;;) {
         if (!(@try < (int32)MAXTRIES)) {
@@ -142474,7 +143834,14 @@ internal static void _pad3(ж<TLS> tls, uintptr f, int8 c, int32 w, int32 l, int
     uint64 v1 = default;
     array<int8> _ᴛ1 = new(256);
     _ = v1;
-    if ((Uint32FromInt32(fl) & (Uint32FromUint32(1).Lsh((int64)(Int32FromUint8((uint8)'-') - Int32FromUint8((uint8)' '))) | Uint32FromUint32(1).Lsh((int64)(Int32FromUint8((uint8)'0') - Int32FromUint8((uint8)' '))))) != 0 || l >= w) {
+    var evalᴛ1 = Uint32FromInt32(fl);
+    var evalᴛ2 = Uint32FromUint32(1);
+    var evalᴛ3 = Int32FromUint8((uint8)'-');
+    var evalᴛ4 = Int32FromUint8((uint8)' ');
+    var evalᴛ5 = Uint32FromUint32(1);
+    var evalᴛ6 = Int32FromUint8((uint8)'0');
+    var evalᴛ7 = Int32FromUint8((uint8)' ');
+    if ((evalᴛ1 & (evalᴛ2.Lsh((int64)(evalᴛ3 - evalᴛ4)) | evalᴛ5.Lsh((int64)(evalᴛ6 - evalᴛ7)))) != 0 || l >= w) {
         return;
     }
     l = w - l;
@@ -142648,7 +144015,11 @@ _2:
     v1 = ~Ꮡ__u.Reinterpret<_fmt_fp___u, uint64>();
     goto _4;
 _4:
-    if (!(BoolInt32((v1 & ((((uint64)0 - Uint64FromUint64(1))).Rsh((int64)(Int32FromInt32(1))))) < Uint64FromUint64(0x7ff).Lsh((int64)(Int32FromInt32(52)))) != 0)) {
+    var evalᴛ1 = Uint64FromUint64(1);
+    var evalᴛ2 = Int32FromInt32(1);
+    var evalᴛ3 = Uint64FromUint64(0x7ff);
+    var evalᴛ4 = Int32FromInt32(52);
+    if (!(BoolInt32((v1 & ((((uint64)0 - evalᴛ1)).Rsh((int64)(evalᴛ2)))) < evalᴛ3.Lsh((int64)(evalᴛ4))) != 0)) {
         if ((t & (int32)32) != 0) {
             v5 = __ccgo_ts + 1438;
         } else {
@@ -142684,10 +144055,13 @@ _4:
             prefix = prefix + (uintptr)9;
         }
         pl = pl + (int32)2;
-        if (p < 0 || p >= quo(Int32FromInt32(LDBL_MANT_DIG), Int32FromInt32(4)) - Int32FromInt32(1)) {
+        if (p < 0 || ((Int32FromInt32(LDBL_MANT_DIG)) is var evalᴛ5 && (Int32FromInt32(4)) is var evalᴛ6 && (Int32FromInt32(1)) is var evalᴛ7 && p >= quo(evalᴛ5, evalᴛ6) - evalᴛ7)) {
             re = 0;
         } else {
-            re = quo(Int32FromInt32(LDBL_MANT_DIG), Int32FromInt32(4)) - Int32FromInt32(1) - p;
+            var evalᴛ8 = Int32FromInt32(LDBL_MANT_DIG);
+            var evalᴛ9 = Int32FromInt32(4);
+            var evalᴛ10 = Int32FromInt32(1);
+            re = quo(evalᴛ8, evalᴛ9) - evalᴛ10 - p;
         }
         if (re != 0) {
             round = (float64)(round * (float64)(Int32FromInt32(1).Lsh((int64)(rem(Int32FromInt32(LDBL_MANT_DIG), Int32FromInt32(4))))));
@@ -142733,7 +144107,7 @@ _4:
         (@unsafe.Pointer.To<int8>(__ccgo_ptr(v5))).Value = (int8)(t + (Int32FromUint8((uint8)'p') - Int32FromUint8((uint8)'a')));
         s = bp + 508;
         for (var cond = true; cond; cond = y != 0D) {
-            x = (int32)y;
+            x = trunc<int32>(y);
             v5 = s;
             s = s + 1;
             (@unsafe.Pointer.To<int8>(__ccgo_ptr(v5))).Value = (int8)((int32)_xdigits1[x] | t & (int32)32);
@@ -142780,14 +144154,18 @@ _4:
         r = v5;
         a = v5;
     } else {
-        v6 = bp + (uintptr)(Uint64FromInt64(504) / Uint64FromInt64(4)) * 4 - UintptrFromInt32(LDBL_MANT_DIG) * 4 - UintptrFromInt32(1) * 4;
+        var evalᴛ11 = Uint64FromInt64(504);
+        var evalᴛ12 = Uint64FromInt64(4);
+        var evalᴛ13 = UintptrFromInt32(LDBL_MANT_DIG);
+        var evalᴛ14 = UintptrFromInt32(1);
+        v6 = bp + (uintptr)(evalᴛ11 / evalᴛ12) * 4 - evalᴛ13 * 4 - evalᴛ14 * 4;
         z = v6;
         v5 = v6;
         r = v5;
         a = v5;
     }
     for (var cond = true; cond; cond = y != 0D) {
-        (@unsafe.Pointer.To<Tuint32_t>(__ccgo_ptr(z))).Value = (uint32)y;
+        (@unsafe.Pointer.To<Tuint32_t>(__ccgo_ptr(z))).Value = trunc<uint32>(y);
         v5 = z;
         z += 4;
         y = (float64)(Float64FromInt32(1000000000) * (y - (float64)(~@unsafe.Pointer.To<Tuint32_t>(__ccgo_ptr(v5)))));
@@ -142836,9 +144214,9 @@ _23:;
             if (!(d < z)) {
                 break;
             }
-            var evalᴛ1 = __ccgo_ptr(d);
-            var evalᴛ2 = Uint32FromInt32(((int32)1).Lsh((int64)(sh1)) - (int32)1);
-            rm = (Tuint32_t)(~@unsafe.Pointer.To<Tuint32_t>(evalᴛ1) & evalᴛ2);
+            var evalᴛ15 = __ccgo_ptr(d);
+            var evalᴛ16 = Uint32FromInt32(((int32)1).Lsh((int64)(sh1)) - (int32)1);
+            rm = (Tuint32_t)(~@unsafe.Pointer.To<Tuint32_t>(evalᴛ15) & evalᴛ16);
             (@unsafe.Pointer.To<Tuint32_t>(__ccgo_ptr(d))).Value = (~@unsafe.Pointer.To<Tuint32_t>(__ccgo_ptr(d)) >> (int)(sh1)) + carry1;
             carry1 = Uint32FromInt32(Int32FromInt32(1000000000).Rsh((int64)(sh1))) * rm;
             goto _26;
@@ -142868,9 +144246,9 @@ _26:;
         i = (int32)10;
         e = (int32)(Int64FromInt32(9) * (((int64)r - (int64)a) / 4));
         for (;;) {
-            var evalᴛ3 = __ccgo_ptr(a);
-            var evalᴛ4 = Uint32FromInt32(i);
-            if (!(~@unsafe.Pointer.To<Tuint32_t>(evalᴛ3) >= evalᴛ4)) {
+            var evalᴛ17 = __ccgo_ptr(a);
+            var evalᴛ18 = Uint32FromInt32(i);
+            if (!(~@unsafe.Pointer.To<Tuint32_t>(evalᴛ17) >= evalᴛ18)) {
                 break;
             }
             goto _29;
@@ -142883,7 +144261,11 @@ _29:;
     }
     j = p - BoolInt32((t | (int32)32) != (int32)'f') * e - BoolInt32((t | (int32)32) == (int32)'g' && p != 0);
     if ((int64)j < (int64)9 * (((int64)z - (int64)r) / 4 - (int64)1)) {
-        d = r + (uintptr)1 * 4 + (uintptr)(quo((j + Int32FromInt32(9) * Int32FromInt32(LDBL_MAX_EXP)), Int32FromInt32(9)) - Int32FromInt32(LDBL_MAX_EXP)) * 4;
+        var evalᴛ19 = Int32FromInt32(9);
+        var evalᴛ20 = Int32FromInt32(LDBL_MAX_EXP);
+        var evalᴛ21 = Int32FromInt32(9);
+        var evalᴛ22 = Int32FromInt32(LDBL_MAX_EXP);
+        d = r + (uintptr)1 * 4 + (uintptr)(quo((j + evalᴛ19 * evalᴛ20), evalᴛ21) - evalᴛ22) * 4;
         j = j + Int32FromInt32(9) * Int32FromInt32(LDBL_MAX_EXP);
         j = j % (int32)9;
         i = (int32)10;
@@ -142897,12 +144279,14 @@ _30:;
             i = i * (int32)10;
             j = j + 1;
         }
-        var evalᴛ5 = __ccgo_ptr(d);
-        var evalᴛ6 = Uint32FromInt32(i);
-        x2 = ~@unsafe.Pointer.To<Tuint32_t>(evalᴛ5) % evalᴛ6;
+        var evalᴛ23 = __ccgo_ptr(d);
+        var evalᴛ24 = Uint32FromInt32(i);
+        x2 = ~@unsafe.Pointer.To<Tuint32_t>(evalᴛ23) % evalᴛ24;
         if (x2 != 0 || d + (uintptr)1 * 4 != z) {
             round1 = Float64FromInt32(2) / Float64FromFloat64(2.22044604925031308085e-16D);
-            if ((Tuint32_t)(~@unsafe.Pointer.To<Tuint32_t>(__ccgo_ptr(d)) / Uint32FromInt32(i) & (uint32)1) != 0 || i == (int32)1000000000 && d > a && (Tuint32_t)(~@unsafe.Pointer.To<Tuint32_t>(__ccgo_ptr(d + (uintptr)(-Int32FromInt32(1)) * 4)) & (uint32)1) != 0) {
+            var evalᴛ25 = __ccgo_ptr(d);
+            var evalᴛ26 = Uint32FromInt32(i);
+            if ((Tuint32_t)(~@unsafe.Pointer.To<Tuint32_t>(evalᴛ25) / evalᴛ26 & (uint32)1) != 0 || i == (int32)1000000000 && d > a && (Tuint32_t)(~@unsafe.Pointer.To<Tuint32_t>(__ccgo_ptr(d + (uintptr)(-Int32FromInt32(1)) * 4)) & (uint32)1) != 0) {
                 round1 = round1 + Float64FromInt32(2);
             }
             if (x2 < Uint32FromInt32(i / (int32)2)) {
@@ -142920,10 +144304,10 @@ _30:;
             }
             (@unsafe.Pointer.To<Tuint32_t>(__ccgo_ptr(d))).Value -= x2;
             if (round1 + small != round1) {
-                var evalᴛ7 = __ccgo_ptr(d);
-                var evalᴛ8 = __ccgo_ptr(d);
-                var evalᴛ9 = Uint32FromInt32(i);
-                (@unsafe.Pointer.To<Tuint32_t>(evalᴛ7)).Value = ~@unsafe.Pointer.To<Tuint32_t>(evalᴛ8) + evalᴛ9;
+                var evalᴛ27 = __ccgo_ptr(d);
+                var evalᴛ28 = __ccgo_ptr(d);
+                var evalᴛ29 = Uint32FromInt32(i);
+                (@unsafe.Pointer.To<Tuint32_t>(evalᴛ27)).Value = ~@unsafe.Pointer.To<Tuint32_t>(evalᴛ28) + evalᴛ29;
                 while (~@unsafe.Pointer.To<Tuint32_t>(__ccgo_ptr(d)) > (uint32)999999999) {
                     v5 = d;
                     d -= 4;
@@ -142938,9 +144322,9 @@ _30:;
                 i = (int32)10;
                 e = (int32)(Int64FromInt32(9) * (((int64)r - (int64)a) / 4));
                 for (;;) {
-                    var evalᴛ10 = __ccgo_ptr(a);
-                    var evalᴛ11 = Uint32FromInt32(i);
-                    if (!(~@unsafe.Pointer.To<Tuint32_t>(evalᴛ10) >= evalᴛ11)) {
+                    var evalᴛ30 = __ccgo_ptr(a);
+                    var evalᴛ31 = Uint32FromInt32(i);
+                    if (!(~@unsafe.Pointer.To<Tuint32_t>(evalᴛ30) >= evalᴛ31)) {
                         break;
                     }
                     goto _33;
@@ -142978,10 +144362,10 @@ _34:;
                 i = (int32)10;
                 j = Int32FromInt32(0);
                 for (;;) {
-                    var evalᴛ12 = Int32FromInt32(1);
-                    var evalᴛ13 = __ccgo_ptr(z + (uintptr)(-evalᴛ12) * 4);
-                    var evalᴛ14 = Uint32FromInt32(i);
-                    if (!(~@unsafe.Pointer.To<Tuint32_t>(evalᴛ13) % evalᴛ14 == (uint32)0)) {
+                    var evalᴛ32 = Int32FromInt32(1);
+                    var evalᴛ33 = __ccgo_ptr(z + (uintptr)(-evalᴛ32) * 4);
+                    var evalᴛ34 = Uint32FromInt32(i);
+                    if (!(~@unsafe.Pointer.To<Tuint32_t>(evalᴛ33) % evalᴛ34 == (uint32)0)) {
                         break;
                     }
                     goto _35;
@@ -143291,7 +144675,7 @@ _3:;
         }
         fl = (uint32)0;
         for (;;) {
-            if (!(Uint32FromInt8(~@unsafe.Pointer.To<int8>(__ccgo_ptr(s))) - (uint32)' ' < (uint32)32 && ((Uint32FromUint32(1).Lsh((int64)(Int32FromUint8((uint8)'#') - Int32FromUint8((uint8)' '))) | Uint32FromUint32(1).Lsh((int64)(Int32FromUint8((uint8)'0') - Int32FromUint8((uint8)' '))) | Uint32FromUint32(1).Lsh((int64)(Int32FromUint8((uint8)'-') - Int32FromUint8((uint8)' '))) | Uint32FromUint32(1).Lsh((int64)(Int32FromUint8((uint8)' ') - Int32FromUint8((uint8)' '))) | Uint32FromUint32(1).Lsh((int64)(Int32FromUint8((uint8)'+') - Int32FromUint8((uint8)' '))) | Uint32FromUint32(1).Lsh((int64)(Int32FromUint8((uint8)'\'') - Int32FromUint8((uint8)' ')))) & (((uint32)1).Lsh((int64)((int32)(~@unsafe.Pointer.To<int8>(__ccgo_ptr(s))) - (int32)' ')))) != 0)) {
+            if (!(Uint32FromInt8(~@unsafe.Pointer.To<int8>(__ccgo_ptr(s))) - (uint32)' ' < (uint32)32 && ((Uint32FromUint32(1)) is var evalᴛ1 && (Int32FromUint8((uint8)'#')) is var evalᴛ2 && (Int32FromUint8((uint8)' ')) is var evalᴛ3 && (Uint32FromUint32(1)) is var evalᴛ4 && (Int32FromUint8((uint8)'0')) is var evalᴛ5 && (Int32FromUint8((uint8)' ')) is var evalᴛ6 && (Uint32FromUint32(1)) is var evalᴛ7 && (Int32FromUint8((uint8)'-')) is var evalᴛ8 && (Int32FromUint8((uint8)' ')) is var evalᴛ9 && (Uint32FromUint32(1)) is var evalᴛ10 && (Int32FromUint8((uint8)' ')) is var evalᴛ11 && (Int32FromUint8((uint8)' ')) is var evalᴛ12 && (Uint32FromUint32(1)) is var evalᴛ13 && (Int32FromUint8((uint8)'+')) is var evalᴛ14 && (Int32FromUint8((uint8)' ')) is var evalᴛ15 && (Uint32FromUint32(1)) is var evalᴛ16 && (Int32FromUint8((uint8)'\'')) is var evalᴛ17 && (Int32FromUint8((uint8)' ')) is var evalᴛ18 && (__ccgo_ptr(s)) is var evalᴛ19 && ((evalᴛ1.Lsh((int64)(evalᴛ2 - evalᴛ3)) | evalᴛ4.Lsh((int64)(evalᴛ5 - evalᴛ6)) | evalᴛ7.Lsh((int64)(evalᴛ8 - evalᴛ9)) | evalᴛ10.Lsh((int64)(evalᴛ11 - evalᴛ12)) | evalᴛ13.Lsh((int64)(evalᴛ14 - evalᴛ15)) | evalᴛ16.Lsh((int64)(evalᴛ17 - evalᴛ18))) & (((uint32)1).Lsh((int64)((int32)(~@unsafe.Pointer.To<int8>(evalᴛ19)) - (int32)' ')))) != 0))) {
                 break;
             }
             fl = fl | ((uint32)1).Lsh((int64)((int32)(~@unsafe.Pointer.To<int8>(__ccgo_ptr(s))) - (int32)' '));
@@ -143407,8 +144791,8 @@ _4:;
         z = bp + (uintptr)24;
         prefix = __ccgo_ts + 1450;
         pl = 0;
-        var evalᴛ1 = Int32FromInt32(1);
-        t = (int32)(~@unsafe.Pointer.To<int8>(__ccgo_ptr(s + (uintptr)(-evalᴛ1))));
+        var evalᴛ20 = Int32FromInt32(1);
+        t = (int32)(~@unsafe.Pointer.To<int8>(__ccgo_ptr(s + (uintptr)(-evalᴛ20))));
         if (ps != 0 && (t & (int32)15) == (int32)3) {
             t = t & ~Int32FromInt32(32);
         }
@@ -143566,9 +144950,9 @@ _32:;
 _15:;
 _14:;
         pl = (int32)1;
-        var evalᴛ2 = Int64FromInt64(INT64_MAX);
-        var evalᴛ3 = Uint64FromInt64(evalᴛ2);
-        if (~Ꮡarg.Reinterpret<Targ, Tuintmax_t>() > evalᴛ3) {
+        var evalᴛ21 = Int64FromInt64(INT64_MAX);
+        var evalᴛ22 = Uint64FromInt64(evalᴛ21);
+        if (~Ꮡarg.Reinterpret<Targ, Tuintmax_t>() > evalᴛ22) {
             (Ꮡarg.Reinterpret<Targ, Tuintmax_t>()).Value = ((Tuintmax_t)0 - ~Ꮡarg.Reinterpret<Targ, Tuintmax_t>());
         } else {
             if ((fl & (Uint32FromUint32(1).Lsh((int64)(Int32FromUint8((uint8)'+') - Int32FromUint8((uint8)' '))))) != 0) {
@@ -143709,8 +145093,8 @@ _22:;
         if (xp != 0 && p < 0) {
             goto overflow;
         }
-        var evalᴛ4 = Int32FromUint32(fl);
-        l = _fmt_fp(tls, f, ~Ꮡarg.Reinterpret<Targ, float64>(), w, p, evalᴛ4, t);
+        var evalᴛ23 = Int32FromUint32(fl);
+        l = _fmt_fp(tls, f, ~Ꮡarg.Reinterpret<Targ, float64>(), w, p, evalᴛ23, t);
         if (l < 0) {
             goto overflow;
         }
@@ -144850,7 +146234,7 @@ internal static void _out1(ж<TLS> tls, uintptr f, uintptr s, Tsize_t l) {
     for (;;) {
         v1 = l;
         l = l - 1;
-        if (!(v1 != 0 && !(((@unsafe.Pointer.To<TFILE>((@unsafe.Pointer)f)).Value.Fflags & Uint32FromInt32(F_ERR)) != 0))) {
+        if (!(v1 != 0 && ((Uint32FromInt32(F_ERR)) is var evalᴛ1 && !(((@unsafe.Pointer.To<TFILE>((@unsafe.Pointer)f)).Value.Fflags & evalᴛ1) != 0)))) {
             break;
         }
         v2 = s;
@@ -144989,7 +146373,7 @@ _3:;
         }
         fl = (uint32)0;
         for (;;) {
-            if (!(Uint32FromInt32(~@unsafe.Pointer.To<Twchar_t>(__ccgo_ptr(s))) - (uint32)' ' < (uint32)32 && ((Uint32FromUint32(1).Lsh((int64)(Int32FromUint8((uint8)'#') - Int32FromUint8((uint8)' '))) | Uint32FromUint32(1).Lsh((int64)(Int32FromUint8((uint8)'0') - Int32FromUint8((uint8)' '))) | Uint32FromUint32(1).Lsh((int64)(Int32FromUint8((uint8)'-') - Int32FromUint8((uint8)' '))) | Uint32FromUint32(1).Lsh((int64)(Int32FromUint8((uint8)' ') - Int32FromUint8((uint8)' '))) | Uint32FromUint32(1).Lsh((int64)(Int32FromUint8((uint8)'+') - Int32FromUint8((uint8)' '))) | Uint32FromUint32(1).Lsh((int64)(Int32FromUint8((uint8)'\'') - Int32FromUint8((uint8)' ')))) & (((uint32)1).Lsh((int64)(~@unsafe.Pointer.To<Twchar_t>(__ccgo_ptr(s)) - (int32)' ')))) != 0)) {
+            if (!(Uint32FromInt32(~@unsafe.Pointer.To<Twchar_t>(__ccgo_ptr(s))) - (uint32)' ' < (uint32)32 && ((Uint32FromUint32(1)) is var evalᴛ1 && (Int32FromUint8((uint8)'#')) is var evalᴛ2 && (Int32FromUint8((uint8)' ')) is var evalᴛ3 && (Uint32FromUint32(1)) is var evalᴛ4 && (Int32FromUint8((uint8)'0')) is var evalᴛ5 && (Int32FromUint8((uint8)' ')) is var evalᴛ6 && (Uint32FromUint32(1)) is var evalᴛ7 && (Int32FromUint8((uint8)'-')) is var evalᴛ8 && (Int32FromUint8((uint8)' ')) is var evalᴛ9 && (Uint32FromUint32(1)) is var evalᴛ10 && (Int32FromUint8((uint8)' ')) is var evalᴛ11 && (Int32FromUint8((uint8)' ')) is var evalᴛ12 && (Uint32FromUint32(1)) is var evalᴛ13 && (Int32FromUint8((uint8)'+')) is var evalᴛ14 && (Int32FromUint8((uint8)' ')) is var evalᴛ15 && (Uint32FromUint32(1)) is var evalᴛ16 && (Int32FromUint8((uint8)'\'')) is var evalᴛ17 && (Int32FromUint8((uint8)' ')) is var evalᴛ18 && (__ccgo_ptr(s)) is var evalᴛ19 && ((evalᴛ1.Lsh((int64)(evalᴛ2 - evalᴛ3)) | evalᴛ4.Lsh((int64)(evalᴛ5 - evalᴛ6)) | evalᴛ7.Lsh((int64)(evalᴛ8 - evalᴛ9)) | evalᴛ10.Lsh((int64)(evalᴛ11 - evalᴛ12)) | evalᴛ13.Lsh((int64)(evalᴛ14 - evalᴛ15)) | evalᴛ16.Lsh((int64)(evalᴛ17 - evalᴛ18))) & (((uint32)1).Lsh((int64)(~@unsafe.Pointer.To<Twchar_t>(evalᴛ19) - (int32)' ')))) != 0))) {
                 break;
             }
             fl = fl | ((uint32)1).Lsh((int64)(~@unsafe.Pointer.To<Twchar_t>(__ccgo_ptr(s)) - (int32)' '));
@@ -145091,8 +146475,8 @@ _4:;
         if (((@unsafe.Pointer.To<TFILE>((@unsafe.Pointer)f)).Value.Fflags & (uint32)F_ERR) != 0) {
             r = -(int32)1; goto ᒐdone;
         }
-        var evalᴛ1 = Int32FromInt32(1);
-        t = ~@unsafe.Pointer.To<Twchar_t>(__ccgo_ptr(s + (uintptr)(-evalᴛ1) * 4));
+        var evalᴛ20 = Int32FromInt32(1);
+        t = ~@unsafe.Pointer.To<Twchar_t>(__ccgo_ptr(s + (uintptr)(-evalᴛ20) * 4));
         if (ps != 0 && (t & (int32)15) == (int32)3) {
             t = t & ~Int32FromInt32(32);
         }
@@ -145231,28 +146615,28 @@ _11:;
         if (xp != 0 && p < 0) {
             goto overflow;
         }
-        var evalᴛ2 = Uint32FromUint32(1);
-        var evalᴛ3 = Int32FromUint8((uint8)'#');
-        var evalᴛ4 = Int32FromUint8((uint8)' ');
-        var evalᴛ5 = BoolUintptr(!((fl & (evalᴛ2.Lsh((int64)(evalᴛ3 - evalᴛ4)))) != 0));
-        var evalᴛ6 = Uint32FromUint32(1);
-        var evalᴛ7 = Int32FromUint8((uint8)'+');
-        var evalᴛ8 = Int32FromUint8((uint8)' ');
-        var evalᴛ9 = BoolUintptr(!((fl & (evalᴛ6.Lsh((int64)(evalᴛ7 - evalᴛ8)))) != 0));
-        var evalᴛ10 = Uint32FromUint32(1);
-        var evalᴛ11 = Int32FromUint8((uint8)'-');
-        var evalᴛ12 = Int32FromUint8((uint8)' ');
-        var evalᴛ13 = BoolUintptr(!((fl & (evalᴛ10.Lsh((int64)(evalᴛ11 - evalᴛ12)))) != 0));
-        var evalᴛ14 = Uint32FromUint32(1);
-        var evalᴛ15 = Int32FromUint8((uint8)' ');
-        var evalᴛ16 = Int32FromUint8((uint8)' ');
-        var evalᴛ17 = BoolUintptr(!((fl & (evalᴛ14.Lsh((int64)(evalᴛ15 - evalᴛ16)))) != 0));
-        var evalᴛ18 = Uint32FromUint32(1);
-        var evalᴛ19 = Int32FromUint8((uint8)'0');
-        var evalᴛ20 = Int32FromUint8((uint8)' ');
-        var evalᴛ21 = BoolUintptr(!((fl & (evalᴛ18.Lsh((int64)(evalᴛ19 - evalᴛ20)))) != 0));
-        var evalᴛ22 = VaList(bp + 32, __ccgo_ts + 1491 + evalᴛ5, __ccgo_ts + 1493 + evalᴛ9, __ccgo_ts + 1495 + evalᴛ13, __ccgo_ts + 587 + evalᴛ17, __ccgo_ts + 1497 + evalᴛ21, (int32)_sizeprefix[(t | (int32)32) - (int32)'a'], t);
-        Xsnprintf(tls, bp + 4, (uint64)16, __ccgo_ts + 1471, evalᴛ22);
+        var evalᴛ21 = Uint32FromUint32(1);
+        var evalᴛ22 = Int32FromUint8((uint8)'#');
+        var evalᴛ23 = Int32FromUint8((uint8)' ');
+        var evalᴛ24 = BoolUintptr(!((fl & (evalᴛ21.Lsh((int64)(evalᴛ22 - evalᴛ23)))) != 0));
+        var evalᴛ25 = Uint32FromUint32(1);
+        var evalᴛ26 = Int32FromUint8((uint8)'+');
+        var evalᴛ27 = Int32FromUint8((uint8)' ');
+        var evalᴛ28 = BoolUintptr(!((fl & (evalᴛ25.Lsh((int64)(evalᴛ26 - evalᴛ27)))) != 0));
+        var evalᴛ29 = Uint32FromUint32(1);
+        var evalᴛ30 = Int32FromUint8((uint8)'-');
+        var evalᴛ31 = Int32FromUint8((uint8)' ');
+        var evalᴛ32 = BoolUintptr(!((fl & (evalᴛ29.Lsh((int64)(evalᴛ30 - evalᴛ31)))) != 0));
+        var evalᴛ33 = Uint32FromUint32(1);
+        var evalᴛ34 = Int32FromUint8((uint8)' ');
+        var evalᴛ35 = Int32FromUint8((uint8)' ');
+        var evalᴛ36 = BoolUintptr(!((fl & (evalᴛ33.Lsh((int64)(evalᴛ34 - evalᴛ35)))) != 0));
+        var evalᴛ37 = Uint32FromUint32(1);
+        var evalᴛ38 = Int32FromUint8((uint8)'0');
+        var evalᴛ39 = Int32FromUint8((uint8)' ');
+        var evalᴛ40 = BoolUintptr(!((fl & (evalᴛ37.Lsh((int64)(evalᴛ38 - evalᴛ39)))) != 0));
+        var evalᴛ41 = VaList(bp + 32, __ccgo_ts + 1491 + evalᴛ24, __ccgo_ts + 1493 + evalᴛ28, __ccgo_ts + 1495 + evalᴛ32, __ccgo_ts + 587 + evalᴛ36, __ccgo_ts + 1497 + evalᴛ40, (int32)_sizeprefix[(t | (int32)32) - (int32)'a'], t);
+        Xsnprintf(tls, bp + 4, (uint64)16, __ccgo_ts + 1471, evalᴛ41);
         var exprᴛ3 = (t | Int32FromInt32(32));
         var matchᴛ2 = false;
         if (exprᴛ3 == (int32)'a') { matchᴛ2 = true;
@@ -146302,7 +147686,7 @@ internal static Tsize_t /*r*/ _sw_write__ccgo_gp(ж<TLS> tls, @unsafe.Pointer f,
     l0 = l;
     i = 0;
     c = ~@unsafe.Pointer.To<uintptr>(@unsafe.Add(f, 152));
-    if (s != ~@unsafe.Pointer.To<uintptr>(@unsafe.Add(f, 56)) && _sw_write__ccgo_gp(tls, f, ~@unsafe.Pointer.To<uintptr>(@unsafe.Add(f, 56)), Uint64FromInt64((int64)(~@unsafe.Pointer.To<uintptr>(@unsafe.Add(f, 40))) - (int64)(~@unsafe.Pointer.To<uintptr>(@unsafe.Add(f, 56))))) == Uint64FromInt32(-Int32FromInt32(1))) {
+    if (s != ~@unsafe.Pointer.To<uintptr>(@unsafe.Add(f, 56)) && ((Uint64FromInt64((int64)(~@unsafe.Pointer.To<uintptr>(@unsafe.Add(f, 40))) - (int64)(~@unsafe.Pointer.To<uintptr>(@unsafe.Add(f, 56))))) is var evalᴛ1 && _sw_write__ccgo_gp(tls, f, ~@unsafe.Pointer.To<uintptr>(@unsafe.Add(f, 56)), evalᴛ1) == Uint64FromInt32(-Int32FromInt32(1)))) {
         return Uint64FromInt32(-Int32FromInt32(1));
     }
     for (;;) {
@@ -147738,11 +149122,15 @@ _1:;
         if (((uint64)s & (Uint64FromInt64(8) - Uint64FromInt32(1))) != 0) {
             goto tail;
         }
-        k = Uint64FromInt32(-Int32FromInt32(1)) / Uint64FromInt32(UCHAR_MAX) * Uint64FromInt32(c);
+        var evalᴛ1 = Int32FromInt32(1);
+        var evalᴛ2 = Uint64FromInt32(-evalᴛ1);
+        var evalᴛ3 = Uint64FromInt32(UCHAR_MAX);
+        var evalᴛ4 = Uint64FromInt32(c);
+        k = evalᴛ2 / evalᴛ3 * evalᴛ4;
         wd = d;
         ws = s;
         for (;;) {
-            if (!(n >= (uint64)8 && !((((~@unsafe.Pointer.To<uint64>(__ccgo_ptr(ws)) ^ k) - Uint64FromInt32(-Int32FromInt32(1)) / Uint64FromInt32(UCHAR_MAX)) & ~(~@unsafe.Pointer.To<uint64>(__ccgo_ptr(ws)) ^ k) & (Uint64FromInt32(-Int32FromInt32(1)) / Uint64FromInt32(UCHAR_MAX) * Uint64FromInt32(quo(Int32FromInt32(UCHAR_MAX), Int32FromInt32(2)) + Int32FromInt32(1)))) != 0))) {
+            if (!(n >= (uint64)8 && ((__ccgo_ptr(ws)) is var evalᴛ5 && (Int32FromInt32(1)) is var evalᴛ6 && (Uint64FromInt32(-evalᴛ6)) is var evalᴛ7 && (Uint64FromInt32(UCHAR_MAX)) is var evalᴛ8 && (__ccgo_ptr(ws)) is var evalᴛ9 && (Int32FromInt32(1)) is var evalᴛ10 && (Uint64FromInt32(-evalᴛ10)) is var evalᴛ11 && (Uint64FromInt32(UCHAR_MAX)) is var evalᴛ12 && (Int32FromInt32(UCHAR_MAX)) is var evalᴛ13 && (Int32FromInt32(2)) is var evalᴛ14 && (Int32FromInt32(1)) is var evalᴛ15 && (Uint64FromInt32(quo(evalᴛ13, evalᴛ14) + evalᴛ15)) is var evalᴛ16 && !((((~@unsafe.Pointer.To<uint64>(evalᴛ5) ^ k) - evalᴛ7 / evalᴛ8) & ~(~@unsafe.Pointer.To<uint64>(evalᴛ9) ^ k) & (evalᴛ11 / evalᴛ12 * evalᴛ16)) != 0)))) {
                 break;
             }
             (@unsafe.Pointer.To<uint64>(__ccgo_ptr(wd))).Value = (@unsafe.Pointer.To<uint64>(__ccgo_ptr(ws))).Value;
@@ -147804,10 +149192,14 @@ _1:;
         n = n - 1;
     }
     if (n != 0 && Int32FromUint8(~@unsafe.Pointer.To<uint8>(__ccgo_ptr(s))) != c) {
-        k = Uint64FromInt32(-Int32FromInt32(1)) / Uint64FromInt32(UCHAR_MAX) * Uint64FromInt32(c);
+        var evalᴛ1 = Int32FromInt32(1);
+        var evalᴛ2 = Uint64FromInt32(-evalᴛ1);
+        var evalᴛ3 = Uint64FromInt32(UCHAR_MAX);
+        var evalᴛ4 = Uint64FromInt32(c);
+        k = evalᴛ2 / evalᴛ3 * evalᴛ4;
         w = s;
         for (;;) {
-            if (!(n >= Uint64FromInt64(8) && !((((~@unsafe.Pointer.To<uint64>(__ccgo_ptr(w)) ^ k) - Uint64FromInt32(-Int32FromInt32(1)) / Uint64FromInt32(UCHAR_MAX)) & ~(~@unsafe.Pointer.To<uint64>(__ccgo_ptr(w)) ^ k) & (Uint64FromInt32(-Int32FromInt32(1)) / Uint64FromInt32(UCHAR_MAX) * Uint64FromInt32(quo(Int32FromInt32(UCHAR_MAX), Int32FromInt32(2)) + Int32FromInt32(1)))) != 0))) {
+            if (!(n >= Uint64FromInt64(8) && ((__ccgo_ptr(w)) is var evalᴛ5 && (Int32FromInt32(1)) is var evalᴛ6 && (Uint64FromInt32(-evalᴛ6)) is var evalᴛ7 && (Uint64FromInt32(UCHAR_MAX)) is var evalᴛ8 && (__ccgo_ptr(w)) is var evalᴛ9 && (Int32FromInt32(1)) is var evalᴛ10 && (Uint64FromInt32(-evalᴛ10)) is var evalᴛ11 && (Uint64FromInt32(UCHAR_MAX)) is var evalᴛ12 && (Int32FromInt32(UCHAR_MAX)) is var evalᴛ13 && (Int32FromInt32(2)) is var evalᴛ14 && (Int32FromInt32(1)) is var evalᴛ15 && (Uint64FromInt32(quo(evalᴛ13, evalᴛ14) + evalᴛ15)) is var evalᴛ16 && !((((~@unsafe.Pointer.To<uint64>(evalᴛ5) ^ k) - evalᴛ7 / evalᴛ8) & ~(~@unsafe.Pointer.To<uint64>(evalᴛ9) ^ k) & (evalᴛ11 / evalᴛ12 * evalᴛ16)) != 0)))) {
                 break;
             }
             goto _2;
@@ -147967,13 +149359,29 @@ _4:;
                     break;
                 }
                 x = ~@unsafe.Pointer.To<uint32>(__ccgo_ptr(s + UintptrFromInt32(1)));
-                (@unsafe.Pointer.To<uint32>(__ccgo_ptr(d + UintptrFromInt32(0)))).Value = (Tuint32_t)(w >> (int)(Int32FromInt32(24)) | x << (int)(Int32FromInt32(8)));
+                var evalᴛ1 = UintptrFromInt32(0);
+                var evalᴛ2 = __ccgo_ptr(d + evalᴛ1);
+                var evalᴛ3 = Int32FromInt32(24);
+                var evalᴛ4 = Int32FromInt32(8);
+                (@unsafe.Pointer.To<uint32>(evalᴛ2)).Value = (Tuint32_t)(w >> (int)(evalᴛ3) | x << (int)(evalᴛ4));
                 w = ~@unsafe.Pointer.To<uint32>(__ccgo_ptr(s + UintptrFromInt32(5)));
-                (@unsafe.Pointer.To<uint32>(__ccgo_ptr(d + UintptrFromInt32(4)))).Value = (Tuint32_t)(x >> (int)(Int32FromInt32(24)) | w << (int)(Int32FromInt32(8)));
+                var evalᴛ5 = UintptrFromInt32(4);
+                var evalᴛ6 = __ccgo_ptr(d + evalᴛ5);
+                var evalᴛ7 = Int32FromInt32(24);
+                var evalᴛ8 = Int32FromInt32(8);
+                (@unsafe.Pointer.To<uint32>(evalᴛ6)).Value = (Tuint32_t)(x >> (int)(evalᴛ7) | w << (int)(evalᴛ8));
                 x = ~@unsafe.Pointer.To<uint32>(__ccgo_ptr(s + UintptrFromInt32(9)));
-                (@unsafe.Pointer.To<uint32>(__ccgo_ptr(d + UintptrFromInt32(8)))).Value = (Tuint32_t)(w >> (int)(Int32FromInt32(24)) | x << (int)(Int32FromInt32(8)));
+                var evalᴛ9 = UintptrFromInt32(8);
+                var evalᴛ10 = __ccgo_ptr(d + evalᴛ9);
+                var evalᴛ11 = Int32FromInt32(24);
+                var evalᴛ12 = Int32FromInt32(8);
+                (@unsafe.Pointer.To<uint32>(evalᴛ10)).Value = (Tuint32_t)(w >> (int)(evalᴛ11) | x << (int)(evalᴛ12));
                 w = ~@unsafe.Pointer.To<uint32>(__ccgo_ptr(s + UintptrFromInt32(13)));
-                (@unsafe.Pointer.To<uint32>(__ccgo_ptr(d + UintptrFromInt32(12)))).Value = (Tuint32_t)(x >> (int)(Int32FromInt32(24)) | w << (int)(Int32FromInt32(8)));
+                var evalᴛ13 = UintptrFromInt32(12);
+                var evalᴛ14 = __ccgo_ptr(d + evalᴛ13);
+                var evalᴛ15 = Int32FromInt32(24);
+                var evalᴛ16 = Int32FromInt32(8);
+                (@unsafe.Pointer.To<uint32>(evalᴛ14)).Value = (Tuint32_t)(x >> (int)(evalᴛ15) | w << (int)(evalᴛ16));
                 goto _15;
 _15:;
                 s = s + (uintptr)16;
@@ -148000,13 +149408,29 @@ _15:;
                     break;
                 }
                 x = ~@unsafe.Pointer.To<uint32>(__ccgo_ptr(s + UintptrFromInt32(2)));
-                (@unsafe.Pointer.To<uint32>(__ccgo_ptr(d + UintptrFromInt32(0)))).Value = (Tuint32_t)(w >> (int)(Int32FromInt32(16)) | x << (int)(Int32FromInt32(16)));
+                var evalᴛ17 = UintptrFromInt32(0);
+                var evalᴛ18 = __ccgo_ptr(d + evalᴛ17);
+                var evalᴛ19 = Int32FromInt32(16);
+                var evalᴛ20 = Int32FromInt32(16);
+                (@unsafe.Pointer.To<uint32>(evalᴛ18)).Value = (Tuint32_t)(w >> (int)(evalᴛ19) | x << (int)(evalᴛ20));
                 w = ~@unsafe.Pointer.To<uint32>(__ccgo_ptr(s + UintptrFromInt32(6)));
-                (@unsafe.Pointer.To<uint32>(__ccgo_ptr(d + UintptrFromInt32(4)))).Value = (Tuint32_t)(x >> (int)(Int32FromInt32(16)) | w << (int)(Int32FromInt32(16)));
+                var evalᴛ21 = UintptrFromInt32(4);
+                var evalᴛ22 = __ccgo_ptr(d + evalᴛ21);
+                var evalᴛ23 = Int32FromInt32(16);
+                var evalᴛ24 = Int32FromInt32(16);
+                (@unsafe.Pointer.To<uint32>(evalᴛ22)).Value = (Tuint32_t)(x >> (int)(evalᴛ23) | w << (int)(evalᴛ24));
                 x = ~@unsafe.Pointer.To<uint32>(__ccgo_ptr(s + UintptrFromInt32(10)));
-                (@unsafe.Pointer.To<uint32>(__ccgo_ptr(d + UintptrFromInt32(8)))).Value = (Tuint32_t)(w >> (int)(Int32FromInt32(16)) | x << (int)(Int32FromInt32(16)));
+                var evalᴛ25 = UintptrFromInt32(8);
+                var evalᴛ26 = __ccgo_ptr(d + evalᴛ25);
+                var evalᴛ27 = Int32FromInt32(16);
+                var evalᴛ28 = Int32FromInt32(16);
+                (@unsafe.Pointer.To<uint32>(evalᴛ26)).Value = (Tuint32_t)(w >> (int)(evalᴛ27) | x << (int)(evalᴛ28));
                 w = ~@unsafe.Pointer.To<uint32>(__ccgo_ptr(s + UintptrFromInt32(14)));
-                (@unsafe.Pointer.To<uint32>(__ccgo_ptr(d + UintptrFromInt32(12)))).Value = (Tuint32_t)(x >> (int)(Int32FromInt32(16)) | w << (int)(Int32FromInt32(16)));
+                var evalᴛ29 = UintptrFromInt32(12);
+                var evalᴛ30 = __ccgo_ptr(d + evalᴛ29);
+                var evalᴛ31 = Int32FromInt32(16);
+                var evalᴛ32 = Int32FromInt32(16);
+                (@unsafe.Pointer.To<uint32>(evalᴛ30)).Value = (Tuint32_t)(x >> (int)(evalᴛ31) | w << (int)(evalᴛ32));
                 goto _20;
 _20:;
                 s = s + (uintptr)16;
@@ -148028,13 +149452,29 @@ _20:;
                     break;
                 }
                 x = ~@unsafe.Pointer.To<uint32>(__ccgo_ptr(s + UintptrFromInt32(3)));
-                (@unsafe.Pointer.To<uint32>(__ccgo_ptr(d + UintptrFromInt32(0)))).Value = (Tuint32_t)(w >> (int)(Int32FromInt32(8)) | x << (int)(Int32FromInt32(24)));
+                var evalᴛ33 = UintptrFromInt32(0);
+                var evalᴛ34 = __ccgo_ptr(d + evalᴛ33);
+                var evalᴛ35 = Int32FromInt32(8);
+                var evalᴛ36 = Int32FromInt32(24);
+                (@unsafe.Pointer.To<uint32>(evalᴛ34)).Value = (Tuint32_t)(w >> (int)(evalᴛ35) | x << (int)(evalᴛ36));
                 w = ~@unsafe.Pointer.To<uint32>(__ccgo_ptr(s + UintptrFromInt32(7)));
-                (@unsafe.Pointer.To<uint32>(__ccgo_ptr(d + UintptrFromInt32(4)))).Value = (Tuint32_t)(x >> (int)(Int32FromInt32(8)) | w << (int)(Int32FromInt32(24)));
+                var evalᴛ37 = UintptrFromInt32(4);
+                var evalᴛ38 = __ccgo_ptr(d + evalᴛ37);
+                var evalᴛ39 = Int32FromInt32(8);
+                var evalᴛ40 = Int32FromInt32(24);
+                (@unsafe.Pointer.To<uint32>(evalᴛ38)).Value = (Tuint32_t)(x >> (int)(evalᴛ39) | w << (int)(evalᴛ40));
                 x = ~@unsafe.Pointer.To<uint32>(__ccgo_ptr(s + UintptrFromInt32(11)));
-                (@unsafe.Pointer.To<uint32>(__ccgo_ptr(d + UintptrFromInt32(8)))).Value = (Tuint32_t)(w >> (int)(Int32FromInt32(8)) | x << (int)(Int32FromInt32(24)));
+                var evalᴛ41 = UintptrFromInt32(8);
+                var evalᴛ42 = __ccgo_ptr(d + evalᴛ41);
+                var evalᴛ43 = Int32FromInt32(8);
+                var evalᴛ44 = Int32FromInt32(24);
+                (@unsafe.Pointer.To<uint32>(evalᴛ42)).Value = (Tuint32_t)(w >> (int)(evalᴛ43) | x << (int)(evalᴛ44));
                 w = ~@unsafe.Pointer.To<uint32>(__ccgo_ptr(s + UintptrFromInt32(15)));
-                (@unsafe.Pointer.To<uint32>(__ccgo_ptr(d + UintptrFromInt32(12)))).Value = (Tuint32_t)(x >> (int)(Int32FromInt32(8)) | w << (int)(Int32FromInt32(24)));
+                var evalᴛ45 = UintptrFromInt32(12);
+                var evalᴛ46 = __ccgo_ptr(d + evalᴛ45);
+                var evalᴛ47 = Int32FromInt32(8);
+                var evalᴛ48 = Int32FromInt32(24);
+                (@unsafe.Pointer.To<uint32>(evalᴛ46)).Value = (Tuint32_t)(x >> (int)(evalᴛ47) | w << (int)(evalᴛ48));
                 goto _23;
 _23:;
                 s = s + (uintptr)16;
@@ -148246,7 +149686,11 @@ _1:;
         k = k - 1;
         v2 = h;
         h = h + 1;
-        hw = Uint16FromInt32(Int32FromUint16(hw).Lsh((int64)(Int32FromInt32(8))) | Int32FromUint8(~@unsafe.Pointer.To<uint8>(__ccgo_ptr(v2))));
+        var evalᴛ1 = Int32FromUint16(hw);
+        var evalᴛ2 = Int32FromInt32(8);
+        var evalᴛ3 = __ccgo_ptr(v2);
+        var evalᴛ4 = Int32FromUint8(~@unsafe.Pointer.To<uint8>(evalᴛ3));
+        hw = Uint16FromInt32(evalᴛ1.Lsh((int64)(evalᴛ2)) | evalᴛ4);
     }
     if (Int32FromUint16(hw) == Int32FromUint16(nw)) {
         v2 = h - (uintptr)2;
@@ -148342,7 +149786,9 @@ _1:;
         k = k - 1;
         v2 = h;
         h = h + 1;
-        hw = (Tuint32_t)(hw << (int)(Int32FromInt32(8)) | (uint32)(~@unsafe.Pointer.To<uint8>(__ccgo_ptr(v2))));
+        var evalᴛ17 = Int32FromInt32(8);
+        var evalᴛ18 = __ccgo_ptr(v2);
+        hw = (Tuint32_t)(hw << (int)(evalᴛ17) | (uint32)(~@unsafe.Pointer.To<uint8>(evalᴛ18)));
     }
     if (hw == nw) {
         v2 = h - (uintptr)4;
@@ -148480,7 +149926,7 @@ _1:;
         var evalᴛ16 = __ccgo_ptr(h + (uintptr)(l - (uint64)1));
         var evalᴛ17 = Uint64FromInt32(8);
         var evalᴛ18 = Uint64FromInt64(8);
-        if ((Tsize_t)(@unsafe.Pointer.ElementRef<Tsize_t>(evalᴛ11, (nint)((uint64)(~@unsafe.Pointer.To<uint8>(evalᴛ12)) / (evalᴛ13 * evalᴛ14)), 4) & (evalᴛ15.Lsh(((uint64)(~@unsafe.Pointer.To<uint8>(evalᴛ16)) % (evalᴛ17 * evalᴛ18))))) != 0) {
+        if ((Tsize_t)(@unsafe.Pointer.ElementRef<Tsize_t>(evalᴛ11, (uint64)(~@unsafe.Pointer.To<uint8>(evalᴛ12)) / (evalᴛ13 * evalᴛ14), 4) & (evalᴛ15.Lsh(((uint64)(~@unsafe.Pointer.To<uint8>(evalᴛ16)) % (evalᴛ17 * evalᴛ18))))) != 0) {
             k = l - shift[~@unsafe.Pointer.To<uint8>(__ccgo_ptr(h + (uintptr)(l - (uint64)1)))];
             if (k != 0) {
                 if (k < mem) {
@@ -148596,7 +150042,9 @@ internal static partial uintptr /*r*/ ___musl_memmove(ж<TLS> tls, uintptr dest,
         r = Xmemcpy(tls, d, s, n); goto ᒐdone;
     }
     if (d < s) {
-        if ((uint64)s % Uint64FromInt64(8) == (uint64)d % Uint64FromInt64(8)) {
+        var evalᴛ1 = Uint64FromInt64(8);
+        var evalᴛ2 = Uint64FromInt64(8);
+        if ((uint64)s % evalᴛ1 == (uint64)d % evalᴛ2) {
             while ((uint64)d % Uint64FromInt64(8) != 0) {
                 v1 = n;
                 n = n - 1;
@@ -148635,7 +150083,9 @@ _5:;
             n = n - 1;
         }
     } else {
-        if ((uint64)s % Uint64FromInt64(8) == (uint64)d % Uint64FromInt64(8)) {
+        var evalᴛ3 = Uint64FromInt64(8);
+        var evalᴛ4 = Uint64FromInt64(8);
+        if ((uint64)s % evalᴛ3 == (uint64)d % evalᴛ4) {
             while ((uint64)(d + (uintptr)n) % Uint64FromInt64(8) != 0) {
                 v1 = n;
                 n = n - 1;
@@ -148743,7 +150193,11 @@ internal static partial uintptr /*r*/ ___musl_memset(ж<TLS> tls, uintptr dest, 
     s = s + (uintptr)k;
     n = n - k;
     n = (Tsize_t)(n & Uint64FromInt32(-Int32FromInt32(4)));
-    c32 = Uint32FromInt32(-Int32FromInt32(1)) / Uint32FromInt32(255) * (uint32)Uint8FromInt32(c);
+    var evalᴛ1 = Int32FromInt32(1);
+    var evalᴛ2 = Uint32FromInt32(-evalᴛ1);
+    var evalᴛ3 = Uint32FromInt32(255);
+    var evalᴛ4 = Uint8FromInt32(c);
+    c32 = evalᴛ2 / evalᴛ3 * (uint32)evalᴛ4;
     (@unsafe.Pointer.To<uint32>(__ccgo_ptr(s + UintptrFromInt32(0)))).Value = c32;
     (@unsafe.Pointer.To<uint32>(__ccgo_ptr(s + (uintptr)n - UintptrFromInt32(4)))).Value = c32;
     if (n <= (uint64)8) {
@@ -148810,7 +150264,9 @@ public static partial uintptr /*r*/ X__stpcpy(ж<TLS> tls, uintptr d, uintptr s)
     _ = v2;
     _ = v4;
     _ = v5;
-    if ((uint64)s % Uint64FromInt64(8) == (uint64)d % Uint64FromInt64(8)) {
+    var evalᴛ1 = Uint64FromInt64(8);
+    var evalᴛ2 = Uint64FromInt64(8);
+    if ((uint64)s % evalᴛ1 == (uint64)d % evalᴛ2) {
         for (;;) {
             if (!((uint64)s % Uint64FromInt64(8) != 0)) {
                 break;
@@ -148828,19 +150284,19 @@ _1:;
         wd = d;
         ws = s;
         for (;;) {
-            var evalᴛ1 = __ccgo_ptr(ws);
-            var evalᴛ2 = Int32FromInt32(1);
-            var evalᴛ3 = Uint64FromInt32(-evalᴛ2);
-            var evalᴛ4 = Uint64FromInt32(UCHAR_MAX);
-            var evalᴛ5 = __ccgo_ptr(ws);
-            var evalᴛ6 = Int32FromInt32(1);
-            var evalᴛ7 = Uint64FromInt32(-evalᴛ6);
-            var evalᴛ8 = Uint64FromInt32(UCHAR_MAX);
-            var evalᴛ9 = Int32FromInt32(UCHAR_MAX);
-            var evalᴛ10 = Int32FromInt32(2);
-            var evalᴛ11 = Int32FromInt32(1);
-            var evalᴛ12 = Uint64FromInt32(quo(evalᴛ9, evalᴛ10) + evalᴛ11);
-            if (!!(((~@unsafe.Pointer.To<uint64>(evalᴛ1) - evalᴛ3 / evalᴛ4) & ~~@unsafe.Pointer.To<uint64>(evalᴛ5) & (evalᴛ7 / evalᴛ8 * evalᴛ12)) != 0)) {
+            var evalᴛ3 = __ccgo_ptr(ws);
+            var evalᴛ4 = Int32FromInt32(1);
+            var evalᴛ5 = Uint64FromInt32(-evalᴛ4);
+            var evalᴛ6 = Uint64FromInt32(UCHAR_MAX);
+            var evalᴛ7 = __ccgo_ptr(ws);
+            var evalᴛ8 = Int32FromInt32(1);
+            var evalᴛ9 = Uint64FromInt32(-evalᴛ8);
+            var evalᴛ10 = Uint64FromInt32(UCHAR_MAX);
+            var evalᴛ11 = Int32FromInt32(UCHAR_MAX);
+            var evalᴛ12 = Int32FromInt32(2);
+            var evalᴛ13 = Int32FromInt32(1);
+            var evalᴛ14 = Uint64FromInt32(quo(evalᴛ11, evalᴛ12) + evalᴛ13);
+            if (!!(((~@unsafe.Pointer.To<uint64>(evalᴛ3) - evalᴛ5 / evalᴛ6) & ~~@unsafe.Pointer.To<uint64>(evalᴛ7) & (evalᴛ9 / evalᴛ10 * evalᴛ14)) != 0)) {
                 break;
             }
             goto _3;
@@ -148915,7 +150371,7 @@ _1:;
         wd = d;
         ws = s;
         for (;;) {
-            if (!(n >= (uint64)8 && !(((~@unsafe.Pointer.To<uint64>(__ccgo_ptr(ws)) - Uint64FromInt32(-Int32FromInt32(1)) / Uint64FromInt32(UCHAR_MAX)) & ~~@unsafe.Pointer.To<uint64>(__ccgo_ptr(ws)) & (Uint64FromInt32(-Int32FromInt32(1)) / Uint64FromInt32(UCHAR_MAX) * Uint64FromInt32(quo(Int32FromInt32(UCHAR_MAX), Int32FromInt32(2)) + Int32FromInt32(1)))) != 0))) {
+            if (!(n >= (uint64)8 && ((__ccgo_ptr(ws)) is var evalᴛ1 && (Int32FromInt32(1)) is var evalᴛ2 && (Uint64FromInt32(-evalᴛ2)) is var evalᴛ3 && (Uint64FromInt32(UCHAR_MAX)) is var evalᴛ4 && (__ccgo_ptr(ws)) is var evalᴛ5 && (Int32FromInt32(1)) is var evalᴛ6 && (Uint64FromInt32(-evalᴛ6)) is var evalᴛ7 && (Uint64FromInt32(UCHAR_MAX)) is var evalᴛ8 && (Int32FromInt32(UCHAR_MAX)) is var evalᴛ9 && (Int32FromInt32(2)) is var evalᴛ10 && (Int32FromInt32(1)) is var evalᴛ11 && (Uint64FromInt32(quo(evalᴛ9, evalᴛ10) + evalᴛ11)) is var evalᴛ12 && !(((~@unsafe.Pointer.To<uint64>(evalᴛ1) - evalᴛ3 / evalᴛ4) & ~~@unsafe.Pointer.To<uint64>(evalᴛ5) & (evalᴛ7 / evalᴛ8 * evalᴛ12)) != 0)))) {
                 break;
             }
             (@unsafe.Pointer.To<uint64>(__ccgo_ptr(wd))).Value = (@unsafe.Pointer.To<uint64>(__ccgo_ptr(ws))).Value;
@@ -149084,10 +150540,26 @@ public static partial uintptr /*r*/ X__strchrnul(ж<TLS> tls, uintptr s, int32 c
 _1:;
         s = s + 1;
     }
-    k = Uint64FromInt32(-Int32FromInt32(1)) / Uint64FromInt32(UCHAR_MAX) * Uint64FromInt32(c);
+    var evalᴛ1 = Int32FromInt32(1);
+    var evalᴛ2 = Uint64FromInt32(-evalᴛ1);
+    var evalᴛ3 = Uint64FromInt32(UCHAR_MAX);
+    var evalᴛ4 = Uint64FromInt32(c);
+    k = evalᴛ2 / evalᴛ3 * evalᴛ4;
     w = s;
     for (;;) {
-        if (!(!(((~@unsafe.Pointer.To<uint64>(__ccgo_ptr(w)) - Uint64FromInt32(-Int32FromInt32(1)) / Uint64FromInt32(UCHAR_MAX)) & ~~@unsafe.Pointer.To<uint64>(__ccgo_ptr(w)) & (Uint64FromInt32(-Int32FromInt32(1)) / Uint64FromInt32(UCHAR_MAX) * Uint64FromInt32(quo(Int32FromInt32(UCHAR_MAX), Int32FromInt32(2)) + Int32FromInt32(1)))) != 0) && !((((~@unsafe.Pointer.To<uint64>(__ccgo_ptr(w)) ^ k) - Uint64FromInt32(-Int32FromInt32(1)) / Uint64FromInt32(UCHAR_MAX)) & ~(~@unsafe.Pointer.To<uint64>(__ccgo_ptr(w)) ^ k) & (Uint64FromInt32(-Int32FromInt32(1)) / Uint64FromInt32(UCHAR_MAX) * Uint64FromInt32(quo(Int32FromInt32(UCHAR_MAX), Int32FromInt32(2)) + Int32FromInt32(1)))) != 0))) {
+        var evalᴛ5 = __ccgo_ptr(w);
+        var evalᴛ6 = Int32FromInt32(1);
+        var evalᴛ7 = Uint64FromInt32(-evalᴛ6);
+        var evalᴛ8 = Uint64FromInt32(UCHAR_MAX);
+        var evalᴛ9 = __ccgo_ptr(w);
+        var evalᴛ10 = Int32FromInt32(1);
+        var evalᴛ11 = Uint64FromInt32(-evalᴛ10);
+        var evalᴛ12 = Uint64FromInt32(UCHAR_MAX);
+        var evalᴛ13 = Int32FromInt32(UCHAR_MAX);
+        var evalᴛ14 = Int32FromInt32(2);
+        var evalᴛ15 = Int32FromInt32(1);
+        var evalᴛ16 = Uint64FromInt32(quo(evalᴛ13, evalᴛ14) + evalᴛ15);
+        if (!(!(((~@unsafe.Pointer.To<uint64>(evalᴛ5) - evalᴛ7 / evalᴛ8) & ~~@unsafe.Pointer.To<uint64>(evalᴛ9) & (evalᴛ11 / evalᴛ12 * evalᴛ16)) != 0) && ((__ccgo_ptr(w)) is var evalᴛ17 && (Int32FromInt32(1)) is var evalᴛ18 && (Uint64FromInt32(-evalᴛ18)) is var evalᴛ19 && (Uint64FromInt32(UCHAR_MAX)) is var evalᴛ20 && (__ccgo_ptr(w)) is var evalᴛ21 && (Int32FromInt32(1)) is var evalᴛ22 && (Uint64FromInt32(-evalᴛ22)) is var evalᴛ23 && (Uint64FromInt32(UCHAR_MAX)) is var evalᴛ24 && (Int32FromInt32(UCHAR_MAX)) is var evalᴛ25 && (Int32FromInt32(2)) is var evalᴛ26 && (Int32FromInt32(1)) is var evalᴛ27 && (Uint64FromInt32(quo(evalᴛ25, evalᴛ26) + evalᴛ27)) is var evalᴛ28 && !((((~@unsafe.Pointer.To<uint64>(evalᴛ17) ^ k) - evalᴛ19 / evalᴛ20) & ~(~@unsafe.Pointer.To<uint64>(evalᴛ21) ^ k) & (evalᴛ23 / evalᴛ24 * evalᴛ28)) != 0)))) {
             break;
         }
         goto _2;
@@ -149124,7 +150596,9 @@ public static partial int32 /*r1*/ Xstrcmp(ж<TLS> tls, uintptr l, uintptr r) { 
         }, ref ᒐ);
     }
     for (;;) {
-        if (!((int32)(~@unsafe.Pointer.To<int8>(__ccgo_ptr(l))) == (int32)(~@unsafe.Pointer.To<int8>(__ccgo_ptr(r))) && ~@unsafe.Pointer.To<int8>(__ccgo_ptr(l)) != 0)) {
+        var evalᴛ1 = __ccgo_ptr(l);
+        var evalᴛ2 = __ccgo_ptr(r);
+        if (!((int32)(~@unsafe.Pointer.To<int8>(evalᴛ1)) == (int32)(~@unsafe.Pointer.To<int8>(evalᴛ2)) && ~@unsafe.Pointer.To<int8>(__ccgo_ptr(l)) != 0)) {
             break;
         }
         goto _1;
@@ -149186,7 +150660,7 @@ _1:;
         c = c + 1;
     }
     for (;;) {
-        if (!(~@unsafe.Pointer.To<int8>(__ccgo_ptr(s)) != 0 && !((Tsize_t)(@unsafe.Pointer.ElementRef<Tsize_t>(__ccgo_ptr(bp), (nint)((uint64)(~@unsafe.Pointer.To<uint8>(__ccgo_ptr(s))) / (Uint64FromInt32(8) * Uint64FromInt64(8))), 4) & (Uint64FromInt32(1).Lsh(((uint64)(~@unsafe.Pointer.To<uint8>(__ccgo_ptr(s))) % (Uint64FromInt32(8) * Uint64FromInt64(8)))))) != 0))) {
+        if (!(~@unsafe.Pointer.To<int8>(__ccgo_ptr(s)) != 0 && ((__ccgo_ptr(bp)) is var evalᴛ8 && (__ccgo_ptr(s)) is var evalᴛ9 && (Uint64FromInt32(8)) is var evalᴛ10 && (Uint64FromInt64(8)) is var evalᴛ11 && (Uint64FromInt32(1)) is var evalᴛ12 && (__ccgo_ptr(s)) is var evalᴛ13 && (Uint64FromInt32(8)) is var evalᴛ14 && (Uint64FromInt64(8)) is var evalᴛ15 && !((Tsize_t)(@unsafe.Pointer.ElementRef<Tsize_t>(evalᴛ8, (uint64)(~@unsafe.Pointer.To<uint8>(evalᴛ9)) / (evalᴛ10 * evalᴛ11), 4) & (evalᴛ12.Lsh(((uint64)(~@unsafe.Pointer.To<uint8>(evalᴛ13)) % (evalᴛ14 * evalᴛ15))))) != 0)))) {
             break;
         }
         goto _4;
@@ -149309,7 +150783,7 @@ _2:;
             wd = d;
             ws = s;
             for (;;) {
-                if (!(n >= (uint64)8 && !(((~@unsafe.Pointer.To<uint64>(__ccgo_ptr(ws)) - Uint64FromInt32(-Int32FromInt32(1)) / Uint64FromInt32(UCHAR_MAX)) & ~~@unsafe.Pointer.To<uint64>(__ccgo_ptr(ws)) & (Uint64FromInt32(-Int32FromInt32(1)) / Uint64FromInt32(UCHAR_MAX) * Uint64FromInt32(quo(Int32FromInt32(UCHAR_MAX), Int32FromInt32(2)) + Int32FromInt32(1)))) != 0))) {
+                if (!(n >= (uint64)8 && ((__ccgo_ptr(ws)) is var evalᴛ1 && (Int32FromInt32(1)) is var evalᴛ2 && (Uint64FromInt32(-evalᴛ2)) is var evalᴛ3 && (Uint64FromInt32(UCHAR_MAX)) is var evalᴛ4 && (__ccgo_ptr(ws)) is var evalᴛ5 && (Int32FromInt32(1)) is var evalᴛ6 && (Uint64FromInt32(-evalᴛ6)) is var evalᴛ7 && (Uint64FromInt32(UCHAR_MAX)) is var evalᴛ8 && (Int32FromInt32(UCHAR_MAX)) is var evalᴛ9 && (Int32FromInt32(2)) is var evalᴛ10 && (Int32FromInt32(1)) is var evalᴛ11 && (Uint64FromInt32(quo(evalᴛ9, evalᴛ10) + evalᴛ11)) is var evalᴛ12 && !(((~@unsafe.Pointer.To<uint64>(evalᴛ1) - evalᴛ3 / evalᴛ4) & ~~@unsafe.Pointer.To<uint64>(evalᴛ5) & (evalᴛ7 / evalᴛ8 * evalᴛ12)) != 0)))) {
                     break;
                 }
                 (@unsafe.Pointer.To<Tsize_t>(__ccgo_ptr(wd))).Value = (@unsafe.Pointer.To<uint64>(__ccgo_ptr(ws))).Value;
@@ -149656,7 +151130,7 @@ _2:;
         c = c + 1;
     }
     for (;;) {
-        if (!(~@unsafe.Pointer.To<int8>(__ccgo_ptr(s)) != 0 && (Tsize_t)(@unsafe.Pointer.ElementRef<Tsize_t>(__ccgo_ptr(bp), (nint)((uint64)(~@unsafe.Pointer.To<uint8>(__ccgo_ptr(s))) / (Uint64FromInt32(8) * Uint64FromInt64(8))), 4) & (Uint64FromInt32(1).Lsh(((uint64)(~@unsafe.Pointer.To<uint8>(__ccgo_ptr(s))) % (Uint64FromInt32(8) * Uint64FromInt64(8)))))) != 0)) {
+        if (!(~@unsafe.Pointer.To<int8>(__ccgo_ptr(s)) != 0 && ((__ccgo_ptr(bp)) is var evalᴛ10 && (__ccgo_ptr(s)) is var evalᴛ11 && (Uint64FromInt32(8)) is var evalᴛ12 && (Uint64FromInt64(8)) is var evalᴛ13 && (Uint64FromInt32(1)) is var evalᴛ14 && (__ccgo_ptr(s)) is var evalᴛ15 && (Uint64FromInt32(8)) is var evalᴛ16 && (Uint64FromInt64(8)) is var evalᴛ17 && (Tsize_t)(@unsafe.Pointer.ElementRef<Tsize_t>(evalᴛ10, (uint64)(~@unsafe.Pointer.To<uint8>(evalᴛ11)) / (evalᴛ12 * evalᴛ13), 4) & (evalᴛ14.Lsh(((uint64)(~@unsafe.Pointer.To<uint8>(evalᴛ15)) % (evalᴛ16 * evalᴛ17))))) != 0))) {
             break;
         }
         goto _5;
@@ -149922,7 +151396,7 @@ _1:;
         var evalᴛ16 = __ccgo_ptr(h + (uintptr)(l - (uint64)1));
         var evalᴛ17 = Uint64FromInt32(8);
         var evalᴛ18 = Uint64FromInt64(8);
-        if ((Tsize_t)(@unsafe.Pointer.ElementRef<Tsize_t>(evalᴛ11, (nint)((uint64)(~@unsafe.Pointer.To<uint8>(evalᴛ12)) / (evalᴛ13 * evalᴛ14)), 4) & (evalᴛ15.Lsh(((uint64)(~@unsafe.Pointer.To<uint8>(evalᴛ16)) % (evalᴛ17 * evalᴛ18))))) != 0) {
+        if ((Tsize_t)(@unsafe.Pointer.ElementRef<Tsize_t>(evalᴛ11, (uint64)(~@unsafe.Pointer.To<uint8>(evalᴛ12)) / (evalᴛ13 * evalᴛ14), 4) & (evalᴛ15.Lsh(((uint64)(~@unsafe.Pointer.To<uint8>(evalᴛ16)) % (evalᴛ17 * evalᴛ18))))) != 0) {
             k = l - shift[~@unsafe.Pointer.To<uint8>(__ccgo_ptr(h + (uintptr)(l - (uint64)1)))];
             if (k != 0) {
                 if (k < mem) {
@@ -150267,7 +151741,9 @@ public static partial int32 /*r1*/ Xwcscmp(ж<TLS> tls, uintptr l, uintptr r) { 
     int32 v2 = default;
     _ = v2;
     for (;;) {
-        if (!(~@unsafe.Pointer.To<Twchar_t>(__ccgo_ptr(l)) == ~@unsafe.Pointer.To<Twchar_t>(__ccgo_ptr(r)) && ~@unsafe.Pointer.To<Twchar_t>(__ccgo_ptr(l)) != 0 && ~@unsafe.Pointer.To<Twchar_t>(__ccgo_ptr(r)) != 0)) {
+        var evalᴛ1 = __ccgo_ptr(l);
+        var evalᴛ2 = __ccgo_ptr(r);
+        if (!(~@unsafe.Pointer.To<Twchar_t>(evalᴛ1) == ~@unsafe.Pointer.To<Twchar_t>(evalᴛ2) && ~@unsafe.Pointer.To<Twchar_t>(__ccgo_ptr(l)) != 0 && ~@unsafe.Pointer.To<Twchar_t>(__ccgo_ptr(r)) != 0)) {
             break;
         }
         goto _1;
@@ -150275,14 +151751,14 @@ _1:;
         l += 4;
         r += 4;
     }
-    var evalᴛ1 = __ccgo_ptr(l);
-    var evalᴛ2 = __ccgo_ptr(r);
-    if (~@unsafe.Pointer.To<Twchar_t>(evalᴛ1) < ~@unsafe.Pointer.To<Twchar_t>(evalᴛ2)) {
+    var evalᴛ3 = __ccgo_ptr(l);
+    var evalᴛ4 = __ccgo_ptr(r);
+    if (~@unsafe.Pointer.To<Twchar_t>(evalᴛ3) < ~@unsafe.Pointer.To<Twchar_t>(evalᴛ4)) {
         v2 = -(int32)1;
     } else {
-        var evalᴛ3 = __ccgo_ptr(l);
-        var evalᴛ4 = __ccgo_ptr(r);
-        v2 = BoolInt32(~@unsafe.Pointer.To<Twchar_t>(evalᴛ3) > ~@unsafe.Pointer.To<Twchar_t>(evalᴛ4));
+        var evalᴛ5 = __ccgo_ptr(l);
+        var evalᴛ6 = __ccgo_ptr(r);
+        v2 = BoolInt32(~@unsafe.Pointer.To<Twchar_t>(evalᴛ5) > ~@unsafe.Pointer.To<Twchar_t>(evalᴛ6));
     }
     r1 = v2;
 } catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } return r1; }
@@ -150410,7 +151886,7 @@ public static partial int32 /*r1*/ Xwcsncasecmp(ж<TLS> tls, uintptr l, uintptr 
         r1 = 0; goto ᒐdone;
     }
     for (;;) {
-        if (!(~@unsafe.Pointer.To<Twchar_t>(__ccgo_ptr(l)) != 0 && ~@unsafe.Pointer.To<Twchar_t>(__ccgo_ptr(r)) != 0 && n != 0 && (~@unsafe.Pointer.To<Twchar_t>(__ccgo_ptr(l)) == ~@unsafe.Pointer.To<Twchar_t>(__ccgo_ptr(r)) || Xtowlower(tls, Uint32FromInt32(~@unsafe.Pointer.To<Twchar_t>(__ccgo_ptr(l)))) == Xtowlower(tls, Uint32FromInt32(~@unsafe.Pointer.To<Twchar_t>(__ccgo_ptr(r))))))) {
+        if (!(~@unsafe.Pointer.To<Twchar_t>(__ccgo_ptr(l)) != 0 && ~@unsafe.Pointer.To<Twchar_t>(__ccgo_ptr(r)) != 0 && n != 0 && (((__ccgo_ptr(l)) is var evalᴛ1 && (__ccgo_ptr(r)) is var evalᴛ2 && ~@unsafe.Pointer.To<Twchar_t>(evalᴛ1) == ~@unsafe.Pointer.To<Twchar_t>(evalᴛ2)) || Xtowlower(tls, Uint32FromInt32(~@unsafe.Pointer.To<Twchar_t>(__ccgo_ptr(l)))) == Xtowlower(tls, Uint32FromInt32(~@unsafe.Pointer.To<Twchar_t>(__ccgo_ptr(r))))))) {
             break;
         }
         goto _2;
@@ -150470,7 +151946,7 @@ public static partial int32 /*r1*/ Xwcsncmp(ж<TLS> tls, uintptr l, uintptr r, T
     _ = v2;
     _ = v3;
     for (;;) {
-        if (!(n != 0 && ~@unsafe.Pointer.To<Twchar_t>(__ccgo_ptr(l)) == ~@unsafe.Pointer.To<Twchar_t>(__ccgo_ptr(r)) && ~@unsafe.Pointer.To<Twchar_t>(__ccgo_ptr(l)) != 0 && ~@unsafe.Pointer.To<Twchar_t>(__ccgo_ptr(r)) != 0)) {
+        if (!(n != 0 && ((__ccgo_ptr(l)) is var evalᴛ1 && (__ccgo_ptr(r)) is var evalᴛ2 && ~@unsafe.Pointer.To<Twchar_t>(evalᴛ1) == ~@unsafe.Pointer.To<Twchar_t>(evalᴛ2)) && ~@unsafe.Pointer.To<Twchar_t>(__ccgo_ptr(l)) != 0 && ~@unsafe.Pointer.To<Twchar_t>(__ccgo_ptr(r)) != 0)) {
             break;
         }
         goto _1;
@@ -150480,14 +151956,14 @@ _1:;
         r += 4;
     }
     if (n != 0) {
-        var evalᴛ1 = __ccgo_ptr(l);
-        var evalᴛ2 = __ccgo_ptr(r);
-        if (~@unsafe.Pointer.To<Twchar_t>(evalᴛ1) < ~@unsafe.Pointer.To<Twchar_t>(evalᴛ2)) {
+        var evalᴛ3 = __ccgo_ptr(l);
+        var evalᴛ4 = __ccgo_ptr(r);
+        if (~@unsafe.Pointer.To<Twchar_t>(evalᴛ3) < ~@unsafe.Pointer.To<Twchar_t>(evalᴛ4)) {
             v3 = -(int32)1;
         } else {
-            var evalᴛ3 = __ccgo_ptr(l);
-            var evalᴛ4 = __ccgo_ptr(r);
-            v3 = BoolInt32(~@unsafe.Pointer.To<Twchar_t>(evalᴛ3) > ~@unsafe.Pointer.To<Twchar_t>(evalᴛ4));
+            var evalᴛ5 = __ccgo_ptr(l);
+            var evalᴛ6 = __ccgo_ptr(r);
+            v3 = BoolInt32(~@unsafe.Pointer.To<Twchar_t>(evalᴛ5) > ~@unsafe.Pointer.To<Twchar_t>(evalᴛ6));
         }
         v2 = v3;
     } else {
@@ -150738,7 +152214,7 @@ _1:;
         }
         k = v8;
         for (;;) {
-            if (!(~@unsafe.Pointer.To<Twchar_t>(__ccgo_ptr(n + (uintptr)k * 4)) != 0 && ~@unsafe.Pointer.To<Twchar_t>(__ccgo_ptr(n + (uintptr)k * 4)) == ~@unsafe.Pointer.To<Twchar_t>(__ccgo_ptr(h + (uintptr)k * 4)))) {
+            if (!(~@unsafe.Pointer.To<Twchar_t>(__ccgo_ptr(n + (uintptr)k * 4)) != 0 && ((__ccgo_ptr(n + (uintptr)k * 4)) is var evalᴛ9 && (__ccgo_ptr(h + (uintptr)k * 4)) is var evalᴛ10 && ~@unsafe.Pointer.To<Twchar_t>(evalᴛ9) == ~@unsafe.Pointer.To<Twchar_t>(evalᴛ10)))) {
                 break;
             }
             goto _10;
@@ -150752,7 +152228,7 @@ _10:;
         }
         k = ms + (uint64)1;
         for (;;) {
-            if (!(k > mem && ~@unsafe.Pointer.To<Twchar_t>(__ccgo_ptr(n + (uintptr)(k - (uint64)1) * 4)) == ~@unsafe.Pointer.To<Twchar_t>(__ccgo_ptr(h + (uintptr)(k - (uint64)1) * 4)))) {
+            if (!(k > mem && ((__ccgo_ptr(n + (uintptr)(k - (uint64)1) * 4)) is var evalᴛ11 && (__ccgo_ptr(h + (uintptr)(k - (uint64)1) * 4)) is var evalᴛ12 && ~@unsafe.Pointer.To<Twchar_t>(evalᴛ11) == ~@unsafe.Pointer.To<Twchar_t>(evalᴛ12)))) {
                 break;
             }
             goto _12;
@@ -150877,7 +152353,7 @@ public static partial int32 /*r1*/ Xwmemcmp(ж<TLS> tls, uintptr l, uintptr r, T
     _ = v2;
     _ = v3;
     for (;;) {
-        if (!(n != 0 && ~@unsafe.Pointer.To<Twchar_t>(__ccgo_ptr(l)) == ~@unsafe.Pointer.To<Twchar_t>(__ccgo_ptr(r)))) {
+        if (!(n != 0 && ((__ccgo_ptr(l)) is var evalᴛ1 && (__ccgo_ptr(r)) is var evalᴛ2 && ~@unsafe.Pointer.To<Twchar_t>(evalᴛ1) == ~@unsafe.Pointer.To<Twchar_t>(evalᴛ2)))) {
             break;
         }
         goto _1;
@@ -150887,14 +152363,14 @@ _1:;
         r += 4;
     }
     if (n != 0) {
-        var evalᴛ1 = __ccgo_ptr(l);
-        var evalᴛ2 = __ccgo_ptr(r);
-        if (~@unsafe.Pointer.To<Twchar_t>(evalᴛ1) < ~@unsafe.Pointer.To<Twchar_t>(evalᴛ2)) {
+        var evalᴛ3 = __ccgo_ptr(l);
+        var evalᴛ4 = __ccgo_ptr(r);
+        if (~@unsafe.Pointer.To<Twchar_t>(evalᴛ3) < ~@unsafe.Pointer.To<Twchar_t>(evalᴛ4)) {
             v3 = -(int32)1;
         } else {
-            var evalᴛ3 = __ccgo_ptr(l);
-            var evalᴛ4 = __ccgo_ptr(r);
-            v3 = BoolInt32(~@unsafe.Pointer.To<Twchar_t>(evalᴛ3) > ~@unsafe.Pointer.To<Twchar_t>(evalᴛ4));
+            var evalᴛ5 = __ccgo_ptr(l);
+            var evalᴛ6 = __ccgo_ptr(r);
+            v3 = BoolInt32(~@unsafe.Pointer.To<Twchar_t>(evalᴛ5) > ~@unsafe.Pointer.To<Twchar_t>(evalᴛ6));
         }
         v2 = v3;
     } else {
@@ -151646,7 +153122,7 @@ _6:;
     ___lock(ref (tls).DerefOrNull(), (uintptr)Ꮡ_lock4);
     i = 0;
     for (;;) {
-        if (!(i < (int32)SEM_NSEMS_MAX && (@unsafe.Pointer.To<Xsem_open_type>(__ccgo_ptr(_semtab + (uintptr)i * 24))).Value.Fino != (@unsafe.Pointer.To<Tstat>(__ccgo_ptr(bp + 120))).Value.Fst_ino)) {
+        if (!(i < (int32)SEM_NSEMS_MAX && ((__ccgo_ptr(_semtab + (uintptr)i * 24)) is var evalᴛ3 && (__ccgo_ptr(bp + 120)) is var evalᴛ4 && (@unsafe.Pointer.To<Xsem_open_type>(evalᴛ3)).Value.Fino != (@unsafe.Pointer.To<Tstat>(evalᴛ4)).Value.Fst_ino))) {
             break;
         }
         goto _12;
@@ -151774,7 +153250,7 @@ public static partial int32 /*r1*/ Xsem_timedwait(ж<TLS> tls, uintptr sem, uint
     for (;;) {
         v1 = spins;
         spins = spins - 1;
-        if (!(v1 != 0 && !((~@unsafe.Pointer.To<int32>(__ccgo_ptr(sem)) & Int32FromInt32(SEM_VALUE_MAX)) != 0) && !(~@unsafe.Pointer.To<int32>(__ccgo_ptr(sem + 1 * 4)) != 0))) {
+        if (!(v1 != 0 && ((__ccgo_ptr(sem)) is var evalᴛ1 && (Int32FromInt32(SEM_VALUE_MAX)) is var evalᴛ2 && !((~@unsafe.Pointer.To<int32>(evalᴛ1) & evalᴛ2) != 0)) && !(~@unsafe.Pointer.To<int32>(__ccgo_ptr(sem + 1 * 4)) != 0))) {
             break;
         }
         _a_spin(ref (tls).DerefOrNull());
@@ -152540,10 +154016,10 @@ _1:;
         }
     }
     if (alt != nil) {
-        if (a != 0 && Int32FromUint8(~@unsafe.Pointer.To<uint8>(__ccgo_ptr(_types + (uintptr)((int32)6 * Int32FromUint8(~@unsafe.Pointer.To<uint8>(__ccgo_ptr(_index + (uintptr)(a - (uint64)1)))) + (int32)4)))) != Int32FromUint8(~@unsafe.Pointer.To<uint8>(__ccgo_ptr(_types + (uintptr)((int32)6 * Int32FromUint8(~@unsafe.Pointer.To<uint8>(__ccgo_ptr(_index + (uintptr)a))) + (int32)4))))) {
+        if (a != 0 && ((__ccgo_ptr(_index + (uintptr)(a - (uint64)1))) is var evalᴛ3 && (Int32FromUint8(~@unsafe.Pointer.To<uint8>(evalᴛ3))) is var evalᴛ4 && (__ccgo_ptr(_types + (uintptr)((int32)6 * evalᴛ4 + (int32)4))) is var evalᴛ5 && (Int32FromUint8(~@unsafe.Pointer.To<uint8>(evalᴛ5))) is var evalᴛ6 && (__ccgo_ptr(_index + (uintptr)a)) is var evalᴛ7 && (Int32FromUint8(~@unsafe.Pointer.To<uint8>(evalᴛ7))) is var evalᴛ8 && evalᴛ6 != Int32FromUint8(~@unsafe.Pointer.To<uint8>(__ccgo_ptr(_types + (uintptr)((int32)6 * evalᴛ8 + (int32)4)))))) {
             (@unsafe.Pointer.To<Tsize_t>(alt)).Value = (uint64)(~@unsafe.Pointer.To<uint8>(__ccgo_ptr(_index + (uintptr)(a - (uint64)1))));
         } else {
-            if (a + (uint64)1 < n && Int32FromUint8(~@unsafe.Pointer.To<uint8>(__ccgo_ptr(_types + (uintptr)((int32)6 * Int32FromUint8(~@unsafe.Pointer.To<uint8>(__ccgo_ptr(_index + (uintptr)(a + (uint64)1)))) + (int32)4)))) != Int32FromUint8(~@unsafe.Pointer.To<uint8>(__ccgo_ptr(_types + (uintptr)((int32)6 * Int32FromUint8(~@unsafe.Pointer.To<uint8>(__ccgo_ptr(_index + (uintptr)a))) + (int32)4))))) {
+            if (a + (uint64)1 < n && ((__ccgo_ptr(_index + (uintptr)(a + (uint64)1))) is var evalᴛ9 && (Int32FromUint8(~@unsafe.Pointer.To<uint8>(evalᴛ9))) is var evalᴛ10 && (__ccgo_ptr(_types + (uintptr)((int32)6 * evalᴛ10 + (int32)4))) is var evalᴛ11 && (Int32FromUint8(~@unsafe.Pointer.To<uint8>(evalᴛ11))) is var evalᴛ12 && (__ccgo_ptr(_index + (uintptr)a)) is var evalᴛ13 && (Int32FromUint8(~@unsafe.Pointer.To<uint8>(evalᴛ13))) is var evalᴛ14 && evalᴛ12 != Int32FromUint8(~@unsafe.Pointer.To<uint8>(__ccgo_ptr(_types + (uintptr)((int32)6 * evalᴛ14 + (int32)4)))))) {
                 (@unsafe.Pointer.To<Tsize_t>(alt)).Value = (uint64)(~@unsafe.Pointer.To<uint8>(__ccgo_ptr(_index + (uintptr)(a + (uint64)1))));
             } else {
                 (@unsafe.Pointer.To<Tsize_t>(alt)).Value = (uint64)(~@unsafe.Pointer.To<uint8>(__ccgo_ptr(_index + (uintptr)a)));
@@ -152698,7 +154174,7 @@ public static partial uintptr /*r*/ X__tm_to_tzname(ж<TLS> tls, uintptr tm) { u
     p = (@unsafe.Pointer.To<Ttm>((@unsafe.Pointer)tm)).Value.F__tm_zone;
     ___lock(ref (tls).DerefOrNull(), (uintptr)Ꮡ_lock5);
     _do_tzset(tls);
-    if (p != (uintptr)ᏑX__utc && p != Xtzname[0] && p != Xtzname[(int32)1] && (!(_zi != 0) || (uint64)p - (uint64)_abbrevs >= Uint64FromInt64((int64)_abbrevs_end - (int64)_abbrevs))) {
+    if (p != (uintptr)ᏑX__utc && p != Xtzname[0] && p != Xtzname[(int32)1] && (!(_zi != 0) || ((Uint64FromInt64((int64)_abbrevs_end - (int64)_abbrevs)) is var evalᴛ1 && (uint64)p - (uint64)_abbrevs >= evalᴛ1))) {
         p = __ccgo_ts;
     }
     ___unlock(ref (tls).DerefOrNull(), (uintptr)Ꮡ_lock5);
@@ -152835,12 +154311,15 @@ public static partial Tclock_t /*r*/ Xclock(ж<TLS> tls) { Tclock_t r = default;
     if (X__clock_gettime(tls, (int32)CLOCK_PROCESS_CPUTIME_ID, bp) != 0) {
         r = (int64)(-(int32)1); goto ᒐdone;
     }
-    if ((@unsafe.Pointer.To<Ttimespec>(__ccgo_ptr(bp))).Value.Ftv_sec > quo(Int64FromInt64(0x7fffffffffffffffL), Int64FromInt32(1000000)) || (@unsafe.Pointer.To<Ttimespec>(__ccgo_ptr(bp))).Value.Ftv_nsec / (int64)1000 > (int64)0x7fffffffffffffffL - (int64)1000000 * (@unsafe.Pointer.To<Ttimespec>(__ccgo_ptr(bp))).Value.Ftv_sec) {
+    var evalᴛ1 = __ccgo_ptr(bp);
+    var evalᴛ2 = Int64FromInt64(0x7fffffffffffffffL);
+    var evalᴛ3 = Int64FromInt32(1000000);
+    if ((@unsafe.Pointer.To<Ttimespec>(evalᴛ1)).Value.Ftv_sec > quo(evalᴛ2, evalᴛ3) || ((__ccgo_ptr(bp)) is var evalᴛ4 && (__ccgo_ptr(bp)) is var evalᴛ5 && (@unsafe.Pointer.To<Ttimespec>(evalᴛ4)).Value.Ftv_nsec / (int64)1000 > (int64)0x7fffffffffffffffL - (int64)1000000 * (@unsafe.Pointer.To<Ttimespec>(evalᴛ5)).Value.Ftv_sec)) {
         r = (int64)(-(int32)1); goto ᒐdone;
     }
-    var evalᴛ1 = __ccgo_ptr(bp);
-    var evalᴛ2 = __ccgo_ptr(bp);
-    r = (@unsafe.Pointer.To<Ttimespec>(evalᴛ1)).Value.Ftv_sec * (int64)1000000 + (@unsafe.Pointer.To<Ttimespec>(evalᴛ2)).Value.Ftv_nsec / (int64)1000;
+    var evalᴛ6 = __ccgo_ptr(bp);
+    var evalᴛ7 = __ccgo_ptr(bp);
+    r = (@unsafe.Pointer.To<Ttimespec>(evalᴛ6)).Value.Ftv_sec * (int64)1000000 + (@unsafe.Pointer.To<Ttimespec>(evalᴛ7)).Value.Ftv_nsec / (int64)1000;
 } catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } ᒐdone: return r; }
 
 public static partial int32 /*r*/ Xclock_getcpuclockid(ж<TLS> tls, Tpid_t pid, uintptr clk) { int32 r = default; GoFrame ᒐ = default; try {
@@ -153158,7 +154637,11 @@ public static partial uintptr /*r*/ X__localtime_r(ж<TLS> tls, uintptr t, uintp
             trc("-> %v", r);
         }, ref ᒐ);
     }
-    if (~@unsafe.Pointer.To<Ttime_t>(__ccgo_ptr(t)) < (int64)(-Int32FromInt32(1) - Int32FromInt32(0x7fffffff)) * Int64FromInt64(31622400) || ~@unsafe.Pointer.To<Ttime_t>(__ccgo_ptr(t)) > Int64FromInt32(INT_MAX) * Int64FromInt64(31622400)) {
+    var evalᴛ1 = __ccgo_ptr(t);
+    var evalᴛ2 = Int32FromInt32(1);
+    var evalᴛ3 = Int32FromInt32(0x7fffffff);
+    var evalᴛ4 = Int64FromInt64(31622400);
+    if (~@unsafe.Pointer.To<Ttime_t>(evalᴛ1) < (int64)(-evalᴛ2 - evalᴛ3) * evalᴛ4 || ((__ccgo_ptr(t)) is var evalᴛ5 && (Int64FromInt32(INT_MAX)) is var evalᴛ6 && (Int64FromInt64(31622400)) is var evalᴛ7 && ~@unsafe.Pointer.To<Ttime_t>(evalᴛ5) > evalᴛ6 * evalᴛ7)) {
         (@unsafe.Pointer.To<int32>(__ccgo_ptr(X__errno_location(tls)))).Value = (int32)EOVERFLOW;
         r = (uintptr)0; goto ᒐdone;
     }
@@ -153703,7 +155186,7 @@ _6:;
                         v4 = (int32)5;
                     }
                 }
-                if (v9 && d + (width - k) >= Uint64FromInt32(v4)) {
+                if (v9 && ((Uint64FromInt32(v4)) is var evalᴛ3 && d + (width - k) >= evalᴛ3)) {
                     v2 = l;
                     l = l + 1;
                     (@unsafe.Pointer.To<int8>(__ccgo_ptr(s + (uintptr)v2))).Value = (int8)'+';
@@ -154516,7 +155999,7 @@ _5:;
                 (@unsafe.Pointer.To<Tsize_t>(__ccgo_ptr(bp))).Value = ~@unsafe.Pointer.To<Tsize_t>(__ccgo_ptr(bp)) - 1;
             }
             width = width - 1;
-            if (plus != 0 && (@unsafe.Pointer.To<Ttm>((@unsafe.Pointer)tm)).Value.Ftm_year >= Int32FromInt32(10000) - Int32FromInt32(1900)) {
+            if (plus != 0 && ((Int32FromInt32(10000)) is var evalᴛ6 && (Int32FromInt32(1900)) is var evalᴛ7 && (@unsafe.Pointer.To<Ttm>((@unsafe.Pointer)tm)).Value.Ftm_year >= evalᴛ6 - evalᴛ7)) {
                 v2 = l;
                 l = l + 1;
                 (@unsafe.Pointer.To<Twchar_t>(__ccgo_ptr(s + (uintptr)v2 * 4))).Value = (int32)'+';
@@ -155662,7 +157145,9 @@ public static partial int32 /*r*/ Xttyname_r(ж<TLS> tls, int32 fd, uintptr name
     if (Xstat(tls, name, bp) != 0 || Xfstat(tls, fd, bp + 144) != 0) {
         r = ~@unsafe.Pointer.To<int32>(__ccgo_ptr(X__errno_location(tls))); goto ᒐdone;
     }
-    if ((@unsafe.Pointer.To<Tstat>(__ccgo_ptr(bp))).Value.Fst_dev != (@unsafe.Pointer.To<Tstat>(__ccgo_ptr(bp + 144))).Value.Fst_dev || (@unsafe.Pointer.To<Tstat>(__ccgo_ptr(bp))).Value.Fst_ino != (@unsafe.Pointer.To<Tstat>(__ccgo_ptr(bp + 144))).Value.Fst_ino) {
+    var evalᴛ1 = __ccgo_ptr(bp);
+    var evalᴛ2 = __ccgo_ptr(bp + 144);
+    if ((@unsafe.Pointer.To<Tstat>(evalᴛ1)).Value.Fst_dev != (@unsafe.Pointer.To<Tstat>(evalᴛ2)).Value.Fst_dev || ((__ccgo_ptr(bp)) is var evalᴛ3 && (__ccgo_ptr(bp + 144)) is var evalᴛ4 && (@unsafe.Pointer.To<Tstat>(evalᴛ3)).Value.Fst_ino != (@unsafe.Pointer.To<Tstat>(evalᴛ4)).Value.Fst_ino)) {
         r = (int32)ENODEV; goto ᒐdone;
     }
     r = 0;
@@ -155793,6 +157278,21 @@ public static ref int32 X__eintr_valid_flag => ref ((StaticBox<int32>)ᏑX__eint
 public static readonly ж<uintptr> ᏑXenviron = new StaticBox<uintptr>(default(uintptr));
 public static ref uintptr Xenviron => ref ((StaticBox<uintptr>)ᏑXenviron).ValueSlot;
 
+internal static float64 evalᴛ1077ʗ = Float64FromFloat64(6.755399441055744e+15D) / (float64)(Int32FromInt32(1).Lsh((int64)(Int32FromInt32(EXP2F_TABLE_BITS))));
+internal static float64 evalᴛ1078ʗ = (float64)(Float64FromFloat64(1.4426950408889634D) * (float64)(Int32FromInt32(1).Lsh((int64)(Int32FromInt32(EXP2F_TABLE_BITS)))));
+internal static float64 evalᴛ1079ʗ = Float64FromFloat64(0.05550361559341535D);
+internal static int32 evalᴛ1080ʗ = Int32FromInt32(1);
+internal static int32 evalᴛ1081ʗ = Int32FromInt32(EXP2F_TABLE_BITS);
+internal static int32 evalᴛ1082ʗ = Int32FromInt32(1);
+internal static int32 evalᴛ1083ʗ = Int32FromInt32(EXP2F_TABLE_BITS);
+internal static int32 evalᴛ1084ʗ = Int32FromInt32(1);
+internal static int32 evalᴛ1085ʗ = Int32FromInt32(EXP2F_TABLE_BITS);
+internal static float64 evalᴛ1086ʗ = evalᴛ1079ʗ / (float64)(evalᴛ1080ʗ.Lsh((int64)(evalᴛ1081ʗ))) / (float64)(evalᴛ1082ʗ.Lsh((int64)(evalᴛ1083ʗ))) / (float64)(evalᴛ1084ʗ.Lsh((int64)(evalᴛ1085ʗ)));
+internal static float64 evalᴛ1087ʗ = Float64FromFloat64(0.2402284522445722D);
+internal static int32 evalᴛ1088ʗ = Int32FromInt32(1);
+internal static int32 evalᴛ1089ʗ = Int32FromInt32(EXP2F_TABLE_BITS);
+internal static int32 evalᴛ1090ʗ = Int32FromInt32(1);
+internal static int32 evalᴛ1091ʗ = Int32FromInt32(EXP2F_TABLE_BITS);
 public static readonly ж<Texp2f_data> ᏑX__exp2f_data = new StaticBox<Texp2f_data>(new Texp2f_data(
     Ftab: new array32<Tuint64_t>(
         (uint64)0x3ff0000000000000UL, 
@@ -155827,16 +157327,16 @@ public static readonly ж<Texp2f_data> ᏑX__exp2f_data = new StaticBox<Texp2f_d
         (uint64)0x3fef7c97337b9b5fUL, 
         (uint64)0x3fefa4afa2a490daUL, 
         (uint64)0x3fefd0765b6e4540UL),
-    Fshift_scaled: Float64FromFloat64(6.755399441055744e+15D) / (float64)(Int32FromInt32(1).Lsh((int64)(Int32FromInt32(EXP2F_TABLE_BITS)))),
+    Fshift_scaled: evalᴛ1077ʗ,
     Fpoly: new array3<float64>(
         (float64)0.05550361559341535D, 
         (float64)0.2402284522445722D, 
         (float64)0.6931471806916203D),
     Fshift: (float64)6.755399441055744e+15D,
-    Finvln2_scaled: (float64)(Float64FromFloat64(1.4426950408889634D) * (float64)(Int32FromInt32(1).Lsh((int64)(Int32FromInt32(EXP2F_TABLE_BITS))))),
+    Finvln2_scaled: evalᴛ1078ʗ,
     Fpoly_scaled: new array3<float64>(
-        Float64FromFloat64(0.05550361559341535D) / (float64)(Int32FromInt32(1).Lsh((int64)(Int32FromInt32(EXP2F_TABLE_BITS)))) / (float64)(Int32FromInt32(1).Lsh((int64)(Int32FromInt32(EXP2F_TABLE_BITS)))) / (float64)(Int32FromInt32(1).Lsh((int64)(Int32FromInt32(EXP2F_TABLE_BITS)))), 
-        Float64FromFloat64(0.2402284522445722D) / (float64)(Int32FromInt32(1).Lsh((int64)(Int32FromInt32(EXP2F_TABLE_BITS)))) / (float64)(Int32FromInt32(1).Lsh((int64)(Int32FromInt32(EXP2F_TABLE_BITS)))), 
+        evalᴛ1086ʗ, 
+        evalᴛ1087ʗ / (float64)(evalᴛ1088ʗ.Lsh((int64)(evalᴛ1089ʗ))) / (float64)(evalᴛ1090ʗ.Lsh((int64)(evalᴛ1091ʗ))), 
         Float64FromFloat64(0.6931471806916203D) / (float64)(Int32FromInt32(1).Lsh((int64)(Int32FromInt32(EXP2F_TABLE_BITS)))))
 ));
 public static ref Texp2f_data X__exp2f_data => ref ((StaticBox<Texp2f_data>)ᏑX__exp2f_data).ValueSlot;
@@ -156117,58 +157617,448 @@ public static readonly ж<Texp_data> ᏑX__exp_data = new StaticBox<Texp_data>(n
 ));
 public static ref Texp_data X__exp_data => ref ((StaticBox<Texp_data>)ᏑX__exp_data).ValueSlot;
 
+internal static uint32 evalᴛ1092ʗ = Uint32FromUint32(0x40);
+internal static uint32 evalᴛ1093ʗ = Uint32FromInt32(0xc0);
+internal static int32 evalᴛ1094ʗ = Int32FromInt32(23);
+internal static uint32 evalᴛ1095ʗ = Uint32FromInt32(0x2);
+internal static uint32 evalᴛ1096ʗ = ((evalᴛ1092ʗ - evalᴛ1093ʗ).Lsh((int64)(evalᴛ1094ʗ)) | evalᴛ1095ʗ);
+internal static uint32 evalᴛ1097ʗ = Uint32FromUint32(0x40);
+internal static uint32 evalᴛ1098ʗ = Uint32FromInt32(0xc0);
+internal static int32 evalᴛ1099ʗ = Int32FromInt32(23);
+internal static uint32 evalᴛ1100ʗ = Uint32FromInt32(0x3);
+internal static uint32 evalᴛ1101ʗ = ((evalᴛ1097ʗ - evalᴛ1098ʗ).Lsh((int64)(evalᴛ1099ʗ)) | evalᴛ1100ʗ);
+internal static uint32 evalᴛ1102ʗ = Uint32FromUint32(0x40);
+internal static uint32 evalᴛ1103ʗ = Uint32FromInt32(0xc0);
+internal static int32 evalᴛ1104ʗ = Int32FromInt32(23);
+internal static uint32 evalᴛ1105ʗ = Uint32FromInt32(0x4);
+internal static uint32 evalᴛ1106ʗ = ((evalᴛ1102ʗ - evalᴛ1103ʗ).Lsh((int64)(evalᴛ1104ʗ)) | evalᴛ1105ʗ);
+internal static uint32 evalᴛ1107ʗ = Uint32FromUint32(0x40);
+internal static uint32 evalᴛ1108ʗ = Uint32FromInt32(0xc0);
+internal static int32 evalᴛ1109ʗ = Int32FromInt32(23);
+internal static uint32 evalᴛ1110ʗ = Uint32FromInt32(0x5);
+internal static uint32 evalᴛ1111ʗ = ((evalᴛ1107ʗ - evalᴛ1108ʗ).Lsh((int64)(evalᴛ1109ʗ)) | evalᴛ1110ʗ);
+internal static uint32 evalᴛ1112ʗ = Uint32FromUint32(0x40);
+internal static uint32 evalᴛ1113ʗ = Uint32FromInt32(0xc0);
+internal static int32 evalᴛ1114ʗ = Int32FromInt32(23);
+internal static uint32 evalᴛ1115ʗ = Uint32FromInt32(0x6);
+internal static uint32 evalᴛ1116ʗ = ((evalᴛ1112ʗ - evalᴛ1113ʗ).Lsh((int64)(evalᴛ1114ʗ)) | evalᴛ1115ʗ);
+internal static uint32 evalᴛ1117ʗ = Uint32FromUint32(0x40);
+internal static uint32 evalᴛ1118ʗ = Uint32FromInt32(0xc0);
+internal static int32 evalᴛ1119ʗ = Int32FromInt32(23);
+internal static uint32 evalᴛ1120ʗ = Uint32FromInt32(0x7);
+internal static uint32 evalᴛ1121ʗ = ((evalᴛ1117ʗ - evalᴛ1118ʗ).Lsh((int64)(evalᴛ1119ʗ)) | evalᴛ1120ʗ);
+internal static uint32 evalᴛ1122ʗ = Uint32FromUint32(0x40);
+internal static uint32 evalᴛ1123ʗ = Uint32FromInt32(0xc0);
+internal static int32 evalᴛ1124ʗ = Int32FromInt32(23);
+internal static uint32 evalᴛ1125ʗ = Uint32FromInt32(0x8);
+internal static uint32 evalᴛ1126ʗ = ((evalᴛ1122ʗ - evalᴛ1123ʗ).Lsh((int64)(evalᴛ1124ʗ)) | evalᴛ1125ʗ);
+internal static uint32 evalᴛ1127ʗ = Uint32FromUint32(0x40);
+internal static uint32 evalᴛ1128ʗ = Uint32FromInt32(0xc0);
+internal static int32 evalᴛ1129ʗ = Int32FromInt32(23);
+internal static uint32 evalᴛ1130ʗ = Uint32FromInt32(0x9);
+internal static uint32 evalᴛ1131ʗ = ((evalᴛ1127ʗ - evalᴛ1128ʗ).Lsh((int64)(evalᴛ1129ʗ)) | evalᴛ1130ʗ);
+internal static uint32 evalᴛ1132ʗ = Uint32FromUint32(0x40);
+internal static uint32 evalᴛ1133ʗ = Uint32FromInt32(0xc0);
+internal static int32 evalᴛ1134ʗ = Int32FromInt32(23);
+internal static uint32 evalᴛ1135ʗ = Uint32FromInt32(0xa);
+internal static uint32 evalᴛ1136ʗ = ((evalᴛ1132ʗ - evalᴛ1133ʗ).Lsh((int64)(evalᴛ1134ʗ)) | evalᴛ1135ʗ);
+internal static uint32 evalᴛ1137ʗ = Uint32FromUint32(0x40);
+internal static uint32 evalᴛ1138ʗ = Uint32FromInt32(0xc0);
+internal static int32 evalᴛ1139ʗ = Int32FromInt32(23);
+internal static uint32 evalᴛ1140ʗ = Uint32FromInt32(0xb);
+internal static uint32 evalᴛ1141ʗ = ((evalᴛ1137ʗ - evalᴛ1138ʗ).Lsh((int64)(evalᴛ1139ʗ)) | evalᴛ1140ʗ);
+internal static uint32 evalᴛ1142ʗ = Uint32FromUint32(0x40);
+internal static uint32 evalᴛ1143ʗ = Uint32FromInt32(0xc0);
+internal static int32 evalᴛ1144ʗ = Int32FromInt32(23);
+internal static uint32 evalᴛ1145ʗ = Uint32FromInt32(0xc);
+internal static uint32 evalᴛ1146ʗ = ((evalᴛ1142ʗ - evalᴛ1143ʗ).Lsh((int64)(evalᴛ1144ʗ)) | evalᴛ1145ʗ);
+internal static uint32 evalᴛ1147ʗ = Uint32FromUint32(0x40);
+internal static uint32 evalᴛ1148ʗ = Uint32FromInt32(0xc0);
+internal static int32 evalᴛ1149ʗ = Int32FromInt32(23);
+internal static uint32 evalᴛ1150ʗ = Uint32FromInt32(0xd);
+internal static uint32 evalᴛ1151ʗ = ((evalᴛ1147ʗ - evalᴛ1148ʗ).Lsh((int64)(evalᴛ1149ʗ)) | evalᴛ1150ʗ);
+internal static uint32 evalᴛ1152ʗ = Uint32FromUint32(0x40);
+internal static uint32 evalᴛ1153ʗ = Uint32FromInt32(0xc0);
+internal static int32 evalᴛ1154ʗ = Int32FromInt32(23);
+internal static uint32 evalᴛ1155ʗ = Uint32FromInt32(0xe);
+internal static uint32 evalᴛ1156ʗ = ((evalᴛ1152ʗ - evalᴛ1153ʗ).Lsh((int64)(evalᴛ1154ʗ)) | evalᴛ1155ʗ);
+internal static uint32 evalᴛ1157ʗ = Uint32FromUint32(0x40);
+internal static uint32 evalᴛ1158ʗ = Uint32FromInt32(0xc0);
+internal static int32 evalᴛ1159ʗ = Int32FromInt32(23);
+internal static uint32 evalᴛ1160ʗ = Uint32FromInt32(0xf);
+internal static uint32 evalᴛ1161ʗ = ((evalᴛ1157ʗ - evalᴛ1158ʗ).Lsh((int64)(evalᴛ1159ʗ)) | evalᴛ1160ʗ);
+internal static uint32 evalᴛ1162ʗ = Uint32FromUint32(0x40);
+internal static uint32 evalᴛ1163ʗ = Uint32FromInt32(0xc0);
+internal static int32 evalᴛ1164ʗ = Int32FromInt32(23);
+internal static int32 evalᴛ1165ʗ = Int32FromInt32(0x0);
+internal static int32 evalᴛ1166ʗ = Int32FromInt32(16);
+internal static uint32 evalᴛ1167ʗ = Uint32FromInt32(evalᴛ1165ʗ + evalᴛ1166ʗ);
+internal static uint32 evalᴛ1168ʗ = ((evalᴛ1162ʗ - evalᴛ1163ʗ).Lsh((int64)(evalᴛ1164ʗ)) | evalᴛ1167ʗ);
+internal static uint32 evalᴛ1169ʗ = Uint32FromUint32(0x40);
+internal static uint32 evalᴛ1170ʗ = Uint32FromInt32(0xc0);
+internal static int32 evalᴛ1171ʗ = Int32FromInt32(23);
+internal static int32 evalᴛ1172ʗ = Int32FromInt32(0x1);
+internal static int32 evalᴛ1173ʗ = Int32FromInt32(16);
+internal static uint32 evalᴛ1174ʗ = Uint32FromInt32(evalᴛ1172ʗ + evalᴛ1173ʗ);
+internal static uint32 evalᴛ1175ʗ = ((evalᴛ1169ʗ - evalᴛ1170ʗ).Lsh((int64)(evalᴛ1171ʗ)) | evalᴛ1174ʗ);
+internal static uint32 evalᴛ1176ʗ = Uint32FromUint32(0x40);
+internal static uint32 evalᴛ1177ʗ = Uint32FromInt32(0xc0);
+internal static int32 evalᴛ1178ʗ = Int32FromInt32(23);
+internal static int32 evalᴛ1179ʗ = Int32FromInt32(0x2);
+internal static int32 evalᴛ1180ʗ = Int32FromInt32(16);
+internal static uint32 evalᴛ1181ʗ = Uint32FromInt32(evalᴛ1179ʗ + evalᴛ1180ʗ);
+internal static uint32 evalᴛ1182ʗ = ((evalᴛ1176ʗ - evalᴛ1177ʗ).Lsh((int64)(evalᴛ1178ʗ)) | evalᴛ1181ʗ);
+internal static uint32 evalᴛ1183ʗ = Uint32FromUint32(0x40);
+internal static uint32 evalᴛ1184ʗ = Uint32FromInt32(0xc0);
+internal static int32 evalᴛ1185ʗ = Int32FromInt32(23);
+internal static int32 evalᴛ1186ʗ = Int32FromInt32(0x3);
+internal static int32 evalᴛ1187ʗ = Int32FromInt32(16);
+internal static uint32 evalᴛ1188ʗ = Uint32FromInt32(evalᴛ1186ʗ + evalᴛ1187ʗ);
+internal static uint32 evalᴛ1189ʗ = ((evalᴛ1183ʗ - evalᴛ1184ʗ).Lsh((int64)(evalᴛ1185ʗ)) | evalᴛ1188ʗ);
+internal static uint32 evalᴛ1190ʗ = Uint32FromUint32(0x40);
+internal static uint32 evalᴛ1191ʗ = Uint32FromInt32(0xc0);
+internal static int32 evalᴛ1192ʗ = Int32FromInt32(23);
+internal static int32 evalᴛ1193ʗ = Int32FromInt32(0x4);
+internal static int32 evalᴛ1194ʗ = Int32FromInt32(16);
+internal static uint32 evalᴛ1195ʗ = Uint32FromInt32(evalᴛ1193ʗ + evalᴛ1194ʗ);
+internal static uint32 evalᴛ1196ʗ = ((evalᴛ1190ʗ - evalᴛ1191ʗ).Lsh((int64)(evalᴛ1192ʗ)) | evalᴛ1195ʗ);
+internal static uint32 evalᴛ1197ʗ = Uint32FromUint32(0x40);
+internal static uint32 evalᴛ1198ʗ = Uint32FromInt32(0xc0);
+internal static int32 evalᴛ1199ʗ = Int32FromInt32(23);
+internal static int32 evalᴛ1200ʗ = Int32FromInt32(0x5);
+internal static int32 evalᴛ1201ʗ = Int32FromInt32(16);
+internal static uint32 evalᴛ1202ʗ = Uint32FromInt32(evalᴛ1200ʗ + evalᴛ1201ʗ);
+internal static uint32 evalᴛ1203ʗ = ((evalᴛ1197ʗ - evalᴛ1198ʗ).Lsh((int64)(evalᴛ1199ʗ)) | evalᴛ1202ʗ);
+internal static uint32 evalᴛ1204ʗ = Uint32FromUint32(0x40);
+internal static uint32 evalᴛ1205ʗ = Uint32FromInt32(0xc0);
+internal static int32 evalᴛ1206ʗ = Int32FromInt32(23);
+internal static int32 evalᴛ1207ʗ = Int32FromInt32(0x6);
+internal static int32 evalᴛ1208ʗ = Int32FromInt32(16);
+internal static uint32 evalᴛ1209ʗ = Uint32FromInt32(evalᴛ1207ʗ + evalᴛ1208ʗ);
+internal static uint32 evalᴛ1210ʗ = ((evalᴛ1204ʗ - evalᴛ1205ʗ).Lsh((int64)(evalᴛ1206ʗ)) | evalᴛ1209ʗ);
+internal static uint32 evalᴛ1211ʗ = Uint32FromUint32(0x40);
+internal static uint32 evalᴛ1212ʗ = Uint32FromInt32(0xc0);
+internal static int32 evalᴛ1213ʗ = Int32FromInt32(23);
+internal static int32 evalᴛ1214ʗ = Int32FromInt32(0x7);
+internal static int32 evalᴛ1215ʗ = Int32FromInt32(16);
+internal static uint32 evalᴛ1216ʗ = Uint32FromInt32(evalᴛ1214ʗ + evalᴛ1215ʗ);
+internal static uint32 evalᴛ1217ʗ = ((evalᴛ1211ʗ - evalᴛ1212ʗ).Lsh((int64)(evalᴛ1213ʗ)) | evalᴛ1216ʗ);
+internal static uint32 evalᴛ1218ʗ = Uint32FromUint32(0x40);
+internal static uint32 evalᴛ1219ʗ = Uint32FromInt32(0xc0);
+internal static int32 evalᴛ1220ʗ = Int32FromInt32(23);
+internal static int32 evalᴛ1221ʗ = Int32FromInt32(0x8);
+internal static int32 evalᴛ1222ʗ = Int32FromInt32(16);
+internal static uint32 evalᴛ1223ʗ = Uint32FromInt32(evalᴛ1221ʗ + evalᴛ1222ʗ);
+internal static uint32 evalᴛ1224ʗ = ((evalᴛ1218ʗ - evalᴛ1219ʗ).Lsh((int64)(evalᴛ1220ʗ)) | evalᴛ1223ʗ);
+internal static uint32 evalᴛ1225ʗ = Uint32FromUint32(0x40);
+internal static uint32 evalᴛ1226ʗ = Uint32FromInt32(0xc0);
+internal static int32 evalᴛ1227ʗ = Int32FromInt32(23);
+internal static int32 evalᴛ1228ʗ = Int32FromInt32(0x9);
+internal static int32 evalᴛ1229ʗ = Int32FromInt32(16);
+internal static uint32 evalᴛ1230ʗ = Uint32FromInt32(evalᴛ1228ʗ + evalᴛ1229ʗ);
+internal static uint32 evalᴛ1231ʗ = ((evalᴛ1225ʗ - evalᴛ1226ʗ).Lsh((int64)(evalᴛ1227ʗ)) | evalᴛ1230ʗ);
+internal static uint32 evalᴛ1232ʗ = Uint32FromUint32(0x40);
+internal static uint32 evalᴛ1233ʗ = Uint32FromInt32(0xc0);
+internal static int32 evalᴛ1234ʗ = Int32FromInt32(23);
+internal static int32 evalᴛ1235ʗ = Int32FromInt32(0xa);
+internal static int32 evalᴛ1236ʗ = Int32FromInt32(16);
+internal static uint32 evalᴛ1237ʗ = Uint32FromInt32(evalᴛ1235ʗ + evalᴛ1236ʗ);
+internal static uint32 evalᴛ1238ʗ = ((evalᴛ1232ʗ - evalᴛ1233ʗ).Lsh((int64)(evalᴛ1234ʗ)) | evalᴛ1237ʗ);
+internal static uint32 evalᴛ1239ʗ = Uint32FromUint32(0x40);
+internal static uint32 evalᴛ1240ʗ = Uint32FromInt32(0xc0);
+internal static int32 evalᴛ1241ʗ = Int32FromInt32(23);
+internal static int32 evalᴛ1242ʗ = Int32FromInt32(0xb);
+internal static int32 evalᴛ1243ʗ = Int32FromInt32(16);
+internal static uint32 evalᴛ1244ʗ = Uint32FromInt32(evalᴛ1242ʗ + evalᴛ1243ʗ);
+internal static uint32 evalᴛ1245ʗ = ((evalᴛ1239ʗ - evalᴛ1240ʗ).Lsh((int64)(evalᴛ1241ʗ)) | evalᴛ1244ʗ);
+internal static uint32 evalᴛ1246ʗ = Uint32FromUint32(0x40);
+internal static uint32 evalᴛ1247ʗ = Uint32FromInt32(0xc0);
+internal static int32 evalᴛ1248ʗ = Int32FromInt32(23);
+internal static int32 evalᴛ1249ʗ = Int32FromInt32(0xc);
+internal static int32 evalᴛ1250ʗ = Int32FromInt32(16);
+internal static uint32 evalᴛ1251ʗ = Uint32FromInt32(evalᴛ1249ʗ + evalᴛ1250ʗ);
+internal static uint32 evalᴛ1252ʗ = ((evalᴛ1246ʗ - evalᴛ1247ʗ).Lsh((int64)(evalᴛ1248ʗ)) | evalᴛ1251ʗ);
+internal static uint32 evalᴛ1253ʗ = Uint32FromUint32(0x40);
+internal static uint32 evalᴛ1254ʗ = Uint32FromInt32(0xc0);
+internal static int32 evalᴛ1255ʗ = Int32FromInt32(23);
+internal static int32 evalᴛ1256ʗ = Int32FromInt32(0xd);
+internal static int32 evalᴛ1257ʗ = Int32FromInt32(16);
+internal static uint32 evalᴛ1258ʗ = Uint32FromInt32(evalᴛ1256ʗ + evalᴛ1257ʗ);
+internal static uint32 evalᴛ1259ʗ = ((evalᴛ1253ʗ - evalᴛ1254ʗ).Lsh((int64)(evalᴛ1255ʗ)) | evalᴛ1258ʗ);
+internal static uint32 evalᴛ1260ʗ = Uint32FromUint32(0x40);
+internal static uint32 evalᴛ1261ʗ = Uint32FromInt32(0xc0);
+internal static int32 evalᴛ1262ʗ = Int32FromInt32(23);
+internal static int32 evalᴛ1263ʗ = Int32FromInt32(0xe);
+internal static int32 evalᴛ1264ʗ = Int32FromInt32(16);
+internal static uint32 evalᴛ1265ʗ = Uint32FromInt32(evalᴛ1263ʗ + evalᴛ1264ʗ);
+internal static uint32 evalᴛ1266ʗ = ((evalᴛ1260ʗ - evalᴛ1261ʗ).Lsh((int64)(evalᴛ1262ʗ)) | evalᴛ1265ʗ);
+internal static uint32 evalᴛ1267ʗ = Uint32FromUint32(0x40);
+internal static uint32 evalᴛ1268ʗ = Uint32FromInt32(0xc0);
+internal static int32 evalᴛ1269ʗ = Int32FromInt32(23);
+internal static int32 evalᴛ1270ʗ = Int32FromInt32(0xf);
+internal static int32 evalᴛ1271ʗ = Int32FromInt32(16);
+internal static uint32 evalᴛ1272ʗ = Uint32FromInt32(evalᴛ1270ʗ + evalᴛ1271ʗ);
+internal static uint32 evalᴛ1273ʗ = ((evalᴛ1267ʗ - evalᴛ1268ʗ).Lsh((int64)(evalᴛ1269ʗ)) | evalᴛ1272ʗ);
+internal static uint32 evalᴛ1274ʗ = Uint32FromUint32(0);
+internal static uint32 evalᴛ1275ʗ = Uint32FromInt32(0xa0);
+internal static int32 evalᴛ1276ʗ = Int32FromInt32(23);
+internal static uint32 evalᴛ1277ʗ = Uint32FromUint32(0x40);
+internal static uint32 evalᴛ1278ʗ = Uint32FromInt32(0xc0);
+internal static int32 evalᴛ1279ʗ = Int32FromInt32(23);
+internal static int32 evalᴛ1280ʗ = Int32FromInt32(6);
+internal static uint32 evalᴛ1281ʗ = Uint32FromInt32(0x0);
+internal static uint32 evalᴛ1282ʗ = ((evalᴛ1274ʗ - evalᴛ1275ʗ).Lsh((int64)(evalᴛ1276ʗ)) | ((evalᴛ1277ʗ - evalᴛ1278ʗ).Lsh((int64)(evalᴛ1279ʗ))).Rsh((int64)(evalᴛ1280ʗ)) | evalᴛ1281ʗ);
+internal static uint32 evalᴛ1283ʗ = Uint32FromUint32(0x40);
+internal static uint32 evalᴛ1284ʗ = Uint32FromInt32(0xc0);
+internal static int32 evalᴛ1285ʗ = Int32FromInt32(23);
+internal static uint32 evalᴛ1286ʗ = Uint32FromUint32(0x40);
+internal static uint32 evalᴛ1287ʗ = Uint32FromInt32(0xc0);
+internal static int32 evalᴛ1288ʗ = Int32FromInt32(23);
+internal static int32 evalᴛ1289ʗ = Int32FromInt32(6);
+internal static uint32 evalᴛ1290ʗ = Uint32FromInt32(0x1);
+internal static uint32 evalᴛ1291ʗ = ((evalᴛ1283ʗ - evalᴛ1284ʗ).Lsh((int64)(evalᴛ1285ʗ)) | ((evalᴛ1286ʗ - evalᴛ1287ʗ).Lsh((int64)(evalᴛ1288ʗ))).Rsh((int64)(evalᴛ1289ʗ)) | evalᴛ1290ʗ);
+internal static uint32 evalᴛ1292ʗ = Uint32FromUint32(0x40);
+internal static uint32 evalᴛ1293ʗ = Uint32FromInt32(0xc0);
+internal static int32 evalᴛ1294ʗ = Int32FromInt32(23);
+internal static uint32 evalᴛ1295ʗ = Uint32FromUint32(0x40);
+internal static uint32 evalᴛ1296ʗ = Uint32FromInt32(0xc0);
+internal static int32 evalᴛ1297ʗ = Int32FromInt32(23);
+internal static int32 evalᴛ1298ʗ = Int32FromInt32(6);
+internal static uint32 evalᴛ1299ʗ = Uint32FromInt32(0x2);
+internal static uint32 evalᴛ1300ʗ = ((evalᴛ1292ʗ - evalᴛ1293ʗ).Lsh((int64)(evalᴛ1294ʗ)) | ((evalᴛ1295ʗ - evalᴛ1296ʗ).Lsh((int64)(evalᴛ1297ʗ))).Rsh((int64)(evalᴛ1298ʗ)) | evalᴛ1299ʗ);
+internal static uint32 evalᴛ1301ʗ = Uint32FromUint32(0x40);
+internal static uint32 evalᴛ1302ʗ = Uint32FromInt32(0xc0);
+internal static int32 evalᴛ1303ʗ = Int32FromInt32(23);
+internal static uint32 evalᴛ1304ʗ = Uint32FromUint32(0x40);
+internal static uint32 evalᴛ1305ʗ = Uint32FromInt32(0xc0);
+internal static int32 evalᴛ1306ʗ = Int32FromInt32(23);
+internal static int32 evalᴛ1307ʗ = Int32FromInt32(6);
+internal static uint32 evalᴛ1308ʗ = Uint32FromInt32(0x3);
+internal static uint32 evalᴛ1309ʗ = ((evalᴛ1301ʗ - evalᴛ1302ʗ).Lsh((int64)(evalᴛ1303ʗ)) | ((evalᴛ1304ʗ - evalᴛ1305ʗ).Lsh((int64)(evalᴛ1306ʗ))).Rsh((int64)(evalᴛ1307ʗ)) | evalᴛ1308ʗ);
+internal static uint32 evalᴛ1310ʗ = Uint32FromUint32(0x40);
+internal static uint32 evalᴛ1311ʗ = Uint32FromInt32(0xc0);
+internal static int32 evalᴛ1312ʗ = Int32FromInt32(23);
+internal static uint32 evalᴛ1313ʗ = Uint32FromUint32(0x40);
+internal static uint32 evalᴛ1314ʗ = Uint32FromInt32(0xc0);
+internal static int32 evalᴛ1315ʗ = Int32FromInt32(23);
+internal static int32 evalᴛ1316ʗ = Int32FromInt32(6);
+internal static uint32 evalᴛ1317ʗ = Uint32FromInt32(0x4);
+internal static uint32 evalᴛ1318ʗ = ((evalᴛ1310ʗ - evalᴛ1311ʗ).Lsh((int64)(evalᴛ1312ʗ)) | ((evalᴛ1313ʗ - evalᴛ1314ʗ).Lsh((int64)(evalᴛ1315ʗ))).Rsh((int64)(evalᴛ1316ʗ)) | evalᴛ1317ʗ);
+internal static uint32 evalᴛ1319ʗ = Uint32FromUint32(0x40);
+internal static uint32 evalᴛ1320ʗ = Uint32FromInt32(0xc0);
+internal static int32 evalᴛ1321ʗ = Int32FromInt32(23);
+internal static uint32 evalᴛ1322ʗ = Uint32FromUint32(0x40);
+internal static uint32 evalᴛ1323ʗ = Uint32FromInt32(0xc0);
+internal static int32 evalᴛ1324ʗ = Int32FromInt32(23);
+internal static int32 evalᴛ1325ʗ = Int32FromInt32(6);
+internal static uint32 evalᴛ1326ʗ = Uint32FromInt32(0x5);
+internal static uint32 evalᴛ1327ʗ = ((evalᴛ1319ʗ - evalᴛ1320ʗ).Lsh((int64)(evalᴛ1321ʗ)) | ((evalᴛ1322ʗ - evalᴛ1323ʗ).Lsh((int64)(evalᴛ1324ʗ))).Rsh((int64)(evalᴛ1325ʗ)) | evalᴛ1326ʗ);
+internal static uint32 evalᴛ1328ʗ = Uint32FromUint32(0x40);
+internal static uint32 evalᴛ1329ʗ = Uint32FromInt32(0xc0);
+internal static int32 evalᴛ1330ʗ = Int32FromInt32(23);
+internal static uint32 evalᴛ1331ʗ = Uint32FromUint32(0x40);
+internal static uint32 evalᴛ1332ʗ = Uint32FromInt32(0xc0);
+internal static int32 evalᴛ1333ʗ = Int32FromInt32(23);
+internal static int32 evalᴛ1334ʗ = Int32FromInt32(6);
+internal static uint32 evalᴛ1335ʗ = Uint32FromInt32(0x6);
+internal static uint32 evalᴛ1336ʗ = ((evalᴛ1328ʗ - evalᴛ1329ʗ).Lsh((int64)(evalᴛ1330ʗ)) | ((evalᴛ1331ʗ - evalᴛ1332ʗ).Lsh((int64)(evalᴛ1333ʗ))).Rsh((int64)(evalᴛ1334ʗ)) | evalᴛ1335ʗ);
+internal static uint32 evalᴛ1337ʗ = Uint32FromUint32(0x40);
+internal static uint32 evalᴛ1338ʗ = Uint32FromInt32(0xc0);
+internal static int32 evalᴛ1339ʗ = Int32FromInt32(23);
+internal static uint32 evalᴛ1340ʗ = Uint32FromUint32(0x40);
+internal static uint32 evalᴛ1341ʗ = Uint32FromInt32(0xc0);
+internal static int32 evalᴛ1342ʗ = Int32FromInt32(23);
+internal static int32 evalᴛ1343ʗ = Int32FromInt32(6);
+internal static uint32 evalᴛ1344ʗ = Uint32FromInt32(0x7);
+internal static uint32 evalᴛ1345ʗ = ((evalᴛ1337ʗ - evalᴛ1338ʗ).Lsh((int64)(evalᴛ1339ʗ)) | ((evalᴛ1340ʗ - evalᴛ1341ʗ).Lsh((int64)(evalᴛ1342ʗ))).Rsh((int64)(evalᴛ1343ʗ)) | evalᴛ1344ʗ);
+internal static uint32 evalᴛ1346ʗ = Uint32FromUint32(0x40);
+internal static uint32 evalᴛ1347ʗ = Uint32FromInt32(0xc0);
+internal static int32 evalᴛ1348ʗ = Int32FromInt32(23);
+internal static uint32 evalᴛ1349ʗ = Uint32FromUint32(0x40);
+internal static uint32 evalᴛ1350ʗ = Uint32FromInt32(0xc0);
+internal static int32 evalᴛ1351ʗ = Int32FromInt32(23);
+internal static int32 evalᴛ1352ʗ = Int32FromInt32(6);
+internal static uint32 evalᴛ1353ʗ = Uint32FromInt32(0x8);
+internal static uint32 evalᴛ1354ʗ = ((evalᴛ1346ʗ - evalᴛ1347ʗ).Lsh((int64)(evalᴛ1348ʗ)) | ((evalᴛ1349ʗ - evalᴛ1350ʗ).Lsh((int64)(evalᴛ1351ʗ))).Rsh((int64)(evalᴛ1352ʗ)) | evalᴛ1353ʗ);
+internal static uint32 evalᴛ1355ʗ = Uint32FromUint32(0x40);
+internal static uint32 evalᴛ1356ʗ = Uint32FromInt32(0xc0);
+internal static int32 evalᴛ1357ʗ = Int32FromInt32(23);
+internal static uint32 evalᴛ1358ʗ = Uint32FromUint32(0x40);
+internal static uint32 evalᴛ1359ʗ = Uint32FromInt32(0xc0);
+internal static int32 evalᴛ1360ʗ = Int32FromInt32(23);
+internal static int32 evalᴛ1361ʗ = Int32FromInt32(6);
+internal static uint32 evalᴛ1362ʗ = Uint32FromInt32(0x9);
+internal static uint32 evalᴛ1363ʗ = ((evalᴛ1355ʗ - evalᴛ1356ʗ).Lsh((int64)(evalᴛ1357ʗ)) | ((evalᴛ1358ʗ - evalᴛ1359ʗ).Lsh((int64)(evalᴛ1360ʗ))).Rsh((int64)(evalᴛ1361ʗ)) | evalᴛ1362ʗ);
+internal static uint32 evalᴛ1364ʗ = Uint32FromUint32(0x40);
+internal static uint32 evalᴛ1365ʗ = Uint32FromInt32(0xc0);
+internal static int32 evalᴛ1366ʗ = Int32FromInt32(23);
+internal static uint32 evalᴛ1367ʗ = Uint32FromUint32(0x40);
+internal static uint32 evalᴛ1368ʗ = Uint32FromInt32(0xc0);
+internal static int32 evalᴛ1369ʗ = Int32FromInt32(23);
+internal static int32 evalᴛ1370ʗ = Int32FromInt32(6);
+internal static uint32 evalᴛ1371ʗ = Uint32FromInt32(0xa);
+internal static uint32 evalᴛ1372ʗ = ((evalᴛ1364ʗ - evalᴛ1365ʗ).Lsh((int64)(evalᴛ1366ʗ)) | ((evalᴛ1367ʗ - evalᴛ1368ʗ).Lsh((int64)(evalᴛ1369ʗ))).Rsh((int64)(evalᴛ1370ʗ)) | evalᴛ1371ʗ);
+internal static uint32 evalᴛ1373ʗ = Uint32FromUint32(0x40);
+internal static uint32 evalᴛ1374ʗ = Uint32FromInt32(0xc0);
+internal static int32 evalᴛ1375ʗ = Int32FromInt32(23);
+internal static uint32 evalᴛ1376ʗ = Uint32FromUint32(0x40);
+internal static uint32 evalᴛ1377ʗ = Uint32FromInt32(0xc0);
+internal static int32 evalᴛ1378ʗ = Int32FromInt32(23);
+internal static int32 evalᴛ1379ʗ = Int32FromInt32(6);
+internal static uint32 evalᴛ1380ʗ = Uint32FromInt32(0xb);
+internal static uint32 evalᴛ1381ʗ = ((evalᴛ1373ʗ - evalᴛ1374ʗ).Lsh((int64)(evalᴛ1375ʗ)) | ((evalᴛ1376ʗ - evalᴛ1377ʗ).Lsh((int64)(evalᴛ1378ʗ))).Rsh((int64)(evalᴛ1379ʗ)) | evalᴛ1380ʗ);
+internal static uint32 evalᴛ1382ʗ = Uint32FromUint32(0x40);
+internal static uint32 evalᴛ1383ʗ = Uint32FromInt32(0xc0);
+internal static int32 evalᴛ1384ʗ = Int32FromInt32(23);
+internal static uint32 evalᴛ1385ʗ = Uint32FromUint32(0x40);
+internal static uint32 evalᴛ1386ʗ = Uint32FromInt32(0xc0);
+internal static int32 evalᴛ1387ʗ = Int32FromInt32(23);
+internal static int32 evalᴛ1388ʗ = Int32FromInt32(6);
+internal static uint32 evalᴛ1389ʗ = Uint32FromInt32(0xc);
+internal static uint32 evalᴛ1390ʗ = ((evalᴛ1382ʗ - evalᴛ1383ʗ).Lsh((int64)(evalᴛ1384ʗ)) | ((evalᴛ1385ʗ - evalᴛ1386ʗ).Lsh((int64)(evalᴛ1387ʗ))).Rsh((int64)(evalᴛ1388ʗ)) | evalᴛ1389ʗ);
+internal static uint32 evalᴛ1391ʗ = Uint32FromUint32(0x40);
+internal static uint32 evalᴛ1392ʗ = Uint32FromInt32(0xa0);
+internal static int32 evalᴛ1393ʗ = Int32FromInt32(23);
+internal static uint32 evalᴛ1394ʗ = Uint32FromUint32(0x40);
+internal static uint32 evalᴛ1395ʗ = Uint32FromInt32(0xc0);
+internal static int32 evalᴛ1396ʗ = Int32FromInt32(23);
+internal static int32 evalᴛ1397ʗ = Int32FromInt32(6);
+internal static uint32 evalᴛ1398ʗ = Uint32FromInt32(0xd);
+internal static uint32 evalᴛ1399ʗ = ((evalᴛ1391ʗ - evalᴛ1392ʗ).Lsh((int64)(evalᴛ1393ʗ)) | ((evalᴛ1394ʗ - evalᴛ1395ʗ).Lsh((int64)(evalᴛ1396ʗ))).Rsh((int64)(evalᴛ1397ʗ)) | evalᴛ1398ʗ);
+internal static uint32 evalᴛ1400ʗ = Uint32FromUint32(0x40);
+internal static uint32 evalᴛ1401ʗ = Uint32FromInt32(0xc0);
+internal static int32 evalᴛ1402ʗ = Int32FromInt32(23);
+internal static uint32 evalᴛ1403ʗ = Uint32FromUint32(0x40);
+internal static uint32 evalᴛ1404ʗ = Uint32FromInt32(0xc0);
+internal static int32 evalᴛ1405ʗ = Int32FromInt32(23);
+internal static int32 evalᴛ1406ʗ = Int32FromInt32(6);
+internal static uint32 evalᴛ1407ʗ = Uint32FromInt32(0xe);
+internal static uint32 evalᴛ1408ʗ = ((evalᴛ1400ʗ - evalᴛ1401ʗ).Lsh((int64)(evalᴛ1402ʗ)) | ((evalᴛ1403ʗ - evalᴛ1404ʗ).Lsh((int64)(evalᴛ1405ʗ))).Rsh((int64)(evalᴛ1406ʗ)) | evalᴛ1407ʗ);
+internal static uint32 evalᴛ1409ʗ = Uint32FromUint32(0x40);
+internal static uint32 evalᴛ1410ʗ = Uint32FromInt32(0xc0);
+internal static int32 evalᴛ1411ʗ = Int32FromInt32(23);
+internal static uint32 evalᴛ1412ʗ = Uint32FromUint32(0x40);
+internal static uint32 evalᴛ1413ʗ = Uint32FromInt32(0xc0);
+internal static int32 evalᴛ1414ʗ = Int32FromInt32(23);
+internal static int32 evalᴛ1415ʗ = Int32FromInt32(6);
+internal static uint32 evalᴛ1416ʗ = Uint32FromInt32(0xf);
+internal static uint32 evalᴛ1417ʗ = ((evalᴛ1409ʗ - evalᴛ1410ʗ).Lsh((int64)(evalᴛ1411ʗ)) | ((evalᴛ1412ʗ - evalᴛ1413ʗ).Lsh((int64)(evalᴛ1414ʗ))).Rsh((int64)(evalᴛ1415ʗ)) | evalᴛ1416ʗ);
+internal static uint32 evalᴛ1418ʗ = Uint32FromUint32(0);
+internal static uint32 evalᴛ1419ʗ = Uint32FromInt32(0x90);
+internal static int32 evalᴛ1420ʗ = Int32FromInt32(23);
+internal static uint32 evalᴛ1421ʗ = Uint32FromUint32(0x40);
+internal static uint32 evalᴛ1422ʗ = Uint32FromInt32(0xc0);
+internal static int32 evalᴛ1423ʗ = Int32FromInt32(23);
+internal static int32 evalᴛ1424ʗ = Int32FromInt32(6);
+internal static uint32 evalᴛ1425ʗ = Uint32FromUint32(0x40);
+internal static uint32 evalᴛ1426ʗ = Uint32FromInt32(0xc0);
+internal static int32 evalᴛ1427ʗ = Int32FromInt32(23);
+internal static int32 evalᴛ1428ʗ = Int32FromInt32(12);
+internal static uint32 evalᴛ1429ʗ = Uint32FromInt32(0x0);
+internal static uint32 evalᴛ1430ʗ = ((evalᴛ1418ʗ - evalᴛ1419ʗ).Lsh((int64)(evalᴛ1420ʗ)) | ((evalᴛ1421ʗ - evalᴛ1422ʗ).Lsh((int64)(evalᴛ1423ʗ))).Rsh((int64)(evalᴛ1424ʗ)) | ((evalᴛ1425ʗ - evalᴛ1426ʗ).Lsh((int64)(evalᴛ1427ʗ))).Rsh((int64)(evalᴛ1428ʗ)) | evalᴛ1429ʗ);
+internal static uint32 evalᴛ1431ʗ = Uint32FromUint32(0x40);
+internal static uint32 evalᴛ1432ʗ = Uint32FromInt32(0xc0);
+internal static int32 evalᴛ1433ʗ = Int32FromInt32(23);
+internal static uint32 evalᴛ1434ʗ = Uint32FromUint32(0x40);
+internal static uint32 evalᴛ1435ʗ = Uint32FromInt32(0xc0);
+internal static int32 evalᴛ1436ʗ = Int32FromInt32(23);
+internal static int32 evalᴛ1437ʗ = Int32FromInt32(6);
+internal static uint32 evalᴛ1438ʗ = Uint32FromUint32(0x40);
+internal static uint32 evalᴛ1439ʗ = Uint32FromInt32(0xc0);
+internal static int32 evalᴛ1440ʗ = Int32FromInt32(23);
+internal static int32 evalᴛ1441ʗ = Int32FromInt32(12);
+internal static uint32 evalᴛ1442ʗ = Uint32FromInt32(0x1);
+internal static uint32 evalᴛ1443ʗ = ((evalᴛ1431ʗ - evalᴛ1432ʗ).Lsh((int64)(evalᴛ1433ʗ)) | ((evalᴛ1434ʗ - evalᴛ1435ʗ).Lsh((int64)(evalᴛ1436ʗ))).Rsh((int64)(evalᴛ1437ʗ)) | ((evalᴛ1438ʗ - evalᴛ1439ʗ).Lsh((int64)(evalᴛ1440ʗ))).Rsh((int64)(evalᴛ1441ʗ)) | evalᴛ1442ʗ);
+internal static uint32 evalᴛ1444ʗ = Uint32FromUint32(0x40);
+internal static uint32 evalᴛ1445ʗ = Uint32FromInt32(0xc0);
+internal static int32 evalᴛ1446ʗ = Int32FromInt32(23);
+internal static uint32 evalᴛ1447ʗ = Uint32FromUint32(0x40);
+internal static uint32 evalᴛ1448ʗ = Uint32FromInt32(0xc0);
+internal static int32 evalᴛ1449ʗ = Int32FromInt32(23);
+internal static int32 evalᴛ1450ʗ = Int32FromInt32(6);
+internal static uint32 evalᴛ1451ʗ = Uint32FromUint32(0x40);
+internal static uint32 evalᴛ1452ʗ = Uint32FromInt32(0xc0);
+internal static int32 evalᴛ1453ʗ = Int32FromInt32(23);
+internal static int32 evalᴛ1454ʗ = Int32FromInt32(12);
+internal static uint32 evalᴛ1455ʗ = Uint32FromInt32(0x2);
+internal static uint32 evalᴛ1456ʗ = ((evalᴛ1444ʗ - evalᴛ1445ʗ).Lsh((int64)(evalᴛ1446ʗ)) | ((evalᴛ1447ʗ - evalᴛ1448ʗ).Lsh((int64)(evalᴛ1449ʗ))).Rsh((int64)(evalᴛ1450ʗ)) | ((evalᴛ1451ʗ - evalᴛ1452ʗ).Lsh((int64)(evalᴛ1453ʗ))).Rsh((int64)(evalᴛ1454ʗ)) | evalᴛ1455ʗ);
+internal static uint32 evalᴛ1457ʗ = Uint32FromUint32(0x40);
+internal static uint32 evalᴛ1458ʗ = Uint32FromInt32(0xc0);
+internal static int32 evalᴛ1459ʗ = Int32FromInt32(23);
+internal static uint32 evalᴛ1460ʗ = Uint32FromUint32(0x40);
+internal static uint32 evalᴛ1461ʗ = Uint32FromInt32(0xc0);
+internal static int32 evalᴛ1462ʗ = Int32FromInt32(23);
+internal static int32 evalᴛ1463ʗ = Int32FromInt32(6);
+internal static uint32 evalᴛ1464ʗ = Uint32FromUint32(0x40);
+internal static uint32 evalᴛ1465ʗ = Uint32FromInt32(0xc0);
+internal static int32 evalᴛ1466ʗ = Int32FromInt32(23);
+internal static int32 evalᴛ1467ʗ = Int32FromInt32(12);
+internal static uint32 evalᴛ1468ʗ = Uint32FromInt32(0x3);
+internal static uint32 evalᴛ1469ʗ = ((evalᴛ1457ʗ - evalᴛ1458ʗ).Lsh((int64)(evalᴛ1459ʗ)) | ((evalᴛ1460ʗ - evalᴛ1461ʗ).Lsh((int64)(evalᴛ1462ʗ))).Rsh((int64)(evalᴛ1463ʗ)) | ((evalᴛ1464ʗ - evalᴛ1465ʗ).Lsh((int64)(evalᴛ1466ʗ))).Rsh((int64)(evalᴛ1467ʗ)) | evalᴛ1468ʗ);
+internal static uint32 evalᴛ1470ʗ = Uint32FromUint32(0x40);
+internal static uint32 evalᴛ1471ʗ = Uint32FromInt32(0x90);
+internal static int32 evalᴛ1472ʗ = Int32FromInt32(23);
+internal static uint32 evalᴛ1473ʗ = Uint32FromUint32(0x40);
+internal static uint32 evalᴛ1474ʗ = Uint32FromInt32(0xc0);
+internal static int32 evalᴛ1475ʗ = Int32FromInt32(23);
+internal static int32 evalᴛ1476ʗ = Int32FromInt32(6);
+internal static uint32 evalᴛ1477ʗ = Uint32FromUint32(0x40);
+internal static uint32 evalᴛ1478ʗ = Uint32FromInt32(0xc0);
+internal static int32 evalᴛ1479ʗ = Int32FromInt32(23);
+internal static int32 evalᴛ1480ʗ = Int32FromInt32(12);
+internal static uint32 evalᴛ1481ʗ = Uint32FromInt32(0x4);
 public static readonly ж<array<Tuint32_t>> ᏑX__fsmu8 = new StaticBox<array<Tuint32_t>>(new array<Tuint32_t>(51){
-    [0] = ((Uint32FromUint32(0x40) - Uint32FromInt32(0xc0)).Lsh((int64)(Int32FromInt32(23))) | Uint32FromInt32(0x2)),
-    [1] = ((Uint32FromUint32(0x40) - Uint32FromInt32(0xc0)).Lsh((int64)(Int32FromInt32(23))) | Uint32FromInt32(0x3)),
-    [2] = ((Uint32FromUint32(0x40) - Uint32FromInt32(0xc0)).Lsh((int64)(Int32FromInt32(23))) | Uint32FromInt32(0x4)),
-    [3] = ((Uint32FromUint32(0x40) - Uint32FromInt32(0xc0)).Lsh((int64)(Int32FromInt32(23))) | Uint32FromInt32(0x5)),
-    [4] = ((Uint32FromUint32(0x40) - Uint32FromInt32(0xc0)).Lsh((int64)(Int32FromInt32(23))) | Uint32FromInt32(0x6)),
-    [5] = ((Uint32FromUint32(0x40) - Uint32FromInt32(0xc0)).Lsh((int64)(Int32FromInt32(23))) | Uint32FromInt32(0x7)),
-    [6] = ((Uint32FromUint32(0x40) - Uint32FromInt32(0xc0)).Lsh((int64)(Int32FromInt32(23))) | Uint32FromInt32(0x8)),
-    [7] = ((Uint32FromUint32(0x40) - Uint32FromInt32(0xc0)).Lsh((int64)(Int32FromInt32(23))) | Uint32FromInt32(0x9)),
-    [8] = ((Uint32FromUint32(0x40) - Uint32FromInt32(0xc0)).Lsh((int64)(Int32FromInt32(23))) | Uint32FromInt32(0xa)),
-    [9] = ((Uint32FromUint32(0x40) - Uint32FromInt32(0xc0)).Lsh((int64)(Int32FromInt32(23))) | Uint32FromInt32(0xb)),
-    [10] = ((Uint32FromUint32(0x40) - Uint32FromInt32(0xc0)).Lsh((int64)(Int32FromInt32(23))) | Uint32FromInt32(0xc)),
-    [11] = ((Uint32FromUint32(0x40) - Uint32FromInt32(0xc0)).Lsh((int64)(Int32FromInt32(23))) | Uint32FromInt32(0xd)),
-    [12] = ((Uint32FromUint32(0x40) - Uint32FromInt32(0xc0)).Lsh((int64)(Int32FromInt32(23))) | Uint32FromInt32(0xe)),
-    [13] = ((Uint32FromUint32(0x40) - Uint32FromInt32(0xc0)).Lsh((int64)(Int32FromInt32(23))) | Uint32FromInt32(0xf)),
-    [14] = ((Uint32FromUint32(0x40) - Uint32FromInt32(0xc0)).Lsh((int64)(Int32FromInt32(23))) | Uint32FromInt32(Int32FromInt32(0x0) + Int32FromInt32(16))),
-    [15] = ((Uint32FromUint32(0x40) - Uint32FromInt32(0xc0)).Lsh((int64)(Int32FromInt32(23))) | Uint32FromInt32(Int32FromInt32(0x1) + Int32FromInt32(16))),
-    [16] = ((Uint32FromUint32(0x40) - Uint32FromInt32(0xc0)).Lsh((int64)(Int32FromInt32(23))) | Uint32FromInt32(Int32FromInt32(0x2) + Int32FromInt32(16))),
-    [17] = ((Uint32FromUint32(0x40) - Uint32FromInt32(0xc0)).Lsh((int64)(Int32FromInt32(23))) | Uint32FromInt32(Int32FromInt32(0x3) + Int32FromInt32(16))),
-    [18] = ((Uint32FromUint32(0x40) - Uint32FromInt32(0xc0)).Lsh((int64)(Int32FromInt32(23))) | Uint32FromInt32(Int32FromInt32(0x4) + Int32FromInt32(16))),
-    [19] = ((Uint32FromUint32(0x40) - Uint32FromInt32(0xc0)).Lsh((int64)(Int32FromInt32(23))) | Uint32FromInt32(Int32FromInt32(0x5) + Int32FromInt32(16))),
-    [20] = ((Uint32FromUint32(0x40) - Uint32FromInt32(0xc0)).Lsh((int64)(Int32FromInt32(23))) | Uint32FromInt32(Int32FromInt32(0x6) + Int32FromInt32(16))),
-    [21] = ((Uint32FromUint32(0x40) - Uint32FromInt32(0xc0)).Lsh((int64)(Int32FromInt32(23))) | Uint32FromInt32(Int32FromInt32(0x7) + Int32FromInt32(16))),
-    [22] = ((Uint32FromUint32(0x40) - Uint32FromInt32(0xc0)).Lsh((int64)(Int32FromInt32(23))) | Uint32FromInt32(Int32FromInt32(0x8) + Int32FromInt32(16))),
-    [23] = ((Uint32FromUint32(0x40) - Uint32FromInt32(0xc0)).Lsh((int64)(Int32FromInt32(23))) | Uint32FromInt32(Int32FromInt32(0x9) + Int32FromInt32(16))),
-    [24] = ((Uint32FromUint32(0x40) - Uint32FromInt32(0xc0)).Lsh((int64)(Int32FromInt32(23))) | Uint32FromInt32(Int32FromInt32(0xa) + Int32FromInt32(16))),
-    [25] = ((Uint32FromUint32(0x40) - Uint32FromInt32(0xc0)).Lsh((int64)(Int32FromInt32(23))) | Uint32FromInt32(Int32FromInt32(0xb) + Int32FromInt32(16))),
-    [26] = ((Uint32FromUint32(0x40) - Uint32FromInt32(0xc0)).Lsh((int64)(Int32FromInt32(23))) | Uint32FromInt32(Int32FromInt32(0xc) + Int32FromInt32(16))),
-    [27] = ((Uint32FromUint32(0x40) - Uint32FromInt32(0xc0)).Lsh((int64)(Int32FromInt32(23))) | Uint32FromInt32(Int32FromInt32(0xd) + Int32FromInt32(16))),
-    [28] = ((Uint32FromUint32(0x40) - Uint32FromInt32(0xc0)).Lsh((int64)(Int32FromInt32(23))) | Uint32FromInt32(Int32FromInt32(0xe) + Int32FromInt32(16))),
-    [29] = ((Uint32FromUint32(0x40) - Uint32FromInt32(0xc0)).Lsh((int64)(Int32FromInt32(23))) | Uint32FromInt32(Int32FromInt32(0xf) + Int32FromInt32(16))),
-    [30] = ((Uint32FromUint32(0) - Uint32FromInt32(0xa0)).Lsh((int64)(Int32FromInt32(23))) | ((Uint32FromUint32(0x40) - Uint32FromInt32(0xc0)).Lsh((int64)(Int32FromInt32(23)))).Rsh((int64)(Int32FromInt32(6))) | Uint32FromInt32(0x0)),
-    [31] = ((Uint32FromUint32(0x40) - Uint32FromInt32(0xc0)).Lsh((int64)(Int32FromInt32(23))) | ((Uint32FromUint32(0x40) - Uint32FromInt32(0xc0)).Lsh((int64)(Int32FromInt32(23)))).Rsh((int64)(Int32FromInt32(6))) | Uint32FromInt32(0x1)),
-    [32] = ((Uint32FromUint32(0x40) - Uint32FromInt32(0xc0)).Lsh((int64)(Int32FromInt32(23))) | ((Uint32FromUint32(0x40) - Uint32FromInt32(0xc0)).Lsh((int64)(Int32FromInt32(23)))).Rsh((int64)(Int32FromInt32(6))) | Uint32FromInt32(0x2)),
-    [33] = ((Uint32FromUint32(0x40) - Uint32FromInt32(0xc0)).Lsh((int64)(Int32FromInt32(23))) | ((Uint32FromUint32(0x40) - Uint32FromInt32(0xc0)).Lsh((int64)(Int32FromInt32(23)))).Rsh((int64)(Int32FromInt32(6))) | Uint32FromInt32(0x3)),
-    [34] = ((Uint32FromUint32(0x40) - Uint32FromInt32(0xc0)).Lsh((int64)(Int32FromInt32(23))) | ((Uint32FromUint32(0x40) - Uint32FromInt32(0xc0)).Lsh((int64)(Int32FromInt32(23)))).Rsh((int64)(Int32FromInt32(6))) | Uint32FromInt32(0x4)),
-    [35] = ((Uint32FromUint32(0x40) - Uint32FromInt32(0xc0)).Lsh((int64)(Int32FromInt32(23))) | ((Uint32FromUint32(0x40) - Uint32FromInt32(0xc0)).Lsh((int64)(Int32FromInt32(23)))).Rsh((int64)(Int32FromInt32(6))) | Uint32FromInt32(0x5)),
-    [36] = ((Uint32FromUint32(0x40) - Uint32FromInt32(0xc0)).Lsh((int64)(Int32FromInt32(23))) | ((Uint32FromUint32(0x40) - Uint32FromInt32(0xc0)).Lsh((int64)(Int32FromInt32(23)))).Rsh((int64)(Int32FromInt32(6))) | Uint32FromInt32(0x6)),
-    [37] = ((Uint32FromUint32(0x40) - Uint32FromInt32(0xc0)).Lsh((int64)(Int32FromInt32(23))) | ((Uint32FromUint32(0x40) - Uint32FromInt32(0xc0)).Lsh((int64)(Int32FromInt32(23)))).Rsh((int64)(Int32FromInt32(6))) | Uint32FromInt32(0x7)),
-    [38] = ((Uint32FromUint32(0x40) - Uint32FromInt32(0xc0)).Lsh((int64)(Int32FromInt32(23))) | ((Uint32FromUint32(0x40) - Uint32FromInt32(0xc0)).Lsh((int64)(Int32FromInt32(23)))).Rsh((int64)(Int32FromInt32(6))) | Uint32FromInt32(0x8)),
-    [39] = ((Uint32FromUint32(0x40) - Uint32FromInt32(0xc0)).Lsh((int64)(Int32FromInt32(23))) | ((Uint32FromUint32(0x40) - Uint32FromInt32(0xc0)).Lsh((int64)(Int32FromInt32(23)))).Rsh((int64)(Int32FromInt32(6))) | Uint32FromInt32(0x9)),
-    [40] = ((Uint32FromUint32(0x40) - Uint32FromInt32(0xc0)).Lsh((int64)(Int32FromInt32(23))) | ((Uint32FromUint32(0x40) - Uint32FromInt32(0xc0)).Lsh((int64)(Int32FromInt32(23)))).Rsh((int64)(Int32FromInt32(6))) | Uint32FromInt32(0xa)),
-    [41] = ((Uint32FromUint32(0x40) - Uint32FromInt32(0xc0)).Lsh((int64)(Int32FromInt32(23))) | ((Uint32FromUint32(0x40) - Uint32FromInt32(0xc0)).Lsh((int64)(Int32FromInt32(23)))).Rsh((int64)(Int32FromInt32(6))) | Uint32FromInt32(0xb)),
-    [42] = ((Uint32FromUint32(0x40) - Uint32FromInt32(0xc0)).Lsh((int64)(Int32FromInt32(23))) | ((Uint32FromUint32(0x40) - Uint32FromInt32(0xc0)).Lsh((int64)(Int32FromInt32(23)))).Rsh((int64)(Int32FromInt32(6))) | Uint32FromInt32(0xc)),
-    [43] = ((Uint32FromUint32(0x40) - Uint32FromInt32(0xa0)).Lsh((int64)(Int32FromInt32(23))) | ((Uint32FromUint32(0x40) - Uint32FromInt32(0xc0)).Lsh((int64)(Int32FromInt32(23)))).Rsh((int64)(Int32FromInt32(6))) | Uint32FromInt32(0xd)),
-    [44] = ((Uint32FromUint32(0x40) - Uint32FromInt32(0xc0)).Lsh((int64)(Int32FromInt32(23))) | ((Uint32FromUint32(0x40) - Uint32FromInt32(0xc0)).Lsh((int64)(Int32FromInt32(23)))).Rsh((int64)(Int32FromInt32(6))) | Uint32FromInt32(0xe)),
-    [45] = ((Uint32FromUint32(0x40) - Uint32FromInt32(0xc0)).Lsh((int64)(Int32FromInt32(23))) | ((Uint32FromUint32(0x40) - Uint32FromInt32(0xc0)).Lsh((int64)(Int32FromInt32(23)))).Rsh((int64)(Int32FromInt32(6))) | Uint32FromInt32(0xf)),
-    [46] = ((Uint32FromUint32(0) - Uint32FromInt32(0x90)).Lsh((int64)(Int32FromInt32(23))) | ((Uint32FromUint32(0x40) - Uint32FromInt32(0xc0)).Lsh((int64)(Int32FromInt32(23)))).Rsh((int64)(Int32FromInt32(6))) | ((Uint32FromUint32(0x40) - Uint32FromInt32(0xc0)).Lsh((int64)(Int32FromInt32(23)))).Rsh((int64)(Int32FromInt32(12))) | Uint32FromInt32(0x0)),
-    [47] = ((Uint32FromUint32(0x40) - Uint32FromInt32(0xc0)).Lsh((int64)(Int32FromInt32(23))) | ((Uint32FromUint32(0x40) - Uint32FromInt32(0xc0)).Lsh((int64)(Int32FromInt32(23)))).Rsh((int64)(Int32FromInt32(6))) | ((Uint32FromUint32(0x40) - Uint32FromInt32(0xc0)).Lsh((int64)(Int32FromInt32(23)))).Rsh((int64)(Int32FromInt32(12))) | Uint32FromInt32(0x1)),
-    [48] = ((Uint32FromUint32(0x40) - Uint32FromInt32(0xc0)).Lsh((int64)(Int32FromInt32(23))) | ((Uint32FromUint32(0x40) - Uint32FromInt32(0xc0)).Lsh((int64)(Int32FromInt32(23)))).Rsh((int64)(Int32FromInt32(6))) | ((Uint32FromUint32(0x40) - Uint32FromInt32(0xc0)).Lsh((int64)(Int32FromInt32(23)))).Rsh((int64)(Int32FromInt32(12))) | Uint32FromInt32(0x2)),
-    [49] = ((Uint32FromUint32(0x40) - Uint32FromInt32(0xc0)).Lsh((int64)(Int32FromInt32(23))) | ((Uint32FromUint32(0x40) - Uint32FromInt32(0xc0)).Lsh((int64)(Int32FromInt32(23)))).Rsh((int64)(Int32FromInt32(6))) | ((Uint32FromUint32(0x40) - Uint32FromInt32(0xc0)).Lsh((int64)(Int32FromInt32(23)))).Rsh((int64)(Int32FromInt32(12))) | Uint32FromInt32(0x3)),
-    [50] = ((Uint32FromUint32(0x40) - Uint32FromInt32(0x90)).Lsh((int64)(Int32FromInt32(23))) | ((Uint32FromUint32(0x40) - Uint32FromInt32(0xc0)).Lsh((int64)(Int32FromInt32(23)))).Rsh((int64)(Int32FromInt32(6))) | ((Uint32FromUint32(0x40) - Uint32FromInt32(0xc0)).Lsh((int64)(Int32FromInt32(23)))).Rsh((int64)(Int32FromInt32(12))) | Uint32FromInt32(0x4))
+    [0] = evalᴛ1096ʗ,
+    [1] = evalᴛ1101ʗ,
+    [2] = evalᴛ1106ʗ,
+    [3] = evalᴛ1111ʗ,
+    [4] = evalᴛ1116ʗ,
+    [5] = evalᴛ1121ʗ,
+    [6] = evalᴛ1126ʗ,
+    [7] = evalᴛ1131ʗ,
+    [8] = evalᴛ1136ʗ,
+    [9] = evalᴛ1141ʗ,
+    [10] = evalᴛ1146ʗ,
+    [11] = evalᴛ1151ʗ,
+    [12] = evalᴛ1156ʗ,
+    [13] = evalᴛ1161ʗ,
+    [14] = evalᴛ1168ʗ,
+    [15] = evalᴛ1175ʗ,
+    [16] = evalᴛ1182ʗ,
+    [17] = evalᴛ1189ʗ,
+    [18] = evalᴛ1196ʗ,
+    [19] = evalᴛ1203ʗ,
+    [20] = evalᴛ1210ʗ,
+    [21] = evalᴛ1217ʗ,
+    [22] = evalᴛ1224ʗ,
+    [23] = evalᴛ1231ʗ,
+    [24] = evalᴛ1238ʗ,
+    [25] = evalᴛ1245ʗ,
+    [26] = evalᴛ1252ʗ,
+    [27] = evalᴛ1259ʗ,
+    [28] = evalᴛ1266ʗ,
+    [29] = evalᴛ1273ʗ,
+    [30] = evalᴛ1282ʗ,
+    [31] = evalᴛ1291ʗ,
+    [32] = evalᴛ1300ʗ,
+    [33] = evalᴛ1309ʗ,
+    [34] = evalᴛ1318ʗ,
+    [35] = evalᴛ1327ʗ,
+    [36] = evalᴛ1336ʗ,
+    [37] = evalᴛ1345ʗ,
+    [38] = evalᴛ1354ʗ,
+    [39] = evalᴛ1363ʗ,
+    [40] = evalᴛ1372ʗ,
+    [41] = evalᴛ1381ʗ,
+    [42] = evalᴛ1390ʗ,
+    [43] = evalᴛ1399ʗ,
+    [44] = evalᴛ1408ʗ,
+    [45] = evalᴛ1417ʗ,
+    [46] = evalᴛ1430ʗ,
+    [47] = evalᴛ1443ʗ,
+    [48] = evalᴛ1456ʗ,
+    [49] = evalᴛ1469ʗ,
+    [50] = ((evalᴛ1470ʗ - evalᴛ1471ʗ).Lsh((int64)(evalᴛ1472ʗ)) | ((evalᴛ1473ʗ - evalᴛ1474ʗ).Lsh((int64)(evalᴛ1475ʗ))).Rsh((int64)(evalᴛ1476ʗ)) | ((evalᴛ1477ʗ - evalᴛ1478ʗ).Lsh((int64)(evalᴛ1479ʗ))).Rsh((int64)(evalᴛ1480ʗ)) | evalᴛ1481ʗ)
 });
 public static ref array<Tuint32_t> X__fsmu8 => ref ((StaticBox<array<Tuint32_t>>)ᏑX__fsmu8).ValueSlot;
 

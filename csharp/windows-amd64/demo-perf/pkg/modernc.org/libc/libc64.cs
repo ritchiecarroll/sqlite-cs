@@ -57,7 +57,14 @@ _1:
     k = (uint64)(-Int32FromInt32(1)) / Uint64FromInt32(limits.UCHAR_MAX) * (uint64)c;
     w = s;
     for (;;) {
-        if (!(!(((~@unsafe.Pointer.To<uint64>((@unsafe.Pointer)w) - (uint64)(-Int32FromInt32(1)) / Uint64FromInt32(limits.UCHAR_MAX)) & ~~@unsafe.Pointer.To<uint64>((@unsafe.Pointer)w) & ((uint64)(-Int32FromInt32(1)) / Uint64FromInt32(limits.UCHAR_MAX) * (uint64)(quo(Int32FromInt32(limits.UCHAR_MAX), Int32FromInt32(2)) + Int32FromInt32(1)))) != 0) && !((((~@unsafe.Pointer.To<uint64>((@unsafe.Pointer)w) ^ k) - (uint64)(-Int32FromInt32(1)) / Uint64FromInt32(limits.UCHAR_MAX)) & ~(~@unsafe.Pointer.To<uint64>((@unsafe.Pointer)w) ^ k) & ((uint64)(-Int32FromInt32(1)) / Uint64FromInt32(limits.UCHAR_MAX) * (uint64)(quo(Int32FromInt32(limits.UCHAR_MAX), Int32FromInt32(2)) + Int32FromInt32(1)))) != 0))) {
+        var evalᴛ1 = Int32FromInt32(1);
+        var evalᴛ2 = Uint64FromInt32(limits.UCHAR_MAX);
+        var evalᴛ3 = Int32FromInt32(1);
+        var evalᴛ4 = Uint64FromInt32(limits.UCHAR_MAX);
+        var evalᴛ5 = Int32FromInt32(limits.UCHAR_MAX);
+        var evalᴛ6 = Int32FromInt32(2);
+        var evalᴛ7 = Int32FromInt32(1);
+        if (!(!(((~@unsafe.Pointer.To<uint64>((@unsafe.Pointer)w) - (uint64)(-evalᴛ1) / evalᴛ2) & ~~@unsafe.Pointer.To<uint64>((@unsafe.Pointer)w) & ((uint64)(-evalᴛ3) / evalᴛ4 * (uint64)(quo(evalᴛ5, evalᴛ6) + evalᴛ7))) != 0) && ((Int32FromInt32(1)) is var evalᴛ8 && (Uint64FromInt32(limits.UCHAR_MAX)) is var evalᴛ9 && (Int32FromInt32(1)) is var evalᴛ10 && (Uint64FromInt32(limits.UCHAR_MAX)) is var evalᴛ11 && (Int32FromInt32(limits.UCHAR_MAX)) is var evalᴛ12 && (Int32FromInt32(2)) is var evalᴛ13 && (Int32FromInt32(1)) is var evalᴛ14 && !((((~@unsafe.Pointer.To<uint64>((@unsafe.Pointer)w) ^ k) - (uint64)(-evalᴛ8) / evalᴛ9) & ~(~@unsafe.Pointer.To<uint64>((@unsafe.Pointer)w) ^ k) & ((uint64)(-evalᴛ10) / evalᴛ11 * (uint64)(quo(evalᴛ12, evalᴛ13) + evalᴛ14))) != 0)))) {
             break;
         }
         goto _2;

@@ -178,7 +178,7 @@ using System.Runtime.CompilerServices;
 
 // <GoSourcePositionMaps>
 [assembly: GoPositionMap("golang.org/x/sys@v0.49.0/unix/affinity_linux.go", "affinity_linux.cs", "ABQ2goKClKqCqoKogqyCpoKmgqaCgriCgoLIgoKCyIKCgqSmgoKClKiCqIKogqiCqoKCgpSogqyCqIKogqiCqIKmgqaCgpQAAhCCqoI=")]
-[assembly: GoPositionMap("golang.org/x/sys@v0.49.0/unix/auxv.go", "auxv.cs", "AAsenIKClIKmgqaCgg==")]
+[assembly: GoPositionMap("golang.org/x/sys@v0.49.0/unix/auxv.go", "auxv.cs", "AAsevIKClIKmgqaCgg==")]
 [assembly: GoPositionMap("golang.org/x/sys@v0.49.0/unix/dev_linux.go", "dev_linux.cs", "AAgqgoKCqIKCgqqCgoKCgg==")]
 [assembly: GoPositionMap("golang.org/x/sys@v0.49.0/unix/dirent.go", "dirent.cs", "AAoYgoKUgpSmgpSkgqSCpIKm2IKUpIKkgqSCpgAFEKKCgoKCgpSCgoKClIKUgoKClIKCgoKogpSCgpQ=")]
 [assembly: GoPositionMap("golang.org/x/sys@v0.49.0/unix/env_unix.go", "env_unix.cs", "AAoagqaCpoKmgqaC")]
@@ -711,7 +711,7 @@ partial class unixᴛSockaddrRFCOMM {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static (unsafe_package.Pointer, _Socklen, error) sockaddr(this ж<SockaddrRFCOMM> Ꮡsa) => unix_package.sockaddr⁔(Ꮡsa);
 }
 partial class unixᴛSockaddrTIPC {
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static (unsafe_package.Pointer, _Socklen, error) sockaddr(this ж<SockaddrTIPC> Ꮡsa) => unix_package.sockaddr⁔(Ꮡsa);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] internal static (unsafe_package.Pointer, _Socklen, error) sockaddr(this ж<SockaddrTIPC> Ꮡsa) => unix_package.sockaddr⁔(Ꮡsa);
 }
 partial class unixᴛSockaddrUnix {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static (unsafe_package.Pointer, _Socklen, error) sockaddr(this ж<SockaddrUnix> Ꮡsa) => unix_package.sockaddr⁔(Ꮡsa);

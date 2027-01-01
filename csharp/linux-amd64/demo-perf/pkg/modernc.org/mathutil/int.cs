@@ -179,7 +179,7 @@ public static Int128 /*r*/ NewInt128FromFloat32(float32 n) {
 
     if (n >= /* minInt128 */ -1.7014118e+38F && n <= /* maxInt128 */ 1.7014118e+38F) {
         if (n >= math.MinInt64 && n <= /* math.MaxInt64 */ 9.223372e+18F) {
-            return r = NewInt128FromInt64((int64)n);
+            return r = NewInt128FromInt64(trunc<int64>(n));
         }
 
         var f = big.NewFloat((float64)n);
@@ -194,7 +194,7 @@ public static Int128 /*r*/ NewInt128FromFloat64(float64 n) {
 
     if (n >= (float64)minInt128 && n <= /* maxInt128 */ 1.7014118346046923e+38D) {
         if (n >= math.MinInt64 && n <= math.MaxInt64) {
-            return r = NewInt128FromInt64((int64)n);
+            return r = NewInt128FromInt64(trunc<int64>(n));
         }
 
         var f = big.NewFloat(n);
@@ -226,7 +226,7 @@ public static Uint128 /*r*/ NewUint128FromFloat32(float32 n) {
 
     if (n >= 0F) {
         if (n <= /* math.MaxUint64 */ 1.8446744e+19F) {
-            return r = NewUint128FromUint64((uint64)n);
+            return r = NewUint128FromUint64(trunc<uint64>(n));
         }
 
         var f = big.NewFloat((float64)n);
@@ -241,7 +241,7 @@ public static Uint128 /*r*/ NewUint128FromFloat64(float64 n) {
 
     if (n >= 0D && n <= /* maxUint128 */ 3.402823669209385e+38D) {
         if (n <= math.MaxUint64) {
-            return r = NewUint128FromUint64((uint64)n);
+            return r = NewUint128FromUint64(trunc<uint64>(n));
         }
 
         var f = big.NewFloat(n);

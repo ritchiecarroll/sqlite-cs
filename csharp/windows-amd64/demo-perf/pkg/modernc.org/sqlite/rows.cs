@@ -59,7 +59,8 @@ internal static (ж<rows> r, error err) newRows(context.Context ctx, ж<conn> �
     r.decltypes = new slice<@string>(n);
     r.parseFmtIdx = new slice<int8>(n);
     foreach (var i in range(len(r.columns))) {
-        (r.columns[i], err) = r.c.columnName(pstmt, i); if (err != nil) {
+        var (ᴛ1, ᴛ2) = r.c.columnName(pstmt, i);
+        (r.columns[i], err) = (ᴛ1, ᴛ2); if (err != nil) {
             (r, err) = (default, err); goto ᒐdone;
         }
         var evalᴛ1 = r.c.columnDeclType(pstmt, i);

@@ -98,7 +98,7 @@ internal static void MustRegisterFunction⁔(/*this*/ ж<Driver> Ꮡd, @string z
 internal static error /*err*/ RegisterScalarFunction⁔(/*this*/ ж<Driver> Ꮡd, @string zFuncName, int32 nArg, Func<ж<FunctionContext>, slice<driverꓸValue>, (driverꓸValue, error)> xFunc) { error err = default; GoFrame ᒐ = default; try {
     if (dmesgs) {
         defer([GoFunc("(*Driver).RegisterScalarFunction.func1")] () => {
-            dmesg("d %p, zFuncName %q, nArg %v, xFunc %p: err %v", Ꮡd.OrTypedNil(), zFuncName, nArg, (xFunc).OrTypedNilFunc(), err);
+            dmesg("d %p, zFuncName %q, nArg %v, xFunc %p: err %v", Ꮡd.OrTypedNil(), zFuncName, nArg, global::go.golib.DeclaredType.Of<Func<ж<FunctionContext>, slice<driverꓸValue>, (driverꓸValue, error)>>(xFunc, typeof(Func<ж<FunctionContext>, slice<go.database.sql.driver_package.Valueᴅ>, (go.database.sql.driver_package.Valueᴅ, error)>)), err);
         }, ref ᒐ);
     }
     err = Ꮡd.registerFunction(zFuncName, Ꮡ(new FunctionImpl(NArgs: nArg, Scalar: xFunc, Deterministic: false)));
@@ -113,7 +113,7 @@ internal static void MustRegisterScalarFunction⁔(/*this*/ ж<Driver> Ꮡd, @st
 internal static error /*err*/ RegisterDeterministicScalarFunction⁔(/*this*/ ж<Driver> Ꮡd, @string zFuncName, int32 nArg, Func<ж<FunctionContext>, slice<driverꓸValue>, (driverꓸValue, error)> xFunc) { error err = default; GoFrame ᒐ = default; try {
     if (dmesgs) {
         defer([GoFunc("(*Driver).RegisterDeterministicScalarFunction.func1")] () => {
-            dmesg("d %p, zFuncName %q, nArg %v, xFunc %p: err %v", Ꮡd.OrTypedNil(), zFuncName, nArg, (xFunc).OrTypedNilFunc(), err);
+            dmesg("d %p, zFuncName %q, nArg %v, xFunc %p: err %v", Ꮡd.OrTypedNil(), zFuncName, nArg, global::go.golib.DeclaredType.Of<Func<ж<FunctionContext>, slice<driverꓸValue>, (driverꓸValue, error)>>(xFunc, typeof(Func<ж<FunctionContext>, slice<go.database.sql.driver_package.Valueᴅ>, (go.database.sql.driver_package.Valueᴅ, error)>)), err);
         }, ref ᒐ);
     }
     err = Ꮡd.registerFunction(zFuncName, Ꮡ(new FunctionImpl(NArgs: nArg, Scalar: xFunc, Deterministic: true)));

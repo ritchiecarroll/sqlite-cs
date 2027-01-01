@@ -82,7 +82,7 @@ internal static partial Action interruptOnDone(context.Context ctx, ж<conn> Ꮡ
         ᏑcancellationFlags.Store(c.db, Ꮡc.Ꮡcanceled);
         c.canceledRegistered = true;
     }
-    Ꮡc.Ꮡcanceled.Store(0);
+    Ꮡc.canceled.Store(0);
     var evalᴛ1 = cFuncPointer<Func<ж<Δlibc.TLS>, uintptr, int32>>(canceledProgress);
     sqlite3.Xsqlite3_progress_handler(c.tls, c.db, 1000, evalᴛ1, c.db);
     ref var donemu = ref heap(new sync.Mutex(), out var Ꮡdonemu);
@@ -101,7 +101,7 @@ internal static partial Action interruptOnDone(context.Context ctx, ж<conn> Ꮡ
         case 0 when selᴛ4.ꟷᐳ(out _): {
             Ꮡdonemu.Lock();
             if (atomic.CompareAndSwapInt32(Ꮡdone, 0, 1)) {
-                Ꮡc.Ꮡcanceled.Store(1);
+                Ꮡc.canceled.Store(1);
                 Ꮡc.interrupt(Ꮡc.Value.db);
             }
             Ꮡdonemu.Unlock();
@@ -560,7 +560,7 @@ public static void MustRegisterFunction(@string zFuncName, ж<FunctionImpl> impl
 public static error /*err*/ RegisterScalarFunction(@string zFuncName, int32 nArg, Func<ж<FunctionContext>, slice<driverꓸValue>, (driverꓸValue, error)> xFunc) { error err = default; GoFrame ᒐ = default; try {
     if (dmesgs) {
         defer([GoFunc("RegisterScalarFunction.func1")] () => {
-            dmesg("zFuncName %q, nArg %v, xFunc %p: err %v", zFuncName, nArg, (xFunc).OrTypedNilFunc(), err);
+            dmesg("zFuncName %q, nArg %v, xFunc %p: err %v", zFuncName, nArg, global::go.golib.DeclaredType.Of<Func<ж<FunctionContext>, slice<driverꓸValue>, (driverꓸValue, error)>>(xFunc, typeof(Func<ж<FunctionContext>, slice<go.database.sql.driver_package.Valueᴅ>, (go.database.sql.driver_package.Valueᴅ, error)>)), err);
         }, ref ᒐ);
     }
     err = d.registerFunction(zFuncName, Ꮡ(new FunctionImpl(NArgs: nArg, Scalar: xFunc, Deterministic: false)));
@@ -568,7 +568,7 @@ public static error /*err*/ RegisterScalarFunction(@string zFuncName, int32 nArg
 
 public static void MustRegisterScalarFunction(@string zFuncName, int32 nArg, Func<ж<FunctionContext>, slice<driverꓸValue>, (driverꓸValue, error)> xFunc) {
     if (dmesgs) {
-        dmesg("zFuncName %q, nArg %v, xFunc %p", zFuncName, nArg, (xFunc).OrTypedNilFunc());
+        dmesg("zFuncName %q, nArg %v, xFunc %p", zFuncName, nArg, global::go.golib.DeclaredType.Of<Func<ж<FunctionContext>, slice<driverꓸValue>, (driverꓸValue, error)>>(xFunc, typeof(Func<ж<FunctionContext>, slice<go.database.sql.driver_package.Valueᴅ>, (go.database.sql.driver_package.Valueᴅ, error)>)));
     }
     var err = RegisterScalarFunction(zFuncName, nArg, xFunc); if (err != nil) {
         throw panic(err);
@@ -577,7 +577,7 @@ public static void MustRegisterScalarFunction(@string zFuncName, int32 nArg, Fun
 
 public static void MustRegisterDeterministicScalarFunction(@string zFuncName, int32 nArg, Func<ж<FunctionContext>, slice<driverꓸValue>, (driverꓸValue, error)> xFunc) {
     if (dmesgs) {
-        dmesg("zFuncName %q, nArg %v, xFunc %p", zFuncName, nArg, (xFunc).OrTypedNilFunc());
+        dmesg("zFuncName %q, nArg %v, xFunc %p", zFuncName, nArg, global::go.golib.DeclaredType.Of<Func<ж<FunctionContext>, slice<driverꓸValue>, (driverꓸValue, error)>>(xFunc, typeof(Func<ж<FunctionContext>, slice<go.database.sql.driver_package.Valueᴅ>, (go.database.sql.driver_package.Valueᴅ, error)>)));
     }
     var err = RegisterDeterministicScalarFunction(zFuncName, nArg, xFunc); if (err != nil) {
         throw panic(err);
@@ -587,7 +587,7 @@ public static void MustRegisterDeterministicScalarFunction(@string zFuncName, in
 public static error /*err*/ RegisterDeterministicScalarFunction(@string zFuncName, int32 nArg, Func<ж<FunctionContext>, slice<driverꓸValue>, (driverꓸValue, error)> xFunc) { error err = default; GoFrame ᒐ = default; try {
     if (dmesgs) {
         defer([GoFunc("RegisterDeterministicScalarFunction.func1")] () => {
-            dmesg("zFuncName %q, nArg %v, xFunc %p: err %v", zFuncName, nArg, (xFunc).OrTypedNilFunc(), err);
+            dmesg("zFuncName %q, nArg %v, xFunc %p: err %v", zFuncName, nArg, global::go.golib.DeclaredType.Of<Func<ж<FunctionContext>, slice<driverꓸValue>, (driverꓸValue, error)>>(xFunc, typeof(Func<ж<FunctionContext>, slice<go.database.sql.driver_package.Valueᴅ>, (go.database.sql.driver_package.Valueᴅ, error)>)), err);
         }, ref ᒐ);
     }
     err = d.registerFunction(zFuncName, Ꮡ(new FunctionImpl(NArgs: nArg, Scalar: xFunc, Deterministic: true)));

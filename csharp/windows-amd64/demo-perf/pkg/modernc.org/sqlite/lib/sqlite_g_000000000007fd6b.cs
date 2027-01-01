@@ -155,7 +155,7 @@ partial struct TIndexᴛ1 /*dyn*/ {
 [global::go.golib.GoInlineLayout(Size = 16, Align = 8), StructLayout(LayoutKind.Explicit, Size = 16)] partial struct TIndexIteratorᴛ1_Fu /*dyn*/ {
     [FieldOffset(0)] [GoAlignmentCarrier(typeof(array<TIndexIteratorᴛ1_Fu_Fax>))] public readonly long Fax;
     [FieldOffset(0)] public TIndexIteratorᴛ1_Fu_Flx Flx;
-    [FieldOffset(8)] public array8<byte> F__ccgo_pad2;
+    [FieldOffset(8)] public array8<Δbyte> F__ccgo_pad2;
 }
 
 [global::go.golib.GoInlineLayout(Size = 24, Align = 8), StructLayout(LayoutKind.Explicit, Size = 24)] partial struct TIndexIteratorᴛ1 /*dyn*/ {
@@ -410,7 +410,7 @@ partial struct TIndexᴛ1 /*dyn*/ {
     [FieldOffset(0)] [GoAlignmentCarrier(typeof(array<TFrameBound>))] public readonly long Fyy509;
     [FieldOffset(0)] [GoAlignmentCarrier(typeof(array<uintptr>))] public readonly long Fyy555;
     [FieldOffset(0)] public int32 Fyyinit;
-    [FieldOffset(4)] public array12<byte> F__ccgo_pad20;
+    [FieldOffset(4)] public array12<Δbyte> F__ccgo_pad20;
 }
 
 [global::go.golib.GoInlineLayout(Size = 16, Align = 8), StructLayout(LayoutKind.Explicit, Size = 16)] partial struct Tfts5YYMINORTYPEᴛ1 /*dyn*/ {
@@ -421,7 +421,7 @@ partial struct TIndexᴛ1 /*dyn*/ {
     [FieldOffset(0)] [GoAlignmentCarrier(typeof(array<uintptr>))] public readonly long Ffts5yy46;
     [FieldOffset(0)] [GoAlignmentCarrier(typeof(array<uintptr>))] public readonly long Ffts5yy53;
     [FieldOffset(0)] public int32 Ffts5yyinit;
-    [FieldOffset(4)] public array12<byte> F__ccgo_pad7;
+    [FieldOffset(4)] public array12<Δbyte> F__ccgo_pad7;
 }
 
 [global::go.golib.GoInlineLayout(Size = 8, Align = 8), StructLayout(LayoutKind.Explicit, Size = 8)] partial struct Tp4unionᴛ1 /*dyn*/ {
@@ -439,7 +439,7 @@ partial struct TIndexᴛ1 /*dyn*/ {
     [FieldOffset(0)] [GoAlignmentCarrier(typeof(array<uintptr>))] public readonly long FpSubrtnSig;
     [FieldOffset(0)] [GoAlignmentCarrier(typeof(array<uintptr>))] public readonly long FpIdx;
     [FieldOffset(0)] public int32 Fi;
-    [FieldOffset(4)] public array4<byte> F__ccgo_pad14;
+    [FieldOffset(4)] public array4<Δbyte> F__ccgo_pad14;
 }
 
 public static UntypedInt UINTPTR_MAX => 18446744073709551615;
@@ -4622,7 +4622,7 @@ internal static int32 /*r*/ _isDupColumn(ref libc.TLS tls, uintptr pIdx, int32 n
         if (!(i < nKey)) {
             break;
         }
-        if ((int32)(~@unsafe.Pointer.To<Ti16>(__ccgo_ptr((@unsafe.Pointer.To<TIndex>((@unsafe.Pointer)pIdx)).Value.FaiColumn + (uintptr)i * 2))) == j && _sqlite3StrICmp(ref tls, ~@unsafe.Pointer.To<uintptr>(__ccgo_ptr((@unsafe.Pointer.To<TIndex>((@unsafe.Pointer)pIdx)).Value.FazColl + (uintptr)i * 8)), ~@unsafe.Pointer.To<uintptr>(__ccgo_ptr((@unsafe.Pointer.To<TIndex>((@unsafe.Pointer)pPk)).Value.FazColl + (uintptr)iCol * 8))) == 0) {
+        if ((int32)(~@unsafe.Pointer.To<Ti16>(__ccgo_ptr((@unsafe.Pointer.To<TIndex>((@unsafe.Pointer)pIdx)).Value.FaiColumn + (uintptr)i * 2))) == j && ((__ccgo_ptr((@unsafe.Pointer.To<TIndex>((@unsafe.Pointer)pIdx)).Value.FazColl + (uintptr)i * 8)) is var evalᴛ1 && (__ccgo_ptr((@unsafe.Pointer.To<TIndex>((@unsafe.Pointer)pPk)).Value.FazColl + (uintptr)iCol * 8)) is var evalᴛ2 && _sqlite3StrICmp(ref tls, ~@unsafe.Pointer.To<uintptr>(evalᴛ1), ~@unsafe.Pointer.To<uintptr>(evalᴛ2)) == 0)) {
             return (int32)1;
         }
         goto _1;
@@ -6555,7 +6555,13 @@ internal static void _sqlite3BitvecDestroy(ж<libc.TLS> tls, uintptr p) {
     if ((@unsafe.Pointer.To<TBitvec>((@unsafe.Pointer)p)).Value.FiDivisor != 0) {
         i = (uint32)0;
         for (;;) {
-            if (!(i < (uint32)((libc.Uint64FromInt32(BITVEC_SZ) - libc.Uint64FromInt32(3) * libc.Uint64FromInt64(4)) / libc.Uint64FromInt64(8) * libc.Uint64FromInt64(8) / libc.Uint64FromInt64(8)))) {
+            var evalᴛ1 = libc.Uint64FromInt32(BITVEC_SZ);
+            var evalᴛ2 = libc.Uint64FromInt32(3);
+            var evalᴛ3 = libc.Uint64FromInt64(4);
+            var evalᴛ4 = libc.Uint64FromInt64(8);
+            var evalᴛ5 = libc.Uint64FromInt64(8);
+            var evalᴛ6 = libc.Uint64FromInt64(8);
+            if (!(i < (uint32)((evalᴛ1 - evalᴛ2 * evalᴛ3) / evalᴛ4 * evalᴛ5 / evalᴛ6))) {
                 break;
             }
             _sqlite3BitvecDestroy(tls, ~@unsafe.Pointer.To<uintptr>(__ccgo_ptr(p + 16 + (uintptr)i * 8)));
@@ -8655,7 +8661,7 @@ internal static void _sqlite3VdbeEnter(ж<libc.TLS> tls, uintptr p) {
         if (!(i < nDb)) {
             break;
         }
-        if (i != (int32)1 && (TyDbMask)((@unsafe.Pointer.To<TVdbe>((@unsafe.Pointer)p)).Value.FlockMask & (libc.Uint32FromInt32(1).Lsh((int64)(i)))) != (uint32)0 && (@unsafe.Pointer.To<TDb>(__ccgo_ptr(aDb + (uintptr)i * 32))).Value.FpBt != (uintptr)0) {
+        if (i != (int32)1 && ((libc.Uint32FromInt32(1)) is var evalᴛ1 && (TyDbMask)((@unsafe.Pointer.To<TVdbe>((@unsafe.Pointer)p)).Value.FlockMask & (evalᴛ1.Lsh((int64)(i)))) != (uint32)0) && (@unsafe.Pointer.To<TDb>(__ccgo_ptr(aDb + (uintptr)i * 32))).Value.FpBt != (uintptr)0) {
             _sqlite3BtreeEnter(tls, (@unsafe.Pointer.To<TDb>(__ccgo_ptr(aDb + (uintptr)i * 32))).Value.FpBt);
         }
         goto _1;
@@ -9645,7 +9651,7 @@ internal static void _vdbeLeave(ж<libc.TLS> tls, uintptr p) {
         if (!(i < nDb)) {
             break;
         }
-        if (i != (int32)1 && (TyDbMask)((@unsafe.Pointer.To<TVdbe>((@unsafe.Pointer)p)).Value.FlockMask & (libc.Uint32FromInt32(1).Lsh((int64)(i)))) != (uint32)0 && (@unsafe.Pointer.To<TDb>(__ccgo_ptr(aDb + (uintptr)i * 32))).Value.FpBt != (uintptr)0) {
+        if (i != (int32)1 && ((libc.Uint32FromInt32(1)) is var evalᴛ1 && (TyDbMask)((@unsafe.Pointer.To<TVdbe>((@unsafe.Pointer)p)).Value.FlockMask & (evalᴛ1.Lsh((int64)(i)))) != (uint32)0) && (@unsafe.Pointer.To<TDb>(__ccgo_ptr(aDb + (uintptr)i * 32))).Value.FpBt != (uintptr)0) {
             _sqlite3BtreeLeave(tls, (@unsafe.Pointer.To<TDb>(__ccgo_ptr(aDb + (uintptr)i * 32))).Value.FpBt);
         }
         goto _1;
@@ -10040,7 +10046,7 @@ internal static int32 /*r*/ _walSehSnapshotCheck(ж<libc.TLS> tls, uintptr pWal,
     rc = _walLockShared(tls, pWal, (int32)WAL_CKPT_LOCK);
     if (rc == SQLITE_OK) {
         pNew = p;
-        if (libc.Xmemcmp(tls, pNew + 32, pWal + 72 + 32, (uint64)8) != 0 || (@unsafe.Pointer.To<TWalIndexHdr>((@unsafe.Pointer)pNew)).Value.FmxFrame < (@unsafe.Pointer.To<TWalCkptInfo>((@unsafe.Pointer)_walCkptInfo(ref (tls).DerefOrNull(), pWal))).Value.FnBackfillAttempted) {
+        if (libc.Xmemcmp(tls, pNew + 32, pWal + 72 + 32, (uint64)8) != 0 || ((_walCkptInfo(ref (tls).DerefOrNull(), pWal)) is var evalᴛ1 && (@unsafe.Pointer.To<TWalIndexHdr>((@unsafe.Pointer)pNew)).Value.FmxFrame < (@unsafe.Pointer.To<TWalCkptInfo>((@unsafe.Pointer)evalᴛ1)).Value.FnBackfillAttempted)) {
             rc = libc.Int32FromInt32(SQLITE_ERROR) | libc.Int32FromInt32(3).Lsh((int64)(libc.Int32FromInt32(8)));
             _walUnlockShared(tls, pWal, (int32)WAL_CKPT_LOCK);
         }

@@ -18,7 +18,7 @@ public static float64 Envelope(float64 x, slice<float64> points, Approximation a
     var step = 1D / (float64)(len(points) - 1);
     var fslot = math.Floor(x / step);
     var mod = x - fslot * step;
-    nint slot = (nint)fslot;
+    nint slot = trunc<nint>(fslot);
     var (l, r) = (points[slot], points[slot + 1]);
     var rmod = mod / step;
     var matchᴛ1 = false;

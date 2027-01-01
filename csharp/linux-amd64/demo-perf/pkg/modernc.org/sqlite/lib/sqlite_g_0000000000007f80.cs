@@ -3233,7 +3233,7 @@ internal static void _explainIndexRange(ж<libc.TLS> tls, uintptr pStr, uintptr 
     pIndex = (@unsafe.Pointer.To<_whereLoopIsNoBetter_type>((@unsafe.Pointer)(pLoop + 24))).Value.FpIndex;
     nEq = (@unsafe.Pointer.To<_whereLoopIsNoBetter_type>((@unsafe.Pointer)(pLoop + 24))).Value.FnEq;
     nSkip = (@unsafe.Pointer.To<TWhereLoop>((@unsafe.Pointer)pLoop)).Value.FnSkip;
-    if (libc.Int32FromUint16(nEq) == 0 && (Tu32)((@unsafe.Pointer.To<TWhereLoop>((@unsafe.Pointer)pLoop)).Value.FwsFlags & libc.Uint32FromInt32(libc.Int32FromInt32(WHERE_BTM_LIMIT) | libc.Int32FromInt32(WHERE_TOP_LIMIT))) == (uint32)0) {
+    if (libc.Int32FromUint16(nEq) == 0 && ((libc.Int32FromInt32(WHERE_BTM_LIMIT)) is var evalᴛ1 && (libc.Int32FromInt32(WHERE_TOP_LIMIT)) is var evalᴛ2 && (libc.Uint32FromInt32(evalᴛ1 | evalᴛ2)) is var evalᴛ3 && (Tu32)((@unsafe.Pointer.To<TWhereLoop>((@unsafe.Pointer)pLoop)).Value.FwsFlags & evalᴛ3) == (uint32)0)) {
         return;
     }
     Xsqlite3_str_append(tls, pStr, __ccgo_ts + 23782, (int32)2);
@@ -4118,7 +4118,7 @@ internal static Tu32 /*r*/ _jsonbValidityCheck(ж<libc.TLS> tls, @unsafe.Pointer
                 if (libc.Int32FromUint8(seen) > 0) {
                     r = j + (uint32)1; goto ᒐdone;
                 }
-                if (libc.Int32FromUint8(x) == (int32)JSONB_FLOAT && (j == k - (uint32)1 || !((libc.Int32FromUint8(_sqlite3CtypeMap[~@unsafe.Pointer.To<Tu8>(__ccgo_ptr(z + (uintptr)(j + (uint32)1)))]) & libc.Int32FromInt32(0x04)) != 0))) {
+                if (libc.Int32FromUint8(x) == (int32)JSONB_FLOAT && (j == k - (uint32)1 || ((__ccgo_ptr(z + (uintptr)(j + (uint32)1))) is var evalᴛ5 && !((libc.Int32FromUint8(_sqlite3CtypeMap[~@unsafe.Pointer.To<Tu8>(evalᴛ5)]) & libc.Int32FromInt32(0x04)) != 0)))) {
                     r = j + (uint32)1; goto ᒐdone;
                 }
                 seen = (uint8)1;
@@ -4154,7 +4154,8 @@ _2:;
         j = i + n;
         k = j + sz;
         while (j < k) {
-            if (!(_jsonIsOk[~@unsafe.Pointer.To<Tu8>(__ccgo_ptr(z + (uintptr)j))] != 0) && libc.Int32FromUint8(~@unsafe.Pointer.To<Tu8>(__ccgo_ptr(z + (uintptr)j))) != (int32)'\'') {
+            var evalᴛ6 = __ccgo_ptr(z + (uintptr)j);
+            if (!(_jsonIsOk[~@unsafe.Pointer.To<Tu8>(evalᴛ6)] != 0) && libc.Int32FromUint8(~@unsafe.Pointer.To<Tu8>(__ccgo_ptr(z + (uintptr)j))) != (int32)'\'') {
                 r = j + (uint32)1; goto ᒐdone;
             }
             j = j + 1;
@@ -4168,7 +4169,8 @@ _2:;
         j = i + n;
         k = j + sz;
         while (j < k) {
-            if (!(_jsonIsOk[~@unsafe.Pointer.To<Tu8>(__ccgo_ptr(z + (uintptr)j))] != 0) && libc.Int32FromUint8(~@unsafe.Pointer.To<Tu8>(__ccgo_ptr(z + (uintptr)j))) != (int32)'\'') {
+            var evalᴛ7 = __ccgo_ptr(z + (uintptr)j);
+            if (!(_jsonIsOk[~@unsafe.Pointer.To<Tu8>(evalᴛ7)] != 0) && libc.Int32FromUint8(~@unsafe.Pointer.To<Tu8>(__ccgo_ptr(z + (uintptr)j))) != (int32)'\'') {
                 if (libc.Int32FromUint8(~@unsafe.Pointer.To<Tu8>(__ccgo_ptr(z + (uintptr)j))) == (int32)'"') {
                     if (libc.Int32FromUint8(x) == (int32)JSONB_TEXTJ) {
                         r = j + (uint32)1; goto ᒐdone;
@@ -4182,9 +4184,9 @@ _2:;
                         if (libc.Int32FromUint8(~@unsafe.Pointer.To<Tu8>(__ccgo_ptr(z + (uintptr)j))) != (int32)'\\' || j + (uint32)1 >= k) {
                             r = j + (uint32)1; goto ᒐdone;
                         } else {
-                            var evalᴛ5 = __ccgo_ptr(z + (uintptr)(j + (uint32)1));
-                            var evalᴛ6 = libc.Int32FromUint8(~@unsafe.Pointer.To<Tu8>(evalᴛ5));
-                            if (libc.Xstrchr(tls, __ccgo_ts + 26734, evalᴛ6) != (uintptr)0) {
+                            var evalᴛ8 = __ccgo_ptr(z + (uintptr)(j + (uint32)1));
+                            var evalᴛ9 = libc.Int32FromUint8(~@unsafe.Pointer.To<Tu8>(evalᴛ8));
+                            if (libc.Xstrchr(tls, __ccgo_ts + 26734, evalᴛ9) != (uintptr)0) {
                                 j = j + 1;
                             } else {
                                 if (libc.Int32FromUint8(~@unsafe.Pointer.To<Tu8>(__ccgo_ptr(z + (uintptr)(j + (uint32)1)))) == (int32)'u') {
@@ -5439,10 +5441,12 @@ internal static void _sqlite3ErrorIfNotEmpty(ж<libc.TLS> tls, uintptr pParse, u
 internal static void _sqlite3ExprFunctionUsable(ж<libc.TLS> tls, uintptr pParse, uintptr pExpr, uintptr pDef) { GoFrame ᒐ = default; try {
     var bp = tls.Alloc(16);
     defer(tls.Free, (nint)16, ref ᒐ);
-    if ((Tu32)((@unsafe.Pointer.To<TExpr>((@unsafe.Pointer)pExpr)).Value.Fflags & libc.Uint32FromInt32(libc.Int32FromInt32(EP_FromDDL))) != (uint32)0 || (libc.Int32FromUint8((@unsafe.Pointer.To<TParse>((@unsafe.Pointer)pParse)).Value.FprepFlags) & (int32)SQLITE_PREPARE_FROM_DDL) != 0) {
+    var evalᴛ1 = libc.Int32FromInt32(EP_FromDDL);
+    var evalᴛ2 = libc.Uint32FromInt32(evalᴛ1);
+    if ((Tu32)((@unsafe.Pointer.To<TExpr>((@unsafe.Pointer)pExpr)).Value.Fflags & evalᴛ2) != (uint32)0 || (libc.Int32FromUint8((@unsafe.Pointer.To<TParse>((@unsafe.Pointer)pParse)).Value.FprepFlags) & (int32)SQLITE_PREPARE_FROM_DDL) != 0) {
         if ((Tu32)((@unsafe.Pointer.To<TFuncDef>((@unsafe.Pointer)pDef)).Value.FfuncFlags & (uint32)SQLITE_FUNC_DIRECT) != (uint32)0 || (Tu64)((@unsafe.Pointer.To<Tsqlite3>((@unsafe.Pointer)(@unsafe.Pointer.To<TParse>((@unsafe.Pointer)pParse)).Value.Fdb)).Value.Fflags & (uint64)SQLITE_TrustedSchema) == (uint64)0) {
-            var evalᴛ1 = libc.VaList(bp + 8, pExpr);
-            _sqlite3ErrorMsg(tls, (@unsafe.Pointer)pParse, __ccgo_ts + 8113, evalᴛ1);
+            var evalᴛ3 = libc.VaList(bp + 8, pExpr);
+            _sqlite3ErrorMsg(tls, (@unsafe.Pointer)pParse, __ccgo_ts + 8113, evalᴛ3);
         }
     }
 } catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } }

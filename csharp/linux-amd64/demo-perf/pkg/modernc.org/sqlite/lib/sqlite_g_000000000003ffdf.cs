@@ -169,7 +169,7 @@ internal static int32 /*r1*/ _exprProbability(ж<libc.TLS> tls, uintptr p) {
         return -(int32)1;
     }
     var evalᴛ1 = libc.Float64FromFloat64(1.34217728e+08D);
-    return (int32)(float64)(r * evalᴛ1);
+    return trunc<int32>((float64)(r * evalᴛ1));
 }
 
 } // end sqlite3_package
